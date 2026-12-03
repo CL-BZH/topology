@@ -1,2 +1,71 @@
-% Solutions to the exercises of Chapter 15: Sequences, Nets and Filters
-% (none yet: the chapter is not written)
+% Solutions to the exercises of Chapter 15 (Sequences, Nets and Filters)
+\solchapter{ch:convergence-nets}{Sequences, Nets and Filters}
+
+% ---------------------------------------------------------------------
+\solution{convergence-nets:exr:sequential}
+The closed sets are $\R$ and the countable sets; $(0,1)$ is uncountable, so
+its closure is $\R$. A convergent sequence is eventually constant
+(Exercise~\ref*{book-topological-spaces:exr:cocountable}), so the limits of
+sequences in $(0,1)$ are the points of $(0,1)$. The closure is much larger
+than the ``sequential closure''.
+
+% ---------------------------------------------------------------------
+\solution{convergence-nets:exr:unconditional}
+\emph{Non-negative terms.} The net $s_F=\sum_{i\in F}a_i$ is increasing:
+$F\subset G$ implies $s_F\le s_G$. If $S=\sup_Fs_F<\infty$ and $\eps>0$, some
+$s_{F_0}>S-\eps$, and then $S-\eps<s_F\le S$ for all $F\supset F_0$: the net
+converges to $S$. If $S=\infty$, the net is eventually larger than any bound
+and does not converge.
+
+\emph{Real sequences.} If $\sum\abs{a_n}<\infty$, let $s=\sum_na_n$, and given
+$\eps$ choose $N$ with $\sum_{n>N}\abs{a_n}<\eps$. For finite $F\supset
+\{1,\dots,N\}$, $\abs{s_F-s}\le\sum_{n\notin F}\abs{a_n}<\eps$. Conversely,
+suppose $s_F\to s$ but $\sum\abs{a_n}=\infty$; then $\sum a_n^+=\infty$ or
+$\sum a_n^-=\infty$, say the first. Choose $F_0$ with $\abs{s_F-s}<1$ for
+$F\supset F_0$, and a finite set $G$ disjoint from $F_0$ of indices with
+$a_n>0$ and $\sum_{n\in G}a_n>2$ (possible since the positive terms outside
+the finite set $F_0$ still have infinite sum). Then
+$s_{F_0\cup G}-s_{F_0}>2$, while both are within $1$ of $s$: a contradiction.
+
+% ---------------------------------------------------------------------
+\solution{convergence-nets:exr:subnet}
+$E$ is directed: $(\max\{m,m'\},\max\{n,n'\})$ is an upper bound. $h$ is
+cofinal: given $\alpha_0\in\N$, every $(m,n)\ge(\alpha_0,1)$ has
+$h(m,n)\ge\alpha_0+1$. So $(x_{m+n})_{(m,n)\in E}$ is a subnet. It is not a
+subsequence: it is indexed by $E$, which is not totally ordered, and $h$ is
+not injective ($h(1,2)=h(2,1)$).
+
+% ---------------------------------------------------------------------
+\solution{convergence-nets:exr:cluster-set}
+$x$ is a cluster point iff every neighbourhood of $x$ meets every tail
+$T_{\alpha_0}=\{x_\alpha:\alpha\ge\alpha_0\}$, iff $x\in\cl{T_{\alpha_0}}$
+for every $\alpha_0$ (Proposition~\ref*{book-topological-spaces:prop:closure}).
+An intersection of closed sets is closed.
+
+% ---------------------------------------------------------------------
+\solution{convergence-nets:exr:pointwise}
+The basic open sets are the finite intersections
+$\{g:g(t_1)\in V_1,\dots,g(t_k)\in V_k\}$. If $f_\alpha\to f$ in $X$ and
+$t\in[0,1]$, for an open $V\ni f(t)$ the set $\{g:g(t)\in V\}$ is a
+neighbourhood of $f$, so $f_\alpha(t)\in V$ eventually: $f_\alpha(t)\to f(t)$.
+Conversely, suppose $f_\alpha(t)\to f(t)$ for every $t$, and let $N$ be a
+neighbourhood of $f$; it contains a basic set as above with $f(t_j)\in V_j$.
+For each $j$, $f_\alpha(t_j)\in V_j$ for $\alpha\ge\alpha_j$; an upper bound of
+$\alpha_1,\dots,\alpha_k$ is a threshold after which $f_\alpha\in N$.
+
+% ---------------------------------------------------------------------
+\solution{convergence-nets:exr:ultrafilter}
+$\mathcal F_x=\{A:x\in A\}$ is a filter. If $\mathcal G\supsetneq\mathcal
+F_x$ were a filter, it would contain some $A$ with $x\notin A$, and
+$\{x\}\in\mathcal G$, so $\varnothing=A\cap\{x\}\in\mathcal G$, which is
+impossible.
+
+Let $\mathcal F$ be an ultrafilter and $A\notin\mathcal F$. If every
+$F\in\mathcal F$ met $A$, the sets containing some $F\cap A$ would form a
+filter containing $\mathcal F$ and $A$, contradicting maximality. So some
+$F\in\mathcal F$ is disjoint from $A$, that is, $F\subset X\setminus A$, and
+$X\setminus A\in\mathcal F$. Conversely, suppose $\mathcal F$ contains $A$ or
+$X\setminus A$ for every $A$, and $\mathcal G\supset\mathcal F$ is a filter.
+If $A\in\mathcal G\setminus\mathcal F$, then $X\setminus A\in\mathcal
+F\subset\mathcal G$ and $\varnothing\in\mathcal G$, impossible. So
+$\mathcal G=\mathcal F$.

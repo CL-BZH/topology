@@ -1,22 +1,333 @@
-% Chapter 15: Sequences, Nets and Filters -- not written yet
+% Chapter 15: Sequences, Nets and Filters
 \chapter{Sequences, Nets and Filters}
 \label{ch:convergence-nets}
-\chaptersubtitle{Convergence in a general topological space}
+\chaptersubtitle{Convergence when sequences are not enough}
 
-\begin{chapterplan}
+\begin{chapterintro}
+In a metric space, sequences know everything: closures, continuity and
+compactness can all be tested with them. In a topological space they can
+fail twice. Limits may not be unique: in an indiscrete space every sequence
+converges to every point. And sequences may be too short to reach a point of
+the closure: in $\R$ with the cocountable topology, $0$ is in the closure of
+$\R\setminus\{0\}$, but no sequence of non-zero numbers converges to $0$.
+The first failure is cured by the Hausdorff condition. The second is cured
+in first countable spaces, where neighbourhoods can be listed in a sequence;
+in general, it is cured by replacing sequences with \emph{nets}, indexed by
+directed sets that can be as large as the neighbourhood systems require. Nets
+are not exotic: the Riemann integral is the limit of a net of Riemann sums,
+and a sum $\sum_{i\in I}a_i$ over an arbitrary index set, such as a series
+in an infinite-dimensional Hilbert space, is the limit of a net of finite
+partial sums. Filters are an equivalent language, convenient for proofs.
+
+You will learn:
 \begin{itemize}
-  \item convergent sequences in a topological space; limits need not be unique
-  \item where sequences are not enough: closure in spaces that are not first
-        countable
-  \item nets, subnets and their limits
-  \item filters (briefly) and their relation to nets
+  \item convergent sequences in topological spaces and the role of the
+        Hausdorff property;
+  \item why sequences suffice in first countable spaces and fail in general;
+  \item directed sets, nets, subnets and cluster points;
+  \item that nets characterize closure, continuity and the Hausdorff
+        property in every space;
+  \item filters, and how they correspond to nets.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:bases-neighbourhoods}.}
+\end{chapterintro}
 
+% =====================================================================
+\section{Sequences in topological spaces}
+\label{convergence-nets:sec:sequences}
+% =====================================================================
+
+\begin{definition}[Convergent sequence]
+\label{convergence-nets:def:sequence}
+A sequence $(x_n)$ in a topological space $X$ \emph{converges} to $x$ if
+every neighbourhood of $x$ contains a tail $\{x_n:n\ge N\}$.
+\end{definition}
+
+In a metric space this is the convergence of \cref{ch:convergence}
+(\cref{convergence:prop:criteria}~(iv)).
+
+\begin{example}[Strange limits]
+\label{convergence-nets:ex:limits}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item In an indiscrete space, every sequence converges to every point.
+  \item In an infinite cofinite space, a sequence of distinct points
+        converges to every point: a neighbourhood of $x$ misses only finitely
+        many points, hence only finitely many terms.
+  \item In a discrete space, and in $\R$ with the cocountable topology, only
+        eventually constant sequences converge
+        (\cref{topological-spaces:exr:cocountable}).
+\end{enumerate}
+\end{example}
+
+\begin{proposition}
+\label{convergence-nets:prop:hausdorff-unique}
+In a Hausdorff space a sequence has at most one limit.
+\end{proposition}
+
+\begin{proof}
+If $x\ne y$, take disjoint open $U\ni x$, $V\ni y$; a tail cannot lie in both.
+\end{proof}
+
+In any space, if $a_n\in A$ and $a_n\to x$, then $x\in\cl A$ (every
+neighbourhood of $x$ contains terms of the sequence); and if $f$ is
+continuous and $x_n\to x$, then $f(x_n)\to f(x)$ (preimages of
+neighbourhoods are neighbourhoods). The converses are what can fail.
+
+\begin{theorem}[Sequences suffice in first countable spaces]
+\label{convergence-nets:thm:first-countable}
+Let $X$ be first countable.
+\begin{enumerate}[label=(\roman*)]
+  \item $x\in\cl A$ if and only if some sequence in $A$ converges to $x$.
+  \item A map $f\colon X\to Y$ is continuous if and only if $f(x_n)\to f(x)$
+        whenever $x_n\to x$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At $x$, choose a countable neighbourhood base $N_1,N_2,\dots$ and replace
+$N_k$ by $N_1\cap\dots\cap N_k$, so that it decreases. If $x_k\in N_k$ for
+each $k$, then $x_k\to x$: a neighbourhood $N$ of $x$ contains some $N_m$,
+hence all $N_k$, $k\ge m$.
+
+(i) If $x\in\cl A$, each $N_k$ meets $A$; choose $x_k\in N_k\cap A$.
+(ii) Suppose $f$ is not continuous: some open $V\subset Y$ has a preimage
+that is not open, so there is $x\in f^{-1}(V)$ such that no neighbourhood of
+$x$ lies in $f^{-1}(V)$. Choose $x_k\in N_k\setminus f^{-1}(V)$. Then
+$x_k\to x$, but $f(x_k)\notin V$ for all $k$ while $f(x)\in V$, so
+$f(x_k)\not\to f(x)$.
+\end{proof}
+
+\begin{example}[Sequences fail]
+\label{convergence-nets:ex:fail}
+In $\R$ with the cocountable topology, $A=\R\setminus\{0\}$ is uncountable,
+hence not closed, and its closure is $\R$; but a sequence in $A$ converging
+to $0$ would be eventually equal to $0$. The identity from this space to $\R$
+with the discrete topology preserves convergent sequences (in both spaces
+they are the eventually constant ones) but is not continuous.
+\end{example}
+
+% =====================================================================
+\section{Nets}
+\label{convergence-nets:sec:nets}
+% =====================================================================
+
+\begin{definition}[Directed set, net]
+\label{convergence-nets:def:net}
+A \emph{directed set} is a non-empty set $D$ with a relation $\le$ that is
+reflexive and transitive and such that any two elements have an upper bound:
+for $\alpha,\beta\in D$ there is $\gamma$ with $\alpha\le\gamma$ and
+$\beta\le\gamma$. A \emph{net} in $X$ is a map $D\to X$, written
+$(x_\alpha)_{\alpha\in D}$. It \emph{converges} to $x$, written
+$x_\alpha\to x$, if for every neighbourhood $N$ of $x$ there is $\alpha_0$
+with $x_\alpha\in N$ for all $\alpha\ge\alpha_0$ (``eventually in $N$'').
+\end{definition}
+
+\begin{example}[Directed sets and nets]
+\label{convergence-nets:ex:nets}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item $\N$ with its order: nets indexed by $\N$ are sequences.
+  \item The neighbourhoods $\nbhd(x)$ of a point, ordered by reverse
+        inclusion ($N\le M$ when $M\subset N$): an upper bound of $N$ and $M$
+        is $N\cap M$. Choosing $x_N\in N$ for each $N$ gives a net converging to
+        $x$.
+  \item \emph{Finite subsets.} The finite subsets of a set $I$, ordered by
+        inclusion. For real $a_i$, the net of partial sums $s_F=\sum_{i\in
+        F}a_i$ defines $\sum_{i\in I}a_i=\lim_Fs_F$ when it converges. For
+        $I=\N$, it converges iff $\sum\abs{a_i}<\infty$
+        (\cref{convergence-nets:exr:unconditional}): it is unconditional
+        convergence.
+  \item \emph{Riemann sums.} Tagged partitions $P$ of $[a,b]$, ordered by
+        refinement. A function $f$ is Riemann integrable with integral $I$
+        exactly when the net of Riemann sums $S(f,P)$ converges to $I$.
+\end{enumerate}
+\end{example}
+
+\begin{theorem}[Nets characterize the topology]
+\label{convergence-nets:thm:nets}
+Let $X$ be a topological space.
+\begin{enumerate}[label=(\roman*)]
+  \item $x\in\cl A$ if and only if some net in $A$ converges to $x$.
+  \item $U$ is open if and only if every net converging to a point of $U$ is
+        eventually in $U$.
+  \item $f\colon X\to Y$ is continuous at $x$ if and only if $f(x_\alpha)\to
+        f(x)$ for every net $x_\alpha\to x$.
+  \item $X$ is Hausdorff if and only if every net has at most one limit.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) If $x\in\cl A$, every $N\in\nbhd(x)$ meets $A$; choosing $x_N\in N\cap A$
+gives a net in $A$ converging to $x$
+(\cref{convergence-nets:ex:nets}~(b)). Conversely, if $x_\alpha\to x$ with
+$x_\alpha\in A$, every neighbourhood of $x$ contains some $x_\alpha$, hence
+meets $A$.
+
+(ii) If $U$ is not open, some $x\in U$ is in $\cl{X\setminus U}$, and by (i)
+a net in $X\setminus U$ converges to $x$; it is never in $U$. The converse is
+clear.
+
+(iii) If $f$ is continuous at $x$ and $N$ is a neighbourhood of $f(x)$,
+$f^{-1}(N)$ is a neighbourhood of $x$, so the net is eventually in it.
+Conversely, if $f$ is not continuous at $x$, some neighbourhood $M$ of $f(x)$
+has $f^{-1}(M)$ not a neighbourhood of $x$; choose $x_N\in N\setminus
+f^{-1}(M)$ for $N\in\nbhd(x)$. Then $x_N\to x$ and $f(x_N)\notin M$.
+
+(iv) If $X$ is Hausdorff, the argument of
+\cref{convergence-nets:prop:hausdorff-unique} applies: if $x\ne y$ and the
+net is eventually in each of two disjoint open sets $U\ni x$ and $V\ni y$,
+then for an upper bound $\gamma$ of the two thresholds, $x_\gamma\in U\cap
+V$. Conversely, suppose $x\ne y$ have no disjoint neighbourhoods. Direct
+$D=\nbhd(x)\times\nbhd(y)$ by $(N,M)\le(N',M')$ iff $N'\subset N$ and
+$M'\subset M$, and choose $z_{(N,M)}\in N\cap M$. Then $z\to x$ and $z\to y$.
+\end{proof}
+
+\begin{definition}[Subnet, cluster point]
+\label{convergence-nets:def:subnet}
+A \emph{subnet} of a net $(x_\alpha)_{\alpha\in D}$ is a net
+$(x_{h(\beta)})_{\beta\in E}$, where $E$ is directed and $h\colon E\to D$ is
+\emph{cofinal}: for every $\alpha_0\in D$ there is $\beta_0\in E$ with
+$h(\beta)\ge\alpha_0$ for all $\beta\ge\beta_0$. A point $x$ is a
+\emph{cluster point} of the net if for every neighbourhood $N$ of $x$ and
+every $\alpha_0$ there is $\alpha\ge\alpha_0$ with $x_\alpha\in N$
+(``frequently in $N$'').
+\end{definition}
+
+A subsequence is a subnet. Subnets of a net converging to $x$ converge to
+$x$.
+
+\begin{theorem}[Cluster points are limits of subnets]
+\label{convergence-nets:thm:cluster}
+$x$ is a cluster point of a net $(x_\alpha)_{\alpha\in D}$ if and only if some
+subnet converges to $x$.
+\end{theorem}
+
+\begin{proof}
+If a subnet $x_{h(\beta)}\to x$, $N\in\nbhd(x)$ and $\alpha_0\in D$, choose
+$\beta_0$ with $h(\beta)\ge\alpha_0$ for $\beta\ge\beta_0$ and $\beta_1$
+with $x_{h(\beta)}\in N$ for $\beta\ge\beta_1$; an upper bound $\beta$ of
+$\beta_0,\beta_1$ gives $\alpha=h(\beta)\ge\alpha_0$ with $x_\alpha\in N$.
+
+Conversely, let $E=\{(\alpha,N)\in D\times\nbhd(x):x_\alpha\in N\}$, ordered
+by $(\alpha,N)\le(\alpha',N')$ iff $\alpha\le\alpha'$ and $N'\subset N$, and
+$h(\alpha,N)=\alpha$. $E$ is directed: given $(\alpha_1,N_1)$ and
+$(\alpha_2,N_2)$, take $\alpha_0\ge\alpha_1,\alpha_2$ and, $x$ being a
+cluster point, $\alpha\ge\alpha_0$ with $x_\alpha\in N_1\cap N_2$; then
+$(\alpha,N_1\cap N_2)\in E$ is an upper bound. $h$ is cofinal: for
+$\alpha_0$, the element $\beta_0=(\alpha_0',X)$ with any $\alpha_0'\ge
+\alpha_0$ works, since $(\alpha,N)\ge\beta_0$ implies $\alpha\ge\alpha_0$.
+Finally, for a neighbourhood $N$, pick $(\alpha_1,N)\in E$ (it exists since
+$x$ is a cluster point); for $(\alpha,M)\ge(\alpha_1,N)$, $x_\alpha\in M\subset
+N$. So the subnet converges to $x$.
+\end{proof}
+
+\begin{pitfall}[Subnets are not subsequences]
+A subnet of a sequence need not be a subsequence: its index set can be
+larger than $\N$, and $h$ need not be injective. This extra freedom is what
+lets \cref{ch:compactness} prove that in every compact space every net has a
+convergent subnet, while there are compact spaces with sequences that have no
+convergent subsequence.
+\end{pitfall}
+
+% =====================================================================
+\section{Filters}
+\label{convergence-nets:sec:filters}
+% =====================================================================
+
+\begin{definition}[Filter]
+\label{convergence-nets:def:filter}
+A \emph{filter} on a set $X$ is a non-empty family $\mathcal F$ of subsets
+of $X$ such that $\varnothing\notin\mathcal F$, $A\cap B\in\mathcal F$ for
+$A,B\in\mathcal F$, and $B\in\mathcal F$ whenever $B\supset A\in\mathcal F$.
+A filter \emph{converges} to $x$ if it contains every neighbourhood of $x$,
+that is, $\nbhd(x)\subset\mathcal F$. An \emph{ultrafilter} is a filter not
+contained in any larger filter.
+\end{definition}
+
+The neighbourhoods of $x$ form a filter, converging to $x$. A net
+$(x_\alpha)$ defines its \emph{tail filter}, the sets containing some tail
+$\{x_\alpha:\alpha\ge\alpha_0\}$; the net converges to $x$ iff its tail
+filter does. Conversely, a filter $\mathcal F$ defines a net indexed by
+$\{(x,F):x\in F\in\mathcal F\}$, directed by reverse inclusion of $F$, with
+value $x$; it converges to $x$ iff $\mathcal F$ does. So the two languages
+are equivalent. Filters avoid choosing points, which makes some proofs
+shorter: for example, a space is compact iff every ultrafilter converges, the
+key to a short proof of Tychonoff's theorem.
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-\'O Searc\'oid & --- \\
-L\'opez & 3.4 \\
-McCluskey \& McMaster & 3 (Convergent sequences, Nets, Filters)
-\end{tabular}
+\textbf{López.} Convergence of sequences in topological spaces is his
+Section~3.4 (Definition~3.4.1, with included and excluded point examples
+3.15--3.16, and Proposition~3.4.2 on closures). He does not treat nets or
+filters.
+
+\textbf{McCluskey \& McMaster.} Their Chapter~3: convergent sequences
+(Definition~3.16), the failures in the cocountable topology (3.17, 3.21),
+first countability and sufficiency of sequences (3.22--3.27), nets
+(Definitions~3.28--3.31 and the characterizations 3.32--3.38), and filters
+(from 3.39).
+
+\textbf{Ó Searcóid.} His Definition~6.1.3 already defines convergence by open
+sets, which is the topological definition.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item In topological spaces, limits of sequences need not be unique; they
+        are in Hausdorff spaces.
+  \item In first countable spaces (in particular metric spaces), sequences
+        detect closures and continuity. In general they do not: the
+        cocountable topology on $\R$.
+  \item Nets, indexed by directed sets, always do: closures, open sets,
+        continuity and the Hausdorff property are characterized by nets.
+  \item Cluster points of a net are the limits of its subnets.
+  \item Filters are an equivalent language; nets and filters translate into
+        each other.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Sequential closure]
+\label{convergence-nets:exr:sequential}
+In the cocountable topology on $\R$, find the closure of $(0,1)$ and the set
+of limits of sequences in $(0,1)$.
+\end{exercise}
+
+\begin{exercise}[Unconditional sums]
+\label{convergence-nets:exr:unconditional}
+Let $a_i\ge0$ for $i\in I$. Show that the net of finite partial sums
+converges if and only if $\sup_F\sum_{i\in F}a_i<\infty$, and then to that
+supremum. For a real sequence $(a_n)$, show that the net
+$(\sum_{i\in F}a_i)_F$ converges if and only if $\sum_n\abs{a_n}<\infty$.
+\end{exercise}
+
+\begin{exercise}[A subnet that is not a subsequence]
+\label{convergence-nets:exr:subnet}
+Let $E=\N\times\N$ with $(m,n)\le(m',n')$ iff $m\le m'$ and $n\le n'$, and
+$h(m,n)=m+n$. Show that $(x_{h(\beta)})_{\beta\in E}$ is a subnet of any
+sequence $(x_n)$, and that it is not a subsequence.
+\end{exercise}
+
+\begin{exercise}[Cluster points as an intersection]
+\label{convergence-nets:exr:cluster-set}
+Show that the set of cluster points of a net $(x_\alpha)$ is
+$\bigcap_{\alpha_0}\cl{\{x_\alpha:\alpha\ge\alpha_0\}}$, and so is closed.
+\end{exercise}
+
+\begin{exercise}[Nets in products of $\R$]
+\label{convergence-nets:exr:pointwise}
+Let $X$ be the set of all functions $[0,1]\to\R$, with the topology whose
+subbase is the sets $\{f:f(t)\in V\}$, $t\in[0,1]$, $V$ open in $\R$. Show that
+a net $(f_\alpha)$ converges to $f$ in $X$ iff $f_\alpha(t)\to f(t)$ for
+every $t$.
+\end{exercise}
+
+\begin{exercise}[Ultrafilters]
+\label{convergence-nets:exr:ultrafilter}
+Show that for $x\in X$, the family of all sets containing $x$ is an
+ultrafilter, and that a filter $\mathcal F$ is an ultrafilter iff for every
+$A\subset X$ either $A\in\mathcal F$ or $X\setminus A\in\mathcal F$.
+\end{exercise}
