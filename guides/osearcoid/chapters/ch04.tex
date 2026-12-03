@@ -1,0 +1,374 @@
+% Reading guide to O Searcoid, Chapter 4: Open, Closed and Dense Subsets
+\chapter{Open, Closed and Dense Subsets}
+\label{os4}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ó Searcóid & Topic & The book \\
+\midrule
+4.1.1--4.1.4 & criteria; definition &
+  Definition~\bookref{open-closed:def:open-closed},
+  Theorem~\bookref{open-closed:thm:criteria} \\
+4.1.5--4.1.13 & examples &
+  Example~\bookref{open-closed:ex:open-closed},
+  Theorem~\bookref{open-closed:thm:balls-open} \\
+4.1.14 & largest open, smallest closed &
+  Theorem~\bookref{open-closed:thm:balls-open} \\
+4.2 & dense subsets &
+  Definition~\bookref{closure-interior:def:dense},
+  Proposition~\bookref{closure-interior:prop:Qn-dense} \\
+4.3 & topologies &
+  Theorem~\bookref{open-closed:thm:topology},
+  Example~\bookref{open-closed:ex:same-topology} \\
+4.4 & subspaces &
+  Theorem~\bookref{open-closed:thm:subspace} \\
+4.5 & products &
+  Theorem~\bookref{open-closed:thm:product} \\
+4.6, 4.7.2 & completeness as universal closure & \bookch{ch:completeness} \\
+4.7.1 & Cantor's intersection theorem &
+  Theorem~\bookref{open-closed:thm:cantor-intersection} ($\R$),
+  \bookch{ch:completeness} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Ó Searcóid does differently}
+% =====================================================================
+
+\paragraph{Open and closed by the boundary.} His Definition~4.1.3 calls a
+set open if it contains none of its boundary points and closed if it
+contains all of them. The book's Definition~\bookref{open-closed:def:open-closed}
+($U=\interior U$, $F=\cl F$) is his criterion 4.1.1~(ii) and 4.1.2~(ii); the
+book's Theorem~\bookref{open-closed:thm:criteria} lists his other criteria
+and the description with balls, which he gives only in his Chapter~5.
+
+\paragraph{``Discrete metric space''.} For Ó Searcóid
+(Definition~4.3.7), a discrete metric space is one in which \emph{every
+subset is open}, whatever the metric: $\N$ with the metric of $\R$ is one
+(Example~4.3.8). In the book, ``discrete space'' means a set with the
+discrete metric ($d(x,y)=1$ for $x\ne y$), and Ó Searcóid's notion appears as
+``a space whose topology is that of the discrete metric''
+(Exercise~\bookref{open-closed:exr:discrete-topology}). Keep this in mind in
+his Q\,4.9 and Q\,4.15.
+
+\paragraph{The subspace theorem.} To show that an open set $V$ of $Z$ is
+the trace of an open set of $X$, his proof of Theorem~4.4.1 takes
+$U=\operatorname{Int}_X\bigl((X\setminus Z)\cup V\bigr)$. The book's proof
+of Theorem~\bookref{open-closed:thm:subspace} takes instead a union of balls
+of $X$ centred at the points of $V$. Both work; the union of balls is
+smaller (it can miss points of $X\setminus Z$ far from $V$).
+
+\paragraph{Completeness from closure.} His Section~4.6 asks which spaces are
+closed in \emph{every} metric space that contains them, and \emph{defines}
+a complete space as one with this property (Definition~4.6.3). The usual
+definition, with Cauchy sequences, comes in his Chapter~10, where he proves
+that the two agree. His Cantor theorem (4.7.1) is not the usual statement
+either: given a nest of sets with arbitrarily small diameters and empty
+intersection, he adds one point $z$ to the space so that $z$ lies in the
+closure of every set of the nest. The book proves the usual statement for
+$\R$ (Theorem~\bookref{open-closed:thm:cantor-intersection}) and the general
+one, with his characterization 4.7.2, in \bookch{ch:completeness}.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Nests]
+A \emph{nest} (his Appendix~B.2.3) is a collection of sets any two of which
+are comparable for inclusion. It need not be a sequence: $\{(0,r):r>0\}$ is a
+nest indexed by the positive reals. Theorem~4.7.1 and Q\,4.14 are stated for
+nests, and the book's version for decreasing sequences. The proofs are the
+same once you replace ``$n$ large'' by ``a set of the nest small enough''.
+\end{pitfall}
+
+\begin{pitfall}[Products need non-empty factors]
+If one factor is empty, so is the product, and statements about density in
+products fail: $\varnothing$ is dense in the empty product, but its
+projections are not dense in non-empty factors. Q\,4.23 assumes the spaces
+non-empty; assume it in Q\,4.24 and Q\,4.29 too.
+\end{pitfall}
+
+\begin{pitfall}[Example 4.6.1 uses set theory]
+To show that no non-empty space is open in all its superspaces, he glues a
+copy of $(0,\infty)$ to $X$ at a point $z$. If $X$ already contains positive
+reals, his footnote takes a copy of $(0,\infty)$ disjoint from $X$. This is a
+set-theoretic fact, not a point of analysis; you can safely accept it.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{osexercise}{4.1}{Empty boundary}
+Show that a subset $A$ of $X$ has empty boundary if and only if it is both
+open and closed.
+\end{osexercise}
+\solutionhead
+$A$ is open when $A\cap\bd A=\varnothing$ and closed when $\bd A\subset A$.
+Both hold exactly when $\bd A$ is contained in $A$ and disjoint from it,
+that is, when $\bd A=\varnothing$. (This is
+Theorem~\bookref{open-closed:thm:criteria}~(iv) of the book.)
+
+\ospointer{4.2 ($\dagger$)}{Show that $S$ has empty interior if and only if
+$S^c$ is dense.}{Solved by Ó Searcóid; it is
+$(\interior S)^c=\cl{S^c}$, Theorem~\bookref{closure-interior:thm:basic}~(v)
+of the book.}
+
+\begin{osexercise}{4.3}{Disjoint closed sets at distance zero}
+Find two disjoint closed subsets of $\R$ whose distance is $0$.
+\end{osexercise}
+\solutionhead
+Let $A=\N$ and $B=\{n+\frac1n:n\ge2\}$. They are disjoint, since
+$n+\frac1n$ is not an integer for $n\ge2$, and
+$\dist(A,B)\le\abs{n-(n+\frac1n)}=\frac1n$ for every $n$, so
+$\dist(A,B)=0$.
+
+Both sets are closed. Two distinct points of $A$ are at distance at least
+$1$; two distinct points of $B$ are at distance at least
+$1-\frac1{n(n+1)}\ge\frac56$ (compute the gap between consecutive points).
+Now let $C$ be either set, and suppose $\dist(x,C)=0$. There is $c\in C$
+with $\abs{x-c}<\frac14$, and every other $c'\in C$ has
+$\abs{x-c'}\ge\abs{c-c'}-\abs{x-c}>\frac56-\frac14>\frac14$. So
+$\dist(x,C)=\min\{\abs{x-c},\inf_{c'\ne c}\abs{x-c'}\}$ is $0$ only if
+$x=c\in C$. Hence $\cl C=C$.
+
+\begin{osexercise}{4.4}{The disc as a union of rectangles}
+Write the open unit disc $U$ of $\R^2$ as a union of products of two open
+intervals.
+\end{osexercise}
+\solutionhead
+For $x\in U$, let $\beta_x=(1-\norm x_2)/\sqrt2>0$ and
+$R_x=(x_1-\beta_x,x_1+\beta_x)\times(x_2-\beta_x,x_2+\beta_x)$. A point
+$y\in R_x$ has $\norm{y-x}_2<\sqrt2\,\beta_x=1-\norm x_2$, so
+$\norm y_2<1$: $R_x\subset U$. Since $x\in R_x$, $U=\bigcup_{x\in U}R_x$.
+
+Infinitely many rectangles are needed. A closed rectangle contained in the
+closed disc $D$ meets the unit circle at most at its four corners: any other
+point of the rectangle is the midpoint of a non-degenerate segment in the
+rectangle, hence in $D$, and the midpoint of two distinct points of $D$ has
+Euclidean norm less than $1$ (strict convexity of the Euclidean norm, from
+the parallelogram law). If $U$ were the union of finitely many open
+rectangles $R_1,\dots,R_k$, then $D=\cl U=\cl{R_1}\cup\dots\cup\cl{R_k}$ (the
+closure of a finite union is the union of the closures), and the circle would
+consist of at most $4k$ points.
+
+\ospointer{4.5 ($\dagger$)}{Show that the closed sets of a subspace $Z$ are
+the traces $F\cap Z$ of the closed sets $F$ of $X$.}{Solved by Ó Searcóid;
+Theorem~\bookref{open-closed:thm:subspace}~(ii) of the book.}
+
+\ospointer{4.6 ($\dagger$)}{Show that every closed set of $Z$ is closed in
+$X$ if and only if $Z$ is closed in $X$.}{Solved by Ó Searcóid; one
+direction is Theorem~\bookref{open-closed:thm:subspace}~(iii) of the book,
+and the other comes from $Z$ being closed in itself.}
+
+\ospointer{4.7 ($\dagger$)}{Show that the open sets of $Z$ are open in $X$
+and its closed sets closed in $X$ if and only if $\bd_XZ=\varnothing$.}{Solved
+by Ó Searcóid.}
+
+\begin{osexercise}{4.8}{Rationals in the unit interval}
+Show that $\{x\in\Q:0\le x\le1\}$ is closed in $\Q$.
+\end{osexercise}
+\solutionhead
+It is $[0,1]\cap\Q$, the trace on $\Q$ of a closed set of $\R$, so it is
+closed in $\Q$ (Theorem~\bookref{open-closed:thm:subspace}~(ii)).
+
+\begin{osexercise}{4.9}{Points of a discrete metric space}
+Show that every point of a discrete metric space (in his sense: every
+subset is open) is isolated.
+\end{osexercise}
+\solutionhead
+Let $x\in X$. The set $\{x\}$ is open, so $x\notin\bd\{x\}$; since
+$\dist(x,\{x\})=0$, this means $\dist(x,X\setminus\{x\})>0$, that is, $x$ is
+isolated in $X$.
+
+\ospointer{4.10 ($\dagger$)}{Find a subspace of $\R$ whose open sets are all
+open in $\R$ but whose closed sets are not all closed in $\R$.}{Solved by Ó
+Searcóid ($(0,\infty)$); compare
+Theorem~\bookref{open-closed:thm:subspace}~(iii) of the book.}
+
+\begin{osexercise}{4.11}{A bounded metric with the same topology}
+Show that $e=d/(1+d)$ determines the same topology as $d$.
+\end{osexercise}
+\solutionhead
+For $0<r<1$, $e(x,y)<r$ means $d<r(1+d)$, that is, $d(x,y)<\frac r{1-r}$;
+so $B_e(x;r)=B_d(x;\frac r{1-r})$. In the other direction, for $\rho>0$,
+$B_d(x;\rho)=B_e(x;\frac\rho{1+\rho})$, by the same computation with
+$r=\frac\rho{1+\rho}$. Every $e$-ball of radius $r\ge1$ is all of $X$
+(since $e<1$), which contains every $d$-ball. So each ball of either metric
+contains a ball of the other with the same centre, and by
+Proposition~\bookref{open-closed:prop:same-topology} of the book the two
+topologies agree. (This is Example~\bookref{open-closed:ex:same-topology}~(b)
+there.)
+
+\ospointer{4.12 ($\dagger$)}{Show that his stretching metric of Example
+4.5.4 on $\R$ is a metric with the same topology as the Euclidean
+one.}{Solved by Ó Searcóid: it is $\abs{f(a)-f(b)}$ for the bijection $f$
+that doubles the positive numbers.}
+
+\ospointer{4.13 ($\dagger$)}{For $S\subset Z\subset X$, show that $S$ gets
+the same topology as a subspace of $Z$ and as a subspace of
+$X$.}{Solved by Ó Searcóid.}
+
+\ospointer{4.14 ($\dagger$)}{A nest of non-empty sets with arbitrarily
+small diameters has at most one point in its intersection.}{Solved by Ó
+Searcóid; Exercise~\bookref{open-closed:exr:shrinking} of the book.}
+
+\ospointer{4.15 ($\dagger$)}{Find a countable metric space that is not
+discrete in his sense.}{Solved by Ó Searcóid ($\Q$). Another answer is
+Exercise~\bookref{open-closed:exr:discrete-topology} of the book.}
+
+\begin{osexercise}{4.16}{Perfect sets}
+A set $A$ is \emph{perfect} if $A=\operatorname{acc}(A)$. Show that the
+perfect sets are the closed sets without isolated points.
+\end{osexercise}
+\solutionhead
+By Theorem~\bookref{distance:thm:iso-acc}~(iii), $A$ is the disjoint union
+of $\operatorname{iso}(A)$ and $A\cap\operatorname{acc}(A)$, and by
+Theorem~\bookref{closure-interior:thm:basic}~(vi),
+$\cl A=A\cup\operatorname{acc}(A)$.
+
+If $A=\operatorname{acc}(A)$, then $\cl A=A$, so $A$ is closed, and
+$A\cap\operatorname{acc}(A)=A$, so $\operatorname{iso}(A)=\varnothing$.
+Conversely, if $A$ is closed then $\operatorname{acc}(A)\subset\cl A=A$, and
+if it has no isolated point then $A=A\cap\operatorname{acc}(A)\subset
+\operatorname{acc}(A)$. So $A=\operatorname{acc}(A)$.
+
+\begin{osexercise}{4.17}{Closed sets split}
+Show that a closed set $A$ is the disjoint union of
+$\operatorname{iso}(A)$ and $\operatorname{acc}(A)$.
+\end{osexercise}
+\solutionhead
+Since $A$ is closed, $\operatorname{acc}(A)\subset A$, so
+$A\cap\operatorname{acc}(A)=\operatorname{acc}(A)$, and
+Theorem~\bookref{distance:thm:iso-acc}~(iii) gives the disjoint union
+$A=\operatorname{iso}(A)\cup\operatorname{acc}(A)$.
+
+\begin{osexercise}{4.18}{The intersection of all dense sets}
+Show that the intersection of all the dense subsets of $X$ is
+$\operatorname{iso}(X)$.
+\end{osexercise}
+\solutionhead
+($X$ itself is dense, so the intersection is over a non-empty collection.)
+Let $x$ be isolated in $X$ and $r=\dist(x,X\setminus\{x\})>0$. Then
+$\ball xr=\{x\}$, so $\{x\}$ is a non-empty open set, and every dense set
+meets it (his Theorem~4.2.1~(iii)): $x$ lies in every dense set.
+
+Let $x$ be not isolated. Then $S=X\setminus\{x\}$ is dense: points $y\ne x$
+lie in $S$, and $\dist(x,S)=0$ because $x$ is not isolated. Since $x\notin
+S$, $x$ is not in the intersection.
+
+\ospointer{4.19 ($\dagger$)}{A set is \emph{nowhere dense} if its closure
+has empty interior. Show that nowhere dense sets have dense complements, and
+that closed dense sets have nowhere dense complements.}{Solved by Ó
+Searcóid. Nowhere dense sets return with Baire's theorem in
+\bookch{ch:fixed-points-baire}.}
+
+\begin{osexercise}{4.20}{$\N$ is nowhere dense}
+Show that $\N$ is nowhere dense in $\R$.
+\end{osexercise}
+\solutionhead
+$\N$ is closed (any two of its points are at distance at least $1$; argue as
+in Q\,4.3), so its closure is $\N$. An interior point $n$ would have an
+interval $(n-r,n+r)\subset\N$, which is impossible since the interval
+contains non-integers. So $\interior{(\cl\N)}=\varnothing$.
+
+\begin{osexercise}{4.21}{The irrationals are not nowhere dense}
+Show that $\R\setminus\Q$, the complement of the dense set $\Q$, is not
+nowhere dense.
+\end{osexercise}
+\solutionhead
+$\R\setminus\Q$ is dense in $\R$ (every interval contains irrationals, for
+instance $q+\frac{\sqrt2}n$ with $q$ rational in the interval and $n$
+large). So its closure is $\R$, whose interior is $\R\ne\varnothing$. The
+second part of Q\,4.19 does not apply, because $\Q$ is not closed.
+
+\ospointer{4.22 ($\dagger$)}{No non-empty space has a dense nowhere dense
+subset.}{Solved by Ó Searcóid: the closure would be $X$, with interior $X$.}
+
+\ospointer{4.23 ($\dagger$)}{A product of subsets of non-empty spaces is
+dense if and only if each factor is.}{Solved by Ó Searcóid. One direction
+is Exercise~\bookref{closure-interior:exr:product-dense} of the book; the
+other follows from Q\,4.24.}
+
+\begin{osexercise}{4.24}{Projections of dense sets}
+In a finite product $P=X_1\times\dots\times X_n$ of non-empty spaces with a
+product metric, show that the projections of a dense set $S$ are dense, and
+that the converse fails.
+\end{osexercise}
+\solutionhead
+All product metrics have the same open sets, so we may use $\mu_\infty$,
+whose open balls are products of balls with a common radius
+(Theorem~\bookref{open-closed:thm:product}). Let $a\in X_i$ and $\eps>0$.
+Choose any $x\in P$ with $x_i=a$ (the factors are non-empty). The ball
+$B_{\mu_\infty}(x;\eps)$ is a non-empty open set, so it contains some
+$s\in S$, and then $\tau_i(a,s_i)\le\mu_\infty(x,s)<\eps$. So
+$\dist(a,\pi_i(S))=0$.
+
+The converse fails: the diagonal $S=\{(t,t):t\in\R\}$ of $\R^2$ has both
+projections equal to $\R$, but it is not dense, since
+$\mu_\infty\bigl((0,1),(t,t)\bigr)=\max\{\abs t,\abs{1-t}\}\ge\frac12$ for
+every $t$.
+
+\ospointer{4.25 ($\dagger$)}{Can a dense subset of a product contain no
+product of dense sets?}{Solved by Ó Searcóid: yes.}
+
+\ospointer{4.26 ($\dagger$)}{A space is \emph{separable} if it has a
+countable dense subset. Show that $\Q^n$ is dense in $\R^n$ and that $\R^n$
+is separable.}{Solved by Ó Searcóid;
+Proposition~\bookref{closure-interior:prop:Qn-dense} of the book.
+Separability is studied in \bookch{ch:bases-neighbourhoods}.}
+
+\ospointer{4.27 ($\dagger$)}{A countable union of separable subspaces is
+separable.}{Solved by Ó Searcóid.}
+
+\begin{osexercise}{4.28}{A non-separable space}
+Let $X$ be the set of sequences with terms in $[-1,1]$, with the metric
+$d(a,b)=\sup_n\abs{a_n-b_n}$. Show that $X$ is not separable.
+\end{osexercise}
+\solutionhead
+Let $E\subset X$ be the set of sequences with terms in $\{-1,1\}$. Two
+different elements of $E$ differ by $2$ in some term, so they are at
+distance $2$. Hence the balls $B(e;1)$, $e\in E$, are pairwise disjoint: a
+point $x$ in $B(e;1)\cap B(e';1)$ would give $d(e,e')<2$.
+
+Let $D$ be dense in $X$. Each ball $B(e;1)$ is a non-empty open set, so it
+contains a point of $D$; choosing one for each $e$ gives a map $E\to D$,
+which is one-to-one because the balls are disjoint. But $E$ is uncountable:
+it is in bijection with the set of subsets of $\N$ (send $e$ to
+$\{n:e_n=1\}$), which is uncountable by Cantor's diagonal argument. So $D$
+is uncountable, and $X$ is not separable.
+
+\begin{osexercise}{4.29}{Separable products}
+Show that a finite product of non-empty spaces, with a product metric, is
+separable if and only if each factor is.
+\end{osexercise}
+\solutionhead
+If $D_i$ is a countable dense subset of $X_i$ for each $i$, then
+$D_1\times\dots\times D_n$ is countable (a finite product of countable sets)
+and dense (Exercise~\bookref{closure-interior:exr:product-dense} of the book,
+or Q\,4.23). Conversely, if $D$ is a countable dense subset of the product,
+each projection $\pi_i(D)$ is countable and, by Q\,4.24, dense in $X_i$.
+
+\begin{osexercise}{4.30}{Subspaces of separable spaces}
+Show that every subspace of a separable space is separable.
+\end{osexercise}
+\solutionhead
+Let $\{d_1,d_2,\dots\}$ be dense in $X$ and $Z\subset X$ (if $Z$ is empty
+there is nothing to prove). For each pair $(n,k)$ of positive integers such
+that $\ball{d_n}{\frac1k}$ meets $Z$, choose a point $z_{n,k}$ in
+$\ball{d_n}{\frac1k}\cap Z$. The set $C$ of these points is countable.
+
+It is dense in $Z$. Let $z\in Z$ and $\eps>0$; choose $k$ with $\frac2k<\eps$
+and then $n$ with $d(z,d_n)<\frac1k$. The ball $\ball{d_n}{\frac1k}$ meets
+$Z$ (it contains $z$), so $z_{n,k}$ exists, and
+$d(z,z_{n,k})\le d(z,d_n)+d(d_n,z_{n,k})<\frac2k<\eps$.
+
+The centres $d_n$ themselves need not lie in $Z$, which is why the points
+$z_{n,k}$ are needed: $\Q$ is dense in $\R$, but it does not meet the
+subspace $\R\setminus\Q$.

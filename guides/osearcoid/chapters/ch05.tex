@@ -1,0 +1,292 @@
+% Reading guide to O Searcoid, Chapter 5: Balls
+\chapter{Balls}
+\label{os5}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ó Searcóid & Topic & The book \\
+\midrule
+5.1.1--5.1.6 & balls and examples &
+  Definition~\bookref{open-closed:def:balls},
+  Example~\bookref{open-closed:ex:balls} \\
+5.1.7, 5.1.9 & balls are open, closed &
+  Theorem~\bookref{open-closed:thm:balls-open} \\
+5.1.10 & diameters, nested balls &
+  Theorem~\bookref{open-closed:thm:normed-balls}~(ii) (normed case) \\
+5.2.1 & closure, boundary, interior with balls &
+  Proposition~\bookref{open-closed:prop:balls-cl-int} \\
+5.2.2 & open sets are unions of balls &
+  Proposition~\bookref{open-closed:prop:union-balls} \\
+5.3.1 & balls of a subspace &
+  proof of Theorem~\bookref{open-closed:thm:subspace} \\
+5.3.2 & same topology, different balls &
+  Example~\bookref{open-closed:ex:same-topology} \\
+5.3.4 & balls of $\mu_\infty$ &
+  proof of Theorem~\bookref{open-closed:thm:product} \\
+5.4 & balls in normed spaces &
+  Theorem~\bookref{open-closed:thm:normed-balls} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Ó Searcóid does differently}
+% =====================================================================
+
+\paragraph{Notation.} He writes $\flat[a;r)$ for the open ball and
+$\flat[a;r]$ for the closed ball, with a subscript for the space when
+needed. The book writes $\ball ar$ and $\cball ar$.
+
+\paragraph{Balls after open sets.} He defines open sets by their boundary
+in his Chapter~4 and only then introduces balls; his Theorem~5.2.2 shows that
+the open sets are the unions of balls. The book introduces balls at the start
+of \bookch{ch:open-closed} and uses them in most proofs. McCluskey and
+McMaster go the other way: they \emph{define} open sets as unions of balls.
+
+\paragraph{What he proves about the boundary of a ball.} His
+Theorem~5.1.7 proves, in every metric space, that the boundaries of both
+balls lie in the sphere $\{x:d(x,a)=r\}$, and his Question~5.1.8 shows that
+the inclusion can be strict. The book proves equality for normed spaces
+(Theorem~\bookref{open-closed:thm:normed-balls}~(i)): there the closure of
+the open ball is the closed ball, its interior is the open ball, and both
+boundaries are the sphere. Ó Searcóid's Section~5.4 does not state this; it
+proves that balls in a normed space are translates and dilates of the unit
+ball and are convex.
+
+\paragraph{Which sets are unit balls.} His Question~5.4.7 lists properties
+that the open unit ball of a norm must have (convex, symmetric under
+$x\mapsto-x$, meets every line through $0$ in a bounded open segment around
+$0$) and states that they suffice. The norm is then recovered as
+$\norm x=\inf\{t>0:x\in tU\}$, the \emph{Minkowski functional} of $U$. This
+returns in the companion book on functional analysis.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Example 5.1.5: a misprint]
+For his metric of Example~1.1.15 on $\R^2$, the distance from the origin to
+a point $x\ne0$ is $1+\norm x_2$. So the ball of radius $2$ about the origin
+is $\{0\}\cup\{x\ne0:1+\norm x_2<2\}$, the Euclidean disc of radius $1$: the
+inequality displayed in the text should read $x_1^2+x_2^2<1$, not $<4$. The
+point of the example (some balls are Euclidean discs, others single points or
+punctured discs) is unaffected.
+\end{pitfall}
+
+\begin{pitfall}[Example 5.1.6: the open ball is not ``strictly less at every
+point'']
+He describes the open ball of radius $r$ about $f$, for the supremum metric
+on functions $[0,1]\to[0,1]$, as the functions $g$ with
+$\abs{f(x)-g(x)}<r$ for every $x$. This set is too large. Take $f=0$,
+$r=\frac18$, and $g(x)=\frac{1-x}8$ for $0<x\le1$, $g(0)=0$. Then
+$\abs{g(x)}<\frac18$ for every $x$, but $\sup_x\abs{g(x)}=\frac18$, so
+$g$ is not in the open ball. The correct condition is
+$\sup_x\abs{f(x)-g(x)}<r$. For \emph{continuous} functions on $[0,1]$ the two
+conditions agree, because the supremum of the continuous function
+$\abs{f-g}$ is attained (\bookch{ch:metric-compactness}); his functions are
+arbitrary. The closed ball, by contrast, is exactly the set of $g$ with
+$\abs{f(x)-g(x)}\le r$ for every $x$; the grey band of his figure pictures
+the closed ball. The book makes the same point in
+Example~\bookref{open-closed:ex:balls}~(d).
+\end{pitfall}
+
+\begin{pitfall}[A ball does not know its centre or radius]
+In a discrete space, every $\ball xr$ with $r\le1$ is $\{x\}$, and every ball
+with $r>1$ is the whole space (his Question~5.1.11). In $[0,1]\cup[7,9]$,
+the ball of radius $7$ about $8$ is $[7,9]$, of diameter $2$
+(Question~5.1.8). ``The radius of a ball'' means the radius used to write
+it down, not a property of the set.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{osexercise}{5.1}{A closed set defined by an inequality}
+Show that $S=\{a\in\R^3:a_1+a_3^2\sin(a_1+a_2)\ge a_3\}$ is closed in
+Euclidean $\R^3$.
+\end{osexercise}
+\solutionhead
+Let $f(a)=a_1+a_3^2\sin(a_1+a_2)-a_3$, so that $S=\{f\ge0\}$. We show that
+the complement is open, using the metric $\mu_\infty$, which has the same open
+sets as the Euclidean metric (Theorem~\bookref{open-closed:thm:product}).
+Let $f(a)=-\delta<0$, and let $b$ satisfy $\abs{b_i-a_i}<s$ for each $i$, with
+$0<s\le1$. Using $\abs{\sin u-\sin v}\le\abs{u-v}$, $\abs{\sin}\le1$ and
+$\abs{b_3}\le\abs{a_3}+1$,
+\begin{align*}
+  \abs{f(b)-f(a)}
+  &\le\abs{b_1-a_1}+\abs{b_3^2-a_3^2}
+     +a_3^2\abs{\sin(b_1+b_2)-\sin(a_1+a_2)}+\abs{b_3-a_3}\\
+  &<s+s(2\abs{a_3}+1)+2a_3^2s+s=s\,(2a_3^2+2\abs{a_3}+3).
+\end{align*}
+Choose $s\le1$ with $s(2a_3^2+2\abs{a_3}+3)\le\delta$. Then
+$f(b)<f(a)+\delta=0$: the $\mu_\infty$-ball of radius $s$ about $a$ lies in
+the complement of $S$. (Once continuity is available, this is just ``$S$ is
+the preimage of the closed set $[0,\infty)$ under the continuous map $f$'';
+see \bookch{ch:continuity}.)
+
+\ospointer{5.2 ($\dagger$)}{Inside an open set $U\ni u$, find a closed ball
+about $u$ of radius less than any given $r$.}{Solved by Ó Searcóid.}
+
+\begin{osexercise}{5.3}{Balls from smaller and larger balls}
+Show that the open ball of radius $r$ about $a$ is the union of the open
+balls about $a$ with radii $s\in(0,r)$, of the closed balls with radii
+$s\in(0,r)$, and of the open balls with radii $s\in(0,r]$; and that the
+closed ball is the intersection of the open balls with radii $s>r$, of the
+closed balls with radii $s\ge r$, and of the closed balls with radii $s>r$.
+\end{osexercise}
+\solutionhead
+Write $t=d(a,x)$.
+
+\emph{Unions.} If $t<r$, let $s=\frac{t+r}2$; then $t<s<r$, so $x$ lies in
+the open and the closed ball of radius $s$. Conversely, each of the balls in
+the three unions is contained in $\ball ar$: open or closed balls of radius
+$s<r$ because $t\le s<r$, and the open ball of radius $s\le r$ because
+$t<s\le r$. So the three unions equal $\ball ar$.
+
+\emph{Intersections.} If $t\le r$, then $t<s$ for every $s>r$ and $t\le s$
+for every $s\ge r$, so $x$ lies in all the balls considered. Conversely, if
+$x$ lies in every $\ball as$ with $s>r$, or every $\cball as$ with $s>r$,
+then $t\le s$ for every $s>r$, so $t\le r$. The intersection over $s\ge r$
+contains $\cball ar$ and is contained in it (take $s=r$).
+
+\ospointer{5.4 ($\dagger$)}{A point $z$ is isolated in $X$ if and only if
+some open ball about $z$ is $\{z\}$.}{Solved by Ó Searcóid.}
+
+\begin{osexercise}{5.5}{Open balls and closed balls}
+Show that every open ball lies in a closed ball, and every closed ball in an
+open ball.
+\end{osexercise}
+\solutionhead
+$\ball ar\subset\cball ar$, and $\cball ar\subset\ball a{r+1}$ (indeed
+$\subset\ball as$ for every $s>r$), since $d(a,x)\le r<s$.
+
+\begin{osexercise}{5.6}{The open square}
+Show that the square $(-1,1)^2$ is open in Euclidean $\R^2$.
+\end{osexercise}
+\solutionhead
+Let $x\in(-1,1)^2$ and $s=\min\{1-\abs{x_1},1-\abs{x_2}\}>0$. If
+$\norm{y-x}_2<s$, then $\abs{y_i-x_i}\le\norm{y-x}_2<s\le1-\abs{x_i}$, so
+$\abs{y_i}<1$ for $i=1,2$. The Euclidean ball of radius $s$ about $x$ lies in
+the square. (Alternatively: the square is the open unit ball of
+$\norm\cdot_\infty$, and all the $d_p$ have the same open sets.)
+
+\begin{osexercise}{5.7}{The real axis in the plane}
+Show that the open subsets of the subspace $\R\times\{0\}$ of $\R^2$ are the
+sets $U\times\{0\}$ with $U$ open in $\R$, and that none of them except
+$\varnothing$ is open in $\R^2$.
+\end{osexercise}
+\solutionhead
+The map $t\mapsto(t,0)$ is an isometry of $\R$ onto $Z=\R\times\{0\}$, since
+$\norm{(s,0)-(t,0)}_2=\abs{s-t}$. It sends the ball $(c-r,c+r)$ of $\R$ to
+the ball $(c-r,c+r)\times\{0\}$ of $Z$, and every ball of $Z$ is obtained in
+this way. Open sets are the unions of balls (his 5.2.2), so the open sets of
+$Z$ are the images $U\times\{0\}$ of the open sets $U$ of $\R$.
+
+If $(t,0)\in U\times\{0\}$, then the points $(t,s)$, $s\ne0$, are not in
+$U\times\{0\}$ and are at distance $\abs s$ from $(t,0)$; so no ball of
+$\R^2$ about $(t,0)$ is contained in $U\times\{0\}$, and this set is not
+open in $\R^2$ unless it is empty.
+
+\begin{osexercise}{5.8}{The disc for the maximum metric}
+Show that the Euclidean open unit disc is open in $\R^2$ with the metric
+$d_\infty$.
+\end{osexercise}
+\solutionhead
+Let $\norm x_2<1$ and $s=(1-\norm x_2)/\sqrt2$. If $d_\infty(x,y)<s$, then
+\[
+  \norm{y-x}_2\le\sqrt2\,\norm{y-x}_\infty<1-\norm x_2,
+\]
+so $\norm y_2<1$.
+The $d_\infty$-ball of radius $s$ about $x$ lies in the disc.
+
+\ospointer{5.9 ($\dagger$)}{Disjoint closed sets $E$, $F$ lie in disjoint
+open sets; must $\dist(E,F)>0$?}{Solved by Ó Searcóid (no: Q\,4.3). This is
+the \emph{normality} of metric spaces, \bookch{ch:separation}.}
+
+\ospointer{5.10 ($\dagger$)}{Show that
+$e(x,y)=\max\bigl\{\abs{x_1-y_1},\sqrt{(x_2-y_2)^2+(x_3-y_3)^2}\bigr\}$ is a
+metric on $\R^3$ and describe its unit ball.}{Solved by Ó Searcóid: an open
+cylinder. It is the product metric $\mu_\infty$ on $\R\times\R^2$.}
+
+\begin{osexercise}{5.11}{Ultrametric balls}
+In an ultrametric space, show that every point of an open ball is a centre
+of it.
+\end{osexercise}
+\solutionhead
+Let $y\in\ball xr$. For $z\in\ball yr$,
+$d(x,z)\le\max\{d(x,y),d(y,z)\}<r$, so $\ball yr\subset\ball xr$; since
+$x\in\ball yr$, the same argument gives the reverse inclusion. More on this in
+Exercise~\bookref{open-closed:exr:ultrametric-balls} of the book.
+
+\begin{osexercise}{5.12}{The stretching metric has the same balls}
+Show that the metric of his Q\,1.15 on $\R$ has exactly the same open balls
+as the Euclidean metric.
+\end{osexercise}
+\solutionhead
+By the solution of Q\,1.15, this metric is $d(a,b)=\abs{f(a)-f(b)}$, where
+$f(x)=x$ for $x<0$ and $f(x)=x^2$ for $x\ge0$. The map $f$ is a strictly
+increasing bijection of $\R$ onto $\R$. For such a map, the preimage of an
+open interval $(\alpha,\beta)$ is the open interval
+$(f^{-1}(\alpha),f^{-1}(\beta))$.
+
+The Euclidean open balls are the bounded open intervals $(u,v)$, $u<v$
+(his 5.1.2). The $d$-ball of radius $r$ about $c$ is
+$f^{-1}\bigl((f(c)-r,f(c)+r)\bigr)$, a bounded open interval. Conversely,
+given $u<v$, let $c=f^{-1}\bigl(\frac{f(u)+f(v)}2\bigr)$ and
+$r=\frac{f(v)-f(u)}2>0$. The $d$-ball of radius $r$ about $c$ is
+$f^{-1}\bigl((f(u),f(v))\bigr)=(u,v)$. So the two metrics have the same
+balls, though not with the same centres and radii.
+
+\ospointer{5.13 ($\dagger$)}{$S$ is dense if and only if it meets every open
+ball.}{Solved by Ó Searcóid;
+Proposition~\bookref{open-closed:prop:balls-cl-int}~(i) of the book.}
+
+\ospointer{5.14 ($\dagger$)}{Every open set of a finite product is a union of
+products of balls with a common radius.}{Solved by Ó Searcóid;
+Theorem~\bookref{open-closed:thm:product} of the book.}
+
+\begin{osexercise}{5.15}{Unit balls in $\R^3$}
+Describe the open unit balls of $\R^3$ for $\norm\cdot_1$, $\norm\cdot_2$ and
+$\norm\cdot_\infty$.
+\end{osexercise}
+\solutionhead
+For $\norm\cdot_\infty$: $\max_i\abs{x_i}<1$, the open cube $(-1,1)^3$. For
+$\norm\cdot_2$: the round open ball. For $\norm\cdot_1$:
+$\abs{x_1}+\abs{x_2}+\abs{x_3}<1$. In the octant where all $x_i\ge0$ this is
+the tetrahedron below the plane $x_1+x_2+x_3=1$; the eight octants give the
+open regular octahedron with vertices $\pm e_1,\pm e_2,\pm e_3$. The three
+are nested, octahedron inside ball inside cube, by
+Proposition~\bookref{metric-spaces:prop:norm-comparison}.
+
+\ospointer{5.16 ($\dagger$)}{In a normed space, $\bd(-S)=-\bd S$,
+$\interior{(-S)}=-\interior S$ and $\cl{-S}=-\cl S$.}{Solved by Ó Searcóid:
+$x\mapsto-x$ is an isometry.}
+
+\begin{osexercise}{5.17}{Convex sets}
+Let $C$ be convex in a normed space. Show that $\interior C$ and $\cl C$ are
+convex, and that $\bd C$ need not be.
+\end{osexercise}
+\solutionhead
+Let $0\le t\le1$.
+
+\emph{Closure.} Let $x,y\in\cl C$, $z=tx+(1-t)y$ and $\eps>0$. Choose
+$x',y'\in C$ with $\norm{x-x'}<\eps$ and $\norm{y-y'}<\eps$. Then
+$z'=tx'+(1-t)y'\in C$ and
+$\norm{z-z'}\le t\norm{x-x'}+(1-t)\norm{y-y'}<\eps$. So $\dist(z,C)=0$ and
+$z\in\cl C$.
+
+\emph{Interior.} Let $x,y\in\interior C$; there is $r>0$ with
+$\ball xr\subset C$ and $\ball yr\subset C$. For $z=tx+(1-t)y$ and
+$\norm w<r$, the point $z+w=t(x+w)+(1-t)(y+w)$ is a convex combination of
+points of $C$, so it lies in $C$. Hence $\ball zr\subset C$ and
+$z\in\interior C$.
+
+\emph{Boundary.} The closed unit disc of $\R^2$ is convex, and its boundary
+is the unit circle (Theorem~\bookref{open-closed:thm:normed-balls}), which
+contains $(1,0)$ and $(-1,0)$ but not their midpoint $0$.

@@ -1,2 +1,163 @@
-% Solutions to the exercises of Chapter 4: Open and Closed Sets
-% (none yet: the chapter is not written)
+% Solutions to the exercises of Chapter 4 (Open and Closed Sets)
+\solchapter{ch:open-closed}{Open and Closed Sets}
+
+% ---------------------------------------------------------------------
+\solution{open-closed:exr:classify}
+\emph{$K=\{\frac1n:n\in\N\}\cup\{0\}$ in $\R$: closed, not open.} Let
+$x\notin K$. If $x<0$ or $x>1$, then $\dist(x,K)\ge\dist(x,[0,1])>0$.
+Otherwise $\frac1{n+1}<x<\frac1n$ for some $n$, and the points of $K$ closest
+to $x$ on either side are $\frac1{n+1}$ and $\frac1n$; so
+$\dist(x,K)=\min\{x-\frac1{n+1},\frac1n-x\}>0$. Hence $K^c$ is open and $K$
+is closed (Theorem~\ref*{book-open-closed:thm:criteria}). It is not open:
+$1\in K$, and the points $1+t$, $0<t<1$, are not in $K$.
+
+\emph{$H=\{(x,y):xy>1\}$ in $\R^2$: open, not closed.} Let $(a,b)\in H$ and
+$\delta=ab-1>0$. Choose $0<s\le1$ with $s(\abs a+\abs b+1)<\delta$. If
+$\abs{x-a}<s$ and $\abs{y-b}<s$, then $\abs y<\abs b+1$ and
+\[
+  \abs{xy-ab}=\abs{(x-a)y+a(y-b)}\le s(\abs b+1)+\abs a\,s<\delta,
+\]
+so $xy>ab-\delta=1$. The $d_\infty$-ball of radius $s$ about $(a,b)$ lies in
+$H$, so $H$ is open (Theorem~\ref*{book-open-closed:thm:product}: all the
+$d_p$ have the same open sets). It is not closed: $(1,1)\notin H$, but the
+points $(1+t,1+t)$, $t>0$, lie in $H$ at $d_\infty$-distance $t$, so
+$(1,1)\in\cl H$.
+
+\emph{The parabola $P$: closed, not open.} Let $(a,b)\notin P$, so
+$\delta=\abs{b-a^2}>0$, and choose $0<s\le1$ with $s(2\abs a+2)\le\delta$.
+Suppose some $(x,x^2)\in P$ had $\abs{x-a}<s$ and $\abs{x^2-b}<s$. Then
+$\abs{x+a}\le2\abs a+1$, so
+\[
+  \delta=\abs{b-a^2}\le\abs{b-x^2}+\abs{x-a}\,\abs{x+a}
+  <s+s(2\abs a+1)=s(2\abs a+2)\le\delta,
+\]
+which is absurd. So a ball about $(a,b)$ misses $P$: $P^c$ is open. $P$ is
+not open: $(0,0)\in P$, and $(0,t)\notin P$ for $t\ne0$.
+
+\emph{$[0,1)$ in $Z=[0,1)\cup[2,3]$: both.} It equals $(-1,1)\cap Z$, open
+in $Z$, and $[0,1]\cap Z$, closed in $Z$, because $1\notin Z$
+(Theorem~\ref*{book-open-closed:thm:subspace}).
+
+% ---------------------------------------------------------------------
+\solution{open-closed:exr:open-R}
+Fix $x\in U$ and $\eps>0$ with $(x-\eps,x+\eps)\subset U$. Let
+$A=\{a<x:(a,x]\subset U\}$ and $B=\{b>x:[x,b)\subset U\}$; they contain
+$x-\eps$ and $x+\eps$, so $a_x=\inf A<x<b_x=\sup B$. If $a\in A$ and
+$a<a'<x$, then $a'\in A$.
+
+(a) Let $a_x<y\le x$. By the approximation property
+(Lemma~\ref*{book-distance:lem:inf}) there is $a\in A$ with $a<y$, so
+$y\in(a,x]\subset U$. In the same way every $y$ with $x\le y<b_x$ lies in
+$U$; so $I_x\subset U$. Suppose $a_x$ is finite and lies in $U$. Since $U$
+is open, $(a_x-\eta,a_x+\eta)\subset U$ for some $\eta>0$, and with what we
+have just shown, $(a_x-\eta,x]\subset U$. Then $a_x-\eta\in A$, contradicting
+$a_x=\inf A$. So $a_x\notin U$; likewise $b_x\notin U$ when finite.
+
+(b) We first show: \emph{if $J$ is an interval with $z\in J\subset U$, then
+$J\subset I_z$.} Let $y\in J$ with $y<z$. Then $(y,z]\subset J\subset U$, so
+$y\in A_z$ (the set $A$ built from $z$) and $y\ge a_z$; as $y\in U$ and
+$a_z\notin U$ (when finite), $y>a_z$. Points $y>z$ of $J$ are treated in the
+same way, so $J\subset(a_z,b_z)=I_z$.
+
+Now suppose $z\in I_x\cap I_y$. Applying the claim to $J=I_x$ gives
+$I_x\subset I_z$, so $x\in I_z$; applying it to $J=I_z$ and the point $x$
+gives $I_z\subset I_x$. So $I_x=I_z$, and likewise $I_y=I_z$.
+
+(c) Each $x\in U$ lies in $I_x\subset U$, so $U=\bigcup_{x\in U}I_x$, and by
+(b) two of these intervals are equal or disjoint. Each of them is a
+non-empty open interval, so it contains a rational number; choosing one
+rational in each interval defines a map from the set of intervals to $\Q$,
+injective because the intervals are disjoint. So there are countably many
+of them.
+
+% ---------------------------------------------------------------------
+\solution{open-closed:exr:ultrametric-balls}
+Let $y\in\ball xr$. For $z\in\ball yr$,
+$d(x,z)\le\max\{d(x,y),d(y,z)\}<r$, so $\ball yr\subset\ball xr$. Since
+$d(y,x)<r$, the point $x$ lies in $\ball yr$, and the same argument gives
+$\ball xr\subset\ball yr$.
+
+Let $\ball xr$ and $\ball ys$ meet at $z$, with $r\le s$. Then
+$\ball xr=\ball zr\subset\ball zs=\ball ys$.
+
+Finally let $w\notin\ball xr$. If $\ball wr$ met $\ball xr$ at some $z$, both
+balls would equal $\ball zr$, and $w$ would lie in $\ball xr$. So
+$\ball wr$ lies in the complement of $\ball xr$, which is therefore open:
+the open ball is closed.
+
+% ---------------------------------------------------------------------
+\solution{open-closed:exr:discrete-topology}
+For $n\in\N$, the ball of radius $\frac12$ about $n$ in the subspace $\N$ is
+$(n-\frac12,n+\frac12)\cap\N=\{n\}$, so every singleton is open in $\N$, and
+every subset of $\N$, a union of singletons, is open
+(Theorem~\ref*{book-open-closed:thm:topology}). For the discrete metric every
+set is open too, so the two topologies coincide.
+
+In $K=\{0\}\cup\{\frac1n:n\in\N\}$, the set $\{0\}$ is not open: every ball
+about $0$ in $K$ contains the points $\frac1n$ with $n>\frac1r$.
+
+% ---------------------------------------------------------------------
+\solution{open-closed:exr:shrinking}
+If $a$ and $b$ lie in every $F_n$, then $d(a,b)\le\diam F_n$ for every $n$,
+so $d(a,b)=0$ and $a=b$.
+
+In the subspace $Z=(0,1)$, the sets $F_n=(0,\frac1n]$ are non-empty, nested,
+closed in $Z$ (they equal $[0,\frac1n]\cap Z$), with diameter $\frac1n$, and
+their intersection is empty.
+
+In $\R$ this cannot happen with closed sets: since $\diam F_n\to0$, some
+$F_N$ has finite diameter and is bounded, and so are all $F_n\subset F_N$
+for $n\ge N$. Cantor's theorem
+(Theorem~\ref*{book-open-closed:thm:cantor-intersection}) applied to
+$F_N\supset F_{N+1}\supset\cdots$ gives a point in all of them, and hence in
+all the $F_n$.
+
+% ---------------------------------------------------------------------
+\solution{open-closed:exr:bd-open}
+Let $U$ be open and suppose that $x\in\interior{(\bd U)}$: some ball
+$\ball xr$ lies in $\bd U$. Since $x\in\bd U$, this ball meets $U$
+(Proposition~\ref*{book-open-closed:prop:balls-cl-int}); a point of $U$ in
+$\bd U$ contradicts $U\cap\bd U=\varnothing$
+(Theorem~\ref*{book-open-closed:thm:criteria}). So $\interior{(\bd U)}=\varnothing$.
+If $F$ is closed, $F^c$ is open and $\bd F=\bd(F^c)$, which has empty
+interior.
+
+Not every set: $\bd\Q=\R$ in $\R$, whose interior is $\R$.
+
+% ---------------------------------------------------------------------
+\solution{open-closed:exr:integer-balls}
+$\ball01=\{n\in\Z:\abs n<1\}=\{0\}$ and $\cball01=\{-1,0,1\}$. As in
+the solution of Exercise~\ref*{book-open-closed:exr:discrete-topology},
+every singleton $\{n\}=\ball n{\frac12}$ is open in $\Z$, so every subset of
+$\Z$ is open, and also closed (its complement is open). Hence each of the two
+balls is its own closure and its own interior: $\cl{\ball01}=\{0\}\ne\cball
+01$ and $\interior{\cball01}=\{-1,0,1\}\ne\ball01$, and the boundaries are
+empty, not the sphere $\{-1,1\}$.
+
+For $r>0$, $\ball0r=\{-k,\dots,k\}$, where $k$ is the largest integer with
+$k<r$, that is, $k=\lceil r\rceil-1$. So
+$\diam\ball0r=2(\lceil r\rceil-1)$: it is $0$ for $r\le1$, and in general
+$2r-2<\diam\ball0r<2r$ when $r>1$ is not an integer, and $2r-2$ when $r$ is
+an integer. In a normed space the diameter would be $2r$
+(Theorem~\ref*{book-open-closed:thm:normed-balls}); the segments used there
+do not exist in $\Z$.
+
+% ---------------------------------------------------------------------
+\solution{open-closed:exr:linf-l2}
+For $v\in\R^n$, $\norm v_\infty\le\norm v_2$
+(Proposition~\ref*{book-metric-spaces:prop:norm-comparison}) and
+$\norm v_2^2=\sum_iv_i^2\le n\norm v_\infty^2$, so
+$\norm v_\infty\le\norm v_2\le\sqrt n\,\norm v_\infty$. With $v=y-x$: if
+$\norm v_2<\eps$ then $\norm v_\infty<\eps$, and if $\norm v_\infty<\eps$
+then $\norm v_2<\sqrt n\,\eps$. These are the two inclusions.
+
+The factor is sharp. Let $0<c<\sqrt n$ and $\mathbf 1=(1,\dots,1)$. Choose
+$t$ with $c\eps/\sqrt n\le t<\eps$ (possible since $c/\sqrt n<1$). The point
+$y=x+t\mathbf 1$ has $\norm{y-x}_\infty=t<\eps$ and
+$\norm{y-x}_2=\sqrt n\,t\ge c\eps$, so $y\in B_\infty(x;\eps)$ but
+$y\notin B_2(x;c\eps)$.
+
+For $n=784$ and $\eps=0.1$, the perturbations in the $d_\infty$-ball have
+Euclidean length less than $\sqrt{784}\times0.1=2.8$, and lengths arbitrarily
+close to $2.8$ occur, along the diagonal direction $\mathbf 1$. That is
+$28$ times the radius $0.1$.

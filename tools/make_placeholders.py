@@ -51,7 +51,7 @@ CHAPTERS = [
       "nests of closed sets",
       "balls in normed spaces: convexity and what fails in general "
       "metric spaces"],
-     "4.1, 4.3--4.7, 5", "4.2", "1 (Metric spaces)"),
+     "4.1, 4.3--4.5, 4.7, 5", "4.1--4.3", "1 (Def.~1.12)"),
     (5, "convergence", "Convergence and Cauchy Sequences",
      "Limits, subsequences, and sequences that ought to converge",
      ["convergent sequences; uniqueness of limits",
@@ -97,8 +97,10 @@ CHAPTERS = [
       "$\\Bnd(X)$ and of bounded continuous functions",
       "completeness of the Hausdorff metric",
       "extending uniformly continuous maps",
-      "the completion of a metric space"],
-     "10.1--10.9, 10.12", "---", "---"),
+      "the completion of a metric space",
+      "Cantor's intersection theorem in complete spaces; complete spaces "
+      "are those closed in every superspace"],
+     "4.6--4.7, 10.1--10.9, 10.12", "---", "---"),
     (10, "fixed-points-baire", "Contractions and Baire's Theorem",
      "Two theorems that only complete spaces allow",
      ["Banach's fixed-point theorem, with the error estimates",

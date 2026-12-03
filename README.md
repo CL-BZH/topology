@@ -27,7 +27,7 @@ The repository holds two kinds of documents.
 It is one book of a series written on the same conventions; the others
 cite its results instead of proving them again (see *Related* below).
 
-**Status: in progress.** Chapters 1–3 are drafted; the other chapters are
+**Status: in progress.** Chapters 1–4 are drafted; the other chapters are
 planned, with their contents listed in the PDF. The status column below says, for each chapter, whether it is
 *planned*, *drafted* (written, not yet checked) or *reviewed* (checked by
 the author).
@@ -51,12 +51,12 @@ the topic.
 | 1 | Metric Spaces | drafted | 1 | 4.1 | 1 (Metric spaces) |
 | 2 | Distance to a Set | drafted | 2 | 3.3 (Def. 3.3.9), 4.4 (Def. 4.4.6) | — |
 | 3 | Interior, Closure and Boundary | drafted | 3, 4.2 | 3.3, 4.3 | 2 (Def. 2.10, Prop. 2.11) |
-| 4 | Open and Closed Sets | planned | 4.1, 4.3–4.7, 5 | 4.2 | 1 (Metric spaces) |
+| 4 | Open and Closed Sets | drafted | 4.1, 4.3–4.5, 4.7, 5 | 4.1–4.3 | 1 (Def. 1.12) |
 | 5 | Convergence and Cauchy Sequences | planned | 6 | 4.4 | 3 (Convergent sequences) |
 | 6 | Bounded and Totally Bounded Sets | planned | 7.1–7.10 | — | — |
 | 7 | Continuity | planned | 8 | 5.3 | 3 (Continuity) |
 | 8 | Uniform Continuity and Lipschitz Maps | planned | 9.1–9.8 | — | — |
-| 9 | Completeness | planned | 10.1–10.9, 10.12 | — | — |
+| 9 | Completeness | planned | 4.6–4.7, 10.1–10.9, 10.12 | — | — |
 | 10 | Contractions and Baire's Theorem | planned | 9.9, 10.10–10.11 | — | — |
 | 11 | Compactness in Metric Spaces | planned | 12.1–12.7, 12.10–12.11 | 9.2 | 4 (Sequential compactness) |
 | 12 | Equivalent Metrics and Norms | planned | 13 | — | — |
