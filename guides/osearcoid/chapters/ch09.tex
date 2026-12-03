@@ -1,0 +1,190 @@
+% Reading guide to O Searcoid, Chapter 9: Uniform Continuity
+\chapter{Uniform Continuity}
+\label{os9}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ó Searcóid & Topic & The book \\
+\midrule
+9.1 & uniform continuity &
+  Definition~\bookref{uniform-continuity:def:uniform},
+  Theorem~\bookref{uniform-continuity:thm:heine-cantor} \\
+9.2 & what it preserves &
+  Theorem~\bookref{uniform-continuity:thm:preserve} \\
+9.3 & subsets of the Cantor set & --- \\
+9.4--9.5 & Lipschitz functions &
+  Definition~\bookref{uniform-continuity:def:lipschitz},
+  Theorem~\bookref{uniform-continuity:thm:mvt} \\
+9.6--9.8 & compositions, unions, products &
+  Propositions~\bookref{uniform-continuity:prop:operations},
+  \bookref{uniform-continuity:prop:unions} \\
+9.9 & strong contractions &
+  Theorem~\bookref{uniform-continuity:thm:iterates},
+  \bookch{ch:fixed-points-baire} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Ó Searcóid does differently}
+% =====================================================================
+
+\paragraph{A provisional definition of compactness.} His Definition~9.1.4
+calls a space compact when it is bounded and has the nearest-point property
+(bounded sequences have convergent subsequences). With it, his
+Theorem~9.1.5 says that continuous maps on such spaces are uniformly
+continuous. The book's Theorem~\bookref{uniform-continuity:thm:heine-cantor}
+assumes directly that every sequence has a convergent subsequence, which is
+the same condition for bounded spaces; both prepare the real definition of
+compactness (his Chapter~12, the book's \bookch{ch:metric-compactness}).
+
+\paragraph{The Cantor set.} His Theorem~9.3.1 shows that a non-empty space
+is totally bounded exactly when it is a uniformly continuous bijective image
+of a subset of the Cantor set. It is a striking result, not used later; the
+book omits it.
+
+\paragraph{What the book adds.} The operator norm as the Lipschitz constant
+of a linear map, and the mean value inequality in $\R^n$
+(Theorem~\bookref{uniform-continuity:thm:mvt}~(ii)), with the machine-learning
+uses of Lipschitz constants.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[``Contraction'']
+For Ó Searcóid a \emph{contraction} is a Lipschitz map with constant at most
+$1$, and a \emph{strong contraction} one with constant less than $1$. The
+book, like most texts on fixed points, says \emph{contraction} for constant
+less than $1$. His Q\,9.14 asks for a contraction (constant $1$) that is not
+strong.
+\end{pitfall}
+
+\begin{pitfall}[Products]
+His Section~9.8 is for conserving metrics; with merely ``product'' metrics,
+the projections need not be uniformly continuous (his Q\,9.6).
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\ospointer{9.1 ($\dagger$)}{$\frac{e^b-e^a}{b-a}>e^a$ for $a<b$.}{Solved by Ó
+Searcóid.}
+
+\begin{osexercise}{9.2}{Distance to a set}
+Show that $x\mapsto\dist(x,C)$ is uniformly continuous.
+\end{osexercise}
+\solutionhead
+It is $1$-Lipschitz (Theorem~\bookref{distance:thm:lipschitz}), so
+$\delta=\eps$ works.
+
+\begin{osexercise}{9.3}{Three functions}
+Are these uniformly continuous: $(1+x^2)^{-1}$ on $[-1,1]$; $(1+x^4)^{-1}$
+on $\R$; $\frac x{(1-x)^2}$ on $(1,\infty)$?
+\end{osexercise}
+\solutionhead
+(i) Yes: it is continuous on a closed bounded interval
+(Theorem~\bookref{uniform-continuity:thm:heine-cantor}).
+(ii) Yes: its derivative $\frac{-4x^3}{(1+x^4)^2}$ is bounded by $4$ (for
+$\abs x\le1$ the numerator is at most $4$ and the denominator at least $1$;
+for $\abs x>1$ it is at most $\frac{4\abs x^3}{x^8}<4$), so the function is
+$4$-Lipschitz (Theorem~\bookref{uniform-continuity:thm:mvt}).
+(iii) No. With $f(1+t)=\frac{1+t}{t^2}$, take $x_n=1+\frac1n$ and
+$y_n=1+\frac1{n+1}$: $\abs{x_n-y_n}\to0$, while
+$f(y_n)-f(x_n)=\bigl((n+1)^2+(n+1)\bigr)-(n^2+n)=2n+2\ge1$.
+
+\ospointer{9.4 ($\dagger$)}{Uniformly continuous on infinitely many closed
+sets at mutual distance at least $1$, but not on their union.}{Solved by Ó
+Searcóid; Example~\bookref{uniform-continuity:ex:unions}~(b) of the book.}
+
+\begin{osexercise}{9.5}{Squares on shrinking intervals}
+Show that $x\mapsto x^2$ is uniformly continuous on
+$S=\bigcup_{n\in\N}[n,n+n^{-2}]$.
+\end{osexercise}
+\solutionhead
+The pieces for $n=1,2$ form $[1,\frac94]$; for $n\ge2$ the gap between
+$[n,n+n^{-2}]$ and $[n+1,\dots]$ is $1-n^{-2}\ge\frac34$, and the gap after
+$\frac94$ is $\frac34$. So two points of $S$ at distance less than
+$\frac34$ lie in the same piece (counting $[1,\frac94]$ as one).
+
+On a piece $[n,n+n^{-2}]$ with $n\ge2$, $\abs{x^2-y^2}=\abs{x+y}\abs{x-y}\le
+(2n+2)n^{-2}\le\frac4n$. Let $\eps>0$, choose $N\ge2$ with $\frac4N<\eps$,
+and let $\delta=\min\{\frac12,\frac\eps{2N+2}\}$. Let $x,y\in S$ with
+$\abs{x-y}<\delta$; they lie in one piece. If it is $[n,n+n^{-2}]$ with
+$n\ge N$, then $\abs{x^2-y^2}\le\frac4n<\eps$. Otherwise $x,y\le N+1$ and
+$\abs{x^2-y^2}\le(2N+2)\abs{x-y}<\eps$.
+
+\ospointer{9.6 ($\dagger$)}{Some product metric makes a projection not
+uniformly continuous.}{Solved by Ó Searcóid;
+Example~\bookref{uniform-continuity:ex:fails}~(c) of the book.}
+
+\begin{osexercise}{9.7}{Images and the nearest-point property}
+Show that a uniformly continuous image of a space with the nearest-point
+property need not have it.
+\end{osexercise}
+\solutionhead
+$\arctan$ is $1$-Lipschitz (its derivative is $\frac1{1+x^2}\le1$) and maps
+$\R$, which has the nearest-point property, onto $(-\frac\pi2,\frac\pi2)$.
+In this image the bounded sequence $\frac\pi2-\frac1n$ has no subsequence
+converging in it, so it lacks the property.
+
+\begin{osexercise}{9.8}{Images of open sets}
+Must uniformly continuous maps, Lipschitz maps, contractions or isometric
+maps send open sets to open sets?
+\end{osexercise}
+\solutionhead
+No in each case. A constant map $\R\to\R$ is uniformly continuous,
+Lipschitz and a (strong) contraction, and sends $\R$ to a point. The
+isometric map $x\mapsto(x,0)$ from $\R$ into $\R^2$ sends $\R$ onto the
+axis, which is not open in $\R^2$. (An isometry \emph{onto} $Y$ is a
+homeomorphism, hence open.)
+
+\begin{osexercise}{9.9}{Maps that do not shrink distances too much}
+Suppose $e(f(a),f(b))\ge k\,d(a,b)$ with $k>0$. Show that $f$ is injective,
+that $f^{-1}\colon f(X)\to X$ is Lipschitz, and that $f$ is open if $f(X)$
+is open in $Y$.
+\end{osexercise}
+\solutionhead
+If $f(a)=f(b)$, then $k\,d(a,b)\le0$, so $a=b$. For $u=f(a)$, $v=f(b)$,
+$d(f^{-1}(u),f^{-1}(v))=d(a,b)\le\frac1ke(u,v)$: $f^{-1}$ is
+$\frac1k$-Lipschitz, hence continuous. For $U$ open in $X$,
+$f(U)=(f^{-1})^{-1}(U)$ is open in $f(X)$; if $f(X)$ is open in $Y$, so is
+$f(U)$ (Theorem~\bookref{open-closed:thm:subspace}~(iii)). No continuity of
+$f$ is needed.
+
+\ospointer{9.10 ($\dagger$)}{Point evaluations form a bounded set of
+functions on $S$ exactly when $S$ is bounded.}{Solved by Ó Searcóid.}
+
+\ospointer{9.11 ($\dagger$)}{A linear map that is a bounded function is
+$0$.}{Solved by Ó Searcóid: $\norm{f(rx)}=r\norm{f(x)}$ is unbounded in $r$
+unless $f(x)=0$. ``Bounded linear map'' means bounded on the unit ball.}
+
+\begin{osexercise}{9.12}{Uniform limits}
+Show that a uniform limit of uniformly continuous maps is uniformly
+continuous.
+\end{osexercise}
+\solutionhead
+Exercise~\bookref{uniform-continuity:exr:uniform-limit} of the book: the
+$\frac\eps3$ argument with one $\delta$ for all points.
+
+\ospointer{9.13 ($\dagger$)}{A uniform limit of $k$-Lipschitz maps is
+$k$-Lipschitz.}{Solved by Ó Searcóid; the book's
+Exercise~\bookref{uniform-continuity:exr:uniform-limit} shows that pointwise
+convergence is enough.}
+
+\begin{osexercise}{9.14}{A contraction that is not strong}
+Show that $x\mapsto x+\frac1x$ on $[1,\infty)$ is a contraction (constant
+$1$) but not a strong one.
+\end{osexercise}
+\solutionhead
+For $x,y\ge1$,
+$f(x)-f(y)=(x-y)\bigl(1-\frac1{xy}\bigr)$ and $0\le1-\frac1{xy}<1$, so
+$\abs{f(x)-f(y)}\le\abs{x-y}$. The factor $1-\frac1{xy}$ tends to $1$ as
+$x,y\to\infty$, so no constant $k<1$ works. Note also that $f$ has no fixed
+point ($x+\frac1x=x$ is impossible), although $[1,\infty)$ is complete.

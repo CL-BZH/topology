@@ -1,2 +1,117 @@
-% Solutions to the exercises of Chapter 8: Uniform Continuity and Lipschitz Maps
-% (none yet: the chapter is not written)
+% Solutions to the exercises of Chapter 8 (Uniform Continuity and Lipschitz Maps)
+\solchapter{ch:uniform-continuity}{Uniform Continuity and Lipschitz Maps}
+
+% ---------------------------------------------------------------------
+\solution{uniform-continuity:exr:which}
+\emph{$x\sin x$ on $\R$: not uniformly continuous.} Let $x_n=2\pi n$ and
+$y_n=2\pi n+\frac1n$. Then $x_n\sin x_n=0$ and
+$y_n\sin y_n=(2\pi n+\frac1n)\sin\frac1n\to2\pi$, since $n\sin\frac1n\to1$.
+Apply Proposition~\ref*{book-uniform-continuity:prop:sequential} with
+$\eps=1$.
+
+\emph{$\sin(x^2)$ on $\R$: not uniformly continuous.} Let
+$x_n=\sqrt{2\pi n}$ and $y_n=\sqrt{2\pi n+\frac\pi2}$. Then
+$y_n-x_n=\frac{\pi/2}{y_n+x_n}\to0$, while $\sin(y_n^2)-\sin(x_n^2)=1$.
+
+\emph{$\frac{\sin x}x$ on $(0,\infty)$: Lipschitz.} Its derivative is
+$g'(x)=\frac{x\cos x-\sin x}{x^2}$. For $x\ge1$,
+$\abs{g'(x)}\le\frac{x+1}{x^2}\le2$. For $0<x<1$, write
+$x\cos x-\sin x=\int_0^x(\cos t-t\sin t-\cos t)\,dt=-\int_0^xt\sin t\,dt$,
+whose absolute value is at most $\int_0^xt\,dt=\frac{x^2}2$; so
+$\abs{g'(x)}\le\frac12$. So $g'$ is bounded and $g$ is Lipschitz
+(Theorem~\ref*{book-uniform-continuity:thm:mvt}).
+
+\emph{$x\log x$ on $(0,1]$: uniformly continuous, not Lipschitz.} Setting
+$h(0)=0$ extends $h(x)=x\log x$ to a continuous function on $[0,1]$ (since
+$x\log x\to0$ as $x\to0^+$), which is uniformly continuous by
+Theorem~\ref*{book-uniform-continuity:thm:heine-cantor}; so is its
+restriction. Its derivative $\log x+1$ is unbounded on $(0,1]$, so it is not
+Lipschitz.
+
+% ---------------------------------------------------------------------
+\solution{uniform-continuity:exr:periodic}
+Let $p>0$ be a period and $\eps>0$. By
+Theorem~\ref*{book-uniform-continuity:thm:heine-cantor}, $f$ is uniformly
+continuous on $[0,2p]$; let $\delta\in(0,p]$ work there. Let
+$\abs{x-y}<\delta$, say $x\le y$. Translating both by the same multiple of
+$p$ does not change $f(x)$ and $f(y)$, so we may assume $x\in[0,p)$; then
+$y<x+\delta\le2p$, so $x,y\in[0,2p]$ and $\abs{f(x)-f(y)}<\eps$.
+
+% ---------------------------------------------------------------------
+\solution{uniform-continuity:exr:uniform-limit}
+Let $f_n\to f$ uniformly, each $f_n$ uniformly continuous, and $\eps>0$.
+Choose $n$ with $e(f_n(x),f(x))<\frac\eps3$ for all $x$, and $\delta$ for
+$f_n$ and $\frac\eps3$. If $d(x,y)<\delta$, then
+\[
+  e(f(x),f(y))\le e(f(x),f_n(x))+e(f_n(x),f_n(y))+e(f_n(y),f(y))<\eps .
+\]
+
+If each $f_n$ is $L$-Lipschitz, then for all $x,y$ and $n$,
+$e(f(x),f(y))\le e(f(x),f_n(x))+L\,d(x,y)+e(f_n(y),f(y))$, and the outer
+terms tend to $0$. So $e(f(x),f(y))\le L\,d(x,y)$. This argument uses only
+pointwise convergence (at the two points $x$ and $y$): a pointwise limit of
+$L$-Lipschitz maps is $L$-Lipschitz.
+
+% ---------------------------------------------------------------------
+\solution{uniform-continuity:exr:matrix}
+\emph{$\norm\cdot_\infty$.} Let $R=\max_i\sum_j\abs{a_{ij}}$. For every $x$,
+$\abs{(Ax)_i}\le\sum_j\abs{a_{ij}}\abs{x_j}\le R\norm x_\infty$, so
+$\norm A\le R$. If $i$ attains the maximum, let $x_j=\operatorname{sign}a_{ij}$
+(with $\operatorname{sign}0=0$); then $\norm x_\infty\le1$ and
+$(Ax)_i=\sum_j\abs{a_{ij}}=R$, so $\norm A\ge R$ (if $A=0$ both are $0$).
+
+\emph{$\norm\cdot_1$.} Let $K=\max_j\sum_i\abs{a_{ij}}$. Then
+$\norm{Ax}_1\le\sum_i\sum_j\abs{a_{ij}}\abs{x_j}=\sum_j\abs{x_j}
+\sum_i\abs{a_{ij}}\le K\norm x_1$. If $j$ attains the maximum, the unit
+vector $e_j$ gives $\norm{Ae_j}_1=\sum_i\abs{a_{ij}}=K$.
+
+% ---------------------------------------------------------------------
+\solution{uniform-continuity:exr:holder}
+Given $\eps>0$, $\delta=(\frac\eps C)^{1/\alpha}$ works (any $\delta$ if
+$C=0$). If $f$ is $\alpha$-Hölder on an interval $I$ with $\alpha>1$, then
+for $x\ne y$ in $I$,
+$\abs{\frac{f(y)-f(x)}{y-x}}\le C\abs{y-x}^{\alpha-1}\to0$ as $y\to x$. So
+$f$ is differentiable with $f'=0$ on $I$, and constant by the mean value
+theorem.
+
+% ---------------------------------------------------------------------
+\solution{uniform-continuity:exr:no-fixed}
+For $x\ne y$,
+\[
+  \abs{f(x)-f(y)}=\frac{\abs{x^2-y^2}}{\sqrt{x^2+1}+\sqrt{y^2+1}}
+  =\abs{x-y}\,\frac{\abs{x+y}}{\sqrt{x^2+1}+\sqrt{y^2+1}}<\abs{x-y},
+\]
+because $\abs{x+y}\le\abs x+\abs y<\sqrt{x^2+1}+\sqrt{y^2+1}$. A fixed point
+would satisfy $\sqrt{x^2+1}=x$, hence $x^2+1=x^2$, which is impossible. The
+ratio $\frac{\abs{x+y}}{\sqrt{x^2+1}+\sqrt{y^2+1}}$ tends to $1$ for large
+$x=y$, so $f$ is not a contraction; $\R$ is complete, so this example shows
+that Banach's theorem needs $k<1$.
+
+% ---------------------------------------------------------------------
+\solution{uniform-continuity:exr:network}
+The affine map $x\mapsto W_ix+b_i$ is $\norm{W_i}$-Lipschitz:
+\[
+  \norm{(W_ix+b_i)-(W_iy+b_i)}_2=\norm{W_i(x-y)}_2\le\norm{W_i}\norm{x-y}_2 .
+\]
+The coordinatewise map $u\mapsto(\sigma(u_1),\dots,\sigma(u_m))$ is
+$1$-Lipschitz, since
+$\sum_l\abs{\sigma(u_l)-\sigma(v_l)}^2\le\sum_l\abs{u_l-v_l}^2$.
+$F$ is a composition of these maps, so by
+Proposition~\ref*{book-uniform-continuity:prop:operations}~(i) its Lipschitz
+constant is at most the product $\norm{W_k}\cdot1\cdot\norm{W_{k-1}}\cdots
+1\cdot\norm{W_1}$.
+
+% ---------------------------------------------------------------------
+\solution{uniform-continuity:exr:mcshane}
+\emph{$F$ is real-valued.} Fix $a_0\in A$. For $a\in A$, $f(a)\ge
+f(a_0)-L\,d(a,a_0)\ge f(a_0)-L\,d(a,x)-L\,d(x,a_0)$, so
+$f(a)+L\,d(x,a)\ge f(a_0)-L\,d(x,a_0)$. Hence $F(x)\ge f(a_0)-L\,d(x,a_0)>
+-\infty$, and $F(x)\le f(a_0)+L\,d(x,a_0)<\infty$.
+
+\emph{$F$ extends $f$.} For $x\in A$, the choice $a=x$ gives $F(x)\le f(x)$,
+and for every $a\in A$, $f(a)+L\,d(x,a)\ge f(x)$ by the Lipschitz condition;
+so $F(x)=f(x)$.
+
+\emph{$F$ is $L$-Lipschitz.} For $x,y\in X$ and $a\in A$,
+$f(a)+L\,d(x,a)\le f(a)+L\,d(y,a)+L\,d(x,y)$. Taking the infimum over $a$,
+$F(x)\le F(y)+L\,d(x,y)$; by symmetry, $\abs{F(x)-F(y)}\le L\,d(x,y)$.
