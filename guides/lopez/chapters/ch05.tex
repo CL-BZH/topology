@@ -43,7 +43,7 @@ uses continuity to show that sets such as spheres and half-spaces are closed
 or open, as the book does in Example~\bookref{continuity:ex:inequalities}.
 
 \paragraph{What is not here.} Uniform continuity appears only in
-Exercise~5.5.7; the book has a chapter on it
+exercises (his worked Exercise~5.18 and Exercises~5.5.7 and~9.4.9); the book has a chapter on it
 (\bookch{ch:uniform-continuity}).
 
 % =====================================================================
@@ -93,12 +93,12 @@ domain and the codomain.
 \end{lexercise}
 \solutionhead
 All these topologies (discrete, Sorgenfrey and its left version, the four
-order topologies, and the Euclidean one) are invariant under translations:
+order topologies), and the Euclidean one, are invariant under translations:
 $O$ is open iff $O+c$ is, since translations map each basis to itself. So
 $f$ is a homeomorphism of each of them, and $f$ is continuous from $\tau_1$ to
 $\tau_2$ iff the identity is, that is, iff $\tau_2\subset\tau_1$. With the
 same topology on both sides, $f$ is always continuous. With different ones,
-use the comparisons of Example~2.13: for instance $\tau_{sr}\subset\tau_r
+use the comparisons of Examples~2.13 and~2.18: for instance $\tau_{sr}\subset\tau_r
 \subset\tau_S$ and $\tau_{sr}\subset\tau_u\subset\tau_S$, while $\tau_u$ and
 $\tau_r$ are not comparable.
 
@@ -112,8 +112,10 @@ For $\tau$ on both sides: $f^{-1}(A_n)=\{x:x^2\le n\}=A_{\lfloor\sqrt
 n\rfloor}$ and $g^{-1}(A_n)=A_{n-1}$ (empty for $n=1$): both continuous. For
 $\tau'$ on both sides: $f^{-1}(B_n)=B_{\lceil\sqrt n\rceil}$ and
 $g^{-1}(B_n)=B_{n-1}$ ($\N$ for $n=1$): both continuous. With $\tau$ on one
-side and $\tau'$ on the other, neither is continuous: preimages of $A_n$ are
-finite and non-empty, those of $B_n$ ($n\ge2$) infinite and not $\N$.
+side and $\tau'$ on the other, neither is continuous: the open sets of $\tau'$
+other than $\varnothing$ are infinite and those of $\tau$ other than $\N$ are
+finite, while $f^{-1}(A_1)=g^{-1}(A_2)=\{1\}$ and $f^{-1}(B_2)=B_2$,
+$g^{-1}(B_3)=B_2$.
 
 \begin{lexercise}{5.5.5}{A projection from the included point topology}
 On $\R^2$ with the topology whose non-empty open sets are those containing
@@ -287,5 +289,7 @@ For a convex polygon, the open region is a finite intersection of open
 half-planes $\{\ell_i>0\}$ with $\ell_i$ affine, hence open. In general, the
 polygon $P$ is compact, so $\R^2\setminus P$ is open, and the region bounded
 by $P$ is a component of it (the bounded one); components of open subsets of
-$\R^2$ are open, because balls are connected
-(Theorem~\bookref{connectedness:thm:open}).
+$\R^2$ are open, because balls are connected (the remark after
+Theorem~\bookref{connectedness:thm:open}). That this component is the
+region bounded by $P$ is the polygonal case of the Jordan curve theorem,
+which we take for granted.
