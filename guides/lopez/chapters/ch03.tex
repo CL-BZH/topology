@@ -1,0 +1,328 @@
+% Reading guide to Lopez, Chapter 3: Proximity on a Topological Space
+\chapter{Proximity on a Topological Space}
+\label{lo3}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+López & Topic & The book \\
+\midrule
+3.1 & neighbourhoods; topology from neighbourhoods &
+  Theorem~\bookref{bases-neighbourhoods:thm:nbhd} \\
+3.2 & bases of neighbourhoods &
+  Definition~\bookref{bases-neighbourhoods:def:nbhd-base} \\
+3.3 & interior, closure, boundary, derived set &
+  Definition~\bookref{topological-spaces:def:closure},
+  Proposition~\bookref{topological-spaces:prop:closure} \\
+3.4 & sequences; Hausdorff spaces &
+  Section~\bookref{convergence-nets:sec:sequences},
+  Definition~\bookref{topological-spaces:def:metrizable} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What López does differently}
+% =====================================================================
+
+\paragraph{Building topologies from neighbourhood bases.} His
+Theorem~3.2.4 constructs a topology from prescribed bases of neighbourhoods,
+and many of his examples and exercises (3.6.1, 3.6.2) are built this way.
+The book states only the version with full neighbourhood systems
+(Theorem~\bookref{bases-neighbourhoods:thm:nbhd}); his condition~(iii) is
+the counterpart of the book's (N4).
+
+\paragraph{Exterior and isolated points.} He names exterior points, the
+derived set $A'$ and the isolated points of $A$ (Definition~3.3.9), and
+lists the sequence criteria of Proposition~3.4.2, which in general give
+only necessary or only sufficient conditions. The book phrases closure by
+neighbourhoods and turns to nets for the converses
+(\bookch{ch:convergence-nets}).
+
+\paragraph{Hausdorff spaces with sequences.} He introduces the Hausdorff
+property to make limits of sequences unique (Definition~3.4.3); the book
+defines it with metrizability in \bookch{ch:topological-spaces} and proves
+uniqueness of limits, for nets as well, in
+Proposition~\bookref{convergence-nets:prop:hausdorff-unique}.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[The topology $\gamma_A$]
+His $\gamma_A=\{O\in\tau:O\subset A\}\cup\{A\}$ (formula (2.6)) is a topology
+on $A$, coarser than the relative topology $\tau_{|A}$ and equal to it only
+when $A$ is open. It is a foil: the relative topology is the right notion.
+\end{pitfall}
+
+\begin{pitfall}[Exercise 3.6.1]
+In the basic neighbourhoods of $(0,1)$, the condition should read $a<0<b$,
+as the figure shows: for $a\ge0$ the set $(a,0)\times\{0\}$ is empty.
+\end{pitfall}
+
+\begin{pitfall}[Exercise 3.6.8]
+``Every open set of the cofinite topology is dense'' requires the set to be
+infinite and the open set non-empty: on a finite set the cofinite topology
+is discrete.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{lexercise}{3.6.1}{Doubling a half-line}
+On $X=(\R\times\{0\})\cup([0,\infty)\times\{1\})$, give every point other
+than $p=(0,1)$ its usual neighbourhoods, and $p$ the basic neighbourhoods
+$\bigl((a,0)\times\{0\}\bigr)\cup\bigl([0,b)\times\{1\}\bigr)$, $a<0<b$.
+Show that this defines a topology that is not Hausdorff, and find the
+convergent sequences.
+\end{lexercise}
+\solutionhead
+We check the conditions of Theorem~3.2.4 at $p$; at the other points they
+hold as for the subspace topology of $\R^2$, choosing balls of radius less
+than the distance to $p$ (so that they avoid $p$). (i) $p$ is in each basic
+set. (ii) The intersection of the sets for $(a,b)$ and $(a',b')$ is the set
+for $(\max(a,a'),\min(b,b'))$. (iii) Let $V$ be the set for $(a,b)$ and
+$V_0=V$. A point $(x,0)$ with $a<x<0$ has a small interval about it inside
+$(a,0)\times\{0\}$, and a point $(x,1)$ with $0<x<b$ a small interval inside
+$(0,b)\times\{1\}$; both are basic neighbourhoods contained in $V$.
+
+\emph{Not Hausdorff.} Every neighbourhood of $p$ contains points $(t,0)$ with
+$t<0$ close to $0$, so it meets every neighbourhood $(-r,r)\times\{0\}$ of
+$(0,0)$.
+
+\emph{Convergent sequences.} At points other than $p$, convergence is as in
+$\R^2$. A sequence $(z_n)$ converges to $p$ if and only if for every
+$\eps>0$, eventually $z_n\in\bigl((-\eps,0)\times\{0\}\bigr)\cup
+\bigl([0,\eps)\times\{1\}\bigr)$. For example, $(-\frac1n,0)$ converges both
+to $(0,0)$ and to $p$.
+
+\begin{lexercise}{3.6.2}{Neighbourhoods through two fixed points}
+For fixed $p,q\in X$, let $\beta_x=\{\{x,p,q\}\}$. Show that these are bases
+of neighbourhoods of a topology.
+\end{lexercise}
+\solutionhead
+(i) and (ii) of Theorem~3.2.4 are clear (one set, containing $x$). (iii) For
+$V=\{x,p,q\}$ take $V_0=V$: each $y\in V$ has $\{y,p,q\}\subset V$. The open
+sets are $\varnothing$ and the sets containing $p$ and $q$ (if $p=q$, the
+included point topology).
+
+\begin{lexercise}{3.6.3}{Adding a point at infinity}
+On $X=\R\cup\{\omega\}$, show that the intervals $(a,b)$ and the sets
+$(\R\setminus[a,b])\cup\{\omega\}$ form a basis of a topology inducing the
+Euclidean topology on $\R$. Find the interior and closure of $[0,1]\cup\{
+\omega\}$, $[0,\infty)\cup\{\omega\}$ and $\{\omega\}$.
+\end{lexercise}
+\solutionhead
+The sets cover $X$. Let $x$ lie in two basic sets. If both are intervals, so
+is their intersection. If one is $(a,b)$ and the other contains $\omega$, the
+intersection is $(a,b)\setminus[c,d]$, a union of at most two open intervals,
+one of which contains $x$. If both contain $\omega$, their intersection is
+$(\R\setminus([a,b]\cup[c,d]))\cup\{\omega\}$; it contains the basic set
+$(\R\setminus[\min(a,c),\max(b,d)])\cup\{\omega\}$ if $x=\omega$, and an
+interval about $x$ otherwise. So condition (ii) of Theorem~2.2.3 holds. The
+traces on $\R$ are open intervals and complements of closed bounded
+intervals, which are Euclidean open, and the open intervals are among them:
+the relative topology is Euclidean.
+
+$\R$ is open in $X$, so $\{\omega\}$ is closed; it is not open, since every
+basic set containing $\omega$ contains reals. So $\{\omega\}$ has interior
+$\varnothing$ and closure $\{\omega\}$. The complements of
+$[0,1]\cup\{\omega\}$ and $[0,\infty)\cup\{\omega\}$ are Euclidean open
+subsets of $\R$, hence open: both sets are closed. Their interiors are
+$(0,1)$ and $(0,\infty)$: a basic neighbourhood of $\omega$ contains a ray
+$(-\infty,a)$, which is in neither set, and the interiors of the parts in $\R$
+are Euclidean. (This space is the one-point compactification of $\R$, a
+circle: \bookch{ch:compactness}.)
+
+\begin{lexercise}{3.6.4}{A chain topology}
+Show that $\{\varnothing,X,\{a\},\{a,b\}\}$ is a topology on
+$X=\{a,b,c,d\}$; find bases of neighbourhoods, and the interior and closure
+of $\{a,d\}$ and $\{b,c,d\}$.
+\end{lexercise}
+\solutionhead
+The open sets form a chain, so unions and intersections of them are among
+them. Bases of neighbourhoods: $\{\{a\}\}$ at $a$, $\{\{a,b\}\}$ at $b$, $\{X\}$
+at $c$ and $d$. The closed sets are $X$, $\{b,c,d\}$, $\{c,d\}$ and
+$\varnothing$. So $\{a,d\}$ has interior $\{a\}$ and closure $X$, and
+$\{b,c,d\}$ has interior $\varnothing$ and closure $\{b,c,d\}$.
+
+\begin{lexercise}{3.6.5}{The included set topology}
+Find the interior and closure of every subset for the topology
+$\{O:A\subset O\}\cup\{\varnothing\}$ of Exercise~2.12.
+\end{lexercise}
+\solutionhead
+Assume $A\ne\varnothing$ (otherwise the topology is discrete). A set $S$ is
+open iff $S=\varnothing$ or $A\subset S$, and closed iff $S=X$ or $S\cap
+A=\varnothing$. So $\interior S=S$ if $A\subset S$ and $\varnothing$
+otherwise; $\cl S=S$ if $S\cap A=\varnothing$ and $X$ otherwise.
+
+\begin{lexercise}{3.6.6}{Lines}
+Find the interior and closure of a straight line in $\R^n$.
+\end{lexercise}
+\solutionhead
+For $n=1$ the line is $\R$. For $n\ge2$, a line $L$ is closed (the zero set
+of finitely many affine functions, which are continuous) and has empty
+interior: for $x\in L$ and a vector $v\ne0$ orthogonal to its direction,
+$x+tv\notin L$ for $t\ne0$, and these points are arbitrarily close to $x$.
+So $\cl L=L$ and $\interior L=\varnothing$.
+
+\begin{lexercise}{3.6.7}{Neighbourhoods inside a neighbourhood}
+If $V$ is a neighbourhood of $x$, show that the neighbourhoods of $x$
+contained in $V$ form a basis of neighbourhoods of $x$.
+\end{lexercise}
+\solutionhead
+For a neighbourhood $W$ of $x$, $W\cap V$ is a neighbourhood of $x$, it lies
+in $V$, and it is contained in $W$.
+
+\begin{lexercise}{3.6.8}{Dense sets}
+Show that $A$ is dense iff it meets every non-empty open set, and that in an
+infinite cofinite space every non-empty open set is dense.
+\end{lexercise}
+\solutionhead
+If $\cl A=X$ and $O\ne\varnothing$ is open, a point of $O$ is adherent to $A$,
+so $O$ meets $A$. If $x\notin\cl A$, then $X\setminus\cl A$ is a non-empty
+open set missing $A$. In an infinite cofinite space, two non-empty open sets
+have finite complements, so they meet; hence every non-empty open set meets
+every other, and is dense.
+
+\begin{lexercise}{3.6.9}{Rationals and irrationals}
+Show that $\Q$ is dense in $\R$, that this means: for all $x$ and $\eps>0$
+some rational is within $\eps$ of $x$, and that $\R\setminus\Q$ and
+$\{\sqrt2+q:q\in\Q\}$ are dense.
+\end{lexercise}
+\solutionhead
+It suffices to meet every interval $(a,b)$, $a<b$, since they form a basis;
+this is the $\eps$ formulation. Choose $n>\frac1{b-a}$; consecutive multiples
+of $\frac1n$ are closer than $b-a$, so one of them lies in $(a,b)$. Applying
+this to $(a-\sqrt2,b-\sqrt2)$ gives $q$ with $\sqrt2+q\in(a,b)$, and
+$\sqrt2+q$ is irrational. So $\{\sqrt2+q\}$ is dense, and so is the larger set
+$\R\setminus\Q$.
+
+\begin{lexercise}{3.6.10}{Density in coarser and finer topologies}
+Show that $\Q$ and $\R\setminus\Q$ are dense for $\tau_S$ and $\tau_r$.
+\end{lexercise}
+\solutionhead
+A non-empty open set of $\tau_S$ contains some $[a,b)$ with $a<b$, hence
+the interval $(a,b)$; one of $\tau_r$ contains a ray $(a,\infty)$. Both meet
+$\Q$ and $\R\setminus\Q$ by 3.6.9.
+
+\begin{lexercise}{3.6.11}{Boundary of a union}
+Show that $\bd(A\cup B)\subset\bd A\cup\bd B$, and that $A\subset B$ does not
+imply $\bd A\subset\bd B$.
+\end{lexercise}
+\solutionhead
+Let $x\in\bd(A\cup B)$. Then $x\in\cl(X\setminus(A\cup B))$, which is
+contained in $\cl(X\setminus A)$ and in $\cl(X\setminus B)$, and
+$x\in\cl(A\cup B)=\cl A\cup\cl B$. If $x\in\cl A$, then $x\in\bd A$;
+otherwise $x\in\cl B$ and $x\in\bd B$. For the second part, $A=[0,1]\subset
+B=\R$ has $\bd A=\{0,1\}$ and $\bd B=\varnothing$.
+
+\begin{lexercise}{3.6.12}{Closure of a difference}
+If $B\subset A$, show that $\cl A\setminus\cl B\subset\cl{A\setminus B}$, with
+proper inclusion in general.
+\end{lexercise}
+\solutionhead
+Let $x\in\cl A\setminus\cl B$ and $U$ a neighbourhood of $x$. Then
+$U\setminus\cl B$ is a neighbourhood of $x$, so it meets $A$, at a point not
+in $B$: $U$ meets $A\setminus B$. For $A=[0,1]$ and $B=\{0\}$ in $\R$,
+$\cl A\setminus\cl B=(0,1]$ while $\cl{A\setminus B}=[0,1]$.
+
+\begin{lexercise}{3.6.13}{Intervals in the right order topology}
+Find the interior and closure of every interval for $\tau_r$.
+\end{lexercise}
+\solutionhead
+The open sets are $\varnothing$, $\R$, $[a,\infty)$, $(a,\infty)$, and the
+closed sets $\varnothing$, $\R$, $(-\infty,a)$, $(-\infty,a]$. The interior is
+the largest open subset and the closure the smallest closed superset.
+\begin{itemize}
+  \item A bounded interval $I$ with end points $a\le b$ has empty interior;
+        its closure is $(-\infty,b]$ if $b\in I$ and $(-\infty,b)$
+        otherwise.
+  \item $[a,\infty)$ and $(a,\infty)$ are open, with closure $\R$.
+  \item $(-\infty,b]$ and $(-\infty,b)$ are closed, with empty interior.
+  \item $\R$ is open and closed.
+\end{itemize}
+
+\begin{lexercise}{3.6.14}{Combining neighbourhood bases}
+If $\beta_x$ and $\gamma_x$ are bases of neighbourhoods of $x$, show that
+$\{U\cap V:U\in\beta_x,V\in\gamma_x\}$ is one, but $\beta_x\cap\gamma_x$ need
+not be.
+\end{lexercise}
+\solutionhead
+$U\cap V$ is a neighbourhood of $x$, and every neighbourhood $W$ contains
+some $U\in\beta_x$ and some $V\in\gamma_x$, hence $U\cap V$. In $\R$, the open
+intervals $(x-\frac1n,x+\frac1n)$ and the closed intervals
+$[x-\frac1n,x+\frac1n]$ are bases of neighbourhoods of $x$ with no common
+member.
+
+\begin{lexercise}{3.6.15}{A common basis}
+If $a\in\interior A$, find a basis of neighbourhoods of $a$ common to
+$\gamma_A$, $\tau_{|A}$ and $\tau$.
+\end{lexercise}
+\solutionhead
+Let $\beta_a$ be the open sets $U$ of $X$ with $a\in U\subset A$. They are
+open for all three topologies. For $\tau$: a neighbourhood $W$ of $a$
+contains $\interior W\cap\interior A\in\beta_a$. For $\tau_{|A}$: a
+neighbourhood contains some $O\cap A$ with $O$ open, $a\in O$, and then
+$O\cap\interior A\in\beta_a$ lies in it. For $\gamma_A$: a neighbourhood
+contains an open set of $\gamma_A$ containing $a$, either $A$ (which contains
+$\interior A\in\beta_a$) or some $O\in\tau$ with $O\subset A$ (which is in
+$\beta_a$).
+
+\begin{lexercise}{3.6.16}{Regular open sets}
+Show that $\operatorname{int}\cl{\operatorname{int}\cl A}=\operatorname{int}\cl A$.
+\end{lexercise}
+\solutionhead
+Let $U=\operatorname{int}\cl A$. As $U\subset\cl A$, $\cl U\subset\cl A$, so
+$\operatorname{int}\cl U\subset\operatorname{int}\cl A=U$. As $U$ is open and $U\subset\cl U$,
+$U\subset\operatorname{int}\cl U$.
+
+\begin{lexercise}{3.6.17}{A segment in the plane}
+Find the interior and boundary of $[0,1]\times\{0\}$ in $\R^2$.
+\end{lexercise}
+\solutionhead
+As in 3.6.6, the segment is closed with empty interior, so its boundary is
+the segment itself.
+
+\begin{lexercise}{3.6.18}{Covering and separating}
+If $A\cup B=X$, show that $\cl A\cup\interior B=X$; if $A\cap B=\varnothing$,
+show that $\cl A\cap\interior B=\varnothing$.
+\end{lexercise}
+\solutionhead
+If $x\notin\cl A$, some open $U\ni x$ misses $A$, so $U\subset B$ and
+$x\in\interior B$. If $A\cap B=\varnothing$, the open set $\interior B$ misses
+$A$, hence misses $\cl A$.
+
+\begin{lexercise}{3.6.19}{Hausdorff by closed neighbourhoods}
+Show that $X$ is Hausdorff iff every point is the intersection of the
+closures of its neighbourhoods.
+\end{lexercise}
+\solutionhead
+If $X$ is Hausdorff and $y\ne x$, choose disjoint open $U\ni x$, $V\ni y$; then
+$y\notin\cl U$. Conversely, if $y\ne x$ and $y\notin\cl U$ for some
+neighbourhood $U$ of $x$, then $\interior U$ and $X\setminus\cl U$ are
+disjoint open sets containing $x$ and $y$.
+
+\begin{lexercise}{3.6.20}{Suprema and closures}
+For $A\subset\R$ bounded above, show that $\sup A\in\cl A$ (similarly for
+infima). Find a bounded non-closed $A$ containing its supremum and infimum.
+Investigate the Sorgenfrey and right order topologies.
+\end{lexercise}
+\solutionhead
+\emph{Euclidean.} For $\eps>0$, some $a\in A$ has $\alpha-\eps<a\le\alpha$, so
+$(\alpha-\eps,\alpha+\eps)$ meets $A$. The set $[0,1]\setminus\{\frac12\}$
+contains $0$ and $1$ and is not closed.
+
+\emph{Sorgenfrey.} The infimum $\beta$ is always in the closure: $[\beta,
+\beta+\eps)$ contains a point of $A$. The supremum is in the closure only if
+it is in $A$: otherwise $[\alpha,\alpha+1)$ misses $A$. The same example
+works, since $[\frac12,\frac12+\eps)$ meets it.
+
+\emph{Right order.} The closure of $A$ is $(-\infty,\alpha]$ if $\alpha\in A$
+and $(-\infty,\alpha)$ otherwise; so $\beta$ is always in it, and $\alpha$
+only if $\alpha\in A$. No bounded non-empty set is closed.

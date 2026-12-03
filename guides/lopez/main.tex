@@ -1,0 +1,80 @@
+% =====================================================================
+%  Reading guide to López, Point-Set Topology: A Working Textbook
+%  Chapter and section numbers of the book "Topology" are read from
+%  ../../book/main.aux: build the book first.
+%  Build:  make      (or: latexmk -pdf main.tex)
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage{xr-hyper}
+\input{../../tex/packages}
+\input{../../tex/style}
+\externaldocument[book-]{../../book/main}
+
+% A reference to the book "Topology": \bookref{label} prints the number of
+% the chapter, section or result; \bookch{label} prints "Chapter n".
+\newcommand{\bookref}[1]{\ref*{book-#1}}
+\newcommand{\bookch}[1]{Chapter~\ref*{book-#1}}
+
+% A suggested exercise of López solved in full, restated in our words:
+%   \begin{lexercise}{2.7.1}{Topologies on three points} ... \end{lexercise}
+%   \solutionhead ...
+\newtcolorbox{lexercise}[2]{bookbox=bookdef,
+  title={#1\ifstrempty{#2}{}{\ (#2)}}}
+\newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
+
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+
+\title{\Huge\bfseries Reading Guide\\[0.4em]
+  \Large López, \emph{Point-Set Topology: A Working Textbook}\\[0.3em]
+  \large Springer Undergraduate Mathematics Series, Springer, 2024\\[1.2em]
+  \normalsize a companion to the book \emph{Topology}}
+\author{Christophe Louargant}
+\date{\today}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{How to use this guide}
+\addcontentsline{toc}{chapter}{How to use this guide}
+
+This guide follows Chapters~2 to~10 of López's \emph{Point-Set Topology},
+keeping his chapter numbers. His Chapter~1 is an introduction, and his
+Chapter~11 (the fundamental group) is beyond the scope of the book; the
+guide has a short note on it. The guide does not explain the theory again:
+that is the job of the book \emph{Topology}, referred to below as \emph{the
+book}. For each chapter of López it has four parts.
+\begin{itemize}
+  \item \textbf{Where it is in the book}: a table matching each section to
+        the chapters and results of the book.
+  \item \textbf{What López does differently}: definitions, proof strategies,
+        notation, order of results.
+  \item \textbf{Points to watch}: conventions that differ from the book,
+        and the occasional misprint.
+  \item \textbf{Exercises}: every chapter of López ends with \emph{worked
+        exercises}, solved in his text, and \emph{suggested exercises},
+        without solutions. The guide solves every suggested exercise in
+        full. Each is restated in our own words and referred to by López's
+        number: 2.7.1 is the first exercise of his Section~2.7. Results and
+        worked exercises of López are cited by his numbers (Theorem~2.2.3,
+        Exercise~2.18); results of the book by ``the book''.
+\end{itemize}
+
+\paragraph{Notation.} López writes ``space'' for topological space, $\tau_u$
+for the Euclidean (usual) topology, $\tau_D$, $\tau_T$, $\tau_{CF}$ for the
+discrete, trivial (indiscrete) and cofinite topologies, $\tau_S$ for the
+Sorgenfrey topology, $\tau_r$ and $\tau_{sr}$ for the right order topology
+(basis $[a,\infty)$) and the strictly right order topology (basis
+$(a,\infty)$), $\tau_l$, $\tau_{sl}$ for their left analogues, $\mathscr
+U_x$ for the neighbourhoods of $x$, $\tau_{|A}$ for the relative topology,
+and ``basis'' where the book says ``base''.
+
+\tableofcontents
+
+\mainmatter
+\setcounter{chapter}{1}
+\include{chapters/ch02}
+\include{chapters/ch03}
+
+\backmatter
+\end{document}
