@@ -1,0 +1,308 @@
+% Reading guide to Lopez, Chapter 6: Homeomorphisms and Topological Invariants
+\chapter{Homeomorphisms and Topological Invariants}
+\label{lo6}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+López & Topic & The book \\
+\midrule
+6.1 & homeomorphisms; intervals &
+  Definition~\bookref{continuous-maps:def:homeomorphism},
+  Proposition~\bookref{connectedness:prop:removing} \\
+6.2 & topological invariants &
+  Proposition~\bookref{continuous-maps:prop:invariants} \\
+6.3 & homeomorphisms in Euclidean spaces &
+  Theorem~\bookref{continuous-maps:thm:convex},
+  Proposition~\bookref{continuous-maps:prop:stereographic} \\
+6.4 & embeddings; open and closed maps &
+  Definition~\bookref{continuous-maps:def:embedding},
+  Example~\bookref{continuous-maps:ex:embeddings} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What López does differently}
+% =====================================================================
+
+\paragraph{Explicit homeomorphisms.} Section~6.3 and many exercises build
+homeomorphisms by formulas: affine maps, radial maps, graphs over domains.
+The book proves the general statement that every compact convex body in
+$\R^n$ is homeomorphic to a closed ball, through its gauge
+(Theorem~\bookref{continuous-maps:thm:convex}), and builds the
+stereographic projection.
+
+\paragraph{Intervals before connectedness.} His Theorem~6.1.9 classifies
+intervals up to homeomorphism using the intermediate value theorem of
+calculus; the book does it in \bookch{ch:connectedness} by removing points.
+
+\paragraph{Invariance of dimension.} His Theorem~6.1.6 ($\R^n\cong\R^m$ only
+if $n=m$) is stated without a general proof, as in the book, which proves
+the case $m=1$ (Proposition~\bookref{connectedness:prop:removing}).
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Bijective and continuous is not enough]
+A continuous bijection need not be a homeomorphism (Exercise~6.6.14 below).
+It is one when the domain is compact and the target Hausdorff
+(Theorem~\bookref{compactness:thm:closed-map}), which is how most of the
+homeomorphisms between compact sets in this chapter can be checked.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{lexercise}{6.6.1}{Homeomorphisms by interiors, exteriors,
+boundaries}
+Show that a bijection $f$ is a homeomorphism iff, for all $A$, (1)
+$\operatorname{int}f(A)=f(\operatorname{int}A)$; or (2)
+$\operatorname{ext}f(A)=f(\operatorname{ext}A)$; or (3) $\bd f(A)=f(\bd A)$.
+\end{lexercise}
+\solutionhead
+A homeomorphism carries open sets, closed sets and hence interiors, closures,
+exteriors and boundaries to the same of the image. Conversely:
+
+(1) For $O$ open, $f(O)=f(\operatorname{int}O)=\operatorname{int}f(O)$, so
+$f$ is open and $f^{-1}$ is continuous. For $V$ open in $Y$ and
+$A=f^{-1}(V)$, $f(\operatorname{int}A)=\operatorname{int}V=V=f(A)$, so
+$\operatorname{int}A=A$ by injectivity: $f$ is continuous.
+
+(2) As $f$ is bijective, $f(X\setminus A)=Y\setminus f(A)$, and
+$\operatorname{ext}=\operatorname{int}$ of the complement; so (2) for $A$ is
+(1) for $X\setminus A$.
+
+(3) If $F$ is closed, $\bd F\subset F$, so $\bd f(F)=f(\bd F)\subset f(F)$ and
+$f(F)$ is closed: $f^{-1}$ is continuous. If $G\subset Y$ is closed and
+$A=f^{-1}(G)$, then $f(\bd A)=\bd G\subset G=f(A)$, so $\bd A\subset A$ and
+$A$ is closed: $f$ is continuous.
+
+\begin{lexercise}{6.6.2}{Three topologies on three points}
+On $X=\{a,b,c\}$, show that $\tau_1=\{\varnothing,X,\{a\},\{a,b\}\}$ and
+$\tau_2=\{\varnothing,X,\{b\},\{b,c\}\}$ are homeomorphic and
+$\tau_3=\{\varnothing,X,\{a\},\{b,c\}\}$ is not. How many topologies on $X$
+are there up to homeomorphism?
+\end{lexercise}
+\solutionhead
+$a\mapsto b$, $b\mapsto c$, $c\mapsto a$ maps $\{a\}$ to $\{b\}$ and $\{a,b\}$
+to $\{b,c\}$: a homeomorphism from $(X,\tau_1)$ to $(X,\tau_2)$. In $\tau_3$
+the set $\{a\}$ is open and closed, while $\tau_1$ has no proper non-empty
+open and closed set; so they are not homeomorphic. Up to homeomorphism there
+are nine topologies, the nine types of Exercise~2.7.1 (a homeomorphism of a
+finite space is a renaming of the points).
+
+\begin{lexercise}{6.6.3}{Metrizability is invariant}
+Show that metrizability is a topological invariant.
+\end{lexercise}
+\solutionhead
+Let $h\colon X\to Y$ be a homeomorphism and $d$ a metric inducing the
+topology of $Y$. Then $d_h(x,x')=d(h(x),h(x'))$ is a metric on $X$, and its
+balls are $h^{-1}(B_r(h(x)))$; since $h$ maps a basis of $X$ to a basis of
+$Y$ and conversely, $d_h$ induces the topology of $X$.
+
+\begin{lexercise}{6.6.4}{Trivial and cofinite topologies are rigid}
+If $Y$ is homeomorphic to a trivial space, its topology is trivial; same for
+the cofinite topology.
+\end{lexercise}
+\solutionhead
+The open sets of $Y$ are the images of the open sets of $X$ under the
+homeomorphism: $\varnothing$ and $Y$ in the first case. In the second, a
+bijection maps finite sets to finite sets and complements to complements, so
+the images of the cofinite open sets are the cofinite open sets of $Y$.
+
+\begin{lexercise}{6.6.5}{The plane and a half-plane}
+Find a homeomorphism from $\R^2$ onto $\{y>0\}$.
+\end{lexercise}
+\solutionhead
+$(x,y)\mapsto(x,e^y)$, with inverse $(x,y)\mapsto(x,\log y)$; both are
+continuous.
+
+\begin{lexercise}{6.6.6}{Annuli}
+Show that $\{r^2\le x^2+y^2\le R^2\}$ ($0<r<R$) is homeomorphic to
+$S^1\times[0,1]$, and the open annulus to $S^1\times(0,1)$.
+\end{lexercise}
+\solutionhead
+$F(u,t)=(r+t(R-r))\,u$ for $u\in S^1$, with inverse $p\mapsto\bigl(
+\frac p{\norm p},\frac{\norm p-r}{R-r}\bigr)$; both are continuous, and $F$
+maps $S^1\times[0,1]$ onto the closed annulus and $S^1\times(0,1)$ onto the
+open one.
+
+\begin{lexercise}{6.6.7}{Explicit homeomorphisms}
+Find homeomorphisms between: (1) the parts $z\ge1$ and $z\le0$ of the
+cylinder $x^2+y^2=1$; (2) the cylinders $x^2+y^2=1$ and $x^2+z^2=1$; (3)
+$[0,1)$ and $\{(0,y,0):-1<y\le0\}$; (4) the graphs of $\sin$ and $\cos$;
+(5) $\N$ and $\Z$; (6) the planes $x-y=0$ and $x-y-z=0$ of $\R^3$.
+\end{lexercise}
+\solutionhead
+(1) $(x,y,z)\mapsto(x,y,1-z)$. (2) $(x,y,z)\mapsto(x,z,y)$. (3)
+$t\mapsto(0,-t,0)$. (4) $(x,y)\mapsto(x-\frac\pi2,y)$, since
+$\cos(x-\frac\pi2)=\sin x$. (5) Both are discrete, so any bijection works,
+for instance $n\mapsto\frac n2$ for even $n$ and $n\mapsto\frac{1-n}2$ for odd
+$n$. (6) $(s,s,t)\mapsto(s+t,s,t)$, the restriction of a linear map, with
+inverse $(x,y,z)\mapsto(y,y,z)$.
+
+\begin{lexercise}{6.6.8}{Copies of the line}
+Find homeomorphisms from $\R$ onto (1) $(0,1)\times\{0\}$; (2) the bridge
+$(\{0,1\}\times(0,1])\cup([0,1]\times\{1\})$; (3) the spiral
+$\{e^t(\cos t,\sin t):0<t<4\pi\}$.
+\end{lexercise}
+\solutionhead
+Each is homeomorphic to an open interval, and open intervals are
+homeomorphic to $\R$ (for instance $t\mapsto\frac12+\frac1\pi\arctan t$ maps
+$\R$ onto $(0,1)$). (1) $t\mapsto(t,0)$ on $(0,1)$. (2) On $(0,3)$, let
+$\gamma(s)=(0,s)$ for $s\le1$, $(s-1,1)$ for $1\le s\le2$ and $(1,3-s)$ for
+$s\ge2$: a continuous bijection onto the bridge, whose inverse is continuous
+on each of the three closed pieces (it is a coordinate plus a constant),
+hence continuous by the pasting lemma. (3) $t\mapsto e^t(\cos t,\sin t)$ on
+$(0,4\pi)$ is a continuous injection, since $\abs{e^t(\cos t,\sin t)}=e^t$ is
+injective, and its inverse $p\mapsto\log\abs p$ is continuous.
+
+\begin{lexercise}{6.6.9}{Intervals of the Sorgenfrey line}
+Show that all bounded open intervals of the Sorgenfrey line are
+homeomorphic. What about other intervals? Is $[0,\infty)$ homeomorphic to
+$(-\infty,0]$?
+\end{lexercise}
+\solutionhead
+An increasing affine map $x\mapsto\alpha x+\beta$ ($\alpha>0$) maps each
+$[u,v)$ onto a half-open interval, so it is a homeomorphism of the Sorgenfrey
+line and maps $(a,b)$ onto $(c,d)$, $[a,b)$ onto $[c,d)$, and so on.
+
+Much more is true. The sets $[n,n+1)$, $n\in\Z$, are open and closed and
+partition $\R$; the sets $[a_n,a_{n+1})$, for an increasing sequence
+$(a_n)_{n\in\Z}$ with limits $0$ and $1$, partition $(0,1)$; and
+$[1-2^{-n},1-2^{-n-1})$, $n\ge0$, partition $[0,1)$. Each piece is a
+Sorgenfrey copy of $[0,1)$. Matching the pieces by a bijection of the index
+sets and the pieces by affine maps gives a bijection that is a homeomorphism
+on each open piece, hence a homeomorphism. So $\R$, $(0,1)$, $[0,1)$ and
+also the rays $(a,\infty)$, $[a,\infty)$, $(-\infty,b)$ are all
+homeomorphic. An interval with a largest element $b$ is different: $b$ is
+isolated in it, since $[b,b+1)$ meets it only in $b$, while the intervals
+above have no isolated point. The intervals $(a,b]$, $[a,b]$ and
+$(-\infty,b]$ are the disjoint union of an interval of the first kind and an
+isolated point, so they are homeomorphic to each other and not to the
+others. In particular $[0,\infty)$ is not homeomorphic to $(-\infty,0]$.
+
+\begin{lexercise}{6.6.10}{Regions between two graphs}
+If $f<g$ are continuous on $\R$, show that $\{f(x)\le y\le g(x)\}\cong\R\times
+[0,1]$.
+\end{lexercise}
+\solutionhead
+$(x,t)\mapsto(x,(1-t)f(x)+tg(x))$ is continuous with continuous inverse
+$(x,y)\mapsto\bigl(x,\frac{y-f(x)}{g(x)-f(x)}\bigr)$.
+
+\begin{lexercise}{6.6.11}{The circle and the segment}
+Show that $S^1$ has the property that every continuous real function attains
+a maximum, but is not homeomorphic to $[0,1]$.
+\end{lexercise}
+\solutionhead
+A continuous $f$ on $S^1$ gives the continuous $t\mapsto f(\cos t,\sin t)$ on
+$[0,2\pi]$, with the same image, and this attains its maximum. (Both spaces
+are compact.) Removing any point from $S^1$ leaves a connected space (an arc,
+homeomorphic to an interval), while $[0,1]\setminus\{\frac12\}$ is not
+connected; a homeomorphism would preserve this
+(Proposition~\bookref{connectedness:prop:removing}).
+
+\begin{lexercise}{6.6.12}{The square map}
+Is $x\mapsto x^2$ open, closed, for the Euclidean and for the Sorgenfrey
+topology?
+\end{lexercise}
+\solutionhead
+\emph{Euclidean.} Not open: $f(\R)=[0,\infty)$. Closed: if $F$ is closed and
+$x_n^2\to y$ with $x_n\in F$, then $(x_n)$ is bounded, a subsequence converges
+to some $x\in F$, and $y=x^2\in f(F)$.
+
+\emph{Sorgenfrey.} Not open: $f([-1,0))=(0,1]$ is not open. Not closed:
+$[-1,0)$ is closed (its complement is a union of half-open intervals), but
+$(0,1]$ is not, since every $[0,\eps)$ meets it.
+
+\begin{lexercise}{6.6.13}{The fixed-point property}
+Show that the fixed-point property is a topological invariant.
+\end{lexercise}
+\solutionhead
+Let $h\colon X\to Y$ be a homeomorphism and $g\colon Y\to Y$ continuous. Then
+$h^{-1}\circ g\circ h$ has a fixed point $x_0$, and $g(h(x_0))=h(x_0)$.
+
+\begin{lexercise}{6.6.14}{Wrapping an interval onto the circle}
+For $f(t)=(\cos t,\sin t)$, show that $f|_{[0,2\pi]}$ is closed but not
+open, and that $f|_{[0,2\pi)}$ is a continuous bijection onto $S^1$ but not a
+homeomorphism.
+\end{lexercise}
+\solutionhead
+$f|_{[0,2\pi]}$ is closed, as a continuous map from a compact space to a
+Hausdorff one (Theorem~\bookref{compactness:thm:closed-map}). It is not open:
+$[0,\pi)$ is open in $[0,2\pi]$, but its image contains $(1,0)$ and no point
+$(\cos t,\sin t)$ with $t$ slightly less than $2\pi$, so it is not a
+neighbourhood of $(1,0)$. The bijection $f|_{[0,2\pi)}$ is not a
+homeomorphism: $f(2\pi-\frac1n)\to(1,0)=f(0)$ while $2\pi-\frac1n\not\to0$.
+
+\begin{lexercise}{6.6.15}{Two real functions}
+Are $f(x)=\frac1{1+x^2}$ and $\sin$ open or closed maps of $\R$?
+\end{lexercise}
+\solutionhead
+Neither is open: $f(\R)=(0,1]$ and $\sin(\R)=[-1,1]$ are not open. Neither is
+closed: $f(\R)=(0,1]$ is not closed; and $F=\{2n\pi+\frac\pi2+\frac1n:n\ge1\}$
+is closed (its points are more than $1$ apart) while
+$\sin(F)=\{\cos\frac1n\}$ accumulates at $1\notin\sin(F)$.
+
+\begin{lexercise}{6.6.16}{Inclusions}
+Show that the inclusion $A\hookrightarrow X$ is open (closed) iff $A$ is
+open (closed).
+\end{lexercise}
+\solutionhead
+The image of $A$ itself is $A$. Conversely, the open sets of $A$ are the
+sets $U\cap A$ with $U$ open in $X$, which are open in $X$ when $A$ is open;
+likewise for closed sets.
+
+\begin{lexercise}{6.6.17}{An embedding with non-open image}
+With the topology $\tau(\beta_{sr})$ of rays $(a,\infty)$ on $\R$, show that
+$\arctan\colon(0,\infty)\to\R$ is an embedding whose image is not open.
+\end{lexercise}
+\solutionhead
+The open sets of $(0,\infty)$ are $\varnothing$ and the rays $(b,\infty)$,
+$b\ge0$. $\arctan$ is injective and continuous: $\arctan^{-1}((a,\infty))$
+is $(0,\infty)$, $(\tan a,\infty)$ or $\varnothing$ according as $a\le0$,
+$0<a<\frac\pi2$ or $a\ge\frac\pi2$. It maps $(b,\infty)$ onto
+$(\arctan b,\frac\pi2)=(\arctan b,\infty)\cap(0,\frac\pi2)$, which is open in
+the image $(0,\frac\pi2)$; so it is a homeomorphism onto its image. The image
+is not open, being bounded.
+
+\begin{lexercise}{6.6.18}{Linear isomorphisms}
+For a basis $\{e_i\}$ of $\R^n$ and $f_B(x)=\sum x_ie_i$, show that the
+direct image topology $\{f_B(O):O\in\tau_u\}$ is $\tau_u$.
+\end{lexercise}
+\solutionhead
+$f_B$ and its inverse are linear, hence continuous
+(Theorem~\bookref{continuity:thm:linear}); so $f_B$ is a homeomorphism of
+$(\R^n,\tau_u)$ and $f_B(O)$ is open iff $O$ is.
+
+\begin{lexercise}{6.6.19}{Two pairs of lines}
+Show that the unions of two pairs of disjoint lines in $\R^3$ are
+homeomorphic.
+\end{lexercise}
+\solutionhead
+Two disjoint lines are closed, so each is open and closed in their union.
+Parametrize $L_i$ and $R_i$ by affine maps $\R\to L_i$, $\R\to R_i$ (which
+are homeomorphisms onto the lines) and let $h$ map $L_i$ onto $R_i$ through
+these parametrizations. Its restriction to each piece of a finite closed
+cover is continuous, and so is that of its inverse: $h$ is a homeomorphism
+by the pasting lemma. (Whether the lines are parallel or skew does not
+matter.)
+
+\begin{lexercise}{6.6.20}{Pairs of circles}
+Writing $S^1_r(a)$ for the circle of centre $a$ and radius $r$, show that
+$S^1_1(-1,0)\cup S^1_2(3,0)\cong S^1_3(-4,0)\cup S^1_4(6,0)$ and
+$S^1_1(-1,0)\cup S^1_1(1,0)\cong S^1_2(-2,0)\cup S^1_2(2,0)$.
+\end{lexercise}
+\solutionhead
+In the first pair, the circles are disjoint (distance between centres $4>3$
+and $10>7$), hence open and closed in their unions; map each circle onto the
+corresponding one by a similarity $p\mapsto a'+\frac{r'}r(p-a)$ and use the
+pasting lemma. In the second, both unions are figure eights touching at the
+origin, and $p\mapsto2p$ maps the first onto the second.

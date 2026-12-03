@@ -139,11 +139,15 @@ Show that $f\colon X\to Y$ between metric spaces is uniformly continuous iff
 $d(x_n,z_n)\to0$ implies $d'(f(x_n),f(z_n))\to0$.
 \end{lexercise}
 \solutionhead
-If $f$ is uniformly continuous, given $\eps$ take $\delta$; for $n$ large
-$d(x_n,z_n)<\delta$, so $d'(f(x_n),f(z_n))<\eps$. If not, there are $\eps>0$
-and $x_n$, $z_n$ with $d(x_n,z_n)<\frac1n$ and $d'(f(x_n),f(z_n))\ge\eps$, a
-pair of sequences violating the condition. (The book's
-Proposition~\bookref{uniform-continuity:prop:sequential}.)
+Suppose $f$ uniformly continuous. Given $\eps>0$, take the corresponding
+$\delta$. For $n$ large, $d(x_n,z_n)<\delta$, and then
+$d'(f(x_n),f(z_n))<\eps$. Suppose $f$ is not uniformly continuous. Then there
+are $\eps>0$ and points $x_n$, $z_n$ with
+\[
+  d(x_n,z_n)<\tfrac1n\quad\text{and}\quad d'(f(x_n),f(z_n))\ge\eps,
+\]
+a pair of sequences violating the condition. (This is
+Proposition~\bookref{uniform-continuity:prop:sequential} of the book.)
 
 \begin{lexercise}{5.5.8}{Open sets as preimages}
 In a metric space, show that $O$ is open iff $O=f^{-1}(G)$ for some
