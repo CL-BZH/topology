@@ -1,0 +1,241 @@
+% Reading guide to Lopez, Chapter 9: Compactness
+\chapter{Compactness}
+\label{lo9}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+López & Topic & The book \\
+\midrule
+9.1 & compact spaces and subsets &
+  Definition~\bookref{compactness:def:compact},
+  Example~\bookref{compactness:ex:compact} \\
+ & compact sets in Hausdorff spaces; maps &
+  Proposition~\bookref{compactness:prop:separate},
+  Theorem~\bookref{compactness:thm:closed-map} \\
+ & Tychonoff for two factors &
+  Exercise~\bookref{compactness:exr:tube},
+  Theorem~\bookref{compactness:thm:tychonoff} \\
+9.2 & Heine--Borel; Bolzano--Weierstrass &
+  Theorem~\bookref{metric-compactness:thm:heine-borel},
+  Theorem~\bookref{convergence:thm:bolzano} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+His Chapter~9 covers the topological half of the book's
+\bookch{ch:compactness} and the Euclidean results of
+\bookch{ch:metric-compactness}.
+
+% =====================================================================
+\section{What López does differently}
+% =====================================================================
+
+\paragraph{$[0,1]$ is compact by connectedness.} His Theorem~9.1.4 proves
+that closed bounded intervals are compact with an argument modelled on the
+connectedness of intervals; Exercise~9.4.11 asks for the direct supremum
+argument. The book obtains it in \bookch{ch:metric-compactness} from
+sequential compactness and total boundedness.
+
+\paragraph{Only finite products.} His Tychonoff theorem (9.1.7) is for two
+factors, by the tube argument. The book proves the general theorem with
+ultrafilters (Theorem~\bookref{compactness:thm:tychonoff}).
+
+\paragraph{What the book adds.} Compactness by nets and ultrafilters, a
+compact space with a sequence that has no convergent subsequence, local
+compactness and the one-point compactification, and, in metric spaces, the
+equivalence with completeness plus total boundedness.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Exercise 9.4.8]
+As printed (``$f^{-1}(\{x\})$ is infinite for \emph{all} $x$''), the
+statement is false. The map $f\colon\R\to[0,1]$ equal to $0$ on
+$(-\infty,0]$, to $t$ on $[0,1]$ and to $1$ on $[1,\infty)$ is continuous,
+onto and closed (the image of a closed set $F$ is $(F\cap[0,1])$ together
+with $0$ and/or $1$ when $F$ meets the corresponding half-line), yet
+$f^{-1}(\{\frac12\})$ is a single point. What compactness gives is that
+\emph{some} fibre is infinite (indeed unbounded); the solution below proves
+this.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{lexercise}{9.4.1}{Intersections and unions}
+Find compact $A$, $B$ with $A\cap B$ not compact, and non-compact $A$, $B$
+with $A\cup B$ compact.
+\end{lexercise}
+\solutionhead
+In the line with two origins, the two copies of $[-1,1]$ are compact and
+their intersection is homeomorphic to $[-1,1]\setminus\{0\}$
+(Exercise~\bookref{compactness:exr:intersections}). In $\R$, $[0,1)$ and
+$(0,1]$ are not compact, and their union $[0,1]$ is.
+
+\begin{lexercise}{9.4.2}{Distance to a compact set}
+If $A$ is compact, show that $d(a,B)=d(A,B)$ for some $a\in A$, and that
+$d(A,B)>0$ if moreover $B$ is closed and disjoint from $A$.
+\end{lexercise}
+\solutionhead
+$a\mapsto d(a,B)$ is $1$-Lipschitz, so it attains its minimum on $A$, and
+$\min_{a}d(a,B)=d(A,B)$ by 4.6.7. If $B$ is closed and $a\notin B$, then
+$d(a,B)>0$.
+
+\begin{lexercise}{9.4.3}{Compact sets for initial segments}
+Find the compact subsets of $\R$ for the topology
+$\{\varnothing,\R\}\cup\{[0,a):a>0\}$.
+\end{lexercise}
+\solutionhead
+If $K$ contains a negative number, every open cover of $K$ contains $\R$
+(the only open set containing that number), so $K$ is compact. If
+$K\subset[0,\infty)$ has a largest element $s$, a member of the cover
+containing $s$ is $\R$ or $[0,a)$ with $a>s$, and contains $K$: $K$ is
+compact. If $K\subset[0,\infty)$ is non-empty without a largest element, the
+sets $[0,t)$ with $t<\sup K$ cover $K$ without finite subcover. So $K$ is
+compact iff it is empty, contains a negative number, or has a largest
+element.
+
+\begin{lexercise}{9.4.4}{Compact sets of Exercise 2.13}
+For $X=[-1,1]$ with open sets those not containing $0$ and those containing
+$(-1,1)$, find the compact subsets.
+\end{lexercise}
+\solutionhead
+If $0\notin K$, every singleton $\{x\}$, $x\in K$, is open, so $K$ is discrete
+and compact iff finite. If $0\in K$, a member of any cover contains $0$,
+hence $(-1,1)$, and at most two more members cover $K\cap\{-1,1\}$; so $K$ is
+compact. The compact sets are the finite sets and the sets containing $0$.
+
+\begin{lexercise}{9.4.5}{Derived sets}
+In a Hausdorff space, show that the derived set of a compact set is compact.
+\end{lexercise}
+\solutionhead
+In a $T_1$ space the derived set $A'$ is closed: if $x\in\cl{A'}$ and $U$ is
+an open neighbourhood of $x$, $U$ contains some $y\in A'$; if $y=x$ we are
+done, and otherwise $U\setminus\{x\}$ is an open neighbourhood of $y$, so it
+contains a point of $A$ other than $x$. And $A'\subset\cl A=A$, since compact
+sets of a Hausdorff space are closed. So $A'$ is a closed subset of the
+compact $A$.
+
+\begin{lexercise}{9.4.6}{Closures and interiors of compact sets}
+Find sets $A$ with: (1) $A$ not compact, $\cl A$ compact; (2) $A$ compact,
+$\cl A$ not compact; (3) $A$ not compact, $\interior A$ compact; (4) $A$
+compact, $\interior A$ not compact.
+\end{lexercise}
+\solutionhead
+(1) $(0,1)$ in $\R$. (2) In $\R$ with the included point topology for $0$,
+$\{0\}$ is compact, and its closure is $\R$ (every closed set other than $\R$
+misses $0$), which is not compact (the cover by the sets $\{0,x\}$ has no
+finite subcover). In a Hausdorff space this cannot happen. (3) $\Q\subset\R$,
+with empty interior. (4) $[0,1]$, with interior $(0,1)$.
+
+\begin{lexercise}{9.4.7}{Swapping rationals and irrationals}
+Show that no continuous $f\colon[0,1]\to\R$ maps rationals to irrationals
+and irrationals to rationals.
+\end{lexercise}
+\solutionhead
+The image would be an interval (connectedness) contained in
+$f([0,1]\cap\Q)\cup\Q$, a countable set; so $f$ would be constant, with value
+both irrational ($f(0)$) and rational ($f(\frac{\sqrt2}2)$).
+
+\begin{lexercise}{9.4.8}{Closed maps of the line into a compact space
+(corrected)}
+If $X$ is compact and $f\colon\R\to X$ is continuous and closed, show that
+some fibre $f^{-1}(\{x\})$ is infinite.
+\end{lexercise}
+\solutionhead
+The sets $f([n,\infty))$, $n\in\N$, are closed (as $f$ is closed), non-empty
+and decreasing, so by compactness they have a common point $x$. Then
+$f^{-1}(\{x\})$ meets every $[n,\infty)$, so it is unbounded, hence infinite.
+(See the pitfall for why ``every fibre'' is false.)
+
+\begin{lexercise}{9.4.9}{Uniform continuity on compact spaces}
+If $X$ is a compact metric space, show that every continuous $f\colon X\to Y$
+is uniformly continuous.
+\end{lexercise}
+\solutionhead
+This is the Heine--Cantor theorem
+(Theorem~\bookref{uniform-continuity:thm:heine-cantor}): if not, there are
+$\eps>0$ and $x_n,z_n$ with $d(x_n,z_n)\to0$ and $e(f(x_n),f(z_n))\ge\eps$; a
+subsequence $x_{n_k}\to x$, then $z_{n_k}\to x$, and continuity at $x$ gives
+$e(f(x_{n_k}),f(z_{n_k}))\to0$.
+
+\begin{lexercise}{9.4.10}{No compact neighbourhoods in the Sorgenfrey line}
+Show that no point of the Sorgenfrey line has a compact neighbourhood.
+\end{lexercise}
+\solutionhead
+Compact subsets of the Sorgenfrey line are countable, while a neighbourhood
+contains an uncountable $[x,x+\eps)$
+(Exercise~\bookref{compactness:exr:sorgenfrey}).
+
+\begin{lexercise}{9.4.11}{$[0,1]$ is compact, by suprema}
+Let $\{O_i\}$ be a cover of $[0,1]$ by open sets of $\R$ and $A$ the set of
+$x\in[0,1]$ such that $[0,x]$ is covered by finitely many $O_i$. Show that
+$\sup A=1$ and that $[0,1]$ is covered by finitely many $O_i$.
+\end{lexercise}
+\solutionhead
+$0$ lies in some $O_i$, which contains $[0,\eps]$ for some $\eps>0$; so
+$\eps\in A$ and $\alpha=\sup A>0$. If $\alpha<1$, choose $O_j\ni\alpha$ and
+$\delta>0$ with $(\alpha-\delta,\alpha+\delta)\subset O_j$, and $x\in A$ with
+$x>\alpha-\delta$. The finitely many sets covering $[0,x]$, together with
+$O_j$, cover $[0,\min(\alpha+\frac\delta2,1)]$, so this point is in $A$,
+contradicting $\alpha=\sup A$. So $\alpha=1$. Choose $O_k\ni1$ containing
+$(1-\eps,1]$ and $x\in A$ with $x>1-\eps$: the sets covering $[0,x]$ and $O_k$
+cover $[0,1]$.
+
+\begin{lexercise}{9.4.12}{A collar of the circle}
+If $O$ is open in the closed disc $D^2$ and contains $S^1$, show that
+$D^2=B_r(0)\cup O$ for some $r<1$.
+\end{lexercise}
+\solutionhead
+$K=D^2\setminus O$ is closed in the compact $D^2$, hence compact, and misses
+$S^1$. If $K=\varnothing$ any $r$ works; otherwise the norm attains on $K$ a
+maximum $\rho<1$, and any $r\in(\rho,1)$ works.
+
+\begin{lexercise}{9.4.13}{The Hawaiian earring}
+Show that $H=\bigcup_nA_n$, $A_n$ the circle of centre $(\frac1n,0)$ and
+radius $\frac1n$, is compact and connected.
+\end{lexercise}
+\solutionhead
+$H$ is bounded. It is closed: if $p_k\in A_{n_k}$ and $p_k\to p$, either
+infinitely many $n_k$ are equal, and $p$ is in that (closed) circle, or
+$n_k\to\infty$ along a subsequence, and $\abs{p_k}\le\frac2{n_k}\to0$ gives
+$p=0\in H$. So $H$ is compact (Heine--Borel). The circles are connected and
+all contain the origin, so $H$ is connected.
+
+\begin{lexercise}{9.4.14}{Iterated images}
+For continuous $f$ on a compact Hausdorff $X\ne\varnothing$, let $X_1=X$ and
+$X_{n+1}=f(X_n)$. Show that $A=\bigcap_nX_n\ne\varnothing$ and $f(A)=A$.
+\end{lexercise}
+\solutionhead
+The $X_n$ are compact, hence closed, non-empty, and decreasing ($X_2\subset
+X_1$, and $X_{n+1}=f(X_n)\subset f(X_{n-1})=X_n$); so $A\ne\varnothing$. Then
+$f(A)\subset\bigcap_nf(X_n)=\bigcap_nX_{n+1}=A$. Conversely, let $y\in A$. The
+sets $f^{-1}(\{y\})\cap X_n$ are closed ($\{y\}$ is closed), decreasing and
+non-empty (as $y\in X_{n+1}=f(X_n)$), so they have a common point $x$; then
+$x\in A$ and $y=f(x)\in f(A)$.
+
+\begin{lexercise}{9.4.15}{Compact spaces with homeomorphic punctures}
+If $X$, $Y$ are compact Hausdorff and $X\setminus\{x\}\cong Y\setminus\{y\}$,
+show that $X\cong Y$.
+\end{lexercise}
+\solutionhead
+Let $Z=X\setminus\{x\}$. By the uniqueness of the one-point compactification
+(Theorem~\bookref{compactness:thm:alexandroff}~(iii)), both $X$ and $Y$ are
+homeomorphic to $Z^*$.
+
+\begin{lexercise}{9.4.16}{Compactness by maxima}
+Show that $A\subset\R$ is compact iff every continuous real function on $A$
+has a maximum.
+\end{lexercise}
+\solutionhead
+Continuous functions on compact sets attain their maximum. If $A$ is not
+compact, it is unbounded or not closed. If it is unbounded above (below),
+$x\mapsto x$ ($x\mapsto-x$) has no maximum. If $p\in\cl A\setminus A$, then
+$x\mapsto-\abs{x-p}$ is continuous on $A$, with supremum $0$ not attained.
