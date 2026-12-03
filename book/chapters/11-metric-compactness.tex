@@ -1,24 +1,519 @@
-% Chapter 11: Compactness in Metric Spaces -- not written yet
+% Chapter 11: Compactness in Metric Spaces
 \chapter{Compactness in Metric Spaces}
 \label{ch:metric-compactness}
 \chaptersubtitle{Every sequence has a convergent subsequence}
 
-\begin{chapterplan}
-\begin{itemize}
-  \item compactness by open covers; sequential compactness
-  \item compact $=$ complete and totally bounded
-  \item the Heine--Borel theorem in $\R^n$
-  \item continuous maps on compact spaces: extreme values, uniform continuity,
-        the Lebesgue number
-  \item nearest points revisited; local compactness
-  \item all norms on a finite-dimensional space are equivalent
-\end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+Compactness is the property that makes infinite sets behave like finite
+ones. A continuous real function on a finite set has a largest value; on a
+compact set it does too. A sequence in a finite set repeats some value
+infinitely often; in a compact set it has a convergent subsequence. Two
+definitions compete: every open cover has a finite subcover (the
+topological definition, used in Part~II), and every sequence has a
+convergent subsequence (the one used in analysis). In metric spaces they are
+equivalent, and both are equivalent to ``complete and totally bounded''.
+In $\R^n$, compact means closed and bounded. Compactness is the usual
+reason why an optimization problem has a solution, why a projection onto a
+closed set exists, and why, on a finite-dimensional space, all norms define
+the same topology, so that ``convergence of the parameters'' of a model has an
+unambiguous meaning.
 
+You will learn:
+\begin{itemize}
+  \item four equivalent definitions of compactness for metric spaces, and
+        the Lebesgue number of a cover;
+  \item compact subsets, and the Heine--Borel theorem in $\R^n$;
+  \item continuous maps on compact spaces: compact images, extreme values,
+        inverses;
+  \item nearest points and spaces whose closed bounded sets are compact;
+  \item local compactness;
+  \item the equivalence of norms in finite dimension, and Riesz's theorem:
+        the closed unit ball is compact only in finite dimension.
+\end{itemize}
+\prerequisites{\cref{ch:boundedness,ch:completeness}.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Compact metric spaces}
+\label{metric-compactness:sec:compact}
+% =====================================================================
+
+\begin{definition}[Open cover, compactness]
+\label{metric-compactness:def:compact}
+An \emph{open cover} of a metric space $X$ is a family $\mathcal U$ of open
+sets whose union is $X$; a \emph{subcover} is a subfamily that still covers
+$X$. $X$ is \emph{compact} if every open cover has a finite subcover, and
+\emph{sequentially compact} if every sequence in $X$ has a subsequence
+converging in $X$.
+\end{definition}
+
+A family of sets has the \emph{finite intersection property} if every finite
+subfamily has non-empty intersection.
+
+\begin{lemma}[Lebesgue number]
+\label{metric-compactness:lem:lebesgue}
+Let $X$ be sequentially compact and $\mathcal U$ an open cover. There is
+$r>0$, a \emph{Lebesgue number} of $\mathcal U$, such that every ball
+$\ball xr$ lies in some member of $\mathcal U$.
+\end{lemma}
+
+\begin{proof}
+If not, for each $n$ there is $x_n$ such that $\ball{x_n}{\frac1n}$ lies in
+no member of $\mathcal U$. A subsequence converges to some $x$, which lies in
+some $U\in\mathcal U$, with $\ball x\eps\subset U$ for some $\eps>0$. Choose
+$k$ in the subsequence with $d(x_k,x)<\frac\eps2$ and $\frac1k<\frac\eps2$;
+then $\ball{x_k}{\frac1k}\subset\ball x\eps\subset U$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Characterizations of compactness]
+\label{metric-compactness:thm:equivalent}
+For a metric space $X$, the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item $X$ is compact;
+  \item every family of closed sets with the finite intersection property
+        has non-empty intersection;
+  \item $X$ is sequentially compact;
+  \item $X$ is complete and totally bounded.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)$\Rightarrow$(ii): if closed sets $F_i$ have empty intersection, their
+complements form an open cover; a finite subcover $X\setminus F_{i_1},\dots,
+X\setminus F_{i_k}$ means $F_{i_1}\cap\dots\cap F_{i_k}=\varnothing$.
+
+(ii)$\Rightarrow$(iii): let $(x_n)$ be a sequence and $T_m$ its tails. The
+closed sets $\cl{T_m}$ decrease and are non-empty, so they have the finite
+intersection property, and a point of $\bigcap_m\cl{T_m}$ is a cluster point
+(\cref{convergence:thm:cluster}).
+
+(iii)$\Rightarrow$(iv): every sequence has a convergent, hence Cauchy,
+subsequence, so $X$ is totally bounded (\cref{boundedness:thm:cauchy}); a
+Cauchy sequence with a convergent subsequence converges, so $X$ is complete.
+
+(iv)$\Rightarrow$(iii): every sequence has a Cauchy subsequence
+(\cref{boundedness:thm:cauchy}), which converges by completeness.
+
+(iii)$\Rightarrow$(i): let $\mathcal U$ be an open cover and $r$ a Lebesgue
+number. $X$ is totally bounded (by (iv)), so it is covered by finitely many
+balls $\ball{y_1}r,\dots,\ball{y_k}r$, each contained in some
+$U_j\in\mathcal U$. Then $U_1,\dots,U_k$ cover $X$.
+\end{proof}
+
+\begin{keyidea}
+Three faces of one property. Covers: finitely many open sets suffice.
+Sequences: nothing escapes, every sequence clusters somewhere. Metric
+structure: no hole (complete) and finitely many $\eps$-balls suffice at every
+scale (totally bounded). Since (i) uses only open sets, compactness is a
+topological property: it is preserved by homeomorphisms and by changing the
+metric to one with the same open sets.
+\end{keyidea}
+
+\begin{example}
+\label{metric-compactness:ex:compact}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item Finite spaces are compact. A convergent sequence together with its
+        limit is compact (\cref{metric-compactness:exr:sequence}).
+  \item $[a,b]$ is compact: closed in $\R$, hence complete, and bounded, hence
+        totally bounded.
+  \item $\R$ is complete and not totally bounded; $(0,1]$ is totally bounded
+        and not complete; an infinite discrete space is complete and bounded
+        but not totally bounded. None is compact. The open cover of $(0,1]$ by
+        the sets $(\frac1n,1]$ has no finite subcover.
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{Compact subsets}
+\label{metric-compactness:sec:subsets}
+% =====================================================================
+
+A subset $K$ of $X$ is compact if the subspace $K$ is. Since the open sets of
+$K$ are the traces of those of $X$, $K$ is compact if and only if every cover
+of $K$ by open sets \emph{of $X$} has a finite subcover.
+
+\begin{proposition}[Compact subsets]
+\label{metric-compactness:prop:subsets}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item A compact subset of a metric space is closed and bounded.
+  \item A closed subset of a compact space is compact.
+  \item Finite unions and arbitrary intersections of compact subsets are
+        compact.
+  \item A product $X_1\times\dots\times X_k$ of non-empty spaces, with any
+        $\mu_p$, is compact if and only if each $X_i$ is.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Compact implies complete, hence closed in any superspace
+(\cref{completeness:thm:subsets}), and totally bounded, hence bounded.
+(ii) A sequence in a closed $F\subset X$ has a subsequence converging in
+$X$, and its limit is in $F$. (iii) A sequence in $K_1\cup\dots\cup K_m$ has
+infinitely many terms in some $K_i$, hence a subsequence converging in
+$K_i$. An intersection of compact sets is a closed subset of any one of them.
+(iv) Extract successively subsequences along which the first, second, \dots,
+$k$-th coordinates converge (\cref{convergence:thm:product}). Conversely,
+$X_i$ is the image of the product under the continuous projection, and
+continuous images of compact spaces are compact
+(\cref{metric-compactness:thm:image}).
+\end{proof}
+
+\begin{theorem}[Heine--Borel]
+\label{metric-compactness:thm:heine-borel}
+A subset of $\R^n$ (with any $d_p$) is compact if and only if it is closed and
+bounded.
+\end{theorem}
+
+\begin{proof}
+Necessity is \cref{metric-compactness:prop:subsets}~(i). A closed bounded
+subset of $\R^n$ is complete (closed in a complete space) and totally
+bounded (\cref{boundedness:prop:tb-operations}).
+\end{proof}
+
+So spheres, closed balls, the Cantor set, the simplex $\{x\in\R^n:x_i\ge0,
+\sum_ix_i=1\}$ of probability vectors, and the set of orthogonal matrices in
+$\R^{n\times n}$ are compact.
+
+\begin{pitfall}[Closed and bounded is not compact in general]
+In $\ell^\infty$ the closed unit ball is closed and bounded, and the
+sequence $(e^{(m)})$ in it has no convergent subsequence. In an infinite set
+with the discrete metric, the whole space is closed and bounded and not
+compact. The Heine--Borel theorem is special to spaces such as $\R^n$
+(\cref{metric-compactness:sec:proper}).
+\end{pitfall}
+
+% =====================================================================
+\section{Continuous maps on compact spaces}
+\label{metric-compactness:sec:continuous}
+% =====================================================================
+
+\begin{theorem}[Continuous images]
+\label{metric-compactness:thm:image}
+If $X$ is compact and $f\colon X\to Y$ is continuous, then $f(X)$ is
+compact.
+\end{theorem}
+
+\begin{proof}
+If $\mathcal V$ is a cover of $f(X)$ by open sets of $Y$, the sets
+$f^{-1}(V)$, $V\in\mathcal V$, form an open cover of $X$; a finite subcover
+$f^{-1}(V_1),\dots,f^{-1}(V_k)$ gives $f(X)\subset V_1\cup\dots\cup V_k$.
+\end{proof}
+
+\begin{corollary}[Extreme values]
+\label{metric-compactness:cor:extreme}
+A continuous function $f\colon X\to\R$ on a non-empty compact space is
+bounded and attains its maximum and its minimum.
+\end{corollary}
+
+\begin{proof}
+$f(X)$ is a compact, hence closed and bounded, subset of $\R$; apply
+\cref{boundedness:prop:attain}.
+\end{proof}
+
+\begin{corollary}[More consequences]
+\label{metric-compactness:cor:consequences}
+Let $X$ be compact.
+\begin{enumerate}[label=(\roman*)]
+  \item Every continuous map from $X$ is uniformly continuous
+        (\cref{uniform-continuity:thm:heine-cantor}).
+  \item A continuous bijection $f\colon X\to Y$ is a homeomorphism.
+  \item If $K\subset Y$ is compact and $F\subset Y$ is closed and disjoint
+        from $K$, then $\dist(K,F)>0$; and $\dist(y,K)$ is attained at some
+        point of $K$.
+  \item $\Cont(X,Y)=\Cont_b(X,Y)$: continuous maps on $X$ are bounded, and
+        $\Cont(X)$ with the supremum norm is a Banach space.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(ii) If $F\subset X$ is closed, it is compact, so $f(F)$ is compact, hence
+closed; so $f$ is a closed map and $f^{-1}$ is continuous.
+(iii) The function $y\mapsto\dist(y,F)$ is continuous and positive on $K$
+(as $F$ is closed and disjoint from $K$), so its minimum on $K$ is positive.
+For $y\in Y$, $k\mapsto d(y,k)$ attains its minimum on $K$.
+(iv) Images of compact spaces are bounded; apply
+\cref{completeness:thm:functions}.
+\end{proof}
+
+The bijection $t\mapsto(\cos t,\sin t)$ from $[0,2\pi)$ onto the circle is
+not a homeomorphism (\cref{continuity:ex:homeo}); $[0,2\pi)$ is not compact.
+In (iii), compactness is needed: the closed sets $\{xy=1\}$ and $\{y=0\}$ of
+$\R^2$ are at distance $0$.
+
+\begin{mlthread}[Existence of optimal models]
+``A continuous loss on a compact set attains its minimum'' is the most
+common existence argument in machine learning theory. If the parameters are
+constrained to a closed ball of $\R^n$ (weight decay as a hard constraint,
+or a box), the minimum of a continuous training loss exists by
+\cref{metric-compactness:cor:extreme}. Without a constraint, the
+argument needs \emph{coercivity}, $\mathcal L(\theta)\to\infty$ as
+$\norm\theta\to\infty$: then the minimum over $\R^n$ is the minimum over a
+large closed ball. Logistic regression on linearly separable data is the
+standard example where coercivity fails and no minimizer exists: the loss
+decreases forever as $\norm\theta\to\infty$.
+\end{mlthread}
+
+% =====================================================================
+\section{Nearest points and proper spaces}
+\label{metric-compactness:sec:proper}
+% =====================================================================
+
+\begin{definition}[Proper space]
+\label{metric-compactness:def:proper}
+A metric space is \emph{proper} if its closed balls are compact.
+\end{definition}
+
+\begin{proposition}
+\label{metric-compactness:prop:proper}
+For a metric space $X$, the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item $X$ is proper;
+  \item every closed bounded subset of $X$ is compact;
+  \item every bounded sequence has a convergent subsequence;
+  \item $X$ is complete and every bounded subset is totally bounded.
+\end{enumerate}
+$\R^n$ and its closed subsets are proper.
+\end{proposition}
+
+\begin{proof}
+(i)$\Rightarrow$(ii): a closed bounded set is a closed subset of a closed
+ball. (ii)$\Rightarrow$(iii): a bounded sequence lies in a closed ball,
+which is compact. (iii)$\Rightarrow$(iv): a bounded set is totally bounded
+because each of its sequences has a convergent, hence Cauchy, subsequence;
+a Cauchy sequence is bounded, so it has a convergent subsequence and
+converges. (iv)$\Rightarrow$(i): a closed ball is closed (so complete) and
+bounded (so totally bounded). For $\R^n$ use Heine--Borel; for a closed
+subset, its closed bounded subsets are closed bounded in $\R^n$.
+\end{proof}
+
+\begin{theorem}[Nearest points]
+\label{metric-compactness:thm:nearest}
+Let $X$ be proper and $A\subset X$ closed and non-empty. Every $x\in X$ has a
+nearest point in $A$: some $a\in A$ has $d(x,a)=\dist(x,A)$. In particular,
+this holds for closed subsets of $\R^n$.
+\end{theorem}
+
+\begin{proof}
+Let $r=\dist(x,A)$ and $K=A\cap\cball x{r+1}$, a non-empty closed bounded
+set, hence compact. Points of $A$ outside $K$ are at distance more than
+$r+1$ from $x$, so $\dist(x,A)=\dist(x,K)$, which is attained on $K$
+(\cref{metric-compactness:cor:consequences}).
+\end{proof}
+
+In Euclidean $\R^n$, if $A$ is moreover convex, the nearest point is unique
+(\cref{metric-compactness:exr:convex}). This is the projection $P_A$ used
+by projected gradient descent, $\theta_{k+1}=P_A(\theta_k-\eta
+\nabla\mathcal L(\theta_k))$, to keep iterates in a constraint set $A$.
+In spaces that are not proper, nearest points may fail to exist: in the
+subspace $\R^2\setminus\{0\}$, the closed set $\{(t,0):t\neq0\}$ has no
+point nearest to $(0,1)$.
+
+% =====================================================================
+\section{Local compactness}
+\label{metric-compactness:sec:local}
+% =====================================================================
+
+\begin{definition}[Locally compact]
+\label{metric-compactness:def:local}
+$X$ is \emph{locally compact} if every point has a compact closed ball
+$\cball xr$, $r>0$, around it; equivalently, it has an open neighbourhood
+with compact closure.
+\end{definition}
+
+Proper spaces are locally compact; so are open subsets of $\R^n$ (take a
+small closed ball inside) and discrete spaces (the ball $\cball x{\frac12}$
+is $\{x\}$). $\Q$ is not: a closed ball of $\Q$ contains a sequence of
+rationals converging to an irrational. $\ell^\infty$ is not, by Riesz's
+theorem below. An infinite discrete space is locally compact and complete
+without being proper: local compactness does not give nearest points.
+
+% =====================================================================
+\section{Finite-dimensional normed spaces}
+\label{metric-compactness:sec:finite-dim}
+% =====================================================================
+
+\begin{definition}[Equivalent norms]
+\label{metric-compactness:def:equivalent-norms}
+Two norms on a vector space are \emph{equivalent} if there are constants
+$c,C>0$ with $c\norm x\le\norm x'\le C\norm x$ for all $x$.
+\end{definition}
+
+Equivalent norms have the same open sets
+(\cref{open-closed:prop:same-topology}), the same bounded sets, the same
+Cauchy and convergent sequences, and the same continuous linear maps.
+
+\begin{theorem}[All norms on $\K^n$ are equivalent]
+\label{metric-compactness:thm:norms}
+On a finite-dimensional vector space, all norms are equivalent. Consequently
+every finite-dimensional normed space is complete and proper, every
+finite-dimensional subspace of a normed space is closed, and every linear map
+from a finite-dimensional normed space is continuous.
+\end{theorem}
+
+\begin{proof}
+Choosing a basis identifies the space with $\K^n$, so it suffices to compare
+a norm $\norm\cdot$ on $\K^n$ with $\norm\cdot_\infty$. With
+$M=\sum_i\norm{e_i}$, $\norm x\le\sum_i\abs{x_i}\norm{e_i}\le
+M\norm x_\infty$. So $\norm\cdot$ is $M$-Lipschitz for $\norm\cdot_\infty$,
+hence continuous. The unit sphere $S=\{x:\norm x_\infty=1\}$ is closed and
+bounded in $(\K^n,\norm\cdot_\infty)$, hence compact (Heine--Borel; for
+$\K=\C$, view $\C^n$ as a product of $n$ Euclidean planes and use
+\cref{metric-compactness:prop:subsets}), so $\norm\cdot$ attains a minimum $m$ on $S$, and $m>0$ since
+$0\notin S$. For $x\ne0$, $\frac x{\norm x_\infty}\in S$, so
+$\norm x\ge m\norm x_\infty$.
+
+Consequences: $(\K^n,\norm\cdot_\infty)$ is complete and proper, and these
+properties pass to equivalent norms (same Cauchy sequences and convergent
+sequences, same bounded sets). A finite-dimensional subspace is complete for
+the restricted norm, hence closed. A linear map $T$ from $\K^n$ is continuous
+(\cref{continuity:ex:linear}).
+\end{proof}
+
+\begin{lemma}[Riesz]
+\label{metric-compactness:lem:riesz}
+Let $W$ be a closed subspace of a normed space $V$, $W\ne V$, and
+$0<\theta<1$. There is $x\in V$ with $\norm x=1$ and $\dist(x,W)\ge\theta$.
+\end{lemma}
+
+\begin{proof}
+Take $z\notin W$; $\delta=\dist(z,W)>0$ since $W$ is closed. Choose $w\in W$
+with $\norm{z-w}\le\frac\delta\theta$, and let $x=\frac{z-w}{\norm{z-w}}$.
+For $u\in W$, $w+\norm{z-w}u\in W$, so
+\[
+  \norm{x-u}=\frac{\norm{z-(w+\norm{z-w}u)}}{\norm{z-w}}
+  \ge\frac\delta{\norm{z-w}}\ge\theta .
+\qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Riesz]
+\label{metric-compactness:thm:riesz}
+For a normed space $V$, the following are equivalent: $V$ is
+finite-dimensional; $V$ is proper; $V$ is locally compact; the closed unit
+ball is compact.
+\end{theorem}
+
+\begin{proof}
+Finite-dimensional implies proper (\cref{metric-compactness:thm:norms}),
+which implies locally compact. If some $\cball0r$ is compact, so is
+$\cball01$, its image under $x\mapsto\frac xr$. Finally, suppose $V$ is
+infinite-dimensional. Choose $x_1$ with $\norm{x_1}=1$ and, recursively, a
+unit vector $x_{n+1}$ at distance at least $\frac12$ from the subspace spanned
+by $x_1,\dots,x_n$, which is closed and proper (Riesz's lemma). Then
+$\norm{x_m-x_n}\ge\frac12$ for $m\ne n$, and $(x_n)$ is a sequence in the
+closed unit ball without Cauchy subsequence: the ball is not compact.
+\end{proof}
+
+\begin{pitfall}[Compactness in function spaces]
+In infinite-dimensional spaces such as $\Cont[0,1]$ or $L^2$, bounded sets are
+never automatically compact. Compactness of a set of functions requires an
+extra condition, typically uniform control of oscillations: this is the
+Arzelà--Ascoli theorem of \cref{ch:function-spaces}.
+\end{pitfall}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-\'O Searc\'oid & 12.1--12.7, 12.10--12.11 \\
-L\'opez & 9.2 \\
-McCluskey \& McMaster & 4 (Sequential compactness)
-\end{tabular}
+\textbf{Ó Searcóid.} His Chapter~12. He first defines compactness as
+``bounded with the nearest-point property'' (his 9.1.4), then lists ten
+equivalent criteria in Theorem~12.1.3 (open covers, balls, finite
+intersections, nests, sequences, complete and totally bounded, continuous
+image of the Cantor set, extreme values). Compact subsets are 12.2,
+continuity 12.3 (with the inverse of a continuous injection, 12.3.2), unions
+and intersections 12.4, products 12.5, nearest points 12.6 (closed bounded
+sets compact iff nearest-point property, completing his 7.11--7.13), local
+compactness 12.7, and finite-dimensional normed spaces 12.10, with Riesz's
+lemma 12.10.1. His proof that finite-dimensional spaces are proper is his
+Q\,7.23, by induction. His Sections~12.8--12.9 (Arzelà--Ascoli, paths of
+minimum length) are in \cref{ch:function-spaces}; Section~12.11 proves
+Minkowski's inequality differently from the book's \cref{ch:metric-spaces}.
+
+\textbf{López.} Compact topological spaces are his Section~9.1 (Definition
+9.1.1, equivalent forms 9.1.3); the Heine--Borel theorem is Theorem~9.2.1,
+and Bolzano--Weierstrass for compact spaces Theorem~9.2.3.
+
+\textbf{McCluskey \& McMaster.} Their Chapter~4 defines sequential
+compactness (Definition~4.1) and compactness (4.11), proves that subsets of
+$\R$ are sequentially compact iff closed and bounded (4.6), and that a
+metrizable space is compact iff it is sequentially compact (Theorem~4.18),
+via the ``tapioca lemma'' 4.17, their version of the Lebesgue number.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item For metric spaces: compact (open covers) $\iff$ closed sets with the
+        finite intersection property meet $\iff$ sequentially compact
+        $\iff$ complete and totally bounded.
+  \item Compact subsets are closed and bounded; in $\R^n$ conversely
+        (Heine--Borel). Closed subsets, finite unions and finite products of
+        compact sets are compact.
+  \item Continuous images of compact sets are compact; continuous real
+        functions on compact sets attain their extremes and are uniformly
+        continuous; continuous bijections from compact spaces are
+        homeomorphisms.
+  \item In a proper space (closed balls compact), such as $\R^n$, closed sets
+        have nearest points.
+  \item All norms on a finite-dimensional space are equivalent; a normed
+        space is finite-dimensional iff its closed unit ball is compact.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[A convergent sequence with its limit]
+\label{metric-compactness:exr:sequence}
+If $x_n\to x$, show that $\{x\}\cup\{x_n:n\in\N\}$ is compact, using open
+covers.
+\end{exercise}
+
+\begin{exercise}[Which are compact?]
+\label{metric-compactness:exr:which}
+Which of these subsets of $\R^2$ are compact: the ellipse $2x^2+y^2=1$;
+$\{xy\le1\}$; $\{(x,y):e^x=\cos y\}$; the graph of $\sin\frac1x$ on $(0,1]$
+together with the segment $\{0\}\times[-1,1]$?
+\end{exercise}
+
+\begin{exercise}[Distance between compact sets]
+\label{metric-compactness:exr:distance}
+Let $K$ and $L$ be non-empty compact subsets of a metric space. Show that
+$\dist(K,L)=d(k,l)$ for some $k\in K$, $l\in L$, and that $\diam K=d(k,k')$
+for some $k,k'\in K$.
+\end{exercise}
+
+\begin{exercise}[Unique projections onto convex sets]
+\label{metric-compactness:exr:convex}
+Let $A\subset\R^n$ be closed, convex and non-empty, with the Euclidean norm.
+Show that each $x$ has exactly one nearest point in $A$.
+\hint{if $a\ne b$ are both nearest, consider $\frac{a+b}2$ and the
+parallelogram law.}
+\end{exercise}
+
+\begin{exercise}[Nested compact sets]
+\label{metric-compactness:exr:nested}
+Let $K_1\supset K_2\supset\cdots$ be non-empty compact sets. Show that
+$K=\bigcap_nK_n$ is non-empty and compact, and that if $U$ is open and
+contains $K$, then $K_n\subset U$ for some $n$.
+\end{exercise}
+
+\begin{exercise}[Isometries of compact spaces]
+\label{metric-compactness:exr:isometry}
+Let $X$ be compact and $f\colon X\to X$ satisfy $d(f(x),f(y))=d(x,y)$. Show
+that $f$ is onto.
+\hint{if $x\notin f(X)$, let $\eps=\dist(x,f(X))$ and consider the
+sequence $x,f(x),f^2(x),\dots$.}
+\end{exercise}
+
+\begin{exercise}[Compactness of the unit sphere]
+\label{metric-compactness:exr:sphere}
+Show that the unit sphere of $\Cont[0,1]$ with the supremum norm is not
+compact, by exhibiting a sequence of norm-one functions pairwise at distance
+$1$.
+\end{exercise}
+
+\begin{exercise}[Separable]
+\label{metric-compactness:exr:separable}
+Show that a compact metric space is separable, and that so is a countable
+union of compact subspaces (for instance $\R^n$).
+\end{exercise}

@@ -1,2 +1,81 @@
-% Solutions to the exercises of Chapter 11: Compactness in Metric Spaces
-% (none yet: the chapter is not written)
+% Solutions to the exercises of Chapter 11 (Compactness in Metric Spaces)
+\solchapter{ch:metric-compactness}{Compactness in Metric Spaces}
+
+% ---------------------------------------------------------------------
+\solution{metric-compactness:exr:sequence}
+Let $K=\{x\}\cup\{x_n:n\in\N\}$ and $\mathcal U$ a cover of $K$ by open
+sets. Some $U_0\in\mathcal U$ contains $x$; being open, it contains a tail
+$\{x_n:n\ge N\}$. Each of $x_1,\dots,x_{N-1}$ lies in some
+$U_i\in\mathcal U$. Then $U_0,U_1,\dots,U_{N-1}$ cover $K$.
+
+% ---------------------------------------------------------------------
+\solution{metric-compactness:exr:which}
+By Heine--Borel we check closedness and boundedness.
+\emph{Ellipse}: compact; it is $\{g=1\}$ for the continuous
+$g(x,y)=2x^2+y^2$, hence closed, and it lies in $\cball01$.
+\emph{$\{xy\le1\}$}: closed but unbounded (it contains the axis $y=0$); not
+compact.
+\emph{$\{e^x=\cos y\}$}: closed, but it contains $(0,2\pi k)$ for every
+$k\in\Z$, so it is unbounded; not compact.
+\emph{The graph of $\sin\frac1x$ with the segment}: this is the closure of
+the graph (Proposition~\ref*{book-closure-interior:prop:sine}), so it is closed,
+and it lies in $[0,1]\times[-1,1]$; compact.
+
+% ---------------------------------------------------------------------
+\solution{metric-compactness:exr:distance}
+$K\times L$ is compact (Proposition~\ref*{book-metric-compactness:prop:subsets}~(iv)),
+and $(k,l)\mapsto d(k,l)$ is continuous on it
+(Proposition~\ref*{book-convergence:prop:metric-continuous}). By
+Corollary~\ref*{book-metric-compactness:cor:extreme} it attains its minimum, which is
+$\dist(K,L)$, and on $K\times K$ its maximum, which is $\diam K$.
+
+% ---------------------------------------------------------------------
+\solution{metric-compactness:exr:convex}
+A nearest point exists (Theorem~\ref*{book-metric-compactness:thm:nearest}). Let
+$a,b\in A$ both be at distance $r=\dist(x,A)$ from $x$, and $m=\frac{a+b}2$,
+which lies in $A$ by convexity. The parallelogram law applied to $x-a$ and
+$x-b$ gives $\norm{2x-a-b}^2+\norm{b-a}^2=2\norm{x-a}^2+2\norm{x-b}^2=4r^2$,
+so
+\[
+  \norm{x-m}^2=r^2-\tfrac14\norm{a-b}^2 .
+\]
+Since $\norm{x-m}\ge r$, $\norm{a-b}=0$.
+
+% ---------------------------------------------------------------------
+\solution{metric-compactness:exr:nested}
+The $K_n$ are closed subsets of the compact space $K_1$, and any finite
+subfamily has intersection equal to the smallest member, which is non-empty.
+By Theorem~\ref*{book-metric-compactness:thm:equivalent}~(ii), $K$ is non-empty; it
+is closed in $K_1$, hence compact.
+
+If $U\supset K$ is open, the sets $K_n\setminus U$ are closed in $K_1$,
+decreasing, with intersection $K\setminus U=\varnothing$. By the finite
+intersection property again, they cannot all be non-empty: some
+$K_n\setminus U$ is empty, that is, $K_n\subset U$.
+
+% ---------------------------------------------------------------------
+\solution{metric-compactness:exr:isometry}
+$f$ is continuous, so $f(X)$ is compact, hence closed. Suppose that
+$x\notin f(X)$, and let $\eps=\dist(x,f(X))$, which is positive. Put
+$x_0=x$ and $x_n=f^n(x)$. For $m<n$, since $f^m$ preserves distances,
+\[
+  d(x_m,x_n)=d\bigl(x,f^{n-m}(x)\bigr)\ge\eps ,
+\]
+because $f^{n-m}(x)\in f(X)$. So $(x_n)$ has no Cauchy subsequence,
+contradicting compactness. Hence $f(X)=X$.
+
+% ---------------------------------------------------------------------
+\solution{metric-compactness:exr:sphere}
+For $n\ge1$, let $f_n$ be the tent function supported on
+$[\frac1{n+1},\frac1n]$, equal to $1$ at the midpoint and linear on each half.
+Each has norm $1$, and for $m\ne n$ the supports overlap at most at an end
+point, where both vanish; so $\norm{f_m-f_n}_\infty=1$. No subsequence is
+Cauchy, and the unit sphere is not compact.
+
+% ---------------------------------------------------------------------
+\solution{metric-compactness:exr:separable}
+A compact space is totally bounded, hence separable
+(Exercise~\ref*{book-boundedness:exr:separable}). If $X=\bigcup_kK_k$ with each
+$K_k$ compact, each $K_k$ has a countable dense subset $D_k$, and
+$\bigcup_kD_k$ is a countable dense subset of $X$. For $\R^n$, take
+$K_k=\cball0k$.

@@ -1,0 +1,279 @@
+% Reading guide to O Searcoid, Chapter 12: Compactness
+\chapter{Compactness}
+\label{os12}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ó Searcóid & Topic & The book \\
+\midrule
+12.1 & criteria for compactness &
+  Theorem~\bookref{metric-compactness:thm:equivalent} \\
+12.2 & compact subsets &
+  Proposition~\bookref{metric-compactness:prop:subsets},
+  Theorem~\bookref{metric-compactness:thm:heine-borel} \\
+12.3 & compactness and continuity &
+  Theorem~\bookref{metric-compactness:thm:image},
+  Corollary~\bookref{metric-compactness:cor:consequences} \\
+12.4--12.5 & unions, intersections, products &
+  Proposition~\bookref{metric-compactness:prop:subsets} \\
+12.6 & nearest points &
+  Proposition~\bookref{metric-compactness:prop:proper},
+  Theorem~\bookref{metric-compactness:thm:nearest} \\
+12.7 & local compactness &
+  Definition~\bookref{metric-compactness:def:local} \\
+12.8--12.9 & function spaces; shortest paths & \bookch{ch:function-spaces} \\
+12.10 & finite-dimensional normed spaces &
+  Theorems~\bookref{metric-compactness:thm:norms},
+  \bookref{metric-compactness:thm:riesz} \\
+12.11 & $p$-norms & \bookch{ch:metric-spaces} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Ó Searcóid does differently}
+% =====================================================================
+
+\paragraph{The order of definitions.} He has used compactness since his
+Chapter~9 with a provisional definition (bounded, with the nearest-point
+property). His Theorem~12.1.3 lists ten equivalent criteria and adopts open
+covers as the standard definition. The book's
+Theorem~\bookref{metric-compactness:thm:equivalent} proves four of them, with
+the Lebesgue number lemma as the bridge from sequences to covers; his proof of
+(x)$\Rightarrow$(i) builds a similar function $u(x)=\sup_U\dist(x,U^c)$, whose
+positive minimum is a Lebesgue number.
+
+\paragraph{The nearest-point property.} His nearest-point property is the
+book's \emph{proper} space (closed balls compact); his Theorem~12.6.1 is the
+book's Proposition~\bookref{metric-compactness:prop:proper}.
+
+\paragraph{Finite dimension.} He proves that finite-dimensional normed spaces
+have the nearest-point property by induction on the dimension (his
+Q\,7.23). The book proves first that all norms on $\K^n$ are equivalent,
+by compactness of the sphere for $\norm\cdot_\infty$
+(Theorem~\bookref{metric-compactness:thm:norms}); this is the standard route,
+and it gives completeness, closedness of subspaces and continuity of linear
+maps at the same time. Both use Riesz's lemma for the converse.
+
+\paragraph{The Cantor set criterion.} His criterion (ix), every compact
+space is a continuous image of the Cantor set, is a remarkable theorem built
+on his 9.3.1 and 10.9.7; the book omits it.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Question 12.1.5: compactifications]
+He observes that most metric spaces cannot be embedded in compact
+\emph{metric} spaces (compact metric spaces are too small). In general
+topology every Tychonoff space has a compactification; the one-point
+compactification of a locally compact space appears in \bookch{ch:compactness}.
+\end{pitfall}
+
+\begin{pitfall}[Theorem 12.3.2]
+His ``inverse function theorem'' is about inverses of continuous injections
+from compact spaces, not the differentiable inverse function theorem of
+calculus.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{osexercise}{12.1}{Compact and closed}
+If $A$ is closed, $B$ compact and $A\cap B=\varnothing$, show that
+$\dist(A,B)>0$.
+\end{osexercise}
+\solutionhead
+$x\mapsto\dist(x,A)$ is continuous and positive on $B$ (a point at distance
+$0$ from the closed set $A$ would lie in $A$); on the compact $B$ it attains a
+positive minimum, which is $\dist(A,B)$ (if $B=\varnothing$ the distance is
+$+\infty$ by convention). This is
+Corollary~\bookref{metric-compactness:cor:consequences}~(iii).
+
+\ospointer{12.2 ($\dagger$)}{A convergent sequence with its limit is
+compact.}{Solved by Ó Searcóid;
+Exercise~\bookref{metric-compactness:exr:sequence} of the book.}
+
+\begin{osexercise}{12.3}{Four subsets of the plane}
+Which are compact: $2x^2+y^2=1$; $xy<1$; $e^x=\cos y$; the unit square?
+\end{osexercise}
+\solutionhead
+The ellipse and the square $[0,1]^2$ are closed and bounded, hence compact.
+$\{xy<1\}$ is not closed ($(1,1)$ is a limit of points $(1,1-\frac1n)$ of
+the set) and not bounded. $\{e^x=\cos y\}$ is closed but contains
+$(0,2\pi k)$ for all $k$, so it is unbounded. Compare
+Exercise~\bookref{metric-compactness:exr:which} of the book.
+
+\ospointer{12.4 ($\dagger$)}{Continuous images of closed bounded intervals
+are closed bounded intervals.}{Solved by Ó Searcóid: compact (closed and
+bounded) and connected (an interval, \bookch{ch:connectedness}).}
+
+\begin{osexercise}{12.5}{Small balls compact, large ones not}
+Find a complete metric space in which small closed balls are compact and
+large ones are not.
+\end{osexercise}
+\solutionhead
+An infinite set with the discrete metric. It is complete. Closed balls of
+radius less than $1$ are single points, hence compact; closed balls of radius
+at least $1$ are the whole space, which is not compact (the cover by
+singletons has no finite subcover).
+
+\begin{osexercise}{12.6}{Preserving compact connected sets without being
+continuous}
+Find a discontinuous map that sends compact connected sets onto compact
+connected sets.
+\end{osexercise}
+\solutionhead
+Let $f(x)=\sin\frac1x$ for $x\ne0$ and $f(0)=0$, on $\R$. The compact
+connected subsets of $\R$ are the closed bounded intervals
+(\bookch{ch:connectedness}). If $I$ does not contain $0$, $f$ is continuous
+on $I$ and $f(I)$ is a closed bounded interval. If $I$ contains $0$ and is not
+$\{0\}$, it contains an interval $[0,a]$ or $[-a,0]$, on which $f$ takes
+every value in $[-1,1]$; so $f(I)=[-1,1]$. And $f(\{0\})=\{0\}$. But $f$ is
+not continuous at $0$.
+
+\begin{osexercise}{12.7}{Completing a totally bounded space}
+If $X$ is totally bounded, is its completion compact?
+\end{osexercise}
+\solutionhead
+Yes. The completion $\hat X$ is complete, and totally bounded: $X$ is dense
+in it, so an $\eps$-net for $X$ is a $2\eps$-net for $\hat X$ (as for
+closures, Proposition~\bookref{boundedness:prop:tb-operations}). Apply
+Theorem~\bookref{metric-compactness:thm:equivalent}.
+
+\begin{osexercise}{12.8}{When is the completion proper?}
+Show that the completion of $X$ has the nearest-point property (is proper) if
+and only if every bounded subset of $X$ is totally bounded.
+\end{osexercise}
+\solutionhead
+Identify $X$ with a dense subset of its completion $\hat X$. If $\hat X$ is
+proper, a bounded $S\subset X$ is bounded in $\hat X$, hence totally bounded
+(Proposition~\bookref{metric-compactness:prop:proper}). Conversely, let
+$B\subset\hat X$ be bounded, say $B\subset\ball yR$ with $y\in\hat X$, and
+choose $x\in X$ with $d(x,y)<1$. Every point of $B$ is a limit of points of
+$X$ in $\ball x{R+2}$, so $B\subset\cl S$ with $S=X\cap\ball x{R+2}$, a bounded
+subset of $X$, hence totally bounded; so are $\cl S$ and $B$. Since $\hat X$
+is complete, it is proper by
+Proposition~\bookref{metric-compactness:prop:proper}~(iv).
+
+\ospointer{12.9 ($\dagger$)}{Compact spaces are separable.}{Solved by Ó
+Searcóid; Exercise~\bookref{metric-compactness:exr:separable} of the book.}
+
+\begin{osexercise}{12.10}{Countable unions of compact spaces}
+Show that a countable union of compact subspaces is separable.
+\end{osexercise}
+\solutionhead
+Exercise~\bookref{metric-compactness:exr:separable} of the book: unite
+countable dense subsets of the pieces.
+
+\ospointer{12.11 ($\dagger$)}{Open and closed subspaces of locally compact
+spaces are locally compact.}{Solved by Ó Searcóid.}
+
+\ospointer{12.12 ($\dagger$)}{Locally compact spaces are Baire
+spaces.}{Solved by Ó Searcóid; the proof of
+Theorem~\bookref{fixed-points-baire:thm:baire} works with compact closed balls
+in place of completeness.}
+
+\begin{osexercise}{12.13}{A Baire space that is not locally compact}
+Find one.
+\end{osexercise}
+\solutionhead
+$\ell^\infty$: it is complete, hence a Baire space
+(Theorem~\bookref{fixed-points-baire:thm:baire}), and not locally compact by
+Riesz's theorem (Theorem~\bookref{metric-compactness:thm:riesz}). Another:
+$\Cont[0,1]$ with the supremum norm.
+
+\begin{osexercise}{12.14}{Balls in locally compact normed spaces}
+Why must closed balls of a locally compact space be compact when the metric
+comes from a norm, but not in general?
+\end{osexercise}
+\solutionhead
+In a normed space, $x\mapsto a+tx$ ($t>0$) is a homeomorphism mapping
+$\cball0r$ onto $\cball a{tr}$. So if one closed ball is compact, all are.
+(By Riesz's theorem, this happens only in finite dimension.) Without the
+linear structure there is no such map: in an infinite discrete space, balls
+of radius less than $1$ are compact and the others are not.
+
+\ospointer{12.15 ($\dagger$)}{Length of a Lipschitz path.}{Solved by Ó
+Searcóid; see \bookch{ch:function-spaces}.}
+
+\ospointer{12.16 ($\dagger$)}{The minimizing path of 12.9.8 is
+injective.}{Solved by Ó Searcóid.}
+
+\begin{osexercise}{12.17}{The unit ball of $\Cont[0,1]$}
+Show that the closed unit ball of $\Cont[0,1]$ is not compact, and deduce
+that $\Cont[0,1]$ is infinite-dimensional.
+\end{osexercise}
+\solutionhead
+Tents of height $1$ with disjoint supports are pairwise at distance $1$
+(Exercise~\bookref{metric-compactness:exr:sphere} of the book), so they have
+no Cauchy subsequence. By Riesz's theorem (or directly: in finite dimension
+the closed unit ball is compact by
+Theorem~\bookref{metric-compactness:thm:norms}), the space is
+infinite-dimensional.
+
+\ospointer{12.18 ($\dagger$)}{A proper finite-dimensional subspace has a unit
+vector at distance exactly $1$.}{Solved by Ó Searcóid: Riesz's lemma with
+$\theta=1$, using that nearest points exist in finite-dimensional
+subspaces.}
+
+\begin{osexercise}{12.19}{$p$-products}
+Show that $e(x,y)=\bigl(d_1(x_1,y_1)^p+d_2(x_2,y_2)^p\bigr)^{1/p}$ is a
+metric on $M_1\times M_2$ for $p\ge1$.
+\end{osexercise}
+\solutionhead
+This is the product metric $\mu_p$ of
+Theorem~\bookref{metric-spaces:thm:product} of the book: the triangle
+inequality follows from that of each $d_i$ and Minkowski's inequality in
+$\R^2$.
+
+\ospointer{12.20 ($\dagger$)}{$\norm\cdot_p$ is not a norm for
+$0<p<1$.}{Solved by Ó Searcóid: its unit ball is not convex.}
+
+\begin{osexercise}{12.21}{Comparing $p$-norms}
+For $r,s\ge1$ and $a\in\R^n\setminus\{0\}$, show
+$n^{-1/s}\le\frac{\norm a_r}{\norm a_s}\le n^{1/r}$.
+\end{osexercise}
+\solutionhead
+For $p\in[1,\infty)$, $\norm a_\infty\le\norm a_p$
+(Proposition~\bookref{metric-spaces:prop:norm-comparison}) and
+$\norm a_p^p=\sum_i\abs{a_i}^p\le n\norm a_\infty^p$. Hence
+$\norm a_r\le n^{1/r}\norm a_\infty\le n^{1/r}\norm a_s$ and
+$\norm a_r\ge\norm a_\infty\ge n^{-1/s}\norm a_s$.
+
+\begin{osexercise}{12.22}{The limit $p\to\infty$}
+Show that $\norm a_p\to\norm a_\infty$ as $p\to\infty$, for $a\in\R^n$.
+\end{osexercise}
+\solutionhead
+$\norm a_\infty\le\norm a_p\le n^{1/p}\norm a_\infty$, and $n^{1/p}\to1$.
+
+\begin{osexercise}{12.23}{A null sequence in no $\ell^p$}
+Find a sequence converging to $0$ that is in no $\ell^p$, $1\le p<\infty$.
+\end{osexercise}
+\solutionhead
+$a_n=\frac1{\log(n+1)}$. For each $p$, $(\log(n+1))^p\le n$ for $n$ large
+(since $\frac{(\log(n+1))^p}n\to0$), so $a_n^p\ge\frac1n$ eventually and
+$\sum a_n^p=\infty$.
+
+\ospointer{12.24 ($\dagger$)}{A step in the proof of 12.11.1.}{Solved by Ó
+Searcóid.}
+
+\ospointer{12.25 ($\dagger$)}{$\ell^p$ is a vector space and $\norm\cdot_p$ a
+norm on it.}{Solved by Ó Searcóid: Minkowski in $\R^n$ and a limit.}
+
+\begin{osexercise}{12.26}{Strict inclusions of $\ell^p$ spaces}
+Find a sequence in every $\ell^p$, $p>1$, but not in $\ell^1$, and show that
+$\ell^r\subsetneq\ell^s$ for $1\le r<s<\infty$.
+\end{osexercise}
+\solutionhead
+$a_n=\frac1n$: $\sum n^{-p}<\infty$ for $p>1$ and $\sum n^{-1}=\infty$.
+Inclusion: if $\sum\abs{a_n}^r<\infty$, then $a_n\to0$, so $\abs{a_n}\le1$
+for large $n$ and then $\abs{a_n}^s\le\abs{a_n}^r$; so $a\in\ell^s$.
+Strictness: $a_n=n^{-1/r}$ has $\sum a_n^s=\sum n^{-s/r}<\infty$ (as
+$\frac sr>1$) and $\sum a_n^r=\sum\frac1n=\infty$.
