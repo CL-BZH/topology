@@ -91,13 +91,15 @@ $d(a,b)=e(a,b)\le e(a,c)+e(c,b)\le d(a,c)+d(c,b)$, which uses that
 $d\ge e$ everywhere.
 \end{pitfall}
 
-\begin{pitfall}[Theorem 1.5.1: why the supremum is finite]
-The metric on $\tilde X$ is $s(u,v)=\sup_{x\in X}\abs{u(x)-v(x)}$, and this
-supremum must be finite. Fix a point $a\in X$. For pointlike $u,v$ and every
-$x\in X$, the two defining inequalities give $u(x)\le u(a)+d(a,x)$ and
-$v(x)\ge d(a,x)-v(a)$, so $u(x)-v(x)\le u(a)+v(a)$; exchanging $u$ and $v$,
-$\abs{u(x)-v(x)}\le u(a)+v(a)$ for all $x$. (In the book, this is the role of
-Lemma~\bookref{metric-spaces:lem:sup-finite} for the supremum metric.)
+\begin{pitfall}[Theorem 1.5.1: the first line carries the key fact]
+The metric on $\tilde X$ is $s(u,v)=\sup_{x\in X}\abs{u(x)-v(x)}$, and the
+first sentence of the proof is what makes this supremum a real number. In
+detail: fix a point $b\in X$. For pointlike $u,v$ and every $x\in X$, the
+defining inequalities give $u(x)-u(b)\le d(x,b)$ and $d(x,b)\le v(x)+v(b)$,
+so $u(x)-v(x)\le u(b)+v(b)$; exchanging $u$ and $v$,
+$\abs{u(x)-v(x)}\le u(b)+v(b)$ for all $x$, a bound that does not depend
+on $x$. (In the book, Lemma~\bookref{metric-spaces:lem:sup-finite} plays
+this role for the supremum metric.)
 \end{pitfall}
 
 % =====================================================================
