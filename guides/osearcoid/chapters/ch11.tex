@@ -1,0 +1,219 @@
+% Reading guide to O Searcoid, Chapter 11: Connectedness
+\chapter{Connectedness}
+\label{os11}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ó Searcóid & Topic & The book \\
+\midrule
+11.1 & criteria; $\R$ is connected &
+  Proposition~\bookref{connectedness:prop:criteria},
+  Theorem~\bookref{connectedness:thm:intervals} \\
+11.2 & subsets, closures, countable spaces &
+  Proposition~\bookref{connectedness:prop:unions},
+  Example~\bookref{connectedness:ex:connected} \\
+11.3 & images, intervals, IVT &
+  Theorem~\bookref{connectedness:thm:image},
+  Corollary~\bookref{connectedness:cor:ivt} \\
+11.4 & unions and products &
+  Proposition~\bookref{connectedness:prop:unions},
+  Theorem~\bookref{connectedness:thm:products} \\
+11.5--11.6 & components; totally disconnected &
+  Proposition~\bookref{connectedness:prop:components},
+  Example~\bookref{connectedness:ex:components} \\
+11.7--11.8 & paths, pathwise connectedness &
+  Theorem~\bookref{connectedness:thm:path-connected},
+  Example~\bookref{connectedness:ex:sine} \\
+11.9 & polygonal connectedness &
+  Theorem~\bookref{connectedness:thm:open} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+His Chapter~11 corresponds to the book's \bookch{ch:connectedness}, which
+works in topological spaces.
+
+% =====================================================================
+\section{What Ó Searcóid does differently}
+% =====================================================================
+
+\paragraph{Metric spaces only.} Every definition and proof of his chapter
+uses only open and closed sets, so it holds verbatim in topological spaces;
+the book states it there. The one exception is his Question~11.2.4 (countable
+metric spaces with two points are disconnected), which uses distances; he
+mentions that countable connected \emph{topological} spaces with more than one
+point exist.
+
+\paragraph{Intervals.} He proves that $\R$ is connected (Example~11.1.3) and
+deduces that every interval is, as a continuous image of $\R$. The book proves
+directly that every interval is connected, by a supremum argument.
+
+\paragraph{Products.} He treats finite products with a product metric
+(Theorem~11.4.4), covering the product by chained copies of the factors. The
+book also proves that arbitrary products are connected in the product
+topology, by a density argument.
+
+\paragraph{Polygonal connectedness.} He names it as a third kind of
+connectedness (Definition~11.9.1) and proves that it coincides with the
+other two for open subsets of normed spaces (Theorem~11.9.4). The book gives
+the same proof in Theorem~\bookref{connectedness:thm:open}, without a
+separate name.
+
+\paragraph{What the book adds.} Fixed points of maps of $[0,1]$, compact
+connected subsets of $\R$, the removal-of-points arguments ($\R\not\cong\R^n$,
+no continuous injection $\R^2\to\R$), arbitrary products, the two components
+of $\mathrm{GL}_n(\R)$, path components, and the connections with clustering
+and with the geometry of loss landscapes.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Example 11.8.7: not every compact path-connected space is the
+image of a path]
+He extends a continuous surjection $\phi$ from the Cantor set $K$ onto a
+compact pathwise connected space $S$ across each gap $(a_n,b_n)$ of $K$ by a
+path $\psi_n$ from $\phi(a_n)$ to $\phi(b_n)$, and asserts that the result is
+continuous. It need not be: near a point of $K$ the gaps become short, and
+the paths $\psi_n$ must then become small, which an arbitrary choice does not
+ensure. The conclusion is false. The \emph{comb}
+\[
+  C=\bigl([0,1]\times\{0\}\bigr)\cup\bigl(\{0\}\times[0,1]\bigr)
+  \cup\bigcup_{n\ge1}\bigl(\{\tfrac1n\}\times[0,1]\bigr)\subset\R^2
+\]
+is compact and path-connected, but it is not the image of a path. Suppose
+$\gamma\colon[0,1]\to C$ is onto, and let $\gamma(t_n)=(\frac1n,1)$. A
+subsequence of $(t_n)$ converges to some $t^*$, and $\gamma(t^*)=p=(0,1)$ by
+continuity. Let $B$ be the open ball of radius $\frac12$ about $p$. Then
+$B\cap C$ consists of pieces of vertical segments with abscissas in
+$\{0\}\cup\{\frac1n:n\ge3\}$, a totally disconnected set; so the connected
+subsets of $B\cap C$ have a constant abscissa. But for some $\delta>0$,
+$\gamma\bigl((t^*-\delta,t^*+\delta)\cap[0,1]\bigr)$ is a connected subset of
+$B\cap C$ containing $p$ and, for large $n$ in the subsequence, the point
+$(\frac1n,1)$: a contradiction.
+
+The correct statement is the Hahn--Mazurkiewicz theorem: a Hausdorff space
+is the image of a path if and only if it is compact, connected, locally
+connected and metrizable. His argument works when $S$ is \emph{uniformly
+locally path-connected} (for each $\eps>0$ there is $\delta>0$ such that
+points at distance less than $\delta$ are joined by a path of diameter less
+than $\eps$): then $\psi_n$ can be chosen with diameter tending to $0$.
+Convex compact sets, such as the square, qualify, so the Peano curve itself
+is not in question.
+\end{pitfall}
+
+\begin{pitfall}[Q 11.8 and Example 11.8.3]
+Example~11.8.3 takes the graph over all $x>0$, Q\,11.8 over $0<x\le1$. Both
+closures are connected and not pathwise connected, with the same proof. In
+his solution of Q\,11.8, the step ``the connected component of $B\cap S$ that
+contains $f(r)$ is $B\cap(S\setminus\Gamma)$'' holds because the ball $B$ of
+radius $\frac12$ cannot contain a whole oscillation of $\sin\frac1x$ from $-1$
+to $1$; the solution in the book (Exercise~\bookref{connectedness:exr:sine})
+avoids the components and uses the intermediate value theorem on the first
+coordinate instead.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{osexercise}{11.1}{Balls need not be connected}
+Show that a ball of a connected metric space need not be connected.
+\end{osexercise}
+\solutionhead
+In $\R^2$ with the Euclidean metric, let $X$ be the hairpin
+\[
+  X=\bigl([0,2]\times\{0\}\bigr)\cup\bigl(\{2\}\times[0,1]\bigr)
+  \cup\bigl([0,2]\times\{1\}\bigr),
+\]
+a chained union of three segments, hence connected
+(Proposition~\bookref{connectedness:prop:unions}). The ball of $X$ of radius
+$\frac32$ about $(0,0)$ contains no point of the vertical side (they are at
+distance at least $2$), so it is
+\[
+  \bigl([0,\tfrac32)\times\{0\}\bigr)\cup
+  \bigl([0,\tfrac{\sqrt5}2)\times\{1\}\bigr),
+\]
+two disjoint non-empty sets, each open in the ball (each is the trace of an
+open half-plane $y<\frac12$ or $y>\frac12$). So the ball is disconnected.
+
+\begin{osexercise}{11.2}{Separated closures}
+Show that a metric space $X$ is disconnected if and only if some non-empty
+proper subset $S$ satisfies $\cl S\cap\cl{S^c}=\varnothing$.
+\end{osexercise}
+\solutionhead
+$\cl S\cap\cl{S^c}$ is the boundary of $S$ (the points at distance $0$ from
+$S$ and from $S^c$: the book's
+Definition~\bookref{closure-interior:def:cl-int}), so this is the boundary
+criterion. Directly:
+if $X=U\cup V$ is a separation, $U$ and $V$ are closed (each is the
+complement of the other), so $\cl U\cap\cl{U^c}=U\cap V=\varnothing$.
+Conversely, if $\cl S\cap\cl{S^c}=\varnothing$, the closed sets $\cl S$ and
+$\cl{S^c}$ are disjoint, non-empty, and cover $X$ (they contain $S$ and
+$S^c$), so each is the complement of the other, hence open: a separation.
+
+\begin{osexercise}{11.3}{Interiors}
+Show that the interior of a connected subset of a metric space need not be
+connected.
+\end{osexercise}
+\solutionhead
+Two closed discs in $\R^2$ touching at one point: their union is connected,
+its interior is the disjoint union of two open discs. This is
+Exercise~\bookref{connectedness:exr:interior} of the book.
+
+\ospointer{11.4 ($\dagger$)}{If there are finitely many components, each is
+open and closed.}{Solved by Ó Searcóid;
+Proposition~\bookref{connectedness:prop:components} of the book.}
+
+\ospointer{11.5 ($\dagger$)}{The components of $[0,1]\setminus S$, for $S$
+closed containing $0$ and $1$, are open intervals with end points in
+$S$.}{Solved by Ó Searcóid. Compare
+Exercise~\bookref{open-closed:exr:open-R} of the book, which describes the
+components of every open subset of $\R$.}
+
+\begin{osexercise}{11.6}{Injections from the plane}
+Is there an injective continuous function from $\R^2$ to $\R$?
+\end{osexercise}
+\solutionhead
+No (Proposition~\bookref{connectedness:prop:removing} of the book). If
+$f\colon\R^2\to\R$ were one, $f(\R^2)$ would be an interval with more than one
+point; for $x$ with $f(x)$ in its interior, $f(\R^2\setminus\{x\})=
+f(\R^2)\setminus\{f(x)\}$ would be disconnected, although
+$\R^2\setminus\{x\}$ is connected (it is pathwise connected) and $f$ is
+continuous.
+
+\begin{osexercise}{11.7}{One point}
+Show that a metric space with exactly one point is both connected and totally
+disconnected.
+\end{osexercise}
+\solutionhead
+Its only subsets are $\varnothing$ and $X$, so no proper non-empty subset is
+open and closed: $X$ is connected. Its only component is therefore $X$
+itself, a singleton, so $X$ is totally disconnected. (The two notions are
+compatible exactly for spaces with at most one point.)
+
+\ospointer{11.8 ($\dagger$)}{The topologist's sine curve over $(0,1]$ is
+connected but not pathwise connected.}{Solved by Ó Searcóid; see the second
+pitfall above and Exercise~\bookref{connectedness:exr:sine} of the book.}
+
+\ospointer{11.9 ($\dagger$)}{$\{(0,0)\}\cup\{x:0<x_2\le x_1^2\}$ is pathwise
+but not polygonally connected.}{Solved by Ó Searcóid: no segment of the set
+ends at the origin, while the parabola $x_2=x_1^2$ is a path in the set.}
+
+\begin{osexercise}{11.10}{Chained convex sets}
+If $\mathcal C$ is a chained collection of convex subsets of a normed space
+(any two members are joined by a finite chain of members, consecutive ones
+meeting), show that $\bigcup\mathcal C$ is polygonally connected.
+\end{osexercise}
+\solutionhead
+Let $a\in A$ and $b\in B$ with $A,B\in\mathcal C$. If $A=B$, the segment from
+$a$ to $b$ lies in the convex set $A$. Otherwise let $A=U_1,U_2,\dots,U_n=B$
+be a chain, and pick $u_i\in U_{i-1}\cap U_i$ for $2\le i\le n$. Then
+$(a,u_2,u_3,\dots,u_n,b)$ is a polygonal connection: $a,u_2\in U_1$;
+$u_i,u_{i+1}\in U_i$ for $2\le i<n$; and $u_n,b\in U_n$; each segment lies in
+the corresponding convex set, hence in $\bigcup\mathcal C$.

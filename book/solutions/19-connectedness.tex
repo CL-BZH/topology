@@ -1,2 +1,77 @@
-% Solutions to the exercises of Chapter 19: Connectedness
-% (none yet: the chapter is not written)
+% Solutions to the exercises of Chapter 19 (Connectedness)
+\solchapter{ch:connectedness}{Connectedness}
+
+% ---------------------------------------------------------------------
+\solution{connectedness:exr:sine}
+Suppose $\gamma=(x,y)\colon[0,1]\to S$ is a path with $\gamma(0)=(0,0)$ and
+$\gamma(1)=(1,\sin1)$. The set $T=\gamma^{-1}(J)$ is closed, contains $0$ and
+not $1$; let $t_0=\max T<1$. For $t>t_0$, $\gamma(t)\in\Gamma$, so $x(t)>0$
+and $y(t)=\sin\frac1{x(t)}$, while $x(t_0)=0$. By continuity of $y$ at $t_0$,
+there is $\delta>0$ with $t_0+\delta\le1$ and $\abs{y(t)-y(t_0)}<\frac12$ for
+$t\in[t_0,t_0+\delta]$. The image $x([t_0,t_0+\delta])$ is connected, so it is
+an interval containing $0$ and $c=x(t_0+\delta)>0$, hence $[0,c]$. For large
+$k$ it contains $u_k=1/(\frac\pi2+2\pi k)$ and $v_k=1/(-\frac\pi2+2\pi k)$,
+which are positive; at parameters $t>t_0$ where $x(t)=u_k$ and $x(t)=v_k$,
+$y$ equals $1$ and $-1$. Both are within $\frac12$ of $y(t_0)$, which is
+impossible since they are $2$ apart.
+
+% ---------------------------------------------------------------------
+\solution{connectedness:exr:sublevel}
+If $f(x)\le c$ and $f(y)\le c$, then for $t\in[0,1]$,
+$f((1-t)x+ty)\le(1-t)f(x)+tf(y)\le c$: the segment from $x$ to $y$, a path,
+stays in the sublevel set. For $f(x)=(x^2-1)^2$, the sublevel set
+$\{f\le0\}=\{-1,1\}$ is disconnected (and $\{f\le\frac14\}$ is a union of two
+disjoint closed intervals).
+
+% ---------------------------------------------------------------------
+\solution{connectedness:exr:interior}
+Let $A$ be the union of the closed discs of radius $1$ centred at $(-1,0)$ and
+$(1,0)$. They are connected and meet at the origin, so $A$ is connected
+(Proposition~\ref*{book-connectedness:prop:unions}). Its interior is the union
+of the two open discs, which are disjoint, non-empty and open: a separation.
+For the second part, $[0,1)$ and $[1,2]$ are disjoint and connected, and their
+union $[0,2]$ is connected.
+
+% ---------------------------------------------------------------------
+\solution{connectedness:exr:cofinite}
+In an infinite cofinite space, two non-empty open sets $U,V$ have finite
+complements, so $(U\cap V)^c=U^c\cup V^c$ is finite and $U\cap V$ is
+non-empty: there is no separation. In the cocountable topology on $\R$,
+$U^c\cup V^c$ is countable, so again $U\cap V\ne\varnothing$.
+
+The Sorgenfrey line is disconnected: $[a,\infty)$ is open, and so is its
+complement $(-\infty,a)=\bigcup_n[a-n,a)$. In fact it is totally
+disconnected: a subset containing $a<b$ is separated by $[b,\infty)$ and
+$(-\infty,b)$.
+
+% ---------------------------------------------------------------------
+\solution{connectedness:exr:antipodal}
+Let $p(\theta)=(\cos\theta,\sin\theta)$ and
+$g(\theta)=f(p(\theta))-f(-p(\theta))$ for $\theta\in[0,\pi]$. It is
+continuous, and since $p(\pi)=-p(0)$, $g(\pi)=-g(0)$. So $g$ takes values of
+both signs (or $0$) on $[0,\pi]$, and vanishes at some $\theta$ by the
+intermediate value theorem (Corollary~\ref*{book-connectedness:cor:ivt});
+take $x=p(\theta)$.
+
+% ---------------------------------------------------------------------
+\solution{connectedness:exr:gl}
+Let $G^+$ and $G^-$ be the invertible matrices with positive and negative
+determinant. Let $A\in G^+$. Gram--Schmidt applied to the columns of $A$ gives
+$A=QR$ with $Q$ orthogonal and $R$ upper triangular with positive diagonal
+entries. As $\det R>0$, $\det Q=\det A/\det R>0$, so $\det Q=1$ and $Q$ is a
+rotation $Q_\phi=\left(\begin{smallmatrix}\cos\phi&-\sin\phi\\
+\sin\phi&\cos\phi\end{smallmatrix}\right)$.
+\begin{itemize}
+  \item $t\mapsto Q\bigl((1-t)R+tI\bigr)$ is a path from $A$ to $Q$; the
+        matrix $(1-t)R+tI$ is upper triangular with positive diagonal, so the
+        determinant stays positive.
+  \item $t\mapsto Q_{(1-t)\phi}$ is a path from $Q$ to $I$ in $G^+$.
+\end{itemize}
+So every point of $G^+$ is joined to $I$, and $G^+$ is path-connected, hence
+connected. With $M=\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}
+\right)$, the map $A\mapsto MA$ is a homeomorphism of $\R^{2\times2}$ that
+carries $G^+$ onto $G^-$, so $G^-$ is connected too. Finally, $G^+$ and $G^-$
+are disjoint open subsets of $\mathrm{GL}_2(\R)$ (preimages of
+$(0,\infty)$ and $(-\infty,0)$ under $\det$) covering it, so a connected
+subset lies in one of them: they are the components. The same argument works
+for $n\times n$ matrices.

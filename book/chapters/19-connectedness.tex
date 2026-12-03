@@ -1,22 +1,439 @@
-% Chapter 19: Connectedness -- not written yet
+% Chapter 19: Connectedness
 \chapter{Connectedness}
 \label{ch:connectedness}
-\chaptersubtitle{Spaces that cannot be split into two open pieces}
+\chaptersubtitle{Spaces that do not fall apart}
 
-\begin{chapterplan}
+\begin{chapterintro}
+A space is connected when it cannot be split into two disjoint non-empty
+open pieces. The connected subsets of $\R$ are exactly the intervals, and
+this one fact contains the intermediate value theorem, the existence of
+fixed points for continuous maps of $[0,1]$ into itself, and the impossibility
+of a homeomorphism between $\R$ and $\R^2$. Connectedness is preserved by
+continuous maps, closures and products; every space splits into maximal
+connected pieces, its components. A stronger and more intuitive notion is
+path-connectedness, the existence of a continuous path between any two
+points; it implies connectedness, and the two coincide for open subsets of
+$\R^n$, but the topologist's sine curve shows that they differ in general.
+In data analysis, single-linkage clustering finds the connected components of
+a neighbourhood graph, and in deep learning, the observation that the
+low-loss regions of large networks are path-connected (``mode
+connectivity'') is a statement of exactly this kind.
+
+You will learn:
 \begin{itemize}
-  \item connected spaces; the connected subsets of $\R$
-  \item continuous images, unions, closures and products
-  \item connected components; totally disconnected spaces
-  \item path-connected and polygonally connected spaces
-  \item the intermediate value theorem as a corollary
+  \item connected spaces and subsets, and their criteria;
+  \item the connected subsets of $\R$, the intermediate value theorem, and
+        applications to fixed points and to non-homeomorphy;
+  \item images, unions, closures and products of connected sets;
+  \item connected components and totally disconnected spaces;
+  \item path-connectedness, the topologist's sine curve, and path-connected
+        open subsets of $\R^n$.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:continuous-maps,ch:products}.}
+\end{chapterintro}
 
+% =====================================================================
+\section{Connected spaces}
+\label{connectedness:sec:connected}
+% =====================================================================
+
+\begin{definition}[Connected]
+\label{connectedness:def:connected}
+A space $X$ is \emph{disconnected} if $X=U\cup V$ with $U,V$ open, disjoint
+and non-empty (a \emph{separation} of $X$), and \emph{connected} otherwise.
+A subset is connected if it is connected as a subspace.
+\end{definition}
+
+\begin{proposition}[Criteria]
+\label{connectedness:prop:criteria}
+For a space $X$, the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item $X$ is connected;
+  \item the only subsets of $X$ that are both open and closed are
+        $\varnothing$ and $X$;
+  \item every proper non-empty subset of $X$ has non-empty boundary;
+  \item every continuous map from $X$ to the discrete space $\{0,1\}$ is
+        constant.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+A separation $X=U\cup V$ is the same as a clopen set $U\ne\varnothing,X$
+(with $V=X\setminus U$), the same as a proper non-empty set with empty
+boundary ($\bd U=\cl U\setminus\interior U=\varnothing$ iff $U$ is clopen), and
+the same as a continuous surjection onto $\{0,1\}$ (the indicator of $U$).
+\end{proof}
+
+A subset $S\subset X$ is disconnected iff there are open sets $U,V$ of $X$
+with $S\subset U\cup V$, $S\cap U\cap V=\varnothing$, and $S\cap U$, $S\cap V$
+non-empty: the separation of the subspace consists of traces. Whether $S$ is
+connected does not depend on the space in which it sits.
+
+\begin{example}
+\label{connectedness:ex:connected}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item Discrete spaces with at least two points are disconnected; indiscrete
+        spaces are connected; an infinite cofinite space is connected (two
+        non-empty open sets meet).
+  \item $\Q$ is disconnected: $(-\infty,\sqrt2)\cap\Q$ and
+        $(\sqrt2,\infty)\cap\Q$ separate it. So is $\R\setminus\{0\}$.
+  \item A countable metric space with at least two points $a\ne b$ is
+        disconnected: some $r\in(0,d(a,b))$ is not a distance $d(a,x)$, so
+        $\ball ar=\cball ar$ is clopen, contains $a$ and not $b$.
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{Connected subsets of the real line}
+\label{connectedness:sec:real-line}
+% =====================================================================
+
+A subset $I\subset\R$ is an \emph{interval} if $a,b\in I$ and $a<c<b$ imply
+$c\in I$.
+
+\begin{theorem}[Connected subsets of $\R$]
+\label{connectedness:thm:intervals}
+A subset of $\R$ is connected if and only if it is an interval.
+\end{theorem}
+
+\begin{proof}
+If $I$ is not an interval, there are $a<c<b$ with $a,b\in I$ and $c\notin
+I$; then $(-\infty,c)$ and $(c,\infty)$ separate $I$.
+
+Let $I$ be an interval and suppose $U$, $V$ are open in $\R$ with $I\subset
+U\cup V$, $I\cap U\cap V=\varnothing$, $a\in I\cap U$, $b\in I\cap V$; say
+$a<b$ (otherwise exchange the roles). Then $[a,b]\subset I$. Let
+$s=\sup([a,b]\cap U)$, so $s\in[a,b]\subset I$. If $s\in U$, then $s<b$
+(since $b\notin U$), and as $U$ is open, $[s,s+\eps)\subset U\cap[a,b]$ for
+small $\eps$, contradicting the definition of $s$. If $s\in V$, then $s>a$,
+and as $V$ is open, $(s-\eps,s]\subset V$ for small $\eps$; these points are
+not in $U$, so $\sup([a,b]\cap U)\le s-\eps$, again a contradiction. So
+$s\notin U\cup V$, which contradicts $I\subset U\cup V$.
+\end{proof}
+
+\begin{theorem}[Continuous images]
+\label{connectedness:thm:image}
+A continuous image of a connected space is connected.
+\end{theorem}
+
+\begin{proof}
+If $f(X)$ had a continuous surjection $g$ onto $\{0,1\}$, then $g\circ f$
+would be one for $X$.
+\end{proof}
+
+\begin{corollary}[Intermediate value theorem]
+\label{connectedness:cor:ivt}
+If $X$ is connected and $f\colon X\to\R$ is continuous, then $f(X)$ is an
+interval: $f$ takes every value between any two of its values.
+\end{corollary}
+
+\begin{corollary}[Fixed points in dimension one]
+\label{connectedness:cor:fixed}
+Every continuous map $f\colon[0,1]\to[0,1]$ has a fixed point.
+\end{corollary}
+
+\begin{proof}
+$g(x)=f(x)-x$ satisfies $g(0)\ge0\ge g(1)$, so it vanishes somewhere.
+\end{proof}
+
+In higher dimensions this is Brouwer's fixed-point theorem, which needs
+algebraic topology.
+
+\begin{corollary}[Compact connected subsets of $\R$]
+\label{connectedness:cor:compact-intervals}
+The compact connected subsets of $\R$ are the closed bounded intervals
+$[a,b]$ (including single points). A continuous real function on a connected
+compact metric space, in particular on $[a,b]$, has as image a closed bounded
+interval $[\min f,\max f]$.
+\end{corollary}
+
+\begin{proof}
+A compact subset of $\R$ is closed and bounded
+(\cref{metric-compactness:thm:heine-borel}), and a closed bounded interval is
+$[a,b]$. The image of $f$ is connected and compact
+(\cref{connectedness:thm:image,metric-compactness:thm:image}).
+\end{proof}
+
+Similarly, a continuous map from a connected space (for instance $\R^m$) to a
+discrete space is constant: its fibres are clopen. This is why a classifier
+with finitely many labels cannot be continuous on $\R^m$
+(\cref{continuity:sec:building}).
+
+\begin{proposition}[Removing points]
+\label{connectedness:prop:removing}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item $\R$ is not homeomorphic to $\R^n$ for $n\ge2$.
+  \item No two of $(0,1)$, $[0,1)$, $[0,1]$ are homeomorphic.
+  \item There is no continuous injection from $\R^2$ (or a disc) into $\R$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+A homeomorphism $h\colon X\to Y$ restricts to a homeomorphism of
+$X\setminus\{x\}$ onto $Y\setminus\{h(x)\}$, and connectedness is invariant.
+(i) $\R^n$ minus a point is path-connected (two points can be joined by at
+most two segments avoiding it), hence connected
+(\cref{connectedness:thm:path-connected}); $\R$ minus a point is not.
+(ii) $[0,1]$ minus an end point is connected, and minus any other point is
+not; $[0,1)$ minus $0$ is connected, minus any other point not; $(0,1)$ minus
+any point is disconnected. Counting the points whose removal leaves a
+connected space ($2$, $1$, $0$) distinguishes the three.
+(iii) If $f\colon D\to\R$ is a continuous injection on a disc, $f(D)$ is an
+interval with more than one point; pick $x$ with $f(x)$ in its interior. Then
+$f(D\setminus\{x\})=f(D)\setminus\{f(x)\}$ is disconnected, while
+$D\setminus\{x\}$ is connected.
+\end{proof}
+
+% =====================================================================
+\section{Building connected sets}
+\label{connectedness:sec:building}
+% =====================================================================
+
+\begin{proposition}[Unions and closures]
+\label{connectedness:prop:unions}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item A union of connected sets that all contain a common point is
+        connected; more generally, a union of connected sets $A_i$ such that
+        any two of them can be joined by a finite chain $A_{i_1},\dots,
+        A_{i_k}$ with consecutive members meeting is connected.
+  \item If $A$ is connected and $A\subset B\subset\cl A$, then $B$ is
+        connected; in particular $\cl A$ is connected.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $f$ be a continuous map from the union to $\{0,1\}$. It is constant
+on each $A_i$, and equal on two members that meet, hence on any chain; so it
+is constant. (ii) Let $f\colon B\to\{0,1\}$ be continuous. It is constant on
+$A$, say equal to $0$. Then $f^{-1}(0)$ is closed in $B$ and contains $A$, so
+it contains $\cl A\cap B=B$.
+\end{proof}
+
+\begin{theorem}[Products]
+\label{connectedness:thm:products}
+A product of non-empty spaces is connected if and only if every factor is.
+\end{theorem}
+
+\begin{proof}
+Factors are continuous images of the product. Conversely, let all $X_i$ be
+connected. \emph{Two factors.} Fix $b\in Y$. For $x\in X$, the set
+$T_x=(\{x\}\times Y)\cup(X\times\{b\})$ is connected by
+\cref{connectedness:prop:unions}~(i): it is the union of copies of $Y$ and
+$X$, both connected, which meet at $(x,b)$. The sets $T_x$ all contain
+$X\times\{b\}$, and their union is $X\times Y$, which is therefore connected.
+By induction, finite products are connected.
+
+\emph{Arbitrary products.} Fix $a\in X=\prod_iX_i$. For a finite set
+$F\subset I$, let $X_F$ be the set of points that agree with $a$ outside $F$;
+it is homeomorphic to $\prod_{i\in F}X_i$, hence connected, and contains $a$.
+So $D=\bigcup_FX_F$ is connected. $D$ is dense: a basic open set restricts
+finitely many coordinates $F$, and contains a point agreeing with $a$
+outside $F$. Hence $X=\cl D$ is connected.
+\end{proof}
+
+So $\R^n$, cubes, balls of normed spaces (convex sets are path-connected),
+$\R^\N$ and $[0,1]^I$ are connected.
+
+% =====================================================================
+\section{Components}
+\label{connectedness:sec:components}
+% =====================================================================
+
+\begin{definition}[Component, totally disconnected]
+\label{connectedness:def:component}
+The \emph{component} of $x\in X$ is the union of all connected subsets
+containing $x$. $X$ is \emph{totally disconnected} if every component is a
+single point.
+\end{definition}
+
+\begin{proposition}
+\label{connectedness:prop:components}
+The component $C_x$ of $x$ is the largest connected set containing $x$. The
+components partition $X$, and each is closed. If $X$ has finitely many
+components, each is also open.
+\end{proposition}
+
+\begin{proof}
+$C_x$ is connected by \cref{connectedness:prop:unions}~(i) and contains
+every connected set containing $x$. If $C_x\cap C_y\ne\varnothing$, then
+$C_x\cup C_y$ is connected and contains $x$, so $C_y\subset C_x$, and
+symmetrically. $\cl{C_x}$ is connected and contains $x$, so it equals $C_x$.
+If there are finitely many, each is the complement of the finite union of
+the others, which is closed.
+\end{proof}
+
+\begin{example}
+\label{connectedness:ex:components}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item $\Q$ and the irrationals are totally disconnected: a connected subset
+        of $\R$ with two points contains an interval. So is the Cantor set,
+        which contains no interval. None of them is discrete.
+  \item In $\{0\}\cup\{\frac1n:n\in\N\}$, the component $\{0\}$ is not open.
+  \item The open subsets of $\R$ have the open intervals of
+        \cref{open-closed:exr:open-R} as components.
+  \item The invertible $n\times n$ real matrices form a disconnected open
+        subset of $\R^{n\times n}$: $\det$ is continuous and takes both signs
+        but never $0$. (It has exactly two components.)
+\end{enumerate}
+\end{example}
+
+\begin{mlthread}[Components and clustering]
+Given data points $x_1,\dots,x_N$ and a scale $\eps>0$, single-linkage
+clustering joins $x_i$ and $x_j$ when $\norm{x_i-x_j}<\eps$ and returns the
+connected components of the resulting graph; equivalently, the components of
+the union of balls $\bigcup_i\ball{x_i}{\frac\eps2}$, by
+\cref{connectedness:prop:unions}~(i). Topological data analysis studies how
+these components (and higher-dimensional holes) appear and merge as $\eps$
+varies. A related observation concerns training: the sublevel sets
+$\{\theta:\mathcal L(\theta)\le c\}$ of the loss of large networks appear to
+be path-connected for $c$ slightly above the minimum, so that different
+minima found by gradient descent can be joined by low-loss paths (mode
+connectivity).
+\end{mlthread}
+
+% =====================================================================
+\section{Path-connectedness}
+\label{connectedness:sec:paths}
+% =====================================================================
+
+\begin{definition}[Path, path-connected]
+\label{connectedness:def:path}
+A \emph{path} from $a$ to $b$ in $X$ is a continuous $\gamma\colon[0,1]\to X$
+with $\gamma(0)=a$, $\gamma(1)=b$. $X$ is \emph{path-connected} if any two
+points are joined by a path.
+\end{definition}
+
+Paths can be reversed ($t\mapsto\gamma(1-t)$) and concatenated (run
+$\gamma_1$ on $[0,\frac12]$ and $\gamma_2$ on $[\frac12,1]$, a continuous map
+by gluing), so ``joined by a path'' is an equivalence relation, whose classes
+are the \emph{path components}.
+
+\begin{theorem}
+\label{connectedness:thm:path-connected}
+Path-connected spaces are connected. Continuous images of path-connected
+spaces are path-connected.
+\end{theorem}
+
+\begin{proof}
+Fix $a$. $X$ is the union of the images of paths starting at $a$; each is
+connected (an image of $[0,1]$), and all contain $a$. For images: compose
+paths with the map.
+\end{proof}
+
+\begin{example}[The topologist's sine curve]
+\label{connectedness:ex:sine}
+Let $\Gamma=\{(x,\sin\frac1x):0<x\le1\}$ and $S=\cl\Gamma=\Gamma\cup J$ with
+$J=\{0\}\times[-1,1]$ (as in \cref{closure-interior:prop:sine}, whose proof
+applies verbatim to $0<x\le1$). $\Gamma$ is
+path-connected (a continuous image of $(0,1]$), so $S$ is connected
+(\cref{connectedness:prop:unions}~(ii)). But $S$ is not path-connected: no
+path joins $(0,0)$ to $(1,\sin1)$ (\cref{connectedness:exr:sine}).
+\end{example}
+
+\begin{theorem}[Open connected sets in $\R^n$]
+\label{connectedness:thm:open}
+An open subset $U$ of $\R^n$ (or of a normed space) is connected if and only
+if it is path-connected, and then any two points of $U$ are joined by a
+polygonal path, a finite concatenation of segments in $U$.
+\end{theorem}
+
+\begin{proof}
+Let $U$ be connected and non-empty, fix $a\in U$, and let $P$ be the set of
+points of $U$ joined to $a$ by a polygonal path in $U$. $P$ is open: if $x\in
+P$ and $\ball xr\subset U$, every $y\in\ball xr$ is joined to $x$ by a segment
+in the convex ball. $U\setminus P$ is open: if $x\notin P$ and $\ball
+xr\subset U$, no point of the ball is in $P$ (otherwise, adding a segment,
+$x$ would be). Since $a\in P$ and $U$ is connected, $P=U$.
+\end{proof}
+
+The proof uses that $U$ is \emph{locally path-connected}: every point has
+arbitrarily small path-connected neighbourhoods. In such spaces components
+and path components coincide and are open.
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-\'O Searc\'oid & 11 \\
-L\'opez & 8 \\
-McCluskey \& McMaster & 4 (Connectedness)
-\end{tabular}
+\textbf{Ó Searcóid.} His Chapter~11: criteria (Theorem~11.1.1), connectedness
+of $\R$ (11.1.3), subsets and closures (11.2.2--11.2.3), countable metric
+spaces (11.2.4), images and intervals (11.3.1--11.3.2), the intermediate value
+theorem (11.3.3), chains and products (11.4.1--11.4.4, finite products),
+components (11.5), totally disconnected spaces (11.6), paths and
+path-connectedness (11.7--11.8, with space-filling curves 11.8.7), and
+polygonal connectedness (11.9). See the reading guide.
+
+\textbf{López.} His Chapter~8: connected spaces (Definition~8.1.1,
+Proposition~8.1.2), intervals (Theorem~8.1.3), images (8.1.6), the
+intermediate value theorem (8.1.7), $\R$ versus $\R^n$ (8.2.2), closures
+(8.2.3), products (8.2.4--8.2.5), components (Section~8.3), and path
+connectedness (Section~8.4, Definitions~8.4.1--8.4.3).
+
+\textbf{McCluskey \& McMaster.} Connectedness is in their Chapter~4
+(Definitions~4.26 onwards), with the intervals (4.33), the intermediate value
+and fixed point theorems (4.36--4.37) and closures (4.38).
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $X$ is connected iff it has no non-trivial clopen subset, iff every
+        continuous map to $\{0,1\}$ is constant.
+  \item The connected subsets of $\R$ are the intervals; hence the
+        intermediate value theorem, fixed points in $[0,1]$, and
+        non-homeomorphy results by removing points.
+  \item Continuous images, chained unions, sets between $A$ and $\cl A$, and
+        arbitrary products of connected sets are connected.
+  \item Components are maximal connected sets; they are closed and partition
+        the space.
+  \item Path-connected implies connected, not conversely (topologist's sine
+        curve); open connected subsets of $\R^n$ are polygonally connected.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[The topologist's sine curve]
+\label{connectedness:exr:sine}
+Show that no path in $S$ (\cref{connectedness:ex:sine}) joins $(0,0)$ to
+$(1,\sin1)$.
+\hint{if $\gamma$ is such a path, let $t_0=\sup\{t:\gamma(t)\in J\}$ and look
+at $\gamma$ just after $t_0$.}
+\end{exercise}
+
+\begin{exercise}[Sublevel sets]
+\label{connectedness:exr:sublevel}
+Show that the sublevel sets $\{f\le c\}$ of a convex function $f\colon\R^n\to
+\R$ are path-connected. Find a continuous $f\colon\R\to\R$ with a disconnected
+sublevel set.
+\end{exercise}
+
+\begin{exercise}[Interiors and connectedness]
+\label{connectedness:exr:interior}
+Show that the interior of a connected subset of $\R^2$ need not be connected,
+and that the union of two connected sets that do not meet can be connected.
+\end{exercise}
+
+\begin{exercise}[Cofinite and cocountable spaces]
+\label{connectedness:exr:cofinite}
+Show that an infinite set with the cofinite topology, and $\R$ with the
+cocountable topology, are connected. Is the Sorgenfrey line connected?
+\end{exercise}
+
+\begin{exercise}[Antipodal points]
+\label{connectedness:exr:antipodal}
+Let $f\colon S^1\to\R$ be continuous. Show that $f(x)=f(-x)$ for some $x$.
+\hint{apply the intermediate value theorem to $g(x)=f(x)-f(-x)$ along a half
+circle.} (So at any moment there are two opposite points on the equator with
+the same temperature.)
+\end{exercise}
+
+\begin{exercise}[Components of $\mathrm{GL}_n$]
+\label{connectedness:exr:gl}
+Show that the set of invertible $2\times2$ real matrices with positive
+determinant is path-connected, so that $\mathrm{GL}_2(\R)$ has exactly two
+components.
+\hint{write $A=QR$ with $Q$ orthogonal and $R$ upper triangular with positive
+diagonal (Gram--Schmidt on the columns).}
+\end{exercise}
