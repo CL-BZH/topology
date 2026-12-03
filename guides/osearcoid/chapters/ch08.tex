@@ -1,0 +1,301 @@
+% Reading guide to O Searcoid, Chapter 8: Continuity
+\chapter{Continuity}
+\label{os8}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ó Searcóid & Topic & The book \\
+\midrule
+8.1 & continuity at a point &
+  Theorem~\bookref{continuity:thm:local} \\
+8.2 & limits of functions &
+  Definition~\bookref{continuity:def:limit} \\
+8.3 & global continuity &
+  Theorem~\bookref{continuity:thm:global} \\
+8.3.12 & separating closed sets &
+  Proposition~\bookref{continuity:prop:urysohn} \\
+8.4 & open and closed maps &
+  Definition~\bookref{continuity:def:homeomorphism} \\
+8.5--8.6 & compositions, restrictions &
+  Proposition~\bookref{continuity:prop:composition} \\
+8.7 & continuity on unions &
+  Theorem~\bookref{continuity:thm:gluing} \\
+8.8 & maps into products &
+  Proposition~\bookref{continuity:prop:product} \\
+8.3.10, 8.8.4 & algebraic operations &
+  Proposition~\bookref{continuity:prop:algebra} \\
+8.9 & bounded continuous functions &
+  Theorem~\bookref{continuity:thm:uniform-limit},
+  Corollary~\bookref{continuity:cor:cb-closed} \\
+8.10 & convergence as continuity & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Ó Searcóid does differently}
+% =====================================================================
+
+\paragraph{The definition.} As with convergence, he defines continuity at a
+point with open sets (Definition~8.1.2) and global continuity by preimages of
+open sets (Definition~8.3.2). The book starts from $\eps$--$\delta$; both
+prove the same lists of equivalent criteria.
+
+\paragraph{Notation.} His $C(X,Y)$ is the space of \emph{bounded} continuous
+functions with the supremum metric (Definition~8.9.1). The book writes
+$\Cont_b(X,Y)$, keeping $\Cont$ for continuous functions without a bound,
+such as $\Cont[0,1]$ with the integral metric.
+
+\paragraph{Unions.} His Theorem~8.7.1 glues continuous maps on pieces each of
+which does not meet the closure of the union of the others (so each piece
+is open in the union). The book's Theorem~\bookref{continuity:thm:gluing}
+glues on finitely many closed pieces or on arbitrarily many open pieces,
+which covers the usual cases such as functions defined by different formulas
+on $[a,b]$ and $[b,c]$.
+
+\paragraph{What the book adds.} Continuous linear maps between normed spaces
+(Theorem~\bookref{continuity:thm:linear}) and homeomorphisms
+(Definition~\bookref{continuity:def:homeomorphism}), which he postpones to his
+Section~13.6.
+
+\paragraph{Convergence as continuity.} His Section~8.10 shows that a sequence
+$(x_n)$ converges to $x_\infty$ exactly when the map $n\mapsto x_n$,
+extended by $\infty\mapsto x_\infty$, is continuous on $\N\cup\{\infty\}$
+with the metric $\abs{\frac1m-\frac1n}$ (the book's
+Exercise~\bookref{metric-spaces:exr:inverse}). The book does not use this;
+it is a pleasant reformulation.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Changing the codomain]
+His Theorem~8.3.11: continuity does not depend on the codomain, provided it
+contains the range with the same metric there. Openness does: his
+Example~8.6.3 and Q\,8.20--8.21. Always say \emph{open into what}.
+\end{pitfall}
+
+\begin{pitfall}[Question 8.1.3]
+His discussion of the largest admissible $\delta$ for a given $\eps$ is an
+aside that prepares Lipschitz functions (his 9.5.1); nothing later depends
+on it.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\ospointer{8.1 ($\dagger$)}{Limits of functions are unique.}{Solved by Ó
+Searcóid; Exercise~\bookref{continuity:exr:limit-unique} of the book.}
+
+\begin{osexercise}{8.2}{The integer part}
+At which points of $(0,\infty)$ is the integer part $x\mapsto\lfloor
+x\rfloor$ discontinuous?
+\end{osexercise}
+\solutionhead
+At the positive integers. If $n<x<n+1$, then $\lfloor y\rfloor=n$ for
+$\abs{y-x}<\min\{x-n,n+1-x\}$, so the function is locally constant, hence
+continuous at $x$. At $x=n\ge1$, $\lfloor n\rfloor=n$, while the points
+$n-\frac1k$ (positive for $k\ge2$) tend to $n$ and have integer part $n-1$.
+
+\ospointer{8.3 ($\dagger$)}{A function continuous nowhere, with continuous
+restrictions to $S$ and to $\R\setminus S$.}{Solved by Ó Searcóid:
+$\ind_\Q$ with $S=\Q$ (Example~\bookref{continuity:ex:local}~(c) of the
+book).}
+
+\begin{osexercise}{8.4}{Isolated points}
+Show that every map is continuous at the isolated points of its domain.
+\end{osexercise}
+\solutionhead
+If $z$ is isolated, some ball $\ball z\delta$ is $\{z\}$, and
+$f(\ball z\delta)=\{f(z)\}\subset\ball{f(z)}\eps$ for every $\eps>0$.
+
+\ospointer{8.5 ($\dagger$)}{A discontinuous map for which preimages of closed
+balls are closed.}{Solved by Ó Searcóid.}
+
+\begin{osexercise}{8.6}{Distance to a set}
+Show that $x\mapsto\dist(x,A)$ is continuous.
+\end{osexercise}
+\solutionhead
+$\abs{\dist(x,A)-\dist(y,A)}\le d(x,y)$
+(Theorem~\bookref{distance:thm:lipschitz}); take $\delta=\eps$. Closedness of
+$A$ is not needed.
+
+\begin{osexercise}{8.7}{Intervals as images of $\R$}
+Show that every interval of $\R$ is a continuous image of $\R$.
+\end{osexercise}
+\solutionhead
+Let $\psi(x)=\frac x{1+\abs x}$, a continuous map of $\R$ onto $(-1,1)$
+(Exercise~\bookref{continuity:exr:homeomorphism}), so $\abs\psi$ maps $\R$
+onto $[0,1)$. With $a<b$:
+\begin{itemize}
+  \item $[a,b]$: $x\mapsto a+\frac{b-a}2(1+\sin x)$;
+  \item $(a,b)$: $x\mapsto a+\frac{b-a}2(1+\psi(x))$;
+  \item $[a,b)$: $x\mapsto a+(b-a)\abs{\psi(x)}$, and $(a,b]$:
+        $x\mapsto b-(b-a)\abs{\psi(x)}$;
+  \item $[a,\infty)$: $x\mapsto a+\abs x$, and $(a,\infty)$:
+        $x\mapsto a+e^x$; similarly $(-\infty,b]$ and $(-\infty,b)$;
+  \item $\R$: the identity; a one-point interval: a constant.
+\end{itemize}
+All are continuous by Proposition~\bookref{continuity:prop:algebra}.
+
+\ospointer{8.8 ($\dagger$)}{Every continuous real function on $S\subset\R$
+has closed range if and only if $S$ is closed.}{Solved by Ó Searcóid.}
+
+\ospointer{8.9 ($\dagger$)}{The inverse of an injective open map is
+continuous.}{Solved by Ó Searcóid.}
+
+\begin{osexercise}{8.10}{Continuity at the points of $S$ versus continuity
+of $f|_S$}
+Is $f$ continuous at every point of $S$ if and only if $f|_S$ is
+continuous?
+\end{osexercise}
+\solutionhead
+Only one direction holds. If $f$ is continuous at every point of $S$, then
+$f|_S$ is continuous: the $\delta$ that works for $f$ at $z\in S$ works for
+$f|_S$. The converse fails: $f=\ind_\Q$ on $\R$ and $S=\Q$. The restriction
+is constant, hence continuous, but $f$ is continuous at no point of $\Q$.
+
+\begin{osexercise}{8.11}{The limit map}
+Show that $a\mapsto\lim a_n$ is continuous on the space $c$ of convergent
+real sequences with the supremum metric.
+\end{osexercise}
+\solutionhead
+For $a,b\in c$, $\abs{a_n-b_n}\le d_\infty(a,b)$ for every $n$, and letting
+$n\to\infty$ (Exercise~\bookref{convergence:exr:inequalities}),
+$\abs{\lim a_n-\lim b_n}\le d_\infty(a,b)$. Take $\delta=\eps$.
+
+\ospointer{8.12 ($\dagger$)}{Addition and multiplication on $\C$ are
+continuous.}{Solved by Ó Searcóid;
+Proposition~\bookref{continuity:prop:algebra} of the book.}
+
+\ospointer{8.13 ($\dagger$)}{Graphs of continuous maps are closed.}{Solved
+by Ó Searcóid; Exercise~\bookref{continuity:exr:graph} of the book.}
+
+\ospointer{8.14 ($\dagger$)}{A metric on a finite product making the
+projections continuous has a topology containing the product
+topology.}{Solved by Ó Searcóid. In Part~II this is the definition of the
+product topology (\bookch{ch:products}).}
+
+\begin{osexercise}{8.15}{Nearest points in $\R$ depend continuously}
+Let $S\subset\R$ be closed and non-empty, and suppose every $a$ in a set $A$
+has a unique nearest point $f(a)\in S$. Show that $f\colon A\to S$ is
+continuous.
+\end{osexercise}
+\solutionhead
+Let $a_n\to a$ in $A$ and suppose $f(a_n)\not\to f(a)$. Then for some
+$\eps>0$ a subsequence satisfies $\abs{f(a_{n_k})-f(a)}\ge\eps$. Since
+$\abs{f(a_n)-a_n}=\dist(a_n,S)$ and $(a_n)$ is bounded, so is
+$(f(a_{n_k}))$; by Bolzano--Weierstrass a further subsequence converges, to
+some $s$, which lies in $S$ because $S$ is closed. Along it,
+$\abs{f(a_{n_k})-a_{n_k}}=\dist(a_{n_k},S)\to\dist(a,S)$
+(Proposition~\bookref{convergence:prop:metric-continuous}), so
+$\abs{s-a}=\dist(a,S)$: $s$ is a nearest point to $a$, hence $s=f(a)$. This
+contradicts $\abs{f(a_{n_k})-f(a)}\ge\eps$ along the subsequence. The same
+argument works in $\R^n$.
+
+\begin{osexercise}{8.16}{Unique nearest points, discontinuous choice}
+Find $A$ and $S$ in a metric space $X$ such that each $a\in A$ has a unique
+nearest point $f(a)\in S$, but $f$ is not continuous.
+\end{osexercise}
+\solutionhead
+By the previous solution, $X$ must lack the Bolzano--Weierstrass property.
+Take $X=\ell^\infty$ with the supremum norm and the unit vectors $e_n$. Let
+\[
+  S=\{e_1\}\cup\{p_n:n\ge2\},\quad p_n=(1+\tfrac1{2n})e_n,\qquad
+  A=\{0\}\cup\{a_n:n\ge2\},\quad a_n=\tfrac1ne_n .
+\]
+For $n\ge2$: $\norm{a_n-p_n}=1-\frac1{2n}<1$, $\norm{a_n-e_1}=1$, and
+$\norm{a_n-p_m}=\max\{\frac1n,1+\frac1{2m}\}>1$ for $m\ne n$; so $f(a_n)=p_n$
+uniquely. For $0$: $\norm{e_1}=1<1+\frac1{2m}=\norm{p_m}$, so $f(0)=e_1$
+uniquely. But $a_n\to0$ while $\norm{f(a_n)-f(0)}=\norm{p_n-e_1}\ge1$.
+
+\begin{osexercise}{8.17}{Open maps and balls}
+Show that $f$ is open if and only if it maps open balls to open sets.
+\end{osexercise}
+\solutionhead
+Balls are open, so one direction is clear. Conversely, every open set is a
+union of open balls (Proposition~\bookref{open-closed:prop:union-balls}),
+and $f\bigl(\bigcup_iB_i\bigr)=\bigcup_if(B_i)$ is a union of open sets.
+
+\ospointer{8.18 ($\dagger$)}{An open surjection that is not closed, and a
+closed surjection that is not open.}{Solved by Ó Searcóid. For the first,
+see also Example~\bookref{continuity:ex:homeo}~(b) of the book.}
+
+\ospointer{8.19 ($\dagger$)}{A bijection is open if and only if it is
+closed.}{Solved by Ó Searcóid; the remark after
+Definition~\bookref{continuity:def:homeomorphism} of the book.}
+
+\begin{osexercise}{8.20}{Restrictions of injective open maps}
+Let $f\colon X\to Y$ be open and injective, and $S\subset X$. Show that
+$f|_S\colon S\to Y$ is open if and only if $f(S)$ is open in $Y$.
+\end{osexercise}
+\solutionhead
+If $f|_S$ is open, then $f(S)=f|_S(S)$ is open, $S$ being open in itself.
+Conversely, let $U$ be open in $S$: $U=V\cap S$ with $V$ open in $X$.
+Because $f$ is injective, $f(V\cap S)=f(V)\cap f(S)$ (a point $f(v)=f(s)$
+with $v\in V$, $s\in S$ has $v=s\in V\cap S$). Both $f(V)$ and $f(S)$ are
+open, so $f(U)$ is open.
+
+\begin{osexercise}{8.21}{When are restrictions of open maps open?}
+Under what general condition does the argument of Q\,8.20 work without
+injectivity?
+\end{osexercise}
+\solutionhead
+The argument needs $f(V\cap S)=f(V)\cap f(S)$ for every open $V$. This holds
+whenever $S=f^{-1}(f(S))$ (no point outside $S$ has the same image as a
+point of $S$): if $y=f(v)\in f(V)\cap f(S)$, then $v\in f^{-1}(f(S))=S$, so
+$y\in f(V\cap S)$. Under this condition, $f(U)=f(V)\cap f(S)$ is open in
+$f(S)$ for every open $U$ of $S$, and open in $Y$ if $f(S)$ is.
+
+\begin{osexercise}{8.22}{Projections are open}
+Show that the natural projections of a finite product are open maps.
+\end{osexercise}
+\solutionhead
+Exercise~\bookref{continuity:exr:projection} of the book: an open set
+contains a product of balls about each of its points, and the projection of
+such a product is a ball.
+
+\begin{osexercise}{8.23}{Differentiation is not continuous}
+Show that $f\mapsto f'$ from $\Cont^1[0,1]$ to $\Cont[0,1]$, both with the
+supremum metric, is not continuous.
+\end{osexercise}
+\solutionhead
+Let $f_n(t)=\frac{t^n}n$. Then $\norm{f_n}_\infty=\frac1n\to0$, so
+$f_n\to0$, but $f_n'(t)=t^{n-1}$ has $\norm{f_n'-0}_\infty=1$. The map is
+not continuous at $0$. (It is linear and not bounded; compare
+Example~\bookref{continuity:ex:linear}~(b).)
+
+\ospointer{8.24 ($\dagger$)}{If $f_n\to g$ pointwise and $f_n'$ converges
+uniformly, then $g$ is differentiable with $g'=\lim f_n'$.}{Solved by Ó
+Searcóid.}
+
+\begin{osexercise}{8.25}{Uniform convergence does not pass to derivatives}
+Find continuously differentiable $f_n$ on $[0,1]$ converging uniformly to a
+differentiable $g$, with $f_n'$ converging pointwise to a function other
+than $g'$.
+\end{osexercise}
+\solutionhead
+$f_n(t)=\frac{t^n}n\to0=g$ uniformly, and $f_n'(t)=t^{n-1}$ converges
+pointwise to the function that is $0$ on $[0,1)$ and $1$ at $1$, which
+differs from $g'=0$ at $t=1$.
+
+\begin{osexercise}{8.26}{Continuous additive maps are linear}
+Let $f\colon V\to W$ between real normed spaces satisfy
+$f(a+b)=f(a)+f(b)$. Show that $f(\lambda a)=\lambda f(a)$ for rational
+$\lambda$, and that $f$ is linear if it is continuous.
+\end{osexercise}
+\solutionhead
+$f(0)=f(0+0)=2f(0)$, so $f(0)=0$, and $f(-a)=-f(a)$ since $f(a)+f(-a)=f(0)$.
+By induction $f(na)=nf(a)$ for $n\in\N$, hence for $n\in\Z$. For $q\in\N$,
+$qf(\frac aq)=f(a)$, so $f(\frac pqa)=pf(\frac aq)=\frac pqf(a)$.
+
+If $f$ is continuous and $\lambda\in\R$, choose rationals $\lambda_n\to
+\lambda$. Then $\lambda_na\to\lambda a$, so
+$f(\lambda a)=\lim f(\lambda_na)=\lim\lambda_nf(a)=\lambda f(a)$
+(Proposition~\bookref{convergence:prop:algebra}).

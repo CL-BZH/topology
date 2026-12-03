@@ -1,22 +1,554 @@
-% Chapter 7: Continuity -- not written yet
+% Chapter 7: Continuity
 \chapter{Continuity}
 \label{ch:continuity}
 \chaptersubtitle{Maps that send nearby points to nearby points}
 
-\begin{chapterplan}
-\begin{itemize}
-  \item continuity at a point: the $\eps$--$\delta$, ball and sequence forms
-  \item limits of functions
-  \item global continuity: preimages of open and of closed sets
-  \item open and closed maps; compositions, restrictions, gluing on unions
-  \item maps into products; the space $\Cont(X)$ of continuous functions
-\end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+A map is continuous when small changes of the input cause small changes of
+the output. For maps between metric spaces this has an $\eps$--$\delta$
+form, a form with balls, a form with sequences, and a form that uses only
+open sets: the preimage of every open set is open. The last form is the
+one that survives in general topology, and it explains why continuity
+depends only on the topologies, not on the metrics. The chapter develops the
+tools that make continuity easy to check in practice: compositions, maps into
+products, algebraic operations, gluing maps defined on pieces, and uniform
+limits. A neural network is a composition of affine maps and continuous
+activation functions, so these tools show at once that it is continuous; a
+classifier that returns the label of the largest output is not, and the
+places where it jumps are where adversarial examples live.
 
+You will learn:
+\begin{itemize}
+  \item continuity at a point in its $\eps$--$\delta$, ball, open-set and
+        sequence forms, and limits of functions;
+  \item global continuity: preimages of open sets and of closed sets,
+        images of closures;
+  \item compositions, restrictions, maps into products, sums, products and
+        quotients, gluing on closed or open pieces;
+  \item continuous linear maps between normed spaces;
+  \item open and closed maps, and homeomorphisms;
+  \item uniform limits of continuous maps, and the space of bounded
+        continuous functions.
+\end{itemize}
+\prerequisites{\cref{ch:convergence,ch:boundedness}.}
+\end{chapterintro}
+
+Throughout, $(X,d)$ and $(Y,e)$ are metric spaces and $f\colon X\to Y$.
+
+% =====================================================================
+\section{Continuity at a point}
+\label{continuity:sec:local}
+% =====================================================================
+
+\begin{definition}[Continuity at a point]
+\label{continuity:def:local}
+$f$ is \emph{continuous at} $z\in X$ if for every $\eps>0$ there is
+$\delta>0$ such that $e(f(x),f(z))<\eps$ for all $x\in X$ with
+$d(x,z)<\delta$.
+\end{definition}
+
+\begin{theorem}[Criteria for continuity at a point]
+\label{continuity:thm:local}
+The following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item $f$ is continuous at $z$;
+  \item for every $\eps>0$ there is $\delta>0$ with
+        $f(\ball z\delta)\subset\ball{f(z)}\eps$;
+  \item for every open set $V\ni f(z)$ there is an open set $U\ni z$ with
+        $f(U)\subset V$;
+  \item for every sequence $x_n\to z$ in $X$, $f(x_n)\to f(z)$ in $Y$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)$\Leftrightarrow$(ii) is a rewording. (ii)$\Rightarrow$(iii): $V$
+contains a ball $\ball{f(z)}\eps$; take $U=\ball z\delta$.
+(iii)$\Rightarrow$(iv): given an open $V\ni f(z)$, choose $U$ as in (iii);
+$U$ contains a tail of $(x_n)$, so $V$ contains a tail of $(f(x_n))$
+(\cref{convergence:prop:criteria}). (iv)$\Rightarrow$(i): if (i) fails,
+there is $\eps>0$ such that for every $n$ some $x_n$ has
+$d(x_n,z)<\frac1n$ and $e(f(x_n),f(z))\ge\eps$. Then $x_n\to z$ and
+$f(x_n)\not\to f(z)$.
+\end{proof}
+
+\begin{intuition}
+Whatever tolerance $\eps$ is demanded on the output, some tolerance
+$\delta$ on the input guarantees it. The $\delta$ may depend on $\eps$ and
+on the point $z$; when one $\delta$ works for all points, the map is
+\emph{uniformly} continuous (\cref{ch:uniform-continuity}).
+\end{intuition}
+
+\begin{example}[Continuous and discontinuous maps]
+\label{continuity:ex:local}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item A map is continuous at every isolated point $z$ of $X$: take
+        $\delta$ with $\ball z\delta=\{z\}$. In particular every map from
+        a discrete space, or from $\N\subset\R$, is continuous.
+  \item Maps that do not increase distances, such as $x\mapsto d(x,a)$,
+        $x\mapsto\dist(x,A)$, a norm, or a projection
+        $\pi_i\colon X_1\times\dots\times X_k\to X_i$ with a metric $\mu_p$,
+        are continuous at every point: take $\delta=\eps$.
+  \item The indicator function $\ind_\Q\colon\R\to\R$ is continuous
+        nowhere: every interval contains rationals and irrationals, so
+        every $z$ is the limit of sequences on which $\ind_\Q$ is $1$ and of
+        sequences on which it is $0$.
+  \item Let $f(x,y)=\frac{xy}{x^2+y^2}$ on $\R^2\setminus\{0\}$ and
+        $f(0,0)=\alpha$. On the line $y=mx$, $f=\frac m{1+m^2}$, a value
+        that depends on $m$; so for any $\alpha$, some sequence
+        $(\frac1n,\frac mn)\to0$ has $f(\frac1n,\frac mn)\not\to\alpha$. $f$
+        is not continuous at $0$, although each partial map $x\mapsto
+        f(x,y)$ and $y\mapsto f(x,y)$ is continuous.
+\end{enumerate}
+\end{example}
+
+\begin{definition}[Limit of a function]
+\label{continuity:def:limit}
+Let $A\subset X$, $f\colon A\to Y$, $z$ an accumulation point of $A$ and
+$y\in Y$. We write $f(x)\to y$ as $x\to z$, or $\lim_{x\to z}f(x)=y$, if
+for every $\eps>0$ there is $\delta>0$ such that $e(f(x),y)<\eps$ for all
+$x\in A$ with $0<d(x,z)<\delta$.
+\end{definition}
+
+The limit is unique when it exists (\cref{continuity:exr:limit-unique}),
+and it does not depend on $f(z)$, which need not even be defined. Comparing
+the definitions: if $z\in A$ is an accumulation point of $A$, then $f$ is
+continuous at $z$ if and only if $\lim_{x\to z}f(x)=f(z)$; if $z$ is an
+isolated point of $A$, $f$ is continuous at $z$ in any case.
+
+% =====================================================================
+\section{Continuous maps}
+\label{continuity:sec:global}
+% =====================================================================
+
+\begin{theorem}[Criteria for continuity]
+\label{continuity:thm:global}
+The following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item $f$ is continuous at every point of $X$;
+  \item $f^{-1}(V)$ is open in $X$ for every open $V\subset Y$;
+  \item $f^{-1}(F)$ is closed in $X$ for every closed $F\subset Y$;
+  \item $f^{-1}(B)$ is open for every open ball $B$ of $Y$;
+  \item $f(\cl A)\subset\cl{f(A)}$ for every $A\subset X$;
+  \item $f(x_n)\to f(x)$ whenever $x_n\to x$ in $X$.
+\end{enumerate}
+Such an $f$ is called \emph{continuous}.
+\end{theorem}
+
+\begin{proof}
+(i)$\Leftrightarrow$(vi) by \cref{continuity:thm:local}.
+
+(i)$\Rightarrow$(ii): let $V$ be open and $z\in f^{-1}(V)$. By
+\cref{continuity:thm:local}~(iii) there is an open $U\ni z$ with
+$f(U)\subset V$, that is, $U\subset f^{-1}(V)$. So $f^{-1}(V)$ contains an
+open set around each of its points, and is a union of open sets.
+
+(ii)$\Leftrightarrow$(iii) because $f^{-1}(Y\setminus S)=X\setminus
+f^{-1}(S)$. (ii)$\Rightarrow$(iv) because balls are open.
+(iv)$\Rightarrow$(i): $f^{-1}(\ball{f(z)}\eps)$ is an open set containing
+$z$, so it contains a ball $\ball z\delta$.
+
+(vi)$\Rightarrow$(v): if $x\in\cl A$, some sequence $a_n\in A$ converges to
+$x$, so $f(a_n)\to f(x)$ and $f(x)\in\cl{f(A)}$
+(\cref{convergence:thm:closure}). (v)$\Rightarrow$(iii): let $F$ be closed
+and $A=f^{-1}(F)$. Then $f(\cl A)\subset\cl{f(A)}\subset\cl F=F$, so
+$\cl A\subset f^{-1}(F)=A$, and $A$ is closed.
+\end{proof}
+
+\begin{keyidea}
+Continuous maps pull open sets back to open sets and closed sets back to
+closed sets. Since criterion (ii) involves only open sets,
+\emph{continuity depends only on the topologies}: replacing $d$ or $e$ by
+metrics with the same open sets does not change which maps are continuous.
+This is the definition of continuity in \cref{ch:continuous-maps}.
+\end{keyidea}
+
+\begin{example}[Sets defined by inequalities]
+\label{continuity:ex:inequalities}
+If $g\colon X\to\R$ is continuous, then $\{g<c\}$ and $\{g>c\}$ are open,
+and $\{g\le c\}$, $\{g\ge c\}$ and $\{g=c\}$ are closed: they are the
+preimages of $(-\infty,c)$, $(c,\infty)$, $(-\infty,c]$, $[c,\infty)$ and
+$\{c\}$. For instance, the unit sphere $\{x:\norm x=1\}$ of a normed space is
+closed, and the set of $(x,y)\in\R^2$ with $xy>1$ is open, once we know that
+$(x,y)\mapsto xy$ is continuous (\cref{continuity:prop:algebra}).
+Compare the direct proofs of \cref{open-closed:exr:classify}.
+\end{example}
+
+\begin{pitfall}[Images are not preimages]
+Continuous maps need not send open sets to open sets, nor closed sets to
+closed sets: the constant map $\R\to\R$ sends $\R$ to a point, which is not
+open, and $x\mapsto e^x$ sends the closed set $\R$ to $(0,\infty)$, which is
+not closed in $\R$. The criteria are about \emph{preimages}.
+\end{pitfall}
+
+% =====================================================================
+\section{Building continuous maps}
+\label{continuity:sec:building}
+% =====================================================================
+
+\begin{proposition}[Compositions and restrictions]
+\label{continuity:prop:composition}
+If $f\colon X\to Y$ and $g\colon Y\to Z$ are continuous, so is
+$g\circ f$. If $f$ is continuous, so is its restriction to any subspace
+$S\subset X$. If $f(X)\subset Y_0\subset Y$, then $f$ is continuous as a map
+into the subspace $Y_0$ if and only if it is continuous as a map into $Y$.
+\end{proposition}
+
+\begin{proof}
+$(g\circ f)^{-1}(W)=f^{-1}(g^{-1}(W))$. For the restriction,
+$(f|_S)^{-1}(V)=S\cap f^{-1}(V)$, open in $S$
+(\cref{open-closed:thm:subspace}). For the codomain, the distances
+$e(f(x),f(z))$ are the same in $Y_0$ and in $Y$.
+\end{proof}
+
+\begin{proposition}[Maps into products]
+\label{continuity:prop:product}
+Let $P=Y_1\times\dots\times Y_k$ with a metric $\mu_p$. A map
+$f=(f_1,\dots,f_k)\colon X\to P$ is continuous if and only if each
+component $f_i=\pi_i\circ f$ is continuous.
+\end{proposition}
+
+\begin{proof}
+If $f$ is continuous, so is $\pi_i\circ f$. Conversely, if each $f_i$ is
+continuous and $x_n\to x$, then $f_i(x_n)\to f_i(x)$ for each $i$, so
+$f(x_n)\to f(x)$ (\cref{convergence:thm:product}).
+\end{proof}
+
+\begin{proposition}[Algebraic operations]
+\label{continuity:prop:algebra}
+Let $V$ be a normed space over $\K$.
+\begin{enumerate}[label=(\roman*)]
+  \item Addition $V\times V\to V$, scalar multiplication $\K\times V\to V$
+        and the norm $V\to\R$ are continuous (products with a metric
+        $\mu_p$).
+  \item If $f,g\colon X\to V$ and $\lambda\colon X\to\K$ are continuous,
+        so are $f+g$ and $\lambda f$. If $f,g\colon X\to\R$ are continuous,
+        so are $fg$, $\max\{f,g\}$, $\min\{f,g\}$, $\abs f$, and $\frac fg$ on
+        $\{g\ne0\}$.
+  \item Polynomials in $n$ variables are continuous on $\K^n$, and rational
+        functions are continuous where their denominators do not vanish.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) By sequences and \cref{convergence:prop:algebra}.
+(ii) $f+g$ is addition composed with $x\mapsto(f(x),g(x))$, continuous by
+\cref{continuity:prop:product}; likewise $\lambda f$ and $fg$. Next,
+$\abs f$ is the norm composed with $f$, and
+$\max\{f,g\}=\frac12(f+g+\abs{f-g})$, $\min\{f,g\}=\frac12(f+g-\abs{f-g})$.
+For the quotient it suffices that $y\mapsto\frac1y$ is continuous on
+$\R\setminus\{0\}$: if $y_n\to y\ne0$, then $\abs{y_n}\ge\frac{\abs y}2$ for
+large $n$, and $\abs{\frac1{y_n}-\frac1y}=\frac{\abs{y-y_n}}{\abs{y_n}\abs y}
+\le\frac{2\abs{y_n-y}}{\abs y^2}\to0$.
+(iii) Coordinates are continuous (projections), and polynomials are built
+from them by sums and products.
+\end{proof}
+
+The elementary functions of calculus ($\exp$, $\log$, $\sin$, $\cos$, roots,
+\dots) are continuous on their domains; we use this freely.
+
+\begin{theorem}[Gluing]
+\label{continuity:thm:gluing}
+Let $X=A_1\cup\dots\cup A_m$ with each $A_i$ closed, or $X=\bigcup_iA_i$
+(any number of pieces) with each $A_i$ open. If each restriction
+$f|_{A_i}$ is continuous, then $f$ is continuous.
+\end{theorem}
+
+\begin{proof}
+\emph{Closed pieces.} Let $F\subset Y$ be closed. Then
+$f^{-1}(F)=\bigcup_i(f|_{A_i})^{-1}(F)$. Each $(f|_{A_i})^{-1}(F)$ is closed
+in $A_i$, hence closed in $X$ since $A_i$ is closed
+(\cref{open-closed:thm:subspace}~(iii)). A finite union of closed sets is
+closed.
+
+\emph{Open pieces.} Let $V\subset Y$ be open. Each $(f|_{A_i})^{-1}(V)$ is
+open in $A_i$, hence in $X$, and $f^{-1}(V)$ is their union.
+\end{proof}
+
+\begin{example}[The hypotheses matter]
+\label{continuity:ex:gluing}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item $\R=(-\infty,0)\cup[0,\infty)$, with $f=0$ on the first piece and
+        $f=1$ on the second: both restrictions are continuous, but $f$ is
+        not; the first piece is neither open nor closed.
+  \item Infinitely many closed pieces do not suffice: on $\R$, the pieces
+        $\{x\}$, $x\in\R$, are closed, and every restriction of every map to
+        a point is continuous.
+  \item The function $\operatorname{ReLU}(x)=\max\{0,x\}$ is continuous by
+        gluing $0$ on $(-\infty,0]$ and $x$ on $[0,\infty)$; it is also
+        $\max\{0,x\}$ in the sense of \cref{continuity:prop:algebra}.
+\end{enumerate}
+\end{example}
+
+\begin{mlthread}[Networks are continuous, classifiers are not]
+A feed-forward network $x\mapsto W_L\sigma(W_{L-1}\cdots\sigma(W_1x+b_1)
+\cdots)+b_L$ is a composition of affine maps $\R^m\to\R^n$, which are
+continuous (\cref{continuity:prop:algebra}~(iii)), and of the activation
+$\sigma$ applied coordinatewise, which is continuous when $\sigma$ is
+(\cref{continuity:prop:product}). So the network is continuous. The
+\emph{classifier} that outputs the index of the largest output coordinate
+is not: it takes finitely many values, and a map from $\R^m$ to a finite
+discrete set is continuous only if it is constant
+(\cref{ch:connectedness}). Near a decision boundary, arbitrarily small
+input perturbations change the label; this is the geometric fact behind
+adversarial examples.
+\end{mlthread}
+
+% =====================================================================
+\section{Continuous linear maps}
+\label{continuity:sec:linear}
+% =====================================================================
+
+\begin{theorem}[Continuity of linear maps]
+\label{continuity:thm:linear}
+Let $T\colon V\to W$ be linear between normed spaces. The following are
+equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item $T$ is continuous;
+  \item $T$ is continuous at $0$;
+  \item $T$ is \emph{bounded}: there is $C\ge0$ with $\norm{Tx}\le C\norm x$
+        for all $x\in V$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)$\Rightarrow$(ii) is clear. (ii)$\Rightarrow$(iii): with $\eps=1$ there
+is $\delta>0$ such that $\norm x<\delta$ implies $\norm{Tx}<1$. For $x\ne0$,
+the vector $y=\frac\delta{2\norm x}x$ has $\norm y<\delta$, so
+$\norm{Ty}<1$, that is, $\norm{Tx}<\frac2\delta\norm x$. Take
+$C=\frac2\delta$. (iii)$\Rightarrow$(i):
+$\norm{Tx-Tz}=\norm{T(x-z)}\le C\norm{x-z}$; take $\delta=\frac\eps C$ (or
+any $\delta$ if $C=0$).
+\end{proof}
+
+\begin{example}
+\label{continuity:ex:linear}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item Every linear map $T\colon\K^n\to W$ is continuous, for any $d_p$ on
+        $\K^n$: writing $x=\sum_ix_ie_i$,
+        $\norm{Tx}\le\sum_i\abs{x_i}\norm{Te_i}\le M\norm x_1\le nM\norm
+        x_p$ with $M=\max_i\norm{Te_i}$
+        (\cref{metric-spaces:prop:norm-comparison}).
+  \item On the space of polynomials on $[0,1]$ with the supremum norm,
+        differentiation is linear and not continuous:
+        $\norm{t^n}_\infty=1$ while $\norm{nt^{n-1}}_\infty=n$.
+  \item On $\Cont[0,1]$, the map $f\mapsto\int_0^1f$ is continuous for the
+        supremum norm and for the norm $\norm f_1=\int_0^1\abs f$, since
+        $\abs{\int f}\le\norm f_1\le\norm f_\infty$. The evaluation
+        $f\mapsto f(0)$ is continuous for $\norm\cdot_\infty$ but not for
+        $\norm\cdot_1$ (\cref{continuity:exr:evaluation}).
+\end{enumerate}
+\end{example}
+
+Infinite-dimensional spaces thus carry discontinuous linear maps; the study
+of the continuous ones is the subject of the companion book on functional
+analysis.
+
+% =====================================================================
+\section{Open maps, closed maps and homeomorphisms}
+\label{continuity:sec:open-maps}
+% =====================================================================
+
+\begin{definition}[Open map, closed map, homeomorphism]
+\label{continuity:def:homeomorphism}
+$f$ is \emph{open} if $f(U)$ is open for every open $U\subset X$, and
+\emph{closed} if $f(F)$ is closed for every closed $F\subset X$. A
+\emph{homeomorphism} is a bijection $f$ such that $f$ and $f^{-1}$ are
+continuous; $X$ and $Y$ are then \emph{homeomorphic}.
+\end{definition}
+
+A continuous bijection is a homeomorphism if and only if it is open, if and
+only if it is closed: for a bijection, $f(U)=(f^{-1})^{-1}(U)$, and images of
+complements are complements of images. A homeomorphism identifies the open
+sets of $X$ with those of $Y$, so it preserves everything defined from open
+sets: convergence of sequences, closures, continuity of maps, and the
+properties of \cref{ch:connectedness,ch:compactness}. It need not preserve
+distances, boundedness or Cauchy sequences.
+
+\begin{example}
+\label{continuity:ex:homeo}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item The map $x\mapsto\frac x{1-\abs x}$ is a homeomorphism from
+        $(-1,1)$ onto $\R$, with inverse $y\mapsto\frac y{1+\abs y}$
+        (\cref{continuity:exr:homeomorphism}). A bounded space is
+        homeomorphic to an unbounded one.
+  \item The projection $\pi_1\colon\R^2\to\R$ is open
+        (\cref{continuity:exr:projection}) but not closed: it sends the
+        closed hyperbola $\{xy=1\}$ to $\R\setminus\{0\}$.
+  \item The map $t\mapsto(\cos t,\sin t)$ from $[0,2\pi)$ onto the unit
+        circle is a continuous bijection, but not a homeomorphism: the
+        points $(\cos t,\sin t)$ with $t$ close to $2\pi$ converge to
+        $(1,0)$, the image of $0$, while $t\not\to0$.
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{Uniform limits and spaces of continuous functions}
+\label{continuity:sec:uniform}
+% =====================================================================
+
+\begin{theorem}[Uniform limits of continuous maps]
+\label{continuity:thm:uniform-limit}
+If continuous maps $f_n\colon X\to Y$ converge uniformly to $f$, then $f$
+is continuous.
+\end{theorem}
+
+\begin{proof}
+Let $z\in X$ and $\eps>0$. Choose $n$ with $e(f_n(x),f(x))<\frac\eps3$ for
+all $x$, and then $\delta>0$ with $e(f_n(x),f_n(z))<\frac\eps3$ when
+$d(x,z)<\delta$. For such $x$,
+\[
+  e(f(x),f(z))\le e(f(x),f_n(x))+e(f_n(x),f_n(z))+e(f_n(z),f(z))<\eps .
+\qedhere
+\]
+\end{proof}
+
+This is the ``$\frac\eps3$ argument''. Pointwise limits of continuous
+maps need not be continuous: $t^n$ on $[0,1]$
+(\cref{boundedness:ex:pointwise}).
+
+\begin{definition}[Bounded continuous functions]
+\label{continuity:def:cb}
+$\Cont_b(X,Y)$ is the set of bounded continuous maps $X\to Y$, a subspace
+of $\Bnd(X,Y)$ with the supremum metric. We write $\Cont_b(X)$ for
+$\Cont_b(X,\R)$.
+\end{definition}
+
+\begin{corollary}
+\label{continuity:cor:cb-closed}
+$\Cont_b(X,Y)$ is closed in $\Bnd(X,Y)$.
+\end{corollary}
+
+\begin{proof}
+A limit in $\Bnd(X,Y)$ of a sequence in $\Cont_b(X,Y)$ is a uniform limit
+of continuous maps (\cref{boundedness:prop:uniform}), hence continuous;
+apply \cref{convergence:thm:closure}~(iii).
+\end{proof}
+
+The space $\Bnd(X,Y)$ does not depend on the metric $d$ of $X$, while
+$\Cont_b(X,Y)$ does; the corollary holds for every choice of $d$.
+
+\begin{proposition}[Separating closed sets]
+\label{continuity:prop:urysohn}
+Let $A$ and $B$ be disjoint non-empty closed subsets of $X$. The function
+\[
+  u(x)=\frac{\dist(x,A)}{\dist(x,A)+\dist(x,B)}
+\]
+is continuous on $X$, takes values in $[0,1]$, and $u^{-1}(0)=A$,
+$u^{-1}(1)=B$. Consequently $A$ and $B$ lie in the disjoint open sets
+$\{u<\frac12\}$ and $\{u>\frac12\}$.
+\end{proposition}
+
+\begin{proof}
+The denominator is continuous and never $0$: if it were $0$ at $x$, then
+$\dist(x,A)=\dist(x,B)=0$, so $x\in\cl A\cap\cl B=A\cap B=\varnothing$.
+So $u$ is continuous (\cref{continuity:prop:algebra}). $u(x)=0$ if and only
+if $\dist(x,A)=0$, that is, $x\in A$; $u(x)=1$ if and only if $\dist(x,B)=0$.
+\end{proof}
+
+In the language of \cref{ch:separation}, metric spaces are \emph{normal}.
+The distance $\dist(A,B)$ may be $0$, as for the closed sets $\N$ and
+$\{n+\frac1n:n\ge2\}$ of $\R$; the function $u$ separates them anyway.
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-\'O Searc\'oid & 8 \\
-L\'opez & 5.3 \\
-McCluskey \& McMaster & 3 (Continuity)
-\end{tabular}
+\textbf{Ó Searcóid.} His Chapter~8. He defines continuity at a point by open
+sets (Definition~8.1.2) and lists the $\eps$--$\delta$, ball and sequence
+forms in Theorem~8.1.1; limits of functions are 8.2, global criteria
+Theorem~8.3.1, open and closed maps 8.4, compositions 8.5.1, restrictions
+8.6.1, unions 8.7.1 (pieces at positive distance from each other's
+closures), maps into products 8.8.2, bounded continuous functions and their
+closedness 8.9.2--8.9.3, and the separation of closed sets by a continuous
+function Example~8.3.12. Linear maps are not treated in his chapter.
+
+\textbf{López.} Continuity in topological spaces is his Chapter~5:
+Definition~5.1.1, the equivalences of Theorem~5.1.3, sequences
+(Proposition~5.1.5), the pasting lemma (Theorem~5.2.5), and continuity in
+Euclidean spaces (Section~5.3). Homeomorphisms and open maps are his
+Chapter~6.
+
+\textbf{McCluskey \& McMaster.} Metric continuity is Definition~1.13;
+topological continuity is Definition~3.1, with the closed-set and closure
+criteria in Lemma~3.2.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $f$ is continuous at $z$ iff $\eps$--$\delta$ iff balls iff open
+        sets iff sequences.
+  \item $f$ is continuous iff preimages of open sets are open iff
+        preimages of closed sets are closed iff $f(\cl A)\subset\cl{f(A)}$;
+        so continuity depends only on the topologies.
+  \item Compositions, restrictions, maps with continuous components, sums,
+        products, quotients, $\max$ and $\min$ of continuous maps are
+        continuous; maps glued from continuous pieces are continuous when
+        the pieces are finitely many and closed, or open.
+  \item A linear map between normed spaces is continuous iff
+        $\norm{Tx}\le C\norm x$. All linear maps on $\K^n$ are; differentiation
+        on polynomials with the supremum norm is not.
+  \item Homeomorphisms preserve topological properties but not metric ones.
+  \item Uniform limits of continuous maps are continuous; $\Cont_b(X,Y)$ is
+        closed in $\Bnd(X,Y)$. Disjoint closed sets are separated by a
+        continuous function.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Uniqueness of limits of functions]
+\label{continuity:exr:limit-unique}
+Show that the limit in \cref{continuity:def:limit} is unique. Where is the
+hypothesis that $z$ is an accumulation point of $A$ used?
+\end{exercise}
+
+\begin{exercise}[Thomae's function]
+\label{continuity:exr:thomae}
+Define $f\colon\R\to\R$ by $f(x)=0$ for irrational $x$ and
+$f(\frac pq)=\frac1q$ for $\frac pq$ in lowest terms with $q\ge1$. Show
+that $f$ is continuous at every irrational number and at no rational
+number.
+\end{exercise}
+
+\begin{exercise}[Equalizers and graphs]
+\label{continuity:exr:graph}
+Let $f,g\colon X\to Y$ be continuous. Show that $\{x:f(x)=g(x)\}$ is
+closed; deduce that two continuous maps that agree on a dense set are equal.
+Show that the graph $\{(x,f(x)):x\in X\}$ is closed in $X\times Y$, and that
+the converse fails: $f(x)=\frac1x$ for $x\ne0$, $f(0)=0$.
+\end{exercise}
+
+\begin{exercise}[Evaluation at a point]
+\label{continuity:exr:evaluation}
+On $\Cont[0,1]$, show that $f\mapsto f(0)$ is continuous for the supremum
+norm and not for $\norm f_1=\int_0^1\abs f$.
+\end{exercise}
+
+\begin{exercise}[Projections are open]
+\label{continuity:exr:projection}
+Show that each projection $\pi_i\colon X_1\times\dots\times X_k\to X_i$
+(with a metric $\mu_p$) is an open map.
+\end{exercise}
+
+\begin{exercise}[A homeomorphism]
+\label{continuity:exr:homeomorphism}
+Show that $\phi(x)=\frac x{1-\abs x}$ is a homeomorphism from $(-1,1)$
+onto $\R$, with inverse $\psi(y)=\frac y{1+\abs y}$.
+\end{exercise}
+
+\begin{exercise}[Closed sets are zero sets]
+\label{continuity:exr:zero-sets}
+Let $F$ be a closed subset of $X$. Show that $F$ is the zero set of a
+continuous function $X\to[0,\infty)$, and that $F$ is the intersection of
+countably many open sets.
+\end{exercise}
+
+\begin{exercise}[Continuity at a point for a uniform limit]
+\label{continuity:exr:uniform-point}
+Suppose $f_n\to f$ uniformly and each $f_n$ is continuous at $z$. Show that
+$f$ is continuous at $z$. Show that if $f_n\to f$ only pointwise this fails,
+even when every $f_n$ is continuous everywhere.
+\end{exercise}

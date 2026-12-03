@@ -1,2 +1,85 @@
-% Solutions to the exercises of Chapter 7: Continuity
-% (none yet: the chapter is not written)
+% Solutions to the exercises of Chapter 7 (Continuity)
+\solchapter{ch:continuity}{Continuity}
+
+% ---------------------------------------------------------------------
+\solution{continuity:exr:limit-unique}
+Suppose $y$ and $y'$ are both limits and let $\eps>0$. There are
+$\delta,\delta'>0$ such that $e(f(x),y)<\eps$ when $0<d(x,z)<\delta$ and
+$e(f(x),y')<\eps$ when $0<d(x,z)<\delta'$. Since $z$ is an accumulation
+point of $A$, there is $x\in A$ with $0<d(x,z)<\min\{\delta,\delta'\}$; then
+$e(y,y')\le e(y,f(x))+e(f(x),y')<2\eps$. As $\eps$ is arbitrary, $y=y'$.
+The hypothesis is used to produce $x$: if $z$ were isolated in $A$, the
+condition would be vacuous and every $y$ would be a ``limit''.
+
+% ---------------------------------------------------------------------
+\solution{continuity:exr:thomae}
+\emph{Rationals.} At $z=\frac pq$, $f(z)=\frac1q>0$, while the irrational
+numbers $z+\frac{\sqrt2}n$ tend to $z$ and have $f=0$. So $f$ is not
+continuous at $z$.
+
+\emph{Irrationals.} Let $z$ be irrational and $\eps>0$; choose an integer
+$N\ge\frac1\eps$. The rationals in $(z-1,z+1)$ with denominator $q\le N$
+are finitely many (for each $q$, at most $2q+1$ numerators), and none equals
+$z$. Let $\delta\in(0,1]$ be smaller than the distance from $z$ to each of
+them. If $\abs{y-z}<\delta$, either $y$ is irrational and $f(y)=0$, or
+$y=\frac pq$ in lowest terms with $q>N$, and $f(y)=\frac1q<\frac1N\le\eps$.
+In both cases $\abs{f(y)-f(z)}<\eps$.
+
+% ---------------------------------------------------------------------
+\solution{continuity:exr:graph}
+\emph{Equalizer.} Let $x_n\to x$ with $f(x_n)=g(x_n)$. Then
+$f(x_n)\to f(x)$ and $g(x_n)\to g(x)$, and these are the same sequence, so
+$f(x)=g(x)$ by uniqueness of limits. The set is closed
+(Theorem~\ref*{book-convergence:thm:closure}). If it contains a dense set
+$D$, it contains $\cl D=X$.
+
+\emph{Graph.} Let $(x_n,f(x_n))\to(x,y)$ in $X\times Y$. Then $x_n\to x$ and
+$f(x_n)\to y$ (Theorem~\ref*{book-convergence:thm:product}); continuity gives
+$f(x_n)\to f(x)$, so $y=f(x)$ and $(x,y)$ is in the graph.
+
+\emph{Converse.} The graph of $f(x)=\frac1x$, $f(0)=0$, is the union of the
+hyperbola $\{(x,y):xy=1\}$, closed as the preimage of $\{1\}$ under the
+continuous map $(x,y)\mapsto xy$, and the point $(0,0)$. It is closed, but
+$f$ is not continuous at $0$.
+
+% ---------------------------------------------------------------------
+\solution{continuity:exr:evaluation}
+The map is linear and $\abs{f(0)}\le\norm f_\infty$, so it is continuous
+for the supremum norm (Theorem~\ref*{book-continuity:thm:linear}). For
+$\norm\cdot_1$, let $f_n(t)=\max\{1-nt,0\}$. Then
+$\norm{f_n}_1=\int_0^{1/n}(1-nt)\,dt=\frac1{2n}\to0$, so $f_n\to0$, but
+$f_n(0)=1\not\to0$.
+
+% ---------------------------------------------------------------------
+\solution{continuity:exr:projection}
+Let $U$ be open in $P=X_1\times\dots\times X_k$ and $a\in\pi_i(U)$, say
+$a=x_i$ with $x\in U$. By Theorem~\ref*{book-open-closed:thm:product} there
+are radii $r_j>0$ with $\ball{x_1}{r_1}\times\dots\times\ball{x_k}{r_k}\subset
+U$. Each ball contains its centre, so the projection of this product is
+$\ball{x_i}{r_i}$, and $\ball a{r_i}\subset\pi_i(U)$. So $\pi_i(U)$ is
+open.
+
+% ---------------------------------------------------------------------
+\solution{continuity:exr:homeomorphism}
+$\phi$ is continuous on $(-1,1)$ as a quotient of continuous functions with
+non-vanishing denominator, and $\psi$ is continuous on $\R$, with
+$\abs{\psi(y)}=\frac{\abs y}{1+\abs y}<1$. For $x\in(-1,1)$,
+$1+\abs{\phi(x)}=1+\frac{\abs x}{1-\abs x}=\frac1{1-\abs x}$, so
+$\psi(\phi(x))=\frac x{1-\abs x}\cdot(1-\abs x)=x$. For $y\in\R$,
+$1-\abs{\psi(y)}=\frac1{1+\abs y}$, so $\phi(\psi(y))=y$. Hence $\phi$ is a
+bijection with continuous inverse $\psi$.
+
+% ---------------------------------------------------------------------
+\solution{continuity:exr:zero-sets}
+Let $g(x)=\dist(x,F)$, continuous (it does not increase distances). Its zero
+set is $\cl F=F$. Then $F=\bigcap_{n\in\N}\{x:g(x)<\frac1n\}$, and each set
+$\{g<\frac1n\}$ is open (Example~\ref*{book-continuity:ex:inequalities}). (If
+$F=\varnothing$, take $g=1$ instead; then $\{g<\frac1n\}=\varnothing$ for
+$n\ge2$.)
+
+% ---------------------------------------------------------------------
+\solution{continuity:exr:uniform-point}
+The proof of Theorem~\ref*{book-continuity:thm:uniform-limit} uses continuity
+of $f_n$ only at the point $z$, so it applies verbatim. For pointwise
+convergence, $f_n(t)=t^n$ on $[0,1]$ is continuous everywhere, and the limit
+($0$ on $[0,1)$, $1$ at $1$) is not continuous at $z=1$.
