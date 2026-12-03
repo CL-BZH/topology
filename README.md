@@ -27,7 +27,7 @@ The repository holds two kinds of documents.
 It is one book of a series written on the same conventions; the others
 cite its results instead of proving them again (see *Related* below).
 
-**Status: in progress.** Chapters 1–2 are drafted; the other chapters are
+**Status: in progress.** Chapters 1–3 are drafted; the other chapters are
 planned, with their contents listed in the PDF. The status column below says, for each chapter, whether it is
 *planned*, *drafted* (written, not yet checked) or *reviewed* (checked by
 the author).
@@ -50,7 +50,7 @@ the topic.
 | | **Part I — Metric Spaces** | | | | |
 | 1 | Metric Spaces | drafted | 1 | 4.1 | 1 (Metric spaces) |
 | 2 | Distance to a Set | drafted | 2 | 3.3 (Def. 3.3.9), 4.4 (Def. 4.4.6) | — |
-| 3 | Interior, Closure and Boundary | planned | 3, 4.2 | 4.3 | — |
+| 3 | Interior, Closure and Boundary | drafted | 3, 4.2 | 3.3, 4.3 | 2 (Def. 2.10, Prop. 2.11) |
 | 4 | Open and Closed Sets | planned | 4.1, 4.3–4.7, 5 | 4.2 | 1 (Metric spaces) |
 | 5 | Convergence and Cauchy Sequences | planned | 6 | 4.4 | 3 (Convergent sequences) |
 | 6 | Bounded and Totally Bounded Sets | planned | 7.1–7.10 | — | — |

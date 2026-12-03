@@ -1,0 +1,238 @@
+% Reading guide to O Searcoid, Chapter 3: Boundary
+\chapter{Boundary}
+\label{os3}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ó Searcóid & Topic & The book \\
+\midrule
+3.1 & boundary points &
+  Definition~\bookref{closure-interior:def:cl-int},
+  Theorem~\bookref{closure-interior:thm:basic} \\
+3.2 & sets with empty boundary &
+  Example~\bookref{closure-interior:ex:relative}~(b), \bookch{ch:connectedness} \\
+3.3 & boundary inclusion; Cantor set &
+  Examples~\bookref{closure-interior:ex:finite},
+  Proposition~\bookref{closure-interior:prop:cantor} \\
+3.3.6 & $\bd(\bd S)\subset\bd S$ &
+  Theorem~\bookref{closure-interior:thm:idempotent} \\
+3.4 & subspaces and superspaces &
+  Proposition~\bookref{closure-interior:prop:subspace} \\
+3.5, 3.8 & unions and intersections &
+  Theorem~\bookref{closure-interior:thm:unions} \\
+3.6 & closure and interior &
+  Definition~\bookref{closure-interior:def:cl-int},
+  Theorem~\bookref{closure-interior:thm:basic} \\
+3.6.11 & distances to the closure &
+  Proposition~\bookref{closure-interior:prop:dist-closure} \\
+3.7 & inclusions &
+  Proposition~\bookref{closure-interior:prop:monotone},
+  Corollary~\bookref{closure-interior:cor:sandwich} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Ó Searcóid does differently}
+% =====================================================================
+
+\paragraph{The boundary comes first.} Ó Searcóid defines the boundary by
+the two conditions $\dist(a,S)=0=\dist(a,S^c)$ (Definition~3.1.1), and then
+\emph{constructs} the closure as $S\cup\bd S$ and the interior as
+$S\setminus\bd S$ (Definition~3.6.1). Only in Theorem~3.6.10 does he show
+that the closure is $\{\dist(x,S)=0\}$ and the interior
+$\{\dist(x,S^c)>0\}$. The book takes these descriptions as definitions and
+derives his (Theorem~\bookref{closure-interior:thm:basic}~(iii)), so that
+the table of the ``In words'' box after
+Definition~\bookref{closure-interior:def:cl-int} carries every proof. The
+two routes give the same sets; only the order of the theorems changes.
+
+\paragraph{Sets with empty boundary.} His Section~3.2 opens the question
+of connectedness, which he treats in his Chapter~11. In the book this is
+\bookch{ch:connectedness}.
+
+\paragraph{Graphs.} His Example~3.3.4 shows by an explicit estimate that the
+graph of $\frac1x$ is its own boundary in $\R^2$. The book treats instead the
+graph of $\sin\frac1x$, his Q\,3.4, whose closure adds a segment
+(Proposition~\bookref{closure-interior:prop:sine}).
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Example 3.1.5 and Section 3.4: the ambient space]
+The boundary, the closure and the interior of a set depend on the space it
+is considered in, because the complement does. The interval $(7,17]$ has
+two boundary points in $\R$ but a whole segment of them in $\C$. When a
+statement says ``the boundary of $S$'', check which space is meant.
+\end{pitfall}
+
+\begin{pitfall}[Theorem 3.6.9: notation]
+In Ó Searcóid, the superscript $c$ denotes the complement and the bar the
+closure, and they are sometimes stacked, as in $\cl{(S^c)}$ and
+$(\cl S)^c$, which are different sets. The book writes
+$(\interior A)^c=\cl{A^c}$ and $(\cl A)^c=\interior{(A^c)}$; read his
+formulas with the same care.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\ospointer{3.1 ($\dagger$)}{Show that the boundary of $(a,b)$ in $\R$ is
+$\{a,b\}$.}{Solved by Ó Searcóid; Example~\bookref{closure-interior:ex:intervals}
+of the book.}
+
+\begin{osexercise}{3.2}{A set between a boundary and its set}
+If $\bd B\subset A\subset B$, show that $\bd B\subset\bd A$.
+\end{osexercise}
+\solutionhead
+Let $x\in\bd B$. Then $x\in A$, so $\dist(x,A)=0$. Since $A\subset B$, the
+complements satisfy $B^c\subset A^c$, so
+$\dist(x,A^c)\le\dist(x,B^c)=0$. Both distances are $0$: $x\in\bd A$.
+
+\begin{osexercise}{3.3}{Isolated points on the boundary}
+Let $a$ be an isolated point of $S$. Show that $a\in\bd S$ if and only if
+$a$ is not an isolated point of $X$.
+\end{osexercise}
+\solutionhead
+Since $a\in S$, $\dist(a,S)=0$, so $a\in\bd S$ exactly when
+$\dist(a,S^c)=0$. As $a\in S$, $X\setminus\{a\}$ is the union of
+$S\setminus\{a\}$ and $S^c$, and by
+Proposition~\bookref{distance:prop:union},
+\[
+  \dist(a,X\setminus\{a\})=\min\{\dist(a,S\setminus\{a\}),\dist(a,S^c)\}.
+\]
+The first term is positive because $a$ is isolated in $S$. So the minimum is
+$0$, that is, $a$ is not isolated in $X$, if and only if $\dist(a,S^c)=0$,
+that is, $a\in\bd S$.
+
+\ospointer{3.4 ($\dagger$)}{Find the boundary of the graph of
+$\sin\frac1x$, $x>0$, in $\R^2$.}{Solved by Ó Searcóid;
+Proposition~\bookref{closure-interior:prop:sine} of the book.}
+
+\begin{osexercise}{3.5}{Intersections of boundaries}
+Show that the intersection of the boundaries of finitely many sets need be
+contained neither in the boundary of their intersection nor in the boundary
+of their union.
+\end{osexercise}
+\solutionhead
+In $\R$, let $A=(0,1)$ and $B=(1,2)$: $\bd A\cap\bd B=\{1\}$, but
+$A\cap B=\varnothing$ has empty boundary. Let $A=[0,1]$ and $B=[1,2]$:
+$\bd A\cap\bd B=\{1\}$, but $A\cup B=[0,2]$ has boundary $\{0,2\}$.
+
+\begin{osexercise}{3.6}{A countable set with one extra boundary point}
+Find a countable $A\subset\R$ such that $\bd A\setminus A$ has exactly one
+point.
+\end{osexercise}
+\solutionhead
+$A=\{\frac1n:n\in\N\}$. Its closure is $A\cup\{0\}$ and its interior is
+empty (Example~\bookref{closure-interior:ex:finite}~(c)), so
+$\bd A=A\cup\{0\}$ and $\bd A\setminus A=\{0\}$.
+
+\begin{osexercise}{3.7}{Constant functions}
+In the set $F$ of functions $[0,1]\to[0,1]$ with the supremum metric $s$,
+let $C$ be the set of constant functions. Show that $\bd C=C$.
+\end{osexercise}
+\solutionhead
+\emph{$C\subset\bd C$.} Let $c\in C$ (we use the same letter for the
+constant) and $\eps\in(0,1]$. If $c<1$, let
+$f(x)=c+\eta x$ with $\eta=\min\{\frac\eps2,1-c\}>0$; if $c=1$, let
+$f(x)=1-\frac\eps2x$. In both cases $f$ takes its values in $[0,1]$, is not
+constant, and $s(f,c)\le\frac\eps2<\eps$. So $\dist(c,F\setminus C)=0$, and
+$c\in\bd C$ since also $\dist(c,C)=0$.
+
+\emph{No other point.} Let $f\in F$ be non-constant, so
+$\delta=\sup f-\inf f>0$. For every constant $c$, either $c\le\frac{\sup
+f+\inf f}2$, and then $s(f,c)\ge\sup f-c\ge\frac\delta2$, or $c$ is larger,
+and then $s(f,c)\ge c-\inf f>\frac\delta2$. So $\dist(f,C)\ge\frac\delta2>0$
+and $f\notin\bd C$. (In the book, Example~\bookref{distance:ex:dist-real}~(c)
+computes $\dist(f,C)=\frac12$ for $f(x)=x$.)
+
+\ospointer{3.8 ($\dagger$)}{Show that the Cantor set consists of the numbers
+of $[0,1]$ that have a ternary expansion with digits $0$ and $2$
+only.}{Solved by Ó Searcóid.}
+
+\ospointer{3.9 ($\dagger$)}{Describe the points of the Cantor set that are
+midpoints of two distinct points of the Cantor set.}{Solved by Ó Searcóid.}
+
+\begin{osexercise}{3.10}{An uncountable set equal to its boundary}
+Can an uncountable subset $S$ of $\R$ satisfy $\bd S=S$?
+\end{osexercise}
+\solutionhead
+Yes: the Cantor set $K$. It satisfies $\bd K=K$
+(Proposition~\bookref{closure-interior:prop:cantor}). It is uncountable: by
+Q\,3.8, the map that sends a sequence $(x_n)$ of digits in $\{0,2\}$ to
+$\sum_nx_n3^{-n}$ is onto $K$, and it is one-to-one (two different
+sequences with digits $0$ and $2$ give different sums: at the first index
+$m$ where they differ, the difference of the sums is at least
+$2\cdot3^{-m}-\sum_{n>m}2\cdot3^{-n}=3^{-m}>0$). The set of such sequences
+is uncountable by Cantor's diagonal argument.
+
+\ospointer{3.11 ($\dagger$)}{With a conserving metric on a product, relate
+the boundary of $S$ to the boundaries of its projections.}{Solved by
+Ó Searcóid.}
+
+\begin{osexercise}{3.12}{Countable subsets of $\R$}
+Show that every countable subset of $\R$ has empty interior, and is
+therefore contained in its boundary.
+\end{osexercise}
+\solutionhead
+If $x$ were an interior point of a countable set $A$, there would be $r>0$
+with $(x-r,x+r)\subset A$; but a non-trivial interval is uncountable. So
+$\interior A=\varnothing$, and
+$\bd A=\cl A\setminus\interior A=\cl A\supset A$
+(Theorem~\bookref{closure-interior:thm:basic}).
+
+\begin{osexercise}{3.13}{Countable sets with interior}
+Find a metric space in which no non-empty countable subset has empty
+interior.
+\end{osexercise}
+\solutionhead
+Any discrete metric space, for instance $\N$ with the Euclidean metric of
+$\R$ (whose points are at distance at least $1$ from one another), or $\R$
+with the discrete metric. In such a space every set is its own interior
+(Example~\bookref{closure-interior:ex:finite}~(d)), so a non-empty set has
+non-empty interior, whether countable or not.
+
+\ospointer{3.14}{Show that $\interior A\cup\bd A=\cl A$ and
+$\bd A=\cl A\cap\cl{A^c}$.}{Theorem~\bookref{closure-interior:thm:basic}~(iii)
+and~(iv).}
+
+\ospointer{3.15 ($\dagger$)}{Must $\bd A$ and $\bd(\cl A)$ be equal?}{Solved
+by Ó Searcóid (no: $\Q$ in $\R$). The book proves the inclusion
+$\bd(\cl A)\subset\bd A$ in
+Theorem~\bookref{closure-interior:thm:idempotent}~(ii).}
+
+\begin{osexercise}{3.16}{Diameter of the interior}
+Show that $\diam(\interior S)$ need not equal $\diam S$.
+\end{osexercise}
+\solutionhead
+In $\R$, $S=[0,1]\cup\{5\}$ has interior $(0,1)$, of diameter $1$, while
+$\diam S=5$. (For $S=\Q$, the interior is empty and the diameters are
+$-\infty$ and $+\infty$.) Compare
+Proposition~\bookref{closure-interior:prop:dist-closure}: the closure, unlike
+the interior, keeps the diameter.
+
+\begin{osexercise}{3.17}{Closure, accumulation and isolated points}
+Show that $\cl S=\operatorname{acc}(S)\cup\operatorname{iso}(S)$.
+\end{osexercise}
+\solutionhead
+By Theorem~\bookref{closure-interior:thm:basic}~(vi),
+$\cl S=S\cup\operatorname{acc}(S)$, and by
+Theorem~\bookref{distance:thm:iso-acc}~(iii),
+$S=\operatorname{iso}(S)\cup\bigl(S\cap\operatorname{acc}(S)\bigr)$.
+Substituting, $\cl S=\operatorname{iso}(S)\cup\operatorname{acc}(S)$.
+
+\ospointer{3.18}{Show that $\dist(\cl A,\cl B)=\dist(A,B)$.}{Proposition~\bookref{closure-interior:prop:dist-closure}.}
+
+\ospointer{3.19 ($\dagger$)}{Compare $(\interior A)^c$ with the
+complement of $\cl A$.}{Solved by Ó Searcóid: they differ for $A=\Q$ in
+$\R$, where $(\interior\Q)^c=\R$ and $(\cl\Q)^c=\varnothing$. What does
+hold is $(\interior A)^c=\cl{A^c}$
+(Theorem~\bookref{closure-interior:thm:basic}~(v)).}

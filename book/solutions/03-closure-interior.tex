@@ -1,2 +1,159 @@
-% Solutions to the exercises of Chapter 3: Interior, Closure and Boundary
-% (none yet: the chapter is not written)
+% Solutions to the exercises of Chapter 3 (Interior, Closure and Boundary)
+\solchapter{ch:closure-interior}{Interior, Closure and Boundary}
+
+% ---------------------------------------------------------------------
+\solution{closure-interior:exr:punctured}
+Write $\norm\cdot$ for $\norm\cdot_2$, $D=\{x:\norm x\le1\}$ and
+$p=(2,0)$. The answers are
+\[
+  \cl A=D\cup\{p\},\qquad\interior A=\{x:0<\norm x<1\},\qquad
+  \bd A=\{0\}\cup\{x:\norm x=1\}\cup\{p\}.
+\]
+\emph{Closure.} Points of $A$ are in $\cl A$. The origin is too: the points
+$(t,0)$, $0<t\le1$, lie in $A$ at distance $t$. A point $x$ with
+$\norm x>1$ and $x\ne p$ is at distance $\norm x-1>0$ from $D$
+(Exercise~\ref*{book-distance:exr:disc}) and at positive distance from $p$; since
+$A\subset D\cup\{p\}$, Proposition~\ref*{book-distance:prop:union} gives
+$\dist(x,A)\ge\min\{\norm x-1,\norm{x-p}\}>0$.
+
+\emph{Interior.} Let $0<\norm x<1$. The complement of $A$ consists of the
+origin, at distance $\norm x$, and of points $y\ne p$ with $\norm y>1$, at
+distance $\norm{y-x}\ge\norm y-\norm x>1-\norm x$. So
+$\dist(x,A^c)\ge\min\{\norm x,1-\norm x\}>0$. The other points of $A$ are
+not interior: for $\norm x=1$, the points $(1+t)x$, $t>0$, are outside $A$
+(except possibly one of them, $p$, if $x=(1,0)$ and $t=1$) at distance $t$;
+for $p$, the points $(2+t,0)$, $t>0$, are outside $A$ at distance $t$.
+
+\emph{Boundary.} $\bd A=\cl A\setminus\interior A$
+(Theorem~\ref*{book-closure-interior:thm:basic}).
+
+% ---------------------------------------------------------------------
+\solution{closure-interior:exr:three}
+\emph{$\Z$.} A real $x\notin\Z$ has $\dist(x,\Z)>0$
+(Exercise~\ref*{book-distance:exr:integers}), so $\cl\Z=\Z$. For $n\in\Z$, the points
+$n+t$, $0<t<1$, are not integers and are at distance $t$, so
+$\interior\Z=\varnothing$ and $\bd\Z=\Z$.
+
+\emph{$\Q\cap(0,1)$.} Let $x\in[0,1]$ and $\eps\in(0,1)$. The interval
+$(x-\eps,x+\eps)\cap(0,1)$ is a non-empty open interval, so it contains a
+rational number; hence $x\in\cl{\Q\cap(0,1)}$. A point $x\notin[0,1]$ has
+$\dist(x,\Q\cap(0,1))\ge\dist(x,[0,1])>0$. So the closure is $[0,1]$. Every
+point is at distance $0$ from the irrationals, which are outside the set, so
+the interior is empty and the boundary is $[0,1]$.
+
+\emph{$S=\{\frac1m+\frac1n\}$.} By Exercise~\ref*{book-distance:exr:double},
+$\operatorname{acc}(S)=\{\frac1k:k\in\N\}\cup\{0\}$. Each $\frac1k$ already
+belongs to $S$, since $\frac1k=\frac1{2k}+\frac1{2k}$. So
+$\cl S=S\cup\operatorname{acc}(S)=S\cup\{0\}$. Every point of $S$ is at
+distance $0$ from the irrationals, so $\interior S=\varnothing$ and
+$\bd S=S\cup\{0\}$.
+
+% ---------------------------------------------------------------------
+\solution{closure-interior:exr:five-sets}
+Write $A=A_1\cup A_2\cup A_3\cup A_4$ with $A_1=(0,1)$, $A_2=(1,2)$,
+$A_3=\{3\}$, $A_4=\Q\cap(4,5)$.
+
+\emph{Closure.} By Theorem~\ref*{book-closure-interior:thm:unions}~(i) for a finite
+union, $\cl A=[0,1]\cup[1,2]\cup\{3\}\cup[4,5]=[0,2]\cup\{3\}\cup[4,5]$
+(the closure of $A_4$ is $[4,5]$, as in the previous exercise).
+
+\emph{Interior.} Points of $(0,1)$ and of $(1,2)$ are interior points of
+$A_1$ or $A_2$, hence of $A$. The point $3$ is not: $3+t\notin A$ for small
+$t>0$. Points of $A_4$ are not: irrational numbers of $(4,5)$ are as close
+as we like. So $\interior A=(0,1)\cup(1,2)$.
+
+\emph{Interior of the closure.} Points of $(0,2)$ and of $(4,5)$ are interior
+points of $\cl A$. The points $0,2,3,4,5$ are not: in each case points just
+to the left or just to the right are outside $\cl A$. So
+$\interior{(\cl A)}=(0,2)\cup(4,5)$.
+
+\emph{Closure of the interior.} $\cl{(0,1)\cup(1,2)}=[0,1]\cup[1,2]=[0,2]$.
+
+The five sets are different: $3$ belongs to $A$ and to $\cl A$ only; $1$
+belongs to $\interior{(\cl A)}$, $\cl A$ and $\cl{(\interior A)}$ but not to
+$A$ or $\interior A$; $\frac92$ belongs to $\interior{(\cl A)}$ but not to
+$\cl{(\interior A)}$; $0$ belongs to $\cl{(\interior A)}$ but not to
+$\interior{(\cl A)}$; and $\sqrt{17}\in(4,5)$ belongs to $\cl A$ but not to $A$.
+
+% ---------------------------------------------------------------------
+\solution{closure-interior:exr:bd-union}
+For $A=(0,1)$ and $B=[1,2)$, $A\cup B=(0,2)$ has boundary $\{0,2\}$, while
+$\bd A\cup\bd B=\{0,1\}\cup\{1,2\}=\{0,1,2\}$.
+
+Now let $\cl A\cap\cl B=\varnothing$. The inclusion
+$\bd(A\cup B)\subset\bd A\cup\bd B$ is
+Theorem~\ref*{book-closure-interior:thm:unions}~(v). Conversely, let $x\in\bd A$
+(the case $x\in\bd B$ is symmetric). Then $x\in\cl A$, so
+$\dist(x,A\cup B)\le\dist(x,A)=0$. Since $x\in\cl A$, $x\notin\cl B$, so
+$\rho=\dist(x,B)>0$. As $\dist(x,A^c)=0$, for every $r\in(0,\rho)$ there is
+$y\notin A$ with $d(x,y)<r$; such a $y$ is not in $B$ either, since
+$d(x,y)<\rho$. So $y\in(A\cup B)^c$, and $\dist(x,(A\cup B)^c)=0$. Hence
+$x\in\bd(A\cup B)$.
+
+% ---------------------------------------------------------------------
+\solution{closure-interior:exr:metric}
+\emph{(a)} If $g\in\Cont[0,1]$ and $g(0)\ne0$, then every $f\in P$
+satisfies $d_\infty(f,g)\ge\abs{f(0)-g(0)}=\abs{g(0)}$, so
+$\dist(g,P)\ge\abs{g(0)}>0$ and $g\notin\cl P$. Hence $\cl P=P$. For
+$f\in P$ and $\eps>0$, the function $f+\eps$ is continuous, is not in $P$,
+and $d_\infty(f,f+\eps)=\eps$; so $\dist(f,P^c)=0$ and $\interior P=
+\varnothing$.
+
+\emph{(b)} Let $g\in\Cont[0,1]$ and $n\in\N$. Let $\tau_n$ be the tent
+$\tau_n(x)=\max\{0,1-nx\}$ of Exercise~\ref*{book-metric-spaces:exr:tent}, which is
+continuous with $\tau_n(0)=1$ and $\int_0^1\tau_n=\frac1{2n}$. The function
+$g_n=g-g(0)\tau_n$ is continuous and $g_n(0)=g(0)-g(0)=0$, so $g_n\in P$, and
+\[
+  d_1(g,g_n)=\int_0^1\abs{g(0)}\,\tau_n(x)\,dx=\frac{\abs{g(0)}}{2n}.
+\]
+This tends to $0$, so $\dist(g,P)=0$ for every $g$: $P$ is dense for $d_1$.
+
+% ---------------------------------------------------------------------
+\solution{closure-interior:exr:half-space}
+Let $H=\{x:\inner wx=c\}$ and $F=\{x:\inner wx\le c\}$.
+
+\emph{Interior.} For $x\in U$ and $y\notin U$, $\inner wy\ge c$, so
+$c-\inner wx\le\inner w{y-x}\le\norm w\norm{y-x}$ by Cauchy--Schwarz. Hence
+$\dist(x,U^c)\ge(c-\inner wx)/\norm w>0$, and $U\subset\interior U$; the
+reverse inclusion always holds.
+
+\emph{Closure.} If $\inner wx>c$, the same argument with the roles
+exchanged gives, for $y\in U$, $\inner wx-c<\inner w{x-y}\le\norm w\norm
+{x-y}$, so $\dist(x,U)\ge(\inner wx-c)/\norm w>0$. If $\inner wx\le c$, the
+points $x-tw$, $t>0$, satisfy $\inner w{x-tw}=\inner wx-t\norm w^2<c$, so they
+lie in $U$, at distance $t\norm w$ from $x$; hence $\dist(x,U)=0$. So
+$\cl U=F$.
+
+\emph{Boundary.} $\bd U=\cl U\setminus\interior U=F\setminus U=H$.
+
+% ---------------------------------------------------------------------
+\solution{closure-interior:exr:cantor-perfect}
+Let $x\in K$ and $n\ge0$. Then $x\in I_n$, so $x$ lies in one of its
+intervals $[u,u+3^{-n}]$. Both end points belong to $K$
+(Proposition~\ref*{book-closure-interior:prop:cantor}), and at least one of them differs
+from $x$; it is within $3^{-n}$ of $x$. So
+$\dist(x,K\setminus\{x\})\le3^{-n}$ for every $n$, and
+$x\in\operatorname{acc}(K)$.
+
+% ---------------------------------------------------------------------
+\solution{closure-interior:exr:dyadic}
+Let $x\in\R$ and $n\in\N$, and let $k=\lfloor2^nx\rfloor$, so that
+$k\le2^nx<k+1$. Then $0\le x-k2^{-n}<2^{-n}$, and $k2^{-n}\in D$. So
+$\dist(x,D)<2^{-n}$ for every $n$, that is, $\dist(x,D)=0$.
+
+% ---------------------------------------------------------------------
+\solution{closure-interior:exr:product-dense}
+Let $x=(x_1,\dots,x_n)$ and $\eps>0$. For each $i$ choose $a_i\in A_i$ with
+$d_i(x_i,a_i)<\frac\eps n$. Then $a=(a_1,\dots,a_n)$ lies in the product of
+the $A_i$, and by Theorem~\ref*{book-metric-spaces:thm:product},
+$\mu_p(x,a)\le\mu_1(x,a)=\sum_id_i(x_i,a_i)<\eps$. So every point of the
+product is at distance $0$ from $A_1\times\dots\times A_n$.
+
+% ---------------------------------------------------------------------
+\solution{closure-interior:exr:subspace-strict}
+Let $Z=[0,1]$ and $S=[0,\frac12]$. In $Z$, the complement of $S$ is
+$(\frac12,1]$; the point $0$ is at distance $\frac12$ from it, so
+$0\in\operatorname{Int}_ZS$, and $\operatorname{Int}_ZS=[0,\frac12)$. In
+$\R$, $\operatorname{Int}_\R S=(0,\frac12)$, so
+$Z\cap\operatorname{Int}_\R S=(0,\frac12)\ne[0,\frac12)$. Likewise
+$\bd_ZS=\{\frac12\}$, while $\bd_\R S=\{0,\frac12\}$.

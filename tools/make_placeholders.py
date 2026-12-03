@@ -42,7 +42,7 @@ CHAPTERS = [
       "behaviour under unions, intersections and complements",
       "closure and interior in a subspace",
       "dense sets"],
-     "3, 4.2", "4.3", "---"),
+     "3, 4.2", "3.3, 4.3", "2 (Def.~2.10, Prop.~2.11)"),
     (4, "open-closed", "Open and Closed Sets",
      "The sets that contain none, or all, of their boundary",
      ["open and closed sets; open and closed balls",
