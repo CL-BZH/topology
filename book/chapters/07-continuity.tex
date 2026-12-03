@@ -97,8 +97,8 @@ on the point $z$; when one $\delta$ works for all points, the map is
         $f(0,0)=\alpha$. On the line $y=mx$, $f=\frac m{1+m^2}$, a value
         that depends on $m$; so for any $\alpha$, some sequence
         $(\frac1n,\frac mn)\to0$ has $f(\frac1n,\frac mn)\not\to\alpha$. $f$
-        is not continuous at $0$, although each partial map $x\mapsto
-        f(x,y)$ and $y\mapsto f(x,y)$ is continuous.
+        is not continuous at $0$, although, for $\alpha=0$, each partial
+        map $x\mapsto f(x,y)$ and $y\mapsto f(x,y)$ is continuous.
 \end{enumerate}
 \end{example}
 
@@ -271,7 +271,8 @@ open in $A_i$, hence in $X$, and $f^{-1}(V)$ is their union.
 \begin{enumerate}[label=(\alph*)]
   \item $\R=(-\infty,0)\cup[0,\infty)$, with $f=0$ on the first piece and
         $f=1$ on the second: both restrictions are continuous, but $f$ is
-        not; the first piece is neither open nor closed.
+        not. The first piece is open but not closed and the second closed
+        but not open, so neither case of the theorem applies.
   \item Infinitely many closed pieces do not suffice: on $\R$, the pieces
         $\{x\}$, $x\in\R$, are closed, and every restriction of every map to
         a point is continuous.
@@ -459,8 +460,8 @@ $\{n+\frac1n:n\ge2\}$ of $\R$; the function $u$ separates them anyway.
 sets (Definition~8.1.2) and lists the $\eps$--$\delta$, ball and sequence
 forms in Theorem~8.1.1; limits of functions are 8.2, global criteria
 Theorem~8.3.1, open and closed maps 8.4, compositions 8.5.1, restrictions
-8.6.1, unions 8.7.1 (pieces at positive distance from each other's
-closures), maps into products 8.8.2, bounded continuous functions and their
+8.6.1, unions 8.7.1 (each piece disjoint from the closure of the union of the
+others), maps into products 8.8.2, bounded continuous functions and their
 closedness 8.9.2--8.9.3, and the separation of closed sets by a continuous
 function Example~8.3.12. Linear maps are not treated in his chapter.
 

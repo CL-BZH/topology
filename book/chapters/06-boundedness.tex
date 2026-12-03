@@ -57,7 +57,7 @@ equivalent:
 \begin{proof}
 (i)$\Rightarrow$(ii): fix $a\in A$; for $x\in A$,
 $d(x,z)\le d(x,a)+d(a,z)\le\diam A+d(a,z)$, so
-$A\subset\cball z{\diam A+d(a,z)}$. (ii)$\Rightarrow$(iii) is clear.
+$A\subset\cball z{\diam A+d(a,z)+1}$. (ii)$\Rightarrow$(iii) is clear.
 (iii)$\Rightarrow$(i): a closed ball of radius $r$ has diameter at most $2r$
 by the triangle inequality, and so does an open one.
 \end{proof}
@@ -188,8 +188,8 @@ $f(S)\subset\ball w{r+1}$. (iii) is the definition.
         (a tent of height $1$ on $[0,\frac2n]$) converges pointwise to $0$,
         but $\sup f_n=f_n(\frac1n)=1$.
   \item On $(0,\infty)$, $f_n(x)=\frac1{nx}$ converges pointwise to $0$, and
-        each $f_n$ is unbounded, so the convergence is not uniform
-        (\cref{boundedness:prop:uniform}~(ii)). On $[a,\infty)$, $a>0$, it is
+        $\sup_{x>0}\frac1{nx}=\infty$ for every $n$, so the convergence is not
+        uniform. On $[a,\infty)$, $a>0$, it is
         uniform: $\sup f_n=\frac1{na}$.
 \end{enumerate}
 \end{example}
@@ -395,7 +395,8 @@ totally bounded.
         disjoint tents of height $1$.
 \end{enumerate}
 In infinite-dimensional normed spaces, the unit ball is never totally
-bounded; this is Riesz's theorem (\cref{metric-compactness:thm:riesz}).
+bounded: it contains unit vectors pairwise at distance at least $\frac12$
+(the proof of \cref{metric-compactness:thm:riesz}).
 \end{example}
 
 \begin{example}[Covering numbers of a cube]

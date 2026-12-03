@@ -206,7 +206,7 @@ U_1\supset U_r$ for $r\le1$, so $f=1$. Two observations:
   \item if $x\notin U_r$, then $x\notin U_s$ for $s<r$, so $f(x)\ge r$.
 \end{itemize}
 Now $f^{-1}((-\infty,a))=\bigcup_{r<a}U_r$: if $f(x)<a$, some $r<a$ has
-$x\in U_r$, and conversely $x\in U_r$ gives $f(x)\le r$. And
+$x\in U_r$, and conversely $x\in U_r$ gives $f(x)\le r$. For $a<0$, $f^{-1}((a,\infty))=X$; for $a\ge0$,
 $f^{-1}((a,\infty))=\bigcup_{r>a}(X\setminus\cl{U_r})$: if $f(x)>a$, choose
 dyadic $r$ with $a<r<f(x)$; by the first observation $x\notin\cl{U_r}$.
 Conversely, if $x\notin\cl{U_r}$ with $r>a$, then $x\notin U_r$, so $f(x)\ge
@@ -250,7 +250,8 @@ $h_n\colon X\to\R$ with
   \abs{h_n}\le\frac13\Bigl(\frac23\Bigr)^{n-1}\ \text{on }X,\qquad
   \Bigl|f-\sum_{k=1}^nh_k\Bigr|\le\Bigl(\frac23\Bigr)^n\ \text{on }A.
 \]
-By the Weierstrass M-test (\cref{completeness:cor:mtest}), $F=\sum_kh_k$
+By the Weierstrass M-test (\cref{completeness:cor:mtest}, whose proof works
+for real functions on any topological space), $F=\sum_kh_k$
 converges uniformly on $X$, so it is continuous; $\abs F\le\frac13\sum_k
 (\frac23)^{k-1}=1$, and $F=f$ on $A$.
 
@@ -331,8 +332,8 @@ input space into a space of features, and completely regular spaces are
 precisely those that embed in a cube $[0,1]^I$ by bounded continuous features
 (\cref{separation:exr:cube}). Tietze's theorem is the topological form of
 interpolation: any continuous labelling of a closed set of examples extends
-to a continuous function on the whole input space, and in metric spaces the
-extension can even be chosen Lipschitz with the same constant (McShane's
+to a continuous function on the whole input space, and in metric spaces a
+Lipschitz labelling has an extension with the same Lipschitz constant (McShane's
 formula, \cref{separation:exr:mcshane}).
 \end{mlthread}
 

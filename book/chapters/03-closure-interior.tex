@@ -188,7 +188,9 @@ closure and the same boundary.
         positive distance from each of the finitely many points of $F$, so
         $\dist(x,F)$, the smallest of these distances, is positive.
   \item Let $S=\{\frac1n:n\in\N\}\subset\R$. Its only accumulation point is
-        $0$ (\cref{distance:ex:isolated}), so
+        $0$: $0$ is one (\cref{distance:ex:isolated}), and a point $x\ne0$
+        has only finitely many points of $S$ within $\frac{\abs x}2$ of it
+        (\cref{distance:prop:infinitely-many}). So
         $\cl S=S\cup\{0\}$ by \cref{closure-interior:thm:basic}~(vi). Its
         interior is empty: between $\frac1n$ and any nearby point there are
         irrational numbers, which are not in $S$.
@@ -340,8 +342,8 @@ $\dist(x,B^c)>0$.
 
 \begin{pitfall}[Boundaries are not monotone]
 $\Q\subset\R$, but $\bd\Q=\R$ is not contained in $\bd\R=\varnothing$.
-Removing or adding boundary points can change the boundary
-(\cref{closure-interior:exr:five-sets}).
+Adding boundary points can change the boundary: $\bd\Q=\R$, while
+$\bd(\cl\Q)=\bd\R=\varnothing$.
 \end{pitfall}
 
 The next result was \cref{distance:exr:closure-preview}; it is the key to
@@ -428,8 +430,9 @@ $\interior A=\interior{(\interior A)}\subset\interior B\subset\interior A$.
 In general $\interior{(\cl A)}\ne\interior A$ and $\cl{(\interior A)}\ne\cl A$.
 For $A=\Q$, $\interior{(\cl\Q)}=\interior\R=\R$ while $\interior\Q=\varnothing$;
 and $\cl{(\interior\Q)}=\varnothing$ while $\cl\Q=\R$.
-\Cref{closure-interior:exr:five-sets} asks for a set on which five of these
-operations give five different sets.
+\Cref{closure-interior:exr:five-sets} gives a set $A$ for which $A$,
+$\interior A$, $\cl A$, $\interior{(\cl A)}$ and $\cl{(\interior A)}$ are
+five different sets.
 \end{pitfall}
 
 \subsection{Unions and intersections}

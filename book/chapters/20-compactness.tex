@@ -298,7 +298,7 @@ along a ray, with no minimizer. Adding a penalty $\lambda\norm\theta^2$ makes
 the sublevel sets $\{\mathcal L+\lambda\norm\cdot^2\le c\}$ closed and
 bounded, hence compact, and a minimizer exists
 (\cref{compactness:exr:coercive}). Tychonoff's theorem appears in learning
-theory too: hypothesis classes of functions with values in $[-1,1]$ are
+theory too: hypothesis classes of functions with values in $[-1,1]$ lie in a set that is
 compact for pointwise convergence (\cref{compactness:ex:tychonoff}), so a
 sequence of predictors always has a cluster point there, though perhaps no
 convergent subsequence (\cref{compactness:ex:no-subsequence}).
@@ -423,8 +423,9 @@ lemma 5.35), and compact sets in Hausdorff spaces (6.6--6.9, 6.23).
   \item Compact iff every net has a convergent subnet iff every ultrafilter
         converges; sequences are not enough.
   \item Tychonoff: products of compact spaces are compact.
-  \item A locally compact Hausdorff space is an open dense subspace of a
-        compact Hausdorff space with one more point; $(\R^n)^*\cong S^n$.
+  \item A locally compact Hausdorff space is an open subspace of a compact
+        Hausdorff space with one more point, dense if the space is not
+        compact; $(\R^n)^*\cong S^n$.
 \end{itemize}
 \end{chaptersummary}
 

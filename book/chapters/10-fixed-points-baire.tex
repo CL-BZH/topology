@@ -74,7 +74,7 @@ fixed factor).
 
 \begin{corollary}[Iterates of a contraction]
 \label{fixed-points-baire:cor:power}
-If $X$ is complete and some iterate $f^m$ is a contraction, then $f$ has a
+If $X$ is complete and non-empty and some iterate $f^m$ is a contraction, then $f$ has a
 unique fixed point, and $f^n(x)$ converges to it for every $x$.
 \end{corollary}
 
@@ -261,8 +261,8 @@ Let $X$ be a complete metric space.
 \begin{enumerate}[label=(\roman*)]
   \item If $U_1,U_2,\dots$ are open and dense, then $\bigcap_nU_n$ is
         dense.
-  \item If $X=\bigcup_nF_n$ with each $F_n$ closed, then some $F_n$ has
-        non-empty interior.
+  \item If $X\ne\varnothing$ and $X=\bigcup_nF_n$ with each $F_n$ closed,
+        then some $F_n$ has non-empty interior.
   \item A meagre subset of $X$ has empty interior; in particular, if
         $X\ne\varnothing$, $X$ is not meagre.
 \end{enumerate}
@@ -483,7 +483,7 @@ priori bound?
 
 \begin{exercise}[Jacobi iteration]
 \label{fixed-points-baire:exr:linear}
-Let $A=D+R$ with $D$ diagonal and invertible. Show that if
+Let $A=D+R$ with $D$ the diagonal part of $A$. Show that if
 $\abs{a_{ii}}>\sum_{j\ne i}\abs{a_{ij}}$ for every $i$ (strict diagonal
 dominance), the iteration $x_{k+1}=D^{-1}(c-Rx_k)$ converges to the unique
 solution of $Ax=c$.
@@ -492,7 +492,7 @@ solution of $Ax=c$.
 \begin{exercise}[Stopping value iteration]
 \label{fixed-points-baire:exr:bellman-stop}
 In \cref{fixed-points-baire:thm:bellman}, show that if
-$\norm{V_{k+1}-V_k}_\infty\le\eps\frac{1-\gamma}\gamma$, then
+$\gamma\norm{V_{k+1}-V_k}_\infty\le\eps(1-\gamma)$, then
 $\norm{V_{k+1}-V^*}_\infty\le\eps$.
 \end{exercise}
 

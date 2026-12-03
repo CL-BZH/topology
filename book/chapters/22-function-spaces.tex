@@ -402,7 +402,8 @@ with $d$), says nothing
 about whether gradient descent finds the parameters, and nothing about
 behaviour outside $K$ or about generalization from finitely many samples.
 The compactness results of the first half of the chapter enter on that side:
-classes of uniformly Lipschitz functions on a compact domain are compact
+classes of uniformly Lipschitz functions on a compact domain, bounded at one
+point, are compact
 (\cref{function-spaces:cor:lipschitz}), hence totally bounded, and their
 covering numbers (\cref{boundedness:sec:totally-bounded}) control how many
 samples are needed to learn them.
@@ -462,7 +463,7 @@ compact set.
 
 \begin{exercise}[Pointwise and uniform]
 \label{function-spaces:exr:pointwise-uniform}
-Let $K$ be compact and $(f_n)$ an equicontinuous sequence in $\Cont(K)$ that
+Let $K$ be a compact metric space and $(f_n)$ an equicontinuous sequence in $\Cont(K)$ that
 converges pointwise to $f$. Show that the convergence is uniform.
 \end{exercise}
 

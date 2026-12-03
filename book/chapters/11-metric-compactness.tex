@@ -220,8 +220,8 @@ Let $X$ be compact.
         (\cref{uniform-continuity:thm:heine-cantor}).
   \item A continuous bijection $f\colon X\to Y$ is a homeomorphism.
   \item If $K\subset Y$ is compact and $F\subset Y$ is closed and disjoint
-        from $K$, then $\dist(K,F)>0$; and $\dist(y,K)$ is attained at some
-        point of $K$.
+        from $K$, then $\dist(K,F)>0$; and, if $K\ne\varnothing$, $\dist(y,K)$ is
+        attained at some point of $K$.
   \item $\Cont(X,Y)=\Cont_b(X,Y)$: continuous maps on $X$ are bounded, and
         $\Cont(X)$ with the supremum norm is a Banach space.
 \end{enumerate}
@@ -327,7 +327,9 @@ small closed ball inside) and discrete spaces (the ball $\cball x{\frac12}$
 is $\{x\}$). $\Q$ is not: a closed ball of $\Q$ contains a sequence of
 rationals converging to an irrational. $\ell^\infty$ is not, by Riesz's
 theorem below. An infinite discrete space is locally compact and complete
-without being proper: local compactness does not give nearest points.
+without being proper. Local compactness does not give nearest points either:
+$\R^2\setminus\{0\}$ is locally compact, and its closed subset
+$\{(t,0):t\ne0\}$ has no point nearest to $(0,1)$.
 
 % =====================================================================
 \section{Finite-dimensional normed spaces}

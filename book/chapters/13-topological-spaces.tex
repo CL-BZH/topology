@@ -91,7 +91,8 @@ convergence} ($f_n(x)\to f(x)$ for every $x$) is convergence for a topology
 that no metric induces (\cref{ch:products}). On probability distributions,
 \emph{convergence in distribution}, $\int g\,dP_n\to\int g\,dP$ for every
 bounded continuous $g$, is convergence for the weak topology; on nice spaces
-it happens to be metrizable (by the Wasserstein or Lévy--Prokhorov metrics),
+it happens to be metrizable (by the Lévy--Prokhorov metric on a separable metric space, or the
+Wasserstein metric on a compact one),
 but it is defined, and best understood, by its open sets. Results such as
 ``the empirical distribution converges to the true one'' or ``a GAN
 generator converges to the data distribution'' are statements about these
@@ -279,7 +280,7 @@ is induced by the restricted metric.
 \begin{example}[Non-metrizable spaces]
 \label{topological-spaces:ex:non-metrizable}
 The following are not Hausdorff, hence not metrizable: an indiscrete space
-with at least two points; the Sierpiński space ($\{0\}$ is not closed); a
+with at least two points; the Sierpiński space ($\{1\}$ is not closed); a
 particular point space with at least two points (every non-empty open set
 contains $p$); an infinite cofinite space (any two non-empty open sets meet);
 $\R$ with the cocountable topology (likewise). Hausdorff spaces that are not
