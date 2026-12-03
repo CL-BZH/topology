@@ -1,22 +1,428 @@
-% Chapter 21: Separation Axioms -- not written yet
+% Chapter 21: Separation axioms
 \chapter{Separation Axioms}
 \label{ch:separation}
 \chaptersubtitle{Separating points and closed sets by open sets}
 
-\begin{chapterplan}
-\begin{itemize}
-  \item $T_1$, Hausdorff, regular, completely regular and normal spaces
-  \item metric spaces are normal; compact Hausdorff spaces are normal
-  \item Urysohn's lemma
-  \item the Tietze extension theorem
-  \item Urysohn's metrization theorem
-\end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+A metric space has plenty of open sets and plenty of continuous functions:
+two disjoint closed sets lie in disjoint open sets, and an explicit function
+takes the value $0$ on one and $1$ on the other
+(\cref{continuity:prop:urysohn}). A general topological space may have too few
+open sets for this. The separation axioms grade spaces by how well open sets
+separate points and closed sets: $T_1$, Hausdorff, regular, completely
+regular, normal. The main results are that normal spaces have as many
+continuous functions as metric spaces (Urysohn's lemma), that continuous
+functions on closed subsets of normal spaces extend (Tietze's theorem), and
+that a regular space with a countable base is metrizable (Urysohn's
+metrization theorem). The last one answers, for second countable spaces, the
+question of \cref{ch:topological-spaces}: which topologies come from metrics?
+Its proof embeds the space into the cube $[0,1]^\N$ by countably many
+continuous functions, a ``feature map'' in the language of machine learning.
 
+You will learn:
+\begin{itemize}
+  \item the axioms $T_1$, Hausdorff, regular, completely regular and normal,
+        and examples separating them;
+  \item that metric spaces, compact Hausdorff spaces and regular Lindelöf
+        spaces are normal, while the Sorgenfrey plane is not;
+  \item Urysohn's lemma and the Tietze extension theorem;
+  \item Urysohn's metrization theorem.
+\end{itemize}
+\prerequisites{\cref{ch:bases-neighbourhoods,ch:products,ch:compactness}.}
+\end{chapterintro}
+
+% =====================================================================
+\section{The axioms}
+\label{separation:sec:axioms}
+% =====================================================================
+
+\begin{definition}[Separation axioms]
+\label{separation:def:axioms}
+A topological space $X$ is
+\begin{itemize}
+  \item $T_1$ if every one-point set is closed;
+  \item \emph{Hausdorff} ($T_2$) if distinct points lie in disjoint open sets;
+  \item \emph{regular} ($T_3$) if it is $T_1$ and, whenever $F$ is closed and
+        $x\notin F$, there are disjoint open sets $U\ni x$ and $V\supset F$;
+  \item \emph{completely regular} if it is $T_1$ and, whenever $F$ is closed
+        and $x\notin F$, there is a continuous $f\colon X\to[0,1]$ with
+        $f(x)=0$ and $f=1$ on $F$;
+  \item \emph{normal} ($T_4$) if it is $T_1$ and any two disjoint closed sets
+        lie in disjoint open sets.
+\end{itemize}
+\end{definition}
+
+Some authors do not include $T_1$ in ``regular'' and ``normal''; without it,
+an indiscrete space would be normal. With it, the axioms form a chain:
+\[
+  \text{metrizable}\Rightarrow\text{normal}\Rightarrow
+  \text{completely regular}\Rightarrow\text{regular}\Rightarrow
+  \text{Hausdorff}\Rightarrow T_1.
+\]
+Normal spaces are regular since points are closed; completely regular spaces
+are regular, with $U=\{f<\frac12\}$ and $V=\{f>\frac12\}$; regular spaces are
+Hausdorff since points are closed. That normal spaces are completely regular
+is Urysohn's lemma (\cref{separation:thm:urysohn}), and that metric spaces are
+normal is \cref{continuity:prop:urysohn}. None of the implications can be
+reversed:
+\begin{itemize}
+  \item an infinite cofinite space is $T_1$ but not Hausdorff;
+  \item the $K$-topology on $\R$ is Hausdorff but not regular
+        (\cref{separation:exr:k-topology});
+  \item the Sorgenfrey plane is completely regular but not normal
+        (\cref{separation:thm:sorgenfrey-plane});
+  \item the Sorgenfrey line is normal but not metrizable
+        (\cref{separation:ex:normal,bases-neighbourhoods:thm:sorgenfrey});
+  \item there are regular spaces that are not completely regular, but the
+        examples are intricate and we omit them.
+\end{itemize}
+
+\begin{proposition}[Reformulations]
+\label{separation:prop:closed-nbhds}
+Let $X$ be $T_1$.
+\begin{enumerate}[label=(\roman*)]
+  \item $X$ is regular iff for every open $W$ and $x\in W$ there is an open
+        $U$ with $x\in U\subset\cl U\subset W$, that is, the closed
+        neighbourhoods of each point form a neighbourhood base.
+  \item $X$ is normal iff for every closed $F$ and open $W\supset F$ there is
+        an open $U$ with $F\subset U\subset\cl U\subset W$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(ii) If $X$ is normal, separate $F$ and $X\setminus W$ by disjoint open sets
+$U\supset F$ and $V\supset X\setminus W$; then $\cl U\subset X\setminus V
+\subset W$, since $X\setminus V$ is closed and contains $U$. Conversely, for
+disjoint closed $F$, $G$, take $W=X\setminus G$ and the sets $U$ and
+$X\setminus\cl U$. (i) is the same argument with $F=\{x\}$ on one side.
+\end{proof}
+
+% =====================================================================
+\section{Normal spaces}
+\label{separation:sec:normal}
+% =====================================================================
+
+\begin{theorem}[Sources of normal spaces]
+\label{separation:thm:normal}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item Metrizable spaces are normal.
+  \item Compact Hausdorff spaces are normal.
+  \item Regular Lindelöf spaces, in particular regular second countable
+        spaces, are normal.
+  \item Closed subspaces of normal spaces are normal.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) is \cref{continuity:prop:urysohn}, and (ii) is
+\cref{compactness:prop:separate}~(ii), since closed subsets of a compact space
+are compact. (iv) Closed subsets of a closed subspace are closed in the whole
+space; separate them there and take traces.
+
+(iii) A closed subset of a Lindelöf space is Lindelöf (add its complement to
+a cover). Let $A$, $B$ be disjoint closed sets. By regularity and
+\cref{separation:prop:closed-nbhds}, each $a\in A$ has an open neighbourhood
+whose closure misses $B$; countably many of them, $U_1,U_2,\dots$, cover $A$.
+Likewise, open $V_1,V_2,\dots$ cover $B$ and have closures that miss $A$. Let
+\[
+  U_n'=U_n\setminus\bigcup_{k\le n}\cl{V_k},\qquad
+  V_n'=V_n\setminus\bigcup_{k\le n}\cl{U_k}.
+\]
+These are open; $U=\bigcup_nU_n'$ contains $A$ (points of $A$ are in no
+$\cl{V_k}$), and $V=\bigcup_nV_n'$ contains $B$. If $x\in U_n'\cap V_m'$ with,
+say, $m\le n$, then $x\in V_m\subset\cl{V_m}$, contradicting $x\in U_n'$; and
+symmetrically if $n\le m$. So $U\cap V=\varnothing$.
+\end{proof}
+
+\begin{example}
+\label{separation:ex:normal}
+The Sorgenfrey line is normal: it is Lindelöf
+(\cref{bases-neighbourhoods:thm:sorgenfrey}) and regular, since its basic
+sets $[a,b)$ are closed as well as open (their complement
+$(-\infty,a)\cup[b,\infty)$ is a union of half-open intervals), so a point
+$x\notin F$, $F$ closed, has a neighbourhood $[x,b)$ disjoint from $F$ which
+is clopen.
+\end{example}
+
+\begin{theorem}[The Sorgenfrey plane is not normal]
+\label{separation:thm:sorgenfrey-plane}
+The Sorgenfrey plane $\R_\ell\times\R_\ell$ is regular but not normal. So a
+product of two normal spaces need not be normal.
+\end{theorem}
+
+\begin{proof}
+The half-open rectangles $[a,b)\times[c,d)$ are clopen, by the argument of
+\cref{separation:ex:normal}, so the plane is regular. Suppose it were normal.
+By \cref{products:thm:sorgenfrey-plane}, the antidiagonal $L$ is closed and
+discrete, so every subset $A\subset L$ is closed, as is $L\setminus A$.
+Choose disjoint open sets $U_A\supset A$ and $V_A\supset L\setminus A$, and
+let $D=\Q\times\Q$, which is dense. If $A\ne B$, say $p\in A\setminus B$, then
+$p\in U_A\cap V_B$, a non-empty open set, which contains a point of $D$; this
+point lies in $U_A$ but not in $U_B$ (which is disjoint from $V_B$). So
+$A\mapsto U_A\cap D$ is an injection from the subsets of $L$ to the subsets of
+the countable set $D$. But $L$ has the cardinality of $\R$, so do the subsets of the countable
+set $D$ (\cref{sets:prop:continuum}), and there are strictly more subsets of
+$L$ than elements of $L$ (\cref{sets:thm:cantor}): a contradiction.
+\end{proof}
+
+The Sorgenfrey plane is completely regular, since products of completely
+regular spaces are (\cref{separation:exr:cube}).
+
+% =====================================================================
+\section{Urysohn's lemma}
+\label{separation:sec:urysohn}
+% =====================================================================
+
+\begin{theorem}[Urysohn's lemma]
+\label{separation:thm:urysohn}
+Let $X$ be normal and $A$, $B$ disjoint closed subsets. There is a continuous
+$f\colon X\to[0,1]$ with $f=0$ on $A$ and $f=1$ on $B$. In particular,
+normal spaces are completely regular.
+\end{theorem}
+
+\begin{proof}
+Let $D$ be the set of dyadic rationals $k/2^n$ in $[0,1]$. We construct open
+sets $U_r$, $r\in D$, with
+\[
+  A\subset U_0,\qquad U_1=X\setminus B,\qquad
+  \cl{U_r}\subset U_s\ \text{ for } r<s.
+\]
+By \cref{separation:prop:closed-nbhds}~(ii), choose $U_0$ open with
+$A\subset U_0\subset\cl{U_0}\subset X\setminus B$. Suppose $U_r$ is defined
+for the $r\in D$ with denominator $2^n$. For $r=(2k+1)/2^{n+1}$, its
+neighbours $r^-=k/2^n<r<r^+=(k+1)/2^n$ have $\cl{U_{r^-}}\subset U_{r^+}$, and
+\cref{separation:prop:closed-nbhds}~(ii) gives $U_r$ open with
+$\cl{U_{r^-}}\subset U_r\subset\cl{U_r}\subset U_{r^+}$. The condition then
+holds for all $r<s$ with denominator $2^{n+1}$ (insert neighbours and use
+transitivity). Finally, set $U_r=X$ for dyadic $r>1$.
+
+Let $f(x)=\inf\{r:x\in U_r\}$, the infimum over all dyadic $r\ge0$ with
+$x\in U_r$; it lies in $[0,1]$. On $A\subset U_0$, $f=0$. On $B$, $x\notin
+U_1\supset U_r$ for $r\le1$, so $f=1$. Two observations:
+\begin{itemize}
+  \item if $x\in\cl{U_r}$, then $x\in U_s$ for every dyadic $s>r$, so $f(x)\le
+        r$ (dyadic rationals are dense);
+  \item if $x\notin U_r$, then $x\notin U_s$ for $s<r$, so $f(x)\ge r$.
+\end{itemize}
+Now $f^{-1}((-\infty,a))=\bigcup_{r<a}U_r$: if $f(x)<a$, some $r<a$ has
+$x\in U_r$, and conversely $x\in U_r$ gives $f(x)\le r$. And
+$f^{-1}((a,\infty))=\bigcup_{r>a}(X\setminus\cl{U_r})$: if $f(x)>a$, choose
+dyadic $r$ with $a<r<f(x)$; by the first observation $x\notin\cl{U_r}$.
+Conversely, if $x\notin\cl{U_r}$ with $r>a$, then $x\notin U_r$, so $f(x)\ge
+r>a$. Both preimages are open, and the half-lines form a subbase of $\R$, so
+$f$ is continuous (\cref{continuous-maps:thm:criteria}).
+\end{proof}
+
+The proof needs only the interpolation property
+\cref{separation:prop:closed-nbhds}~(ii), applied countably many times. In a
+metric space, the explicit formula of \cref{continuity:prop:urysohn} does the
+same in one step.
+
+% =====================================================================
+\section{The Tietze extension theorem}
+\label{separation:sec:tietze}
+% =====================================================================
+
+\begin{theorem}[Tietze]
+\label{separation:thm:tietze}
+Let $X$ be normal and $A\subset X$ closed. Every continuous $f\colon
+A\to[-1,1]$ extends to a continuous $F\colon X\to[-1,1]$, and every
+continuous $f\colon A\to\R$ extends to a continuous $F\colon X\to\R$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1.} If $g\colon A\to[-c,c]$ is continuous, there is a continuous
+$h\colon X\to[-\frac c3,\frac c3]$ with $\abs{g-h}\le\frac{2c}3$ on $A$.
+Indeed, $P=g^{-1}([-c,-\frac c3])$ and $Q=g^{-1}([\frac c3,c])$ are disjoint
+and closed in $A$, hence in $X$. If both are non-empty, Urysohn's lemma gives
+$u\colon X\to[0,1]$ with $u=0$ on $P$, $u=1$ on $Q$; let
+$h=\frac c3(2u-1)$. (If $P$ is empty, take $u=1$ on the whole space, or $u=0$
+if $Q$ is empty; if both are, $h=0$.) On $P$, $h=-\frac c3$ and $g\in
+[-c,-\frac c3]$; on $Q$, $h=\frac c3$ and $g\in[\frac c3,c]$; elsewhere on $A$,
+$\abs g<\frac c3$ and $\abs h\le\frac c3$. In all cases
+$\abs{g-h}\le\frac{2c}3$.
+
+\emph{Step 2.} Apply step 1 to $f$ with $c=1$, giving $h_1$; then to
+$f-h_1$ on $A$ with $c=\frac23$, giving $h_2$; and so on. We obtain continuous
+$h_n\colon X\to\R$ with
+\[
+  \abs{h_n}\le\frac13\Bigl(\frac23\Bigr)^{n-1}\ \text{on }X,\qquad
+  \Bigl|f-\sum_{k=1}^nh_k\Bigr|\le\Bigl(\frac23\Bigr)^n\ \text{on }A.
+\]
+By the Weierstrass M-test (\cref{completeness:cor:mtest}), $F=\sum_kh_k$
+converges uniformly on $X$, so it is continuous; $\abs F\le\frac13\sum_k
+(\frac23)^{k-1}=1$, and $F=f$ on $A$.
+
+\emph{Step 3.} For $f\colon A\to\R$, let $\phi\colon\R\to(-1,1)$ be a
+homeomorphism (for instance $t\mapsto t/(1+\abs t)$). Extend $\phi\circ f$ to
+$G\colon X\to[-1,1]$ by step 2. The set $C=G^{-1}(\{-1,1\})$ is closed and
+disjoint from $A$. By Urysohn's lemma there is $u\colon X\to[0,1]$ with
+$u=1$ on $A$ and $u=0$ on $C$ (take $u=1$ if $C=\varnothing$). Then $uG$
+takes values in $(-1,1)$ and equals $\phi\circ f$ on $A$, so
+$F=\phi^{-1}\circ(uG)$ is the required extension.
+\end{proof}
+
+\begin{pitfall}[Closedness matters]
+$\sin\frac1x$ on $(0,1]$ is continuous and bounded, but has no continuous
+extension to $[0,1]$. Tietze's theorem extends from closed sets; extension
+from dense sets requires uniform continuity
+(\cref{completeness:thm:extension}).
+\end{pitfall}
+
+% =====================================================================
+\section{Urysohn's metrization theorem}
+\label{separation:sec:metrization}
+% =====================================================================
+
+\begin{theorem}[Urysohn's metrization theorem]
+\label{separation:thm:metrization}
+A regular second countable space embeds in the Hilbert cube $[0,1]^\N$; in
+particular it is metrizable.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be regular with a countable base $\mathcal B$. By
+\cref{separation:thm:normal}~(iii), $X$ is normal. For every pair
+$(B,B')\in\mathcal B^2$ with $\cl B\subset B'$, Urysohn's lemma gives a
+continuous $f_{B,B'}\colon X\to[0,1]$ equal to $1$ on $\cl B$ and $0$ off
+$B'$. There are countably many such pairs; enumerate the functions as
+$f_1,f_2,\dots$ and let $F(x)=(f_n(x))_{n}\in[0,1]^\N$. $F$ is continuous,
+since its coordinates are (\cref{products:thm:universal}).
+
+\emph{Key property.} For $x\in W$ open, there is $n$ with $f_n(x)=1$ and
+$f_n=0$ off $W$. Indeed, choose $B'\in\mathcal B$ with $x\in B'\subset W$; by
+regularity an open $V$ with $x\in V\subset\cl V\subset B'$; and $B\in\mathcal
+B$ with $x\in B\subset V$. Then $\cl B\subset B'$, and $f_{B,B'}$ works.
+
+$F$ is injective: for $x\ne y$, apply the key property to $W=X\setminus\{y\}$
+($X$ is $T_1$). $F$ is an embedding: for $W$ open and $x\in W$, with $n$ as in
+the key property, the set $\{z\in F(X):z_n>0\}$ is open in $F(X)$, contains
+$F(x)$, and is contained in $F(W)$ (if $f_n(y)>0$ then $y\in W$). So $F(W)$ is
+open in $F(X)$, and $F$ is a homeomorphism onto its image. Finally,
+$[0,1]^\N$ is metrizable (\cref{products:thm:countable-metric}), and so are
+its subspaces.
+\end{proof}
+
+\begin{corollary}
+\label{separation:cor:metrization}
+A compact Hausdorff space is metrizable if and only if it is second
+countable. A second countable space is metrizable if and only if it is
+regular.
+\end{corollary}
+
+\begin{proof}
+Compact metric spaces are separable, hence second countable
+(\cref{bases-neighbourhoods:thm:metric}), and compact Hausdorff spaces are
+normal, hence regular. Metrizable spaces are regular.
+\end{proof}
+
+Second countability is not necessary for metrizability (uncountable discrete
+spaces are metrizable). The general answer, the Nagata--Smirnov theorem,
+replaces a countable base by a base that is a countable union of locally
+finite families; we do not prove it.
+
+\begin{mlthread}[Features, kernels and embeddings]
+Urysohn's proof represents a point $x$ by the vector of feature values
+$(f_n(x))_n$, and the theorem says that countably many continuous features in
+$[0,1]$ suffice to recover the topology exactly. The same idea runs through
+learning: a kernel $k(x,y)=\inner{\Phi(x)}{\Phi(y)}$ is an embedding of the
+input space into a space of features, and completely regular spaces are
+precisely those that embed in a cube $[0,1]^I$ by bounded continuous features
+(\cref{separation:exr:cube}). Tietze's theorem is the topological form of
+interpolation: any continuous labelling of a closed set of examples extends
+to a continuous function on the whole input space, and in metric spaces the
+extension can even be chosen Lipschitz with the same constant (McShane's
+formula, \cref{separation:exr:mcshane}).
+\end{mlthread}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-\'O Searc\'oid & 10.9 (Tietze, for metric spaces) \\
-L\'opez & --- \\
-McCluskey \& McMaster & 6
-\end{tabular}
+\textbf{Ó Searcóid.} His Theorem~10.9.4 is Tietze's theorem for metric
+spaces, proved with the same geometric series as step~2 above, the
+separating functions coming from distances. The separation axioms do not
+appear in his book, as all metric spaces satisfy them.
+
+\textbf{López.} He treats $T_0$, $T_1$ and $T_2$ in Exercise~6.8 (a worked
+exercise of his Chapter~6), and does not treat regular or normal spaces.
+
+\textbf{McCluskey \& McMaster.} Their Chapter~6: $T_1$ (Definition~6.1),
+$T_2$ (6.4) with compact sets (6.6--6.9), $T_3$ (6.14, with the closed
+neighbourhood form 6.15), completely regular or Tychonoff spaces (6.17),
+$T_4$ (6.19), metrizable spaces are normal (6.20), Urysohn's lemma (6.21),
+compact $T_2$ spaces are normal (6.23), the metrization theorem in the form
+``second countable normal spaces are metrizable'' (6.25), and the Tychonoff
+plank (6.30), a completely regular space that is not normal. Like the book,
+they include $T_1$ in $T_3$ and $T_4$ and warn that conventions differ.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item Metrizable $\Rightarrow$ normal $\Rightarrow$ completely regular
+        $\Rightarrow$ regular $\Rightarrow$ Hausdorff $\Rightarrow T_1$, and
+        no arrow reverses.
+  \item Metric, compact Hausdorff and regular Lindelöf spaces are normal; the
+        Sorgenfrey plane is not.
+  \item Urysohn's lemma: in a normal space, disjoint closed sets are
+        separated by a continuous function.
+  \item Tietze: continuous real functions on closed subsets of normal spaces
+        extend, with the same bounds.
+  \item Urysohn's metrization theorem: regular and second countable implies
+        metrizable, by an embedding into $[0,1]^\N$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[$T_1$ spaces]
+\label{separation:exr:t1}
+Show that $X$ is $T_1$ if and only if for any two distinct points $x$, $y$
+there is an open set containing $x$ and not $y$, and that the cofinite
+topology is the coarsest $T_1$ topology on a set.
+\end{exercise}
+
+\begin{exercise}[The $K$-topology]
+\label{separation:exr:k-topology}
+Let $K=\{\frac1n:n\in\N\}$. The sets $U\setminus C$, with $U$ open in $\R$ and
+$C\subset K$, form the open sets of a topology on $\R$ (you may assume this).
+Show that it is Hausdorff but not regular.
+\hint{try to separate $0$ from $K$.}
+\end{exercise}
+
+\begin{exercise}[Subspaces and products of regular spaces]
+\label{separation:exr:regular}
+Show that subspaces and products of regular spaces are regular.
+\hint{use \cref{separation:prop:closed-nbhds}~(i).}
+\end{exercise}
+
+\begin{exercise}[The converse of Tietze]
+\label{separation:exr:tietze-converse}
+Let $X$ be $T_1$ and suppose that every continuous function from a closed
+subset of $X$ to $[0,1]$ extends continuously to $X$. Show that $X$ is
+normal.
+\end{exercise}
+
+\begin{exercise}[Completely regular spaces and cubes]
+\label{separation:exr:cube}
+Let $X$ be completely regular and $C$ the set of continuous maps
+$X\to[0,1]$. Show that $x\mapsto(f(x))_{f\in C}$ is an embedding of $X$ in
+$[0,1]^C$. Conversely, show that subspaces of $[0,1]^I$ are completely
+regular, and deduce that products of completely regular spaces are
+completely regular.
+\end{exercise}
+
+\begin{exercise}[McShane's extension]
+\label{separation:exr:mcshane}
+Let $A$ be a non-empty subset of a metric space $X$ and $f\colon A\to\R$ be
+$L$-Lipschitz. Show that $F(x)=\inf_{a\in A}\bigl(f(a)+L\,d(x,a)\bigr)$ is an
+$L$-Lipschitz extension of $f$ to $X$.
+\end{exercise}
+
+\begin{exercise}[Lipschitz Urysohn functions]
+\label{separation:exr:margin}
+Let $A$, $B$ be subsets of a metric space with $\dist(A,B)=\delta>0$. Show
+that $u(x)=\min\{1,\dist(x,A)/\delta\}$ is $\frac1\delta$-Lipschitz, equals
+$0$ on $A$ and $1$ on $B$, and that no function with these properties has a
+smaller Lipschitz constant.
+\end{exercise}

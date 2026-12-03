@@ -1,2 +1,99 @@
-% Solutions to the exercises of Chapter 21: Separation Axioms
-% (none yet: the chapter is not written)
+% Solutions to the exercises of Chapter 21 (Separation Axioms)
+\solchapter{ch:separation}{Separation Axioms}
+
+% ---------------------------------------------------------------------
+\solution{separation:exr:t1}
+If $\{y\}$ is closed, $X\setminus\{y\}$ is an open set containing every
+$x\ne y$ and not $y$. Conversely, if every $x\ne y$ has an open $U_x\ni x$ not
+containing $y$, then $X\setminus\{y\}=\bigcup_{x\ne y}U_x$ is open.
+
+In a $T_1$ topology finite sets are closed (finite unions of points), so the
+complements of finite sets, which are the non-empty open sets of the cofinite
+topology, are open. The cofinite topology is itself $T_1$. So it is the
+coarsest $T_1$ topology.
+
+% ---------------------------------------------------------------------
+\solution{separation:exr:k-topology}
+The topology contains every Euclidean open set ($C=\varnothing$), so it is
+Hausdorff. $K$ is closed, since $\R\setminus K=\R\setminus K$ is of the form
+$U\setminus C$ with $U=\R$, $C=K$; and $0\notin K$. Let $U\ni0$ and
+$V\supset K$ be open. Then $U\supset(-\eps,\eps)\setminus K$ for some $\eps>0$
+(write $U=U_0\setminus C$ with $U_0$ Euclidean open, $0\in U_0$). Choose
+$\frac1n<\eps$. As $\frac1n\in V=V_0\setminus C'$, $V_0$ contains an interval
+$(\frac1n-\eta,\frac1n+\eta)$ inside $(-\eps,\eps)$, and every point of it
+outside $K$ is in $U\cap V$. There are such points, so $U\cap V\ne
+\varnothing$: $0$ and $K$ cannot be separated, and the space is not regular.
+
+% ---------------------------------------------------------------------
+\solution{separation:exr:regular}
+We use the closed-neighbourhood form of regularity
+(Proposition~\ref*{book-separation:prop:closed-nbhds}). Subspaces and products
+of $T_1$ spaces are $T_1$ (a point of a product is the intersection of the
+closed sets $\pi_i^{-1}(\{x_i\})$).
+
+\emph{Subspace $S$.} Let $x\in S$ and $W$ open in $X$. Choose $U$ open in $X$
+with $x\in U\subset\cl U\subset W$. Then $U\cap S$ is open in $S$, and its
+closure in $S$ is contained in $\cl U\cap S\subset W\cap S$.
+
+\emph{Product.} A neighbourhood of $x$ contains a basic one
+$\bigcap_{i\in F}\pi_i^{-1}(W_i)$, $F$ finite. Choose $U_i$ open with
+$x_i\in U_i\subset\cl{U_i}\subset W_i$. The open set
+$\bigcap_{i\in F}\pi_i^{-1}(U_i)$ contains $x$, and its closure is contained
+in the closed set $\bigcap_{i\in F}\pi_i^{-1}(\cl{U_i})\subset\bigcap_{i\in F}
+\pi_i^{-1}(W_i)$.
+
+% ---------------------------------------------------------------------
+\solution{separation:exr:tietze-converse}
+Let $A$, $B$ be disjoint non-empty closed sets. On the closed set $A\cup B$,
+the function equal to $0$ on $A$ and $1$ on $B$ is continuous ($A$ and $B$
+are open in $A\cup B$, being complements of each other there). Extend it to
+$F\colon X\to[0,1]$; then $\{F<\frac12\}$ and $\{F>\frac12\}$ are disjoint
+open sets containing $A$ and $B$.
+
+% ---------------------------------------------------------------------
+\solution{separation:exr:cube}
+Let $e(x)=(f(x))_{f\in C}$. It is continuous since its coordinates are
+(Theorem~\ref*{book-products:thm:universal}). If $x\ne y$, $\{y\}$ is closed,
+and some $f\in C$ has $f(x)=0$, $f(y)=1$; so $e$ is injective. Let $W$ be open
+and $x\in W$; some $f\in C$ has $f(x)=0$ and $f=1$ off $W$. Then
+$\{z\in e(X):z_f<1\}$ is open in $e(X)$, contains $e(x)$, and lies in $e(W)$.
+So $e(W)$ is open in $e(X)$, and $e$ is an embedding.
+
+$[0,1]^I$ is completely regular: it is Hausdorff, hence $T_1$. If $F$ is
+closed and $x\notin F$, some basic neighbourhood $\{z:\abs{z_i-x_i}<\eps
+\text{ for } i\in J\}$, $J$ finite, misses $F$. The function
+$g(z)=\max_{i\in J}\min\{1,\abs{z_i-x_i}/\eps\}$ is continuous, $g(x)=0$,
+and $g=1$ outside the basic neighbourhood, in particular on $F$.
+
+Complete regularity passes to subspaces: if $S\subset X$, $F$ is closed in $S$
+and $x\in S\setminus F$, then $F=G\cap S$ with $G=\cl F$ closed in $X$ and
+$x\notin G$; restrict to $S$ a function separating $x$ from $G$. So subspaces
+of cubes are completely regular. Finally, if each $X_i$ embeds in
+$[0,1]^{C_i}$, then $\prod_iX_i$ embeds in $\prod_i[0,1]^{C_i}$, which is a
+cube $[0,1]^{\bigsqcup_iC_i}$ (apply the embeddings coordinatewise; the
+product of embeddings is an embedding, by the universal property and the
+description of basic open sets). So products of completely regular spaces are
+completely regular.
+
+% ---------------------------------------------------------------------
+\solution{separation:exr:mcshane}
+\emph{$F$ is finite.} Fix $a_0\in A$. For $a\in A$,
+$f(a)\ge f(a_0)-L\,d(a,a_0)\ge f(a_0)-L\,d(x,a_0)-L\,d(x,a)$, so
+$f(a)+L\,d(x,a)\ge f(a_0)-L\,d(x,a_0)$, and $F(x)>-\infty$.
+
+\emph{$F$ extends $f$.} For $a'\in A$, the term $a=a'$ gives $F(a')\le f(a')$,
+and $f(a)+L\,d(a',a)\ge f(a')$ for every $a$ by the Lipschitz condition.
+
+\emph{$F$ is $L$-Lipschitz.} For $x,y\in X$ and $a\in A$,
+$f(a)+L\,d(x,a)\le f(a)+L\,d(y,a)+L\,d(x,y)$; taking infima over $a$,
+$F(x)\le F(y)+L\,d(x,y)$, and symmetrically.
+
+% ---------------------------------------------------------------------
+\solution{separation:exr:margin}
+$x\mapsto\dist(x,A)$ is $1$-Lipschitz, so $\dist(\cdot,A)/\delta$ is
+$\frac1\delta$-Lipschitz, and so is its minimum with the constant $1$
+($\abs{\min\{1,s\}-\min\{1,t\}}\le\abs{s-t}$). On $A$, $u=0$; on $B$,
+$\dist(x,A)\ge\delta$, so $u=1$. If $v$ is $L$-Lipschitz with $v=0$ on $A$
+and $v=1$ on $B$, then for $a\in A$ and $b\in B$, $1=\abs{v(b)-v(a)}\le
+L\,d(a,b)$; taking the infimum over $a$ and $b$, $1\le L\delta$, that is,
+$L\ge\frac1\delta$.

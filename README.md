@@ -27,7 +27,7 @@ The repository holds two kinds of documents.
 It is one book of a series written on the same conventions; the others
 cite its results instead of proving them again (see *Related* below).
 
-**Status: in progress.** Chapters 1–20 are drafted; the other chapters are
+**Status: in progress.** Chapters 1–21 and the appendix are drafted; the other chapters are
 planned, with their contents listed in the PDF. The status column below says, for each chapter, whether it is
 *planned*, *drafted* (written, not yet checked) or *reviewed* (checked by
 the author).
@@ -68,11 +68,11 @@ the topic.
 | 17 | Product Spaces | drafted | 4.5 | 7 | 5 (Product spaces, Product theorems, Infinite products) |
 | 18 | Quotient Spaces | drafted | — | 10 | — |
 | 19 | Connectedness | drafted | 11 | 8 | 4 (Connectedness) |
-| 20 | Compactness | drafted | 12 (cover arguments) | 9.1 | 4 (Compactness, Local compactness), 5 |
-| 21 | Separation Axioms | planned | 10.9 (Tietze, for metric spaces) | — | 6 |
+| 20 | Compactness | drafted | 12.2–12.5 (cover arguments) | 9.1–9.2 | 3 (3.43), 4 (4.11–4.25), 5 (5.28, 5.35–5.36), 6 (6.6–6.9) |
+| 21 | Separation Axioms | drafted | 10.9 (Tietze, for metric spaces) | 6 (Exercise 6.8: T0–T2) | 6 (6.1–6.30) |
 | 22 | Spaces of Continuous Functions | planned | 7.4, 7.7, 8.9, 10.8, 12.8–12.9 | — | — |
 | | **Appendix** | | | | |
-| A | Sets, Countability and Zorn's Lemma | planned | Appendices A–B | — | 1 (Sets and mappings, Zorn's lemma) |
+| A | Sets, Countability and Zorn's Lemma | drafted | Appendices A–B | — | 1 (Sets and mappings, Zorn's lemma 1.4) |
 
 López's last chapter, on the fundamental group, belongs to algebraic
 topology and is not covered.

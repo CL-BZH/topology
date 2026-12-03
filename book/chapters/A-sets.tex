@@ -1,21 +1,250 @@
-% Appendix A: Sets, Countability and Zorn's Lemma -- not written yet
+% Appendix A: Sets, Countability and Zorn's Lemma
 \chapter{Sets, Countability and Zorn's Lemma}
 \label{ch:sets}
 \chaptersubtitle{The set theory the book uses}
 
-\begin{chapterplan}
-\begin{itemize}
-  \item sets, maps, images and preimages; how preimages commute with unions,
-        intersections and complements
-  \item countable and uncountable sets
-  \item the axiom of choice and Zorn's lemma
-\end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+This appendix collects the set theory used in the book: the behaviour of
+images and preimages, which underlies every argument about continuity;
+countable and uncountable sets, which appear with separability, second
+countability and Baire's theorem; and the axiom of choice in the form of
+Zorn's lemma, which is needed for ultrafilters and Tychonoff's theorem. It is
+a reference, not a course in set theory.
 
+You will find:
+\begin{itemize}
+  \item maps, images, preimages, equivalence relations and orders;
+  \item countable sets, the uncountability of $\R$, Cantor's theorem and the
+        Schröder--Bernstein theorem;
+  \item the axiom of choice and Zorn's lemma, with an application.
+\end{itemize}
+\prerequisites{none.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Sets and maps}
+\label{sets:sec:maps}
+% =====================================================================
+
+For a map $f\colon X\to Y$, $A\subset X$ and $B\subset Y$, the \emph{image}
+is $f(A)=\{f(a):a\in A\}$ and the \emph{preimage} is
+$f^{-1}(B)=\{x\in X:f(x)\in B\}$; the preimage is defined whether or not $f$
+is invertible. $f$ is \emph{injective} if $f(x)=f(x')$ implies $x=x'$,
+\emph{surjective} if $f(X)=Y$, and \emph{bijective} if both. A family
+$(X_i)_{i\in I}$ has the \emph{product} $\prod_iX_i$, the set of maps
+$x\colon I\to\bigcup_iX_i$ with $x_i\in X_i$ for every $i$; for $X_i=X$ it is
+the set $X^I$ of all maps $I\to X$.
+
+\begin{proposition}[Images and preimages]
+\label{sets:prop:preimages}
+For $f\colon X\to Y$ and families $(A_i)$ in $X$ and $(B_i)$ in $Y$:
+\begin{enumerate}[label=(\roman*)]
+  \item $f^{-1}\bigl(\bigcup_iB_i\bigr)=\bigcup_if^{-1}(B_i)$,
+        $f^{-1}\bigl(\bigcap_iB_i\bigr)=\bigcap_if^{-1}(B_i)$ and
+        $f^{-1}(Y\setminus B)=X\setminus f^{-1}(B)$;
+  \item $f\bigl(\bigcup_iA_i\bigr)=\bigcup_if(A_i)$, but only
+        $f\bigl(\bigcap_iA_i\bigr)\subset\bigcap_if(A_i)$, with equality
+        for all families if and only if $f$ is injective;
+  \item $f(f^{-1}(B))=B\cap f(X)$ and $A\subset f^{-1}(f(A))$, with equality
+        for all $A$ if and only if $f$ is injective.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Each statement is checked by following one point. For instance, $x\in
+f^{-1}(Y\setminus B)$ iff $f(x)\notin B$ iff $x\notin f^{-1}(B)$. For (ii),
+if $f(a)=f(a')=y$ with $a\ne a'$, then $f(\{a\}\cap\{a'\})=\varnothing\ne
+\{y\}=f(\{a\})\cap f(\{a'\})$; conversely, if $f$ is injective and
+$y=f(a_i)$ with $a_i\in A_i$ for every $i$, all the $a_i$ are equal. (iii) is
+similar.
+\end{proof}
+
+This is why topology is phrased with preimages: they preserve every set
+operation, and so continuity (``preimages of open sets are open'') fits the
+axioms of a topology.
+
+An \emph{equivalence relation} on $X$ is a reflexive, symmetric and
+transitive relation $\sim$. Its classes $[x]=\{y:y\sim x\}$ partition $X$, and
+conversely a partition defines an equivalence relation (being in the same
+piece). The set of classes is written $X/{\sim}$, and $x\mapsto[x]$ is the
+\emph{quotient map} (\cref{ch:quotients}). A \emph{partial order} $\le$ is
+reflexive, antisymmetric and transitive; a \emph{chain} is a subset on which
+any two elements are comparable; an \emph{upper bound} of a subset $S$ is an
+element $u$ with $s\le u$ for all $s\in S$; a \emph{maximal} element $m$ is
+one with no $x\ne m$ such that $m\le x$.
+
+% =====================================================================
+\section{Countable and uncountable sets}
+\label{sets:sec:countable}
+% =====================================================================
+
+A set is \emph{countable} if it is empty or the image of a surjection from
+$\N$, equivalently if it injects into $\N$; otherwise it is
+\emph{uncountable}. Subsets and images of countable sets are countable.
+
+\begin{proposition}[Countable sets]
+\label{sets:prop:countable}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item $\N\times\N$ is countable; hence finite products of countable sets
+        are countable.
+  \item A countable union of countable sets is countable.
+  \item $\Z$, $\Q$, $\Q^n$, the set of finite subsets of $\N$ and the set of
+        finite sequences in $\N$ are countable.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $(m,n)\mapsto2^m3^n$ is injective (unique factorization). (ii) If
+$A=\bigcup_mA_m$ and $s_m\colon\N\to A_m$ are surjections (chosen for every
+$m$ at once, which uses the axiom of countable choice), then
+$(m,n)\mapsto s_m(n)$ is a surjection from $\N\times\N$ onto $A$. (iii) $\Z$
+is an image of $\N\times\N$ by $(m,n)\mapsto m-n$, and $\Q$ is an image of
+$\Z\times\N$ by $(p,q)\mapsto p/q$. A finite sequence $(n_1,\dots,n_k)$ maps
+injectively to $2^{n_1}3^{n_2}\cdots p_k^{n_k}$ (the $k$-th prime) when we
+first add $1$ to each term; finite subsets are increasing finite sequences.
+\end{proof}
+
+\begin{theorem}[Cantor]
+\label{sets:thm:cantor}
+For every set $X$ there is no surjection from $X$ onto the set $\Pow(X)$ of
+its subsets, and so no injection from $\Pow(X)$ into $X$.
+\end{theorem}
+
+\begin{proof}
+Let $s\colon X\to\Pow(X)$ and $D=\{x\in X:x\notin s(x)\}$. If $D=s(d)$, then
+$d\in D$ iff $d\notin s(d)=D$, which is absurd; so $D$ is not in the image.
+An injection $j\colon\Pow(X)\to X$ would give a surjection $X\to\Pow(X)$,
+sending $j(A)$ to $A$ and every point outside the image of $j$ to
+$\varnothing$.
+\end{proof}
+
+\begin{theorem}[Schröder--Bernstein]
+\label{sets:thm:schroder}
+If there are injections $f\colon X\to Y$ and $g\colon Y\to X$, there is a
+bijection from $X$ onto $Y$.
+\end{theorem}
+
+\begin{proof}
+Let $C_0=X\setminus g(Y)$, $C_{n+1}=g(f(C_n))$ and $C=\bigcup_nC_n$. Define
+$h=f$ on $C$ and $h=g^{-1}$ on $X\setminus C$, which lies in $g(Y)$ since
+$C_0\subset C$. If $f(c)=g^{-1}(x)$ with $c\in C_n$ and $x\notin C$, then
+$x=g(f(c))\in C_{n+1}$, which is impossible; with the injectivity of $f$ and
+$g^{-1}$, $h$ is injective. Let $y\in Y$. If $g(y)\notin C$, then
+$h(g(y))=y$. If $g(y)\in C$, then $g(y)\notin C_0$, so $g(y)\in
+C_{n+1}=g(f(C_n))$ for some $n$, and $y=f(c)=h(c)$ for some $c\in C_n$. So $h$
+is surjective.
+\end{proof}
+
+Two sets have the \emph{same cardinality} if there is a bijection between
+them.
+
+\begin{proposition}[The continuum]
+\label{sets:prop:continuum}
+$\R$, $\Pow(\N)$, $\{0,1\}^\N$ and $\Pow(D)$ for any countably infinite $D$
+have the same cardinality. In particular $\R$ is uncountable.
+\end{proposition}
+
+\begin{proof}
+$\Pow(\N)$ and $\{0,1\}^\N$ correspond by indicator functions, and $\Pow(D)$
+corresponds to $\Pow(\N)$ through a bijection $D\to\N$. The map
+$A\mapsto\sum_{n\in A}2\cdot3^{-n}$ from $\Pow(\N)$ to $\R$ is injective: if
+$A\ne B$ and $n$ is the least element of the symmetric difference, say $n\in
+A$, the sums differ by at least $2\cdot3^{-n}-\sum_{k>n}2\cdot3^{-k}=3^{-n}>0$.
+The map $x\mapsto\{q\in\Q:q<x\}$ from $\R$ to $\Pow(\Q)$ is injective, since
+between two reals lies a rational. Conclude with
+\cref{sets:thm:schroder}, and with \cref{sets:thm:cantor} for
+uncountability.
+\end{proof}
+
+% =====================================================================
+\section{The axiom of choice and Zorn's lemma}
+\label{sets:sec:zorn}
+% =====================================================================
+
+The \emph{axiom of choice} says that a product $\prod_iX_i$ of non-empty
+sets is non-empty: one can choose a point $x_i\in X_i$ for every $i$
+simultaneously. For finitely many sets this needs no axiom; for a sequence of
+choices (as when we pick $x_n\in\ball x{\frac1n}\cap A$ to build a sequence)
+the weaker axiom of dependent choice suffices, and the book uses it without
+comment. The full axiom is used in an equivalent form:
+
+\begin{theorem}[Zorn's lemma]
+\label{sets:thm:zorn}
+If every chain in a non-empty partially ordered set has an upper bound, the
+set has a maximal element.
+\end{theorem}
+
+Zorn's lemma is equivalent to the axiom of choice; we take it as an axiom.
+The book uses it for ultrafilters (\cref{compactness:lem:ultrafilter}), hence
+for Tychonoff's theorem, which is itself equivalent to the axiom of choice. A
+typical application:
+
+\begin{example}[Bases of vector spaces]
+\label{sets:ex:hamel}
+Every vector space $V\ne\{0\}$ has a basis. Order the linearly independent
+subsets of $V$ by inclusion. The union of a chain of independent sets is
+independent (a finite subset of the union lies in one member of the chain),
+so it is an upper bound. A maximal independent set $M$ spans $V$: if $v\notin
+\operatorname{span}M$, then $M\cup\{v\}$ is independent and larger. For
+infinite-dimensional Banach spaces such a basis is uncountable (by Baire's
+theorem, \cref{fixed-points-baire:thm:baire}) and is not the useful notion of
+basis; Hilbert bases are the subject of the companion book on functional
+analysis.
+\end{example}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-\'O Searc\'oid & Appendices A--B \\
-L\'opez & --- \\
-McCluskey \& McMaster & 1 (Sets and mappings, Zorn's lemma)
-\end{tabular}
+\textbf{Ó Searcóid.} His Appendix~A explains the logic of statements and
+proofs, and his Appendix~B the language of sets: functions and mappings
+(B.12--B.14), chains in his sense of a linked sequence of sets (B.15, a
+different meaning from the order-theoretic chains above), equivalence
+relations (B.16), countability (B.17) and infinite selection (B.19).
+
+\textbf{McCluskey \& McMaster.} Their Chapter~1 recalls sets and mappings,
+partially ordered sets and Zorn's lemma (1.4), with an application of the
+same kind as \cref{sets:ex:hamel}.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item Preimages preserve unions, intersections and complements; images
+        preserve only unions.
+  \item Countable unions and finite products of countable sets are
+        countable; $\R$ and $\Pow(\N)$ are uncountable and have the same
+        cardinality; no set maps onto its power set.
+  \item Zorn's lemma (equivalently, the axiom of choice) gives maximal
+        objects: bases, ultrafilters.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Images of intersections and complements]
+\label{sets:exr:images}
+Find $f\colon\R\to\R$ and $A$, $B$ with $f(A\cap B)\ne f(A)\cap f(B)$, and
+$A$ with $f(\R\setminus A)\ne\R\setminus f(A)$. Show that if $f$ is a
+bijection, images preserve intersections and complements.
+\end{exercise}
+
+\begin{exercise}[Disjoint intervals]
+\label{sets:exr:intervals}
+Show that every family of pairwise disjoint non-degenerate intervals of $\R$
+is countable, and that every increasing function $\R\to\R$ has at most
+countably many discontinuities.
+\end{exercise}
+
+\begin{exercise}[Algebraic numbers]
+\label{sets:exr:algebraic}
+Show that the set of real roots of polynomials with integer coefficients is
+countable, and deduce that there are transcendental numbers.
+\end{exercise}
+
+\begin{exercise}[Maximal elements]
+\label{sets:exr:zorn}
+Let $X$ be a topological space. Use Zorn's lemma to show that every family
+of pairwise disjoint non-empty open subsets of $X$ is contained in a maximal
+such family. (In a separable space, every such family
+is countable.)
+\end{exercise}
