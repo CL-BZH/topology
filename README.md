@@ -22,15 +22,15 @@ The repository holds two kinds of documents.
   explain the theory again. For each chapter of its textbook it says where
   the material is in the book, what the author does differently, what to
   watch for in the text, and it solves the textbook's exercises. The guide
-  to Ó Searcóid is started; one to López will follow with Part II.
+  to Ó Searcóid covers all his chapters; one to López will follow.
 
 It is one book of a series written on the same conventions; the others
 cite its results instead of proving them again (see *Related* below).
 
-**Status: in progress.** Chapters 1–21 and the appendix are drafted; the other chapters are
-planned, with their contents listed in the PDF. The status column below says, for each chapter, whether it is
-*planned*, *drafted* (written, not yet checked) or *reviewed* (checked by
-the author).
+**Status: drafted.** All chapters and the appendix are written, with
+exercises and full solutions. The status column below says, for each
+chapter, whether it is *drafted* (written, not yet checked) or *reviewed*
+(checked by the author).
 
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
@@ -70,7 +70,7 @@ the topic.
 | 19 | Connectedness | drafted | 11 | 8 | 4 (Connectedness) |
 | 20 | Compactness | drafted | 12.2–12.5 (cover arguments) | 9.1–9.2 | 3 (3.43), 4 (4.11–4.25), 5 (5.28, 5.35–5.36), 6 (6.6–6.9) |
 | 21 | Separation Axioms | drafted | 10.9 (Tietze, for metric spaces) | 6 (Exercise 6.8: T0–T2) | 6 (6.1–6.30) |
-| 22 | Spaces of Continuous Functions | planned | 7.4, 7.7, 8.9, 10.8, 12.8–12.9 | — | — |
+| 22 | Spaces of Continuous Functions | drafted | 7.4, 7.7, 8.9, 10.8, 12.8–12.9 | — | — |
 | | **Appendix** | | | | |
 | A | Sets, Countability and Zorn's Lemma | drafted | Appendices A–B | — | 1 (Sets and mappings, Zorn's lemma 1.4) |
 

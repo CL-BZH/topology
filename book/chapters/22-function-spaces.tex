@@ -1,22 +1,496 @@
-% Chapter 22: Spaces of Continuous Functions -- not written yet
+% Chapter 22: Spaces of continuous functions
 \chapter{Spaces of Continuous Functions}
 \label{ch:function-spaces}
 \chaptersubtitle{Compactness and density in $C(K)$}
 
-\begin{chapterplan}
-\begin{itemize}
-  \item $\Cont(K)$ with the supremum norm is a Banach space
-  \item equicontinuity and the Arzel\`a--Ascoli theorem
-  \item the Stone--Weierstrass theorem
-  \item application: universal approximation by neural networks
-  \item paths of minimum length
-\end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+The space $\Cont(K)$ of continuous real functions on a compact space, with
+the supremum norm, is where analysis meets topology, and where the
+hypothesis classes of machine learning live. Two questions organize this
+chapter. Which sets of functions are compact? Bounded sets are not enough,
+since $\Cont(K)$ is infinite-dimensional; the Arzelà--Ascoli theorem says that
+what is needed in addition is equicontinuity, a uniform control of
+oscillations. As an application, a proper metric space contains a shortest
+path between any two points that can be joined by a path of finite length.
+Which sets of functions are dense? The Stone--Weierstrass theorem says: any
+algebra of functions that contains the constants and separates points. It
+gives Weierstrass's theorem on polynomial approximation, the separability of
+$\Cont[0,1]$, and the universal approximation theorem for neural networks with
+one hidden layer.
 
+You will learn:
+\begin{itemize}
+  \item the space $\Cont(K)$ and equicontinuity;
+  \item the Arzelà--Ascoli theorem;
+  \item the length of a path and the existence of shortest paths;
+  \item the Stone--Weierstrass theorem and Weierstrass's approximation
+        theorem;
+  \item universal approximation by networks with exponential, cosine and
+        ReLU activations.
+\end{itemize}
+\prerequisites{\cref{ch:completeness,ch:metric-compactness,ch:compactness}.}
+\end{chapterintro}
+
+% =====================================================================
+\section{The space \texorpdfstring{$\Cont(K)$}{C(K)}}
+\label{function-spaces:sec:ck}
+% =====================================================================
+
+For a compact space $K$ and a metric space $Y$, every continuous $f\colon
+K\to Y$ has compact, hence bounded, image, so $\Cont(K,Y)=\Cont_b(K,Y)$ and
+\[
+  d_\infty(f,g)=\sup_{x\in K}e(f(x),g(x))
+\]
+is a metric, finite and attained. Convergence for $d_\infty$ is uniform
+convergence, and uniform limits of continuous maps are continuous
+(\cref{continuity:thm:uniform-limit}, whose proof works for any topological
+space $K$). So $\Cont(K,Y)$ is complete when $Y$ is
+(\cref{completeness:thm:functions}), and $\Cont(K)=\Cont(K,\R)$ with
+$\norm f_\infty=\max\abs f$ is a Banach space.
+
+\begin{definition}[Equicontinuity]
+\label{function-spaces:def:equicontinuous}
+Let $X$, $Y$ be metric spaces. A family $\mathcal F$ of maps $X\to Y$ is
+\emph{equicontinuous at $x$} if for every $\eps>0$ there is $\delta>0$ such
+that $d(x,x')<\delta$ implies $e(f(x),f(x'))<\eps$ \emph{for all}
+$f\in\mathcal F$; it is \emph{equicontinuous} if it is equicontinuous at every
+point, and \emph{uniformly equicontinuous} if $\delta$ can be chosen
+independently of $x$.
+\end{definition}
+
+The point is that one $\delta$ serves every member of the family. A family
+of $L$-Lipschitz maps is uniformly equicontinuous ($\delta=\eps/L$); so is a
+family of differentiable functions on an interval with
+$\abs{f'}\le L$, by the mean value theorem. The family $f_n(x)=x^n$ on $[0,1]$
+is not equicontinuous at $1$, and $\sin(nx)$ is equicontinuous at no point.
+
+\begin{lemma}
+\label{function-spaces:lem:uniform-equi}
+An equicontinuous family on a compact metric space is uniformly
+equicontinuous.
+\end{lemma}
+
+\begin{proof}
+The proof of the Heine--Cantor theorem applies with the family in place of a
+single map: if not, there are $\eps>0$, $x_n,x_n'$ with $d(x_n,x_n')<\frac1n$
+and $f_n\in\mathcal F$ with $e(f_n(x_n),f_n(x_n'))\ge\eps$. A subsequence of
+$(x_n)$ converges to some $x$, and so does the corresponding subsequence of
+$(x_n')$. For the $\delta$ of equicontinuity at $x$ with $\frac\eps2$, both
+points are eventually within $\delta$ of $x$, so
+$e(f_n(x_n),f_n(x_n'))<\eps$: a contradiction.
+\end{proof}
+
+% =====================================================================
+\section{The Arzelà--Ascoli theorem}
+\label{function-spaces:sec:arzela-ascoli}
+% =====================================================================
+
+A subset of a metric space is \emph{relatively compact} if its closure is
+compact.
+
+\begin{theorem}[Arzelà--Ascoli]
+\label{function-spaces:thm:arzela-ascoli}
+Let $K$ be a compact metric space, $Y$ a metric space and
+$\mathcal F\subset\Cont(K,Y)$. Then $\mathcal F$ is relatively compact in
+$\Cont(K,Y)$ if and only if
+\begin{enumerate}[label=(\roman*)]
+  \item $\mathcal F$ is equicontinuous, and
+  \item for each $x\in K$, the set $\mathcal F(x)=\{f(x):f\in\mathcal F\}$ is
+        relatively compact in $Y$.
+\end{enumerate}
+For $Y=\R^n$, (ii) means that $\mathcal F$ is pointwise bounded.
+\end{theorem}
+
+\begin{proof}
+\emph{Necessity.} Let $\overline{\mathcal F}$ be compact. The evaluation
+$f\mapsto f(x)$ is $1$-Lipschitz from $\Cont(K,Y)$ to $Y$, so it maps
+$\overline{\mathcal F}$ onto a compact set containing $\mathcal F(x)$: (ii)
+holds. For (i), let $x\in K$ and $\eps>0$. As $\overline{\mathcal F}$ is
+totally bounded, there are $f_1,\dots,f_k\in\mathcal F$ with every
+$f\in\mathcal F$ within $\frac\eps3$ of some $f_j$. Choose $\delta$ such that
+$d(x,x')<\delta$ implies $e(f_j(x),f_j(x'))<\frac\eps3$ for $j=1,\dots,k$.
+Then for $f\in\mathcal F$ within $\frac\eps3$ of $f_j$,
+$e(f(x),f(x'))<\eps$.
+
+\emph{Sufficiency.} We show that every sequence $(f_n)$ in $\mathcal F$ has a
+subsequence converging in $\Cont(K,Y)$. A compact metric space is separable;
+let $D=\{d_1,d_2,\dots\}$ be dense in $K$. By (ii), $(f_n(d_1))$ has a
+convergent subsequence; from it extract a subsequence converging at $d_2$;
+and so on. The diagonal sequence (the $k$-th term of the $k$-th
+subsequence), which we still write $(f_n)$, converges at every point of $D$.
+
+It is uniformly Cauchy. Let $\eps>0$, and let $\delta$ be given by uniform
+equicontinuity (\cref{function-spaces:lem:uniform-equi}). Finitely many balls
+$\ball{d}{\delta}$, $d\in D_0\subset D$, cover $K$ (their centres form a
+$\delta$-net, which exists by density of $D$ and total boundedness of $K$).
+Choose $N$ with $e(f_n(d),f_m(d))<\eps$ for $d\in D_0$ and $m,n\ge N$. For
+$x\in K$, pick $d\in D_0$ with $d(x,d)<\delta$; then
+\[
+  e(f_n(x),f_m(x))\le e(f_n(x),f_n(d))+e(f_n(d),f_m(d))+e(f_m(d),f_m(x))
+  <3\eps.
+\]
+For each $x$, $(f_n(x))$ is then a Cauchy sequence in the compact set
+$\cl{\mathcal F(x)}$, so it converges, to $f(x)$ say. As in the proof of
+\cref{completeness:thm:functions}, a uniformly Cauchy sequence converges
+uniformly to its pointwise limit, which is continuous.
+
+Finally, let $(g_n)$ be a sequence in $\overline{\mathcal F}$ and choose
+$f_n\in\mathcal F$ with $d_\infty(f_n,g_n)<\frac1n$. A subsequence
+$(f_{n_k})$ converges to some $g$, and then so does $(g_{n_k})$. So
+$\overline{\mathcal F}$ is sequentially compact, hence compact.
+\end{proof}
+
+\begin{corollary}
+\label{function-spaces:cor:lipschitz}
+Let $K$ be a compact metric space and $Y$ a proper metric space. For
+$L\ge0$, $y_0\in Y$, $x_0\in K$ and $R\ge0$, the set of $L$-Lipschitz maps
+$f\colon K\to Y$ with $e(f(x_0),y_0)\le R$ is compact in $\Cont(K,Y)$.
+\end{corollary}
+
+\begin{proof}
+It is uniformly equicontinuous, and $f(x)$ lies in the compact ball
+$\cball{y_0}{R+L\diam K}$. It is closed, since a uniform (even pointwise)
+limit of $L$-Lipschitz maps is $L$-Lipschitz and the condition at $x_0$
+passes to limits.
+\end{proof}
+
+\begin{example}
+\label{function-spaces:ex:arzela-ascoli}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item The closed unit ball of $\Cont[0,1]$ is not compact: $(x^n)$ has no
+        uniformly convergent subsequence, since its pointwise limit is not
+        continuous. It is bounded but not equicontinuous.
+  \item The functions $f\in\Cont^1[0,1]$ with $\abs{f(0)}\le1$ and
+        $\abs{f'}\le1$ are $1$-Lipschitz, so they form a relatively compact
+        set (\cref{function-spaces:cor:lipschitz}). The limits need not be
+        differentiable: $\sqrt{(x-\frac12)^2+\eta^2}$ belongs to the set and
+        tends uniformly to $\abs{x-\frac12}$ as $\eta\to0$.
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{Paths of minimum length}
+\label{function-spaces:sec:paths}
+% =====================================================================
+
+\begin{definition}[Length]
+\label{function-spaces:def:length}
+The \emph{length} of a path $\gamma\colon[a,b]\to X$ in a metric space is
+\[
+  \ell(\gamma)=\sup\Bigl\{\sum_{i=1}^kd(\gamma(t_{i-1}),\gamma(t_i)):
+  a=t_0<t_1<\dots<t_k=b\Bigr\}\in[0,\infty].
+\]
+\end{definition}
+
+Adding a point to a partition does not decrease the sum (triangle
+inequality). Hence $\ell(\gamma)\ge d(\gamma(a),\gamma(b))$, and length is
+additive: $\ell(\gamma|_{[a,c]})=\ell(\gamma|_{[a,b']})+\ell(\gamma|_{[b',c]})$
+for $a<b'<c$ (refine partitions to contain $b'$). If $\gamma$ is
+$L$-Lipschitz, every sum is at most $L\sum(t_i-t_{i-1})$, so
+$\ell(\gamma)\le L(b-a)$. A path can have infinite length: on $[0,1]$,
+$t\mapsto t\cos\frac\pi t$ (with value $0$ at $0$) takes the values
+$\frac{(-1)^k}k$ at $\frac1k$, and the sums over these points are partial
+sums of the harmonic series, larger than $\sum\frac1k$.
+
+\begin{proposition}[Parametrization by arc length]
+\label{function-spaces:prop:arc-length}
+Let $\gamma\colon[0,1]\to X$ be a path of finite length $\ell>0$. Then
+$s(t)=\ell(\gamma|_{[0,t]})$ is continuous and non-decreasing from $0$ to
+$\ell$, and there is an $\ell$-Lipschitz path $g\colon[0,1]\to X$ with the
+same end points and the same image as $\gamma$, namely $g(s(t)/\ell)=
+\gamma(t)$.
+\end{proposition}
+
+\begin{proof}
+$s$ is non-decreasing by additivity. \emph{Right continuity at $t_0<1$.} Let
+$\eps>0$. Choose a partition of $[t_0,1]$ whose sum exceeds
+$\ell(\gamma|_{[t_0,1]})-\eps$, and add to it a point $t_1>t_0$ so close to
+$t_0$ that $d(\gamma(t_0),\gamma(t_1))<\eps$ (continuity of $\gamma$) and
+$t_1$ is below the other points; the sum does not decrease. The part of the
+sum from $t_1$ on is then larger than $\ell(\gamma|_{[t_0,1]})-2\eps$, so
+$\ell(\gamma|_{[t_1,1]})>\ell(\gamma|_{[t_0,1]})-2\eps$, and by additivity
+$s(t_1)-s(t_0)<2\eps$. As $s$ is monotone, $0\le s(t)-s(t_0)<2\eps$ for
+$t_0\le t\le t_1$. Left continuity is proved symmetrically.
+
+By the intermediate value theorem $s$ maps $[0,1]$ onto $[0,\ell]$. If
+$s(t)=s(t')$ with $t<t'$, then $d(\gamma(t),\gamma(t'))\le\ell(\gamma|_{[t,
+t']})=0$, so $g$ is well defined on $[0,1]$. For $u=s(t)/\ell$ and
+$v=s(t')/\ell$,
+\[
+  d(g(u),g(v))=d(\gamma(t),\gamma(t'))\le\abs{s(t')-s(t)}=\ell\abs{u-v}.
+  \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Shortest paths]
+\label{function-spaces:thm:shortest}
+Let $X$ be a proper metric space and $a\ne b$ points joined by some path of
+finite length. Then there is a path from $a$ to $b$ of minimum length.
+\end{theorem}
+
+\begin{proof}
+Let $m>0$ be the infimum of the lengths of paths from $a$ to $b$, and
+$\gamma_n$ paths with $\ell(\gamma_n)=\ell_n\to m$, $\ell_n\le m+1$. By
+\cref{function-spaces:prop:arc-length} we may assume that $\gamma_n$ is
+$\ell_n$-Lipschitz on $[0,1]$. The paths $\gamma_n$ are $(m+1)$-Lipschitz
+and satisfy $\gamma_n(0)=a$, so by \cref{function-spaces:cor:lipschitz} a
+subsequence converges uniformly to a path $\gamma$, with $\gamma(0)=a$ and
+$\gamma(1)=b$. Passing to the limit in $d(\gamma_n(u),\gamma_n(v))\le
+\ell_n\abs{u-v}$ shows that $\gamma$ is $m$-Lipschitz, so $\ell(\gamma)\le m$.
+By definition of $m$, $\ell(\gamma)=m$.
+\end{proof}
+
+Properness cannot be dropped: in $X=\{z\in\C:\abs z>1\}$, the paths from $-2$
+to $2$ have lengths greater than, and arbitrarily close to, the length of the
+path that runs along tangent segments and an arc of the unit circle, which is
+not in $X$ (Ó Searcóid's Example~12.9.4). In $\R^n$ with the Euclidean norm,
+the shortest path is the segment; for other norms it need not be unique.
+
+% =====================================================================
+\section{The Stone--Weierstrass theorem}
+\label{function-spaces:sec:stone-weierstrass}
+% =====================================================================
+
+A \emph{subalgebra} of $\Cont(K)$ is a linear subspace closed under products.
+It \emph{separates points} if for $x\ne y$ some $f$ in it has $f(x)\ne f(y)$.
+
+\begin{lemma}[Square roots by polynomials]
+\label{function-spaces:lem:sqrt}
+There are polynomials $q_n$ with $q_n(u)\to\sqrt u$ uniformly on $[0,1]$.
+Hence $\abs t$ is a uniform limit of polynomials $q_n(t^2)$ on $[-1,1]$.
+\end{lemma}
+
+\begin{proof}
+Let $q_0=0$ and $q_{n+1}(u)=q_n(u)+\frac12(u-q_n(u)^2)$. Write $v=\sqrt u\in
+[0,1]$. Then
+\[
+  v-q_{n+1}=(v-q_n)\Bigl(1-\frac{v+q_n}2\Bigr),
+\]
+and by induction $0\le q_n\le v$: if so, the last factor lies in $[0,1]$.
+Hence $0\le v-q_n\le v(1-\frac v2)^n\le ve^{-nv/2}\le\frac2{en}$, the last
+bound being the maximum of $v\mapsto ve^{-nv/2}$.
+\end{proof}
+
+\begin{theorem}[Stone--Weierstrass]
+\label{function-spaces:thm:stone-weierstrass}
+Let $K$ be a compact Hausdorff space and $\mathcal A$ a subalgebra of
+$\Cont(K)$ that contains the constants and separates points. Then
+$\mathcal A$ is dense in $\Cont(K)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the closure $\overline{\mathcal A}$ is a lattice.} The closure
+of a subalgebra is a subalgebra (sums and products are continuous). If
+$f\in\overline{\mathcal A}$, $f\ne0$, then $\abs f=\norm f_\infty
+\abs{f/\norm f_\infty}$ is a uniform limit of $\norm f_\infty
+q_n(f^2/\norm f_\infty^2)$, which are in $\overline{\mathcal A}$ (constant
+terms included). So $\abs f\in\overline{\mathcal A}$, and so are
+$\max\{f,g\}=\frac12(f+g+\abs{f-g})$ and $\min\{f,g\}$.
+
+\emph{Step 2: interpolation at two points.} For $x\ne y$ and $\alpha,\beta\in
+\R$ there is $h\in\mathcal A$ with $h(x)=\alpha$, $h(y)=\beta$: take $f$ with
+$f(x)\ne f(y)$ and $h=\alpha+(\beta-\alpha)\frac{f-f(x)}{f(y)-f(x)}$.
+
+\emph{Step 3.} Let $g\in\Cont(K)$ and $\eps>0$. Fix $x$. For each $y$, step 2
+gives $h_y\in\mathcal A$ with $h_y(x)=g(x)$, $h_y(y)=g(y)$. The open sets
+$\{h_y<g+\eps\}$ contain $y$ and cover $K$; let $\phi_x$ be the minimum of
+finitely many $h_y$ whose sets cover $K$. Then $\phi_x\in\overline{\mathcal
+A}$, $\phi_x<g+\eps$ on $K$ and $\phi_x(x)=g(x)$. The open sets
+$\{\phi_x>g-\eps\}$ contain $x$ and cover $K$; let $\psi$ be the maximum of
+finitely many $\phi_x$ whose sets cover $K$. Then $\psi\in\overline{\mathcal
+A}$ and $g-\eps<\psi<g+\eps$. So $g\in\overline{\mathcal A}$.
+\end{proof}
+
+\begin{corollary}[Weierstrass]
+\label{function-spaces:cor:weierstrass}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item For compact $K\subset\R^n$, polynomials in $x_1,\dots,x_n$ are dense
+        in $\Cont(K)$, and so are polynomials with rational coefficients.
+        Hence $\Cont(K)$ is separable.
+  \item Trigonometric polynomials $\sum_{\abs k\le N}(a_k\cos kt+b_k\sin
+        kt)$ are dense in the space of continuous $2\pi$-periodic functions
+        with the supremum norm.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) Polynomials form an algebra with the constants, and the coordinates
+separate points. A polynomial is approximated uniformly on the bounded set
+$K$ by rounding its coefficients to rationals, and there are countably many
+rational polynomials. (ii) Continuous $2\pi$-periodic functions are the
+continuous functions on the circle $S^1$ (\cref{ch:quotients}); trigonometric
+polynomials form an algebra (by the product formulas for sine and cosine),
+contain the constants, and $\cos t$, $\sin t$ separate the points of the
+circle.
+\end{proof}
+
+\begin{pitfall}[Real scalars]
+For complex-valued functions the theorem needs one more hypothesis: the
+algebra must be closed under complex conjugation. The polynomials in $z$ are
+not dense in $\Cont(\cl{\mathbb D},\C)$ for the closed unit disc
+$\cl{\mathbb D}$: their uniform limits are holomorphic inside, and $\bar z$ is
+not.
+\end{pitfall}
+
+% =====================================================================
+\section{Universal approximation}
+\label{function-spaces:sec:universal}
+% =====================================================================
+
+A \emph{network with one hidden layer} and activation $\sigma\colon\R\to\R$
+computes
+\[
+  x\mapsto\sum_{j=1}^Nc_j\,\sigma(w_j\cdot x+b_j),\qquad
+  w_j\in\R^n,\ b_j,c_j\in\R.
+\]
+Let $\mathcal N_\sigma$ be the set of such functions for all $N$ and all
+parameters. It is a linear space.
+
+\begin{theorem}[Universal approximation]
+\label{function-spaces:thm:universal}
+For $\sigma=\exp$, $\sigma=\cos$ and $\sigma(t)=\max\{t,0\}$ (ReLU),
+$\mathcal N_\sigma$ is dense in $\Cont(K)$ for every compact $K\subset\R^n$.
+\end{theorem}
+
+\begin{proof}
+\emph{Exponential.} $\mathcal N_{\exp}$ is closed under products, since
+$e^{w\cdot x+b}e^{w'\cdot x+b'}=e^{(w+w')\cdot x+(b+b')}$; it contains the
+constants ($w=0$); and for $x\ne y$, $w=x-y$ gives $w\cdot x-w\cdot y=
+\norm{x-y}^2>0$, so $e^{w\cdot x}\ne e^{w\cdot y}$. Apply Stone--Weierstrass.
+
+\emph{Cosine.} $\mathcal N_{\cos}$ is closed under products by
+$\cos\alpha\cos\beta=\frac12(\cos(\alpha+\beta)+\cos(\alpha-\beta))$, contains
+the constants ($w=0$, $b=0$), and separates points: for $x\ne y$, let
+$w=\frac\pi2\frac{x-y}{\norm{x-y}^2}$ and $b=-w\cdot y$; then $\cos(w\cdot
+x+b)=\cos\frac\pi2=0$ and $\cos(w\cdot y+b)=1$.
+
+\emph{ReLU.} Let $g\in\Cont(K)$ and $\eps>0$. Take $h=\sum_jc_j\cos(w_j\cdot x
++b_j)$ with $\norm{g-h}_\infty<\eps$. Each $t_j=w_j\cdot x+b_j$ ranges over a
+compact interval $[\alpha_j,\beta_j]$ as $x$ ranges over $K$. On that
+interval, $\cos$ is uniformly continuous, so the piecewise linear function
+$p_j$ that interpolates it at sufficiently many equally spaced points is
+within $\eps/(\sum_k\abs{c_k}+1)$ of it. A continuous piecewise linear function
+on $[\alpha_j,\beta_j]$ with breakpoints $\tau_1<\dots<\tau_r$ is
+\[
+  p_j(t)=p_j(\alpha_j)+s_0\max\{t-\alpha_j,0\}
+  +\sum_{i=1}^r(s_i-s_{i-1})\max\{t-\tau_i,0\},
+\]
+where $s_i$ is its slope after $\tau_i$: a sum of ReLU units, plus a
+constant $c$, which is itself the unit $c\max\{0\cdot t+1,0\}$.
+Substituting $t=w_j\cdot x+b_j$ gives a member $q=\sum_jc_jp_j(w_j\cdot
+x+b_j)$ of $\mathcal N_{\mathrm{ReLU}}$, and
+\[
+  \norm{g-q}_\infty\le\norm{g-h}_\infty+\sum_j\abs{c_j}\,
+  \frac\eps{\sum_k\abs{c_k}+1}<2\eps.
+\]
+\end{proof}
+
+The same reduction to one variable shows that any continuous activation that
+can approximate $\cos$ on intervals, through sums of its shifts and dilations,
+gives a universal class. The general theorem (Leshno, Lin, Pinkus and
+Schocken) says that a continuous activation gives a dense class if and only
+if it is not a polynomial; for polynomials of degree $d$, $\mathcal N_\sigma$
+consists of polynomials of degree at most $d$, a finite-dimensional space.
+
+\begin{mlthread}[What universal approximation does not say]
+Density of $\mathcal N_\sigma$ is an existence statement on a compact set.
+It gives no bound on the number $N$ of units (in the worst case over
+Lipschitz targets in $d$ variables, the number needed grows exponentially
+with $d$), says nothing
+about whether gradient descent finds the parameters, and nothing about
+behaviour outside $K$ or about generalization from finitely many samples.
+The compactness results of the first half of the chapter enter on that side:
+classes of uniformly Lipschitz functions on a compact domain are compact
+(\cref{function-spaces:cor:lipschitz}), hence totally bounded, and their
+covering numbers (\cref{boundedness:sec:totally-bounded}) control how many
+samples are needed to learn them.
+\end{mlthread}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-\'O Searc\'oid & 7.4, 7.7, 8.9, 10.8, 12.8--12.9 \\
-L\'opez & --- \\
-McCluskey \& McMaster & ---
-\end{tabular}
+\textbf{Ó Searcóid.} Spaces of bounded functions (7.4), uniform and
+pointwise convergence (7.7), spaces of continuous functions (8.9) and their
+completeness (10.8); his Theorem~12.8.1 and Corollary~12.8.2 are the
+Arzelà--Ascoli theorem, phrased through the map $x\mapsto\hat x$ whose
+continuity is equicontinuity, with values in a space with the nearest-point
+property; Section~12.9 defines length (12.9.1), gives the examples of
+infinite length and of non-existence (12.9.2--12.9.4), the arc-length
+parametrization (12.9.5--12.9.7) and the shortest path theorem (12.9.8), and
+his Q\,12.15 is the length bound for Lipschitz paths. He does not treat
+Stone--Weierstrass.
+
+\textbf{López} and \textbf{McCluskey \& McMaster} do not treat function
+spaces.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item For compact $K$, $\Cont(K)$ with the supremum norm is a Banach space.
+  \item Arzelà--Ascoli: a set of continuous maps on a compact metric space is
+        relatively compact iff it is equicontinuous and pointwise relatively
+        compact.
+  \item In a proper metric space, two points joined by a path of finite
+        length are joined by a shortest path.
+  \item Stone--Weierstrass: a point-separating subalgebra with constants is
+        dense in $\Cont(K)$; so polynomials are dense, and $\Cont[0,1]$ is
+        separable.
+  \item One-hidden-layer networks with exponential, cosine or ReLU
+        activation are dense in $\Cont(K)$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Equicontinuity fails]
+\label{function-spaces:exr:not-equi}
+Show that $\{\sin(nx):n\in\N\}$ is bounded and closed in $\Cont[0,\pi]$ but
+not compact, and that it has no uniformly convergent subsequence.
+\end{exercise}
+
+\begin{exercise}[Integral operators]
+\label{function-spaces:exr:integral}
+Let $k\colon[0,1]^2\to\R$ be continuous and
+\[
+  (Tf)(x)=\int_0^1k(x,y)f(y)\,dy.
+\]
+Show that $T$ maps the closed unit ball of $\Cont[0,1]$ to a relatively
+compact set.
+\end{exercise}
+
+\begin{exercise}[Pointwise and uniform]
+\label{function-spaces:exr:pointwise-uniform}
+Let $K$ be compact and $(f_n)$ an equicontinuous sequence in $\Cont(K)$ that
+converges pointwise to $f$. Show that the convergence is uniform.
+\end{exercise}
+
+\begin{exercise}[Length of $\Cont^1$ paths]
+\label{function-spaces:exr:c1-length}
+Let $\gamma\colon[a,b]\to\R^n$ be continuously differentiable. Show that
+$\ell(\gamma)=\int_a^b\norm{\gamma'(t)}\,dt$ (Euclidean norm).
+\hint{for $\le$, write $\gamma(t_i)-\gamma(t_{i-1})$ as an integral; for
+$\ge$, use the uniform continuity of $\gamma'$.}
+\end{exercise}
+
+\begin{exercise}[Even polynomials]
+\label{function-spaces:exr:even}
+Show that every continuous even function on $[-1,1]$ is a uniform limit of
+polynomials in $x^2$, and that the polynomials in $x^2$ are not dense in
+$\Cont[-1,1]$.
+\end{exercise}
+
+\begin{exercise}[Separability of $\Cont(K)$]
+\label{function-spaces:exr:separable}
+Let $K$ be a compact metric space. Show that $\Cont(K)$ is separable.
+\hint{for a countable dense $\{d_k\}$, the functions $x\mapsto d(x,d_k)$
+separate points.}
+\end{exercise}
+
+\begin{exercise}[Sums of separable functions]
+\label{function-spaces:exr:product}
+Let $K$, $L$ be compact Hausdorff spaces. Show that the functions
+$(x,y)\mapsto\sum_{j=1}^Nf_j(x)g_j(y)$, with $f_j\in\Cont(K)$ and
+$g_j\in\Cont(L)$, are dense in $\Cont(K\times L)$.
+\end{exercise}
