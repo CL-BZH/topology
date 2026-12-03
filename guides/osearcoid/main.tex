@@ -1,0 +1,83 @@
+% =====================================================================
+%  Reading guide to O Searcoid, Metric Spaces
+%  Chapter and section numbers of the book "Topology" are read from
+%  ../../book/main.aux: build the book first.
+%  Build:  make      (or: latexmk -pdf main.tex)
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage{xr-hyper}
+\input{../../tex/packages}
+\input{../../tex/style}
+\externaldocument[book-]{../../book/main}
+
+% A reference to the book "Topology": \bookref{label} prints the number of
+% the chapter, section or result; \bookch{label} prints "Chapter n".
+\newcommand{\bookref}[1]{\ref*{book-#1}}
+\newcommand{\bookch}[1]{Chapter~\ref*{book-#1}}
+
+% An exercise of O Searcoid solved in full, restated in our words:
+%   \begin{osexercise}{1.6}{Minimum of two metrics} ... \end{osexercise}
+%   \solutionhead ...
+\newtcolorbox{osexercise}[2]{bookbox=bookdef,
+  title={Q\,#1\ifstrempty{#2}{}{\ (#2)}}}
+\newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
+
+% An exercise that Ó Searcóid solves himself (marked with a dagger in his
+% book), or that the book "Topology" solves: statement in our words and a
+% pointer.   \ospointer{1.12}{statement in our words}{pointer}
+\newcommand{\ospointer}[3]{\par\medskip\noindent
+  \textbf{Q\,#1.}\ #2\par\nopagebreak\smallskip
+  \noindent\hspace*{1.5em}\textit{Where to find it.}\ #3\par}
+
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+
+\title{\Huge\bfseries Reading Guide\\[0.4em]
+  \Large Ó Searcóid, \emph{Metric Spaces}\\[0.3em]
+  \large Springer Undergraduate Mathematics Series, Springer, 2007\\[1.2em]
+  \normalsize a companion to the book \emph{Topology}}
+\author{Christophe Louargant}
+\date{\today}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{How to use this guide}
+\addcontentsline{toc}{chapter}{How to use this guide}
+
+This guide follows the thirteen chapters of Ó Searcóid's \emph{Metric
+Spaces}, keeping his chapter numbers. It does not explain the theory again:
+that is the job of the book \emph{Topology}, referred to below as \emph{the
+book}. For each chapter of Ó Searcóid it has four parts.
+\begin{itemize}
+  \item \textbf{Where it is in the book}: a table matching each section to
+        the chapters and results of the book, so that one can switch from
+        one text to the other.
+  \item \textbf{What Ó Searcóid does differently}: a different definition,
+        proof strategy, notation or order of results.
+  \item \textbf{Points to watch}: places where the reader should slow
+        down, conventions that differ from the book, and the occasional
+        misprint.
+  \item \textbf{Exercises}: Ó Searcóid marks with a dagger the exercises
+        whose solutions he gives at the end of his book. Every exercise
+        \emph{without} a dagger is solved here in full. For an exercise
+        with a dagger, and for one that the book proves as a result, the
+        guide gives the statement and says where to find the solution.
+        Each exercise is restated in our own words and referred to by its
+        number in Ó Searcóid: Q\,1.6 is his Exercise~6 of Chapter~1.
+        Results of Ó Searcóid are cited by his numbers (1.1.2, 1.6.4,
+        \dots); results of the book by ``the book''.
+\end{itemize}
+
+\paragraph{Notation.} Ó Searcóid writes $\R^+$ for the positive real
+numbers and $\R^\oplus$ for the non-negative ones, and $\N_n$ for
+$\{1,\dots,n\}$. His product metrics $\mu_1,\mu_2,\mu_\infty$ are those of
+the book. He writes $\delta_z$ for the \emph{point function}
+$x\mapsto d(z,x)$; in the book, $\delta$ is the discrete metric.
+
+\tableofcontents
+
+\mainmatter
+\include{chapters/ch01}
+
+\end{document}

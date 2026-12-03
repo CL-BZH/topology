@@ -1,0 +1,287 @@
+% Reading guide to O Searcoid, Chapter 1: Metrics
+\setcounter{chapter}{0}
+\chapter{Metrics}
+\label{os1}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ó Searcóid & Topic & The book \\
+\midrule
+1.1 & definition, examples &
+  Definition~\bookref{metric-spaces:def:metric},
+  Sections~\bookref{metric-spaces:sec:axioms}--\bookref{metric-spaces:sec:examples} \\
+1.1.2 & rearranged triangle inequality &
+  Proposition~\bookref{metric-spaces:prop:triangle-consequences} \\
+1.2 & point and pointlike functions & \bookch{ch:completeness} \\
+1.3 & subspaces, superspaces &
+  Definition~\bookref{metric-spaces:def:subspace} \\
+1.4 & isometries &
+  Definition~\bookref{metric-spaces:def:isometry},
+  Proposition~\bookref{metric-spaces:prop:isometries} \\
+1.5 & extending a metric space & \bookch{ch:completeness} \\
+1.6 & metrics on products &
+  Theorem~\bookref{metric-spaces:thm:product},
+  Proposition~\bookref{metric-spaces:prop:conserving} \\
+1.7 & norms &
+  Section~\bookref{metric-spaces:sec:norms} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Ó Searcóid does differently}
+% =====================================================================
+
+\paragraph{The Euclidean metric comes late.} Ó Searcóid states in 1.1.10
+that the Euclidean distance on $\R^n$ is a metric, leaves its triangle
+inequality to Q\,1.4 (by induction on $n$), and proves the general
+Minkowski inequality only in 12.11.3. The book proves Young's, Hölder's
+and Minkowski's inequalities at once
+(Lemma~\bookref{metric-spaces:lem:young},
+Theorems~\bookref{metric-spaces:thm:holder}
+and~\bookref{metric-spaces:thm:minkowski}), because Chapter~1 needs the
+$p$-norms for the product metrics.
+
+\paragraph{Point functions and pointlike functions.} Section~1.2 is
+particular to Ó Searcóid. To each point $z$ he attaches the function
+$\delta_z\colon x\mapsto d(z,x)$, and he calls \emph{pointlike} every
+function $u\colon X\to\R^\oplus$ with
+$u(a)-u(b)\le d(a,b)\le u(a)+u(b)$ for all $a,b$: these are the functions
+that behave like distances to a point, except that the point may be
+missing. In Section~1.5 he puts the supremum metric on the set $\tilde X$
+of pointlike functions and shows that $z\mapsto\delta_z$ is an isometry of
+$X$ into $\tilde X$. The missing points are the \emph{virtual points} of
+his Section~10.1, and this is how he completes a metric space. The book
+postpones the whole construction to \bookch{ch:completeness}, where it is
+needed.
+
+\paragraph{Conserving metrics.} Definition~1.6.2 calls a metric on a
+product \emph{conserving} if it lies between $\mu_\infty$ and $\mu_1$. The
+book keeps the definition
+(Definition~\bookref{metric-spaces:def:conserving}) and Theorem~1.6.4
+(Proposition~\bookref{metric-spaces:prop:conserving}), and also defines
+$\mu_p$ for every $p\in[1,\infty]$, where Ó Searcóid has only $p=1,2,\infty$.
+
+\paragraph{More examples in the book.} The Hamming and edit distances,
+metrics composed with subadditive functions, inner products and
+pseudometrics are not in Ó Searcóid's Chapter~1.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Example 1.1.9: distances along a sphere]
+The great-circle distance on a sphere is a metric, but Ó Searcóid does not
+prove its triangle inequality, which is not obvious (it is the triangle
+inequality for angles between unit vectors). Read the example as an
+illustration, not as a result to rely on.
+\end{pitfall}
+
+\begin{pitfall}[Example 1.1.15: a case that the argument leaves implicit]
+The function $d$ of 1.1.15 equals the Euclidean distance $e$, except that
+$1$ is added to the distance between the origin and any other point. The
+triangle inequality $d(a,b)\le d(a,c)+d(c,b)$ is checked in the text when
+$a$ or $b$ is the origin. When neither is, the argument is
+$d(a,b)=e(a,b)\le e(a,c)+e(c,b)\le d(a,c)+d(c,b)$, which uses that
+$d\ge e$ everywhere.
+\end{pitfall}
+
+\begin{pitfall}[Theorem 1.5.1: why the supremum is finite]
+The metric on $\tilde X$ is $s(u,v)=\sup_{x\in X}\abs{u(x)-v(x)}$, and this
+supremum must be finite. Fix a point $a\in X$. For pointlike $u,v$ and every
+$x\in X$, the two defining inequalities give $u(x)\le u(a)+d(a,x)$ and
+$v(x)\ge d(a,x)-v(a)$, so $u(x)-v(x)\le u(a)+v(a)$; exchanging $u$ and $v$,
+$\abs{u(x)-v(x)}\le u(a)+v(a)$ for all $x$. (In the book, this is the role of
+Lemma~\bookref{metric-spaces:lem:sup-finite} for the supremum metric.)
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{osexercise}{1.1}{Another set of axioms}
+Let $d\colon X\times X\to\R$. Show that $d$ is a metric if and only if,
+for all $a,b,z\in X$, $d(a,b)=0$ exactly when $a=b$, and
+$d(a,b)\le d(z,a)+d(z,b)$.
+\end{osexercise}
+\solutionhead
+If $d$ is a metric, the first condition is part of positivity, and the
+second is the triangle inequality $d(a,b)\le d(a,z)+d(z,b)$ in which
+$d(a,z)$ is replaced by $d(z,a)$ (symmetry).
+
+Conversely, suppose both conditions hold.
+\emph{Symmetry:} the second condition with $z=b$ gives
+$d(a,b)\le d(b,a)+d(b,b)=d(b,a)$, since $d(b,b)=0$ by the first condition;
+exchanging $a$ and $b$ gives $d(b,a)\le d(a,b)$.
+\emph{Non-negativity:} the second condition with $b=a$ gives
+$0=d(a,a)\le 2\,d(z,a)$ for all $z,a$.
+\emph{Triangle inequality:} for $a,b,c$, the second condition with $z=c$
+and symmetry give $d(a,b)\le d(c,a)+d(c,b)=d(a,c)+d(c,b)$.
+Together with the first condition, this is
+Definition~\bookref{metric-spaces:def:metric}.
+
+\ospointer{1.2}{For a metric $d$, show that
+$\abs{d(x,y)-d(z,w)}\le d(x,z)+d(y,w)$.}{This is the quadrilateral
+inequality, Proposition~\bookref{metric-spaces:prop:triangle-consequences}~(ii).}
+
+\ospointer{1.3}{Show that the discrete metric is a metric.}{Example~\bookref{metric-spaces:ex:discrete}.}
+
+\ospointer{1.4 ($\dagger$)}{Prove by induction on $n$ that the Euclidean
+distance on $\R^n$ satisfies the triangle inequality.}{Solved by Ó Searcóid.
+For a proof that does not use induction, see
+Theorem~\bookref{metric-spaces:thm:minkowski} with $p=2$.}
+
+\ospointer{1.5}{Show that $\mu_1$ and $\mu_\infty$ are metrics on $\R^n$.}{Section~\bookref{metric-spaces:sec:norms}, the paragraph before
+Lemma~\bookref{metric-spaces:lem:young}, and
+Corollary~\bookref{metric-spaces:cor:p-metrics}.}
+
+\begin{osexercise}{1.6}{Minimum of two metrics}
+For metrics $d$ and $e$ on $X$, show that $\min\{d,e\}$ need not be a
+metric, and give a condition under which it is one.
+\end{osexercise}
+\solutionhead
+A counterexample is in Exercise~\bookref{metric-spaces:exr:sum-max} of the
+book. Here is a smaller one, on the three-point set $X=\{a,b,c\}$. Let
+$d(a,b)=1$, $d(b,c)=2$, $d(a,c)=\frac52$ and $e(a,b)=2$, $e(b,c)=1$,
+$e(a,c)=\frac52$ (and the values forced by symmetry and
+$d(x,x)=e(x,x)=0$). Both are metrics: on three points, the triangle
+inequalities hold as soon as the largest of the three distances is at most
+the sum of the other two, and here $\frac52\le1+2$. Their minimum $m$ has
+$m(a,b)=1$, $m(b,c)=1$ and $m(a,c)=\frac52>2=m(a,b)+m(b,c)$.
+
+\emph{A sufficient condition.} If $d\le e$ at every pair of points, then
+$\min\{d,e\}=d$ is a metric; likewise if $e\le d$ everywhere. More
+generally, $\min\{d,e\}$ always satisfies positivity and symmetry, so it is
+a metric exactly when it satisfies the triangle inequality.
+
+\ospointer{1.7 ($\dagger$)}{Devise a metric on words that puts words of
+similar spelling close together.}{Solved by Ó Searcóid. The edit distance
+of Example~\bookref{metric-spaces:ex:edit} is the standard answer: for
+\emph{complement} and \emph{compliment} it is $1$ (one substitution).}
+
+\begin{osexercise}{1.8}{Symmetric difference}
+For finite subsets $A,B$ of a set $S$, let $d(A,B)$ be the number of
+elements of $A\mathbin\triangle B=(A\setminus B)\cup(B\setminus A)$. Is
+$d$ a metric?
+\end{osexercise}
+\solutionhead
+Yes. $d(A,B)\ge0$, and $d(A,B)=0$ means $A\setminus B=B\setminus A=
+\varnothing$, that is, $A\subset B$ and $B\subset A$, so $A=B$. Symmetry is
+clear. For the triangle inequality, we show
+$A\mathbin\triangle C\subset(A\mathbin\triangle B)\cup(B\mathbin\triangle C)$.
+Let $x\in A\setminus C$. If $x\in B$, then $x\in B\setminus C$; otherwise
+$x\in A\setminus B$. The case $x\in C\setminus A$ is symmetric. Counting
+elements, $d(A,C)\le d(A,B)+d(B,C)$. (If $S=\{1,\dots,n\}$ and each set is
+coded by the word of length $n$ whose $i$-th letter is $1$ if $i$ is in the
+set and $0$ otherwise, $d$ becomes the Hamming distance of
+Example~\bookref{metric-spaces:ex:hamming}.)
+
+\begin{osexercise}{1.9}{Ultrametrics}
+Find an ultrametric, $d(a,c)\le\max\{d(a,b),d(b,c)\}$, among the examples
+of the chapter.
+\end{osexercise}
+\solutionhead
+Two examples are ultrametrics. The $p$-adic metric of 1.1.16 is one; this
+is Exercise~\bookref{metric-spaces:exr:ultrametric}~(b) of the book. The
+discrete metric is another: if $a\ne c$, then $b$ differs from $a$ or from
+$c$, so $\max\{d(a,b),d(b,c)\}=1=d(a,c)$; if $a=c$, the left-hand side is
+$0$. The Euclidean metric is not one: $\abs{0-2}=2>\max\{1,1\}$.
+
+\begin{osexercise}{1.10}{Coefficients of polynomials}
+For real polynomial functions $p=\sum_i\alpha_ix^i$ and
+$q=\sum_i\beta_ix^i$, let $d(p,q)=\sup_{i\ge0}\abs{\alpha_i-\beta_i}$.
+Explain why the supremum is a real number and show that $d$ is a metric.
+\end{osexercise}
+\solutionhead
+A polynomial function determines its coefficients: if
+$\sum_i\gamma_ix^i=0$ for every real $x$, with finitely many non-zero
+$\gamma_i$, then all $\gamma_i$ are $0$, because a non-zero polynomial of
+degree $m$ has at most $m$ roots. So $d$ is well defined. Only finitely
+many of the numbers $\abs{\alpha_i-\beta_i}$ are non-zero, so the supremum
+is the largest of finitely many real numbers (or $0$).
+
+Let $\Phi$ map $p$ to its sequence of coefficients $(\alpha_0,\alpha_1,
+\dots)$, a bounded function on $S=\{0,1,2,\dots\}$. By the remark above,
+$\Phi$ is injective, and $d(p,q)=d_\infty(\Phi(p),\Phi(q))$ for the
+supremum metric of Definition~\bookref{metric-spaces:def:sup-metric}. By
+Proposition~\bookref{metric-spaces:prop:pullback}, $d$ is a metric.
+
+\ospointer{1.11}{Show that $d/(1+d)$ is a metric.}{Example~\bookref{metric-spaces:ex:bounded-metrics}~(b).}
+
+\ospointer{1.12 ($\dagger$)}{Show that a metric pulled back by an
+injective map is a metric.}{Proposition~\bookref{metric-spaces:prop:pullback}.}
+
+\ospointer{1.13}{Show that $\int_0^1\abs{f-g}$ is a metric on the
+continuous functions, and ask whether the formula works for all functions
+whose integral is defined.}{Proposition~\bookref{metric-spaces:prop:integral-metric}
+for the first part. For the second, the pitfall that follows it in the
+book: on Riemann integrable functions the formula gives a pseudometric,
+not a metric.}
+
+\ospointer{1.14 ($\dagger$)}{Show that the inverse metric on
+$\N\cup\{\infty\}$ is a metric.}{Exercise~\bookref{metric-spaces:exr:inverse}
+of the book.}
+
+\ospointer{1.15 ($\dagger$)}{Decide whether a function on $\R\times\R$
+defined piecewise from $\abs{b-a}$ and $b^2$, $a^2$ is a metric.}{Solved by
+Ó Searcóid: it is the metric pulled back by the injective map equal to $x$
+for $x<0$ and to $x^2$ for $x\ge0$
+(Proposition~\bookref{metric-spaces:prop:pullback}).}
+
+\ospointer{1.16 ($\dagger$)}{For a metric $d$ and any real function $f$,
+show that $d(a,b)+\abs{f(a)-f(b)}$ is a metric.}{Solved by Ó Searcóid. It
+is the sum of a metric and a pseudometric; the argument for sums in
+Exercise~\bookref{metric-spaces:exr:sum-max} of the book applies.}
+
+\ospointer{1.17 ($\dagger$)}{For $z\in X$ and $k>0$, show that
+$x\mapsto d(z,x)+k$ is pointlike.}{Solved by Ó Searcóid.}
+
+\begin{osexercise}{1.18}{A pointlike function without a minimum}
+Find a pointlike function that does not attain its smallest value, and
+deduce that it is not of the form of Q\,1.17.
+\end{osexercise}
+\solutionhead
+Let $X=(0,1]$ with the Euclidean metric and $u(x)=x$: the distance to the
+missing point $0$. For $a,b\in X$, $u(a)-u(b)=a-b\le\abs{a-b}$, and
+$\abs{a-b}\le a+b=u(a)+u(b)$ because $a,b>0$. So $u$ is pointlike. Its
+values fill $(0,1]$, whose infimum $0$ is not attained. A function
+$x\mapsto d(z,x)+k$ attains its smallest value $k$ at $x=z$, so $u$ is not
+of that form.
+
+\ospointer{1.19 ($\dagger$)}{Check that the extension of a metric in
+1.3.3 is a metric.}{Solved by Ó Searcóid.}
+
+\ospointer{1.20 ($\dagger$)}{Show that the metric of 1.1.15 is not
+conserving.}{Solved by Ó Searcóid: at $a=(1,0)$ and the origin, $d=2$ but
+$\mu_1=1$.}
+
+\ospointer{1.21}{Show that every isometry is injective.}{Proposition~\bookref{metric-spaces:prop:isometries}~(i).}
+
+\ospointer{1.22 ($\dagger$)}{Must a bijection between normed spaces that
+preserves the norm be an isometry?}{Solved by Ó Searcóid; see also the
+pitfall after Example~\bookref{metric-spaces:ex:isometries} in the book.
+A bijective example: on $\R$, the map that exchanges $1$ and $-1$ and fixes
+every other point preserves $\abs\cdot$, but moves $1$ to distance
+$\abs{-1-2}=3$ from the image $2$ of $2$, instead of $1$.}
+
+\begin{osexercise}{1.23}{Being isometric is an equivalence}
+Writing $X\simeq Y$ when there is an isometry of $X$ onto $Y$, show that
+$\simeq$ is reflexive, symmetric and transitive.
+\end{osexercise}
+\solutionhead
+Reflexive: the identity of $X$ is a bijective isometry. Symmetric: if
+$\varphi\colon X\to Y$ is a bijective isometry, then $\varphi^{-1}$ is a
+bijective isometry of $Y$ onto $X$
+(Proposition~\bookref{metric-spaces:prop:isometries}~(iii)). Transitive: if
+$\varphi\colon X\to Y$ and $\psi\colon Y\to Z$ are bijective isometries,
+$\psi\circ\varphi$ is bijective and an isometry
+(Proposition~\bookref{metric-spaces:prop:isometries}~(ii)).
+
+\ospointer{1.24 ($\dagger$)}{Verify the triangle inequality for
+$\norm\cdot_1$ and $\norm\cdot_\infty$ on $\R^n$.}{Solved by Ó Searcóid,
+and in Section~\bookref{metric-spaces:sec:norms} of the book.}

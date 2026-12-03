@@ -22,19 +22,26 @@ jobs:
           root_file: main.tex
           working_directory: book
 
-      # The solutions read their numbers from book/main.aux, so they are
-      # compiled after the book.
+      # The solutions and the guides read their numbers from book/main.aux,
+      # so they are compiled after the book.
       - name: Compile the solutions
         uses: xu-cheng/latex-action@v3
         with:
           root_file: solutions.tex
           working_directory: book
 
+      - name: Compile the guide to O Searcoid
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: guides/osearcoid
+
       - name: Rename PDFs
         run: |
           mkdir -p out
           cp book/main.pdf out/Topology.pdf
           cp book/solutions.pdf out/Topology_Solutions.pdf
+          cp guides/osearcoid/main.pdf out/Guide_OSearcoid.pdf
 
       - name: Upload PDFs as build artifact
         uses: actions/upload-artifact@v4
