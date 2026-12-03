@@ -1,21 +1,292 @@
-% Chapter 18: Quotient Spaces -- not written yet
+% Chapter 18: Quotient Spaces
 \chapter{Quotient Spaces}
 \label{ch:quotients}
 \chaptersubtitle{Gluing points together}
 
-\begin{chapterplan}
-\begin{itemize}
-  \item the quotient topology; final topologies
-  \item identifications: circle, torus, M\"obius band, projective plane
-  \item constructing homeomorphisms from quotients
-  \item maps between quotient spaces
-\end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+Many spaces are best described by gluing. A circle is an interval whose two
+ends are glued; a torus is a square whose opposite sides are glued; the
+Möbius band is a square whose two vertical sides are glued after a
+half-turn; the projective plane is a sphere whose antipodal points are glued.
+The \emph{quotient topology} is the topology that makes such gluings
+precise: it is the finest topology on the set of glued points for which the
+gluing map is continuous. Quotients are where metric spaces become
+inadequate: a quotient of a metric space need not even be Hausdorff, and
+there is no simple formula for a metric on a quotient in general. They are
+also how symmetries are factored out: a function invariant under a group of
+symmetries is a function on the quotient by that group, which is the idea
+behind permutation-invariant and rotation-invariant neural networks.
 
+You will learn:
+\begin{itemize}
+  \item quotient maps and the quotient topology, and their universal
+        property;
+  \item quotients by equivalence relations, collapsing a subset;
+  \item how to prove that a quotient is homeomorphic to a known space;
+  \item the circle, torus, cylinder, Möbius band and projective spaces as
+        quotients;
+  \item what can go wrong: non-Hausdorff quotients.
+\end{itemize}
+\prerequisites{\cref{ch:continuous-maps}; \cref{ch:metric-compactness} for the
+compactness argument.}
+\end{chapterintro}
+
+% =====================================================================
+\section{The quotient topology}
+\label{quotients:sec:quotient}
+% =====================================================================
+
+\begin{definition}[Quotient topology, quotient map]
+\label{quotients:def:quotient}
+Let $X$ be a space and $q\colon X\to Y$ a surjection onto a set $Y$. The
+\emph{quotient topology} on $Y$ consists of the sets $V\subset Y$ with
+$q^{-1}(V)$ open in $X$. A surjection $q\colon X\to Y$ between spaces is a
+\emph{quotient map} if the topology of $Y$ is the quotient topology: $V$ is
+open in $Y$ iff $q^{-1}(V)$ is open in $X$.
+\end{definition}
+
+The quotient topology is a topology, since preimages commute with unions and
+intersections, and it is the finest topology on $Y$ making $q$ continuous.
+Equivalently, $F$ is closed in $Y$ iff $q^{-1}(F)$ is closed in $X$.
+
+\begin{theorem}[Universal property]
+\label{quotients:thm:universal}
+Let $q\colon X\to Y$ be a quotient map. A map $g\colon Y\to Z$ is continuous
+if and only if $g\circ q$ is continuous.
+\end{theorem}
+
+\begin{proof}
+$(g\circ q)^{-1}(W)=q^{-1}(g^{-1}(W))$, which is open iff $g^{-1}(W)$ is
+open.
+\end{proof}
+
+\begin{proposition}[Recognizing quotient maps]
+\label{quotients:prop:recognize}
+A continuous surjection that is open, or closed, is a quotient map.
+Compositions of quotient maps are quotient maps.
+\end{proposition}
+
+\begin{proof}
+If $q$ is open and $q^{-1}(V)$ is open, then $V=q(q^{-1}(V))$ (surjectivity)
+is open. The closed case is the same with closed sets. If $q_1,q_2$ are
+quotient maps, $(q_2\circ q_1)^{-1}(V)$ is open iff $q_2^{-1}(V)$ is open iff
+$V$ is open.
+\end{proof}
+
+\begin{proposition}[Compact domains]
+\label{quotients:prop:compact}
+A continuous surjection from a compact metric space onto a metric space is a
+closed map, hence a quotient map.
+\end{proposition}
+
+\begin{proof}
+A closed subset $F$ of the compact space $X$ is compact, so $q(F)$ is compact
+(\cref{metric-compactness:thm:image}), hence closed in the metric space $Y$.
+\end{proof}
+
+\Cref{ch:compactness} extends this to compact spaces and Hausdorff targets.
+
+An equivalence relation $\sim$ on $X$ defines the set $X/{\sim}$ of
+equivalence classes and the surjection $q(x)=[x]$; with the quotient topology,
+$X/{\sim}$ is the \emph{quotient space}. A subset of $X$ is \emph{saturated} if
+it is a union of classes, that is, of the form $q^{-1}(B)$; so the open sets of
+$X/{\sim}$ correspond to the saturated open sets of $X$. Conversely, every
+surjection $f\colon X\to Y$ defines the relation $x\sim_fx'$ iff
+$f(x)=f(x')$, whose classes are the fibres of $f$. For $A\subset X$, the
+space $X/A$ is obtained by collapsing $A$ to a point: the classes are $A$ and
+the singletons outside $A$.
+
+% =====================================================================
+\section{Homeomorphisms from quotients}
+\label{quotients:sec:homeomorphisms}
+% =====================================================================
+
+\begin{theorem}[Induced maps]
+\label{quotients:thm:induced}
+Let $f\colon X\to Y$ be a continuous surjection, and let $\sim_f$ identify
+points with the same image. Then $\bar f([x])=f(x)$ defines a continuous
+bijection $\bar f\colon X/{\sim_f}\to Y$, which is a homeomorphism if and only
+if $f$ is a quotient map. In particular, if $X$ is a compact metric space and
+$Y$ a metric space, $X/{\sim_f}\cong Y$.
+\end{theorem}
+
+\begin{proof}
+$\bar f$ is well defined and bijective by the definition of $\sim_f$, and
+continuous because $\bar f\circ q=f$ (\cref{quotients:thm:universal}). For
+$V\subset Y$, $q^{-1}(\bar f^{-1}(V))=f^{-1}(V)$. So $\bar f^{-1}(V)$ is open
+in the quotient iff $f^{-1}(V)$ is open in $X$. Hence $\bar f$ is open
+(equivalently $\bar f^{-1}$ is continuous) iff every $V$ with $f^{-1}(V)$ open
+is open, that is, iff $f$ is a quotient map. The last statement follows from
+\cref{quotients:prop:compact}.
+\end{proof}
+
+\begin{keyidea}
+To identify a gluing, find a continuous surjection from the original space
+onto a known space that identifies exactly the glued points. If the
+original space is compact and the target metric (or Hausdorff), the gluing
+\emph{is} the known space.
+\end{keyidea}
+
+\begin{example}[Classical identifications]
+\label{quotients:ex:identifications}
+Each map below is a continuous surjection from a compact subset of a
+Euclidean space onto a subset of a Euclidean space, identifying exactly the
+indicated points; by \cref{quotients:thm:induced} the quotient is homeomorphic
+to the image.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Circle.} $[0,1]$ with $0\sim1$: $t\mapsto(\cos2\pi t,\sin2\pi
+        t)$ onto $S^1$.
+  \item \emph{Cylinder.} $[0,1]^2$ with $(0,y)\sim(1,y)$:
+        $(x,y)\mapsto(\cos2\pi x,\sin2\pi x,y)$ onto $S^1\times[0,1]$.
+  \item \emph{Torus.} $[0,1]^2$ with $(0,y)\sim(1,y)$ and $(x,0)\sim(x,1)$:
+        $(x,y)\mapsto\bigl((2+\cos2\pi y)\cos2\pi x,(2+\cos2\pi
+        y)\sin2\pi x,\sin2\pi y\bigr)$, onto a torus of revolution in $\R^3$;
+        also $(x,y)\mapsto(e^{2\pi ix},e^{2\pi iy})$ onto $S^1\times S^1$.
+  \item \emph{Möbius band.} $[0,1]^2$ with $(0,y)\sim(1,1-y)$: the map
+        \[
+          (x,y)\mapsto\bigl((1+s\cos\pi x)\cos2\pi x,\ (1+s\cos\pi x)
+          \sin2\pi x,\ s\sin\pi x\bigr),\quad s=y-\tfrac12 ,
+        \]
+        a segment of length $1$ turning half a turn while its centre goes
+        once around the unit circle.
+  \item \emph{Sphere.} The closed disc $D^n$ with its boundary $S^{n-1}$
+        collapsed to a point is homeomorphic to $S^n$
+        (\cref{quotients:exr:collapse}).
+  \item \emph{Projective spaces.} $\R P^n=S^n/(x\sim-x)$, the space of lines
+        through $0$ in $\R^{n+1}$. The map $x\mapsto xx^\top$ from $S^n$ to
+        symmetric matrices identifies exactly $x$ and $-x$ (since $xx^\top$
+        determines $x$ up to sign), so $\R P^n$ is homeomorphic to the set of
+        rank-one orthogonal projections in $\R^{(n+1)\times(n+1)}$, a compact
+        subset of a Euclidean space; in particular it is metrizable.
+\end{enumerate}
+\end{example}
+
+\begin{example}[Quotients by groups]
+\label{quotients:ex:groups}
+If a group $G$ acts on $X$ by homeomorphisms, $x\sim gx$ defines the orbit
+space $X/G$. For instance $\R/\Z\cong S^1$ and $\R^n/\Z^n\cong(S^1)^n$, the
+$n$-torus: the map $t\mapsto e^{2\pi it}$ is continuous, surjective, open (it
+maps small open intervals onto open arcs) and identifies exactly the points
+differing by an integer, so it is a quotient map
+(\cref{quotients:prop:recognize}). Here the domain is not compact, and
+openness replaces the compactness argument.
+\end{example}
+
+\begin{mlthread}[Symmetries and invariant models]
+Data often come with symmetries that should not matter: the order of points
+in a set, the rotation of a molecule, the phase of a periodic signal. A
+prediction that ignores a group $G$ of symmetries is a function on the
+quotient $X/G$, and by \cref{quotients:thm:universal} the continuous ones are
+exactly the continuous $G$-invariant functions on $X$. Architectures are built
+accordingly: Deep Sets compute $\rho(\sum_i\phi(x_i))$, an invariant of the
+permutation group; angles are fed to networks as $(\cos\theta,\sin\theta)$,
+which is the homeomorphism $\R/2\pi\Z\cong S^1$ of
+\cref{quotients:ex:groups}, rather than as the number $\theta$, which is
+discontinuous on the circle.
+\end{mlthread}
+
+% =====================================================================
+\section{What can go wrong}
+\label{quotients:sec:pathologies}
+% =====================================================================
+
+\begin{example}[Non-Hausdorff quotients]
+\label{quotients:ex:non-hausdorff}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item $\R/\Q$: identify $x\sim y$ when $x-y\in\Q$. Every non-empty open
+        set of the quotient has a saturated open preimage, which is dense
+        (it contains a translate of an interval by all rationals), and the
+        quotient topology is indiscrete
+        (\cref{quotients:exr:rationals}).
+  \item $\R/(0,1)$, collapsing an open interval: the point $[\frac12]$ and
+        the point $[0]$ cannot be separated, since every saturated open set
+        containing $0$ meets $(0,1)$.
+  \item \emph{The line with two origins}: two copies of $\R$ glued along
+        $\R\setminus\{0\}$. Every point has a neighbourhood homeomorphic to
+        $\R$, but the two origins cannot be separated
+        (\cref{quotients:exr:two-origins}).
+\end{enumerate}
+\end{example}
+
+\begin{proposition}
+\label{quotients:prop:hausdorff}
+If $X/{\sim}$ is Hausdorff, every class is closed in $X$. If $f\colon X\to Y$
+is continuous and constant on classes, with $Y$ Hausdorff, and $\bar f$ is
+injective, then $X/{\sim}$ is Hausdorff.
+\end{proposition}
+
+\begin{proof}
+Points of a Hausdorff space are closed, and classes are their preimages. For
+the second statement, $\bar f$ is a continuous injection into a Hausdorff
+space: disjoint open sets separating $\bar f(a)$ and $\bar f(b)$ pull back to
+disjoint open sets separating $a$ and $b$.
+\end{proof}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-\'O Searc\'oid & --- \\
-L\'opez & 10 \\
-McCluskey \& McMaster & ---
-\end{tabular}
+\textbf{López.} His Chapter~10: the quotient topology (Definition~10.1.1),
+Hausdorffness of quotients (Example~10.2), final topologies and
+identifications (Section~10.2, Definition~10.2.1 and Proposition~10.2.2),
+homeomorphisms from quotients (Theorem~10.3.1 and Corollary~10.3.2, for
+compact domains and Hausdorff targets), the circle, the torus, the Möbius
+strip and other examples (10.4--10.9), and maps between quotients
+(Section~10.4, Theorem~10.4.1).
+
+\textbf{McCluskey \& McMaster} and \textbf{Ó Searcóid} do not treat quotient
+spaces.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item The quotient topology on $Y=q(X)$ makes $V$ open iff $q^{-1}(V)$
+        is; maps out of a quotient are continuous iff their compositions with
+        $q$ are.
+  \item Continuous open or closed surjections are quotient maps; so are
+        continuous surjections from compact metric spaces onto metric spaces.
+  \item A continuous surjection induces a homeomorphism from the quotient by
+        its fibres iff it is a quotient map. This identifies the circle,
+        cylinder, torus, Möbius band, spheres and projective spaces.
+  \item Quotients of nice spaces can be badly non-Hausdorff.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Collapsing the boundary of a disc]
+\label{quotients:exr:collapse}
+Show that $D^n/S^{n-1}\cong S^n$.
+\hint{map $x\in D^n$ to the point of $S^n$ at angle $\pi\norm x$ from the
+north pole, in the direction of $x$.}
+\end{exercise}
+
+\begin{exercise}[$\R$ modulo $\Q$]
+\label{quotients:exr:rationals}
+Show that the quotient topology of $\R/\Q$ is indiscrete.
+\end{exercise}
+
+\begin{exercise}[The line with two origins]
+\label{quotients:exr:two-origins}
+Let $X=\R\times\{0,1\}$ and $(x,0)\sim(x,1)$ for $x\ne0$. Show that every
+point of $X/{\sim}$ has an open neighbourhood homeomorphic to $\R$, and that
+$X/{\sim}$ is not Hausdorff.
+\end{exercise}
+
+\begin{exercise}[Saturated open subsets]
+\label{quotients:exr:saturated}
+Let $q\colon X\to Y$ be a quotient map and $U\subset X$ open and saturated.
+Show that $q|_U\colon U\to q(U)$ is a quotient map.
+\end{exercise}
+
+\begin{exercise}[The cone]
+\label{quotients:exr:cone}
+The cone on $X$ is $CX=(X\times[0,1])/(X\times\{1\})$. Show that $CS^{n-1}$
+is homeomorphic to $D^n$.
+\end{exercise}
+
+\begin{exercise}[Gluing two discs]
+\label{quotients:exr:two-discs}
+Glue two copies of the closed disc $D^2$ along their boundary circles by the
+identity. Show that the result is homeomorphic to $S^2$.
+\end{exercise}

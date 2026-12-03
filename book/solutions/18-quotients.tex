@@ -1,2 +1,63 @@
-% Solutions to the exercises of Chapter 18: Quotient Spaces
-% (none yet: the chapter is not written)
+% Solutions to the exercises of Chapter 18 (Quotient Spaces)
+\solchapter{ch:quotients}{Quotient Spaces}
+
+% ---------------------------------------------------------------------
+\solution{quotients:exr:collapse}
+Define $\phi\colon D^n\to S^n\subset\R^n\times\R$ by
+$\phi(x)=\bigl(\sin(\pi\norm x)\frac x{\norm x},\ \cos(\pi\norm x)\bigr)$ for
+$x\ne0$ and $\phi(0)=(0,1)$. It is continuous on $D^n\setminus\{0\}$, and at
+$0$ because $\norm{\sin(\pi\norm x)\frac x{\norm x}}\le\pi\norm x$ and
+$\cos(\pi\norm x)\to1$. Every point of $S^n$ is $(\sin\theta\,u,\cos\theta)$
+with $\theta\in[0,\pi]$ and $u\in S^{n-1}$, which is $\phi(\frac\theta\pi u)$:
+$\phi$ is onto. Points with $\norm x=1$ all go to $(0,-1)$; for $\norm x<1$,
+$\phi(x)$ determines $\theta=\pi\norm x\in[0,\pi)$ and, if $\theta>0$, the
+direction $u$, hence $x$. So $\phi$ identifies exactly the points of
+$S^{n-1}$. $D^n$ is a compact metric space and $S^n$ a metric space, so by
+Theorem~\ref*{book-quotients:thm:induced}, $D^n/S^{n-1}\cong S^n$.
+
+% ---------------------------------------------------------------------
+\solution{quotients:exr:rationals}
+Let $V$ be a non-empty open set of $\R/\Q$. Then $q^{-1}(V)$ is a non-empty
+open saturated subset of $\R$: it contains an interval $I$, and with each $x$
+all of $x+\Q$. So it contains $I+\Q=\R$. Hence $V$ is the whole space, and the
+only open sets are $\varnothing$ and $\R/\Q$.
+
+% ---------------------------------------------------------------------
+\solution{quotients:exr:two-origins}
+Let $q$ be the quotient map and $U_j=q(\R\times\{j\})$. Its preimage is
+$\R\times\{j\}\cup(\R\setminus\{0\})\times\{1-j\}$, which is open, so $U_j$ is
+open. The restriction of $q$ to $\R\times\{j\}$ is a continuous injection onto
+$U_j$, and it is open: for $W$ open in $\R\times\{j\}$, $q^{-1}(q(W))$ is $W$
+together with the copy of $W\setminus\{(0,j)\}$ in the other line, which is
+open. So $U_j\cong\R$, and every point lies in $U_0$ or $U_1$.
+
+Let $o_j=q(0,j)$. An open set containing $o_0$ has a preimage containing an
+interval $(-\eps,\eps)\times\{0\}$, hence (saturation) the points
+$(x,1)$ with $0<\abs x<\eps$; similarly for $o_1$ with some $\delta$. The two
+open sets then share the points $q(x,0)$, $0<\abs x<\min\{\eps,\delta\}$. So
+$o_0$ and $o_1$ cannot be separated.
+
+% ---------------------------------------------------------------------
+\solution{quotients:exr:saturated}
+$q|_U$ is continuous and surjective onto $q(U)$. Let $V\subset q(U)$ with
+$(q|_U)^{-1}(V)=q^{-1}(V)\cap U$ open in $U$. Since $U$ is saturated and
+$V\subset q(U)$, $q^{-1}(V)\subset U$, so $q^{-1}(V)$ is open in $U$, hence in
+$X$ ($U$ is open). Then $V$ is open in $Y$, hence in $q(U)$.
+
+% ---------------------------------------------------------------------
+\solution{quotients:exr:cone}
+The map $(u,t)\mapsto(1-t)u$ from $S^{n-1}\times[0,1]$ onto $D^n$ is
+continuous and surjective. It sends all of $S^{n-1}\times\{1\}$ to $0$ and is
+injective elsewhere: for $t<1$, $(1-t)u$ determines $1-t=\norm{(1-t)u}$ and
+$u$. The domain is compact metric and $D^n$ is metric, so
+$CS^{n-1}\cong D^n$ by Theorem~\ref*{book-quotients:thm:induced}.
+
+% ---------------------------------------------------------------------
+\solution{quotients:exr:two-discs}
+The two copies form the compact metric space $D^2\times\{0,1\}$. Map
+$(x,0)\mapsto(x,\sqrt{1-\norm x^2})$ and $(x,1)\mapsto(x,-\sqrt{1-\norm
+x^2})$, onto the upper and lower closed hemispheres of $S^2$. The map is
+continuous (it is continuous on each of the two open and closed pieces),
+surjective, and identifies exactly $(x,0)$ with $(x,1)$ for $\norm x=1$, both
+going to $(x,0)$. By Theorem~\ref*{book-quotients:thm:induced}, the glued space is
+homeomorphic to $S^2$.
