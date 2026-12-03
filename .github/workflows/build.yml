@@ -36,12 +36,19 @@ jobs:
           root_file: main.tex
           working_directory: guides/osearcoid
 
+      - name: Compile the guide to Lopez
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: guides/lopez
+
       - name: Rename PDFs
         run: |
           mkdir -p out
           cp book/main.pdf out/Topology.pdf
           cp book/solutions.pdf out/Topology_Solutions.pdf
           cp guides/osearcoid/main.pdf out/Guide_OSearcoid.pdf
+          cp guides/lopez/main.pdf out/Guide_Lopez.pdf
 
       - name: Upload PDFs as build artifact
         uses: actions/upload-artifact@v4
