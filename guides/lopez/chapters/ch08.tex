@@ -1,0 +1,295 @@
+% Reading guide to Lopez, Chapter 8: Connectedness
+\chapter{Connectedness}
+\label{lo8}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+López & Topic & The book \\
+\midrule
+8.1 & connected spaces; intervals; IVT &
+  Proposition~\bookref{connectedness:prop:criteria},
+  Theorem~\bookref{connectedness:thm:intervals},
+  Corollary~\bookref{connectedness:cor:ivt} \\
+8.2 & $\R\not\cong\R^n$; closures; products &
+  Proposition~\bookref{connectedness:prop:removing},
+  Theorem~\bookref{connectedness:thm:products} \\
+8.3 & components &
+  Proposition~\bookref{connectedness:prop:components} \\
+8.4 & path connectedness &
+  Theorem~\bookref{connectedness:thm:path-connected},
+  Theorem~\bookref{connectedness:thm:open} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+His Chapter~8 corresponds to the book's \bookch{ch:connectedness}.
+
+% =====================================================================
+\section{What López does differently}
+% =====================================================================
+
+\paragraph{Products of two spaces.} López proves that a product of two
+connected spaces is connected (Theorems~8.2.4--8.2.5); the book proves it
+for arbitrary products.
+
+\paragraph{Invariance of domain in dimension one.} His Theorem~8.1.8 shows
+that a continuous injection of an open interval into $\R$ is open; the book
+does not state it, but it follows from the intermediate value theorem in the
+same way.
+
+\paragraph{What the book adds.} Totally disconnected spaces, the two
+components of $\mathrm{GL}_n(\R)$, and the links with clustering and mode
+connectivity.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Exercise 8.6.16: which lexicographic square?]
+In his Exercise~7.16 the lexicographic order topology on $\R^2$ equals
+$\tau_D\times\tau_u$. As a subspace of that plane, $[0,1]^2$ is the disjoint
+union of the open vertical segments $\{x\}\times[0,1]$, and it is not
+connected. The intended space is $[0,1]^2$ with the order topology of its own
+lexicographic order (the \emph{ordered square}), in which the top of each
+vertical segment is adjacent to the bottom of the next. That space is
+connected and not path-connected, and this is what the solution below
+proves.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{lexercise}{8.6.1}{A five-point space}
+On $X=\{a,b,c,d,e\}$, show that $\{\varnothing,X,\{a\},\{c,d\},\{a,c,d\},
+\{b,c,d,e\}\}$ is a topology, that $X$ is disconnected, find its components,
+and decide whether $\{b,d,e\}$ is connected.
+\end{lexercise}
+\solutionhead
+Unions and intersections of the listed sets are listed: for instance
+$\{a\}\cup\{b,c,d,e\}=X$ and $\{a,c,d\}\cap\{b,c,d,e\}=\{c,d\}$. The
+complementary open sets $\{a\}$ and $\{b,c,d,e\}$ disconnect $X$. The
+subspace $\{b,c,d,e\}$ has open sets $\varnothing$, $\{c,d\}$ and itself, so
+it has no separation: the components are $\{a\}$ and $\{b,c,d,e\}$. The
+subspace $\{b,d,e\}$ has open sets $\varnothing$, $\{d\}$ and itself: it is
+connected.
+
+\begin{lexercise}{8.6.2}{Points with a rational coordinate}
+Is $\R^n\setminus(\R\setminus\Q)^n$ connected?
+\end{lexercise}
+\solutionhead
+It is the set of points with at least one rational coordinate. For $n=1$ it
+is $\Q$, which is disconnected. For $n\ge2$ it is the union of the
+hyperplanes $H_{i,q}=\{x:x_i=q\}$, $q\in\Q$, which are connected. Two of them
+with $i\ne j$ meet, and $H_{i,q}$, $H_{i,r}$ both meet $H_{j,0}$ for $j\ne i$;
+so the family is chained and the union is connected
+(Proposition~\bookref{connectedness:prop:unions}).
+
+\begin{lexercise}{8.6.3}{A set meeting all the others}
+If $X=\bigcup_iX_i$ with all $X_i$ connected and $X_{i_0}$ meeting every
+$X_i$, show that $X$ is connected. Same with path-connected?
+\end{lexercise}
+\solutionhead
+Each $X_i\cup X_{i_0}$ is connected (two connected sets that meet), and these
+sets all contain $X_{i_0}$, so their union $X$ is connected. The same holds
+for path-connectedness: join $x\in X_i$ to a point of $X_i\cap X_{i_0}$, then
+within $X_{i_0}$ to a point of $X_{i_0}\cap X_j$, then to $y\in X_j$.
+
+\begin{lexercise}{8.6.4}{Finer and coarser topologies}
+If $\tau_1$ is finer than $\tau_2$, relate the connectedness properties of
+$(X,\tau_1)$ and $(X,\tau_2)$.
+\end{lexercise}
+\solutionhead
+The identity $(X,\tau_1)\to(X,\tau_2)$ is continuous, so connected and
+path-connected sets for $\tau_1$ are so for $\tau_2$, and each component (or
+path component) for $\tau_1$ lies in one for $\tau_2$. The converses fail:
+$\R$ is connected but its discrete topology is not.
+
+\begin{lexercise}{8.6.5}{Boundaries}
+Show that $X$ is connected iff every proper non-empty subset has non-empty
+boundary.
+\end{lexercise}
+\solutionhead
+$\bd A=\cl A\setminus\interior A$ is empty iff $A$ is open and closed
+(Proposition~\bookref{connectedness:prop:criteria}).
+
+\begin{lexercise}{8.6.6}{Crossing a boundary}
+If $C$ is connected and meets $A$ and $X\setminus A$, show that $C$ meets
+$\bd A$, and apply this to $A=[-1,1]\times\{0\}$ and the $y$-axis $C$.
+\end{lexercise}
+\solutionhead
+$X$ is the disjoint union of $\interior A$, $\bd A$ and
+$\operatorname{ext}A$. If $C$ missed $\bd A$, the open sets $\interior A$ and
+$\operatorname{ext}A$ would separate $C$: they cover it, and both meet it
+(a point of $C\cap A$ not in $\bd A$ is in $\interior A$, and likewise for the
+complement). In the example, $A$ has empty interior, so $\bd A=A$, and $C$
+meets it at the origin.
+
+\begin{lexercise}{8.6.7}{Open and closed connected sets}
+Show that a non-empty connected set that is open and closed is a component.
+\end{lexercise}
+\solutionhead
+Let $K$ be the component containing $C$. Then $C$ is open and closed in
+$K$, and non-empty, so $C=K$ since $K$ is connected.
+
+\begin{lexercise}{8.6.8}{A cross in a product}
+For non-empty $A\subset X$ and $B\subset Y$ with $X$, $Y$ connected, is
+$(A\times Y)\cup(X\times B)$ connected?
+\end{lexercise}
+\solutionhead
+Yes. It is the union of the sets $\{a\}\times Y$ ($a\in A$) and $X\times\{b\}$
+($b\in B$), all connected, and every set of the first kind meets every set of
+the second kind; so the family is chained. (If $A=\varnothing$, the set is
+$X\times B$, connected only if $B$ is.)
+
+\begin{lexercise}{8.6.9}{The fixed-point property}
+Show that a space with the fixed-point property is connected.
+\end{lexercise}
+\solutionhead
+If $X=U\cup V$ is a separation, pick $u\in U$, $v\in V$ and let $f=v$ on $U$
+and $f=u$ on $V$. $f$ is continuous (pasting on an open cover) and has no
+fixed point.
+
+\begin{lexercise}{8.6.10}{Union of two connected sets}
+If $A$, $B$ are connected and meet, show that $A\cup B$ is connected.
+\end{lexercise}
+\solutionhead
+A continuous map $A\cup B\to\{0,1\}$ is constant on $A$ and on $B$, with the
+same value at a common point.
+
+\begin{lexercise}{8.6.11}{A disconnected interior}
+Find a connected set with disconnected interior.
+\end{lexercise}
+\solutionhead
+Two closed discs in $\R^2$ touching at one point
+(Exercise~\bookref{connectedness:exr:interior}).
+
+\begin{lexercise}{8.6.12}{The axes are not a line near the origin}
+Let $X$ be the union of the coordinate axes of $\R^2$. Show that no
+neighbourhood of the origin in $X$ is homeomorphic to $\R$.
+\end{lexercise}
+\solutionhead
+Suppose $h\colon N\to\R$ is a homeomorphism, $N$ a neighbourhood of $0$. $N$
+contains a cross $U=X\cap B_\eps(0)$, open in $N$, and $U\setminus\{0\}$ is
+the disjoint union of four open arms. $h(U)$ is open in $\R$, so it
+contains an open interval $J\ni h(0)$. Then $h^{-1}(J)$ is an open
+neighbourhood of $0$ contained in $U$; it contains a smaller cross
+$X\cap B_\delta(0)$ and so meets all four arms. Now $J\setminus\{h(0)\}$ is the union of two intervals, so
+$h^{-1}(J)\setminus\{0\}$ is the union of two connected sets, each contained
+in one arm. It meets at most two arms: a contradiction.
+
+\begin{lexercise}{8.6.13}{Maps of the line onto the axes}
+If $f\colon\R\to X$ (the axes) is continuous and onto, show that
+$f^{-1}(\{0\})$ has at least three points.
+\end{lexercise}
+\solutionhead
+If $f^{-1}(\{0\})$ had $k\le2$ points ($k\ge1$ since $f$ is onto), then
+$\R\setminus f^{-1}(\{0\})$ would be the union of $k+1\le3$ intervals, each
+mapped into one of the four arms of $X\setminus\{0\}$ (images of connected
+sets are connected). Then some arm would not be in the image.
+
+\begin{lexercise}{8.6.14}{The cylinder}
+Show that $S^1\times\R$ is obtained by rotating the line $x=1$, $y=0$ about
+the $z$-axis, and deduce that it is connected.
+\end{lexercise}
+\solutionhead
+Rotating $(1,0,z)$ by the angle $\theta$ gives $(\cos\theta,\sin\theta,z)$,
+and these points form $\{x^2+y^2=1\}=S^1\times\R$. The map
+$(\theta,z)\mapsto(\cos\theta,\sin\theta,z)$ is continuous on the connected
+$\R^2$, so its image is connected.
+
+\begin{lexercise}{8.6.15}{Closed sets with connected union and
+intersection}
+If $A$, $B$ are closed and $A\cup B$, $A\cap B$ are connected, show that $A$,
+$B$ are connected. Show that closedness is needed.
+\end{lexercise}
+\solutionhead
+If $A\cap B=\varnothing$, then $A$ and $B$ are disjoint closed sets covering
+the connected $A\cup B$, so one is empty and the other is $A\cup B$. Otherwise,
+let $A=P\cup Q$ with $P$, $Q$ disjoint, non-empty and closed in $A$, hence in
+$X$. The connected $A\cap B$ lies in one of them, say $P$, so $Q\cap
+B=\varnothing$. Then $Q$ and $P\cup B$ are disjoint, non-empty, closed and
+cover $A\cup B$: a contradiction. Example: $A=[0,1]\cup\{2\}$ is closed and
+disconnected, $B=(1,2]$ is not closed, $A\cup B=[0,2]$ and $A\cap B=\{2\}$ are
+connected.
+
+\begin{lexercise}{8.6.16}{The ordered square}
+Show that $[0,1]^2$ with the order topology of the lexicographic order is
+connected, but no path joins $(0,0)$ to $(1,1)$.
+\end{lexercise}
+\solutionhead
+Write $L$ for this space. Two facts about its order: every non-empty subset
+$S$ has a supremum (let $s_1=\sup$ of the first coordinates; if some points of
+$S$ have first coordinate $s_1$, take $(s_1,\sup$ of their second
+coordinates$)$, otherwise $(s_1,0)$); and between two points there is a third
+(density).
+
+\emph{Connected.} Suppose $L=U\cup V$ with $U$, $V$ disjoint, open, $a\in U$,
+$b\in V$, say $a<b$. Let $S=\{x\ge a:[a,x]\subset U\}$ and $s=\sup S$, so
+$a\le s\le b$. If $s\in U$: $U$ contains an interval $(r,s]$, and some
+$x\in S$ exceeds $r$, so $[a,s]\subset U$; as $s<b$, $U$ also contains some
+$[s,t)$ with $t>s$, and any $t'$ with $s<t'<t$ is in $S$, contradicting
+$s=\sup S$. If $s\in V$: $s>a$, $V$ contains some $(r,s]$ with $r\ge a$, and
+an $x\in S$ with $r<x\le s$ lies in $U\cap V$. Both cases are impossible.
+
+\emph{No path.} A connected subset $C$ of a linearly ordered space is convex:
+if $p<c<q$ with $p,q\in C$ and $c\notin C$, the open rays below and above $c$
+separate $C$. So a path $\gamma$ from $(0,0)$ to $(1,1)$ would have image
+$L$. For each $x\in(0,1)$, the set $\{x\}\times(0,1)$ is an open interval of
+$L$, so $\gamma^{-1}(\{x\}\times(0,1))$ is a non-empty open subset of $[0,1]$.
+These are uncountably many disjoint non-empty open sets, each containing a
+rational: impossible.
+
+\begin{lexercise}{8.6.17}{Normed spaces}
+In a normed space $X$, show that every line $\{\lambda x\}$ is connected, and
+deduce that $X$ is connected.
+\end{lexercise}
+\solutionhead
+$\lambda\mapsto\lambda x$ is continuous on $\R$, so its image is connected.
+$X$ is the union of these lines, which all contain $0$.
+
+\begin{lexercise}{8.6.18}{Punctured surfaces}
+Show that the punctured torus and the punctured cylinder are connected, and
+deduce that $S^2$, the torus and the cylinder do not embed in $\R$.
+\end{lexercise}
+\solutionhead
+The torus is the image of $[0,2\pi]^2$ under $\phi(\theta,\varphi)=
+((2+\cos\varphi)\cos\theta,(2+\cos\varphi)\sin\theta,\sin\varphi)$. After a
+rotation we may assume the removed point is $\phi(0,0)$, whose preimage is
+the four corners; the square minus its corners is path-connected, and its
+image is the punctured torus. The cylinder is the image of $\R^2$ under
+$(\theta,z)\mapsto(\cos\theta,\sin\theta,z)$; removing a point removes a
+discrete set $\{(\theta_0+2k\pi,z_0)\}$ from $\R^2$, which leaves a
+path-connected set. $S^2$ minus a point is homeomorphic to $\R^2$
+(stereographic projection). If one of these surfaces $S$ were homeomorphic to
+$A\subset\R$, $A$ would be an interval with more than one point; removing a
+point $p$ with $h(p)$ inside $A$ disconnects $A$ but not $S$.
+
+\begin{lexercise}{8.6.19}{A cofinite point at infinity for $\Q$}
+On $X^*=\Q\cup\{\omega\}$, let the open sets be the Euclidean open subsets of
+$\Q$ and the sets $A\cup\{\omega\}$ with $\Q\setminus A$ finite. Show that this
+is a topology, and decide whether $X^*$ is connected.
+\end{lexercise}
+\solutionhead
+A cofinite subset of $\Q$ is open in $\Q$. A union of open sets is a
+Euclidean open subset of $\Q$, or contains $\omega$ and a cofinite subset of
+$\Q$. An intersection of two sets of the second kind is of the second kind,
+and $(A\cup\{\omega\})\cap O=A\cap O$ is open in $\Q$. So this is a topology.
+$X^*$ is connected: in a separation, the part not containing $\omega$ would be
+finite, non-empty and open in $\Q$, but non-empty open subsets of $\Q$ are
+infinite.
+
+\begin{lexercise}{8.6.20}{Connected metric spaces are uncountable}
+If $X$ is a connected metric space with points $x_1\ne x_2$, show that
+$f(x)=d(x,x_1)$ takes every value in $[0,d(x_1,x_2)]$, and deduce that $X$ is
+uncountable.
+\end{lexercise}
+\solutionhead
+$f$ is continuous, so $f(X)$ is an interval containing $f(x_1)=0$ and
+$f(x_2)=d(x_1,x_2)$. This interval is uncountable and is the image of $X$.
+(The book's Example~\bookref{connectedness:ex:connected}.)
