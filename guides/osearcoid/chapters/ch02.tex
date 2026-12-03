@@ -1,0 +1,213 @@
+% Reading guide to O Searcoid, Chapter 2: Distance
+\chapter{Distance}
+\label{os2}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ó Searcóid & Topic & The book \\
+\midrule
+2.1 & diameter &
+  Definition~\bookref{distance:def:diameter},
+  Propositions~\bookref{distance:prop:diam-monotone},
+  \bookref{distance:prop:diam-real} \\
+2.2 & distance from a point to a set &
+  Definition~\bookref{distance:def:dist},
+  Proposition~\bookref{distance:prop:dist-sup} \\
+2.2.4 & distance to a line &
+  Theorem~\bookref{distance:thm:hyperplane} \\
+2.3 & inequalities &
+  Proposition~\bookref{distance:prop:dist-monotone},
+  Theorem~\bookref{distance:thm:lipschitz} \\
+2.4 & unions and intersections &
+  Propositions~\bookref{distance:prop:union},
+  \bookref{distance:prop:intersection} \\
+2.5, 2.6 & isolated and accumulation points &
+  Definition~\bookref{distance:def:isolated},
+  Theorem~\bookref{distance:thm:iso-acc} \\
+2.7 & distance between sets &
+  Definition~\bookref{distance:def:dist-sets},
+  Proposition~\bookref{distance:prop:dist-sets} \\
+2.8 & nearest points &
+  Definition~\bookref{distance:def:nearest},
+  Example~\bookref{distance:ex:nearest} \\
+2.8.3, 2.8.4 & spaces with nearest points & this guide only \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Ó Searcóid does differently}
+% =====================================================================
+
+\paragraph{The same plan.} The book's Chapter~\bookref{ch:distance} follows
+Ó Searcóid's order and his conventions ($\sup\varnothing=-\infty$,
+$\inf\varnothing=+\infty$, so that $\diam\varnothing=-\infty$ and
+$\dist(x,\varnothing)=+\infty$). It adds three results: a proof of the
+distance to a hyperplane, which he quotes for a line in $\R^2$ in 2.2.4;
+the characterization of accumulation points by ``infinitely many points
+nearby''
+(Proposition~\bookref{distance:prop:infinitely-many}); and the absence of
+isolated points in normed spaces
+(Proposition~\bookref{distance:prop:normed-no-isolated}).
+
+\paragraph{Nearest points in every superspace.} Ó Searcóid asks which
+metric spaces $X$ have the following property: wherever $X$ sits as a
+subspace of a larger space $Y$, every point of $Y$ has a nearest point in
+$X$. Theorem~2.8.3 says that these are exactly the spaces on which every
+pointlike function (his Section~1.2) attains its minimum. The idea is that
+a point $z$ of a superspace gives the pointlike function $x\mapsto d(z,x)$
+on $X$; conversely, a pointlike function $u$ that never vanishes can be
+realised as the distance to a new point $w$ added to $X$, with
+$d(x,w)=u(x)$. Theorem~2.8.4 shows that $\R$ has the property, using only
+the completeness of $\R$. He later obtains the Bolzano--Weierstrass theorem
+from it (7.11.3) and identifies the property with compactness in 12.6.1.
+The book takes the more common route: compactness first, nearest points as
+a consequence (\bookch{ch:metric-compactness}).
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Definitions 2.5.1 and 2.6.1: the value $+\infty$]
+A point $z$ of $S$ is isolated when $\dist(z,S\setminus\{z\})\ne0$. This
+includes the case $S=\{z\}$, where $S\setminus\{z\}$ is empty and the
+distance is $+\infty$; Theorem~2.5.6 uses exactly this.
+\end{pitfall}
+
+\begin{pitfall}[Theorem 2.8.3: the extended metric]
+In the converse part, $u$ is a pointlike function that does not take the
+value $0$, and $d$ is extended to $X\cup\{w\}$ by $d(x,w)=d(w,x)=u(x)$. The
+text says that this is ``easily verified'' to be a metric. Positivity uses
+$u(x)>0$, which is why the case $0\in u(X)$ is set aside first. The
+triangle inequalities that involve $w$ are, for $x,y\in X$:
+$d(x,y)\le u(x)+u(y)$ and $u(x)\le d(x,y)+u(y)$, which are the two
+inequalities in the definition of a pointlike function. The others are
+those of $d$ on $X$.
+\end{pitfall}
+
+\begin{pitfall}[Theorem 2.8.4: the order of the quantifiers]
+In the proof, $a_r=\inf S_r$ does not increase when $r$ increases (the sets
+$S_r$ grow), so $w=\sup_{r>0}a_r$ is also the supremum over
+$r\in(0,\frac\eps2)$. The proof defines $w$ \emph{before} choosing $\eps$,
+because it concludes from ``$d(w,z)<t+\eps$ for every $\eps>0$'' that
+$d(w,z)\le t$, and this conclusion needs a single $w$ for all $\eps$
+(Q\,2.11 below).
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{osexercise}{2.1}{A union with a large diameter}
+In a metric space with more than one point, find sets $A,B$ with
+$\diam(A\cup B)\ge\diam A+\diam B$.
+\end{osexercise}
+\solutionhead
+Take two distinct points $a,b$ and $A=\{a\}$, $B=\{b\}$. Then
+$\diam A=\diam B=0$ and $\diam(A\cup B)=d(a,b)>0$. (In the other direction,
+Exercise~\bookref{distance:exr:diam-union} of the book shows that
+$\diam(A\cup B)\le\diam A+\dist(A,B)+\diam B$.)
+
+\begin{osexercise}{2.2}{Equal diameters}
+Find a condition on $X$ ensuring that there are subsets $A\subsetneq B$ of
+$X$ with $\diam A=\diam B$.
+\end{osexercise}
+\solutionhead
+Such sets exist if and only if $X$ has at least three points. If $X$
+contains three distinct points $a,b,c$, let $B=\{a,b,c\}$; one of the three
+distances, say $d(a,b)$, is the largest, and $A=\{a,b\}\subsetneq B$ has
+$\diam A=d(a,b)=\diam B$. If $X$ has at most two points, the strict
+inclusions are $\varnothing\subsetneq\{a\}$, $\varnothing\subsetneq\{a,b\}$
+and $\{a\}\subsetneq\{a,b\}$, with diameters $-\infty<0$, $-\infty<d(a,b)$
+and $0<d(a,b)$: never equal. (With the convention $\diam\varnothing=0$
+used by some authors, a one-point space would also qualify.)
+
+\ospointer{2.3 ($\dagger$)}{In the subspace $(0,1)\cup[4,7)$ of $\R$, show
+that the supremum of $(0,1)$ is not at distance $0$ from $(0,1)$.}{Solved
+by Ó Searcóid, and the pitfall after
+Proposition~\bookref{distance:prop:dist-sup} in the book.}
+
+\begin{osexercise}{2.4}{Theorem 2.3.1 cannot be sharpened}
+Find $x$ and non-empty sets $A\subset B$ with
+$\dist(x,A)>\dist(x,B)+\diam(B\setminus A)$.
+\end{osexercise}
+\solutionhead
+In $\R$, let $x=0$, $A=\{2\}$ and $B=\{1,2\}$. Then $\dist(x,A)=2$,
+$\dist(x,B)=1$ and $B\setminus A=\{1\}$ has diameter $0$; and $2>1+0$.
+Theorem~2.3.1 needs $\diam B$, here $1$, not the diameter of $B\setminus A$.
+
+\ospointer{2.5 ($\dagger$)}{Show that
+$\operatorname{iso}(S)=S\setminus\operatorname{acc}(S)$.}{Theorem~\bookref{distance:thm:iso-acc}~(iii).}
+
+\begin{osexercise}{2.6}{Finite sets}
+Show that a finite set has no accumulation points.
+\end{osexercise}
+\solutionhead
+Corollary~\bookref{distance:cor:finite}. Directly: for $z\in X$, the set
+$F\setminus\{z\}$ is finite. If it is empty, $\dist(z,F\setminus\{z\})=
++\infty$; otherwise it is the smallest of finitely many positive numbers
+$d(z,x)$, $x\in F\setminus\{z\}$, hence positive. In both cases
+$z\notin\operatorname{acc}(F)$.
+
+\begin{osexercise}{2.7}{Isolated points of intersections and unions}
+Let $\mathcal C$ be a collection of subsets of $X$ and $S\in\mathcal C$.
+Show that an isolated point of $S$ that lies in $\bigcap\mathcal C$ is
+isolated in $\bigcap\mathcal C$, and that an isolated point of
+$\bigcup\mathcal C$ is isolated in every member of $\mathcal C$ that
+contains it.
+\end{osexercise}
+\solutionhead
+Both are the inclusion $A\cap\operatorname{iso}(B)\subset\operatorname{iso}(A)$
+for $A\subset B$, Proposition~\bookref{distance:prop:acc-inclusion}~(i).
+For the first, take $A=\bigcap\mathcal C$ and $B=S$: a point of
+$A\cap\operatorname{iso}(S)$ is in $\operatorname{iso}(A)$. For the second,
+take $A=T\in\mathcal C$ and $B=\bigcup\mathcal C$: a point of
+$T\cap\operatorname{iso}(\bigcup\mathcal C)$ is in $\operatorname{iso}(T)$.
+
+\ospointer{2.8 ($\dagger$)}{Compare the accumulation points of a union or
+an intersection with the union or intersection of the accumulation
+points.}{Solved by Ó Searcóid. The inclusions come from
+Proposition~\bookref{distance:prop:acc-inclusion}~(i); for a finite union
+there is equality, by Proposition~\bookref{distance:prop:infinitely-many}
+(if infinitely many points of $A\cup B$ lie near $z$, infinitely many lie in
+$A$ or infinitely many lie in $B$).}
+
+\ospointer{2.9 ($\dagger$)}{With a conserving metric on a product, is a
+point isolated in $S$ exactly when each coordinate is isolated in the
+projection of $S$?}{Solved by Ó Searcóid: only one implication holds.}
+
+\ospointer{2.10 ($\dagger$)}{With a conserving metric on a product, is a
+point an accumulation point of $S$ exactly when some coordinate is an
+accumulation point of the projection of $S$?}{Solved by Ó Searcóid: again
+only one implication holds.}
+
+\begin{osexercise}{2.11}{The proof of Theorem 2.8.4}
+Why is $w$ not defined as $\sup\{a_r:r\in(0,\frac\eps2)\}$ right after
+$\eps$ is chosen?
+\end{osexercise}
+\solutionhead
+The proof ends by deducing $d(w,z)\le t$ from the inequality
+$d(w,z)<t+\eps$, established for every $\eps>0$. That deduction is valid
+only if $w$ is one and the same point for every $\eps$. A point defined
+after $\eps$, from $\eps$, would a priori depend on $\eps$: the argument
+would give, for each $\eps$, a point $w_\eps$ with $d(w_\eps,z)<t+\eps$,
+which is just the definition of $t$ as an infimum. So $w$ is defined first,
+as $\sup_{r>0}a_r$, independently of $\eps$. Only then is it observed that,
+because $a_r$ does not increase with $r$, this same number is also the
+supremum over $r\in(0,\frac\eps2)$, which is what the estimate needs.
+
+\begin{osexercise}{2.12}{Nearest points in $\R$}
+For $S\subset\R$ and $x\in\R$, show that $S$ has at most two nearest points
+to $x$.
+\end{osexercise}
+\solutionhead
+If $S=\varnothing$ there are none. Otherwise let $t=\dist(x,S)$, a real
+number. A nearest point $s$ satisfies $\abs{x-s}=t$, that is, $s=x-t$ or
+$s=x+t$. So there are at most these two. Both can occur:
+$S=\{0,2\}$ and $x=1$ (Exercise~\bookref{distance:exr:integers} of the book
+gives more examples).

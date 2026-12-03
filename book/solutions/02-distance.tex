@@ -1,2 +1,167 @@
-% Solutions to the exercises of Chapter 2: Distance to a Set
-% (none yet: the chapter is not written)
+% Solutions to the exercises of Chapter 2 (Distance to a Set)
+\solchapter{ch:distance}{Distance to a Set}
+
+% ---------------------------------------------------------------------
+\solution{distance:exr:disc}
+Write $\norm\cdot$ for $\norm\cdot_2$ and $\rho=\norm{z-c}$. For every
+$x\in D$, the reverse triangle inequality gives
+$\norm{z-x}\ge\norm{z-c}-\norm{x-c}\ge\rho-r$; also $\norm{z-x}\ge0$. So
+$\max\{\rho-r,0\}$ is a lower bound of the distances from $z$ to the points
+of $D$, and $\dist(z,D)\ge\max\{\rho-r,0\}$.
+
+If $\rho\le r$, then $z\in D$, $\dist(z,D)=0=\max\{\rho-r,0\}$, and $z$
+itself is the nearest point. If $\rho>r$, let
+$x^*=c+\frac r\rho(z-c)$. Then $\norm{x^*-c}=\frac r\rho\,\rho=r$, so
+$x^*\in D$, and
+\[
+  z-x^*=(z-c)-\frac r\rho(z-c)=\Bigl(1-\frac r\rho\Bigr)(z-c),\qquad
+  \norm{z-x^*}=\Bigl(1-\frac r\rho\Bigr)\rho=\rho-r .
+\]
+So the lower bound is attained: $\dist(z,D)=\rho-r$, and $x^*$ is a nearest
+point.
+
+For Example~\ref*{book-distance:ex:kissing-discs}: $z=(0,1)$, $c=(1,0)$, $r=1$,
+$\rho=\norm{(-1,1)}=\sqrt2>1$, so $\dist(z,A)=\sqrt2-1\approx0.414$.
+
+% ---------------------------------------------------------------------
+\solution{distance:exr:diam-union}
+\emph{(a)} If $\diam A$ or $\diam B$ is $+\infty$, there is nothing to
+prove. Let $x,y\in A\cup B$. If both lie in $A$, then
+$d(x,y)\le\diam A$, which is at most the right-hand side; likewise if both
+lie in $B$. Suppose $x\in A$ and $y\in B$ (the case $x\in B$, $y\in A$ is
+the same with $x$ and $y$ exchanged). For all $a\in A$ and $b\in B$, the
+polygon inequality gives
+\[
+  d(x,y)\le d(x,a)+d(a,b)+d(b,y)\le\diam A+d(a,b)+\diam B .
+\]
+So $d(x,y)-\diam A-\diam B$ is a lower bound of $\{d(a,b):a\in A,b\in B\}$,
+hence at most $\dist(A,B)$. In all cases
+$d(x,y)\le\diam A+\dist(A,B)+\diam B$; take the supremum over $x,y$.
+
+\emph{(b)} If $A$ and $B$ have a common point $p$, then
+$\dist(A,B)\le d(p,p)=0$, and (a) gives the claim. For $A=\{0\}$ and
+$B=\{1\}$ in $\R$, $\diam(A\cup B)=1>0=\diam A+\diam B$.
+
+% ---------------------------------------------------------------------
+\solution{distance:exr:integers}
+Let $n=\lfloor z\rfloor$ be the largest integer $\le z$ and $f=z-n\in[0,1)$.
+An integer $k\le n$ has $\abs{z-k}=z-k\ge z-n=f$, with equality for $k=n$;
+an integer $k\ge n+1$ has $\abs{z-k}=k-z\ge n+1-z=1-f$, with equality for
+$k=n+1$. So
+\[
+  \dist(z,\Z)=\min\{f,1-f\},
+\]
+and the nearest points are $n$ if $f<\frac12$, $n+1$ if $f>\frac12$, and
+both if $f=\frac12$. There are two nearest points exactly for the
+half-integers $z=n+\frac12$. (For $z\in\Z$, $f=0$ and $z$ is its own
+nearest point.)
+
+% ---------------------------------------------------------------------
+\solution{distance:exr:taxicab-line}
+For the point $(t,-t)$ of $L$,
+\[
+  d_1\bigl((0,2),(t,-t)\bigr)=\abs{t}+\abs{-t-2}=\abs t+\abs{t+2}
+  \ge\abs{(t+2)-t}=2,
+\]
+by the reverse triangle inequality in $\R$. Equality holds exactly when
+$t$ and $t+2$ do not have the same strict sign
+(Exercise~\ref*{book-metric-spaces:exr:between}), that is, when
+$t\le0\le t+2$, or $-2\le t\le0$. So $\dist(z,L)=2$, and the nearest points
+form the whole segment $\{(t,-t):-2\le t\le0\}$, from $(-2,2)$ to $(0,0)$.
+
+For the Euclidean metric, $L=\{x:\inner wx=0\}$ with $w=(1,1)$, and
+Theorem~\ref*{book-distance:thm:hyperplane} gives
+$\dist(z,L)=\abs{0+2}/\sqrt2=\sqrt2$, with the single nearest point
+$z-\frac22(1,1)=(-1,1)$, the midpoint of that segment.
+
+% ---------------------------------------------------------------------
+\solution{distance:exr:finite-change}
+By Proposition~\ref*{book-distance:prop:infinitely-many}, $z\in\operatorname{acc}(T)$
+if and only if, for every $r>0$, the set $T_r=\{t\in T:d(z,t)<r\}$ is
+infinite. For $T=S$, $S\cup F$ and $S\setminus F$, the sets $T_r$ differ
+from $S_r$ by at most the finitely many points of $F$:
+\[
+  (S\setminus F)_r\subset S_r\subset(S\cup F)_r
+  \subset(S\setminus F)_r\cup F .
+\]
+A set that differs from an infinite set by finitely many points is
+infinite. So the three sets $T_r$ are infinite for the same $r$, and the
+three sets of accumulation points coincide.
+
+% ---------------------------------------------------------------------
+\solution{distance:exr:sup}
+Let $M=\sup S$. If $M\in S$ there is nothing to prove. Otherwise, by
+Proposition~\ref*{book-distance:prop:dist-sup}, $\dist(M,S)=0$, and since $M\notin S$,
+Theorem~\ref*{book-distance:thm:iso-acc}~(i) gives $M\in\operatorname{acc}(S)$.
+
+\emph{Examples.} $S=\{0\}$: $M=0\in S$, and $0$ is isolated, not an
+accumulation point. $S=(0,1)$: $M=1\notin S$, an accumulation point.
+$S=[0,1]$: $M=1\in S$, and $1$ is also an accumulation point.
+
+% ---------------------------------------------------------------------
+\solution{distance:exr:urysohn}
+Since $A$ and $B$ are non-empty, $\dist(x,A)$ and $\dist(x,B)$ are real
+numbers $\ge0$. By Proposition~\ref*{book-distance:prop:dist-sets}~(ii),
+\[
+  \dist(x,A)+\dist(x,B)\ge\dist(A,B)>0,
+\]
+so the denominator is positive and $f(x)$ is defined. The numerator is
+$\ge0$ and at most the denominator, so $0\le f(x)\le1$. If $x\in A$, then
+$\dist(x,A)=0$ and $f(x)=0$. If $x\in B$, then $\dist(x,B)=0$, the
+denominator equals the numerator $\dist(x,A)$ (which is positive), and
+$f(x)=1$.
+
+% ---------------------------------------------------------------------
+\solution{distance:exr:double}
+All points of $S$ lie in $(0,2]$.
+
+\emph{Each $\frac1k$ is an accumulation point.} For $n\in\N$, the point
+$\frac1k+\frac1n$ belongs to $S$, differs from $\frac1k$, and is at distance
+$\frac1n$ from it. So $\dist(\frac1k,S\setminus\{\frac1k\})\le\frac1n$ for
+every $n$, hence it is $0$.
+
+\emph{$0$ is an accumulation point.} $\frac2n=\frac1n+\frac1n\in S$ is at
+distance $\frac2n$ from $0$.
+
+\emph{No other point is.} If $z<0$, every $s\in S$ has $s-z>\abs z$, so
+$\dist(z,S\setminus\{z\})\ge\abs z>0$. Let $z>0$ with $z\ne\frac1k$ for
+every $k$.
+\begin{itemize}
+  \item If $s=\frac1m+\frac1n$ satisfies $\abs{s-z}<\frac z2$, then
+        $s>\frac z2$, so $m$ and $n$ cannot both be $\ge\frac4z$ (that
+        would give $s\le\frac z4+\frac z4$). So $k=\min\{m,n\}<\frac4z$, and
+        $s=\frac1k+\frac1j$ with $j=\max\{m,n\}$. Let $K$ be the finite set
+        of integers $k\ge1$ with $k<\frac4z$.
+  \item For $k\in K$, let $\rho_k=\frac12\abs{z-\frac1k}>0$. If
+        $\abs{\frac1k+\frac1j-z}<\rho_k$, then
+        $\frac1j\ge\abs{z-\frac1k}-\abs{\frac1k+\frac1j-z}>2\rho_k-\rho_k
+        =\rho_k$, so $j<\frac1{\rho_k}$: only finitely many $j$.
+\end{itemize}
+Let $\rho=\min\bigl(\{\frac z2\}\cup\{\rho_k:k\in K\}\bigr)>0$. The points of
+$S$ at distance less than $\rho$ from $z$ are of the form $\frac1k+\frac1j$
+with $k\in K$ and $j<\frac1{\rho_k}$: finitely many. By
+Proposition~\ref*{book-distance:prop:infinitely-many}, $z$ is not an accumulation point.
+
+% ---------------------------------------------------------------------
+\solution{distance:exr:hamming}
+Two words of length $n$ differ in at most $n$ positions, so $h\le n$; the
+words $00\cdots0$ and $11\cdots1$ differ in all $n$. So the diameter is $n$.
+Every word of $A$ differs from $x=00\cdots0$ in exactly its $k$ letters
+equal to $1$, so all points of $A$ are at distance $k$ from $x$, and
+$\dist(x,A)=k$ (for $k=0$, $A=\{x\}$). The space is finite, so every point
+of every subset is isolated (Corollary~\ref*{book-distance:cor:finite}); directly,
+distinct words are at distance at least $1$.
+
+% ---------------------------------------------------------------------
+\solution{distance:exr:closure-preview}
+If $A=\varnothing$, then $\dist(y,A)=+\infty$ for every $y$, so
+$A'=\varnothing$, and both distances are $+\infty$. Let $A\ne\varnothing$.
+Every $a\in A$ has $\dist(a,A)=0$, so $A\subset A'$, and
+Proposition~\ref*{book-distance:prop:dist-monotone} gives
+$\dist(x,A')\le\dist(x,A)$.
+Conversely, for $y\in A'$, Theorem~\ref*{book-distance:thm:lipschitz} gives
+\[
+  \dist(x,A)\le\dist(y,A)+d(x,y)=d(x,y).
+\]
+So $\dist(x,A)$ is a lower bound of $\{d(x,y):y\in A'\}$, and
+$\dist(x,A)\le\dist(x,A')$.

@@ -34,7 +34,7 @@ CHAPTERS = [
       "the distance between two sets",
       "nearest points: existence questions, left open until "
       "compactness"],
-     "2", "---", "---"),
+     "2", "3.3 (Def.~3.3.9), 4.4 (Def.~4.4.6)", "---"),
     (3, "closure-interior", "Interior, Closure and Boundary",
      "Points that are close to a set, and points that are inside it",
      ["boundary points: $\\dist(x, A) = 0$ and $\\dist(x, A^c) = 0$",

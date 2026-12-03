@@ -1,23 +1,795 @@
-% Chapter 2: Distance to a Set -- not written yet
+% Chapter 2: Distance to a Set
 \chapter{Distance to a Set}
 \label{ch:distance}
 \chaptersubtitle{Diameter, distance from a point to a set, nearest points}
 
-\begin{chapterplan}
-\begin{itemize}
-  \item the diameter of a set
-  \item the distance $\dist(x, A)$ from a point to a set; it is 1-Lipschitz in
-        $x$
-  \item isolated points and accumulation points described with $\dist$
-  \item the distance between two sets
-  \item nearest points: existence questions, left open until compactness
-\end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+A metric measures the distance between two points. Many questions are
+about a point and a \emph{set}: how far is this new data point from the
+training examples of a class, how far is a point from a hyperplane, how
+large is a cluster? This chapter extends the metric to sets in three ways:
+the \emph{diameter} of a set, the \emph{distance from a point to a set},
+and the \emph{distance between two sets}. Each is an infimum or a supremum,
+and the main difficulty is that infima need not be attained: a point can be
+at distance zero from a set without belonging to it, and a set can have no
+nearest point to a given point. The distance from a point to a set already
+tells us which points of a set stand apart from the others
+(\emph{isolated points}) and which points have others of the set
+arbitrarily close (\emph{accumulation points}). \Cref{ch:closure-interior}
+uses the same function to describe closure, interior and boundary.
 
+You will learn:
+\begin{itemize}
+  \item the diameter of a set and how to compute it on the real line;
+  \item the distance $\dist(x,A)$ from a point to a set, its behaviour under
+        inclusions, unions and intersections, and the fact that
+        $x\mapsto\dist(x,A)$ is $1$-Lipschitz;
+  \item the distance from a point to a hyperplane in an inner product
+        space, and the nearest point on it;
+  \item isolated points and accumulation points, both defined with
+        $\dist$;
+  \item the distance between two sets, and why it is not a metric on sets;
+  \item nearest points: why they may fail to exist or to be unique.
+\end{itemize}
+\prerequisites{\cref{ch:metric-spaces}; supremum and infimum of sets of
+real numbers.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Suprema and infima}
+\label{distance:sec:sup-inf}
+% =====================================================================
+
+Every notion of this chapter is a supremum or an infimum of a set of
+distances, and some of these sets are empty or unbounded. We use the
+extended real line $[-\infty,+\infty]$, ordered in the obvious way, in
+which every subset has a supremum and an infimum. For a set
+$T\subset\R$:
+\begin{itemize}
+  \item if $T$ is non-empty and bounded above, $\sup T$ is its least upper
+        bound in $\R$; if $T$ is not bounded above, $\sup T=+\infty$;
+        and $\sup\varnothing=-\infty$;
+  \item if $T$ is non-empty and bounded below, $\inf T$ is its greatest
+        lower bound in $\R$; if $T$ is not bounded below, $\inf T=-\infty$;
+        and $\inf\varnothing=+\infty$.
+\end{itemize}
+The conventions for the empty set make the two rules below hold without
+exceptions: every number is an upper bound and a lower bound of
+$\varnothing$, so its least upper bound is $-\infty$ and its greatest lower
+bound is $+\infty$. We use three properties again and again.
+
+\begin{lemma}[Three properties of suprema and infima]
+\label{distance:lem:inf}
+Let $T,T'\subset\R$.
+\begin{enumerate}[label=(\roman*)]
+  \item (Monotonicity) If $T\subset T'$, then $\inf T'\le\inf T$ and
+        $\sup T\le\sup T'$.
+  \item (Approximation) If $\inf T$ is a real number $m$, then for every
+        $\eps>0$ there is $t\in T$ with $t<m+\eps$. Likewise, if $\sup T$ is
+        a real number $M$, there is $t\in T$ with $t>M-\eps$.
+  \item (Lower bounds) If $c\le t$ for every $t\in T$, then $c\le\inf T$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Every lower bound of $T'$ is a lower bound of the smaller set $T$, so
+$\inf T'$, a lower bound of $T'$, is at most the greatest lower bound
+$\inf T$. The statement for suprema is the same with the order reversed.
+(These arguments include the empty and the unbounded cases, with the
+conventions above.) (ii) $T$ is non-empty, since $\inf T$ is real. If no
+$t\in T$ were $<m+\eps$, then $m+\eps$ would be a lower bound of $T$
+greater than the greatest lower bound $m$. The statement for suprema is
+symmetric. (iii) $c$ is a lower bound of $T$, and $\inf T$ is the greatest
+one.
+\end{proof}
+
+% =====================================================================
+\section{Diameter}
+\label{distance:sec:diameter}
+% =====================================================================
+
+\begin{definition}[Diameter]
+\label{distance:def:diameter}
+Let $(X,d)$ be a metric space and $A\subset X$. The \emph{diameter} of $A$
+is
+\[
+  \diam A=\sup\{d(a,b): a,b\in A\}\in[-\infty,+\infty].
+\]
+$A$ is \emph{bounded} if $\diam A<+\infty$.
+\end{definition}
+
+By the conventions of \cref{distance:sec:sup-inf}, $\diam\varnothing=-\infty$
+(the set of distances is empty); a set with one point has diameter $0$; any
+other set has a diameter in $(0,+\infty]$. Bounded sets are studied in
+\cref{ch:boundedness}; here we only compute diameters.
+
+\begin{proposition}[Diameter is monotone]
+\label{distance:prop:diam-monotone}
+If $A\subset B\subset X$, then $\diam A\le\diam B$.
+\end{proposition}
+
+\begin{proof}
+The set $\{d(a,a'):a,a'\in A\}$ is contained in $\{d(b,b'):b,b'\in B\}$;
+apply \cref{distance:lem:inf}~(i).
+\end{proof}
+
+\begin{proposition}[Diameter of a set of real numbers]
+\label{distance:prop:diam-real}
+Let $S$ be a non-empty subset of $\R$. Then $\diam S=\sup S-\inf S$, with
+the convention that the right-hand side is $+\infty$ when $\sup S=+\infty$
+or $\inf S=-\infty$.
+\end{proposition}
+
+\begin{proof}
+\emph{$S$ bounded above and below.} Let $M=\sup S$ and $m=\inf S$, both
+real. For $x,y\in S$, $m\le x\le M$ and $m\le y\le M$, so
+$\abs{x-y}\le M-m$; hence $\diam S\le M-m$. Conversely, let $\eps>0$. By
+the approximation property, there are $x,y\in S$ with $x>M-\frac\eps2$ and
+$y<m+\frac\eps2$, so $\diam S\ge x-y>M-m-\eps$. As $\eps$ is arbitrary,
+$\diam S\ge M-m$.
+
+\emph{$S$ not bounded above.} Fix $b\in S$. For every $p>0$ there is $a\in
+S$ with $a>b+p$, so $\diam S\ge\abs{a-b}>p$. Hence $\diam S=+\infty$. The
+case where $S$ is not bounded below is symmetric.
+\end{proof}
+
+\begin{example}[Diameters]
+\label{distance:ex:diameters}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item For $a<b$, the intervals $(a,b)$, $[a,b)$, $(a,b]$ and $[a,b]$ all
+        have diameter $b-a$ by \cref{distance:prop:diam-real}, whether or
+        not the end points belong to the set. A half-line has diameter
+        $+\infty$.
+  \item In a discrete metric space, every set with at least two points has
+        diameter $1$.
+  \item The unit square $Q=[0,1]^2$ in $(\R^2,d_p)$. For $x,y\in Q$, each
+        $\abs{x_i-y_i}\le1$, so by the monotonicity of the $p$-norms
+        (\cref{metric-spaces:lem:monotone})
+        $d_p(x,y)=\norm{(\abs{x_1-y_1},\abs{x_2-y_2})}_p\le\norm{(1,1)}_p$;
+        and the corners $(0,0)$ and $(1,1)$ are at exactly this distance.
+        So $\diam_{d_p}Q=\norm{(1,1)}_p=2^{1/p}$, that is $2$ for $p=1$,
+        $\sqrt2\approx1.414$ for $p=2$, and $1$ for $p=\infty$. The same set
+        has different diameters for different metrics.
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{The distance from a point to a set}
+\label{distance:sec:point-set}
+% =====================================================================
+
+We would like to call the distance from $x$ to $A$ the distance from $x$ to
+the nearest point of $A$. There may be no nearest point (the interval
+$(1,2)$ has no point nearest to $0$), so we take an infimum.
+
+\begin{definition}[Distance from a point to a set]
+\label{distance:def:dist}
+Let $(X,d)$ be a metric space, $A\subset X$ and $x\in X$. The
+\emph{distance from $x$ to $A$} is
+\[
+  \dist(x,A)=\inf\{d(x,a):a\in A\}\in[0,+\infty].
+\]
+\end{definition}
+
+The infimum is $+\infty$ when $A=\varnothing$, and a real number $\ge0$
+otherwise (the set of distances is non-empty and bounded below by $0$).
+For a single point, $\dist(x,\{a\})=d(x,a)$.
+
+\begin{intuition}
+$\dist(x,A)=0$ does \emph{not} say that $x\in A$: it says that there are
+points of $A$ as close to $x$ as we like. And $\dist(x,A)=r>0$ says that
+every point of $A$ is at distance at least $r$ from $x$, and that some
+points of $A$ are at distance less than $r+\eps$, for every $\eps>0$.
+\end{intuition}
+
+\begin{example}
+\label{distance:ex:dist-real}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item In $\R$, $\dist(0,(1,2))=1$: every $a\in(1,2)$ has
+        $\abs{0-a}=a>1$, and $a=1+\frac1n$ belongs to $(1,2)$ for $n\ge2$,
+        with $\abs{0-a}=1+\frac1n$, as close to $1$ as we like. Also
+        $\dist(1,(1,2))=0$, although $1\notin(1,2)$.
+  \item Every real number is at distance $0$ from $\Q$: for $x\in\R$ and
+        $\eps>0$, the interval $(x,x+\eps)$ contains a rational number $q$
+        (density of $\Q$ in $\R$), and $\abs{x-q}<\eps$. In the same way,
+        every real number is at distance $0$ from the irrational numbers
+        $\R\setminus\Q$, which are also dense.
+  \item In the space $\Bnd([0,1])$ with the supremum metric
+        (\cref{metric-spaces:def:sup-metric}), let $A$ be the set of
+        constant functions. For $f(x)=x$ and a constant $c$,
+        $d_\infty(f,c)=\max\{\abs c,\abs{1-c}\}$, which is smallest, equal to
+        $\frac12$, for $c=\frac12$. So $\dist(f,A)=\frac12$, attained at the
+        constant $\frac12$.
+\end{enumerate}
+\end{example}
+
+\subsection{Inequalities}
+
+\begin{proposition}[Monotonicity in the set]
+\label{distance:prop:dist-monotone}
+Let $x\in X$ and $A\subset B\subset X$. Then $\dist(x,B)\le\dist(x,A)$.
+If moreover $A\ne\varnothing$, then $\dist(x,A)\le\dist(x,B)+\diam B$.
+\end{proposition}
+
+\begin{proof}
+The first inequality is \cref{distance:lem:inf}~(i), since
+$\{d(x,a):a\in A\}\subset\{d(x,b):b\in B\}$. For the second, if
+$\diam B=+\infty$ there is nothing to prove; otherwise fix $a\in A$. For
+every $b\in B$, both $a$ and $b$ lie in $B$, so
+\[
+  \dist(x,A)\le d(x,a)\le d(x,b)+d(b,a)\le d(x,b)+\diam B .
+\]
+So $\dist(x,A)-\diam B$ is a lower bound of $\{d(x,b):b\in B\}$, and by
+\cref{distance:lem:inf}~(iii) it is at most $\dist(x,B)$.
+\end{proof}
+
+The next theorem is the most used property of the distance to a set: it
+moves no faster than the point.
+
+\begin{theorem}[The distance to a set is $1$-Lipschitz]
+\label{distance:thm:lipschitz}
+Let $S$ be a non-empty subset of $X$. For all $a,b\in X$,
+\[
+  \abs{\dist(a,S)-\dist(b,S)}\le d(a,b)
+  \qquad\text{and}\qquad
+  d(a,b)\le\dist(a,S)+\diam S+\dist(b,S).
+\]
+\end{theorem}
+
+\begin{proof}
+For every $x\in S$, $\dist(a,S)\le d(a,x)\le d(a,b)+d(b,x)$. So
+$\dist(a,S)-d(a,b)$ is a lower bound of $\{d(b,x):x\in S\}$, and by
+\cref{distance:lem:inf}~(iii),
+\[
+  \dist(a,S)-d(a,b)\le\dist(b,S),\quad\text{that is,}\quad
+  \dist(a,S)-\dist(b,S)\le d(a,b)
+\]
+(both distances are real since $S\ne\varnothing$). Exchanging $a$ and $b$
+gives $\dist(b,S)-\dist(a,S)\le d(a,b)$, and the two together give the first
+inequality.
+
+For the second, if $\diam S=+\infty$ there is nothing to prove. Otherwise,
+for $p,q\in S$, the polygon inequality gives
+$d(a,b)\le d(a,p)+d(p,q)+d(q,b)\le d(a,p)+\diam S+d(q,b)$. Fix $q$; the
+number $d(a,b)-\diam S-d(q,b)$ is a lower bound of $\{d(a,p):p\in S\}$, so
+it is at most $\dist(a,S)$. This gives $d(a,b)-\diam S-\dist(a,S)\le
+d(q,b)$ for every $q\in S$, and taking the infimum over $q$ gives
+$d(a,b)\le\dist(a,S)+\diam S+\dist(b,S)$.
+\end{proof}
+
+\begin{intuition}
+If $a$ moves to $b$, its distance to $S$ changes by at most $d(a,b)$:
+$\dist(\cdot,S)$ is $1$-Lipschitz (\cref{ch:uniform-continuity}). For a
+one-point set $S=\{c\}$ this is the reverse triangle inequality of
+\cref{metric-spaces:prop:triangle-consequences}. The second inequality
+says that two points close to a small set are close to each other.
+\end{intuition}
+
+\subsection{Unions and intersections}
+
+\begin{proposition}[Distance to a union]
+\label{distance:prop:union}
+Let $x\in X$ and let $\mathcal C$ be a collection of subsets of $X$. Then
+\[
+  \dist\Bigl(x,\bigcup\mathcal C\Bigr)=\inf\{\dist(x,A):A\in\mathcal C\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Write $U=\bigcup\mathcal C$, $m=\inf\{\dist(x,A):A\in\mathcal C\}$. Each
+$A\in\mathcal C$ is contained in $U$, so $\dist(x,U)\le\dist(x,A)$ by
+\cref{distance:prop:dist-monotone}; hence $\dist(x,U)\le m$. Conversely,
+each $z\in U$ lies in some $A\in\mathcal C$, and $d(x,z)\ge\dist(x,A)\ge m$.
+So $m$ is a lower bound of $\{d(x,z):z\in U\}$, and $m\le\dist(x,U)$.
+(If $\mathcal C$ is empty, or all its members are, both sides are
+$+\infty$.)
+\end{proof}
+
+For intersections there is only an inequality, and it can be strict.
+
+\begin{proposition}[Distance to an intersection]
+\label{distance:prop:intersection}
+Let $x\in X$ and let $\mathcal C$ be a non-empty collection of subsets of
+$X$. Then $\sup\{\dist(x,A):A\in\mathcal C\}\le\dist(x,\bigcap\mathcal C)$.
+\end{proposition}
+
+\begin{proof}
+$\bigcap\mathcal C\subset A$ for every $A\in\mathcal C$, so
+$\dist(x,A)\le\dist(x,\bigcap\mathcal C)$ by
+\cref{distance:prop:dist-monotone}.
+\end{proof}
+
+\begin{example}[Two discs that touch]
+\label{distance:ex:kissing-discs}
+In $\R^2$, let $A$ be the closed disc of radius $1$ centred at $(1,0)$ and
+$B$ the one centred at $(-1,0)$. They meet only at the origin, so
+$\dist((0,1),A\cap B)=\norm{(0,1)}_2=1$. But the distance from $(0,1)$ to
+$A$ is its distance to the centre $(1,0)$, namely $\sqrt2$, minus the radius
+(\cref{distance:exr:disc}):
+\[
+  \dist((0,1),A)=\dist((0,1),B)=\sqrt2-1\approx0.414<1 .
+\]
+\end{example}
+
+\subsection{Sets of real numbers}
+
+On $\R$ the order and the metric are tied together, and suprema are at
+distance zero from their sets. This is not a consequence of the
+definitions, which define $\sup$ through the order and $\dist$ through the
+metric.
+
+\begin{proposition}[Distance to a set of real numbers]
+\label{distance:prop:dist-sup}
+Let $S\subset\R$ be non-empty and bounded above, $M=\sup S$, and $z\in\R$.
+Then $\dist(z,S)\le\abs{z-M}$, with equality if $z\ge M$. In particular
+$\dist(M,S)=0$. The same holds with $\inf S$ for a set bounded below, with
+equality if $z\le\inf S$.
+\end{proposition}
+
+\begin{proof}
+Let $\eps>0$. By the approximation property there is $x\in S$ with
+$M-\eps<x\le M$.
+If $z<M$, we may also take $x>z$ (apply the approximation property with
+$\eps\le M-z$); then $\abs{z-x}=x-z\le M-z$, so $\dist(z,S)\le M-z=\abs{z-M}$.
+If $z\ge M$, then $\abs{z-x}=z-x<z-M+\eps$, so $\dist(z,S)<\abs{z-M}+\eps$
+for every $\eps$, hence $\dist(z,S)\le\abs{z-M}$. Moreover, every $x\in S$
+satisfies $x\le M\le z$, so $\abs{z-x}=z-x\ge z-M$; thus $z-M$ is a lower
+bound and $\dist(z,S)\ge z-M$. For $z=M$ this gives $\dist(M,S)=0$. The
+statement for infima follows by applying this one to
+$-S=\{-x:x\in S\}$, since $x\mapsto-x$ is an isometry of $\R$.
+\end{proof}
+
+\begin{pitfall}[A supremum in a subspace]
+In the subspace $X=(0,1)\cup[4,7)$ of $\R$, the upper bounds of $I=(0,1)$
+\emph{in $X$} are the points of $[4,7)$, and the least of them is $4$. So
+the supremum of $I$ in the ordered set $X$ is $4$, at distance $3$ from
+$I$. \Cref{distance:prop:dist-sup} uses that the supremum is taken in $\R$,
+where order and metric fit together.
+\end{pitfall}
+
+\subsection{The distance to a hyperplane}
+
+In an inner product space, the distance from a point to a hyperplane has a
+formula, and the infimum is attained at a unique point.
+
+\begin{theorem}[Distance to a hyperplane]
+\label{distance:thm:hyperplane}
+Let $V$ be a real vector space with an inner product and its norm
+(\cref{metric-spaces:def:inner}), $w\in V$ with $w\ne0$, $c\in\R$, and
+$H=\{x\in V:\inner wx=c\}$. For every $z\in V$,
+\[
+  \dist(z,H)=\frac{\abs{\inner wz-c}}{\norm w},
+\]
+and the point $z^*=z-\dfrac{\inner wz-c}{\norm w^2}\,w$ is the only point of
+$H$ at this distance from $z$.
+\end{theorem}
+
+\begin{proof}
+\emph{$z^*$ lies in $H$ and is at the stated distance.} Write
+$\lambda=(\inner wz-c)/\norm w^2$. Then
+$\inner w{z^*}=\inner wz-\lambda\inner ww=\inner wz-(\inner wz-c)=c$, and
+$\norm{z-z^*}=\abs\lambda\norm w=\abs{\inner wz-c}/\norm w$.
+
+\emph{No point of $H$ is closer.} Let $x\in H$. Then
+$\inner wz-c=\inner wz-\inner wx=\inner w{z-x}$, and by the
+Cauchy--Schwarz inequality
+$\abs{\inner wz-c}\le\norm w\norm{z-x}$, that is,
+$\norm{z-x}\ge\abs{\inner wz-c}/\norm w$. So this number is a lower bound
+of the distances, attained at $z^*$: it is $\dist(z,H)$.
+
+\emph{Uniqueness.} The vector $z-x$ splits as
+$(z-z^*)+(z^*-x)$, where $z-z^*=\lambda w$ and
+$\inner w{z^*-x}=c-c=0$. So the two pieces are orthogonal and
+$\norm{z-x}^2=\norm{z-z^*}^2+\norm{z^*-x}^2$ (expand the square as in the
+proof of \cref{metric-spaces:cor:inner-norm}). If $x$ is also at distance
+$\dist(z,H)=\norm{z-z^*}$ from $z$, then $\norm{z^*-x}=0$ and $x=z^*$.
+\end{proof}
+
+For example, in $\R^2$ with $w=(3,4)$, $c=5$ and $z=(1,3)$:
+$\inner wz-c=3+12-5=10$ and $\norm w_2=5$, so $\dist(z,H)=\frac{10}5=2$,
+attained at $z^*=(1,3)-\frac{10}{25}(3,4)=(1-1.2,\,3-1.6)=(-0.2,1.4)$; and
+indeed $3\cdot(-0.2)+4\cdot1.4=-0.6+5.6=5$.
+
+\begin{mlthread}[Margins of a linear classifier]
+A linear classifier on $\R^n$ predicts the label of $x$ from the sign of
+$\inner wx-c$. Its decision boundary is the hyperplane $H$ of
+\cref{distance:thm:hyperplane}, and the \emph{margin} of a training point
+$x$ is $\dist(x,H)=\abs{\inner wx-c}/\norm w_2$: how far the point is from
+being classified the other way. A support vector machine chooses $w$ and
+$c$ to make the smallest margin of the training set as large as possible.
+The division by $\norm w_2$ is essential: the number $\abs{\inner wx-c}$
+alone can be made as large as we like by scaling $w$ and $c$, without
+moving $H$.
+\end{mlthread}
+
+% =====================================================================
+\section{Isolated points and accumulation points}
+\label{distance:sec:isolated}
+% =====================================================================
+
+A point of a set is at distance zero from the set. The question is whether
+it is at distance zero from the \emph{other} points of the set.
+
+\begin{definition}[Isolated point, accumulation point]
+\label{distance:def:isolated}
+Let $S\subset X$ and $z\in X$.
+\begin{enumerate}[label=(\alph*)]
+  \item $z$ is an \emph{isolated point} of $S$ if $z\in S$ and
+        $\dist(z,S\setminus\{z\})>0$. The set of isolated points of $S$ is
+        written $\operatorname{iso}(S)$.
+  \item $z$ is an \emph{accumulation point} (or \emph{limit point}) of $S$
+        if $\dist(z,S\setminus\{z\})=0$. The set of accumulation points of
+        $S$ is written $\operatorname{acc}(S)$, or $\operatorname{acc}_X(S)$
+        when the ambient space must be named.
+\end{enumerate}
+\end{definition}
+
+By the definition of an infimum, $\dist(z,S\setminus\{z\})>0$ means that
+there is $r>0$ such that no point of $S$ other than $z$ lies at distance
+less than $r$ from $z$; and $\dist(z,S\setminus\{z\})=0$ means that for
+every $r>0$ some point of $S$ other than $z$ lies at distance less than $r$
+from $z$. An accumulation point of $S$ need not belong to $S$; an isolated
+point does by definition.
+
+\begin{example}
+\label{distance:ex:isolated}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item In a discrete metric space, $\dist(z,S\setminus\{z\})\ge1$ for
+        every $S$ and $z$ (or $+\infty$), so every point of every set is
+        isolated in it, and no set has accumulation points.
+  \item In $\R$, every $n\in\N$ is isolated in $\N$:
+        $\dist(n,\N\setminus\{n\})=1$. No real number is an accumulation
+        point of $\N$.
+  \item Let $S=\{\frac1n:n\in\N\}\cup\{0\}\subset\R$. For $n\ge1$, the
+        point of $S\setminus\{\frac1n\}$ nearest to $\frac1n$ is
+        $\frac1{n+1}$, so
+        $\dist(\frac1n,S\setminus\{\frac1n\})=\frac1n-\frac1{n+1}
+        =\frac1{n(n+1)}>0$, and every $\frac1n$ is isolated. But
+        $\dist(0,S\setminus\{0\})=\inf\{\frac1n:n\in\N\}=0$: the point $0$
+        is an accumulation point of $S$, and also of
+        $S\setminus\{0\}$, to which it does not belong.
+  \item By \cref{distance:ex:dist-real}~(b), every real number is an
+        accumulation point of $\Q$ (and of $\R\setminus\Q$): $\Q$ has no
+        isolated points, and $\operatorname{acc}(\Q)=\R$.
+\end{enumerate}
+\end{example}
+
+\begin{theorem}[Isolated points and accumulation points]
+\label{distance:thm:iso-acc}
+Let $S\subset X$ and $z\in X$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $z\notin S$, then $z\in\operatorname{acc}(S)$ if and only if
+        $\dist(z,S)=0$.
+  \item If $z\in S$, then $z\in\operatorname{acc}(S)$ if and only if
+        $z\notin\operatorname{iso}(S)$.
+  \item $S$ is the disjoint union of $\operatorname{iso}(S)$ and
+        $S\cap\operatorname{acc}(S)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) If $z\notin S$, then $S\setminus\{z\}=S$. (ii) If $z\in S$, the number
+$\dist(z,S\setminus\{z\})$ is either $>0$ ($z$ isolated) or $=0$ ($z$ an
+accumulation point), and not both. (iii) is (ii) for every $z\in S$.
+\end{proof}
+
+The next characterization explains the name: near an accumulation point,
+the set has infinitely many points.
+
+\begin{proposition}[Infinitely many points nearby]
+\label{distance:prop:infinitely-many}
+$z\in\operatorname{acc}(S)$ if and only if, for every $r>0$, infinitely
+many points of $S$ lie at distance less than $r$ from $z$.
+\end{proposition}
+
+\begin{proof}
+If infinitely many points of $S$ lie within $r$ of $z$, at least one of
+them differs from $z$, so $\dist(z,S\setminus\{z\})<r$; if this holds for
+every $r>0$, then $\dist(z,S\setminus\{z\})=0$.
+
+Conversely, let $z\in\operatorname{acc}(S)$ and suppose that, for some
+$r>0$, only finitely many points of $S\setminus\{z\}$ lie within $r$ of
+$z$, say $x_1,\dots,x_k$. There is at least one ($k\ge1$), since
+$\dist(z,S\setminus\{z\})=0<r$. Let
+$\rho=\min\{r,d(z,x_1),\dots,d(z,x_k)\}$, a positive number since each
+$x_i\ne z$. Every point of $S\setminus\{z\}$ is then at distance at least
+$\rho$ from $z$: it is either one of the $x_i$, or at distance $\ge r$. So
+$\dist(z,S\setminus\{z\})\ge\rho>0$, a contradiction.
+\end{proof}
+
+\begin{corollary}
+\label{distance:cor:finite}
+A finite set has no accumulation points, and all its points are isolated.
+\end{corollary}
+
+\begin{proof}
+By \cref{distance:prop:infinitely-many}, an accumulation point of $F$
+would have infinitely many points of $F$ nearby. All points of $F$ are then
+isolated by \cref{distance:thm:iso-acc}~(iii).
+\end{proof}
+
+\begin{proposition}[Behaviour under inclusions and subspaces]
+\label{distance:prop:acc-inclusion}
+Let $A\subset B\subset X$ and $S\subset Z\subset X$.
+\begin{enumerate}[label=(\roman*)]
+  \item $\operatorname{acc}(A)\subset\operatorname{acc}(B)$ and
+        $A\cap\operatorname{iso}(B)\subset\operatorname{iso}(A)$.
+  \item $\operatorname{acc}_Z(S)=Z\cap\operatorname{acc}_X(S)$, where $Z$
+        carries the induced metric.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) For every $z$, $A\setminus\{z\}\subset B\setminus\{z\}$, so
+$\dist(z,B\setminus\{z\})\le\dist(z,A\setminus\{z\})$
+(\cref{distance:prop:dist-monotone}). If the right-hand side is $0$, so is
+the left: $\operatorname{acc}(A)\subset\operatorname{acc}(B)$. If the
+left-hand side is $>0$ and $z\in A$, so is the right:
+$A\cap\operatorname{iso}(B)\subset\operatorname{iso}(A)$.
+(ii) For $z\in Z$, the distances from $z$ to the points of $S\setminus\{z\}$
+are the same in $Z$ and in $X$, so $\dist(z,S\setminus\{z\})$ is the same
+number in both spaces.
+\end{proof}
+
+In a normed space, no point is isolated.
+
+\begin{proposition}[Normed spaces have no isolated points]
+\label{distance:prop:normed-no-isolated}
+Let $V$ be a normed space with $V\ne\{0\}$. Every point of $V$ is an
+accumulation point of $V$.
+\end{proposition}
+
+\begin{proof}
+Let $z\in V$ and choose $v\in V$ with $v\ne0$. For $t>0$, the point
+$z+tv$ differs from $z$ and $d(z,z+tv)=\norm{tv}=t\norm v$. As $t$ can be
+as small as we like, $\dist(z,V\setminus\{z\})=0$.
+\end{proof}
+
+% =====================================================================
+\section{The distance between two sets}
+\label{distance:sec:set-set}
+% =====================================================================
+
+\begin{definition}[Distance between sets]
+\label{distance:def:dist-sets}
+For $A,B\subset X$, the \emph{distance between $A$ and $B$} is
+\[
+  \dist(A,B)=\inf\{d(a,b):a\in A,\ b\in B\}\in[0,+\infty].
+\]
+\end{definition}
+
+\begin{proposition}
+\label{distance:prop:dist-sets}
+Let $A,B\subset X$ and $x\in X$.
+\begin{enumerate}[label=(\roman*)]
+  \item $\dist(A,B)=\inf\{\dist(a,B):a\in A\}$.
+  \item $\dist(A,B)\le\dist(x,A)+\dist(x,B)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If $A$ or $B$ is empty, both sides are $+\infty$. Otherwise let
+$m=\inf\{\dist(a,B):a\in A\}$. For $a\in A$ and $b\in B$,
+$d(a,b)\ge\dist(a,B)\ge m$, so $m\le\dist(A,B)$. Conversely, for each
+$a\in A$, $\dist(A,B)$ is a lower bound of $\{d(a,b):b\in B\}$, so
+$\dist(A,B)\le\dist(a,B)$; hence $\dist(A,B)\le m$.
+
+(ii) If $A$ or $B$ is empty, the right-hand side is $+\infty$. Otherwise
+let $\eps>0$ and choose $a\in A$, $b\in B$ with
+$d(x,a)<\dist(x,A)+\frac\eps2$ and $d(x,b)<\dist(x,B)+\frac\eps2$. Then
+$\dist(A,B)\le d(a,b)\le d(a,x)+d(x,b)<\dist(x,A)+\dist(x,B)+\eps$. As
+$\eps$ is arbitrary, (ii) follows.
+\end{proof}
+
+Two sets that meet are at distance $0$; the converse fails, and not only for
+sets that ``touch''.
+
+\begin{example}[Disjoint sets at distance zero]
+\label{distance:ex:hyperbola}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item In $\R$, $\dist((0,1),(1,2))=0$: the points $1-\frac1n$ and
+        $1+\frac1n$ are at distance $\frac2n$.
+  \item In $\R^2$, let $A=\{(x,\frac1x):x>0\}$ (a branch of hyperbola) and
+        $B=\{(x,0):x\in\R\}$ (the horizontal axis). They are disjoint, but
+        $d_2((n,\frac1n),(n,0))=\frac1n$, so $\dist(A,B)=0$. Unlike the
+        intervals in (a), neither set has a point at distance $0$ from the
+        other: $\dist(a,B)=\frac1x>0$ for $a=(x,\frac1x)\in A$. The distance
+        is approached only ``at infinity''.
+\end{enumerate}
+\end{example}
+
+\begin{pitfall}[The distance between sets is not a metric]
+$\dist(A,B)$ is symmetric, non-negative and satisfies
+$\dist(\{a\},\{b\})=d(a,b)$, but it is not a metric on the non-empty subsets
+of $X$. Disjoint sets can be at distance $0$
+(\cref{distance:ex:hyperbola}), and the triangle inequality fails: in $\R$,
+$\dist(\{0\},\{2\})=2$, but $\dist(\{0\},[0,2])+\dist([0,2],\{2\})=0+0$. A
+genuine metric between sets, the \emph{Hausdorff distance}, is the subject
+of \cref{ch:boundedness}.
+\end{pitfall}
+
+% =====================================================================
+\section{Nearest points}
+\label{distance:sec:nearest}
+% =====================================================================
+
+\begin{definition}[Nearest point]
+\label{distance:def:nearest}
+Let $S\subset X$ and $z\in X$. A point $s\in S$ is a \emph{nearest point of
+$S$ to $z$} if $d(z,s)=\dist(z,S)$.
+\end{definition}
+
+Equivalently, $s$ is a point of $S$ at which the function
+$x\mapsto d(z,x)$ attains its minimum over $S$. Like the minimum of any
+function, it may fail to exist, it may not be unique, and it may be
+uninformative.
+
+\begin{example}
+\label{distance:ex:nearest}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{None.} In $\R$, $\dist(5,(7,8))=2$, but every point
+        $s\in(7,8)$ has $\abs{5-s}=s-5>2$: there is no nearest point.
+  \item \emph{Several.} $[0,1]\cup[3,4]$ has two nearest points to $2$,
+        namely $1$ and $3$, both at distance $1$.
+  \item \emph{All of them.} Every point of the unit circle of $\R^2$ is a
+        nearest point to the origin.
+  \item \emph{It depends on the metric.} In $(\R^2,d_\infty)$, the
+        distance from $z=(0,1)$ to the horizontal axis $L$ is $1$, since
+        $d_\infty(z,(t,0))=\max\{\abs t,1\}\ge1$; and every point $(t,0)$
+        with $\abs t\le1$ is at distance exactly $1$. So $z$ has infinitely
+        many nearest points on $L$. For $d_2$, the nearest point is unique,
+        $(0,0)$, by \cref{distance:thm:hyperplane}.
+\end{enumerate}
+\end{example}
+
+When does every point have a nearest point in $S$? For subsets of $\R^n$,
+the answer is: exactly when $S$ is non-empty and closed
+(\cref{ch:open-closed}); the proof needs compactness and is in
+\cref{ch:metric-compactness}. Ó Searcóid characterizes the subsets with
+this property in every metric space; see the reading guide.
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-\'O Searc\'oid & 2 \\
-L\'opez & --- \\
-McCluskey \& McMaster & ---
-\end{tabular}
+\textbf{Ó Searcóid.} Chapter~2 is the model for this one, with the same
+order: diameter (2.1, with Theorem~2.1.4 for subsets of $\R$), distance
+from a point to a set (2.2, with Theorem~2.2.5 for suprema), the
+inequalities of 2.3 (Theorems~2.3.1, 2.3.2:
+\cref{distance:prop:dist-monotone,distance:thm:lipschitz}), unions and
+intersections (2.4, with the two kissing discs of Example~2.4.2), isolated
+points (2.5) and accumulation points (2.6), distance between sets (2.7)
+and nearest points (2.8). Two of his results are in the reading guide
+rather than here: Theorem~2.8.3, which characterizes the spaces that have
+a nearest point to every point of every superspace through pointlike
+functions, and Theorem~2.8.4, which shows that $\R$ has this property. The
+hyperplane formula is his Example~2.2.4, without proof; here it is
+\cref{distance:thm:hyperplane}.
+
+\textbf{López.} The distance from a point to a set is Definition~4.4.6,
+with Example~4.22 and Proposition~4.4.7 (a point is adherent to $A$ if and
+only if its distance to $A$ is $0$; see \cref{ch:closure-interior}).
+Accumulation and isolated points are defined in topological spaces, with
+neighbourhoods, in Definition~3.3.9; \cref{ch:bases-neighbourhoods}
+connects the two definitions.
+
+\textbf{McCluskey \& McMaster} do not treat these notions separately.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item Suprema and infima are taken in $[-\infty,+\infty]$, with
+        $\sup\varnothing=-\infty$ and $\inf\varnothing=+\infty$.
+  \item $\diam A=\sup_{a,b\in A}d(a,b)$; on $\R$,
+        $\diam S=\sup S-\inf S$.
+  \item $\dist(x,A)=\inf_{a\in A}d(x,a)$ decreases when $A$ grows, satisfies
+        $\abs{\dist(a,S)-\dist(b,S)}\le d(a,b)$, equals the infimum of the
+        distances to the pieces of a union, and is at least the supremum of
+        the distances to the members of an intersection.
+  \item In an inner product space,
+        $\dist(z,\{\inner wx=c\})=\abs{\inner wz-c}/\norm w$, attained at a
+        unique point.
+  \item $z$ is isolated in $S$ if $z\in S$ and
+        $\dist(z,S\setminus\{z\})>0$, an accumulation point of $S$ if
+        $\dist(z,S\setminus\{z\})=0$, that is, when infinitely many points
+        of $S$ lie within every distance $r>0$ of $z$.
+        Finite sets have no accumulation points; normed spaces
+        $\ne\{0\}$ have no isolated points.
+  \item $\dist(A,B)$ can be $0$ for disjoint sets and is not a metric on
+        sets.
+  \item Nearest points may not exist, may not be unique, and depend on the
+        metric.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Distance to a disc]
+\label{distance:exr:disc}
+In $(\R^2,d_2)$, let $D=\{x:\norm{x-c}_2\le r\}$ be the closed disc with
+centre $c$ and radius $r>0$. Show that
+$\dist(z,D)=\max\{\norm{z-c}_2-r,0\}$ for every $z\in\R^2$, and find a
+nearest point of $D$ to $z$. Check the value $\sqrt2-1$ of
+\cref{distance:ex:kissing-discs}.
+\hint{for $x\in D$, $\norm{z-x}_2\ge\norm{z-c}_2-\norm{c-x}_2$; when
+$z\notin D$, try the point of $D$ on the segment from $c$ to $z$.}
+\end{exercise}
+
+\begin{exercise}[Diameter of a union]
+\label{distance:exr:diam-union}
+Let $A,B$ be non-empty subsets of $X$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $\diam(A\cup B)\le\diam A+\dist(A,B)+\diam B$.
+  \item Deduce that $\diam(A\cup B)\le\diam A+\diam B$ if $A\cap B\ne
+        \varnothing$, and give an example in $\R$ showing that this fails
+        for disjoint sets.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Distance to the integers]
+\label{distance:exr:integers}
+For $z\in\R$, compute $\dist(z,\Z)$ and the nearest points of $\Z$ to $z$.
+For which $z$ are there two nearest points?
+\end{exercise}
+
+\begin{exercise}[A line for the taxicab metric]
+\label{distance:exr:taxicab-line}
+In $(\R^2,d_1)$, let $L=\{(t,-t):t\in\R\}$ and $z=(0,2)$. Compute
+$\dist(z,L)$ and find all the nearest points of $L$ to $z$. Compare with
+the Euclidean metric.
+\hint{$\abs t+\abs{t+2}\ge\abs{(t+2)-t}$.}
+\end{exercise}
+
+\begin{exercise}[Finitely many points do not matter]
+\label{distance:exr:finite-change}
+Let $S\subset X$ and let $F\subset X$ be finite. Show that
+$\operatorname{acc}(S\cup F)=\operatorname{acc}(S)
+=\operatorname{acc}(S\setminus F)$.
+\end{exercise}
+
+\begin{exercise}[The supremum of a set of reals]
+\label{distance:exr:sup}
+Let $S\subset\R$ be non-empty and bounded above. Show that $\sup S$ belongs
+to $S$ or is an accumulation point of $S$ (or both). Give an example of
+each of the three cases.
+\end{exercise}
+
+\begin{exercise}[A function equal to $0$ on one set and $1$ on another]
+\label{distance:exr:urysohn}
+Let $A,B$ be non-empty subsets of $X$ with $\dist(A,B)>0$. Show that
+\[
+  f(x)=\frac{\dist(x,A)}{\dist(x,A)+\dist(x,B)}
+\]
+is defined for every $x\in X$, takes its values in $[0,1]$, and equals $0$
+on $A$ and $1$ on $B$. (\Cref{ch:separation} builds such functions in much
+greater generality.)
+\end{exercise}
+
+\begin{exercise}[A double sequence]
+\label{distance:exr:double}
+Let $S=\{\frac1m+\frac1n:m,n\in\N\}\subset\R$. Show that
+$\operatorname{acc}(S)=\{\frac1k:k\in\N\}\cup\{0\}$.
+\hint{for $z>0$ not of the form $\frac1k$, show that only finitely many
+points of $S$ lie within a suitable distance of $z$, and use
+\cref{distance:prop:infinitely-many}.}
+\end{exercise}
+
+\begin{exercise}[The Hamming cube]
+\label{distance:exr:hamming}
+In $\{0,1\}^n$ with the Hamming distance $h$
+(\cref{metric-spaces:ex:hamming}), compute the diameter of the whole space,
+and $\dist(x,A)$ for $x=00\cdots0$ and $A$ the set of words with exactly $k$
+letters equal to $1$, $0\le k\le n$. Which points are isolated?
+\end{exercise}
+
+\begin{exercise}[Adding the points at distance zero]
+\label{distance:exr:closure-preview}
+For $A\subset X$, let $A'=\{y\in X:\dist(y,A)=0\}$. Show that
+$\dist(x,A')=\dist(x,A)$ for every $x\in X$.
+\hint{one inequality is monotonicity; for the other, use
+\cref{distance:thm:lipschitz}.}
+\end{exercise}
