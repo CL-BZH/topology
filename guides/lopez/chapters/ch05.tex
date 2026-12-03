@@ -1,0 +1,287 @@
+% Reading guide to Lopez, Chapter 5: Continuity
+\chapter{Continuity}
+\label{lo5}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+López & Topic & The book \\
+\midrule
+5.1 & continuity at a point and on a space &
+  Definition~\bookref{continuous-maps:def:continuous},
+  Theorem~\bookref{continuous-maps:thm:criteria} \\
+ & sequences &
+  Theorem~\bookref{convergence-nets:thm:first-countable} \\
+5.2 & restrictions, compositions, pasting lemma &
+  Proposition~\bookref{continuous-maps:prop:building} \\
+5.3 & real functions; maps into $\R^n$ &
+  Proposition~\bookref{continuity:prop:algebra},
+  Theorem~\bookref{products:thm:universal} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The metric version is the book's \bookch{ch:continuity}, the topological
+one its \bookch{ch:continuous-maps}.
+
+% =====================================================================
+\section{What López does differently}
+% =====================================================================
+
+\paragraph{Continuity at a point first.} López defines continuity at a
+point by neighbourhoods (Definition~5.1.1) and spends time locating the
+points of continuity of maps between unusual topologies (Proposition~5.1.4
+and many worked exercises). The book defines both notions together and
+concentrates on global criteria.
+
+\paragraph{Sets defined by equations and inequalities.} His Section~5.3
+uses continuity to show that sets such as spheres and half-spaces are closed
+or open, as the book does in Example~\bookref{continuity:ex:inequalities}.
+
+\paragraph{What is not here.} Uniform continuity appears only in
+Exercise~5.5.7; the book has a chapter on it
+(\bookch{ch:uniform-continuity}).
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Continuity depends on both topologies]
+Many exercises ask for the continuity of a familiar formula ($x^3$,
+$\sin x$, $x-1$) for unfamiliar topologies. Continuity is a property of the
+map \emph{and} of the topologies on both sides: making the domain finer, or
+the codomain coarser, can only help.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{lexercise}{5.5.1}{Cube and sine on the Sorgenfrey line}
+Is $x\mapsto x^3$ continuous from $(\R,\tau_S)$ to itself? And $\sin$?
+\end{lexercise}
+\solutionhead
+$x^3$ is an increasing bijection of $\R$, and the preimage of $[a,b)$ is
+$[\sqrt[3]a,\sqrt[3]b)$: it is continuous (in fact a homeomorphism). $\sin$ is
+not: the preimage of $[1,2)$ is $\{\frac\pi2+2k\pi\}$, which is not open.
+More precisely, $\sin$ is continuous at $x$ for $\tau_S$ iff for every
+$\eps>0$ there is $\delta>0$ with $\sin x\le\sin z<\sin x+\eps$ for
+$x\le z<x+\delta$, that is, iff $\sin$ is non-decreasing on some
+$[x,x+\delta)$: exactly at the points of $\bigcup_k[-\frac\pi2+2k\pi,
+\frac\pi2+2k\pi)$.
+
+\begin{lexercise}{5.5.2}{Maps between two Sierpiński spaces}
+On $X=\{a,b\}$ with $\tau_1=\{\varnothing,X,\{a\}\}$ and
+$\tau_2=\{\varnothing,X,\{b\}\}$, find the continuous maps $(X,\tau_i)\to
+(X,\tau_j)$.
+\end{lexercise}
+\solutionhead
+There are four maps: the identity, the swap $s$, and the two constants.
+Constants are always continuous. The identity is continuous from $\tau_i$ to
+$\tau_j$ iff $\tau_j\subset\tau_i$, that is, iff $i=j$. The swap pulls
+$\{a\}$ back to $\{b\}$ and $\{b\}$ back to $\{a\}$, so it is continuous iff
+$i\ne j$. Hence for $i=j$: the identity and the constants; for $i\ne j$: the
+swap and the constants.
+
+\begin{lexercise}{5.5.3}{A translation}
+Study the continuity of $f(x)=x-1$ for the topologies of Example~2.12 on the
+domain and the codomain.
+\end{lexercise}
+\solutionhead
+All these topologies (discrete, Sorgenfrey and its left version, the four
+order topologies, and the Euclidean one) are invariant under translations:
+$O$ is open iff $O+c$ is, since translations map each basis to itself. So
+$f$ is a homeomorphism of each of them, and $f$ is continuous from $\tau_1$ to
+$\tau_2$ iff the identity is, that is, iff $\tau_2\subset\tau_1$. With the
+same topology on both sides, $f$ is always continuous. With different ones,
+use the comparisons of Example~2.13: for instance $\tau_{sr}\subset\tau_r
+\subset\tau_S$ and $\tau_{sr}\subset\tau_u\subset\tau_S$, while $\tau_u$ and
+$\tau_r$ are not comparable.
+
+\begin{lexercise}{5.5.4}{Squares and successors on $\N$}
+For the topologies $\tau=\{\varnothing,\N\}\cup\{A_n\}$, $A_n=\{1,\dots,n\}$,
+and $\tau'=\{\varnothing\}\cup\{B_n\}$, $B_n=\{n,n+1,\dots\}$, of
+Exercise~2.2, study the continuity of $f(x)=x^2$ and $g(x)=x+1$.
+\end{lexercise}
+\solutionhead
+For $\tau$ on both sides: $f^{-1}(A_n)=\{x:x^2\le n\}=A_{\lfloor\sqrt
+n\rfloor}$ and $g^{-1}(A_n)=A_{n-1}$ (empty for $n=1$): both continuous. For
+$\tau'$ on both sides: $f^{-1}(B_n)=B_{\lceil\sqrt n\rceil}$ and
+$g^{-1}(B_n)=B_{n-1}$ ($\N$ for $n=1$): both continuous. With $\tau$ on one
+side and $\tau'$ on the other, neither is continuous: preimages of $A_n$ are
+finite and non-empty, those of $B_n$ ($n\ge2$) infinite and not $\N$.
+
+\begin{lexercise}{5.5.5}{A projection from the included point topology}
+On $\R^2$ with the topology whose non-empty open sets are those containing
+$p=(0,0)$, where is $(x,y)\mapsto x$ continuous into $(\R,\tau_u)$?
+\end{lexercise}
+\solutionhead
+The smallest neighbourhood of $q$ is $\{q,p\}$, with image $\{q_1,0\}$. The
+projection is continuous at $q$ iff every Euclidean neighbourhood of $q_1$
+contains $0$, that is, iff $q_1=0$. So it is continuous exactly on the
+$y$-axis.
+
+\begin{lexercise}{5.5.6}{Projections of product bases}
+Show that the projections $(\R^2,\tau(\beta_1\times\beta_2))\to(\R,
+\tau(\beta_i))$ are continuous, for the bases $\beta_i$ of Exercise~2.1.
+\end{lexercise}
+\solutionhead
+It suffices to pull back basic sets (Proposition~5.1.2). For $B\in\beta_1$,
+$p_1^{-1}(B)=B\times\R=\bigcup_{C\in\beta_2}B\times C$, a union of basic sets,
+since the members of $\beta_2$ cover $\R$. Similarly for $p_2$.
+
+\begin{lexercise}{5.5.7}{Uniform continuity by sequences}
+Show that $f\colon X\to Y$ between metric spaces is uniformly continuous iff
+$d(x_n,z_n)\to0$ implies $d'(f(x_n),f(z_n))\to0$.
+\end{lexercise}
+\solutionhead
+If $f$ is uniformly continuous, given $\eps$ take $\delta$; for $n$ large
+$d(x_n,z_n)<\delta$, so $d'(f(x_n),f(z_n))<\eps$. If not, there are $\eps>0$
+and $x_n$, $z_n$ with $d(x_n,z_n)<\frac1n$ and $d'(f(x_n),f(z_n))\ge\eps$, a
+pair of sequences violating the condition. (The book's
+Proposition~\bookref{uniform-continuity:prop:sequential}.)
+
+\begin{lexercise}{5.5.8}{Open sets as preimages}
+In a metric space, show that $O$ is open iff $O=f^{-1}(G)$ for some
+continuous $f\colon X\to\R$ and open $G\subset\R$.
+\end{lexercise}
+\solutionhead
+Preimages of open sets under continuous maps are open. Conversely, if
+$O=X$ take $f=0$, $G=\R$; otherwise $f(x)=d(x,X\setminus O)$ is continuous
+(Exercise~5.11), and $f(x)>0$ iff $x\notin\cl{X\setminus O}=X\setminus O$; so
+$O=f^{-1}((0,\infty))$.
+
+\begin{lexercise}{5.5.9}{Fixed points form a closed set}
+For continuous $f\colon X\to X$ on a metric space, show that $\{x:f(x)=x\}$
+is closed, and find a non-metrizable space where this fails.
+\end{lexercise}
+\solutionhead
+The argument needs only the Hausdorff property. If $f(x)\ne x$, choose
+disjoint open $U\ni x$ and $V\ni f(x)$. On the neighbourhood $U\cap
+f^{-1}(V)$ of $x$, $f(z)\in V$ and $z\in U$, so $f(z)\ne z$. In the
+Sierpiński space $\{a,b\}$ with open sets $\varnothing,\{a\},X$, the constant
+map to $a$ is continuous and its fixed points form $\{a\}$, which is not
+closed.
+
+\begin{lexercise}{5.5.10}{Indicator of the rationals}
+For the distance of 4.6.4, show that $f=\ind_\Q\colon(\R,d)\to(\R,d)$ is
+continuous at $0$.
+\end{lexercise}
+\solutionhead
+For $r<1$, $B_r(0)=\{x\in\Q:\abs x<r\}$, since irrational points are at
+distance more than $1$ from $0$. On this ball $f=1=f(0)$. So $f$ is continuous
+at $0$. (In the same way, $B_r(x)\subset x+\Q$ for $r<1$, and $f$ is constant
+on $x+\Q$: $f$ is continuous everywhere.)
+
+\begin{lexercise}{5.5.11}{A map of a four-point space}
+On $X=\{a,b,c,d\}$ with open sets $\varnothing$, $X$, $\{a\}$, $\{b\}$,
+$\{a,b\}$, $\{b,c,d\}$, study the continuity of $f$ with $f(a)=b$, $f(b)=d$,
+$f(c)=b$, $f(d)=c$.
+\end{lexercise}
+\solutionhead
+The smallest neighbourhoods are $U_a=\{a\}$, $U_b=\{b\}$,
+$U_c=U_d=\{b,c,d\}$, and $f$ is continuous at $x$ iff $f(U_x)\subset
+U_{f(x)}$. At $a$: $\{b\}\subset U_b$, yes. At $b$: $\{d\}\subset U_d$, yes.
+At $c$: $f(U_c)=\{b,c,d\}\not\subset U_b$, no. At $d$: $f(U_d)=\{b,c,d\}=U_c$,
+yes. So $f$ is not continuous ($f^{-1}(\{b\})=\{a,c\}$ is not open), and it is
+continuous at every point except $c$.
+
+\begin{lexercise}{5.5.12}{The sine for the Euclidean and right order
+topologies}
+Study the continuity of $\sin$ for $\tau_u$ and $\tau_r$ on each side.
+\end{lexercise}
+\solutionhead
+$(\tau_u,\tau_u)$: continuous. $(\tau_u,\tau_r)$: not, since
+$\sin^{-1}([0,\infty))=\bigcup_k[2k\pi,(2k+1)\pi]$ is not open. $(\tau_r,
+\tau_u)$ and $(\tau_r,\tau_r)$: not, since the non-empty open sets of
+$\tau_r$ are unbounded above and contain rays, while for instance
+$\sin^{-1}([\frac12,\infty))$ (open for $\tau_r$) and $\sin^{-1}((\frac12,
+2))$ (open for $\tau_u$) are non-empty and contain no ray.
+
+\begin{lexercise}{5.5.13}{The pasting lemma}
+If $X=\bigcup_iA_i$ with $A_i$ open and each $f|_{A_i}$ continuous, show that
+$f$ is continuous; same for finitely many closed $A_i$; and give a
+counterexample with infinitely many closed sets.
+\end{lexercise}
+\solutionhead
+For $O$ open, $f^{-1}(O)=\bigcup_i(f|_{A_i})^{-1}(O)$, and each set in the
+union is open in $A_i$, hence in $X$ since $A_i$ is open. For finitely many
+closed $A_i$, argue with closed sets: $f^{-1}(F)$ is a finite union of sets
+closed in $A_i$, hence in $X$. With the closed sets $\{x\}$, $x\in\R$, every
+map has continuous restrictions, but the indicator of $(0,\infty)$ is not
+continuous. (The book's
+Proposition~\bookref{continuous-maps:prop:building}.)
+
+\begin{lexercise}{5.5.14}{Indicator functions}
+Study the continuity of $\ind_A\colon X\to\R$.
+\end{lexercise}
+\solutionhead
+$\ind_A$ is continuous at $x$ iff it is constant near $x$, that is, iff
+$x\in\interior A$ or $x\in\interior{(X\setminus A)}$. So its points of
+discontinuity are exactly the points of $\bd A$, and $\ind_A$ is continuous
+iff $A$ is open and closed.
+
+\begin{lexercise}{5.5.15}{Three criteria}
+Show that $f$ is continuous iff for all $B\subset Y$: (i)
+$f^{-1}(\operatorname{int}B)\subset\operatorname{int}f^{-1}(B)$; or (ii)
+$f^{-1}(\operatorname{ext}B)\subset\operatorname{ext}f^{-1}(B)$; or (iii)
+$\bd f^{-1}(B)\subset f^{-1}(\bd B)$.
+\end{lexercise}
+\solutionhead
+(i) If $f$ is continuous, $f^{-1}(\operatorname{int}B)$ is an open subset of
+$f^{-1}(B)$. Conversely, for $B$ open, (i) gives $f^{-1}(B)\subset
+\operatorname{int}f^{-1}(B)$, so $f^{-1}(B)$ is open. (ii) is (i) for
+$Y\setminus B$, since $\operatorname{ext}B=\operatorname{int}(Y\setminus B)$
+and $f^{-1}(Y\setminus B)=X\setminus f^{-1}(B)$. (iii) If $f$ is continuous,
+$f^{-1}(\cl B)$ is closed and contains $f^{-1}(B)$, so $\cl{f^{-1}(B)}\subset
+f^{-1}(\cl B)$, and likewise for $Y\setminus B$; intersecting,
+$\bd f^{-1}(B)\subset f^{-1}(\bd B)$. Conversely, if $B$ is closed then
+$\bd B\subset B$, and (iii) gives $\bd f^{-1}(B)\subset f^{-1}(B)$: the set
+$f^{-1}(B)$ contains its boundary, so it is closed.
+
+\begin{lexercise}{5.5.16}{The topological sum}
+For pairwise disjoint spaces $X_i$, show that the topological sum
+$\{O\subset X:O\cap X_i\in\tau_i\ \forall i\}$ is the finest topology on
+$X=\bigsqcup X_i$ making all the inclusions continuous.
+\end{lexercise}
+\solutionhead
+The preimage of $O$ under the inclusion of $X_i$ is $O\cap X_i$; so the
+inclusions are continuous for the sum topology, and if a topology makes them
+continuous, each of its open sets has open traces, hence belongs to the sum
+topology.
+
+\begin{lexercise}{5.5.17}{Continuous self-maps of $(\N,\tau)$}
+For $\tau=\{\varnothing,\N\}\cup\{A_n\}$, find the continuous maps
+$(\N,\tau)\to(\N,\tau)$.
+\end{lexercise}
+\solutionhead
+The open sets are the initial segments of $\N$ (with $\varnothing$ and $\N$).
+$f$ is continuous iff every $f^{-1}(A_n)=\{x:f(x)\le n\}$ is an initial
+segment. If $f$ is non-decreasing, this holds. If $x<y$ and $f(x)>f(y)=n$,
+then $y$ is in $f^{-1}(A_n)$ and $x$ is not, so it is not an initial
+segment. The continuous maps are the non-decreasing maps.
+
+\begin{lexercise}{5.5.18}{Thin sets}
+Show that a proper affine subspace of $\R^n$, the sphere $S^n\subset
+\R^{n+1}$ and a cylinder in $\R^3$ have empty interior.
+\end{lexercise}
+\solutionhead
+In each case, every point $x$ of the set has points outside it arbitrarily
+close: $x+tv$ with $v$ orthogonal to the direction of the affine subspace;
+$(1+t)x$ for the sphere; $((1+t)x_1,(1+t)x_2,x_3)$ for the cylinder
+$\{x_1^2+x_2^2=1\}$; with $t\ne0$ small.
+
+\begin{lexercise}{5.5.19}{Polygonal regions}
+Show that the region bounded by a polygon in the plane is open.
+\end{lexercise}
+\solutionhead
+For a convex polygon, the open region is a finite intersection of open
+half-planes $\{\ell_i>0\}$ with $\ell_i$ affine, hence open. In general, the
+polygon $P$ is compact, so $\R^2\setminus P$ is open, and the region bounded
+by $P$ is a component of it (the bounded one); components of open subsets of
+$\R^2$ are open, because balls are connected
+(Theorem~\bookref{connectedness:thm:open}).
