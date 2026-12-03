@@ -1,2 +1,82 @@
-% Solutions to the exercises of Chapter 10: Contractions and Baire's Theorem
-% (none yet: the chapter is not written)
+% Solutions to the exercises of Chapter 10 (Contractions and Baire's Theorem)
+\solchapter{ch:fixed-points-baire}{Contractions and Baire's Theorem}
+
+% ---------------------------------------------------------------------
+\solution{fixed-points-baire:exr:cosine}
+$\cos$ decreases on $[0,1]$, so $\cos([0,1])=[\cos1,1]\subset[0,1]$ (as
+$\cos1\approx0.540$). On $[0,1]$, $\abs{\cos'}=\abs{\sin}\le\sin1=k\approx
+0.841<1$, so $\cos$ is a contraction of the complete space $[0,1]$ with
+constant $k$ (Theorem~\ref*{book-uniform-continuity:thm:mvt}). From $x_0=0$,
+$x_1=1$, so the a priori bound is $\frac{k^n}{1-k}$. With
+$1-k\approx0.1585$, the condition $\frac{k^n}{1-k}<10^{-6}$ holds for
+$n\ge91$ (and fails for $n=90$). The fixed point is $0.7390851\dots$; in
+practice far fewer iterations are needed, because the a priori bound is
+pessimistic, and near the fixed point the local constant is
+$\sin(0.739)\approx0.674$.
+
+% ---------------------------------------------------------------------
+\solution{fixed-points-baire:exr:linear}
+$Ax=c$ is equivalent to $Dx=c-Rx$, that is, to $x=g(x)$ with
+$g(x)=D^{-1}(c-Rx)$. For $x,y\in\R^n$, $g(x)-g(y)=-D^{-1}R(x-y)$, and the
+matrix $D^{-1}R$ has entries $\frac{a_{ij}}{a_{ii}}$ off the diagonal and $0$
+on it. By Exercise~\ref*{book-uniform-continuity:exr:matrix}, its operator
+norm for $\norm\cdot_\infty$ is
+$\max_i\sum_{j\ne i}\frac{\abs{a_{ij}}}{\abs{a_{ii}}}<1$. So $g$ is a
+contraction of the complete space $(\R^n,\norm\cdot_\infty)$, and the
+iteration converges to its unique fixed point, the unique solution of
+$Ax=c$ (in particular, $A$ is invertible).
+
+% ---------------------------------------------------------------------
+\solution{fixed-points-baire:exr:bellman-stop}
+The a posteriori bound of Theorem~\ref*{book-fixed-points-baire:thm:banach},
+with $k=\gamma$ and $n=k+1$, gives
+$\norm{V_{k+1}-V^*}_\infty\le\frac\gamma{1-\gamma}\norm{V_{k+1}-V_k}_\infty
+\le\eps$.
+
+% ---------------------------------------------------------------------
+\solution{fixed-points-baire:exr:blowup}
+For $y(t)=\frac1{1-t}$, $y'(t)=\frac1{(1-t)^2}=y(t)^2$ and $y(0)=1$.
+
+Let $y$ be any solution on an interval $[0,T)$. Where $y>0$,
+$\frac d{dt}\frac1y=-\frac{y'}{y^2}=-1$. Let $t_1$ be the supremum of the
+$t$ such that $y>0$ on $[0,t]$ (positive, since $y(0)=1$ and $y$ is
+continuous). On $[0,t_1)$, $\frac1y=1-t$, so $y=\frac1{1-t}$; if
+$t_1<\min\{1,T\}$, then $y(t_1)=\frac1{1-t_1}>0$ and $y$ stays positive a
+little beyond $t_1$, a contradiction. So $y(t)=\frac1{1-t}$ on
+$[0,\min\{1,T\})$. If $T>1$, $y$ would be continuous at $1$ and unbounded on
+$[0,1)$, which is impossible. So there is no solution on $[0,T]$ for
+$T\ge1$. The hypothesis that fails is the global Lipschitz condition:
+$\abs{y^2-z^2}=\abs{y+z}\abs{y-z}$, and $\abs{y+z}$ is unbounded.
+
+% ---------------------------------------------------------------------
+\solution{fixed-points-baire:exr:sierpinski}
+$\norm{f_i(x)-f_i(y)}=\frac12\norm{x-y}$, so each $f_i$ is a contraction with
+constant $\frac12$, and so is $H$
+(Theorem~\ref*{book-fixed-points-baire:thm:hutchinson}). Let $K$ be its fixed
+point. Since $f_i(K)\subset H(K)=K$, $K$ is invariant under each $f_i$. Take
+$x\in K$: the iterates $f_i^n(x)$ lie in $K$ and converge to the fixed point
+of $f_i$ (Banach), which is $c_i$ since $f_i(c_i)=c_i$. $K$ is closed, so
+$c_i\in K$. Then $f_i(c_j)=\frac12(c_i+c_j)\in K$: the midpoints of the sides
+are in $K$.
+
+% ---------------------------------------------------------------------
+\solution{fixed-points-baire:exr:meagre-null}
+Each $U_k$ is open and contains $\Q$, so it is dense; $G=\bigcap_kU_k$ is a
+dense $G_\delta$ (Baire's theorem). Its complement is
+$\bigcup_k(\R\setminus U_k)$, a countable union of closed sets with empty
+interior (the complement of a dense open set), hence meagre. Finally, $G\subset
+U_k$, a union of intervals of lengths $2\cdot2^{-n-k}$, with total length
+$\sum_n2^{1-n-k}=2^{1-k}$.
+
+% ---------------------------------------------------------------------
+\solution{fixed-points-baire:exr:open-baire}
+Let $U$ be open in the complete space $X$, let $V_1,V_2,\dots$ be open and
+dense in $U$ (open in $U$ means open in $X$, since $U$ is open), and let $W$
+be a non-empty open subset of $U$. Repeat the proof of
+Theorem~\ref*{book-fixed-points-baire:thm:baire}~(i): choose closed balls of
+$X$ with $\cball{x_1}{r_1}\subset W\cap V_1$ and
+$\cball{x_{n+1}}{r_{n+1}}\subset\ball{x_n}{r_n}\cap V_{n+1}$, $r_n<\frac1n$
+(possible because each of these open sets is non-empty, by density of $V_n$
+in $U$, and contains a closed ball of $X$ of small radius). Cantor's theorem
+in $X$ gives a common point $x$; it lies in $\cball{x_1}{r_1}\subset W\subset
+U$ and in every $V_n$. So $\bigcap_nV_n$ meets $W$, and is dense in $U$.

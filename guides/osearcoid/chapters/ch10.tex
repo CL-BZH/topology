@@ -1,0 +1,233 @@
+% Reading guide to O Searcoid, Chapter 10: Completeness
+\chapter{Completeness}
+\label{os10}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ó Searcóid & Topic & The book \\
+\midrule
+10.1 & virtual points & --- \\
+10.2 & criteria for completeness &
+  Theorems~\bookref{completeness:thm:cantor},
+  \bookref{completeness:thm:universal} \\
+10.3--10.5 & subsets, unions, products &
+  Theorem~\bookref{completeness:thm:subsets},
+  Proposition~\bookref{completeness:prop:operations} \\
+10.6 & completeness and continuity &
+  Proposition~\bookref{completeness:prop:transfer} \\
+10.7 & Hausdorff metric &
+  Theorem~\bookref{completeness:thm:hausdorff} \\
+10.8 & spaces of functions &
+  Theorem~\bookref{completeness:thm:functions} \\
+10.9 & extensions; Tietze &
+  Theorem~\bookref{completeness:thm:extension}, \bookch{ch:separation} \\
+10.10 & Banach's fixed-point theorem &
+  Theorem~\bookref{fixed-points-baire:thm:banach} \\
+10.11 & Baire's theorem &
+  Theorem~\bookref{fixed-points-baire:thm:baire} \\
+10.12 & completion &
+  Theorem~\bookref{completeness:thm:completion} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+His Chapter~10 covers the book's \bookch{ch:completeness} and
+\bookch{ch:fixed-points-baire}.
+
+% =====================================================================
+\section{What Ó Searcóid does differently}
+% =====================================================================
+
+\paragraph{Virtual points.} A \emph{virtual point} of $X$ (his
+Definition~10.1.1) is a function $u\colon X\to\R$ that behaves like the
+distance to a point, $u(a)-u(b)\le d(a,b)\le u(a)+u(b)$, with infimum $0$ not
+attained: the distance to a missing point. He proves (10.2.1) that $X$ is
+complete exactly when it has no virtual points, and builds the completion
+(10.12.2) by adding them. A Cauchy sequence $(x_n)$ that does not converge
+gives the virtual point $u(x)=\lim_nd(x,x_n)$. The book works with Cauchy
+sequences throughout and builds the completion inside $\Cont_b(X)$ with the
+functions $d(x,\cdot)-d(x_0,\cdot)$; his point functions $d(x,\cdot)$ are the
+same idea without the normalization at $x_0$ (which the book needs to make
+the functions bounded).
+
+\paragraph{The Hausdorff metric.} His proof of Theorem~10.7.2 (after C.-H.
+Chu) extracts a subsequence and defines the limit as a set of limits of
+sequences. The book's proof of
+Theorem~\bookref{completeness:thm:hausdorff} defines the limit as
+$\bigcap_n\cl{\bigcup_{k\ge n}A_k}$; the core estimate, chaining points along
+a fast Cauchy subsequence, is the same.
+
+\paragraph{Tietze.} His Theorem~10.9.4 extends bounded continuous functions
+from closed subsets of metric spaces. The book proves Tietze's theorem in
+\bookch{ch:separation}, for normal spaces, which include metric spaces.
+
+\paragraph{What the book adds.} The test by absolutely convergent series for
+Banach spaces, the Weierstrass M-test, Newton's method, the Bellman equation,
+the Picard--Lindelöf theorem, Hutchinson's theorem in general, the $G_\delta$
+applications of Baire, the genericity of nowhere-differentiable functions,
+and the uniform boundedness principle.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Example 10.10.2 is not a consequence of Banach's theorem]
+That every continuous $f\colon[0,1]\to[0,1]$ has a fixed point follows from
+the intermediate value theorem applied to $f(x)-x$, not from Banach's
+theorem (such an $f$ need not be a contraction). It is his Q\,10.10, and the
+book's \bookch{ch:connectedness}.
+\end{pitfall}
+
+\begin{pitfall}[Q 10.13]
+He writes $x\mapsto x^2+x^{-1}$ and refers to Q\,9.14, whose function is
+$x\mapsto x+x^{-1}$. The point is the second one: a contraction with
+constant $1$ on a complete space may have no fixed point. The solution below
+covers both.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{osexercise}{10.1}{The integral metric}
+Show that $\Cont[0,1]$ with $d_1(f,g)=\int_0^1\abs{g-f}$ is not complete.
+\end{osexercise}
+\solutionhead
+Exercise~\bookref{completeness:exr:d1} of the book: the ramps $f_n$ that
+are $0$ on $[0,\frac12]$ and $1$ from $\frac12+\frac1n$ on form a Cauchy
+sequence whose only possible limit jumps at $\frac12$.
+
+\begin{osexercise}{10.2}{Convergent sequences}
+If $X$ is complete, show that the space $c(X)$ of convergent sequences in
+$X$, with the supremum metric, is complete.
+\end{osexercise}
+\solutionhead
+Convergent sequences are bounded, so $c(X)\subset\Bnd(\N,X)$, which is
+complete (Theorem~\bookref{completeness:thm:functions}). It suffices that
+$c(X)$ be closed. Let $a^{(m)}\in c(X)$ converge to $a$ in $\Bnd(\N,X)$ and
+$\eps>0$; choose $m$ with $d_\infty(a^{(m)},a)<\frac\eps3$ and $N$ with
+$d(a^{(m)}_i,a^{(m)}_j)<\frac\eps3$ for $i,j\ge N$. Then
+$d(a_i,a_j)<\eps$ for $i,j\ge N$, so $(a_i)$ is Cauchy and converges in $X$:
+$a\in c(X)$.
+
+\ospointer{10.3 ($\dagger$)}{A product metric on a product of complete spaces
+need not make it complete.}{Solved by Ó Searcóid (the inverse metric on the
+one-factor product $[1,\infty)$).}
+
+\begin{osexercise}{10.4}{Same Cauchy sequences, identity not uniformly
+continuous}
+Find two metrics on a set with the same Cauchy sequences, such that the
+identity is continuous but not uniformly continuous.
+\end{osexercise}
+\solutionhead
+On $\R$, let $d(a,b)=\abs{a-b}$ and $m(a,b)=\abs{a^3-b^3}$ (a metric, since
+$x\mapsto x^3$ is injective). The identity from $(\R,d)$ to $(\R,m)$ is the map
+$x\mapsto x^3$ between Euclidean lines, continuous and not uniformly
+continuous. Both spaces are complete: $(\R,m)$ is isometric to $\R$ via
+$x\mapsto x^3$. In a complete space the Cauchy sequences are the convergent
+ones, and $x_n\to x$ for $d$ if and only if $x_n^3\to x^3$ (continuity of
+the cube and of the cube root), that is, for $m$. So the Cauchy sequences
+coincide.
+
+\ospointer{10.5 ($\dagger$)}{$c_0$ is closed in $c$, hence
+complete.}{Solved by Ó Searcóid; Exercise~\bookref{completeness:exr:c0} of
+the book.}
+
+\begin{osexercise}{10.6}{A Lipschitz map with incomplete range}
+Find a Lipschitz $f\colon\R\to\R$ with incomplete range.
+\end{osexercise}
+\solutionhead
+$\arctan$, which is $1$-Lipschitz with range $(-\frac\pi2,\frac\pi2)$
+(Exercise~\bookref{completeness:exr:images} of the book).
+
+\ospointer{10.7 ($\dagger$)}{The induction in Tietze's theorem.}{Solved by Ó
+Searcóid. The book's proof in \bookch{ch:separation} is organized the same
+way.}
+
+\ospointer{10.8 ($\dagger$)}{Equivalent forms of the Baire property.}{Solved
+by Ó Searcóid; compare Theorem~\bookref{fixed-points-baire:thm:baire} of the
+book, which proves three of them for complete spaces.}
+
+\begin{osexercise}{10.9}{When $f\circ f$ is a contraction}
+If $X$ is complete and $f\circ f$ is a strong contraction, must $f$ have a
+fixed point?
+\end{osexercise}
+\solutionhead
+Yes, and it is unique: Corollary~\bookref{fixed-points-baire:cor:power} of
+the book. If $x^*$ is the fixed point of $f\circ f$, then $f(x^*)$ is also a
+fixed point of $f\circ f$, so $f(x^*)=x^*$.
+
+\ospointer{10.10 ($\dagger$)}{Every continuous $f\colon[0,1]\to[0,1]$ has a
+fixed point.}{Solved by Ó Searcóid; the intermediate value theorem
+(\bookch{ch:connectedness}).}
+
+\begin{osexercise}{10.11}{A system of two equations}
+Solve $3\sin a-2\cos b=6a-12$ and $\cos a+3\sin b=6b+6$.
+\end{osexercise}
+\solutionhead
+The system says $(a,b)=g(a,b)$ with
+\[
+  g(a,b)=\Bigl(2+\frac{3\sin a-2\cos b}6,\ -1+\frac{\cos a+3\sin b}6\Bigr).
+\]
+Since $\sin$ and $\cos$ are $1$-Lipschitz, for $\mu_\infty$ (the maximum
+metric) the first coordinate changes by at most
+$\frac{3\abs{\Delta a}+2\abs{\Delta b}}6\le\frac56\mu_\infty$ and the second
+by at most $\frac46\mu_\infty$. So $g$ is a contraction of the complete space
+$(\R^2,\mu_\infty)$ with constant $\frac56$, and the system has exactly one
+solution. Iterating from $(0,0)$ gives $a\approx2.365957$,
+$b\approx-1.618429$.
+
+\begin{osexercise}{10.12}{An integral operator}
+For $0<r<1$, show that $(\phi f)(x)=\alpha+\int_0^xf(t)\,dt$ is a strong
+contraction of $\Cont[0,r]$ (supremum metric) and find its fixed point.
+\end{osexercise}
+\solutionhead
+$\phi f$ is continuous, and
+$\abs{(\phi f)(x)-(\phi g)(x)}\le\int_0^x\abs{f-g}\le r\norm{f-g}_\infty$, so
+$\phi$ is a contraction with constant $r<1$ of the complete space
+$\Cont[0,r]$. A fixed point satisfies $f(x)=\alpha+\int_0^xf$, so $f$ is
+differentiable with $f'=f$ and $f(0)=\alpha$: $f(x)=\alpha e^x$, which is
+indeed fixed. (With the weighted norm of
+Theorem~\bookref{fixed-points-baire:thm:picard}, $r<1$ is not needed.)
+
+\begin{osexercise}{10.13}{No fixed point}
+Show that the function has no fixed point in $[1,\infty)$.
+\end{osexercise}
+\solutionhead
+For $x+x^{-1}$ (his Q\,9.14): $x+\frac1x=x$ is impossible. For
+$x^2+x^{-1}$: $x^2+\frac1x=x$ means $x^3-x^2+1=0$, but
+$x^3-x^2+1=x^2(x-1)+1\ge1$ for $x\ge1$. In both cases $[1,\infty)$ is
+complete, so the first map, a contraction with constant $1$ in his sense,
+shows that Banach's theorem needs a constant less than $1$; the second is
+not a contraction at all.
+
+\ospointer{10.14 ($\dagger$)}{The continuous extension of an isometry from a
+dense set is an isometry.}{Solved by Ó Searcóid;
+Theorem~\bookref{completeness:thm:extension} of the book.}
+
+\begin{osexercise}{10.15}{Completing a normed space}
+When an incomplete normed space is completed, is the metric of the
+completion given by a norm extending the original?
+\end{osexercise}
+\solutionhead
+Yes. Let $V$ be dense in its completion $\hat V$ (identify $V$ with its
+image). Addition $V\times V\to V$ is uniformly continuous
+($\norm{(x+y)-(x'+y')}\le\norm{x-x'}+\norm{y-y'}$), and so is $x\mapsto\lambda
+x$ for fixed $\lambda$. By Theorem~\bookref{completeness:thm:extension} they
+extend uniquely to continuous maps on $\hat V\times\hat V$ (which is complete
+and contains $V\times V$ densely) and on $\hat V$. The vector-space identities
+hold on $V$ and both sides are continuous, so they hold on $\hat V$ (two
+continuous maps that agree on a dense set are equal). Define
+$\norm x=\hat d(x,0)$. For $x,y\in V$, $\hat d(x,y)=\norm{x-y}$; both sides
+are continuous in $(x,y)$, so this holds on $\hat V$, and the properties of a
+norm pass to $\hat V$ in the same way. So $\hat V$ is a Banach space whose norm
+extends that of $V$.
+
+\ospointer{10.16 ($\dagger$)}{Nearest points in closed convex subsets of
+$\ell^2$.}{Solved by Ó Searcóid. This is the projection theorem of Hilbert
+spaces, treated in the companion book on functional analysis.}

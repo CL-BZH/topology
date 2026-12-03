@@ -1,23 +1,529 @@
-% Chapter 10: Contractions and Baire's Theorem -- not written yet
+% Chapter 10: Contractions and Baire's Theorem
 \chapter{Contractions and Baire's Theorem}
 \label{ch:fixed-points-baire}
 \chaptersubtitle{Two theorems that only complete spaces allow}
 
-\begin{chapterplan}
-\begin{itemize}
-  \item Banach's fixed-point theorem, with the error estimates
-  \item applications: Newton's method, integral equations, the Bellman
-        operator of reinforcement learning
-  \item Baire's category theorem
-  \item applications: continuous nowhere-differentiable functions, uniform
-        boundedness (preview of functional analysis)
-\end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+Two theorems turn completeness into a working tool. Banach's fixed-point
+theorem says that a contraction of a complete space has exactly one fixed
+point, and that iterating the map from any starting point converges to it,
+with an explicit error bound. It is the abstract form of countless
+algorithms: solving linear systems by iteration, Newton's method, Picard's
+construction of solutions of differential equations, the value iteration of
+reinforcement learning, and the drawing of fractals. Baire's theorem says
+that a complete space cannot be a countable union of ``thin'' sets, closed
+sets with empty interior. It is an existence theorem of a new kind: it shows
+that objects with a property exist by showing that the objects without it
+form a thin set. With it we show that most continuous functions are
+nowhere differentiable, and we prove the uniform boundedness principle of
+functional analysis.
 
+You will learn:
+\begin{itemize}
+  \item Banach's fixed-point theorem with a priori and a posteriori error
+        bounds;
+  \item applications: linear systems, Newton's method, the Bellman equation,
+        differential equations, and fractals as fixed points;
+  \item nowhere dense and meagre sets, and Baire's theorem;
+  \item applications: uncountability of complete spaces without isolated
+        points, the sets of continuity points of functions, the existence of
+        continuous nowhere-differentiable functions, and the uniform
+        boundedness principle.
+\end{itemize}
+\prerequisites{\cref{ch:uniform-continuity,ch:completeness}.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Banach's fixed-point theorem}
+\label{fixed-points-baire:sec:banach}
+% =====================================================================
+
+\begin{theorem}[Banach's fixed-point theorem]
+\label{fixed-points-baire:thm:banach}
+Let $X$ be a non-empty complete metric space and $f\colon X\to X$ a
+contraction with constant $k<1$. Then $f$ has exactly one fixed point
+$x^*$. For every $x_0\in X$, the iterates $x_{n+1}=f(x_n)$ converge to
+$x^*$, and
+\[
+  d(x_n,x^*)\le\frac{k^n}{1-k}\,d(x_0,x_1)
+  \quad\text{(a priori)},\qquad
+  d(x_n,x^*)\le\frac k{1-k}\,d(x_{n-1},x_n)
+  \quad\text{(a posteriori)}.
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{uniform-continuity:thm:iterates}, $(x_n)$ is Cauchy with
+$d(x_n,x_{n+p})\le\frac{k^n}{1-k}d(x_0,x_1)$, and $f$ has at most one fixed
+point. Since $X$ is complete, $x_n\to x^*$ for some $x^*$, and since $f$ is
+continuous, $x^*=\lim x_{n+1}=\lim f(x_n)=f(x^*)$. Letting $p\to\infty$ in the
+inequality gives the a priori bound. For the a posteriori bound, apply the a
+priori bound to the iteration started at $x_{n-1}$: after one step,
+$d(x_n,x^*)\le\frac k{1-k}d(x_{n-1},x_n)$.
+\end{proof}
+
+\begin{keyidea}
+Three hypotheses, three roles. The \emph{contraction constant $k<1$} makes the
+iterates Cauchy with a geometric rate; \emph{completeness} provides the
+limit; \emph{continuity} (automatic for a contraction) makes the limit a
+fixed point. Remove any one and the theorem fails: $x\mapsto\frac x2$ on
+$(0,1]$ (no completeness), $x\mapsto\sqrt{x^2+1}$ on $\R$
+(\cref{uniform-continuity:exr:no-fixed}: distances shrink, but not by a
+fixed factor).
+\end{keyidea}
+
+\begin{corollary}[Iterates of a contraction]
+\label{fixed-points-baire:cor:power}
+If $X$ is complete and some iterate $f^m$ is a contraction, then $f$ has a
+unique fixed point, and $f^n(x)$ converges to it for every $x$.
+\end{corollary}
+
+\begin{proof}
+Let $x^*$ be the fixed point of $f^m$. Then
+$f^m(f(x^*))=f(f^m(x^*))=f(x^*)$, so $f(x^*)$ is also a fixed point of
+$f^m$, hence equals $x^*$. A fixed point of $f$ is one of $f^m$, so it is
+unique. For convergence, apply the theorem to $f^m$ started at
+$x,f(x),\dots,f^{m-1}(x)$: each of the $m$ subsequences $f^{qm+r}(x)$,
+$q\in\N$, converges to $x^*$, so the whole sequence does.
+\end{proof}
+
+% =====================================================================
+\section{Applications of the fixed-point theorem}
+\label{fixed-points-baire:sec:applications}
+% =====================================================================
+
+\paragraph{Linear systems.} To solve $Ax=c$ in $\R^n$, write it as $x=g(x)$
+with $g(x)=x-Ax+c$. If $\norm{I-A}<1$ for some operator norm, $g$ is a
+contraction of the complete space $(\R^n,\norm\cdot)$ and the iteration
+$x_{k+1}=x_k-Ax_k+c$ converges to the unique solution. For the
+$\infty$-norm, the condition is that every row of $I-A$ has absolute sum
+less than $1$ (\cref{uniform-continuity:exr:matrix}); see
+\cref{fixed-points-baire:exr:linear}.
+
+\begin{theorem}[Newton's method converges locally]
+\label{fixed-points-baire:thm:newton}
+Let $f$ be twice continuously differentiable near $x^*$, with $f(x^*)=0$
+and $f'(x^*)\ne0$. Then there is $r>0$ such that, for every
+$x_0\in[x^*-r,x^*+r]$, the Newton iterates
+$x_{n+1}=N(x_n)$, $N(x)=x-\frac{f(x)}{f'(x)}$, stay in this interval and
+converge to $x^*$.
+\end{theorem}
+
+\begin{proof}
+Near $x^*$, $f'\ne0$, so $N$ is defined and continuously differentiable,
+with $N'(x)=\frac{f(x)f''(x)}{f'(x)^2}$ and $N'(x^*)=0$. Choose $r>0$ with
+$\abs{N'}\le\frac12$ on $I=[x^*-r,x^*+r]$. For $x\in I$, the mean value
+theorem gives $\abs{N(x)-x^*}=\abs{N(x)-N(x^*)}\le\frac12\abs{x-x^*}\le r$,
+so $N(I)\subset I$, and $N$ is a contraction with constant $\frac12$ of the
+complete space $I$. Banach's theorem applies; its fixed point in $I$ is
+$x^*$.
+\end{proof}
+
+(The convergence is in fact much faster than $2^{-n}$: since $N'(x^*)=0$, the
+contraction constant on smaller intervals tends to $0$, and the error is
+roughly squared at each step.)
+
+\begin{theorem}[The Bellman equation]
+\label{fixed-points-baire:thm:bellman}
+Let $S$ and $A$ be finite sets (states and actions), $r\colon S\times
+A\to\R$ a reward, $P(s'\mid s,a)\ge0$ transition probabilities with
+$\sum_{s'}P(s'\mid s,a)=1$, and $0\le\gamma<1$. The Bellman operator on
+$\R^S$ with the norm $\norm\cdot_\infty$,
+\[
+  (TV)(s)=\max_{a\in A}\Bigl(r(s,a)+\gamma\sum_{s'\in S}
+  P(s'\mid s,a)\,V(s')\Bigr),
+\]
+is a contraction with constant $\gamma$. Consequently it has a unique fixed
+point $V^*$, the optimal value function, and value iteration $V_{k+1}=TV_k$
+converges to $V^*$ from any $V_0$, with
+$\norm{V_k-V^*}_\infty\le\gamma^k\norm{V_0-V^*}_\infty$.
+\end{theorem}
+
+\begin{proof}
+For real numbers indexed by $a$,
+$\abs{\max_au_a-\max_av_a}\le\max_a\abs{u_a-v_a}$: if the first maximum is
+the larger and is attained at $a_0$, then $\max u-\max v\le u_{a_0}-v_{a_0}$.
+So for each $s$,
+\[
+  \abs{(TV)(s)-(TW)(s)}\le\max_a\gamma\sum_{s'}P(s'\mid s,a)
+  \abs{V(s')-W(s')}\le\gamma\norm{V-W}_\infty .
+\]
+$\R^S$ with $\norm\cdot_\infty$ is complete; apply
+\cref{fixed-points-baire:thm:banach}, and note
+$\norm{V_k-V^*}=\norm{TV_{k-1}-TV^*}\le\gamma\norm{V_{k-1}-V^*}$.
+\end{proof}
+
+\begin{mlthread}[Value iteration and Q-learning]
+\Cref{fixed-points-baire:thm:bellman} is the mathematical core of dynamic
+programming in reinforcement learning. The same argument applies to the
+operator on action values,
+$(TQ)(s,a)=r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)\max_{a'}Q(s',a')$, whose fixed
+point is the optimal $Q^*$; Q-learning is a stochastic approximation of its
+iteration. The discount $\gamma$ is the contraction constant: the closer it
+is to $1$, the slower the geometric convergence, roughly
+$\frac1{1-\gamma}$ iterations per factor $e$ of accuracy. The stopping rule
+of \cref{fixed-points-baire:exr:bellman-stop} comes from the a posteriori
+bound. With function approximation (a neural network for $Q$), the composed
+update is in general no longer a contraction for any norm, which is one
+reason deep Q-learning can diverge.
+\end{mlthread}
+
+\begin{theorem}[Picard--Lindelöf]
+\label{fixed-points-baire:thm:picard}
+Let $F\colon[0,T]\times\R^n\to\R^n$ be continuous and $L$-Lipschitz in the
+second variable: $\norm{F(t,y)-F(t,z)}\le L\norm{y-z}$. For every
+$y_0\in\R^n$, the problem $y'(t)=F(t,y(t))$, $y(0)=y_0$, has exactly one
+solution $y\in\Cont^1([0,T],\R^n)$.
+\end{theorem}
+
+\begin{proof}
+A continuous $y$ solves the problem if and only if
+$y(t)=y_0+\int_0^tF(s,y(s))\,ds$ for all $t$ (fundamental theorem of
+calculus, coordinatewise). Let $\Phi(y)$ be the right-hand side, a
+continuous function of $t$; so $\Phi$ maps $E=\Cont([0,T],\R^n)$ to itself.
+On $E$ use the norm $\norm y_\lambda=\sup_te^{-\lambda t}\norm{y(t)}$ with
+$\lambda=2L$ (any $\lambda>0$ if $L=0$). Since
+$e^{-\lambda T}\norm y_\infty\le\norm y_\lambda\le\norm y_\infty$, this norm
+has the same Cauchy and convergent sequences as the supremum norm, so $E$ is
+complete for it (\cref{completeness:thm:functions}). For $y,z\in E$,
+\[
+  \norm{\Phi y(t)-\Phi z(t)}\le\int_0^tL\norm{y(s)-z(s)}\,ds
+  \le L\norm{y-z}_\lambda\int_0^te^{\lambda s}\,ds
+  \le\frac L\lambda e^{\lambda t}\norm{y-z}_\lambda ,
+\]
+so $\norm{\Phi y-\Phi z}_\lambda\le\frac12\norm{y-z}_\lambda$. Banach's
+theorem gives a unique fixed point.
+\end{proof}
+
+The iterates $y_{k+1}=\Phi(y_k)$ are \emph{Picard's successive
+approximations}. A neural ODE defines a network layer as the time-$T$ flow of
+$y'=F_\theta(t,y)$ with $F_\theta$ a network; the theorem guarantees that the
+layer is well defined when $F_\theta$ is Lipschitz, which it is for the usual
+activations (\cref{uniform-continuity:exr:network}). Without a global
+Lipschitz constant, solutions can explode in finite time
+(\cref{fixed-points-baire:exr:blowup}).
+
+\paragraph{Fractals as fixed points.} Let $f_1,\dots,f_m$ be contractions of
+$\R^n$ with constants $k_i<1$, and define on the complete space
+$\mathcal F(\R^n)$ of non-empty closed bounded sets with the Hausdorff metric
+(\cref{completeness:thm:hausdorff})
+\[
+  H(A)=\cl{f_1(A)\cup\dots\cup f_m(A)} .
+\]
+
+\begin{theorem}[Hutchinson]
+\label{fixed-points-baire:thm:hutchinson}
+$H$ is a contraction of $\mathcal F(\R^n)$ with constant $\max_ik_i$. So
+there is a unique non-empty closed bounded set $K$ with
+$K=\cl{f_1(K)\cup\dots\cup f_m(K)}$, and $H^j(A)\to K$ for every $A$.
+\end{theorem}
+
+\begin{proof}
+$H(A)$ is non-empty, closed, and bounded (each $f_i(A)$ is bounded, being a
+Lipschitz image of a bounded set). Write $k=\max_ik_i$. For $a\in A$ and
+$b\in B$, $d(f_i(a),f_i(b))\le k\,d(a,b)$; taking the infimum over $b$,
+$\dist(f_i(a),f_i(B))\le k\dist(a,B)\le k\,h(A,B)$. Since
+$f_i(B)\subset\bigcup_jf_j(B)$, every point of $\bigcup_if_i(A)$ is within
+$k\,h(A,B)$ of $\bigcup_jf_j(B)$, and symmetrically. Closures do not change
+distances to sets (\cref{closure-interior:prop:dist-closure}), so
+$h(H(A),H(B))\le k\,h(A,B)$.
+\end{proof}
+
+For $f_1(x)=\frac x3$ and $f_2(x)=\frac{x+2}3$ on $\R$, $H([0,1])=I_1$, and
+by induction $H(I_j)=I_{j+1}$: the iterates of $[0,1]$ are the stages of the
+Cantor set construction, which
+converge to the Cantor set $K$ (\cref{boundedness:exr:hausdorff-limit}); so
+$K$ is the fixed point of $H$. Starting instead from $\{0\}$, the iterates are
+finite sets converging to the same $K$. The three maps $x\mapsto\frac12(x+c)$
+with $c$ the vertices of a triangle give the Sierpiński triangle
+(\cref{fixed-points-baire:exr:sierpinski}).
+
+% =====================================================================
+\section{Baire's theorem}
+\label{fixed-points-baire:sec:baire}
+% =====================================================================
+
+\begin{definition}[Nowhere dense, meagre]
+\label{fixed-points-baire:def:meagre}
+A subset $A$ of $X$ is \emph{nowhere dense} if $\cl A$ has empty interior,
+and \emph{meagre} (or of the first category) if it is a countable union of
+nowhere dense sets.
+\end{definition}
+
+A closed set is nowhere dense if and only if its complement is open and
+dense. In $\R$, finite sets, $\Z$, the Cantor set and $\{\frac1n\}$ are
+nowhere dense, $\Q$ is meagre but dense. In $\R^2$, every line is nowhere
+dense.
+
+\begin{theorem}[Baire]
+\label{fixed-points-baire:thm:baire}
+Let $X$ be a complete metric space.
+\begin{enumerate}[label=(\roman*)]
+  \item If $U_1,U_2,\dots$ are open and dense, then $\bigcap_nU_n$ is
+        dense.
+  \item If $X=\bigcup_nF_n$ with each $F_n$ closed, then some $F_n$ has
+        non-empty interior.
+  \item A meagre subset of $X$ has empty interior; in particular, if
+        $X\ne\varnothing$, $X$ is not meagre.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Let $W$ be a non-empty open set; we find a point of $W$ in every $U_n$.
+Since $U_1$ is open and dense, $W\cap U_1$ is open and non-empty, so it
+contains a closed ball $\cball{x_1}{r_1}$ with $0<r_1<1$ (take a smaller
+radius than that of an open ball inside it). Since $U_2$ is open and dense,
+the open set $\ball{x_1}{r_1}\cap U_2$ is non-empty and contains a closed
+ball $\cball{x_2}{r_2}$ with $0<r_2<\frac12$. Continuing, we get closed
+balls with
+\[
+  \cball{x_{n+1}}{r_{n+1}}\subset\ball{x_n}{r_n}\cap U_{n+1},\qquad
+  r_n<\tfrac1n .
+\]
+They are non-empty, closed, decreasing, with diameters at most
+$2r_n\to0$. By Cantor's theorem (\cref{completeness:thm:cantor}) they have a
+common point $x$, which lies in $W$ and in every $U_n$.
+
+(ii) If every $F_n$ had empty interior, the sets $U_n=X\setminus F_n$ would
+be open and dense, and by (i) their intersection, which is
+$X\setminus\bigcup_nF_n=\varnothing$, would be dense; impossible if
+$X\ne\varnothing$.
+
+(iii) If $A\subset\bigcup_nA_n$ with $A_n$ nowhere dense, the sets
+$U_n=X\setminus\cl{A_n}$ are open and dense, so
+$\bigcap_nU_n\subset X\setminus A$ is dense, and $A$ has empty interior.
+\end{proof}
+
+\begin{intuition}
+A complete space cannot be exhausted by countably many thin pieces. A
+property that holds outside a meagre set is called \emph{generic}: the
+theorem guarantees that generic properties are satisfied by a dense set of
+points. Meagre sets are small in the sense of topology, as null sets are
+small in the sense of measure; the two notions are different, since $\R$ is
+the union of a meagre set and a null set
+(\cref{fixed-points-baire:exr:meagre-null}).
+\end{intuition}
+
+\begin{pitfall}[Completeness is needed]
+$\Q$ is the countable union of its one-point subsets, each closed with empty
+interior in $\Q$. So $\Q$ is meagre in itself, and the theorem fails for the
+incomplete space $\Q$.
+\end{pitfall}
+
+% =====================================================================
+\section{Applications of Baire's theorem}
+\label{fixed-points-baire:sec:baire-applications}
+% =====================================================================
+
+\begin{corollary}[Uncountability]
+\label{fixed-points-baire:cor:uncountable}
+A non-empty complete metric space without isolated points is uncountable.
+In particular $\R$, $\R^n$ and the Cantor set are uncountable.
+\end{corollary}
+
+\begin{proof}
+If $X=\{x_1,x_2,\dots\}$, the closed sets $\{x_n\}$ cover $X$, so one of
+them has non-empty interior: some $\{x_n\}$ is open, that is, $x_n$ is
+isolated. The Cantor set is closed in $\R$, hence complete, and has no
+isolated points (\cref{closure-interior:exr:cantor-perfect}).
+\end{proof}
+
+\begin{definition}[$G_\delta$ sets]
+\label{fixed-points-baire:def:gdelta}
+A set is a $G_\delta$ if it is a countable intersection of open sets.
+\end{definition}
+
+Every closed set of a metric space is a $G_\delta$
+(\cref{continuity:exr:zero-sets}), and the irrationals
+$\bigcap_{q\in\Q}(\R\setminus\{q\})$ form a $G_\delta$ of $\R$.
+
+\begin{proposition}
+\label{fixed-points-baire:prop:gdelta}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item $\Q$ is not a $G_\delta$ subset of $\R$.
+  \item For every $f\colon\R\to\R$, the set of points where $f$ is
+        continuous is a $G_\delta$. Hence no function is continuous exactly
+        at the rational points.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Suppose $\Q=\bigcap_nU_n$ with $U_n$ open. Each $U_n$ contains $\Q$, so
+it is dense. The sets $V_q=\R\setminus\{q\}$, $q\in\Q$, are also open and
+dense. The countable family $\{U_n\}\cup\{V_q\}$ has intersection
+$\Q\setminus\Q=\varnothing$, contradicting Baire's theorem.
+
+(ii) For $x\in\R$ and $\delta>0$, let
+$\omega(x,\delta)=\sup\{\abs{f(y)-f(z)}:y,z\in\ball x\delta\}$ and
+$\omega(x)=\inf_{\delta>0}\omega(x,\delta)$, the \emph{oscillation} of $f$ at
+$x$. Then $f$ is continuous at $x$ if and only if $\omega(x)=0$. The set
+$G_n=\{x:\omega(x)<\frac1n\}$ is open: if $\omega(x,\delta)<\frac1n$ and
+$\abs{x'-x}<\frac\delta2$, then $\ball{x'}{\delta/2}\subset\ball x\delta$, so
+$\omega(x')\le\omega(x',\frac\delta2)<\frac1n$. The continuity set is
+$\bigcap_nG_n$. By (i), it cannot be $\Q$.
+\end{proof}
+
+Thomae's function (\cref{continuity:exr:thomae}) is continuous exactly at the
+irrationals; the proposition shows that the roles cannot be exchanged.
+
+\begin{theorem}[Nowhere-differentiable functions are generic]
+\label{fixed-points-baire:thm:nowhere}
+In $\Cont[0,1]$ with the supremum norm, the functions that are not
+differentiable at any point of $[0,1]$ (one-sided at the end points) form a
+dense set whose complement is meagre.
+\end{theorem}
+
+\begin{proof}
+For $n\in\N$, let $E_n$ be the set of $f\in\Cont[0,1]$ for which some
+$x\in[0,1]$ satisfies $\abs{f(y)-f(x)}\le n\abs{y-x}$ for all $y\in[0,1]$.
+
+\emph{Differentiable functions lie in $\bigcup_nE_n$.} If $f$ is
+differentiable at $x$, there is $\delta>0$ with
+$\abs{f(y)-f(x)}\le(\abs{f'(x)}+1)\abs{y-x}$ for $\abs{y-x}<\delta$, and
+$\abs{f(y)-f(x)}\le2\norm f_\infty\le\frac{2\norm f_\infty}\delta\abs{y-x}$
+for $\abs{y-x}\ge\delta$. So $f\in E_n$ for $n$ larger than both constants.
+
+\emph{$E_n$ is closed.} Let $f_k\in E_n$ with $f_k\to f$ uniformly, with
+points $x_k$. By Bolzano--Weierstrass, a subsequence $x_{k_j}$ converges to
+some $x\in[0,1]$, and $f_{k_j}(x_{k_j})\to f(x)$, because
+\[
+  \abs{f_{k_j}(x_{k_j})-f(x)}\le\norm{f_{k_j}-f}_\infty+\abs{f(x_{k_j})-f(x)} .
+\]
+Letting $j\to\infty$ in $\abs{f_{k_j}(y)-f_{k_j}(x_{k_j})}\le
+n\abs{y-x_{k_j}}$ gives $\abs{f(y)-f(x)}\le n\abs{y-x}$. So $f\in E_n$.
+
+\emph{$E_n$ has empty interior.} Let $f\in\Cont[0,1]$ and $\eps>0$. Since $f$
+is uniformly continuous, the piecewise linear function $p$ that agrees with
+$f$ at the points $\frac jN$ and is linear in between satisfies
+$\norm{f-p}_\infty<\frac\eps2$ for $N$ large (on each piece, $p(t)$ lies
+between $f(\frac{j-1}N)$ and $f(\frac jN)$, both within $\frac\eps2$ of
+$f(t)$). Let $M$ bound the absolute slopes of $p$. Let $s$ be a sawtooth
+function: piecewise linear, with values in $[0,\frac\eps2]$ and slopes $\pm
+L$ where $L>M+n$. Let $g=p+s$, so $\norm{f-g}_\infty<\eps$. Given
+$x\in[0,1]$, there is $h_0>0$ such that one of the intervals $[x,x+h_0]$,
+$[x-h_0,x]$ lies in $[0,1]$ and contains no break point of $p$ or $s$ other
+than possibly $x$. On it, $g$ is linear with slope of absolute value at least
+$L-M>n$, so $\abs{g(y)-g(x)}>n\abs{y-x}$ for $y\ne x$ there: $g\notin E_n$.
+
+So $\bigcup_nE_n$ is meagre, and by Baire's theorem its complement, which
+consists of nowhere-differentiable functions, is dense.
+\end{proof}
+
+The proof shows existence without exhibiting an example; Weierstrass's
+function $\sum_k2^{-k}\cos(3^kx)$ (\cref{completeness:exr:mtest}) is an
+explicit one, with a harder proof. Generic continuous functions are as rough
+as possible; smoothness is the exception.
+
+\begin{theorem}[Uniform boundedness principle]
+\label{fixed-points-baire:thm:ubp}
+Let $V$ be a Banach space, $W$ a normed space, and $\mathcal T$ a family of
+bounded linear maps $V\to W$ such that $\sup_{T\in\mathcal T}\norm{Tx}<\infty$
+for every $x\in V$. Then $\sup_{T\in\mathcal T}\norm T<\infty$.
+\end{theorem}
+
+\begin{proof}
+The sets $F_n=\{x:\norm{Tx}\le n\text{ for all }T\in\mathcal T\}$ are closed
+(intersections of preimages of $[0,n]$ under the continuous maps
+$x\mapsto\norm{Tx}$) and cover $V$ by hypothesis. By Baire's theorem, some
+$F_n$ contains a ball $\ball{x_0}r$. For $\norm x<r$ and $T\in\mathcal T$,
+$\norm{Tx}\le\norm{T(x_0+x)}+\norm{Tx_0}\le2n$. So $\norm T\le\frac{2n}r$ for
+every $T\in\mathcal T$.
+\end{proof}
+
+Pointwise boundedness of a family of continuous linear maps implies uniform
+boundedness. This is one of the pillars of functional analysis; the companion
+book uses it, for example, to show that the Fourier series of some
+continuous functions diverge.
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-\'O Searc\'oid & 9.9, 10.10--10.11 \\
-L\'opez & --- \\
-McCluskey \& McMaster & ---
-\end{tabular}
+\textbf{Ó Searcóid.} Strong contractions are his Section~9.9; Banach's
+theorem is Theorem~10.10.3, with examples: derivatives less than $1$
+(10.10.4), the Cantor set as fixed point on the Hausdorff space (10.10.5),
+the cosine (10.10.6), Sierpiński's triangle and Barnsley's fern (10.10.7),
+and linear systems (10.10.8). Baire's theorem is Theorem~10.11.4, stated for
+dense open sets, with Example~10.11.7 (uncountability of $\R$). He mentions the
+open mapping consequence (10.11.8) without proof. Nowhere dense sets are his
+Q\,4.19.
+
+\textbf{López} and \textbf{McCluskey \& McMaster} do not treat these
+theorems.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item Banach: a contraction of a complete space has a unique fixed point,
+        the limit of the iterates from any start, with error at most
+        $\frac{k^n}{1-k}d(x_0,x_1)$ and $\frac k{1-k}d(x_{n-1},x_n)$.
+  \item It solves linear systems by iteration, proves local convergence of
+        Newton's method, gives the optimal value function of a discounted
+        Markov decision process, proves existence and uniqueness for ODEs
+        with Lipschitz right-hand side, and constructs fractals.
+  \item Baire: in a complete space, countable intersections of dense open
+        sets are dense; a countable union of closed sets with empty interior
+        has empty interior.
+  \item Consequences: complete spaces without isolated points are
+        uncountable; $\Q$ is not a $G_\delta$; continuity sets are
+        $G_\delta$; most continuous functions are nowhere differentiable;
+        pointwise bounded families of bounded linear maps on a Banach space
+        are uniformly bounded.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[The fixed point of the cosine]
+\label{fixed-points-baire:exr:cosine}
+Show that $\cos$ maps $[0,1]$ into itself and is a contraction there. How
+many iterations from $x_0=0$ guarantee an error below $10^{-6}$ by the a
+priori bound?
+\end{exercise}
+
+\begin{exercise}[Jacobi iteration]
+\label{fixed-points-baire:exr:linear}
+Let $A=D+R$ with $D$ diagonal and invertible. Show that if
+$\abs{a_{ii}}>\sum_{j\ne i}\abs{a_{ij}}$ for every $i$ (strict diagonal
+dominance), the iteration $x_{k+1}=D^{-1}(c-Rx_k)$ converges to the unique
+solution of $Ax=c$.
+\end{exercise}
+
+\begin{exercise}[Stopping value iteration]
+\label{fixed-points-baire:exr:bellman-stop}
+In \cref{fixed-points-baire:thm:bellman}, show that if
+$\norm{V_{k+1}-V_k}_\infty\le\eps\frac{1-\gamma}\gamma$, then
+$\norm{V_{k+1}-V^*}_\infty\le\eps$.
+\end{exercise}
+
+\begin{exercise}[Explosion]
+\label{fixed-points-baire:exr:blowup}
+Show that $y'=y^2$, $y(0)=1$ has the solution $y(t)=\frac1{1-t}$ on $[0,1)$
+and no solution on $[0,T]$ for $T\ge1$. Which hypothesis of
+\cref{fixed-points-baire:thm:picard} fails?
+\end{exercise}
+
+\begin{exercise}[Sierpiński's triangle]
+\label{fixed-points-baire:exr:sierpinski}
+Let $c_1,c_2,c_3$ be the vertices of a triangle in $\R^2$ and
+$f_i(x)=\frac12(x+c_i)$. Show that the Hutchinson operator is a contraction
+with constant $\frac12$, and that its fixed point $K$ contains $c_1$, $c_2$,
+$c_3$ and the midpoints of the sides of the triangle.
+\end{exercise}
+
+\begin{exercise}[Meagre and null]
+\label{fixed-points-baire:exr:meagre-null}
+Enumerate the rationals as $q_1,q_2,\dots$ and let
+$U_k=\bigcup_n(q_n-2^{-n-k},q_n+2^{-n-k})$. Show that $G=\bigcap_kU_k$ is a
+dense $G_\delta$ whose complement is meagre, and that $G$ is contained in
+open sets of total length $2^{1-k}$ for every $k$. So $\R$ is the union of
+the meagre set $\R\setminus G$ and the set $G$ of measure zero.
+\end{exercise}
+
+\begin{exercise}[Baire spaces that are not complete]
+\label{fixed-points-baire:exr:open-baire}
+Show that the conclusion (i) of Baire's theorem holds in every open subset
+of a complete space, for instance in $(0,1)$ or in $\R\setminus\Z$.
+\hint{\cref{completeness:exr:open}, or argue directly with closed balls
+inside the open set.}
+\end{exercise}
