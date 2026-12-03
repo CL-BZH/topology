@@ -16,9 +16,8 @@ does not explain the theory again (that is the job of the book in
 | Guide | Textbook | Exercises | Status |
 | --- | --- | --- | --- |
 | `osearcoid/` | Ó Searcóid, *Metric Spaces*, Springer, 2007 | Ó Searcóid solves the exercises he marks with a dagger; the guide solves all the others in full and points to his solutions or to the book for the rest | Chapters 1–13 |
+| `lopez/` | López, *Point-Set Topology: A Working Textbook*, Springer, 2024 | López solves his worked exercises in the text; the guide solves all his suggested exercises in full | Chapters 2–3 |
 
-A guide to López, *Point-Set Topology: A Working Textbook*, will follow when
-Part II of the book is written.
 
 A guide reads the chapter and result numbers of the book from
 `book/main.aux`; its Makefile builds the book first.
