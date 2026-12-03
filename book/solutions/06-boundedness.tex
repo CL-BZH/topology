@@ -1,2 +1,95 @@
-% Solutions to the exercises of Chapter 6: Bounded and Totally Bounded Sets
-% (none yet: the chapter is not written)
+% Solutions to the exercises of Chapter 6 (Bounded and Totally Bounded Sets)
+\solchapter{ch:boundedness}{Bounded and Totally Bounded Sets}
+
+% ---------------------------------------------------------------------
+\solution{boundedness:exr:two-limits}
+\emph{$f_n(x)=\frac x{1+nx^2}$ on $\R$: uniformly to $0$.} Since
+$1+nx^2\ge2\sqrt n\abs x$ (the inequality $(1-\sqrt n\abs x)^2\ge0$),
+$\abs{f_n(x)}\le\frac1{2\sqrt n}$ for every $x$, and $\frac1{2\sqrt n}\to0$.
+
+\emph{$g_n(x)=nxe^{-nx}$ on $[0,\infty)$: pointwise but not uniformly.}
+$g_n(0)=0$, and for $x>0$, $g_n(x)=te^{-t}$ with $t=nx\to\infty$, so
+$g_n(x)\to0$. The pointwise limit is $0$, the only possible uniform limit,
+but $\sup_xg_n(x)\ge g_n(\frac1n)=e^{-1}$ for every $n$.
+
+% ---------------------------------------------------------------------
+\solution{boundedness:exr:products}
+For every $x$,
+$\abs{(f_n+g_n)(x)-(f+g)(x)}\le\sup\abs{f_n-f}+\sup\abs{g_n-g}$, and the
+right side tends to $0$.
+
+Suppose $\abs f\le M$ and $\abs g\le M'$. For $n$ large,
+$\sup\abs{f_n-f}\le1$, so $\abs{f_n}\le M+1$, and
+\[
+  \abs{f_ng_n-fg}\le\abs{f_n}\,\abs{g_n-g}+\abs g\,\abs{f_n-f}
+  \le(M+1)\sup\abs{g_n-g}+M'\sup\abs{f_n-f}\to0 .
+\]
+Without boundedness: $f_n(x)=x$ converges uniformly to $f(x)=x$ (the
+distance is $0$), and $g_n=\frac1n$ to $0$; but $f_ng_n(x)=\frac xn$, whose
+pointwise limit is $0$, and $\sup_x\abs{\frac xn}=\infty$ for every $n$.
+
+% ---------------------------------------------------------------------
+\solution{boundedness:exr:intervals}
+For $x\in\R$, $\dist(x,[c,d])=\max\{c-x,\,x-d,\,0\}$. For $x\in[a,b]$,
+$c-x\le c-a$ and $x-d\le b-d$, with equality at $x=a$ and $x=b$
+respectively; so $\sup_{x\in[a,b]}\dist(x,[c,d])=\max\{c-a,\,b-d,\,0\}$.
+Exchanging the roles, $\sup_{y\in[c,d]}\dist(y,[a,b])=\max\{a-c,\,d-b,\,0\}$.
+The larger of the two is $\max\{\abs{a-c},\abs{b-d}\}$.
+
+% ---------------------------------------------------------------------
+\solution{boundedness:exr:hausdorff-limit}
+$K$ and $I_k$ are non-empty, closed and bounded. Since $K\subset I_k$,
+$\dist(y,I_k)=0$ for $y\in K$. Let $x\in I_k$; it lies in one of the
+intervals $J$ of $I_k$, of length $3^{-k}$. The end points of $J$ belong to
+$K$ (Proposition~\ref*{book-closure-interior:prop:cantor}), and $x$ is within
+$\frac12\cdot3^{-k}$ of one of them. So $\dist(x,K)\le\frac12\cdot3^{-k}$,
+and $h(I_k,K)\le3^{-k}\to0$.
+
+% ---------------------------------------------------------------------
+\solution{boundedness:exr:cube}
+\emph{Net.} Each $t\in[0,1]$ lies in one of the intervals
+$[\frac{j-1}m,\frac jm]$, whose midpoint is $\frac{2j-1}{2m}$, so
+$\abs{t-\frac{2j-1}{2m}}\le\frac1{2m}$. Since $m>\frac1{2\eps}$,
+$\frac1{2m}<\eps$. Given $x\in[0,1]^n$, choose such a midpoint for each
+coordinate; the resulting grid point is at $d_\infty$-distance less than
+$\eps$ from $x$.
+
+\emph{Lower bound.} The $m$ numbers $0,2\eps,4\eps,\dots,2(m-1)\eps$ lie in
+$[0,1]$, since $2(m-1)\eps=2\eps\lfloor\frac1{2\eps}\rfloor\le1$. The $m^n$
+points of $[0,1]^n$ with these coordinates are pairwise at $d_\infty$-distance
+at least $2\eps$. Two points of a ball $\ball y\eps$ are at distance less than
+$2\eps$, so each ball of an $\eps$-net contains at most one of these points.
+An $\eps$-net therefore has at least $m^n$ points.
+
+% ---------------------------------------------------------------------
+\solution{boundedness:exr:hilbert-cube}
+Let $\eps>0$ and choose $N>\frac1\eps$. The set
+$Q_N=\{(x_1,\dots,x_N):\abs{x_n}\le\frac1n\}$ is bounded in $\R^N$, hence
+totally bounded for $d_\infty$
+(Proposition~\ref*{book-boundedness:prop:tb-operations}); let $F$ be an
+$\eps$-net for it. Extend each point of $F$ by zeros to a sequence; this
+gives a finite set $\tilde F\subset\ell^\infty$. For $x\in Q$, choose
+$y\in F$ within $\eps$ of $(x_1,\dots,x_N)$; for $n>N$,
+$\abs{x_n-0}\le\frac1n<\eps$. So the extension of $y$ is within $\eps$ of
+$x$ (the supremum of finitely many numbers less than $\eps$ and of numbers at
+most $\frac1{N+1}<\eps$ is less than $\eps$), and $\tilde F$ is an $\eps$-net
+for $Q$.
+
+% ---------------------------------------------------------------------
+\solution{boundedness:exr:separable}
+For each $k\in\N$ choose a $\frac1k$-net $F_k\subset X$ and let
+$D=\bigcup_kF_k$, a countable union of finite sets, hence countable. Given
+$x\in X$ and $\eps>0$, take $k>\frac1\eps$: some $y\in F_k$ has
+$d(x,y)<\frac1k<\eps$. So $D$ is dense.
+
+% ---------------------------------------------------------------------
+\solution{boundedness:exr:unbounded}
+Fix $x_0\in X$. Since $X$ is unbounded, $d(\cdot,x_0)$ takes arbitrarily
+large values (otherwise $X$ would lie in a ball about $x_0$). Choose $x_1$
+arbitrary and, recursively, $x_{n+1}$ with
+$d(x_{n+1},x_0)\ge d(x_n,x_0)+1$. For $m>n$,
+$d(x_m,x_n)\ge d(x_m,x_0)-d(x_n,x_0)\ge m-n\ge1$, so no subsequence is
+Cauchy. Hence, if every sequence has a Cauchy subsequence, $X$ is bounded
+(this also follows from
+Theorem~\ref*{book-boundedness:thm:cauchy} and
+Proposition~\ref*{book-boundedness:prop:tb-bounded}).

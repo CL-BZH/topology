@@ -1,22 +1,522 @@
-% Chapter 6: Bounded and Totally Bounded Sets -- not written yet
+% Chapter 6: Bounded and Totally Bounded Sets
 \chapter{Bounded and Totally Bounded Sets}
 \label{ch:boundedness}
-\chaptersubtitle{Sets that fit in one ball, and sets that fit in finitely many small ones}
+\chaptersubtitle{Sets that fit in one ball, and sets that fit in finitely
+many small ones}
 
-\begin{chapterplan}
+\begin{chapterintro}
+A set is bounded when it fits inside one ball. In $\R^n$ this is a strong
+property: by the Bolzano--Weierstrass theorem every bounded sequence has a
+convergent subsequence. In general metric spaces it is weak: in an infinite
+discrete space every set is bounded, and no sequence of distinct points has
+a convergent subsequence. The useful notion is \emph{total boundedness}: for
+every $\eps>0$, the set is covered by finitely many balls of radius $\eps$.
+It is exactly the condition under which every sequence has a Cauchy
+subsequence, and it is half of compactness (\cref{ch:metric-compactness}).
+The number of balls needed, the \emph{covering number}, measures the size of
+a set at scale $\eps$, and it is a basic tool of statistical learning
+theory. The chapter also introduces two spaces built from a metric space:
+the space of bounded functions with values in it, where convergence is
+uniform convergence, and the space of its closed bounded subsets with the
+Hausdorff metric.
+
+You will learn:
 \begin{itemize}
-  \item bounded sets; the space $\Bnd(X)$ of bounded functions and the
-        supremum metric
-  \item uniform versus pointwise convergence
-  \item the Hausdorff metric between sets
-  \item totally bounded sets; their behaviour in subspaces and products
+  \item bounded sets and bounded functions, and why boundedness depends on
+        the metric;
+  \item uniform and pointwise convergence of functions;
+  \item the Hausdorff distance between sets;
+  \item totally bounded sets, their characterization by Cauchy
+        subsequences, and their behaviour under subsets, closures, unions
+        and products;
+  \item covering numbers, and why they grow exponentially with the
+        dimension.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:convergence}.}
+\end{chapterintro}
 
+% =====================================================================
+\section{Bounded sets}
+\label{boundedness:sec:bounded}
+% =====================================================================
+
+Recall (\cref{distance:def:diameter}) that $A\subset X$ is bounded when
+$\diam A<\infty$; the empty set is bounded.
+
+\begin{proposition}[Criteria for boundedness]
+\label{boundedness:prop:criteria}
+Let $A$ be a non-empty subset of $X$ and $z\in X$. The following are
+equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item $A$ is bounded;
+  \item $A$ lies in some ball about $z$;
+  \item $A$ lies in some ball.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i)$\Rightarrow$(ii): fix $a\in A$; for $x\in A$,
+$d(x,z)\le d(x,a)+d(a,z)\le\diam A+d(a,z)$, so
+$A\subset\cball z{\diam A+d(a,z)}$. (ii)$\Rightarrow$(iii) is clear.
+(iii)$\Rightarrow$(i): a closed ball of radius $r$ has diameter at most $2r$
+by the triangle inequality, and so does an open one.
+\end{proof}
+
+\begin{proposition}[Operations]
+\label{boundedness:prop:operations}
+Subsets, closures and finite unions of bounded sets are bounded. A set
+$S\subset X_1\times\dots\times X_k$, with any metric $\mu_p$, is bounded if
+and only if each projection $\pi_i(S)$ is bounded. Convergent and Cauchy
+sequences are bounded.
+\end{proposition}
+
+\begin{proof}
+Subsets: monotonicity of the diameter. Closures:
+$\diam\cl A=\diam A$ (\cref{closure-interior:prop:dist-closure}). Unions:
+if $A_i\subset\ball z{r_i}$ for $i=1,\dots,m$ (the same centre, by
+\cref{boundedness:prop:criteria}), then the union lies in $\ball z{\max_ir_i}$.
+Products: $d_i(a_i,b_i)\le\mu_p(a,b)\le\sum_jd_j(a_j,b_j)$ give
+$\diam\pi_i(S)\le\diam S\le\sum_j\diam\pi_j(S)$. Sequences:
+\cref{convergence:prop:cauchy}.
+\end{proof}
+
+\begin{example}[Boundedness depends on the metric]
+\label{boundedness:ex:metric}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item For any metric $d$, the metric $\min\{d,1\}$ has the same open sets
+        (\cref{open-closed:ex:same-topology}) and makes every set bounded.
+  \item On $(0,\infty)$ with $e(a,b)=\abs{\frac1a-\frac1b}$, the set $\N$ has
+        diameter $1$ and $\{\frac1n:n\in\N\}$ is unbounded. For the
+        Euclidean metric it is the other way round; the two metrics have the
+        same open sets (\cref{convergence:ex:cauchy-metric}).
+\end{enumerate}
+So boundedness is not a topological property, and ``closed and bounded''
+means different things for metrics with the same topology.
+\end{example}
+
+\begin{definition}[Bounded functions]
+\label{boundedness:def:bounded-functions}
+Let $S$ be a non-empty set and $(Y,e)$ a metric space. A map $f\colon S\to
+Y$ is \emph{bounded} if $f(S)$ is bounded. The set of bounded maps is
+$\Bnd(S,Y)$, with the \emph{supremum metric}
+\[
+  d_\infty(f,g)=\sup_{x\in S}e\bigl(f(x),g(x)\bigr).
+\]
+For $Y=\R$ this is the space $\Bnd(S)$ of
+\cref{metric-spaces:def:sup-metric}; for $S=\N$ and $Y=\R$ it is the
+sequence space $\ell^\infty$.
+\end{definition}
+
+\begin{proposition}
+\label{boundedness:prop:sup-metric}
+$d_\infty$ is a metric on $\Bnd(S,Y)$.
+\end{proposition}
+
+\begin{proof}
+Fix $w\in Y$. If $f(S)\subset\ball w\alpha$ and $g(S)\subset\ball w\beta$,
+then $e(f(x),g(x))\le\alpha+\beta$ for every $x$, so $d_\infty(f,g)$ is
+finite. Positivity and symmetry are inherited from $e$, and $d_\infty(f,g)=0$
+forces $f(x)=g(x)$ for every $x$. For the triangle inequality,
+$e(f(x),g(x))\le e(f(x),h(x))+e(h(x),g(x))\le d_\infty(f,h)+d_\infty(h,g)$
+for each $x$; take the supremum over $x$.
+\end{proof}
+
+\begin{proposition}[Attaining bounds]
+\label{boundedness:prop:attain}
+If $f\colon S\to\R$ is bounded and $f(S)$ is closed in $\R$, then $f$ has a
+largest and a smallest value.
+\end{proposition}
+
+\begin{proof}
+$\sup f(S)$ is at distance $0$ from $f(S)$ (\cref{distance:prop:dist-sup}),
+so it lies in the closed set $f(S)$; likewise the infimum.
+\end{proof}
+
+The converse fails: $f(x)=x$ on $S=\{0\}\cup(\frac14,\frac34)\cup\{1\}$
+attains its bounds $0$ and $1$, but its range $S$ is not closed.
+\Cref{ch:metric-compactness} gives the usual sufficient condition: continuity on a compact set.
+
+% =====================================================================
+\section{Uniform and pointwise convergence}
+\label{boundedness:sec:uniform}
+% =====================================================================
+
+\begin{definition}[Pointwise and uniform convergence]
+\label{boundedness:def:uniform}
+Let $f_n,f\colon S\to Y$. The sequence $(f_n)$ converges
+\begin{itemize}
+  \item \emph{pointwise} to $f$ if $f_n(x)\to f(x)$ in $Y$ for every
+        $x\in S$;
+  \item \emph{uniformly} to $f$ if $\sup_{x\in S}e(f_n(x),f(x))\to0$ (the
+        suprema being finite from some $n$ on).
+\end{itemize}
+\end{definition}
+
+The difference is the order of quantifiers. Pointwise: for each $x$ and
+$\eps$ there is $N$, which may depend on $x$. Uniformly: for each $\eps$
+there is one $N$ that works for every $x$.
+
+\begin{proposition}
+\label{boundedness:prop:uniform}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item Uniform convergence implies pointwise convergence to the same
+        limit.
+  \item A uniform limit of bounded maps is bounded.
+  \item For bounded maps, uniform convergence is convergence in
+        $(\Bnd(S,Y),d_\infty)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $e(f_n(x),f(x))\le\sup_ye(f_n(y),f(y))$. (ii) Choose $n$ with
+$e(f_n(x),f(x))\le1$ for all $x$; if $f_n(S)\subset\ball wr$ then
+$f(S)\subset\ball w{r+1}$. (iii) is the definition.
+\end{proof}
+
+\begin{example}[Pointwise but not uniform]
+\label{boundedness:ex:pointwise}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item On $[0,1]$, $f_n(x)=x^n$ converges pointwise to the function $f$
+        that is $0$ on $[0,1)$ and $1$ at $1$, and
+        $\sup_x\abs{f_n(x)-f(x)}=\sup_{x<1}x^n=1$: not uniformly. On
+        $[0,a]$ with $a<1$, the convergence is uniform:
+        $\sup_{[0,a]}x^n=a^n\to0$.
+  \item On $[0,1]$, the ``moving bump'' $f_n(x)=\max\{0,1-\abs{nx-1}\}$
+        (a tent of height $1$ on $[0,\frac2n]$) converges pointwise to $0$,
+        but $\sup f_n=f_n(\frac1n)=1$.
+  \item On $(0,\infty)$, $f_n(x)=\frac1{nx}$ converges pointwise to $0$, and
+        each $f_n$ is unbounded, so the convergence is not uniform
+        (\cref{boundedness:prop:uniform}~(ii)). On $[a,\infty)$, $a>0$, it is
+        uniform: $\sup f_n=\frac1{na}$.
+\end{enumerate}
+\end{example}
+
+\begin{pitfall}[Which limit?]
+To show that $(f_n)$ does not converge uniformly, it is enough to find its
+pointwise limit $f$ and show that $\sup_x e(f_n(x),f(x))\not\to0$: by
+\cref{boundedness:prop:uniform}~(i), $f$ is the only possible uniform limit.
+\end{pitfall}
+
+\begin{example}[Sequence spaces]
+\label{boundedness:ex:sequence-spaces}
+Inside $\ell^\infty$ sit the space $c$ of convergent sequences and the space
+$c_0$ of sequences converging to $0$. The inclusions
+$c_0\subset c\subset\ell^\infty$ are strict: $(1,1,1,\dots)\in c\setminus
+c_0$ and $((-1)^n)\in\ell^\infty\setminus c$. All three carry the supremum
+norm $\norm x_\infty=\sup_n\abs{x_n}$.
+\end{example}
+
+% =====================================================================
+\section{The Hausdorff distance}
+\label{boundedness:sec:hausdorff}
+% =====================================================================
+
+How far apart are two sets? The distance $\dist(A,B)$ of
+\cref{ch:distance} only measures the closest approach: two sets that touch
+are at distance $0$, however different they are. The Hausdorff distance
+measures the worst case: how far one must travel from a point of one set to
+reach the other.
+
+\begin{definition}[Hausdorff distance]
+\label{boundedness:def:hausdorff}
+Let $\mathcal F(X)$ be the set of non-empty, closed, bounded subsets of
+$X$. For $A,B\in\mathcal F(X)$,
+\[
+  h(A,B)=\max\Bigl\{\sup_{a\in A}\dist(a,B),\ \sup_{b\in B}\dist(b,A)\Bigr\}.
+\]
+\end{definition}
+
+\begin{theorem}
+\label{boundedness:thm:hausdorff}
+$h$ is a metric on $\mathcal F(X)$, and $h(\{x\},\{y\})=d(x,y)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Finite.} Fix $a_0\in A$, $b_0\in B$. For $a\in A$,
+$\dist(a,B)\le d(a,b_0)\le\diam A+d(a_0,b_0)$; similarly for $b\in B$.
+
+\emph{Positive, symmetric.} Symmetry is built in. If $h(A,B)=0$, then
+$\dist(a,B)=0$ for every $a\in A$, so $A\subset\cl B=B$; likewise
+$B\subset A$.
+
+\emph{Triangle inequality.} Let $A,B,C\in\mathcal F(X)$ and $a\in A$. For
+every $b\in B$, $\dist(a,C)\le d(a,b)+\dist(b,C)\le d(a,b)+h(B,C)$
+(\cref{distance:thm:lipschitz}). Taking the infimum over $b$,
+$\dist(a,C)\le\dist(a,B)+h(B,C)\le h(A,B)+h(B,C)$. In the same way
+$\dist(c,A)\le h(C,B)+h(B,A)$ for $c\in C$. Taking suprema,
+$h(A,C)\le h(A,B)+h(B,C)$.
+
+Finally $\dist(x,\{y\})=d(x,y)$, so $h(\{x\},\{y\})=d(x,y)$.
+\end{proof}
+
+For $r\ge0$ write $A^r=\{x:\dist(x,A)\le r\}$, the closed $r$-neighbourhood
+of $A$. Then directly from the definition:
+\[
+  h(A,B)\le r\iff A\subset B^r\text{ and }B\subset A^r .
+\]
+So $h(A,B)$ is the smallest $r$ such that each set lies in the
+$r$-neighbourhood of the other.
+
+\begin{example}
+\label{boundedness:ex:hausdorff}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item For the discs $A=\cball02$ and $B=\cball01$ of $\R^2$: $B\subset
+        A$, so $\sup_B\dist(\cdot,A)=0$; for $a\in A$,
+        $\dist(a,B)=\max\{\norm a-1,0\}\le1$, with equality on the outer
+        circle. So $h(A,B)=1$, while $\dist(A,B)=0$.
+  \item In $\R$, the finite sets $F_n=\{\frac kn:k=0,\dots,n\}$ satisfy
+        $h(F_n,[0,1])=\frac1{2n}$: every point of $[0,1]$ is within
+        $\frac1{2n}$ of a grid point, the midpoints of the grid intervals
+        being exactly that far. Finite sets converge to an interval.
+\end{enumerate}
+\end{example}
+
+Closedness is needed for $h$ to be a metric: on all bounded sets, the same
+formula gives $h(A,\cl A)=0$, so it is only a pseudometric
+(\cref{metric-spaces:def:pseudometric}).
+
+\begin{mlthread}[Comparing point clouds and shapes]
+In 3D vision and shape matching, a predicted point cloud $A$ is compared with
+a target $B$. The Hausdorff distance penalizes the single worst point; it is
+the right measure when every point matters (a surgical robot must not miss a
+region) but is sensitive to outliers. The \emph{Chamfer distance}
+\(\frac1{\abs A}\sum_{a\in A}\dist(a,B)^2+\frac1{\abs B}\sum_{b\in B}
+\dist(b,A)^2\) replaces the suprema by averages; it is smoother and easier to
+optimize by gradient descent, but it is no longer a metric (the triangle
+inequality fails).
+\end{mlthread}
+
+% =====================================================================
+\section{Totally bounded sets}
+\label{boundedness:sec:totally-bounded}
+% =====================================================================
+
+\begin{definition}[Totally bounded set, $\eps$-net]
+\label{boundedness:def:totally-bounded}
+Let $S\subset X$ and $\eps>0$. A finite set $F\subset X$ is an
+\emph{$\eps$-net} for $S$ if $S\subset\bigcup_{y\in F}\ball y\eps$, that is,
+every point of $S$ is within $\eps$ of a point of $F$. The set $S$ is
+\emph{totally bounded} if it has an $\eps$-net for every $\eps>0$. The
+smallest size of an $\eps$-net is the \emph{covering number}
+$N(S,\eps)$.
+\end{definition}
+
+The points of the net may be taken in $S$, at the cost of doubling $\eps$: if
+$F$ is an $\eps$-net, choose for each $y\in F$ with $\ball y\eps\cap
+S\ne\varnothing$ a point $s_y$ of that intersection; the $s_y$ form a
+$2\eps$-net for $S$ lying in $S$. So total boundedness does not depend on
+the space $S$ sits in: $S$ is totally bounded in $X$ if and only if it is
+totally bounded as a metric space on its own.
+
+\begin{proposition}
+\label{boundedness:prop:tb-bounded}
+A totally bounded set is bounded.
+\end{proposition}
+
+\begin{proof}
+If $S\subset\ball{y_1}1\cup\dots\cup\ball{y_m}1$, then $S$ is a finite
+union of bounded sets.
+\end{proof}
+
+\begin{theorem}[Totally bounded means Cauchy subsequences]
+\label{boundedness:thm:cauchy}
+A set $S$ is totally bounded if and only if every sequence in $S$ has a
+Cauchy subsequence.
+\end{theorem}
+
+\begin{proof}
+\emph{Necessity.} Let $(x_n)$ be a sequence in $S$. Cover $S$ by finitely
+many balls of radius $\frac12$. One of them contains $x_n$ for infinitely
+many $n$; let $I_1\subset\N$ be this infinite set of indices. Cover $S$ by
+finitely many balls of radius $\frac14$; one of them contains $x_n$ for
+infinitely many $n\in I_1$; call this set $I_2$. Continuing, we get infinite
+sets $I_1\supset I_2\supset\cdots$ such that the points $x_n$, $n\in I_k$,
+lie in one ball of radius $2^{-k}$, and so are pairwise at distance less than
+$2^{1-k}$. Choose $n_1\in I_1$ and, recursively, $n_k\in I_k$ with
+$n_k>n_{k-1}$ (possible because $I_k$ is infinite). For $j\ge k$, both
+$n_j$ and $n_k$ lie in $I_k$, so $d(x_{n_j},x_{n_k})<2^{1-k}$. The
+subsequence $(x_{n_k})$ is Cauchy.
+
+\emph{Sufficiency.} Suppose $S$ is not totally bounded: for some $r>0$, no
+finite union of balls $\ball sr$ with centres $s\in S$ covers $S$. Choose
+$x_1\in S$, and recursively $x_{n+1}\in S\setminus\bigcup_{k\le n}\ball
+{x_k}r$. Then $d(x_m,x_n)\ge r$ for all $m\ne n$, so no subsequence is
+Cauchy.
+\end{proof}
+
+\begin{keyidea}
+Total boundedness is the metric half of compactness. A totally bounded set
+whose Cauchy sequences converge, that is, a complete totally bounded set, is
+exactly a compact one: every sequence then has a \emph{convergent}
+subsequence (\cref{ch:metric-compactness}).
+\end{keyidea}
+
+\begin{proposition}[Operations]
+\label{boundedness:prop:tb-operations}
+Subsets, closures and finite unions of totally bounded sets are totally
+bounded. A set $S\subset X_1\times\dots\times X_k$, with any $\mu_p$, is
+totally bounded if and only if each projection $\pi_i(S)$ is. A bounded
+subset of $\R^n$ is totally bounded.
+\end{proposition}
+
+\begin{proof}
+\emph{Subsets}: an $\eps$-net for $S$ is one for any subset.
+\emph{Closures}: an $\eps$-net $F$ for $S$ is a $2\eps$-net for $\cl S$,
+since each $x\in\cl S$ is within $\eps$ of some $s\in S$, which is within
+$\eps$ of some $y\in F$. \emph{Finite unions}: unite the nets.
+
+\emph{Products.} The projection $\pi_i$ does not increase distances, so the
+projection of an $\eps$-net for $S$ is an $\eps$-net for $\pi_i(S)$.
+Conversely, let $F_i$ be an $\frac\eps k$-net for $\pi_i(S)$, for each $i$.
+For $s\in S$, choose $y_i\in F_i$ with $d_i(s_i,y_i)<\frac\eps k$; the point
+$y=(y_1,\dots,y_k)$ of the finite set $F_1\times\dots\times F_k$ satisfies
+$\mu_p(s,y)\le\sum_id_i(s_i,y_i)<\eps$.
+
+\emph{$\R^n$.} A bounded subset of $\R$ lies in an interval $[a,b]$, and for
+$\eps>0$ the points $a+j\eps$, $0\le j\le\frac{b-a}\eps$, form an
+$\eps$-net. A bounded subset of $\R^n$ has bounded projections, which are
+totally bounded.
+\end{proof}
+
+\begin{example}[Bounded but not totally bounded]
+\label{boundedness:ex:not-tb}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item An infinite discrete space has diameter $1$, but no finite union of
+        balls of radius $\frac12$ (singletons) covers it.
+  \item In $\ell^\infty$, the unit ball contains the points $e^{(m)}$, with
+        $d_\infty(e^{(m)},e^{(k)})=1$ for $m\ne k$
+        (\cref{convergence:exr:sequence-space}): no subsequence is Cauchy.
+        The same happens in $\Cont[0,1]$ with the supremum metric, with
+        disjoint tents of height $1$.
+\end{enumerate}
+In infinite-dimensional normed spaces, the unit ball is never totally
+bounded; this is Riesz's theorem, proved in the companion book on
+functional analysis.
+\end{example}
+
+\begin{example}[Covering numbers of a cube]
+\label{boundedness:ex:cube}
+For the cube $[0,1]^n$ with $d_\infty$, the covering number is
+$N([0,1]^n,\eps)=m^n$ with $m=\lfloor\frac1{2\eps}\rfloor+1$
+(\cref{boundedness:exr:cube}). For $\eps=0.1$ and $n=100$ this is $6^{100}$,
+about $6.5\times10^{77}$.
+\end{example}
+
+\begin{mlthread}[Covering numbers in learning theory]
+Generalization bounds control the gap between training and test error
+uniformly over a class $\mathcal H$ of models. When $\mathcal H$ is
+infinite, a standard technique replaces it by an $\eps$-net for a suitable
+metric on $\mathcal H$: the bound then grows with $\log N(\mathcal H,\eps)$
+instead of with the number of models. For parameters in a box of $\R^n$, the
+example above gives $\log N\approx n\log\frac1{2\eps}$: linear in the number
+of parameters. The exponential growth of $N$ itself is one face of the
+\emph{curse of dimensionality}: covering $[0,1]^n$ at resolution $\eps$
+requires exponentially many points, so grid search and nearest-neighbour
+methods without structural assumptions scale badly with $n$.
+\end{mlthread}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-\'O Searc\'oid & 7.1--7.10 \\
-L\'opez & --- \\
-McCluskey \& McMaster & ---
-\end{tabular}
+\textbf{Ó Searcóid.} His Chapter~7 (``Bounds''): criteria for boundedness
+(Theorem~7.1.1), products (7.2.1, for conserving metrics), the Hausdorff
+metric (Theorem~7.3.1, with the discs of Example~7.3.2), bounded functions
+(7.4.2), attainment of bounds (7.5.2), uniform and pointwise convergence
+(7.7), total boundedness with three criteria (7.8.2), subspaces, unions and
+products (7.9--7.10). His Sections~7.11--7.13 characterize the spaces in
+which nearest points always exist; the book treats them in
+\cref{ch:metric-compactness}. He calls our $\eps$-nets ``finite collections
+of balls of radius $\eps$''.
+
+\textbf{López.} Bounded metric spaces are Definition~4.1.3. He does not
+use total boundedness; the compact subsets of $\R^n$ (his Section~9.2), which
+the book obtains from it in \cref{ch:metric-compactness}, are found there
+with the Heine--Borel theorem.
+
+\textbf{McCluskey \& McMaster.} Boundedness is a metric notion and does not
+appear in their topological treatment.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item Bounded: contained in a ball. Subsets, closures, finite unions and
+        (coordinatewise) products of bounded sets are bounded. Boundedness
+        depends on the metric, not only on the topology.
+  \item $\Bnd(S,Y)$ with $d_\infty(f,g)=\sup_xe(f(x),g(x))$; convergence in
+        it is uniform convergence, which implies pointwise convergence but
+        not conversely.
+  \item The Hausdorff distance $h(A,B)$ is the smallest $r$ such that each
+        set lies in the closed $r$-neighbourhood of the other; it is a
+        metric on non-empty closed bounded sets.
+  \item Totally bounded: an $\eps$-net for every $\eps$. Equivalent: every
+        sequence has a Cauchy subsequence. In $\R^n$, bounded and totally
+        bounded coincide; in infinite discrete spaces and in $\ell^\infty$
+        they do not.
+  \item Covering numbers of the $n$-cube grow like $(1/2\eps)^n$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Two uniform limits]
+\label{boundedness:exr:two-limits}
+Decide whether the convergence is uniform: $f_n(x)=\frac x{1+nx^2}$ on $\R$;
+$g_n(x)=nxe^{-nx}$ on $[0,\infty)$.
+\end{exercise}
+
+\begin{exercise}[Products of uniformly convergent sequences]
+\label{boundedness:exr:products}
+Let $f_n\to f$ and $g_n\to g$ uniformly on $S$, with real values. Show that
+$f_n+g_n\to f+g$ uniformly, and that $f_ng_n\to fg$ uniformly if $f$ and $g$
+are bounded. Show that boundedness cannot be dropped: take $S=\R$,
+$f_n(x)=x$ and $g_n(x)=\frac1n$.
+\end{exercise}
+
+\begin{exercise}[Hausdorff distance between intervals]
+\label{boundedness:exr:intervals}
+For closed intervals of $\R$, show that
+\[
+  h([a,b],[c,d])=\max\{\abs{a-c},\abs{b-d}\}.
+\]
+\end{exercise}
+
+\begin{exercise}[Hausdorff limits]
+\label{boundedness:exr:hausdorff-limit}
+Let $I_k$ be the $k$-th stage of the construction of the Cantor set $K$
+(\cref{closure-interior:def:cantor}), a union of $2^k$ closed intervals of
+length $3^{-k}$. Show that $h(I_k,K)\le3^{-k}$, so $I_k\to K$ in
+$\mathcal F(\R)$.
+\end{exercise}
+
+\begin{exercise}[The covering number of the cube]
+\label{boundedness:exr:cube}
+Let $m=\lfloor\frac1{2\eps}\rfloor+1$. Show that the $m^n$ points of
+$[0,1]^n$ whose coordinates are of the form $\frac{2j-1}{2m}$,
+$j=1,\dots,m$, form an $\eps$-net for $([0,1]^n,d_\infty)$. Show that no
+$\eps$-net has fewer points, by finding $m^n$ points of the cube pairwise at
+$d_\infty$-distance at least $2\eps$.
+\end{exercise}
+
+\begin{exercise}[A compact-looking subset of $\ell^\infty$]
+\label{boundedness:exr:hilbert-cube}
+Show that $Q=\{x\in\ell^\infty:\abs{x_n}\le\frac1n\text{ for all }n\}$ is
+totally bounded, although the unit ball of $\ell^\infty$ is not.
+\hint{given $\eps$, the coordinates with $n>\frac1\eps$ are already small.}
+\end{exercise}
+
+\begin{exercise}[Totally bounded spaces are separable]
+\label{boundedness:exr:separable}
+Show that a totally bounded metric space has a countable dense subset.
+\end{exercise}
+
+\begin{exercise}[Unbounded spaces]
+\label{boundedness:exr:unbounded}
+Show that an unbounded metric space contains a sequence with no Cauchy
+subsequence. Deduce that a metric space in which every sequence has a Cauchy
+subsequence is bounded.
+\end{exercise}

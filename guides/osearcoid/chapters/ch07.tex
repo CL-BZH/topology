@@ -1,0 +1,237 @@
+% Reading guide to O Searcoid, Chapter 7: Bounds
+\chapter{Bounds}
+\label{os7}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ó Searcóid & Topic & The book \\
+\midrule
+7.1--7.2 & bounded sets; products &
+  Propositions~\bookref{boundedness:prop:criteria},
+  \bookref{boundedness:prop:operations} \\
+7.3 & Hausdorff metric &
+  Theorem~\bookref{boundedness:thm:hausdorff} \\
+7.4 & bounded functions &
+  Definition~\bookref{boundedness:def:bounded-functions} \\
+7.5 & attainment of bounds &
+  Proposition~\bookref{boundedness:prop:attain} \\
+7.6 & bounded sequences; $c$, $c_0$ &
+  Example~\bookref{boundedness:ex:sequence-spaces} \\
+7.7 & uniform and pointwise convergence &
+  Definition~\bookref{boundedness:def:uniform},
+  Proposition~\bookref{boundedness:prop:uniform} \\
+7.8--7.10 & totally bounded sets &
+  Theorem~\bookref{boundedness:thm:cauchy},
+  Proposition~\bookref{boundedness:prop:tb-operations} \\
+7.11--7.13 & nearest-point property & \bookch{ch:metric-compactness} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Ó Searcóid does differently}
+% =====================================================================
+
+\paragraph{Total boundedness.} His Theorem~7.8.2 gives three criteria: by
+balls of $S$ (``internal''), by balls of $X$ (``global''), and by Cauchy
+subsequences. The book defines total boundedness by $\eps$-nets with centres
+anywhere in $X$, notes that centres in $S$ cost a factor $2$ in the radius
+(so the internal and global criteria agree), and proves the Cauchy criterion
+as Theorem~\bookref{boundedness:thm:cauchy}. His proof of the Cauchy
+criterion nests infinite sets of indices whose diameters halve; the book's
+proof is the same idea with balls of radius $2^{-k}$. Both use repeated
+choices, which he justifies explicitly with the axiom of dependent choice.
+
+\paragraph{The nearest-point problem.} His Sections~7.11--7.13 answer the
+question raised in his Chapter~2: in which spaces does every point of every
+superspace have a nearest point? His answer (Theorem~7.11.1) is: those in
+which bounded sequences have convergent subsequences, equivalently those
+that are complete and whose bounded sets are totally bounded. These spaces
+are sometimes called \emph{proper} or \emph{boundedly compact}. The book
+treats them in \bookch{ch:metric-compactness}, where they are exactly the
+spaces whose closed bounded sets are compact, and proves there that closed
+subsets of $\R^n$ have nearest points.
+
+\paragraph{Products.} He proves the product results for conserving metrics,
+which include the book's $\mu_p$, and warns (Example~7.2.3) that a merely
+``product'' metric (same topology) can destroy boundedness.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Uniform convergence of unbounded functions]
+His Definition~7.7.6 allows unbounded functions: $f_n\to g$ uniformly when
+$\sup_xe(f_n(x),g(x))$ is finite and tends to $0$. So $f_n$ may be unbounded
+as long as it stays within a finite distance of $g$. The book's
+Definition~\bookref{boundedness:def:uniform} is the same. Note his Q\,7.9: if
+the $f_n$ are unbounded, the limit cannot be bounded.
+\end{pitfall}
+
+\begin{pitfall}[Bounded does not mean totally bounded]
+In $\R^n$ the two agree (his 7.10.4); in an infinite discrete space or in
+$\ell^\infty$ they do not (his 7.8.6 and 7.10.1). Statements such as ``closed
+and bounded sets are compact'' are special to spaces like $\R^n$.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{osexercise}{7.1}{Finite unions}
+Show that a finite union of bounded sets is bounded.
+\end{osexercise}
+\solutionhead
+Let $A_1,\dots,A_m$ be bounded and non-empty (empty ones may be dropped),
+and fix $z\in X$. By
+Proposition~\bookref{boundedness:prop:criteria}, $A_i\subset\ball z{r_i}$ for
+some $r_i$, so the union lies in $\ball z{\max_ir_i}$.
+
+\ospointer{7.2 ($\dagger$)}{A product of bounded sets need not be bounded
+for a product metric.}{Solved by Ó Searcóid: the inverse metric on the
+one-factor product $(0,\infty)$.}
+
+\begin{osexercise}{7.3}{Closures}
+Show that the closure of a bounded set is bounded.
+\end{osexercise}
+\solutionhead
+$\diam\cl S=\diam S$
+(Proposition~\bookref{closure-interior:prop:dist-closure}).
+
+\ospointer{7.4 ($\dagger$)}{For the inverse metric on $(0,\infty)$, $\N$ is
+bounded and $\{\frac1n\}$ is not.}{Solved by Ó Searcóid;
+Example~\bookref{boundedness:ex:metric}~(b) of the book.}
+
+\begin{osexercise}{7.5}{Bounds attained without closed range}
+Find a bounded $f\colon\R\to\R$ that attains its bounds but does not have
+closed range.
+\end{osexercise}
+\solutionhead
+Let $f(x)=0$ for $x\le0$, $f(x)=1$ for $x\ge1$, and $f(x)=\frac14+\frac x2$
+for $0<x<1$. Its range is $\{0\}\cup(\frac14,\frac34)\cup\{1\}$: it attains
+its minimum $0$ and maximum $1$, but $\frac14$ is in the closure of the range
+and not in it.
+
+\ospointer{7.6 ($\dagger$)}{A uniform limit of bounded functions is
+bounded.}{Solved by Ó Searcóid;
+Proposition~\bookref{boundedness:prop:uniform}~(ii) of the book.}
+
+\begin{osexercise}{7.7}{The tents of Example 7.7.5}
+Does $f_n(t)=\max\{1-nt,0\}$ converge in $\Bnd([0,1],\R)$?
+\end{osexercise}
+\solutionhead
+No. Its pointwise limit is $g$ with $g(0)=1$ and $g=0$ on $(0,1]$, the only
+possible uniform limit. But for $0<t<\frac1n$,
+$\abs{f_n(t)-g(t)}=1-nt$, whose supremum is $1$; so $d_\infty(f_n,g)=1$ for
+every $n$.
+
+\begin{osexercise}{7.8}{Finite sets converging to an interval}
+In the Hausdorff metric on closed subsets of $[0,1]$, find finite sets
+converging to $[0,1]$.
+\end{osexercise}
+\solutionhead
+$F_n=\{\frac kn:0\le k\le n\}$, with $h(F_n,[0,1])=\frac1{2n}$
+(Example~\bookref{boundedness:ex:hausdorff}~(b)).
+
+\ospointer{7.9 ($\dagger$)}{Unbounded functions cannot converge uniformly to
+a bounded function.}{Solved by Ó Searcóid; it is the argument of
+Proposition~\bookref{boundedness:prop:uniform}~(ii) in reverse.}
+
+\begin{osexercise}{7.10}{Unbounded functions with a bounded pointwise limit}
+Find unbounded functions converging pointwise to a bounded function.
+\end{osexercise}
+\solutionhead
+$f_n(x)=\frac xn$ on $\R$: each $f_n$ is unbounded, and $f_n(x)\to0$ for
+every $x$.
+
+\ospointer{7.11 ($\dagger$)}{The inclusions $c_0\subset c\subset\ell^\infty$
+are strict.}{Solved by Ó Searcóid;
+Example~\bookref{boundedness:ex:sequence-spaces} of the book.}
+
+\begin{osexercise}{7.12}{Derivatives need not converge uniformly}
+Show that $f_n(x)=\frac{x^n}n$ converges uniformly to $0$ on $[0,1]$ but
+that $(f_n')$ does not converge uniformly.
+\end{osexercise}
+\solutionhead
+$\sup_{[0,1]}\abs{f_n}=\frac1n\to0$. The derivatives $f_n'(x)=x^{n-1}$
+converge pointwise to the function equal to $0$ on $[0,1)$ and to $1$ at $1$,
+and $\sup_{x<1}x^{n-1}=1$, so not uniformly
+(Example~\bookref{boundedness:ex:pointwise}~(a)).
+
+\begin{osexercise}{7.13}{A family of tents}
+For $n\ge2$ let $f_n(x)=2nx$ on $[0,\frac1n]$ and
+$f_n(x)=\frac{2n(1-x)}{n-1}$ on $(\frac1n,1]$. Does $(f_n)$ converge
+uniformly on $[0,1]$?
+\end{osexercise}
+\solutionhead
+$f_n(0)=0$, and for $x>0$ and $n>\frac1x$, $f_n(x)=\frac{2n}{n-1}(1-x)\to
+2(1-x)$. So the pointwise limit is $g$ with $g(0)=0$ and $g(x)=2(1-x)$ for
+$x>0$. At $x=\frac1{2n}$, $f_n(x)=1$ and $g(x)=2-\frac1n$, so
+$d_\infty(f_n,g)\ge1-\frac1n\ge\frac12$. The convergence is not uniform.
+
+\begin{osexercise}{7.14}{Uniform away from $0$}
+Let $g_n(x)=\frac{nx}{1+nx}$ on $[0,\infty)$. Show that $(g_n)$ converges
+uniformly on $[a,\infty)$ for $a>0$ but not on $[0,\infty)$.
+\end{osexercise}
+\solutionhead
+The pointwise limit is $0$ at $x=0$ and $1$ for $x>0$. For $x\ge a>0$,
+$\abs{1-g_n(x)}=\frac1{1+nx}\le\frac1{1+na}\to0$: uniform on $[a,\infty)$. On
+$[0,\infty)$, $\sup_{x>0}\frac1{1+nx}=1$ for every $n$: not uniform.
+
+\begin{osexercise}{7.15}{Sums}
+Show that sums of uniformly convergent sequences of real functions converge
+uniformly.
+\end{osexercise}
+\solutionhead
+Exercise~\bookref{boundedness:exr:products} of the book:
+$\sup\abs{(f_n+g_n)-(f+g)}\le\sup\abs{f_n-f}+\sup\abs{g_n-g}$.
+
+\ospointer{7.16 ($\dagger$)}{Products of uniformly convergent sequences need
+not converge uniformly.}{Solved by Ó Searcóid;
+Exercise~\bookref{boundedness:exr:products} of the book shows that
+boundedness of the limits suffices.}
+
+\begin{osexercise}{7.17}{Closures of totally bounded sets}
+Show that the closure of a totally bounded set is totally bounded.
+\end{osexercise}
+\solutionhead
+An $\eps$-net for $S$ is a $2\eps$-net for $\cl S$: each point of $\cl S$ is
+within $\eps$ of a point of $S$, which is within $\eps$ of a point of the net
+(Proposition~\bookref{boundedness:prop:tb-operations}).
+
+\ospointer{7.18 ($\dagger$)}{$\ell^\infty$ is not separable.}{Solved by Ó
+Searcóid. The argument of his Q\,4.28 (guide, Chapter~\ref{os4}) applies
+verbatim.}
+
+\ospointer{7.19 ($\dagger$)}{Totally bounded spaces are separable.}{Solved
+by Ó Searcóid; Exercise~\bookref{boundedness:exr:separable} of the book.}
+
+\begin{osexercise}{7.20}{Countable unions of totally bounded sets}
+Show that a space covered by countably many totally bounded subsets is
+separable.
+\end{osexercise}
+\solutionhead
+Let $X=\bigcup_kA_k$ with each $A_k$ totally bounded (and non-empty). As a
+metric space, $A_k$ is totally bounded, hence separable
+(Exercise~\bookref{boundedness:exr:separable}): it has a countable dense
+subset $D_k$. Then $D=\bigcup_kD_k$ is countable. Given $x\in X$ and
+$\eps>0$, $x$ lies in some $A_k$, and some point of $D_k$ is within $\eps$ of
+$x$. So $D$ is dense.
+
+\ospointer{7.21 ($\dagger$)}{An unbounded space contains a sequence with no
+convergent subsequence.}{Solved by Ó Searcóid;
+Exercise~\bookref{boundedness:exr:unbounded} of the book gives even a
+sequence with no Cauchy subsequence.}
+
+\ospointer{7.22 ($\dagger$)}{With the nearest-point property, a bounded
+sequence all of whose convergent subsequences have the same limit
+converges.}{Solved by Ó Searcóid.}
+
+\ospointer{7.23 ($\dagger$)}{Finite-dimensional normed spaces have the
+nearest-point property.}{Solved by Ó Searcóid; the book proves it through
+the equivalence of norms in \bookch{ch:equivalent-metrics}.}
