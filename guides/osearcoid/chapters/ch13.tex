@@ -1,0 +1,173 @@
+% Reading guide to O Searcoid, Chapter 13: Equivalence
+\chapter{Equivalence}
+\label{os13}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ó Searcóid & Topic & The book \\
+\midrule
+13.1 & topological equivalence &
+  Theorem~\bookref{equivalent-metrics:thm:compare} \\
+13.2 & uniform equivalence &
+  Definition~\bookref{equivalent-metrics:def:uniform},
+  Theorem~\bookref{equivalent-metrics:thm:preserve} \\
+13.3 & Lipschitz equivalence &
+  Theorem~\bookref{equivalent-metrics:thm:preserve} \\
+13.4 & conserving metrics &
+  Example~\bookref{equivalent-metrics:ex:strict}~(c) \\
+13.5 & equivalence of norms &
+  Theorem~\bookref{equivalent-metrics:thm:norms},
+  Theorem~\bookref{metric-compactness:thm:norms} \\
+13.6 & equivalent spaces &
+  Definition~\bookref{equivalent-metrics:def:spaces} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Ó Searcóid does differently}
+% =====================================================================
+
+\paragraph{Seven criteria.} His Theorem~13.1.1 adds two criteria to the
+book's four: $d$ is stronger than $e$ iff every map \emph{out of} $X$
+continuous for $e$ is continuous for $d$, iff every map \emph{into} $X$
+continuous for $d$ is continuous for $e$. Each follows from the identity
+criterion by composition.
+
+\paragraph{Conserving metrics, revealed.} His Section~13.4 explains why he
+worked with ``conserving'' metrics on products: they are all Lipschitz
+equivalent to $\mu_1$, $\mu_2$ and $\mu_\infty$, so every theorem proved for
+them holds for the whole Lipschitz class. The book used the $\mu_p$ from the
+start.
+
+\paragraph{The order of the finite-dimensional theorem.} He proves the
+equivalence of norms in finite dimension (13.5.4) using compactness of the
+unit ball, which he obtained earlier from his Q\,7.23. The book proves the
+equivalence directly from the compactness of the sphere of
+$\norm\cdot_\infty$ in \bookch{ch:metric-compactness} and derives the rest
+from it.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Question 13.6.5]
+Two spaces can have continuous bijections in both directions without being
+homeomorphic. His example uses connectedness of intervals (his
+Chapter~11, the book's \bookch{ch:connectedness}). Compare the
+Schröder--Bernstein theorem for sets, which has no analogue here.
+\end{pitfall}
+
+\begin{pitfall}[Example 13.6.6]
+His metrics $d$ and $e$ on $[0,\infty)$ give Lipschitz equivalent spaces but
+are not topologically equivalent metrics: equivalence of spaces is via some
+bijection, equivalence of metrics via the identity. The book's
+Exercise~\bookref{equivalent-metrics:exr:swap} is a simpler example of the same
+phenomenon.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{osexercise}{13.1}{Changing metrics on both sides}
+If $m_2$ is stronger than $m_1$ on $X$, $e_2$ weaker than $e_1$ on $Y$, and
+$f$ is continuous for $m_1$ and $e_1$, show that $f$ is continuous for
+$m_2$ and $e_2$.
+\end{osexercise}
+\solutionhead
+$f\colon(X,m_2)\to(Y,e_2)$ is the composition
+$(X,m_2)\xrightarrow{\id}(X,m_1)\xrightarrow{f}(Y,e_1)\xrightarrow{\id}(Y,e_2)$
+of three continuous maps (Theorem~\bookref{equivalent-metrics:thm:compare}).
+
+\ospointer{13.2 ($\dagger$)}{A countable intersection of open subsets of a
+complete space admits an equivalent complete metric.}{Solved by Ó Searcóid.
+This is Alexandrov's theorem, quoted in
+Exercise~\bookref{equivalent-metrics:exr:gdelta} of the book; the case of one
+open set is Exercise~\bookref{completeness:exr:open}.}
+
+\ospointer{13.3 ($\dagger$)}{The pull-back metric is topologically stronger
+iff $f^{-1}$ is continuous.}{Solved by Ó Searcóid;
+Exercise~\bookref{equivalent-metrics:exr:pullback} of the book.}
+
+\ospointer{13.4 ($\dagger$)}{The same for uniform comparisons.}{Solved by Ó
+Searcóid; Exercise~\bookref{equivalent-metrics:exr:pullback} of the book.}
+
+\begin{osexercise}{13.5}{The inverse metric on $[1,\infty)$}
+Show that $\abs{a^{-1}-b^{-1}}$ is Lipschitz weaker than the Euclidean
+metric on $[1,\infty)$ but not Lipschitz equivalent to it.
+\end{osexercise}
+\solutionhead
+$\abs{\frac1a-\frac1b}=\frac{\abs{a-b}}{ab}\le\abs{a-b}$. They are not even
+uniformly equivalent, since $(n)$ is Cauchy for the first and not for the
+second (Exercise~\bookref{equivalent-metrics:exr:inverse} of the book);
+equivalently, $\N$ is bounded for the first and not for the second.
+
+\ospointer{13.6 ($\dagger$)}{The same for Lipschitz comparisons.}{Solved by
+Ó Searcóid; Exercise~\bookref{equivalent-metrics:exr:pullback} of the book.}
+
+\ospointer{13.7 ($\dagger$)}{Local compactness is preserved by topological
+equivalence.}{Solved by Ó Searcóid: compact sets and open sets are the same
+for both metrics.}
+
+\begin{osexercise}{13.8}{Intervals homeomorphic to $\R$}
+Which of $(0,1)$, $[0,1)$, $[0,1]$ is homeomorphic to $\R$?
+\end{osexercise}
+\solutionhead
+Only $(0,1)$, through $x\mapsto\frac{x-1/2}{1/2-\abs{x-1/2}}$, the composite
+of $x\mapsto2x-1$ with the homeomorphism of
+Exercise~\bookref{continuity:exr:homeomorphism}. $[0,1]$ is compact and $\R$
+is not. For $[0,1)$: a homeomorphism $h\colon[0,1)\to\R$ would restrict to a
+homeomorphism of $(0,1)$ onto $\R\setminus\{h(0)\}$. But $(0,1)$ is connected
+and $\R$ minus a point is not (\bookch{ch:connectedness}).
+
+\begin{osexercise}{13.9}{$\R$, $\R^2$ and $\R^3$}
+Show that $\R$ is not homeomorphic to $\R^2$, and that neither is
+homeomorphic to $\R^3$. Can this be generalized?
+\end{osexercise}
+\solutionhead
+Removing a point from $\R$ disconnects it; removing a point from $\R^n$,
+$n\ge2$, leaves a path-connected set, since any two points can be joined by a
+path of two segments avoiding the removed point
+(\bookch{ch:connectedness}). A homeomorphism $h\colon\R^n\to\R$ would make
+$\R^n\setminus\{x\}$ homeomorphic to $\R\setminus\{h(x)\}$. So $\R$ is not
+homeomorphic to $\R^n$ for $n\ge2$. That $\R^2$ and $\R^3$ are not
+homeomorphic is true but needs more: removing a point leaves both connected.
+Removing a circle disconnects $\R^2$ (Jordan curve theorem) but not $\R^3$;
+the general statement, $\R^m$ and $\R^n$ are homeomorphic only if $m=n$, is
+Brouwer's invariance of domain, proved with algebraic topology.
+
+\ospointer{13.10 ($\dagger$)}{Is every locally compact metric space
+homeomorphic to a complete one?}{Solved by Ó Searcóid: yes, since it is open
+in its completion (his 12.7.6) and open subsets of complete spaces are
+completely metrizable.}
+
+\begin{osexercise}{13.11}{Intervals uniformly equivalent to $\R$}
+Is any of $(0,1)$, $[0,1)$, $[0,1]$ uniformly equivalent to $\R$?
+\end{osexercise}
+\solutionhead
+No: they are totally bounded and $\R$ is not, and uniform homeomorphisms
+preserve total boundedness
+(Exercise~\bookref{equivalent-metrics:exr:intervals} of the book).
+
+\begin{osexercise}{13.12}{The path metric}
+Suppose any two points of $(X,d)$ are joined by a path of finite length, and
+let $e(a,b)$ be the infimum of the lengths of such paths. Show that $e$ is a
+metric, Lipschitz stronger than $d$.
+\end{osexercise}
+\solutionhead
+The length of a path from $a$ to $b$ is a supremum of sums
+$\sum_id(\gamma(t_{i-1}),\gamma(t_i))$ over partitions; the trivial partition
+gives length $\ge d(a,b)$. So $e\ge d$: $e$ is positive for $a\ne b$, and the
+identity $(X,e)\to(X,d)$ is $1$-Lipschitz, which is what ``$e$ Lipschitz
+stronger than $d$'' means. The constant path gives $e(a,a)=0$. Reversing a
+path preserves its length, so $e$ is symmetric. Concatenating a path from $a$
+to $b$ with one from $b$ to $c$ gives a path from $a$ to $c$ whose length is
+the sum of the two lengths (refine partitions to contain the junction); so
+$e(a,c)\le e(a,b)+e(b,c)$. Paths and lengths are treated in
+\bookch{ch:function-spaces}.

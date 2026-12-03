@@ -1,2 +1,79 @@
-% Solutions to the exercises of Chapter 12: Equivalent Metrics and Norms
-% (none yet: the chapter is not written)
+% Solutions to the exercises of Chapter 12 (Equivalent Metrics and Norms)
+\solchapter{ch:equivalent-metrics}{Equivalent Metrics and Norms}
+
+% ---------------------------------------------------------------------
+\solution{equivalent-metrics:exr:pullback}
+For $a,b\in X$, $e(a,b)=m(f(a),f(b))$, so the identity
+$(X,d)\to(X,e)$ satisfies the $\eps$--$\delta$ condition at $a$ (respectively
+the uniform condition, respectively a Lipschitz bound) exactly when
+$f\colon(X,d)\to(Y,m)$ does: both conditions read ``$d(a,b)<\delta$ implies
+$m(f(a),f(b))<\eps$'' (respectively $m(f(a),f(b))\le C\,d(a,b)$). Likewise
+the identity $(X,e)\to(X,d)$ corresponds to $f^{-1}\colon(f(X),m)\to(X,d)$,
+with $u=f(a)$, $v=f(b)$: ``$m(u,v)<\delta$ implies
+$d(f^{-1}(u),f^{-1}(v))<\eps$''.
+
+% ---------------------------------------------------------------------
+\solution{equivalent-metrics:exr:snowflake}
+\emph{Metric.} Positivity and symmetry are clear. For the triangle
+inequality, $\abs{a-c}\le\abs{a-b}+\abs{b-c}\le\bigl(\sqrt{\abs{a-b}}
++\sqrt{\abs{b-c}}\bigr)^2$; take square roots.
+
+\emph{Uniformly equivalent.} $e=\sqrt d$ and $d=e^2$: given $\eps$,
+$d<\eps^2$ implies $e<\eps$, and $e<\sqrt\eps$ implies $d<\eps$.
+
+\emph{Not Lipschitz.} $\frac{e(0,t)}{d(0,t)}=\frac1{\sqrt t}$ is unbounded as
+$t\to0$.
+
+\emph{Lipschitz maps into $(\R,e)$.} If $\sqrt{\abs{f(s)-f(t)}}\le L\abs{s-t}$,
+then $\abs{f(s)-f(t)}\le L^2\abs{s-t}^2$, so $f$ is $2$-Hölder and therefore
+constant (Exercise~\ref*{book-uniform-continuity:exr:holder}).
+
+% ---------------------------------------------------------------------
+\solution{equivalent-metrics:exr:inverse}
+For $a,b\ge1$, $\abs{\frac1a-\frac1b}=\frac{\abs{a-b}}{ab}\le\abs{a-b}$:
+Lipschitz weaker. They are topologically equivalent: $a_n\to a$ if and only
+if $\frac1{a_n}\to\frac1a$ (continuity of $t\mapsto\frac1t$), so they have the
+same convergent sequences (Theorem~\ref*{book-equivalent-metrics:thm:compare}).
+They are not uniformly equivalent: $(n)$ is Cauchy for the inverse metric
+($\abs{\frac1m-\frac1n}\le\frac1{\min\{m,n\}}$) but not for the Euclidean one.
+
+% ---------------------------------------------------------------------
+\solution{equivalent-metrics:exr:swap}
+$\sigma$ is a bijection of $X$ and $e(\sigma(a),\sigma(b))=d(a,b)$, so
+$\sigma\colon(X,d)\to(X,e)$ is an isometry onto. But for $d$, $\frac1n\to0$,
+while for $e$, $e(\frac1n,0)=d(\frac1n,2)\to2$, so $\frac1n\not\to0$ (it
+converges to $2$, since $e(\frac1n,2)=d(\frac1n,0)\to0$). The identity is not
+continuous, and $d$, $e$ are not topologically equivalent.
+
+% ---------------------------------------------------------------------
+\solution{equivalent-metrics:exr:intervals}
+\emph{None is uniformly equivalent to $\R$}: uniform homeomorphisms
+preserve total boundedness, and the three intervals are bounded subsets of
+$\R$, hence totally bounded, while $\R$ is not.
+
+\emph{No two of them are bi-Lipschitz equivalent.} $[0,1]$ is compact and
+the others are not, so it is not even homeomorphic to them. Suppose
+$f\colon(0,1)\to[0,1)$ were bi-Lipschitz. Both $f$ and $f^{-1}$ are uniformly
+continuous into the complete space $[0,1]$, so they extend to uniformly
+continuous maps $F,G\colon[0,1]\to[0,1]$
+(Theorem~\ref*{book-completeness:thm:extension}). $G\circ F$ and $F\circ G$ are
+the identity on dense subsets, hence everywhere, so $F$ is a bijection of
+$[0,1]$. It maps $(0,1)$ onto $[0,1)$, so it maps $\{0,1\}$ onto
+$[0,1]\setminus[0,1)=\{1\}$: two points onto one, contradicting injectivity.
+
+% ---------------------------------------------------------------------
+\solution{equivalent-metrics:exr:norm-sequences}
+Equivalent norms have the same null sequences. Conversely, if every sequence
+with $\norm{x_n}\to0$ has $\norm{x_n}'\to0$, the identity
+$(V,\norm\cdot)\to(V,\norm\cdot')$ is continuous at $0$ (sequential
+criterion), hence bounded (Theorem~\ref*{book-continuity:thm:linear}):
+$\norm x'\le C\norm x$. By symmetry, $\norm x\le C'\norm x'$.
+
+% ---------------------------------------------------------------------
+\solution{equivalent-metrics:exr:gdelta}
+$\R\setminus\{0\}$ is open in the complete space $\R$, and the open disc is
+open in $\R^2$; both are completely metrizable by
+Exercise~\ref*{book-completeness:exr:open}. The irrationals are not open (every
+interval around an irrational contains rationals). They are dense, and they
+equal $\bigcap_{q\in\Q}(\R\setminus\{q\})$, a countable intersection of open
+sets.

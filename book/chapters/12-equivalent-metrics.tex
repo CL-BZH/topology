@@ -1,22 +1,382 @@
-% Chapter 12: Equivalent Metrics and Norms -- not written yet
+% Chapter 12: Equivalent Metrics and Norms
 \chapter{Equivalent Metrics and Norms}
 \label{ch:equivalent-metrics}
 \chaptersubtitle{When two distances describe the same space}
 
-\begin{chapterplan}
-\begin{itemize}
-  \item topologically, uniformly and Lipschitz equivalent metrics
-  \item which properties each kind of equivalence preserves
-  \item equivalent norms
-  \item homeomorphic, uniformly homeomorphic and bi-Lipschitz equivalent
-        spaces
-\end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+The same set can carry many metrics, and different metrics can describe the
+same space for some purposes and not for others. On $\R^n$, the Euclidean,
+taxicab and maximum metrics give the same open sets, the same Cauchy
+sequences and the same bounded sets; on $(0,\infty)$, the Euclidean metric and
+$\abs{\frac1a-\frac1b}$ give the same open sets but different Cauchy
+sequences; on $\R$, the Euclidean metric and $\min\{\abs{a-b},1\}$ give the same
+Cauchy sequences but different bounded sets. This chapter sorts these
+situations into three kinds of equivalence, topological, uniform and
+Lipschitz, and records which properties each preserves. It ends Part~I by
+summarizing which notions of the previous chapters are topological, and so
+survive in Part~II, and which are genuinely metric. The same comparisons
+apply to maps between different spaces: homeomorphisms, uniform
+homeomorphisms and bi-Lipschitz maps. In data analysis, a bi-Lipschitz map is
+an embedding that distorts distances by a bounded factor, the guarantee that
+dimension-reduction methods try to provide.
 
-\begin{sources}
-\begin{tabular}{@{}ll@{}}
-\'O Searc\'oid & 13 \\
-L\'opez & --- \\
-McCluskey \& McMaster & ---
+You will learn:
+\begin{itemize}
+  \item topologically, uniformly and Lipschitz equivalent metrics, and their
+        criteria;
+  \item which properties each kind of equivalence preserves;
+  \item why, for norms, the three kinds coincide;
+  \item homeomorphic, uniformly equivalent and bi-Lipschitz equivalent
+        spaces, and spaces homeomorphic to complete spaces.
+\end{itemize}
+\prerequisites{\cref{ch:uniform-continuity,ch:metric-compactness}.}
+\end{chapterintro}
+
+Throughout, $d$ and $e$ are metrics on the same set $X$, and $\id$ denotes
+the identity map of $X$, viewed as a map from $(X,d)$ to $(X,e)$ or back.
+
+% =====================================================================
+\section{Topological equivalence}
+\label{equivalent-metrics:sec:topological}
+% =====================================================================
+
+\begin{theorem}[Comparing topologies]
+\label{equivalent-metrics:thm:compare}
+The following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item every $e$-open set is $d$-open;
+  \item every $e$-ball $B_e(x;r)$ contains a $d$-ball $B_d(x;s)$ with the
+        same centre;
+  \item $\id\colon(X,d)\to(X,e)$ is continuous;
+  \item every sequence converging for $d$ converges for $e$, to the same
+        limit.
+\end{enumerate}
+Then $d$ is \emph{topologically stronger} (or finer) than $e$. If each is
+stronger than the other, they are \emph{topologically equivalent}: they have
+the same open sets.
+\end{theorem}
+
+\begin{proof}
+(ii)$\Rightarrow$(i) is \cref{open-closed:prop:same-topology};
+(i)$\Rightarrow$(ii) because $B_e(x;r)$ is $e$-open, hence $d$-open, hence
+contains a $d$-ball about $x$. (i)$\Leftrightarrow$(iii) is the open-set
+criterion for continuity, and (iii)$\Leftrightarrow$(iv) the sequential one
+(\cref{continuity:thm:global}).
+\end{proof}
+
+Topologically equivalent metrics have the same open and closed sets, the same
+closures, interiors and dense sets, the same convergent sequences, the same
+continuous maps into and out of $X$, and the same compact sets: all the
+notions that are defined by open sets alone.
+
+\begin{example}
+\label{equivalent-metrics:ex:topological}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item The metrics $d_p$ on $\R^n$ are topologically equivalent, and so are
+        $d$, $\min\{d,1\}$ and $\frac d{1+d}$ for any metric $d$
+        (\cref{open-closed:ex:same-topology}).
+  \item If $f\colon X\to Y$ is injective and $m$ is a metric on $Y$, the
+        pull-back $e(a,b)=m(f(a),f(b))$ is weaker than $d$ iff $f$ is
+        continuous, and stronger iff $f^{-1}\colon f(X)\to X$ is continuous
+        (\cref{equivalent-metrics:exr:pullback}). So $\abs{e^a-e^b}$ and
+        $\abs{\frac1a-\frac1b}$ (on $(0,\infty)$) are topologically equivalent
+        to the Euclidean metric.
+  \item On $\Cont[0,1]$, the supremum metric is stronger than $d_1$, since
+        $d_1\le d_\infty$, and not equivalent: the tents $f_n(t)=\max\{1-nt,0\}$
+        converge to $0$ for $d_1$, not for $d_\infty$.
+  \item The discrete metric on $\R$ is strictly stronger than the Euclidean
+        metric: every set is open for it.
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{Uniform and Lipschitz equivalence}
+\label{equivalent-metrics:sec:uniform-lipschitz}
+% =====================================================================
+
+\begin{definition}[Uniform and Lipschitz equivalence]
+\label{equivalent-metrics:def:uniform}
+$d$ is \emph{uniformly stronger} than $e$ if $\id\colon(X,d)\to(X,e)$ is
+uniformly continuous, and \emph{Lipschitz stronger} if it is Lipschitz,
+that is, $e\le C\,d$ for some $C$. The metrics are \emph{uniformly
+equivalent}, respectively \emph{Lipschitz equivalent}, if each is
+uniformly (Lipschitz) stronger than the other; for Lipschitz equivalence,
+\[
+  c\,d(x,y)\le e(x,y)\le C\,d(x,y)\qquad\text{for all }x,y,
+\]
+with constants $0<c\le C$.
+\end{definition}
+
+Lipschitz implies uniform implies topological, for comparison and for
+equivalence. Each kind of equivalence is an equivalence relation, because
+identity maps compose.
+
+\begin{theorem}[What each equivalence preserves]
+\label{equivalent-metrics:thm:preserve}
+If $d$ and $e$ are
+\begin{enumerate}[label=(\roman*)]
+  \item topologically equivalent, they have the same open, closed, dense and
+        compact sets, convergent sequences and limits, and continuous maps
+        into and out of $X$;
+  \item uniformly equivalent, they have in addition the same Cauchy
+        sequences, complete sets, totally bounded sets, and uniformly
+        continuous maps into and out of $X$;
+  \item Lipschitz equivalent, they have in addition the same bounded sets,
+        proper subsets (closed balls compact), and Lipschitz maps into and
+        out of $X$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Everything listed is defined from open sets (for compactness,
+\cref{metric-compactness:thm:equivalent}). (ii) Uniformly continuous maps
+preserve Cauchy sequences and total boundedness
+(\cref{uniform-continuity:thm:preserve}); completeness is defined by Cauchy
+and convergent sequences; uniform continuity and Lipschitz conditions are
+preserved under composition with the identity maps
+(\cref{uniform-continuity:prop:operations}). (iii) $\diam_eS\le C\diam_dS$.
+A set is proper when its closed bounded subsets are compact
+(\cref{metric-compactness:prop:proper}), and both notions are preserved.
+\end{proof}
+
+\begin{example}[The inclusions are strict]
+\label{equivalent-metrics:ex:strict}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Topologically, not uniformly.} On $(0,\infty)$, the Euclidean
+        metric and $\abs{\frac1a-\frac1b}$ (different Cauchy sequences,
+        \cref{convergence:ex:cauchy-metric}). On $\R$, the Euclidean metric
+        and $\abs{e^a-e^b}$: the identity to the second is $x\mapsto e^x$,
+        not uniformly continuous. On $\R$, the Euclidean metric and the
+        pull-back by $x\mapsto x^3$ have the same Cauchy sequences, but the
+        identity is still not uniformly continuous (Ó Searcóid's Q\,10.4).
+  \item \emph{Uniformly, not Lipschitz.} For any metric $d$, the metrics $d$
+        and $\min\{d,1\}$ are uniformly equivalent: they coincide on pairs at
+        distance less than $1$, so the identity maps are uniformly continuous
+        with $\delta=\min\{\eps,1\}$. On $\R$, one is unbounded and the other
+        bounded, so they are not Lipschitz equivalent. Likewise $\abs{a-b}$
+        and $\sqrt{\abs{a-b}}$ on $\R$
+        (\cref{equivalent-metrics:exr:snowflake}).
+  \item \emph{Lipschitz.} The metrics $\mu_p$ on a finite product, in
+        particular the $d_p$ on $\R^n$, are Lipschitz equivalent:
+        $\mu_\infty\le\mu_p\le\mu_1\le k\,\mu_\infty$.
+\end{enumerate}
+\end{example}
+
+\begin{pitfall}[Boundedness and the nearest-point property are fragile]
+Uniform equivalence does not preserve boundedness, and therefore not
+properness either: $\N$ with the Euclidean metric is proper, while $\N$ with
+the uniformly equivalent metric $\min\{\abs{m-n},1\}$, which is the discrete
+metric, is bounded and not compact. Statements like ``closed and bounded
+implies compact'' always depend on the metric up to Lipschitz equivalence.
+\end{pitfall}
+
+% =====================================================================
+\section{Equivalent norms}
+\label{equivalent-metrics:sec:norms}
+% =====================================================================
+
+For metrics coming from norms on the same vector space, the three kinds of
+equivalence coincide.
+
+\begin{theorem}[Norms]
+\label{equivalent-metrics:thm:norms}
+Two norms on a vector space are topologically equivalent if and only if they
+are Lipschitz equivalent, that is, equivalent in the sense of
+\cref{metric-compactness:def:equivalent-norms}. More generally, one norm is
+topologically stronger than another if and only if it is Lipschitz stronger.
+\end{theorem}
+
+\begin{proof}
+The identity map is linear. A linear map between normed spaces is continuous
+if and only if it is bounded, $\norm x'\le C\norm x$
+(\cref{continuity:thm:linear}).
+\end{proof}
+
+\begin{corollary}
+\label{equivalent-metrics:cor:norms}
+On a finite-dimensional space all norms are Lipschitz equivalent
+(\cref{metric-compactness:thm:norms}): they define the same open sets,
+convergent and Cauchy sequences, bounded and compact sets, and Lipschitz
+maps. On $\Cont[0,1]$, the supremum norm and the norm $\norm f_1=\int\abs f$
+are not equivalent.
+\end{corollary}
+
+So, for a model with finitely many parameters, ``$\theta_k$ converges'' and
+``$\theta_k$ is bounded'' mean the same thing for every norm on parameter
+space, and Lipschitz constants change only by fixed factors (by $\sqrt n$
+between $d_2$ and $d_\infty$ on $\R^n$). In infinite dimension, the choice of
+norm matters. A deep theorem of functional analysis (the open mapping
+theorem, a consequence of Baire's theorem) says that two comparable norms
+that both make the space complete are equivalent; this gives another proof
+that $\norm\cdot_1$ makes $\Cont[0,1]$ incomplete.
+
+% =====================================================================
+\section{Equivalent spaces}
+\label{equivalent-metrics:sec:spaces}
+% =====================================================================
+
+\begin{definition}[Three equivalences of spaces]
+\label{equivalent-metrics:def:spaces}
+A bijection $f\colon X\to Y$ between metric spaces is
+\begin{itemize}
+  \item a \emph{homeomorphism} if $f$ and $f^{-1}$ are continuous;
+  \item a \emph{uniform homeomorphism} if $f$ and $f^{-1}$ are uniformly
+        continuous;
+  \item \emph{bi-Lipschitz} if $f$ and $f^{-1}$ are Lipschitz:
+        $c\,d(x,y)\le e(f(x),f(y))\le C\,d(x,y)$.
+\end{itemize}
+The spaces are then homeomorphic, uniformly equivalent, or bi-Lipschitz
+equivalent.
+\end{definition}
+
+Transporting the metric of $Y$ to $X$ by $f$ reduces these notions to the
+equivalences of metrics above, so \cref{equivalent-metrics:thm:preserve}
+says what each kind of map preserves. Note that equivalence of the
+\emph{spaces} $(X,d)$ and $(X,e)$ does not imply equivalence of the
+\emph{metrics}, which requires the identity to be the equivalence
+(\cref{equivalent-metrics:exr:swap}).
+
+\begin{example}
+\label{equivalent-metrics:ex:spaces}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item $(-1,1)$ and $\R$ are homeomorphic
+        (\cref{continuity:exr:homeomorphism}), but not uniformly equivalent:
+        $(-1,1)$ is totally bounded and $\R$ is not.
+  \item $[0,1]$ is not homeomorphic to $\R$ or to $(0,1)$: it is compact and
+        they are not. That $(0,1)$ and $[0,1)$ are not homeomorphic needs
+        connectedness (\cref{ch:connectedness}).
+  \item Any two open intervals are homeomorphic, and any two bounded open
+        intervals are bi-Lipschitz equivalent (by an affine map).
+\end{enumerate}
+\end{example}
+
+\begin{definition}[Completely metrizable]
+\label{equivalent-metrics:def:complete-metrizable}
+A metric space is \emph{completely metrizable} if it is homeomorphic to a
+complete metric space; equivalently, its metric is topologically equivalent
+to a complete metric.
+\end{definition}
+
+Open subsets of complete spaces are completely metrizable
+(\cref{completeness:exr:open}); so is $(0,1)$, homeomorphic to $\R$. Baire's
+theorem holds in completely metrizable spaces, since its hypothesis and
+conclusion are topological. Hence $\Q$ is not completely metrizable: it is
+the union of countably many closed sets $\{q\}$ with empty interior.
+
+\begin{mlthread}[Embeddings with bounded distortion]
+Dimension reduction maps data points $x_1,\dots,x_N\in\R^n$ to points
+$y_1,\dots,y_N$ in a smaller $\R^k$, and a good embedding is one that is
+bi-Lipschitz on the data with constants close to $1$:
+$(1-\eps)\norm{x_i-x_j}\le\norm{y_i-y_j}\le(1+\eps)\norm{x_i-x_j}$. The
+Johnson--Lindenstrauss lemma says that a random linear map achieves this with
+$k$ of order $\frac{\log N}{\eps^2}$, independently of $n$. Distortion
+bounds of this kind are what make nearest-neighbour search and clustering in
+the reduced space meaningful: the bi-Lipschitz constants control how much
+neighbourhoods can change.
+\end{mlthread}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Preserved by & homeomorphism & uniform homeo. & bi-Lipschitz \\
+\midrule
+open, closed, dense sets; closure & yes & yes & yes \\
+convergence, continuity & yes & yes & yes \\
+compactness, connectedness, separability & yes & yes & yes \\
+Cauchy sequences, completeness & no & yes & yes \\
+total boundedness, uniform continuity & no & yes & yes \\
+boundedness, properness, Lipschitz maps & no & no & yes \\
+distances, diameters & no & no & up to $c$, $C$ \\
+\bottomrule
 \end{tabular}
+\end{center}
+
+Part~II keeps only the first block of rows: it studies the properties that
+homeomorphisms preserve.
+
+% =====================================================================
+\begin{sources}
+\textbf{Ó Searcóid.} His Chapter~13: comparison of metrics with seven
+criteria (Theorem~13.1.1), uniform equivalence (13.2, with his summary
+13.2.8), Lipschitz equivalence (13.3, summary 13.3.7), conserving metrics
+(13.4: all are Lipschitz equivalent, which justifies using only the $\mu_p$),
+norms (13.5, including the finite-dimensional case 13.5.4), and equivalent
+spaces (13.6, with completely metrizable spaces in 13.6.3--13.6.4 and two
+non-homeomorphic spaces with continuous bijections each way in 13.6.5).
+
+\textbf{López} and \textbf{McCluskey \& McMaster} compare topologies (finer
+and coarser) rather than metrics; see \cref{ch:topological-spaces}.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $d$ is topologically stronger than $e$ iff the identity
+        $(X,d)\to(X,e)$ is continuous; uniformly or Lipschitz stronger iff it
+        is uniformly continuous or Lipschitz.
+  \item Topological equivalence preserves everything defined by open sets;
+        uniform equivalence adds Cauchy sequences, completeness and total
+        boundedness; Lipschitz equivalence adds boundedness.
+  \item For norms the three notions coincide; on finite-dimensional spaces
+        all norms are equivalent.
+  \item Homeomorphisms, uniform homeomorphisms and bi-Lipschitz maps compare
+        different spaces in the same three ways. A space homeomorphic to a
+        complete space is completely metrizable; $\Q$ is not.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Pull-back metrics]
+\label{equivalent-metrics:exr:pullback}
+Let $f\colon X\to Y$ be injective, $(X,d)$ and $(Y,m)$ metric spaces, and
+$e(a,b)=m(f(a),f(b))$. Show that $e$ is topologically, uniformly or
+Lipschitz weaker than $d$ iff $f$ is continuous, uniformly continuous or
+Lipschitz, and stronger iff $f^{-1}\colon f(X)\to X$ is.
+\end{exercise}
+
+\begin{exercise}[The snowflake metric]
+\label{equivalent-metrics:exr:snowflake}
+Show that $e(a,b)=\sqrt{\abs{a-b}}$ is a metric on $\R$, uniformly equivalent
+but not Lipschitz equivalent to the Euclidean metric. Show that the only
+Lipschitz maps from $[0,1]$ to $(\R,e)$ are the constants.
+\end{exercise}
+
+\begin{exercise}[Inverse metric on a half-line]
+\label{equivalent-metrics:exr:inverse}
+On $[1,\infty)$, show that $\abs{\frac1a-\frac1b}$ is Lipschitz weaker than
+the Euclidean metric, topologically equivalent to it, and not uniformly
+equivalent to it.
+\end{exercise}
+
+\begin{exercise}[Equivalence of spaces, not of metrics]
+\label{equivalent-metrics:exr:swap}
+On $X=\{0\}\cup\{\frac1n:n\in\N\}\cup\{2\}$, let $d$ be the Euclidean metric
+and $e(a,b)=d(\sigma(a),\sigma(b))$, where $\sigma$ swaps $0$ and $2$. Show
+that $(X,d)$ and $(X,e)$ are isometric but that $d$ and $e$ are not
+topologically equivalent.
+\end{exercise}
+
+\begin{exercise}[Intervals]
+\label{equivalent-metrics:exr:intervals}
+Which of $(0,1)$, $[0,1)$, $[0,1]$ are uniformly equivalent to $\R$? Which
+of them are bi-Lipschitz equivalent to each other?
+\end{exercise}
+
+\begin{exercise}[Norms with the same convergent sequences]
+\label{equivalent-metrics:exr:norm-sequences}
+Show that two norms on a vector space are equivalent if and only if every
+sequence that tends to $0$ for one tends to $0$ for the other.
+\end{exercise}
+
+\begin{exercise}[Completely metrizable sets]
+\label{equivalent-metrics:exr:gdelta}
+Show that $\R\setminus\{0\}$ and the open unit disc are completely
+metrizable, and that the set of irrational numbers is not open in $\R$ but is
+a dense $G_\delta$. (In fact it is completely metrizable; this is a theorem of
+Alexandrov on $G_\delta$ subsets of complete spaces.)
+\end{exercise}

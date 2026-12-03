@@ -15,7 +15,7 @@ does not explain the theory again (that is the job of the book in
 
 | Guide | Textbook | Exercises | Status |
 | --- | --- | --- | --- |
-| `osearcoid/` | Ó Searcóid, *Metric Spaces*, Springer, 2007 | Ó Searcóid solves the exercises he marks with a dagger; the guide solves all the others in full and points to his solutions or to the book for the rest | Chapters 1–10 and 12 (11 follows with Part II) |
+| `osearcoid/` | Ó Searcóid, *Metric Spaces*, Springer, 2007 | Ó Searcóid solves the exercises he marks with a dagger; the guide solves all the others in full and points to his solutions or to the book for the rest | Chapters 1–10, 12, 13 (11 follows with Part II) |
 
 A guide to López, *Point-Set Topology: A Working Textbook*, will follow when
 Part II of the book is written.
