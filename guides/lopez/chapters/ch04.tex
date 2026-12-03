@@ -1,0 +1,326 @@
+% Reading guide to Lopez, Chapter 4: Metric Spaces
+\chapter{Metric Spaces}
+\label{lo4}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+López & Topic & The book \\
+\midrule
+4.1 & distances, balls, bounded sets &
+  Definition~\bookref{metric-spaces:def:metric},
+  Definition~\bookref{open-closed:def:balls} \\
+4.2 & metric topology; equivalent distances &
+  Theorem~\bookref{open-closed:thm:topology},
+  Theorem~\bookref{equivalent-metrics:thm:compare} \\
+ & countability axioms; subspaces &
+  Definition~\bookref{bases-neighbourhoods:def:countability},
+  Theorem~\bookref{open-closed:thm:subspace} \\
+4.3 & interior and closure; balls in $\R^n$ &
+  \bookch{ch:closure-interior},
+  Proposition~\bookref{open-closed:prop:balls-cl-int} \\
+4.4 & sequences; distance to a set &
+  Theorem~\bookref{convergence:thm:closure},
+  Definition~\bookref{distance:def:dist} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+His Chapter~4 compresses Part~I of the book, up to the convergence of
+sequences (\bookch{ch:metric-spaces} to \bookch{ch:convergence}).
+
+% =====================================================================
+\section{What López does differently}
+% =====================================================================
+
+\paragraph{Metric spaces as a source of topologies.} López treats a metric
+mainly as a way to produce a topology, with balls as a basis
+(Theorem~4.2.1), and asks which topological properties follow: first
+countability, Hausdorff, sequential characterization of closure
+(Theorem~4.4.2). The book studies metric spaces for their own sake first,
+with completeness, uniform continuity and compactness, which López does not
+treat.
+
+\paragraph{``Equivalent distances''.} For López two distances are
+equivalent when they define the same topology (Definition~4.2.3). The book
+calls this \emph{topologically equivalent} and distinguishes it from uniform
+and Lipschitz equivalence (\bookch{ch:equivalent-metrics}). His
+Theorem~4.2.4 is the book's
+Theorem~\bookref{equivalent-metrics:thm:compare}.
+
+\paragraph{Notation.} His $d_u$, $d_t$ and $d_\infty$ on $\R^n$ are the
+distances of the norms $\norm\cdot_2$, $\norm\cdot_1$ and
+$\norm\cdot_\infty$ of the book; he writes $B_r(x)$ for the open ball,
+$V_r(x)$ for the closed ball and $S_r(x)$ for the sphere.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Closed balls]
+His Theorem~4.3.2 (the closure of an open ball is the closed ball, and so
+on) is stated for $\R^n$ and uses the linear structure. In a general metric
+space the closure of $B_r(x)$ may be strictly smaller than $V_r(x)$: in a
+discrete space, $B_1(x)=\{x\}$ is closed while $V_1(x)$ is the whole space.
+The book's Proposition~\bookref{open-closed:prop:balls-cl-int} and
+Theorem~\bookref{open-closed:thm:normed-balls} treat both situations.
+\end{pitfall}
+
+\begin{pitfall}[Exercise 4.6.13]
+Part (i) is false as printed: two far-apart points $A=\{0\}$, $B=\{10\}$ in
+$\R$ are disjoint, with diameters $0$, and $\diam(A\cup B)=10$. The
+hypothesis should be $A\cap B\ne\varnothing$, and part~(ii) then holds for
+all $A$, $B$. The solution below proves these corrected statements.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{lexercise}{4.6.1}{A bounded equivalent distance}
+Show that $d'=\frac d{1+d}$ is a bounded distance equivalent to $d$.
+\end{lexercise}
+\solutionhead
+This is the case $f(t)=\frac t{1+t}$ of 4.6.2: $f$ is increasing, vanishes
+only at $0$, is continuous at $0$, and is subadditive, since
+$\frac{s+t}{1+s+t}=\frac s{1+s+t}+\frac t{1+s+t}\le\frac s{1+s}+\frac t{1+t}$.
+And $d'<1$. Directly: $d'(x,y)<r$ iff $d(x,y)<\frac r{1-r}$ for $r<1$, so the
+balls of $d'$ of radius less than $1$ are balls of $d$, and every ball of
+$d$ is a ball of $d'$; the topologies coincide.
+
+\begin{lexercise}{4.6.2}{Distances $f\circ d$}
+Let $f\colon[0,\infty)\to[0,\infty)$ be non-decreasing, subadditive, with
+$f(t)=0$ iff $t=0$ and $f(t)\to0$ as $t\to0$. Show that $f\circ d$ is a
+distance equivalent to $d$. Which $f$ give Exercises~4.26 and 4.6.1? Discuss
+$f(t)=\lambda t$ and $f(t)=t^\lambda$.
+\end{lexercise}
+\solutionhead
+$f\circ d$ is positive off the diagonal and symmetric, and
+$f(d(x,z))\le f(d(x,y)+d(y,z))\le f(d(x,y))+f(d(y,z))$ by monotonicity and
+subadditivity. \emph{Equivalence.} Given $r>0$, choose $s>0$ with $f(s)<r$;
+then $d(x,y)<s$ implies $f(d(x,y))\le f(s)<r$. Conversely, $f(d(x,y))<f(r)$
+implies $d(x,y)<r$, since $d(x,y)\ge r$ would give $f(d(x,y))\ge f(r)$. So
+each ball of one distance contains a ball of the other about the same centre
+(Theorem~4.2.4). Exercise~4.26 is $f(t)=\min\{t,1\}$ and 4.6.1 is
+$f(t)=\frac t{1+t}$. For $f(t)=\lambda t$ we get the rescaled distance
+$\lambda d$. For $f(t)=t^\lambda$: if $0<\lambda\le1$, $t^\lambda$ is concave
+with value $0$ at $0$, hence subadditive, and $d^\lambda$ is an equivalent
+distance; if $\lambda>1$ it is not subadditive ($2^\lambda>2$), and $d^\lambda$
+need not be a distance: on $\R$, $\abs{0-2}^2=4>1+1$.
+
+\begin{lexercise}{4.6.3}{A road along the axis}
+Show that $d((x_1,y_1),(x_2,y_2))=\abs{y_1-y_2}$ if $x_1=x_2$, and
+$\abs{y_1}+\abs{x_1-x_2}+\abs{y_2}$ otherwise, is a distance on $\R^2$, and
+compare it with the Euclidean distance.
+\end{lexercise}
+\solutionhead
+Positivity and symmetry are clear. For the triangle inequality with points
+$p_i=(x_i,y_i)$: if $x_1=x_3$, then $d(p_1,p_3)=\abs{y_1-y_3}$, which is at
+most $d(p_1,p_2)+d(p_2,p_3)$ in both cases ($\abs{y_1-y_3}\le\abs{y_1}+
+\abs{y_3}$). If $x_1\ne x_3$ and $x_2=x_1$, then
+$d(p_1,p_2)+d(p_2,p_3)=\abs{y_1-y_2}+\abs{y_2}+\abs{x_1-x_3}+\abs{y_3}\ge
+d(p_1,p_3)$; the case $x_2=x_3$ is symmetric; and if $x_2$ differs from both,
+the sum is $\abs{y_1}+\abs{x_1-x_2}+2\abs{y_2}+\abs{x_2-x_3}+\abs{y_3}\ge
+d(p_1,p_3)$.
+
+Always $d\ge\abs{x_1-x_2}+\abs{y_1-y_2}\ge d_u$, so the topology of $d$ is
+finer than the Euclidean one. It is strictly finer: for $y\ne0$, the ball of
+radius $\abs y$ about $(x,y)$ is the vertical segment $\{x\}\times(0,2y)$ (or
+$(2y,0)$), which is not Euclidean open.
+
+\begin{lexercise}{4.6.4}{A rational--irrational distance}
+Show that $d(x,y)=\abs{x-y}$ if $x-y\in\Q$ and $1+\abs{x-y}$ otherwise is a
+distance on $\R$, and find the sequences converging to $0$.
+\end{lexercise}
+\solutionhead
+Symmetry holds since $x-y\in\Q$ iff $y-x\in\Q$. For the triangle inequality,
+if $x-z\in\Q$ then $d(x,z)=\abs{x-z}\le\abs{x-y}+\abs{y-z}\le d(x,y)+d(y,z)$.
+If $x-z\notin\Q$, then $x-y$ or $y-z$ is irrational (a sum of rationals is
+rational), so $d(x,y)+d(y,z)\ge1+\abs{x-y}+\abs{y-z}\ge d(x,z)$. A sequence
+converges to $0$ iff $d(x_n,0)\to0$, that is, iff $x_n$ is rational for $n$
+large and $x_n\to0$ in the usual sense.
+
+\begin{lexercise}{4.6.5}{The quadrangle inequality}
+Show that $\abs{d(x,y)-d(z,w)}\le d(x,z)+d(y,w)$, and deduce that $x_n\to x$
+and $y_n\to y$ imply $d(x_n,y_n)\to d(x,y)$.
+\end{lexercise}
+\solutionhead
+$d(x,y)\le d(x,z)+d(z,w)+d(w,y)$, so $d(x,y)-d(z,w)\le d(x,z)+d(y,w)$; exchange
+the roles of $(x,y)$ and $(z,w)$. Then $\abs{d(x_n,y_n)-d(x,y)}\le
+d(x_n,x)+d(y_n,y)\to0$. (The book's
+Proposition~\bookref{convergence:prop:metric-continuous}.)
+
+\begin{lexercise}{4.6.6}{Big balls in small balls}
+Show that a ball of radius $2$ is never strictly contained in a ball of radius
+$1$.
+\end{lexercise}
+\solutionhead
+If $B_2(x)\subset B_1(y)$, then $d(x,y)<1$, and every $z\in B_1(y)$ has
+$d(z,x)\le d(z,y)+d(y,x)<2$; so $B_1(y)\subset B_2(x)$ and the balls are
+equal.
+
+\begin{lexercise}{4.6.7}{Distance between sets}
+Show that $d(A,B)=\inf_{a\in A}d(a,B)=\inf_{b\in B}d(b,A)$, and find disjoint
+$A$, $B$ with $d(A,B)=0$.
+\end{lexercise}
+\solutionhead
+All three are the infimum of $d(a,b)$ over $A\times B$, computed in one or
+the other order. For $A=(-\infty,0)$ and $B=(0,\infty)$ in $\R$, $d(A,B)=0$.
+(The book's Definition~\bookref{distance:def:dist-sets}.)
+
+\begin{lexercise}{4.6.8}{Adding an isolated point}
+If $d\le1$ on $X$ and $\omega\notin X$, extend $d$ to $X^*=X\cup\{\omega\}$ by
+$d^*(x,\omega)=1$. Show that $d^*$ is a distance, that it induces the
+topology of $d$ on $X$, and that $\{\omega\}$ is open and closed.
+\end{lexercise}
+\solutionhead
+The only new triangle inequalities involve $\omega$: $d^*(x,\omega)=1\le
+d(x,y)+1$, and $d^*(x,y)\le1\le2=d^*(x,\omega)+d^*(\omega,y)$. On $X$, $d^*=d$,
+so the relative topology is that of $d$ (Proposition~4.2.7).
+$B_1(\omega)=\{\omega\}$ is open, and $X=\bigcup_{x\in X}B_1(x)$ is open (no
+ball of radius $1$ about a point of $X$ contains $\omega$); so $\{\omega\}$ is
+closed.
+
+\begin{lexercise}{4.6.9}{Interiors and closures in the plane}
+Find the interior and closure of $\R\times\{0\}$, $\R\times(\R\setminus
+\{0\})$, $\Q\times\R$, $\{0<x^2+y^2\le1\}$ and $\{x\ne0,\ y\le\frac1x\}$.
+\end{lexercise}
+\solutionhead
+\begin{itemize}
+  \item $\R\times\{0\}$: closed, interior $\varnothing$ (each ball about a
+        point of the axis contains points off it).
+  \item $\R\times(\R\setminus\{0\})$: open (complement of the closed axis),
+        closure $\R^2$, since $(x,\frac1n)\to(x,0)$.
+  \item $\Q\times\R$: interior $\varnothing$ (each ball contains points with
+        irrational abscissa), closure $\R^2$ (density of $\Q$).
+  \item $\{0<x^2+y^2\le1\}$: interior $\{0<x^2+y^2<1\}$, closure the closed
+        disc.
+  \item $S=\{x\ne0,\ y\le\frac1x\}$: interior $\{x\ne0,\ y<\frac1x\}$, which
+        is open, and no point with $y=\frac1x$ is interior (points above it
+        are close). Closure $S\cup(\{0\}\times\R)$: this set is closed, its
+        complement $\{x\ne0,\ y>\frac1x\}$ being open, and
+        $(\frac1n,y)\in S$ for $n\ge y$ tends to $(0,y)$.
+\end{itemize}
+
+\begin{lexercise}{4.6.10}{Inequalities pass to limits}
+If $x_n\to x$, $y_n\to y$ in $\R$ and $x_n\ge y_n$, show that $x\ge y$.
+What happens for $\tau_S$ and $\tau_r$?
+\end{lexercise}
+\solutionhead
+$x_n-y_n\to x-y$ and $[0,\infty)$ is closed, so $x-y\ge0$. The Sorgenfrey
+topology is finer than the Euclidean one, so Sorgenfrey limits are Euclidean
+limits and the conclusion holds. For $\tau_r$ the smallest neighbourhood of
+$x$ is $[x,\infty)$, so $x_n\to x$ iff $x_n\ge x$ for large $n$. The constant
+sequences $x_n=y_n=0$ converge to $x=-1$ and $y=0$ respectively, and $x<y$:
+the conclusion fails.
+
+\begin{lexercise}{4.6.11}{The railway distance}
+On $\R^n$, let $d(x,y)$ be the Euclidean distance if $x$, $y$ and $0$ are on
+a line, and the post office distance $\abs x+\abs y$ otherwise. Show that $d$
+is a distance, describe its balls and compare it with the Euclidean and post
+office distances.
+\end{lexercise}
+\solutionhead
+Write $d_u$ and $d_p$ for the Euclidean and post office distances. Always
+$d_u\le d\le d_p$, since $\abs{x-y}\le\abs x+\abs y$. Triangle inequality: if
+$x$, $z$, $0$ are on a line, $d(x,z)=\abs{x-z}\le d_u(x,y)+d_u(y,z)\le
+d(x,y)+d(y,z)$. Otherwise $d(x,z)=\abs x+\abs z$. If $y=0$, the right side is
+$\abs x+\abs z$. If $y\ne0$ is on the line of $x$ (it cannot be on both lines),
+$d(x,y)+d(y,z)=\abs{x-y}+\abs y+\abs z\ge\abs x+\abs z$; symmetrically if it is
+on the line of $z$; and if on neither, the sum is $\abs x+2\abs y+\abs z$.
+
+\emph{Balls.} About $0$, $d(0,y)=\abs y$: Euclidean balls. About $x\ne0$ with
+$r\le\abs x$: the open segment of the line through $0$ and $x$ of points at
+Euclidean distance less than $r$ from $x$. With $r>\abs x$: that segment
+together with the Euclidean ball $B(0,r-\abs x)$.
+
+\emph{Comparison} (for $n\ge2$): the topologies satisfy $\tau_{d_u}\subsetneq
+\tau_d\subsetneq\tau_{d_p}$. The segments are open for $d$ but not
+Euclidean open; points $x\ne0$ are open for $d_p$ (ball of radius $\abs x$)
+but not for $d$. For $n=1$, $d=d_u$.
+
+\begin{lexercise}{4.6.12}{Distance from a point to the disc}
+Find $d((1,1),A)$ for the open unit disc $A$ and $d_u$, $d_t$, $d_\infty$.
+\end{lexercise}
+\solutionhead
+$d_u$: $\sqrt2-1$ (the nearest points of the closed disc lie on the ray
+through $(1,1)$). $d_t$: $\abs{1-a_1}+\abs{1-a_2}=2-(a_1+a_2)$ on $A$, and
+$\sup_A(a_1+a_2)=\sqrt2$ (Cauchy--Schwarz), so the distance is $2-\sqrt2$.
+$d_\infty$: $\max\{\abs{1-a_1},\abs{1-a_2}\}\ge\frac12(2-(a_1+a_2))>1-
+\frac1{\sqrt2}$, and $a_1=a_2=t\uparrow\frac1{\sqrt2}$ approaches this
+bound; the distance is $1-\frac1{\sqrt2}$.
+
+\begin{lexercise}{4.6.13}{Diameters (corrected)}
+For bounded $A$, $B$: (i) if $A\cap B\ne\varnothing$, $\diam(A\cup B)\le
+\diam A+\diam B$; (ii) in general $\diam(A\cup B)\le\diam A+\diam B+
+d(A,B)$; (iii) $\diam\cl A=\diam A$.
+\end{lexercise}
+\solutionhead
+(i) For $x\in A$, $y\in B$ and $z\in A\cap B$, $d(x,y)\le d(x,z)+d(z,y)\le
+\diam A+\diam B$; pairs within $A$ or within $B$ are covered too. (ii) For
+$\eps>0$ choose $a\in A$, $b\in B$ with $d(a,b)<d(A,B)+\eps$; then $d(x,y)\le
+d(x,a)+d(a,b)+d(b,y)<\diam A+d(A,B)+\eps+\diam B$. (iii) $\diam A\le
+\diam\cl A$; for $x,y\in\cl A$ take $a_n\to x$, $b_n\to y$ in $A$, and
+$d(x,y)=\lim d(a_n,b_n)\le\diam A$ by 4.6.5. (Parts (i) and (ii) are the book's
+Exercise~\bookref{distance:exr:diam-union}.)
+
+\begin{lexercise}{4.6.14}{No isometry of the line onto the plane}
+Show that no surjection $f\colon\R\to\R^2$ preserves Euclidean distances.
+\end{lexercise}
+\solutionhead
+For $t\in\R$, the three numbers $0$, $1$, $t$ have one of their distances
+equal to the sum of the other two, so the same holds for $f(0)$, $f(1)$,
+$f(t)$. Equality $\abs{u+v}=\abs u+\abs v$ in the triangle inequality forces
+$\inner uv=\abs u\abs v$, the equality case of Cauchy--Schwarz, so $u$ and $v$
+are proportional. Hence $f(t)$ lies on the line through $f(0)$ and $f(1)$ for
+every $t$, and $f$ is not onto.
+
+\begin{lexercise}{4.6.15}{A convergent sequence with its limit}
+If $x_n\to x$, show that $\{x_n:n\in\N\}\cup\{x\}$ is closed and bounded.
+\end{lexercise}
+\solutionhead
+Bounded: $d(x_n,x)<1$ for $n\ge N$, so the set lies in the ball about $x$ of
+radius $1+\max_{n<N}d(x_n,x)$. Closed: let $y$ be outside and $r=d(y,x)>0$.
+For $n$ large $d(x_n,x)<\frac r2$, so $d(x_n,y)>\frac r2$; the finitely many
+other $x_n$ are at positive distance from $y$. A ball about $y$ of radius
+less than all these distances misses the set. (It is even compact:
+Example~\bookref{compactness:ex:compact}.)
+
+\begin{lexercise}{4.6.16}{Open and closed balls}
+Show that $V_r(x)=\bigcap_{s>r}B_s(x)$, $\{x\}=\bigcap_{s>0}B_s(x)$,
+$B_r(x)=\bigcup_{s<r}V_s(x)$ (with countable versions), and $B_r(x)\subset
+\operatorname{int}V_r(x)$.
+\end{lexercise}
+\solutionhead
+$d(x,y)\le r$ iff $d(x,y)<s$ for all $s>r$, iff $d(x,y)<r+\frac1n$ for all
+$n$; with $r=0$ this gives the second identity. $d(x,y)<r$ iff $d(x,y)\le s$
+for some $s<r$, iff $d(x,y)\le r-\frac1n$ for some $n$. Finally $B_r(x)$ is an
+open subset of $V_r(x)$.
+
+\begin{lexercise}{4.6.17}{Accumulation points by sequences}
+Show that in a metric space $x\in A'$ iff some sequence of distinct points of
+$A$ converges to $x$.
+\end{lexercise}
+\solutionhead
+If $x\in A'$, choose $a_1\in A\cap B_1(x)$, $a_1\ne x$, and then
+$a_{n+1}\in A\cap B_{r_n}(x)$, $a_{n+1}\ne x$, with $r_n=\min\{\frac1{n+1},
+d(a_n,x)\}$. The distances $d(a_n,x)$ decrease strictly, so the $a_n$ are
+distinct, and $a_n\to x$. Conversely, a neighbourhood of $x$ contains all but
+finitely many of the distinct $a_n$, so it contains one different from $x$.
+(The book's Proposition~\bookref{distance:prop:infinitely-many}.)
+
+\begin{lexercise}{4.6.18}{Isometries of the line fixing a point}
+Show that exactly two isometries of $\R$ fix a given $a$.
+\end{lexercise}
+\solutionhead
+$x\mapsto x$ and $x\mapsto2a-x$ fix $a$. Let $f$ be an isometry with
+$f(a)=a$. Then $\abs{f(x)-a}=\abs{x-a}$, so $f(x)=a+\delta_x(x-a)$ with
+$\delta_x=\pm1$; let $\eps=\delta_{a+1}$. For $u=x-a\ne0$,
+$\abs{f(x)-f(a+1)}=\abs{u-1}$ gives $\abs{\delta_xu-\eps}=\abs{u-1}$, that is,
+$\abs{\delta_x\eps u-1}=\abs{u-1}$. If $\delta_x\eps=-1$, this reads
+$\abs{u+1}=\abs{u-1}$, so $u=0$. Hence $\delta_x=\eps$ for every $x\ne a$, and
+$f(x)=a+\eps(x-a)$.
