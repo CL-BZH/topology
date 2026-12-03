@@ -1,22 +1,620 @@
-% Chapter 5: Convergence and Cauchy Sequences -- not written yet
+% Chapter 5: Convergence and Cauchy Sequences
 \chapter{Convergence and Cauchy Sequences}
 \label{ch:convergence}
 \chaptersubtitle{Limits, subsequences, and sequences that ought to converge}
 
-\begin{chapterplan}
-\begin{itemize}
-  \item convergent sequences; uniqueness of limits
-  \item limits superior and inferior of real sequences
-  \item closure and interior described by sequences
-  \item subsequences and cluster points
-  \item Cauchy sequences; convergence in subspaces and products
-\end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+A sequence converges to $x$ when its terms end up, and stay, as close to
+$x$ as we like. Sequences give a second language for everything in
+\cref{ch:closure-interior,ch:open-closed}: a point is in the closure of $A$
+exactly when it is the limit of a sequence of points of $A$, and a set is
+closed exactly when it contains the limits of its convergent sequences. In
+metric spaces this language is complete: open sets, closures, continuity and
+compactness can all be tested with sequences. (In general topological spaces
+it is not, and \cref{ch:convergence-nets} replaces sequences by nets.) The
+second theme is the \emph{Cauchy} sequence, whose terms end up close to
+\emph{each other}. A Cauchy sequence ought to converge; when it does not, the
+space has a hole where the limit should be. Spaces without such holes are
+the complete spaces of \cref{ch:completeness}. This chapter proves that $\R$
+is one of them.
 
+You will learn:
+\begin{itemize}
+  \item convergent sequences and the uniqueness of limits;
+  \item the limit superior and the limit inferior of a real sequence;
+  \item closure, interior and closedness described with sequences, in
+        subspaces and in products;
+  \item subsequences and cluster points, and the Bolzano--Weierstrass
+        theorem in $\R$;
+  \item Cauchy sequences, the fact that they depend on the metric and not
+        only on the topology, and the completeness of $\R$ and $\R^n$.
+\end{itemize}
+\prerequisites{\cref{ch:open-closed}.}
+\end{chapterintro}
+
+Throughout, $(X,d)$ is a metric space. A \emph{sequence} in $X$ is a map
+$\N\to X$, $n\mapsto x_n$, written $(x_n)$. For $m\in\N$, its $m$-th
+\emph{tail} is the set $T_m=\{x_n:n\ge m\}$.
+
+% =====================================================================
+\section{Convergent sequences}
+\label{convergence:sec:convergent}
+% =====================================================================
+
+\begin{definition}[Convergence]
+\label{convergence:def:convergence}
+A sequence $(x_n)$ in $X$ \emph{converges} to $x\in X$, written
+$x_n\to x$, if for every $\eps>0$ there is $N\in\N$ such that
+$d(x_n,x)<\eps$ for all $n\ge N$.
+\end{definition}
+
+\begin{proposition}[Criteria for convergence]
+\label{convergence:prop:criteria}
+Let $(x_n)$ be a sequence in $X$ and $x\in X$. The following are
+equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item $x_n\to x$;
+  \item the real sequence $d(x_n,x)$ converges to $0$;
+  \item every open ball about $x$ contains a tail of $(x_n)$;
+  \item every open set containing $x$ contains a tail of $(x_n)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i)$\Leftrightarrow$(ii): $\abs{d(x_n,x)-0}=d(x_n,x)$.
+(i)$\Leftrightarrow$(iii): $d(x_n,x)<\eps$ for all $n\ge N$ means
+$T_N\subset\ball x\eps$. (iii)$\Rightarrow$(iv): an open set containing $x$
+contains a ball about $x$. (iv)$\Rightarrow$(iii): balls are open.
+\end{proof}
+
+\begin{intuition}
+Each ball about $x$, however small, is eventually entered by the sequence
+and never left again. Finitely many terms may be anywhere; only the tails
+matter. Criterion (iv) does not mention the metric, only open sets.
+\end{intuition}
+
+\begin{theorem}[Uniqueness of limits]
+\label{convergence:thm:unique}
+A sequence converges to at most one point.
+\end{theorem}
+
+\begin{proof}
+Suppose $x_n\to x$ and $x_n\to y$. For every $n$,
+$d(x,y)\le d(x,x_n)+d(x_n,y)$, and the right side is less than any $\eps>0$
+when $n$ is large. So $d(x,y)=0$ and $x=y$.
+\end{proof}
+
+When $x_n\to x$ we call $x$ \emph{the} limit and write $x=\lim x_n$.
+
+\begin{corollary}[Same topology, same convergent sequences]
+\label{convergence:cor:same-topology}
+If two metrics on $X$ have the same open sets, they have the same convergent
+sequences, with the same limits.
+\end{corollary}
+
+\begin{proof}
+Criterion (iv) of \cref{convergence:prop:criteria} uses only open sets.
+\end{proof}
+
+\begin{example}[Convergence in some spaces]
+\label{convergence:ex:spaces}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item In $\R$, $\frac1n\to0$: given $\eps>0$, take $N>\frac1\eps$.
+  \item In a discrete space, $\ball x1=\{x\}$, so $x_n\to x$ exactly when
+        $x_n=x$ for all large $n$: only eventually constant sequences
+        converge.
+  \item In $\R^n$ with any $d_p$, $x^{(k)}\to x$ if and only if each
+        coordinate converges: $x^{(k)}_i\to x_i$ for $i=1,\dots,n$
+        (\cref{convergence:thm:product} below).
+  \item In $\Bnd(S)$ with the supremum metric, $f_k\to f$ means
+        $\sup_{t\in S}\abs{f_k(t)-f(t)}\to0$: the convergence is
+        \emph{uniform}. On $S=[0,1]$, the functions $f_k(t)=t^k$ converge at
+        each point to the function $f$ equal to $0$ on $[0,1)$ and to $1$ at
+        $1$, but $d_\infty(f_k,f)\ge\sup_{t<1}t^k=1$: they do not converge
+        to $f$ in $\Bnd[0,1]$. \Cref{ch:boundedness} studies this.
+  \item In $\Cont[0,1]$ with the integral metric $d_1$
+        (\cref{metric-spaces:prop:integral-metric}), the same $f_k(t)=t^k$
+        converge to $0$: $d_1(f_k,0)=\int_0^1t^k\,dt=\frac1{k+1}$. The choice
+        of metric decides which sequences converge.
+\end{enumerate}
+\end{example}
+
+\begin{proposition}[The metric is continuous]
+\label{convergence:prop:metric-continuous}
+If $x_n\to x$ and $y_n\to y$, then $d(x_n,y_n)\to d(x,y)$. If $x_n\to x$,
+then $\dist(x_n,A)\to\dist(x,A)$ for every non-empty $A\subset X$.
+\end{proposition}
+
+\begin{proof}
+By the quadrilateral inequality
+(\cref{metric-spaces:prop:triangle-consequences}),
+\[
+  \abs{d(x_n,y_n)-d(x,y)}\le d(x_n,x)+d(y_n,y)\to0 .
+\]
+For the second
+statement, $\abs{\dist(x_n,A)-\dist(x,A)}\le d(x_n,x)$ by
+\cref{distance:thm:lipschitz}.
+\end{proof}
+
+\begin{proposition}[Sums and scalar multiples]
+\label{convergence:prop:algebra}
+In a normed space, if $x_n\to x$, $y_n\to y$ and $\lambda_n\to\lambda$ in
+$\K$, then $x_n+y_n\to x+y$, $\lambda_nx_n\to\lambda x$ and
+$\norm{x_n}\to\norm x$.
+\end{proposition}
+
+\begin{proof}
+$\norm{(x_n+y_n)-(x+y)}\le\norm{x_n-x}+\norm{y_n-y}\to0$. For the product,
+\[
+  \norm{\lambda_nx_n-\lambda x}\le\abs{\lambda_n}\norm{x_n-x}
+  +\abs{\lambda_n-\lambda}\norm x,
+\]
+and $\abs{\lambda_n}\le\abs\lambda+1$ for large $n$, so the right side tends
+to $0$. Finally $\abs{\norm{x_n}-\norm x}\le\norm{x_n-x}$.
+\end{proof}
+
+With $X=\K$ this contains the familiar rules for sums and products of real
+or complex sequences (for products, apply it with $x_n\in\K$ as well).
+
+% =====================================================================
+\section{Real sequences: monotone limits, limsup and liminf}
+\label{convergence:sec:limsup}
+% =====================================================================
+
+\begin{proposition}[Monotone sequences]
+\label{convergence:prop:monotone}
+A non-decreasing real sequence that is bounded above converges to the
+supremum of its terms. A non-increasing sequence bounded below converges to
+the infimum.
+\end{proposition}
+
+\begin{proof}
+Let $s=\sup_nx_n$ and $\eps>0$. By the approximation property
+(\cref{distance:lem:inf}) there is $N$ with $x_N>s-\eps$, and then
+$s-\eps<x_N\le x_n\le s$ for all $n\ge N$. The other case is the same with
+infima.
+\end{proof}
+
+Every real sequence has tails, and the tails have suprema and infima in the
+extended real line $[-\infty,\infty]$. As $m$ grows, the tails shrink, so
+their suprema decrease and their infima increase.
+
+\begin{definition}[Limit superior and inferior]
+\label{convergence:def:limsup}
+For a real sequence $(x_n)$, let $s_m=\sup_{n\ge m}x_n$ and
+$i_m=\inf_{n\ge m}x_n$, in $[-\infty,\infty]$. Then
+\[
+  \limsup_{n\to\infty}x_n=\inf_ms_m,\qquad
+  \liminf_{n\to\infty}x_n=\sup_mi_m .
+\]
+We write $x_n\to\infty$ if for every $c\in\R$, $x_n>c$ for all large $n$,
+and similarly $x_n\to-\infty$.
+\end{definition}
+
+Since $i_m\le s_m$ and $i_m\le i_k\le s_k\le s_m$ for $k\ge m$, always
+$\liminf x_n\le\limsup x_n$. If the sequence is bounded, both are real, and
+by \cref{convergence:prop:monotone} they are the limits of the monotone
+sequences $(s_m)$ and $(i_m)$.
+
+\begin{example}
+\label{convergence:ex:limsup}
+For $x_n=(-1)^n(1+\frac1n)$, every tail contains numbers close to $1$ and
+close to $-1$: $s_m=1+\frac1m$ or $1+\frac1{m+1}$ (the first even index
+$\ge m$), and $i_m=-(1+\frac1m)$ or $-(1+\frac1{m+1})$. So
+$\limsup x_n=1$ and $\liminf x_n=-1$, and the sequence does not converge.
+For $x_n=n$, $s_m=\infty$ and $i_m=m$, so both are $\infty$.
+\end{example}
+
+\begin{theorem}[Convergence and limsup, liminf]
+\label{convergence:thm:limsup}
+A real sequence converges to $L\in\R$ if and only if
+$\liminf x_n=\limsup x_n=L$.
+\end{theorem}
+
+\begin{proof}
+Suppose $x_n\to L$ and let $\eps>0$. There is $N$ with
+$L-\eps<x_n<L+\eps$ for $n\ge N$, so
+$L-\eps\le i_N\le\liminf x_n\le\limsup x_n\le s_N\le L+\eps$. As $\eps$ is
+arbitrary, both are $L$.
+
+Conversely, suppose both equal $L$ and let $\eps>0$. Since
+$\inf_ms_m=L<L+\eps$, some $s_k<L+\eps$; since $\sup_mi_m=L>L-\eps$, some
+$i_l>L-\eps$. For $n\ge\max\{k,l\}$, $L-\eps<i_l\le x_n\le s_k<L+\eps$.
+\end{proof}
+
+\begin{mlthread}[Reading training curves]
+A training loss $\ell_1,\ell_2,\dots$ computed on mini-batches fluctuates:
+it rarely converges in the sense of \cref{convergence:def:convergence}. What
+one reads off a curve is closer to $\limsup$ and $\liminf$: the band the
+loss eventually stays in. Results in stochastic optimization are often
+stated this way, for instance $\liminf_k\norm{\nabla L(\theta_k)}=0$:
+the gradient comes arbitrarily close to $0$ infinitely often, which is
+weaker than $\nabla L(\theta_k)\to0$.
+\end{mlthread}
+
+% =====================================================================
+\section{Sequences and closure}
+\label{convergence:sec:closure}
+% =====================================================================
+
+\begin{theorem}[Closure, interior and closedness by sequences]
+\label{convergence:thm:closure}
+Let $A\subset X$ and $x\in X$.
+\begin{enumerate}[label=(\roman*)]
+  \item $x\in\cl A$ if and only if some sequence of points of $A$ converges
+        to $x$.
+  \item $x\in\interior A$ if and only if every sequence converging to $x$
+        has a tail in $A$.
+  \item $A$ is closed if and only if it contains the limit of every
+        sequence of its points that converges in $X$.
+  \item $A$ is dense if and only if every point of $X$ is the limit of a
+        sequence of points of $A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) If $\dist(x,A)=0$, choose for each $n$ a point $a_n\in A$ with
+$d(x,a_n)<\frac1n$; then $a_n\to x$. Conversely, if $a_n\in A$ and
+$a_n\to x$, then $\dist(x,A)\le d(x,a_n)$ for every $n$, so
+$\dist(x,A)=0$.
+
+(ii) If $x\in\interior A$, some ball $\ball xr$ lies in $A$, and it
+contains a tail of every sequence converging to $x$. If
+$x\notin\interior A$, every ball $\ball x{\frac1n}$ meets $A^c$; choosing
+$y_n\in A^c\cap\ball x{\frac1n}$ gives a sequence converging to $x$ with no
+term in $A$.
+
+(iii) If $A$ is closed and $a_n\to x$ with $a_n\in A$, then $x\in\cl A=A$
+by (i). Conversely, the condition and (i) give $\cl A\subset A$.
+(iv) is (i) with $\cl A=X$.
+\end{proof}
+
+\begin{keyidea}
+In a metric space, ``$x$ can be approximated by points of $A$'' has three
+equivalent forms: $\dist(x,A)=0$, every ball about $x$ meets $A$, and some
+sequence in $A$ converges to $x$. Use whichever is most convenient.
+\end{keyidea}
+
+\begin{example}[A closed set by sequences]
+\label{convergence:ex:closed-sequences}
+The set $F=\{(x,y)\in\R^2:x\ge0,\ xy\ge1\}$ is closed. If
+$(x_k,y_k)\in F$ converges to $(x,y)$, then $x_k\to x$ and $y_k\to y$
+(coordinates, \cref{convergence:thm:product}), so $x=\lim x_k\ge0$ and
+$xy=\lim x_ky_k\ge1$ (\cref{convergence:prop:algebra}, and limits preserve
+weak inequalities, \cref{convergence:exr:inequalities}). Compare the
+direct proof with balls of \cref{open-closed:exr:classify}.
+\end{example}
+
+\begin{theorem}[Subspaces]
+\label{convergence:thm:subspace}
+Let $Z$ be a subspace of $X$ and $(x_n)$ a sequence in $Z$. Then $(x_n)$
+converges in $Z$ if and only if it converges in $X$ to a point of $Z$, and
+the limits are then the same.
+\end{theorem}
+
+\begin{proof}
+For $z\in Z$, $d(x_n,z)$ is the same number whether computed in $Z$ or in
+$X$.
+\end{proof}
+
+So $\frac1n$ converges in $\R$ and in $[0,1]$, but not in $(0,1]$: its
+limit is missing there.
+
+\begin{theorem}[Products]
+\label{convergence:thm:product}
+Let $P=X_1\times\dots\times X_k$ with any of the metrics $\mu_p$. A
+sequence $(x^{(n)})$ in $P$ converges to $x$ if and only if
+$x^{(n)}_i\to x_i$ in $X_i$ for each $i$.
+\end{theorem}
+
+\begin{proof}
+By \cref{metric-spaces:thm:product},
+$d_i(x_i^{(n)},x_i)\le\mu_p(x^{(n)},x)\le\sum_{j=1}^kd_j(x^{(n)}_j,x_j)$
+for each $i$. If the middle term tends to $0$ so does the left one; if each
+$d_j(x_j^{(n)},x_j)$ tends to $0$, so does their finite sum.
+\end{proof}
+
+For infinite products this fails: see \cref{convergence:exr:sequence-space}.
+
+% =====================================================================
+\section{Subsequences and cluster points}
+\label{convergence:sec:subsequences}
+% =====================================================================
+
+\begin{definition}[Subsequence, cluster point]
+\label{convergence:def:subsequence}
+A \emph{subsequence} of $(x_n)$ is a sequence $(x_{n_k})_{k\in\N}$ with
+$n_1<n_2<\cdots$. A point $z$ is a \emph{cluster point} of $(x_n)$ if some
+subsequence converges to $z$.
+\end{definition}
+
+Since $n_k\ge k$ for every $k$, every tail of a subsequence is contained
+in the corresponding tail of the sequence. Hence a subsequence of a sequence
+converging to $x$ converges to $x$.
+
+\begin{theorem}[Cluster points]
+\label{convergence:thm:cluster}
+Let $(x_n)$ be a sequence in $X$ and $z\in X$. The following are
+equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item $z$ is a cluster point of $(x_n)$;
+  \item every ball $\ball zr$ contains $x_n$ for infinitely many indices
+        $n$;
+  \item $z\in\cl{T_m}$ for every tail $T_m$.
+\end{enumerate}
+In particular, the set of cluster points is $\bigcap_m\cl{T_m}$, which is
+closed.
+\end{theorem}
+
+\begin{proof}
+(i)$\Rightarrow$(iii): a subsequence converging to $z$ has, for each $m$, a
+tail inside $T_m$; by \cref{convergence:thm:closure}~(i), $z\in\cl{T_m}$.
+
+(iii)$\Rightarrow$(ii): given $r>0$ and $m$, the ball $\ball zr$ meets
+$T_m$, so there is $n\ge m$ with $d(x_n,z)<r$. As $m$ is arbitrary, there
+are infinitely many such $n$.
+
+(ii)$\Rightarrow$(i): choose $n_1$ with $d(x_{n_1},z)<1$ and, recursively,
+$n_k>n_{k-1}$ with $d(x_{n_k},z)<\frac1k$, possible since infinitely many
+indices qualify. Then $x_{n_k}\to z$.
+
+The last statement follows; an intersection of closed sets is closed.
+\end{proof}
+
+\begin{pitfall}[Indices, not values]
+``Infinitely many terms'' counts indices: the constant sequence
+$x_n=z$ has only one value, yet $z$ is a cluster point. Conversely, a
+cluster point need not be an accumulation point of the set of values
+$\{x_n:n\in\N\}$, and an accumulation point of the set of values is always a
+cluster point (\cref{convergence:exr:cluster-acc}).
+\end{pitfall}
+
+\begin{theorem}[Bolzano--Weierstrass]
+\label{convergence:thm:bolzano}
+If $(x_n)$ is a bounded real sequence, then $\limsup x_n$ and
+$\liminf x_n$ are its largest and its smallest cluster points. In
+particular, every bounded real sequence has a convergent subsequence. The
+same holds in $\R^n$.
+\end{theorem}
+
+\begin{proof}
+Let $L=\limsup x_n$, a real number, and $s_m=\sup_{n\ge m}x_n$, which
+decreases to $L$. Let $r>0$ and $m\in\N$. Choose $k\ge m$ with $s_k<L+r$.
+Since $s_k\ge L$, there is $n\ge k$ with $x_n>s_k-r\ge L-r$, and $x_n\le
+s_k<L+r$. So $\ball Lr$ contains some $x_n$ with $n\ge m$; as $m$ is
+arbitrary, it contains infinitely many terms, and $L$ is a cluster point by
+\cref{convergence:thm:cluster}. If $z$ is any cluster point, a subsequence
+$x_{n_j}\to z$ satisfies $x_{n_j}\le s_m$ once $n_j\ge m$, so $z\le s_m$ for
+every $m$ and $z\le L$ (\cref{convergence:exr:inequalities}). The statements
+on $\liminf$ follow by applying these to $(-x_n)$.
+
+In $\R^n$, let $(x^{(k)})$ be bounded. Extract a subsequence along which the
+first coordinates converge, then from it a further subsequence along which
+the second coordinates converge, and so on. After $n$ extractions all
+coordinates converge, and so does the subsequence
+(\cref{convergence:thm:product}).
+\end{proof}
+
+% =====================================================================
+\section{Cauchy sequences}
+\label{convergence:sec:cauchy}
+% =====================================================================
+
+\begin{definition}[Cauchy sequence]
+\label{convergence:def:cauchy}
+A sequence $(x_n)$ in $X$ is \emph{Cauchy} if for every $\eps>0$ there is
+$N$ such that $d(x_m,x_n)<\eps$ for all $m,n\ge N$; equivalently,
+$\diam T_N\to0$ as $N\to\infty$.
+\end{definition}
+
+(The two forms agree because $\diam T_N\le\eps$ when all pairs in $T_N$ are
+at distance less than $\eps$, and conversely.)
+
+\begin{proposition}[First properties]
+\label{convergence:prop:cauchy}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item Every convergent sequence is Cauchy.
+  \item Every Cauchy sequence is bounded.
+  \item A Cauchy sequence with a convergent subsequence converges, to the
+        same limit.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If $x_n\to x$ and $d(x_n,x)<\frac\eps2$ for $n\ge N$, then
+$d(x_m,x_n)<\eps$ for $m,n\ge N$.
+(ii) With $\eps=1$, the tail $T_N$ has diameter at most $1$, and the
+finitely many other terms add a finite amount:
+$\diam\{x_n:n\in\N\}\le1+2\max_{n<N}d(x_n,x_N)$.
+(iii) Let $x_{n_k}\to x$ and $\eps>0$. Choose $N$ with
+$d(x_m,x_n)<\frac\eps2$ for $m,n\ge N$, and then $k$ with $n_k\ge N$ and
+$d(x_{n_k},x)<\frac\eps2$. For $n\ge N$,
+$d(x_n,x)\le d(x_n,x_{n_k})+d(x_{n_k},x)<\eps$.
+\end{proof}
+
+\begin{theorem}[Completeness of $\R$ and $\R^n$]
+\label{convergence:thm:R-complete}
+Every Cauchy sequence in $\R$ converges. The same holds in $\R^n$ and $\C$
+with the Euclidean metric, or any of the $d_p$.
+\end{theorem}
+
+\begin{proof}
+A Cauchy sequence in $\R$ is bounded, so it has a convergent subsequence
+(\cref{convergence:thm:bolzano}), so it converges
+(\cref{convergence:prop:cauchy}). The argument is the same in $\R^n$, using
+the second part of \cref{convergence:thm:bolzano}; the $d_p$ have the same
+bounded sets and the same convergent sequences
+(\cref{metric-spaces:prop:norm-comparison}), and $\C$ is $\R^2$.
+\end{proof}
+
+The hidden ingredient is the existence of suprema in $\R$, used in
+\cref{convergence:prop:monotone} through the limit superior. In $\Q$, the
+decimal approximations $1, 1.4, 1.41, 1.414,\dots$ of $\sqrt2$ form a Cauchy
+sequence (consecutive approximations from the $N$-th on differ by less than
+$10^{-N+1}$) with no limit in $\Q$.
+
+\begin{example}[Cauchy sequences depend on the metric]
+\label{convergence:ex:cauchy-metric}
+On $(0,\infty)$ consider the Euclidean metric and $e(a,b)=\abs{\frac1a-\frac
+1b}$. A sequence converges for $e$ if and only if it converges for the
+Euclidean metric, with the same limit, since $a_n\to a$ if and only if
+$\frac1{a_n}\to\frac1a$ for $a>0$ (continuity of $t\mapsto\frac1t$ on $(0,\infty)$). By \cref{convergence:thm:closure}~(iii)
+the two metrics have the same closed sets, hence the same open sets. But
+$(n)$ is $e$-Cauchy, since $e(m,n)=\abs{\frac1m-\frac1n}\le\frac1{\min\{m,n\}}$,
+and not Euclidean Cauchy; and $(\frac1n)$ is Euclidean Cauchy but not
+$e$-Cauchy, since $e(\frac1m,\frac1n)=\abs{m-n}$. Neither converges in
+$(0,\infty)$.
+\end{example}
+
+So, unlike convergence, being Cauchy is not a topological property. It
+depends on the metric through the sizes of balls; \cref{ch:equivalent-metrics}
+identifies the comparisons of metrics that preserve it.
+
+\begin{proposition}[Cauchy sequences in subspaces and products]
+\label{convergence:prop:cauchy-sub-prod}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item A sequence in a subspace $Z$ of $X$ is Cauchy in $Z$ if and only if
+        it is Cauchy in $X$.
+  \item A sequence in $X_1\times\dots\times X_k$ with a metric $\mu_p$ is
+        Cauchy if and only if each coordinate sequence is Cauchy.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The distances $d(x_m,x_n)$ are the same in $Z$ and in $X$. (ii) Use
+$d_i(x^{(m)}_i,x^{(n)}_i)\le\mu_p(x^{(m)},x^{(n)})\le
+\sum_jd_j(x^{(m)}_j,x^{(n)}_j)$, as in \cref{convergence:thm:product}.
+\end{proof}
+
+\begin{pitfall}[Small steps are not enough]
+If $d(x_n,x_{n+1})\to0$, the sequence need not be Cauchy. The partial sums
+$x_n=1+\frac12+\dots+\frac1n$ of the harmonic series have steps $\frac1{n+1}$
+tending to $0$, but $x_{2n}-x_n\ge n\cdot\frac1{2n}=\frac12$ for every
+$n$, and $x_n\to\infty$. What does suffice is that the steps be
+\emph{summable}: $\sum_nd(x_n,x_{n+1})<\infty$
+(\cref{convergence:exr:summable}).
+\end{pitfall}
+
+\begin{mlthread}[Stopping rules]
+Iterative algorithms (gradient descent, expectation--maximization, power
+iteration) are usually stopped when $\norm{\theta_{k+1}-\theta_k}$ falls
+below a tolerance. The pitfall above shows that this does not certify that
+the iterates converge, nor that $\theta_k$ is close to a limit. What
+convergence proofs establish instead is a summable bound, typically
+$\norm{\theta_{k+1}-\theta_k}\le Cq^k$ with $q<1$, from which the Cauchy
+property and an explicit error bound follow
+(\cref{convergence:exr:summable}). \Cref{ch:fixed-points-baire} obtains such
+bounds for contractions.
+\end{mlthread}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-\'O Searc\'oid & 6 \\
-L\'opez & 4.4 \\
-McCluskey \& McMaster & 3 (Convergent sequences)
-\end{tabular}
+\textbf{Ó Searcóid.} His Chapter~6. He defines convergence by open sets
+(Definition~6.1.3) and lists the equivalent criteria in Theorem~6.1.2,
+including two ``closure criteria'' with infinite sets of indices; the
+distance criterion is Theorem~6.1.4. Uniqueness is Theorem~6.2.1, limits
+superior and inferior Section~6.3 (Theorem~6.3.4), subspaces and products
+Sections~6.4 and~6.5, closure and interior Section~6.6, cluster points
+Theorem~6.7.2, and Cauchy sequences Sections~6.8--6.10. He defines Cauchy
+sequences with balls (Definition~6.8.1: for each $r$, some ball of radius $r$
+contains a tail), which is equivalent to ours. His Section~6.11, which makes a
+Cauchy sequence converge by adding a point, belongs with
+\cref{ch:completeness}.
+
+\textbf{López.} Section~4.4: Proposition~4.4.1 (convergence by distances),
+Theorem~4.4.2 (interior, closure, exterior and boundary by sequences), and
+Proposition~4.4.3 (coordinates in $\R^m$). Sequences in general topological
+spaces are in his Chapter~3.
+
+\textbf{McCluskey \& McMaster.} Their Chapter~3 defines convergent
+sequences in topological spaces (Definition~3.16) and shows with examples
+that limits need not be unique and that sequences need not detect closure
+there; see \cref{ch:convergence-nets}.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $x_n\to x$ iff $d(x_n,x)\to0$ iff every open set containing $x$
+        contains a tail. Limits are unique; metrics with the same topology
+        have the same convergent sequences.
+  \item $\limsup x_n=\inf_m\sup_{n\ge m}x_n$; a real sequence converges to
+        $L$ iff $\liminf=\limsup=L$.
+  \item $x\in\cl A$ iff some sequence in $A$ converges to $x$; $A$ is closed
+        iff it contains the limits of its convergent sequences. Convergence
+        in products is coordinatewise.
+  \item Cluster points are the points of $\bigcap_m\cl{T_m}$; a bounded real
+        sequence has $\limsup$ and $\liminf$ as its extreme cluster points
+        (Bolzano--Weierstrass).
+  \item Cauchy sequences are bounded; a Cauchy sequence with a convergent
+        subsequence converges; in $\R$, $\R^n$ and $\C$ every Cauchy sequence
+        converges. Being Cauchy depends on the metric, not only on the
+        topology.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Limits and inequalities]
+\label{convergence:exr:inequalities}
+Let $(x_n)$, $(y_n)$ be real sequences with $x_n\to x$ and $y_n\to y$.
+Show that if $x_n\le y_n$ for all large $n$, then $x\le y$. Show by an
+example that $x_n<y_n$ for all $n$ does not imply $x<y$.
+\end{exercise}
+
+\begin{exercise}[Summable steps]
+\label{convergence:exr:summable}
+Let $(x_n)$ be a sequence in a metric space with
+$\sum_{n=1}^\infty d(x_n,x_{n+1})<\infty$. Show that $(x_n)$ is Cauchy. If
+moreover $x_n\to x$, show that $d(x_n,x)\le\sum_{k\ge n}d(x_k,x_{k+1})$. In
+particular, if $d(x_n,x_{n+1})\le Cq^n$ with $0\le q<1$, then
+$d(x_n,x)\le\frac{Cq^n}{1-q}$.
+\end{exercise}
+
+\begin{exercise}[Subsequences of subsequences]
+\label{convergence:exr:subsub}
+Show that $x_n\to x$ if and only if every subsequence of $(x_n)$ has a
+further subsequence converging to $x$.
+\end{exercise}
+
+\begin{exercise}[Cesàro means]
+\label{convergence:exr:cesaro}
+Let $x_n\to x$ in $\R$ and $a_n=\frac1n(x_1+\dots+x_n)$. Show that
+$a_n\to x$. Show that the converse fails. (In optimization, averaging the
+iterates is called Polyak--Ruppert averaging.)
+\end{exercise}
+
+\begin{exercise}[All rationals]
+\label{convergence:exr:rationals}
+Let $(q_n)$ be a sequence whose set of values is $\Q\cap[0,1]$ (every
+rational of $[0,1]$ appears at least once). Find its set of cluster points,
+its $\limsup$ and its $\liminf$.
+\end{exercise}
+
+\begin{exercise}[Cluster points and accumulation points]
+\label{convergence:exr:cluster-acc}
+Let $V=\{x_n:n\in\N\}$ be the set of values of a sequence. Show that every
+accumulation point of $V$ is a cluster point of $(x_n)$. Show that a cluster
+point $z$ that is not an accumulation point of $V$ is a value taken
+infinitely often.
+\end{exercise}
+
+\begin{exercise}[The sequence space $\ell^\infty$]
+\label{convergence:exr:sequence-space}
+Let $\ell^\infty=\Bnd(\N)$ be the space of bounded real sequences with the
+supremum metric, and let $e^{(m)}$ be the sequence with $1$ in position $m$
+and $0$ elsewhere. Show that each coordinate of $e^{(m)}$ tends to $0$ as
+$m\to\infty$, but that $(e^{(m)})$ has no convergent subsequence. Show that,
+conversely, convergence in $\ell^\infty$ implies convergence of each
+coordinate.
+\end{exercise}
+
+\begin{exercise}[A metric on $\R$ with a different limit]
+\label{convergence:exr:other-limit}
+Construct a metric on $\R$ for which $\frac1n\to1$.
+\hint{pull back the Euclidean metric by a bijection of $\R$ that swaps $0$
+and $1$.}
+\end{exercise}

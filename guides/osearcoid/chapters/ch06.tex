@@ -1,0 +1,229 @@
+% Reading guide to O Searcoid, Chapter 6: Convergence
+\chapter{Convergence}
+\label{os6}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ó Searcóid & Topic & The book \\
+\midrule
+6.1 & definition and criteria &
+  Definition~\bookref{convergence:def:convergence},
+  Proposition~\bookref{convergence:prop:criteria} \\
+6.2 & uniqueness; same topology &
+  Theorem~\bookref{convergence:thm:unique},
+  Corollary~\bookref{convergence:cor:same-topology} \\
+6.3 & limsup and liminf &
+  Definition~\bookref{convergence:def:limsup},
+  Theorem~\bookref{convergence:thm:limsup} \\
+6.4 & subspaces and superspaces &
+  Theorem~\bookref{convergence:thm:subspace} \\
+6.5 & products &
+  Theorem~\bookref{convergence:thm:product} \\
+6.6 & interior and closure &
+  Theorem~\bookref{convergence:thm:closure} \\
+6.7 & subsequences &
+  Theorem~\bookref{convergence:thm:cluster},
+  Theorem~\bookref{convergence:thm:bolzano} \\
+6.8--6.10 & Cauchy sequences &
+  Definition~\bookref{convergence:def:cauchy},
+  Propositions~\bookref{convergence:prop:cauchy},
+  \bookref{convergence:prop:cauchy-sub-prod} \\
+6.8.7 & Cauchy is not topological &
+  Example~\bookref{convergence:ex:cauchy-metric} \\
+6.11 & forcing convergence; completeness & \bookch{ch:completeness} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Ó Searcóid does differently}
+% =====================================================================
+
+\paragraph{Convergence by open sets.} His Definition~6.1.3 says that
+$x_n\to z$ when every open set containing $z$ contains a tail; the familiar
+$\eps$--$N$ form is his ball criterion and the distance criterion 6.1.4. The
+book starts from $\eps$--$N$ and lists the others in
+Proposition~\bookref{convergence:prop:criteria}. His choice prepares
+Chapter~13 of the book, where open sets are all there is.
+
+\paragraph{The closure criteria.} His Theorem~6.1.2 adds two criteria with
+infinite sets $S$ of indices: $z$ is the only point in the closure of every
+set $\{x_n:n\in S\}$. These are elegant but rarely used; note that the
+intersection of the closures of the \emph{tails} alone may be a single point
+without convergence (his Q\,6.1). In the book, that intersection is the set
+of cluster points (Theorem~\bookref{convergence:thm:cluster}).
+
+\paragraph{Cauchy sequences by balls.} His Definition~6.8.1: for every
+$r>0$, some ball of radius $r$ contains a tail. The book's definition uses
+pairs of terms. They agree: a ball of radius $\frac\eps2$ containing a tail
+puts all pairs in the tail at distance less than $\eps$; conversely, if
+$d(x_m,x_n)<r$ for $m,n\ge N$, the ball $\ball{x_N}r$ contains the tail
+$T_N$.
+
+\paragraph{Completeness.} Ó Searcóid has defined complete spaces as those
+closed in every superspace (his 4.6.3). His Theorem~6.11.3 proves that this
+is the same as ``every Cauchy sequence converges'', which is the book's
+definition in \bookch{ch:completeness}. The book proves in
+Theorem~\bookref{convergence:thm:R-complete} that Cauchy sequences converge
+in $\R$, through the Bolzano--Weierstrass theorem; he derives the
+completeness of $\R$ from his Theorem~4.6.2.
+
+\paragraph{Vocabulary.} He has no name for the limits of subsequences; the
+book calls them cluster points.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Tails are sets]
+His tails $\operatorname{tail}_m(x)=\{x_n:n\ge m\}$ are sets of values, so
+they forget repetitions. When he says that a set contains infinitely many
+terms, he counts indices (his footnote to Theorem~6.7.2). A constant sequence
+has one-point tails, and its value is the limit of a subsequence.
+\end{pitfall}
+
+\begin{pitfall}[Product metrics and Cauchy sequences]
+For him a ``product metric'' is any metric with the product topology
+(4.5.2). All of them give coordinatewise convergence (6.5.1), but not
+coordinatewise Cauchy sequences: his Example~6.10.2 uses the inverse metric
+on the one-factor product $(0,\infty)$. Theorem~6.10.1 is stated for
+\emph{conserving} metrics, which include the $\mu_p$ of the book.
+\end{pitfall}
+
+\begin{pitfall}[Example 6.11.2: the closing question]
+He asks why choosing the value $h(0)=\alpha$ arbitrarily does not
+contradict the uniqueness of limits. Only one function $h$ is added to the
+space. If two of them, $h_\alpha$ and $h_\beta$, were added with the same
+integral formula, they would be at distance $\int_0^1\abs{h_\alpha-h_\beta}=0$
+without being equal, and the formula would no longer be a metric.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\ospointer{6.1 ($\dagger$)}{Find a divergent real sequence whose tails
+have closures intersecting in $\{0\}$.}{Solved by Ó Searcóid. Another
+example: $0,1,0,2,0,3,\dots$.}
+
+\begin{osexercise}{6.2}{A recursive sequence}
+Let $x_1=0$, $x_{2n}=\frac12x_{2n-1}$ and $x_{2n+1}=x_{2n}+\frac12$. Find
+$\limsup x_n$ and $\liminf x_n$.
+\end{osexercise}
+\solutionhead
+Let $u_n=x_{2n-1}$. Then $u_1=0$ and $u_{n+1}=\frac12u_n+\frac12$, so
+$1-u_{n+1}=\frac12(1-u_n)$ and $u_n=1-2^{1-n}$. Hence the odd terms
+$x_{2n-1}=1-2^{1-n}$ increase to $1$, and the even terms
+$x_{2n}=\frac12u_n=\frac12-2^{-n}$ increase to $\frac12$. Every subsequence
+has infinitely many odd indices or infinitely many even indices, so its only
+possible limits are $1$ and $\frac12$; both occur. The sequence is bounded,
+so by Theorem~\bookref{convergence:thm:bolzano},
+$\limsup x_n=1$ and $\liminf x_n=\frac12$.
+
+\begin{osexercise}{6.3}{Tails from $k$ on}
+For a real sequence and $k\in\N$, show that
+$\limsup x_n=\inf_{n\ge k}s_n$, $\liminf x_n=\sup_{n\ge k}i_n$, and
+$\liminf x_n\le\limsup x_n$, where $s_n$ and $i_n$ are the supremum and
+infimum of the $n$-th tail.
+\end{osexercise}
+\solutionhead
+The tails decrease, so $s_1\ge s_2\ge\cdots$ in $[-\infty,\infty]$. Every
+$s_n$ with $n<k$ is at least $s_k$, so removing these terms does not change
+the infimum: $\inf_ns_n=\inf_{n\ge k}s_n$. The same argument applies to the
+increasing sequence $(i_n)$. Finally, for any $m$ and $k$, with
+$j=\max\{m,k\}$, we have $i_m\le i_j\le s_j\le s_k$. Taking the supremum over
+$m$ and then the infimum over $k$ gives $\liminf x_n\le\limsup x_n$.
+
+\ospointer{6.4 ($\dagger$)}{For positive $x_n$, compare
+$\liminf\frac{x_{n+1}}{x_n}$, $\liminf x_n^{1/n}$, $\limsup x_n^{1/n}$ and
+$\limsup\frac{x_{n+1}}{x_n}$.}{Solved by Ó Searcóid: they increase in this
+order.}
+
+\begin{osexercise}{6.5}{The inequalities can be strict}
+Let $x_n=\frac1{n^2}$ for odd $n$ and $x_n=\frac2{n^2}$ for even $n$. Show
+that $\liminf\frac{x_{n+1}}{x_n}<\limsup x_n^{1/n}<\limsup\frac{x_{n+1}}
+{x_n}$.
+\end{osexercise}
+\solutionhead
+For odd $n$, $\frac{x_{n+1}}{x_n}=\frac{2n^2}{(n+1)^2}\to2$; for even $n$,
+$\frac{x_{n+1}}{x_n}=\frac{n^2}{2(n+1)^2}\to\frac12$. So the ratios have the
+two cluster points $\frac12$ and $2$, and $\liminf=\frac12$, $\limsup=2$. On
+the other hand $n^{-2/n}\le x_n^{1/n}\le2^{1/n}n^{-2/n}$, and
+$n^{1/n}\to1$, $2^{1/n}\to1$ (from calculus: their logarithms
+$\frac{\ln n}n$ and $\frac{\ln2}n$ tend to $0$). So $x_n^{1/n}\to1$, and
+$\frac12<1<2$.
+
+\ospointer{6.6 ($\dagger$)}{Show that $x_n\to\infty$ if and only if
+$\liminf x_n=\infty$, and similarly for $-\infty$.}{Solved by Ó Searcóid.}
+
+\ospointer{6.7 ($\dagger$)}{Root test.}{Solved by Ó Searcóid.}
+
+\ospointer{6.8 ($\dagger$)}{Ratio test.}{Solved by Ó Searcóid.}
+
+\begin{osexercise}{6.9}{Powers of a complex number}
+For which $z\in\C$ does $(z^n)$ converge, and to what?
+\end{osexercise}
+\solutionhead
+If $\abs z<1$, $\abs{z^n-0}=\abs z^n\to0$, so $z^n\to0$. If $z=1$, the
+sequence is constant, with limit $1$. If $\abs z>1$, $\abs z^n\to\infty$, so
+the sequence is unbounded and does not converge
+(Proposition~\bookref{convergence:prop:cauchy}). If $\abs z=1$ and $z\ne1$,
+suppose $z^n\to w$. Then $\abs w=\lim\abs{z^n}=1$, and
+$z^{n+1}=z\cdot z^n\to zw$ (Proposition~\bookref{convergence:prop:algebra}),
+while also $z^{n+1}\to w$, being a tail of the same sequence. So $zw=w$, and
+since $w\ne0$, $z=1$, a contradiction. So $(z^n)$ converges exactly when
+$\abs z<1$ (limit $0$) or $z=1$ (limit $1$).
+
+\begin{osexercise}{6.10}{Close terms, no convergent subsequence}
+Find a metric space and a sequence with no convergent subsequence but with
+$\inf\{d(x_m,x_n):m\ne n\}=0$.
+\end{osexercise}
+\solutionhead
+In $X=(0,1]$, let $x_n=\frac1n$. Then $d(x_n,x_{n+1})=\frac1{n(n+1)}\to0$.
+Every subsequence converges to $0$ in $\R$; by uniqueness of limits and
+Theorem~\bookref{convergence:thm:subspace}, it cannot converge in $X$, since
+$0\notin X$.
+
+\begin{osexercise}{6.11}{Distance zero is not enough}
+Show that if some subsequence converges to $z$ then
+$\dist(z,\{x_n:n\in\N\})=0$, and that the converse fails.
+\end{osexercise}
+\solutionhead
+If $x_{n_k}\to z$, then $\dist(z,\{x_n\})\le d(z,x_{n_k})\to0$. For the
+converse, in $\R$ take $x_1=0$ and $x_n=n$ for $n\ge2$. The distance from $0$
+to the set of terms is $0$ (it contains $0$), but every subsequence is
+eventually at distance at least $2$ from $0$, so none converges to $0$.
+
+\begin{osexercise}{6.12}{Limits of subsequences lie between liminf and
+limsup}
+Show that no subsequence of a real sequence converges to a number outside
+$[\liminf x_n,\limsup x_n]$.
+\end{osexercise}
+\solutionhead
+Let $x_{n_k}\to z$ and fix $m$. For all $k$ with $n_k\ge m$,
+$i_m\le x_{n_k}\le s_m$, so $i_m\le z\le s_m$ by
+Exercise~\bookref{convergence:exr:inequalities} (if $i_m=-\infty$ or
+$s_m=\infty$ the corresponding inequality is trivial). Taking the supremum of
+the $i_m$ and the infimum of the $s_m$ gives $\liminf x_n\le z\le\limsup x_n$.
+
+\ospointer{6.13 ($\dagger$)}{$S$ is dense if and only if every point is the
+limit of a sequence in $S$.}{Solved by Ó Searcóid;
+Theorem~\bookref{convergence:thm:closure}~(iv) of the book.}
+
+\ospointer{6.14 ($\dagger$)}{In $[0,1]^\N$ with the supremum metric, does
+convergence imply convergence of each coordinate?}{Solved by Ó Searcóid
+(yes); Exercise~\bookref{convergence:exr:sequence-space} of the book.}
+
+\begin{osexercise}{6.15}{Another limit for $\frac1n$}
+Construct a metric on $\R$ for which $(\frac1n)$ converges to a limit other
+than $0$.
+\end{osexercise}
+\solutionhead
+Exercise~\bookref{convergence:exr:other-limit} of the book: pull back the
+Euclidean metric by the bijection $f$ that swaps $0$ and $1$. Then
+$d(\frac1n,1)=\abs{\frac1n-0}\to0$ for $n\ge2$, so $\frac1n\to1$.
