@@ -23,8 +23,11 @@ $Y\times Y$ under the continuous map $(x,y)\mapsto(f(x),y)$, hence closed.
 
 % ---------------------------------------------------------------------
 \solution{products:exr:complete}
-Let $(x^{(k)})$ be $d$-Cauchy. For each $n$ and $0<\eps<1$, if
-$d(x^{(k)},x^{(m)})<2^{-n}\eps$ then $\min\{\abs{x^{(k)}_n-x^{(m)}_n},1\}<\eps$,
+Let $(x^{(k)})$ be $d$-Cauchy. Fix $n$ and $0<\eps<1$. If
+$d(x^{(k)},x^{(m)})<2^{-n}\eps$, then
+\[
+  \min\bigl\{\abs{x^{(k)}_n-x^{(m)}_n},1\bigr\}<\eps,
+\]
 so $\abs{x^{(k)}_n-x^{(m)}_n}<\eps$. Each coordinate sequence is Cauchy in
 $\R$, hence converges, to $x_n$ say. Then $x^{(k)}\to x$ coordinatewise, that
 is, in the product topology, which is the topology of $d$
