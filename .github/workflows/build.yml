@@ -1,0 +1,68 @@
+name: Build PDFs
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write          # needed to create releases
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile the book
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: book
+
+      # The solutions read their numbers from book/main.aux, so they are
+      # compiled after the book.
+      - name: Compile the solutions
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: solutions.tex
+          working_directory: book
+
+      - name: Rename PDFs
+        run: |
+          mkdir -p out
+          cp book/main.pdf out/Topology.pdf
+          cp book/solutions.pdf out/Topology_Solutions.pdf
+
+      - name: Upload PDFs as build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: topology
+          path: out/*.pdf
+
+      # Rolling release: the tag "latest" follows main, and its PDFs are
+      # replaced on every push. The README links to these assets.
+      - name: Publish PDFs of the latest push
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git tag -f latest
+          git push -f origin latest
+          if ! gh release view latest > /dev/null 2>&1; then
+            gh release create latest --prerelease \
+              --title "Latest build" \
+              --notes "PDFs built from the most recent push to main."
+          fi
+          gh release edit latest \
+            --notes "PDFs built from commit ${GITHUB_SHA::7} on main."
+          gh release upload latest out/*.pdf --clobber
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*.pdf
+          generate_release_notes: true
