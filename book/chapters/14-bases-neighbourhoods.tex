@@ -1,21 +1,417 @@
-% Chapter 14: Bases, Neighbourhoods and Countability -- not written yet
+% Chapter 14: Bases, Neighbourhoods and Countability
 \chapter{Bases, Neighbourhoods and Countability}
 \label{ch:bases-neighbourhoods}
-\chaptersubtitle{Describing a topology by a few of its open sets}
+\chaptersubtitle{Describing a topology with fewer sets}
 
-\begin{chapterplan}
+\begin{chapterintro}
+A topology is usually far too large to list. In a metric space, the balls
+suffice: every open set is a union of them, and they can be taken with
+rational radii and, in $\R^n$, rational centres. A \emph{base} is a family
+that generates all open sets by unions; a \emph{subbase} generates them by
+finite intersections and then unions; a \emph{neighbourhood base} does the
+job at one point. Bases are how topologies are defined in practice, and how
+two topologies are compared. Their size measures the size of the space: a
+space with a countable base, like $\R^n$, can be explored with countably many
+probes, which is what makes approximation by countable families, and much of
+probability theory, work. The \emph{Sorgenfrey line}, $\R$ with the
+half-open intervals $[a,b)$ as a base, is the chapter's main
+counterexample: a well-behaved, separable, first countable space that has no
+countable base and is therefore not metrizable.
+
+You will learn:
 \begin{itemize}
-  \item bases and subbases; the topology they generate
-  \item neighbourhoods and neighbourhood bases
-  \item first and second countability, separability
-  \item the Sorgenfrey line
+  \item bases and subbases, and the topologies they generate;
+  \item how to compare two topologies through their bases;
+  \item neighbourhoods and neighbourhood bases;
+  \item first and second countability, separability and the Lindelöf
+        property, and how they relate in metric spaces;
+  \item the Sorgenfrey line.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:topological-spaces}.}
+\end{chapterintro}
 
+% =====================================================================
+\section{Bases}
+\label{bases-neighbourhoods:sec:bases}
+% =====================================================================
+
+\begin{definition}[Base]
+\label{bases-neighbourhoods:def:base}
+A \emph{base} of a topology $\topo$ is a family $\mathcal B\subset\topo$ such
+that every open set is a union of members of $\mathcal B$.
+\end{definition}
+
+Equivalently: for every open $U$ and $x\in U$ there is $B\in\mathcal B$ with
+$x\in B\subset U$. (If so, $U$ is the union of the $B$ chosen for its
+points.)
+
+\begin{theorem}[When a family is a base]
+\label{bases-neighbourhoods:thm:base}
+Let $\mathcal B$ be a family of subsets of a set $X$ such that
+\begin{enumerate}[label=(B\arabic*)]
+  \item $\mathcal B$ covers $X$;
+  \item if $x\in B_1\cap B_2$ with $B_1,B_2\in\mathcal B$, there is
+        $B_3\in\mathcal B$ with $x\in B_3\subset B_1\cap B_2$.
+\end{enumerate}
+Then the unions of members of $\mathcal B$ form a topology $\topo_{\mathcal
+B}$, of which $\mathcal B$ is a base. Conversely, a base of any topology
+satisfies (B1) and (B2).
+\end{theorem}
+
+\begin{proof}
+$\varnothing$ is the empty union, $X$ is a union by (B1), and unions of
+unions are unions. If $U=\bigcup_iB_i$ and $V=\bigcup_jB'_j$, then $U\cap
+V=\bigcup_{i,j}(B_i\cap B'_j)$, and each $B_i\cap B'_j$ is a union of members
+of $\mathcal B$ by (B2). For the converse, $X$ is open, and $B_1\cap B_2$ is
+open, hence a union of members of the base.
+\end{proof}
+
+\begin{example}[Bases]
+\label{bases-neighbourhoods:ex:bases}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item In a metric space, the open balls form a base
+        (\cref{open-closed:prop:union-balls}), and so do the balls
+        $\ball x{\frac1n}$, $x\in X$, $n\in\N$.
+  \item In $\R$, the open intervals with rational end points form a
+        \emph{countable} base; in $\R^n$, the products of such intervals, or
+        the balls with rational centres and radii.
+  \item In a discrete space, the one-point sets form a base, and every base
+        contains them.
+  \item The half-open intervals $[a,b)$ satisfy (B1) and (B2) (an
+        intersection of two of them is empty or of the same form). The
+        topology they generate on $\R$ is the \emph{Sorgenfrey topology}
+        (\cref{bases-neighbourhoods:sec:sorgenfrey}).
+  \item On a totally ordered set $X$, the open intervals $(a,b)$ and the rays
+        $(a,\to)$ and $(\leftarrow,b)$ form a base of the \emph{order
+        topology}. On $\R$ it is the usual topology; on $\N$ the discrete one.
+\end{enumerate}
+\end{example}
+
+\begin{proposition}[Comparing topologies through bases]
+\label{bases-neighbourhoods:prop:compare}
+Let $\mathcal B$ and $\mathcal B'$ be bases of topologies $\topo$ and $\topo'$
+on $X$. Then $\topo\subset\topo'$ if and only if for every $B\in\mathcal B$
+and $x\in B$ there is $B'\in\mathcal B'$ with $x\in B'\subset B$.
+\end{proposition}
+
+\begin{proof}
+If $\topo\subset\topo'$, each $B$ is $\topo'$-open, so it is a union of
+members of $\mathcal B'$, one of which contains $x$. Conversely, the
+condition makes each $B$ a $\topo'$-neighbourhood of each of its points,
+hence $\topo'$-open; so every union of members of $\mathcal B$ is
+$\topo'$-open.
+\end{proof}
+
+For example, each $(a,b)$ is a union of intervals $[c,b)$, so the Sorgenfrey
+topology is finer than the usual one; it is strictly finer, since $[0,1)$
+contains no open interval around $0$.
+
+% =====================================================================
+\section{Subbases}
+\label{bases-neighbourhoods:sec:subbases}
+% =====================================================================
+
+\begin{definition}[Subbase]
+\label{bases-neighbourhoods:def:subbase}
+A family $\mathcal S$ of open sets is a \emph{subbase} of $\topo$ if the
+finite intersections of members of $\mathcal S$ form a base of $\topo$.
+\end{definition}
+
+\begin{proposition}
+\label{bases-neighbourhoods:prop:subbase}
+For any family $\mathcal S$ of subsets of $X$, the finite intersections of
+members of $\mathcal S$ (with $X$ as the empty intersection) form a base of a
+topology, which is the coarsest topology containing $\mathcal S$.
+\end{proposition}
+
+\begin{proof}
+The family of finite intersections contains $X$, so it covers $X$, and it is
+closed under finite intersections, so (B2) holds. Any topology containing
+$\mathcal S$ contains these intersections and their unions.
+\end{proof}
+
+So the topology generated by $\mathcal S$
+(\cref{topological-spaces:prop:intersection}) consists of the unions of
+finite intersections of members of $\mathcal S$. For instance, the rays
+$(-\infty,b)$ and $(a,\infty)$ form a subbase of the usual topology of $\R$:
+$(a,b)=(a,\infty)\cap(-\infty,b)$. Subbases are the natural way to define
+topologies by requiring that given maps be continuous: the product topology
+(\cref{ch:products}) is generated by the sets $\pi_i^{-1}(U)$.
+
+% =====================================================================
+\section{Neighbourhoods}
+\label{bases-neighbourhoods:sec:neighbourhoods}
+% =====================================================================
+
+Recall that $N$ is a neighbourhood of $x$ if $x\in U\subset N$ for some open
+$U$. Write $\nbhd(x)$ for the set of neighbourhoods of $x$.
+
+\begin{definition}[Neighbourhood base]
+\label{bases-neighbourhoods:def:nbhd-base}
+A family $\mathcal B_x\subset\nbhd(x)$ is a \emph{neighbourhood base} at $x$
+if every neighbourhood of $x$ contains a member of $\mathcal B_x$.
+\end{definition}
+
+In a metric space, $\{\ball x{\frac1n}:n\in\N\}$ is a neighbourhood base at
+$x$, and so is $\{\cball x{\frac1n}\}$. In the Sorgenfrey line,
+$\{[x,x+\frac1n)\}$ is one. If $\mathcal B$ is a base, the members of
+$\mathcal B$ containing $x$ form a neighbourhood base at $x$. All the
+descriptions of \cref{ch:topological-spaces} can be tested on a
+neighbourhood base: $x\in\cl A$ if and only if every member of a
+neighbourhood base at $x$ meets $A$.
+
+\begin{theorem}[Topologies from neighbourhoods]
+\label{bases-neighbourhoods:thm:nbhd}
+The neighbourhood systems of a topological space satisfy:
+\begin{enumerate}[label=(N\arabic*)]
+  \item every $N\in\nbhd(x)$ contains $x$, and $X\in\nbhd(x)$;
+  \item if $N\in\nbhd(x)$ and $N\subset M$, then $M\in\nbhd(x)$;
+  \item if $N,M\in\nbhd(x)$, then $N\cap M\in\nbhd(x)$;
+  \item if $N\in\nbhd(x)$, there is $M\in\nbhd(x)$ such that
+        $N\in\nbhd(y)$ for every $y\in M$.
+\end{enumerate}
+Conversely, if each $x$ in a set $X$ is assigned a family $\nbhd(x)$
+satisfying (N1)--(N4), there is exactly one topology on $X$ whose
+neighbourhood systems are the $\nbhd(x)$: a set is open when it belongs to
+$\nbhd(x)$ for each of its points $x$.
+\end{theorem}
+
+\begin{proof}
+(N1)--(N3) are immediate. (N4): take $M$ open with $x\in M\subset N$; $N$ is
+a neighbourhood of every point of $M$.
+
+Conversely, let $\topo$ be the family of sets $U$ with $U\in\nbhd(x)$ for all
+$x\in U$. It contains $\varnothing$ and $X$ (N1), is closed under unions (N2)
+and finite intersections (N3): a topology. We show that the
+$\topo$-neighbourhoods of $x$ are exactly the members of $\nbhd(x)$. If $N$ is
+a $\topo$-neighbourhood, $x\in U\subset N$ with $U\in\topo$, so $U\in\nbhd(x)$
+and $N\in\nbhd(x)$ by (N2). Conversely, let $N\in\nbhd(x)$ and
+$U=\{y:N\in\nbhd(y)\}$. Then $x\in U\subset N$ (N1). For $y\in U$, (N4) gives
+$M\in\nbhd(y)$ with $N\in\nbhd(z)$ for all $z\in M$, so $M\subset U$ and
+$U\in\nbhd(y)$ by (N2). Thus $U\in\topo$, and $N$ is a
+$\topo$-neighbourhood. Uniqueness: a topology is determined by its
+neighbourhood systems, since its open sets are the sets that are
+neighbourhoods of each of their points.
+\end{proof}
+
+% =====================================================================
+\section{Countability}
+\label{bases-neighbourhoods:sec:countability}
+% =====================================================================
+
+\begin{definition}[Countability properties]
+\label{bases-neighbourhoods:def:countability}
+A topological space is
+\begin{itemize}
+  \item \emph{first countable} if every point has a countable neighbourhood
+        base;
+  \item \emph{second countable} if it has a countable base;
+  \item \emph{separable} if it has a countable dense subset;
+  \item \emph{Lindelöf} if every open cover has a countable subcover.
+\end{itemize}
+\end{definition}
+
+\begin{proposition}
+\label{bases-neighbourhoods:prop:second}
+A second countable space is first countable, separable and Lindelöf.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal B=\{B_1,B_2,\dots\}$ be a countable base. The members containing
+$x$ form a countable neighbourhood base at $x$. Choosing a point $x_n$ in
+each non-empty $B_n$ gives a countable set meeting every non-empty open set,
+hence dense. If $\mathcal U$ is an open cover, let $J$ be the set of $n$ such
+that $B_n$ lies in some member of $\mathcal U$, and choose such a member
+$U_n$ for each $n\in J$. Every $x$ lies in some $U\in\mathcal U$ and then in
+some $B_n\subset U$, so $n\in J$ and $x\in B_n\subset U_n$: the countable
+family $\{U_n:n\in J\}$ covers $X$.
+\end{proof}
+
+\begin{theorem}[Countability in metric spaces]
+\label{bases-neighbourhoods:thm:metric}
+Every metrizable space is first countable. For a metrizable space, second
+countable, separable and Lindelöf are equivalent.
+\end{theorem}
+
+\begin{proof}
+The balls $\ball x{\frac1n}$ form a countable neighbourhood base at $x$. By
+\cref{bases-neighbourhoods:prop:second} it remains to show that separable and
+Lindelöf metric spaces are second countable.
+
+\emph{Separable.} Let $D$ be countable and dense. The balls $\ball
+q{\frac1n}$, $q\in D$, $n\in\N$, are countably many. Given an open $U$ and
+$x\in U$, choose $n$ with $\ball x{\frac2n}\subset U$ and $q\in D$ with
+$d(q,x)<\frac1n$; then $x\in\ball q{\frac1n}\subset\ball x{\frac2n}\subset
+U$. So these balls form a base.
+
+\emph{Lindelöf.} For each $n$, the balls $\ball x{\frac1n}$, $x\in X$, cover
+$X$; choose a countable subcover, with centres $D_n$. Then $D=\bigcup_nD_n$
+is countable and dense (every $x$ is within $\frac1n$ of $D_n$), so $X$ is
+separable, and we conclude by the first case.
+\end{proof}
+
+\begin{example}
+\label{bases-neighbourhoods:ex:countability}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item $\R^n$ is second countable; so is every subspace of $\R^n$ (traces of
+        a countable base form a base) and every compact metric space
+        (\cref{metric-compactness:exr:separable}).
+  \item An uncountable discrete space is metrizable and first countable, but
+        not separable. $\ell^\infty$ is not separable (Ó Searcóid's Q\,4.28
+        and Q\,7.18); $\Cont[0,1]$ with the supremum norm is (by the
+        Weierstrass approximation theorem, \cref{ch:function-spaces}).
+  \item An uncountable set with the cofinite topology is separable (every
+        infinite set is dense) but not first countable
+        (\cref{bases-neighbourhoods:exr:cofinite}).
+\end{enumerate}
+\end{example}
+
+\begin{mlthread}[Separability in learning and probability]
+Separable completely metrizable spaces are called \emph{Polish}; $\R^n$, the
+space $\Cont[0,1]$, the sequence space $\R^\N$ and the spaces of probability
+measures on Polish spaces are Polish. They are the standard setting of
+modern probability: on them, Borel probability measures are determined by
+countably many values, conditional distributions exist, and the weak
+topology is metrizable. Separability is also what makes approximation by
+\emph{countable} families possible: a network with rational weights can
+approximate any network, and a separable function space has a countable set
+of candidate models that is dense in it. Non-separable spaces such as
+$\ell^\infty$ are where measurability problems in empirical process theory
+come from.
+\end{mlthread}
+
+% =====================================================================
+\section{The Sorgenfrey line}
+\label{bases-neighbourhoods:sec:sorgenfrey}
+% =====================================================================
+
+The \emph{Sorgenfrey line} $\R_\ell$ is $\R$ with the topology generated by
+the intervals $[a,b)$.
+
+\begin{theorem}[Properties of the Sorgenfrey line]
+\label{bases-neighbourhoods:thm:sorgenfrey}
+$\R_\ell$ is Hausdorff, first countable, separable and Lindelöf, but not
+second countable. Hence it is not metrizable.
+\end{theorem}
+
+\begin{proof}
+\emph{Hausdorff}: its topology is finer than the usual one, which is
+Hausdorff. \emph{First countable}: $\{[x,x+\frac1n)\}$ is a neighbourhood
+base at $x$. \emph{Separable}: every $[a,b)$ with $a<b$ contains a rational,
+so $\Q$ meets every non-empty open set.
+
+\emph{Not second countable.} Let $\mathcal B$ be a base. For each $x\in\R$
+there is $B_x\in\mathcal B$ with $x\in B_x\subset[x,x+1)$. Then $x=\min B_x$,
+so $x\ne y$ implies $B_x\ne B_y$: $\mathcal B$ is uncountable.
+
+\emph{Lindelöf.} Let $\mathcal U$ be an open cover. Replacing it by the family
+of basic sets contained in some member of $\mathcal U$ (a countable subcover
+of this family yields one of $\mathcal U$, by choosing for each basic set a
+member containing it), we may assume its members are basic,
+$U=[a_U,b_U)$. Let $V$ be the union of the open intervals
+$(a_U,b_U)$, an open set of $\R$ in the usual topology. Since $\R$ (usual) is
+second countable, $V$ is covered by countably many of the $(a_U,b_U)$. It
+remains to cover $\R\setminus V$. A point $x\notin V$ lies in some
+$[a_U,b_U)$ but in no $(a_{U'},b_{U'})$, so $x=a_U$; then $(x,b_U)\subset V$,
+and distinct points $x<y$ of $\R\setminus V$ give disjoint intervals
+$(x,b_{U_x})$ (if $y<b_{U_x}$, then $y\in(x,b_{U_x})\subset V$). Each such
+interval contains a rational, so $\R\setminus V$ is countable, and one
+member of $\mathcal U$ for each of its points completes a countable
+subcover.
+
+\emph{Not metrizable}: a separable metrizable space is second countable
+(\cref{bases-neighbourhoods:thm:metric}).
+\end{proof}
+
+\begin{keyidea}
+The Sorgenfrey line shows that separability and second countability can
+differ outside metric spaces. In \cref{ch:products} its square, the
+Sorgenfrey plane, shows that a product of two Lindelöf spaces need not be
+Lindelöf, and that a closed subspace of a separable space need not be
+separable.
+\end{keyidea}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-\'O Searc\'oid & --- \\
-L\'opez & 2.2, 2.4, 3.1--3.2 \\
-McCluskey \& McMaster & 4 (Separability), 5 (Base, Complete separability)
-\end{tabular}
+\textbf{López.} Bases are his Section~2.2 (Definition~2.2.1,
+Proposition~2.2.2, the criterion Theorem~2.2.3, equivalent bases
+Definition~2.2.4 and the Sorgenfrey topology in Example~2.14), subbases
+Section~2.4 (Definition~2.4.1, Proposition~2.4.2), neighbourhoods
+Section~3.1 (Definition~3.1.1, the axioms in Theorem~3.1.3), and
+neighbourhood bases Section~3.2 (Definition~3.2.1, Theorem~3.2.4). The
+countability axioms appear for metric spaces in his Section~4.2
+(Definition~4.2.5, Theorem~4.2.6).
+
+\textbf{McCluskey \& McMaster.} Separability is in their Chapter~4, bases
+and second countability (``complete separability'') in Chapter~5, and first
+countability in Chapter~3 (Definition~3.24).
+
+\textbf{Ó Searcóid} works only with metric spaces; separability appears in
+his exercises Q\,4.26--4.30 and Q\,7.18--7.20.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A base generates the open sets by unions; a family is a base of some
+        topology iff it covers $X$ and satisfies (B2). Topologies are
+        compared through their bases.
+  \item A subbase generates them by finite intersections and unions; every
+        family is a subbase of the topology it generates.
+  \item Neighbourhood systems satisfy (N1)--(N4) and determine the topology.
+  \item Second countable implies first countable, separable and Lindelöf.
+        Metrizable spaces are first countable, and for them second countable,
+        separable and Lindelöf are equivalent.
+  \item The Sorgenfrey line is separable, first countable and Lindelöf but
+        not second countable, hence not metrizable.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Half-planes]
+\label{bases-neighbourhoods:exr:half-planes}
+Show that the open half-planes of $\R^2$ form a subbase of the usual
+topology.
+\end{exercise}
+
+\begin{exercise}[Clopen sets of the Sorgenfrey line]
+\label{bases-neighbourhoods:exr:clopen}
+Show that every interval $[a,b)$ is both open and closed in $\R_\ell$, and
+describe the sequences converging to $x$ in $\R_\ell$.
+\end{exercise}
+
+\begin{exercise}[Cofinite topology]
+\label{bases-neighbourhoods:exr:cofinite}
+Show that an uncountable set with the cofinite topology is separable and not
+first countable. Is it second countable?
+\end{exercise}
+
+\begin{exercise}[Hereditary properties]
+\label{bases-neighbourhoods:exr:hereditary}
+Show that second countability passes to subspaces. Show that a subspace of a
+separable metric space is separable. (Separability does not pass to
+subspaces in general: see \cref{ch:products}.)
+\end{exercise}
+
+\begin{exercise}[Particular point topology]
+\label{bases-neighbourhoods:exr:particular}
+Find a smallest neighbourhood base at each point of a particular point
+space, and decide when it is first countable, second countable, separable.
+\end{exercise}
+
+\begin{exercise}[Countably many disjoint open sets]
+\label{bases-neighbourhoods:exr:disjoint}
+Show that in a separable space every family of pairwise disjoint non-empty
+open sets is countable. Deduce that an uncountable discrete space is not
+separable.
+\end{exercise}
+
+\begin{exercise}[Equivalent bases]
+\label{bases-neighbourhoods:exr:equivalent}
+Show that the open squares $(a,a+r)\times(b,b+r)$ and the open discs
+generate the same topology on $\R^2$, and that the squares with rational
+$a,b,r$ already do.
+\end{exercise}

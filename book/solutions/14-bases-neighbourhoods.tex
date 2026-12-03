@@ -1,2 +1,73 @@
-% Solutions to the exercises of Chapter 14: Bases, Neighbourhoods and Countability
-% (none yet: the chapter is not written)
+% Solutions to the exercises of Chapter 14 (Bases, Neighbourhoods and Countability)
+\solchapter{ch:bases-neighbourhoods}{Bases, Neighbourhoods and Countability}
+
+% ---------------------------------------------------------------------
+\solution{bases-neighbourhoods:exr:half-planes}
+Open half-planes are open, so the topology $\topo$ they generate is coarser
+than the usual one. Conversely, let $U$ be open, $x\in U$ and $\ball xr\subset
+U$. The open equilateral triangle centred at $x$ with circumradius
+$\frac r2$ is the intersection of three open half-planes, contains $x$, and
+lies in $\ball xr$. So every usual open set is a union of finite
+intersections of half-planes, and $\topo$ is the usual topology
+(Proposition~\ref*{book-bases-neighbourhoods:prop:compare}).
+
+% ---------------------------------------------------------------------
+\solution{bases-neighbourhoods:exr:clopen}
+$[a,b)$ is open by definition. Its complement is
+$\bigcup_{n}[a-n,a)\cup\bigcup_n[b,b+n)$, a union of basic sets, so it is open
+and $[a,b)$ is closed.
+
+Since $\{[x,x+\eps):\eps>0\}$ is a neighbourhood base at $x$, $x_n\to x$ in
+$\R_\ell$ iff for every $\eps>0$, eventually $x\le x_n<x+\eps$; that is, iff
+$x_n\to x$ in the usual sense and $x_n\ge x$ for all large $n$. So
+$\frac1n\to0$ in $\R_\ell$, but $-\frac1n\not\to0$.
+
+% ---------------------------------------------------------------------
+\solution{bases-neighbourhoods:exr:cofinite}
+\emph{Separable}: a countably infinite subset is infinite, hence dense
+(Example~\ref*{book-topological-spaces:ex:closure}~(a)).
+
+\emph{Not first countable.} Suppose $U_1,U_2,\dots$ form a neighbourhood base
+at $x$; we may take them open, so each has finite complement. Then
+$X\setminus\bigcap_nU_n=\bigcup_n(X\setminus U_n)$ is countable, and since
+$X$ is uncountable there is $y\ne x$ in every $U_n$. The open set
+$X\setminus\{y\}$ contains $x$ but no $U_n$: a contradiction.
+
+It is therefore not second countable either.
+
+% ---------------------------------------------------------------------
+\solution{bases-neighbourhoods:exr:hereditary}
+If $\mathcal B$ is a countable base of $X$ and $A\subset X$, the traces
+$B\cap A$ form a countable base of $A$: an open set of $A$ is $U\cap A$ with
+$U=\bigcup B_i$, so it is $\bigcup(B_i\cap A)$. A separable metric space is
+second countable (Theorem~\ref*{book-bases-neighbourhoods:thm:metric}), so its
+subspaces are second countable, hence separable.
+
+% ---------------------------------------------------------------------
+\solution{bases-neighbourhoods:exr:particular}
+The smallest open set containing $x$ is $\{x,p\}$ (it is open, and every open
+set containing $x$ contains $p$). So $\{\{x,p\}\}$ is a neighbourhood base
+at $x$, and the space is first countable. Every base contains $\{x,p\}$ for
+each $x$, and $\{\{x,p\}:x\in X\}$ is a base; so the space is second countable
+iff $X$ is countable. It is always separable: $\{p\}$ is dense.
+
+% ---------------------------------------------------------------------
+\solution{bases-neighbourhoods:exr:disjoint}
+Let $D$ be countable and dense, and $\mathcal V$ a family of pairwise
+disjoint non-empty open sets. Each $V\in\mathcal V$ meets $D$; choosing a
+point of $D\cap V$ for each $V$ gives a map $\mathcal V\to D$, injective
+because the $V$ are disjoint. So $\mathcal V$ is countable. In an
+uncountable discrete space the one-point sets form an uncountable family of
+disjoint non-empty open sets.
+
+% ---------------------------------------------------------------------
+\solution{bases-neighbourhoods:exr:equivalent}
+Each open square is a union of discs and each disc a union of squares: if $x$
+lies in a square $Q$, a disc about $x$ of radius less than the distance from
+$x$ to the boundary of $Q$ lies in $Q$, and if $x$ lies in a disc $\ball yr$,
+a square about $x$ of side less than $\frac{r-\norm{x-y}}{\sqrt2}$ lies in it.
+By Proposition~\ref*{book-bases-neighbourhoods:prop:compare} they generate the same
+topology. For rational squares: given $x$ and $\delta>0$, choose a rational
+$r<\frac\delta2$ and rationals $a\in(x_1-r,x_1)$, $b\in(x_2-r,x_2)$. Then $x$ lies
+in $(a,a+r)\times(b,b+r)$, whose diameter $r\sqrt2$ is less than $\delta$, so
+it lies in $\ball x\delta$.

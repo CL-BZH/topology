@@ -27,7 +27,7 @@ The repository holds two kinds of documents.
 It is one book of a series written on the same conventions; the others
 cite its results instead of proving them again (see *Related* below).
 
-**Status: in progress.** Chapters 1–13 are drafted; the other chapters are
+**Status: in progress.** Chapters 1–14 are drafted; the other chapters are
 planned, with their contents listed in the PDF. The status column below says, for each chapter, whether it is
 *planned*, *drafted* (written, not yet checked) or *reviewed* (checked by
 the author).
@@ -62,7 +62,7 @@ the topic.
 | 12 | Equivalent Metrics and Norms | drafted | 13 | — | — |
 | | **Part II — General Topology** | | | | |
 | 13 | Topological Spaces | drafted | 4.3–4.4 | 2.1, 2.3, 2.5, 3.3 | 2 |
-| 14 | Bases, Neighbourhoods and Countability | planned | — | 2.2, 2.4, 3.1–3.2 | 4 (Separability), 5 (Base, Complete separability) |
+| 14 | Bases, Neighbourhoods and Countability | drafted | — | 2.2, 2.4, 3.1–3.2 | 4 (Separability), 5 (Base, Complete separability) |
 | 15 | Sequences, Nets and Filters | planned | — | 3.4 | 3 (Convergent sequences, Nets, Filters) |
 | 16 | Continuous Maps and Homeomorphisms | planned | 8.4 | 5, 6 | 3 (Continuity) |
 | 17 | Product Spaces | planned | 4.5 | 7 | 5 (Product spaces, Product theorems, Infinite products) |
