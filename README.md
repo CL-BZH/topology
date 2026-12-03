@@ -27,7 +27,7 @@ The repository holds two kinds of documents.
 It is one book of a series written on the same conventions; the others
 cite its results instead of proving them again (see *Related* below).
 
-**Status: in progress.** Chapters 1–8 are drafted; the other chapters are
+**Status: in progress.** Chapters 1–9 are drafted; the other chapters are
 planned, with their contents listed in the PDF. The status column below says, for each chapter, whether it is
 *planned*, *drafted* (written, not yet checked) or *reviewed* (checked by
 the author).
@@ -56,7 +56,7 @@ the topic.
 | 6 | Bounded and Totally Bounded Sets | drafted | 7.1–7.10 | 4.1 (Def. 4.1.3) | — |
 | 7 | Continuity | drafted | 8 | 5.1–5.3 | 1 (Def. 1.13), 3 (Def. 3.1, Lemma 3.2) |
 | 8 | Uniform Continuity and Lipschitz Maps | drafted | 9.1–9.8 | — | — |
-| 9 | Completeness | planned | 4.6–4.7, 10.1–10.9, 10.12 | — | — |
+| 9 | Completeness | drafted | 4.6–4.7, 6.11, 10.1–10.9, 10.12 | — | — |
 | 10 | Contractions and Baire's Theorem | planned | 9.9, 10.10–10.11 | — | — |
 | 11 | Compactness in Metric Spaces | planned | 12.1–12.7, 12.10–12.11 | 9.2 | 4 (Sequential compactness) |
 | 12 | Equivalent Metrics and Norms | planned | 13 | — | — |

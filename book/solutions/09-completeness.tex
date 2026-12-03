@@ -1,2 +1,93 @@
-% Solutions to the exercises of Chapter 9: Completeness
-% (none yet: the chapter is not written)
+% Solutions to the exercises of Chapter 9 (Completeness)
+\solchapter{ch:completeness}{Completeness}
+
+% ---------------------------------------------------------------------
+\solution{completeness:exr:d1}
+For $m>n$, $f_m\ge f_n$ (the ramp of $f_m$ is steeper and starts at the same
+point), and $f_m-f_n$ vanishes outside $[\frac12,\frac12+\frac1n]$, where it
+is at most $1$. So $d_1(f_m,f_n)\le\frac1n$, and $(f_n)$ is Cauchy.
+
+Suppose $d_1(f_n,f)\to0$ for some $f\in\Cont[0,1]$. Since $f_n=0$ on
+$[0,\frac12]$, $\int_0^{1/2}\abs f\le d_1(f_n,f)\to0$, so $\int_0^{1/2}\abs
+f=0$ and $f=0$ on $[0,\frac12]$ ($f$ is continuous). For $\delta>0$ and
+$n>\frac1\delta$, $f_n=1$ on $[\frac12+\delta,1]$, so in the same way $f=1$
+on $[\frac12+\delta,1]$, for every $\delta>0$. Then $f(\frac12)=0$ while
+$f(x)=1$ for all $x>\frac12$, so $f$ is not continuous at $\frac12$: a
+contradiction.
+
+% ---------------------------------------------------------------------
+\solution{completeness:exr:c0}
+Let $a^{(m)}\in c$ converge to $a$ in $\ell^\infty$, and $\eps>0$. Choose $m$
+with $d_\infty(a^{(m)},a)<\frac\eps3$, and $N$ with
+$\abs{a^{(m)}_i-a^{(m)}_j}<\frac\eps3$ for $i,j\ge N$. Then for $i,j\ge N$,
+\[
+  \abs{a_i-a_j}\le\abs{a_i-a^{(m)}_i}+\abs{a^{(m)}_i-a^{(m)}_j}
+  +\abs{a^{(m)}_j-a_j}<\eps .
+\]
+So $(a_i)$ is Cauchy in $\R$, hence convergent: $a\in c$. Thus $c$ is closed
+in $\ell^\infty$. The map $a\mapsto\lim a_i$ is $1$-Lipschitz on $c$ (the
+guide's solution of Ó Searcóid's Q\,8.11), so $c_0$, its zero set, is closed in
+$c$, hence in $\ell^\infty$. Both are linear subspaces and closed subsets of
+the Banach space $\ell^\infty$ (Theorem~\ref*{book-completeness:thm:functions}),
+so they are Banach spaces (Theorem~\ref*{book-completeness:thm:subsets}).
+
+% ---------------------------------------------------------------------
+\solution{completeness:exr:cantor-diam}
+Distinct points of $F_n$ are at distance $1$, so $\diam F_n=1$. A sequence
+in $F_n$ converging in $\ell^\infty$ is Cauchy, so its terms are eventually
+equal (distinct terms are $1$ apart); its limit is that term, which lies in
+$F_n$. So $F_n$ is closed. Clearly $F_{n+1}\subset F_n$, and
+$e^{(k)}\notin F_{k+1}$, so no point lies in every $F_n$.
+
+% ---------------------------------------------------------------------
+\solution{completeness:exr:open}
+\emph{Metric.} $g$ is defined and continuous on $U$: $\dist(x,X\setminus U)
+>0$ for $x\in U$ because $X\setminus U$ is closed, and $x\mapsto\dist(x,
+X\setminus U)$ is continuous. $(x,y)\mapsto\abs{g(x)-g(y)}$ is a pseudometric,
+and the sum of a metric and a pseudometric is a metric.
+
+\emph{Same open sets.} Since $e\ge d$, $B_e(x;r)\subset B_d(x;r)$, so
+$d$-open sets are $e$-open. Conversely, given $x\in U$ and $\eps>0$, continuity
+of $g$ at $x$ gives $\delta'$ with $\abs{g(y)-g(x)}<\frac\eps2$ for
+$d(x,y)<\delta'$; for $\delta=\min\{\delta',\frac\eps2\}$,
+$B_d(x;\delta)\subset B_e(x;\eps)$. Apply
+Proposition~\ref*{book-open-closed:prop:same-topology}.
+
+\emph{Complete.} Let $(x_n)$ be $e$-Cauchy. It is $d$-Cauchy, so
+$x_n\to z$ in $X$. Also $\abs{g(x_n)-g(x_m)}\le e(x_n,x_m)$, so
+$(g(x_n))$ is Cauchy, hence bounded. Since
+$\dist(x_n,X\setminus U)\to\dist(z,X\setminus U)$, this limit is positive
+(otherwise $g(x_n)\to\infty$); so $z\in U$, $g(x_n)\to g(z)$, and
+$e(x_n,z)\to0$.
+
+For $U=(0,1)$: $\dist(x,\R\setminus U)=\min\{x,1-x\}$, so
+$e(x,y)=\abs{x-y}+\Bigl|\frac1{\min\{x,1-x\}}-\frac1{\min\{y,1-y\}}\Bigr|$.
+
+% ---------------------------------------------------------------------
+\solution{completeness:exr:images}
+$\arctan$ is $1$-Lipschitz on $\R$ and its image $(-\frac\pi2,\frac\pi2)$ is
+not complete.
+
+If $f$ is continuous and $e(f(x),f(y))\ge c\,d(x,y)$, then $f$ is a bijection
+of $X$ onto $f(X)$ with $\frac1c$-Lipschitz inverse; by
+Proposition~\ref*{book-completeness:prop:transfer}, $f(X)$ is complete.
+
+Without continuity: on $X=[0,1]$, let $f(x)=x$ for $x<\frac12$ and
+$f(x)=x+1$ for $x\ge\frac12$. Then $\abs{f(x)-f(y)}\ge\abs{x-y}$, but
+$f(X)=[0,\frac12)\cup[\frac32,2]$ is not complete: $\frac12-\frac1n$ is
+Cauchy in it without limit there.
+
+% ---------------------------------------------------------------------
+\solution{completeness:exr:mtest}
+The terms $f_k(x)=2^{-k}\cos(3^kx)$ are continuous and bounded, with
+$\norm{f_k}_\infty\le2^{-k}$ and $\sum_k2^{-k}=1$. By the Weierstrass M-test
+(Corollary~\ref*{book-completeness:cor:mtest}) the series converges uniformly
+to a bounded continuous function on $\R$.
+
+% ---------------------------------------------------------------------
+\solution{completeness:exr:completions}
+The inclusion $X\to Y$ is an isometry with dense image, and $Y$ is complete:
+this is the definition. The closure of $\{\frac1n\}$ in $\R$ is
+$K=\{0\}\cup\{\frac1n\}$, which is closed, hence complete, and contains
+$\{\frac1n\}$ as a dense subset; so $K$ is the completion. The irrational
+numbers are dense in $\R$, so their completion is $\R$.

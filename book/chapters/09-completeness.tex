@@ -1,26 +1,521 @@
-% Chapter 9: Completeness -- not written yet
+% Chapter 9: Completeness
 \chapter{Completeness}
 \label{ch:completeness}
 \chaptersubtitle{Spaces in which every Cauchy sequence converges}
 
-\begin{chapterplan}
-\begin{itemize}
-  \item complete spaces and complete subsets; closed subsets of complete
-        spaces
-  \item products of complete spaces; completeness of $\R^n$, of $\Bnd(X)$ and
-        of bounded continuous functions
-  \item completeness of the Hausdorff metric
-  \item extending uniformly continuous maps
-  \item the completion of a metric space
-  \item Cantor's intersection theorem in complete spaces; complete spaces
-        are those closed in every superspace (Ó Searcóid's definition)
-\end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+A Cauchy sequence is a sequence that ought to converge: its terms get
+arbitrarily close to each other. A space is \emph{complete} when every such
+sequence does converge. $\R$ is complete, $\Q$ is not. Completeness is what
+makes limiting arguments produce objects: the fixed point of a contraction,
+the sum of a series, the solution of a differential equation, the minimizer
+of a strongly convex function. All are limits of Cauchy sequences, and in an
+incomplete space the limit may be missing. Completeness is not a topological
+property: $(0,1)$ and $\R$ are homeomorphic, and only one is complete. But
+every metric space has an essentially unique \emph{completion}, a complete
+space in which it sits densely, as $\Q$ sits in $\R$ and the continuous
+functions sit in the Lebesgue space $L^1$.
 
+You will learn:
+\begin{itemize}
+  \item complete spaces and complete subsets: closed subsets of complete
+        spaces, products, and why completeness means being closed in every
+        larger space;
+  \item Cantor's intersection theorem;
+  \item the completeness of spaces of bounded and of continuous functions,
+        Banach spaces, and the test by absolutely convergent series;
+  \item the completeness of the Hausdorff metric;
+  \item the extension of uniformly continuous maps from dense subsets;
+  \item the completion of a metric space.
+\end{itemize}
+\prerequisites{\cref{ch:convergence,ch:boundedness,ch:uniform-continuity}.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Complete spaces}
+\label{completeness:sec:complete}
+% =====================================================================
+
+\begin{definition}[Complete space]
+\label{completeness:def:complete}
+A metric space is \emph{complete} if every Cauchy sequence in it
+converges. A subset $S$ of a metric space is complete if the subspace $S$
+is.
+\end{definition}
+
+By \cref{convergence:prop:cauchy}, it suffices that every Cauchy sequence
+have a convergent subsequence.
+
+\begin{example}[Complete and incomplete spaces]
+\label{completeness:ex:complete}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item $\R$, $\C$ and $\R^n$ with any $d_p$ are complete
+        (\cref{convergence:thm:R-complete}).
+  \item A space with the discrete metric is complete: a Cauchy sequence is
+        eventually constant (take $\eps=1$).
+  \item $\Q$ and $(0,1]$ are not complete: decimal approximations of
+        $\sqrt2$, and the sequence $(\frac1n)$, are Cauchy without limit
+        in these spaces. The subspace $\{\frac1n:n\in\N\}$ of $\R$ is not
+        complete either, although its topology is discrete.
+  \item $\Cont[0,1]$ with the integral metric $d_1$ is not complete
+        (\cref{completeness:exr:d1}).
+\end{enumerate}
+\end{example}
+
+\begin{pitfall}[Completeness is not topological]
+The map $x\mapsto\frac x{1-\abs x}$ is a homeomorphism from $(-1,1)$, which
+is not complete, onto $\R$, which is
+(\cref{continuity:exr:homeomorphism}). On $(0,\infty)$, the Euclidean metric
+and $\abs{\frac1a-\frac1b}$ have the same open sets and different Cauchy
+sequences (\cref{convergence:ex:cauchy-metric}); neither is complete, but
+$[1,\infty)$ is complete for the first and not for the second ($(n)$ is
+Cauchy for $\abs{\frac1a-\frac1b}$). Homeomorphisms need not preserve
+completeness; \cref{completeness:prop:transfer} says which maps do.
+\end{pitfall}
+
+\begin{proposition}[Transfer of completeness]
+\label{completeness:prop:transfer}
+Let $f\colon X\to Y$ be a bijection such that $f$ is continuous and
+$f^{-1}$ is uniformly continuous. If $X$ is complete, so is $Y$. In
+particular, isometric spaces are complete together.
+\end{proposition}
+
+\begin{proof}
+If $(y_n)$ is Cauchy in $Y$, then $(f^{-1}(y_n))$ is Cauchy in $X$
+(\cref{uniform-continuity:thm:preserve}), so it converges to some $x$, and
+$y_n=f(f^{-1}(y_n))\to f(x)$.
+\end{proof}
+
+% =====================================================================
+\section{Complete subsets}
+\label{completeness:sec:subsets}
+% =====================================================================
+
+\begin{theorem}[Complete subsets]
+\label{completeness:thm:subsets}
+Let $S$ be a subset of a metric space $X$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $S$ is complete, then $S$ is closed in $X$.
+  \item If $X$ is complete and $S$ is closed, then $S$ is complete.
+\end{enumerate}
+So the complete subsets of a complete space are its closed subsets.
+\end{theorem}
+
+\begin{proof}
+(i) Let $x\in\cl S$ and $s_n\in S$ with $s_n\to x$. Then $(s_n)$ is Cauchy
+(in $X$, hence in $S$), so it converges to some $s\in S$; by uniqueness of
+limits in $X$, $x=s\in S$.
+(ii) A Cauchy sequence in $S$ is Cauchy in $X$, so it converges in $X$; its
+limit is in $S$ because $S$ is closed.
+\end{proof}
+
+For instance, closed intervals, the Cantor set, closed subsets of $\R^n$ and
+the unit sphere of $\R^n$ are complete.
+
+Statement (i) says that a complete space is closed in \emph{every} metric
+space that contains it. The converse holds: a space that is closed in every
+larger space is complete (\cref{completeness:thm:universal}). Ó Searcóid takes
+this as his definition of completeness.
+
+\begin{proposition}[Unions, intersections and products]
+\label{completeness:prop:operations}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item Finite unions and arbitrary intersections of complete subsets of a
+        metric space are complete.
+  \item A product $X_1\times\dots\times X_k$ of non-empty spaces, with any
+        metric $\mu_p$, is complete if and only if each $X_i$ is.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) A Cauchy sequence in $A_1\cup\dots\cup A_m$ has infinitely many terms
+in some $A_i$, hence a subsequence that is Cauchy in $A_i$ and converges
+there; so the sequence converges (\cref{convergence:prop:cauchy}). A Cauchy
+sequence in $\bigcap_iA_i$ converges in each $A_i$, and by uniqueness of
+limits in the ambient space, to the same point, which lies in every $A_i$.
+
+(ii) If each $X_i$ is complete and $(x^{(n)})$ is Cauchy in the product,
+each coordinate sequence is Cauchy (\cref{convergence:prop:cauchy-sub-prod}),
+hence convergent, so $(x^{(n)})$ converges
+(\cref{convergence:thm:product}). Conversely, fix $a_j\in X_j$ for $j\ne
+i$; the map sending $t\in X_i$ to the point with $i$-th coordinate $t$ and
+other coordinates $a_j$ is an isometry onto a closed subset of the product
+(closed because it is a product of closed sets), so $X_i$ is complete by
+\cref{completeness:thm:subsets} and \cref{completeness:prop:transfer}.
+\end{proof}
+
+Infinite unions need not be complete: $\{\frac1n:n\in\N\}$ is a countable
+union of one-point sets.
+
+% =====================================================================
+\section{Cantor's intersection theorem}
+\label{completeness:sec:cantor}
+% =====================================================================
+
+\begin{theorem}[Cantor's intersection theorem]
+\label{completeness:thm:cantor}
+A metric space $X$ is complete if and only if every decreasing sequence
+$F_1\supset F_2\supset\cdots$ of non-empty closed sets with
+$\diam F_n\to0$ has non-empty intersection. The intersection is then a
+single point.
+\end{theorem}
+
+\begin{proof}
+Suppose $X$ is complete. Choose $x_n\in F_n$. For $m,n\ge N$, both $x_m$
+and $x_n$ lie in $F_N$, so $d(x_m,x_n)\le\diam F_N\to0$: the sequence is
+Cauchy, and converges to some $x$. For each $N$, the tail $(x_n)_{n\ge N}$
+lies in the closed set $F_N$, so $x\in F_N$. The intersection has at most
+one point because its diameter is at most $\diam F_n$ for every $n$.
+
+Conversely, let $(x_n)$ be Cauchy and $F_N=\cl{T_N}$, the closure of the
+$N$-th tail. These sets are non-empty, closed and decreasing, and
+$\diam F_N=\diam T_N\to0$
+(\cref{closure-interior:prop:dist-closure}). A point $x$ of their
+intersection satisfies $d(x_n,x)\le\diam F_N$ for $n\ge N$, so $x_n\to x$.
+\end{proof}
+
+\begin{example}[The hypotheses matter]
+\label{completeness:ex:cantor}
+In $\R$, the closed sets $[n,\infty)$ decrease and have empty intersection;
+their diameters are infinite. In $\ell^\infty$, the sets
+$F_n=\{e^{(k)}:k\ge n\}$ are closed, bounded, decreasing, of diameter $1$,
+with empty intersection (\cref{completeness:exr:cantor-diam}). In
+$\R$ alone, boundedness suffices (\cref{open-closed:thm:cantor-intersection});
+that is a compactness phenomenon (\cref{ch:metric-compactness}).
+\end{example}
+
+% =====================================================================
+\section{Complete spaces of functions}
+\label{completeness:sec:functions}
+% =====================================================================
+
+\begin{theorem}[Bounded and continuous functions]
+\label{completeness:thm:functions}
+Let $S$ be a non-empty set and $Y$ a metric space.
+\begin{enumerate}[label=(\roman*)]
+  \item $\Bnd(S,Y)$ with the supremum metric is complete if and only if $Y$
+        is complete.
+  \item If $X$ is a metric space and $Y$ is complete, $\Cont_b(X,Y)$ is
+        complete.
+\end{enumerate}
+In particular $\ell^\infty$, $\Bnd(S)$ and $\Cont_b(X)$ are complete.
+\end{theorem}
+
+\begin{proof}
+(i) Let $Y$ be complete and $(f_n)$ Cauchy in $\Bnd(S,Y)$. For each $x$,
+$e(f_m(x),f_n(x))\le d_\infty(f_m,f_n)$, so $(f_n(x))$ is Cauchy in $Y$ and
+converges to a limit we call $f(x)$. Given $\eps>0$, choose $N$ with
+$d_\infty(f_m,f_n)<\eps$ for $m,n\ge N$. For each $x$ and $n\ge N$,
+$e(f_n(x),f_m(x))<\eps$ for all $m\ge N$; letting $m\to\infty$,
+$e(f_n(x),f(x))\le\eps$ (\cref{convergence:prop:metric-continuous}). So
+$f_n\to f$ uniformly; $f$ is bounded (\cref{boundedness:prop:uniform}) and
+$d_\infty(f_n,f)\le\eps$ for $n\ge N$.
+
+Conversely, the constant maps form an isometric copy of $Y$ in $\Bnd(S,Y)$
+($d_\infty$ between the constants $a$ and $b$ is $e(a,b)$). It is closed: a
+uniform limit of constant maps is constant. So if $\Bnd(S,Y)$ is complete, so
+is this copy, and so is $Y$.
+
+(ii) $\Cont_b(X,Y)$ is closed in $\Bnd(X,Y)$
+(\cref{continuity:cor:cb-closed}).
+\end{proof}
+
+\begin{definition}[Banach space]
+\label{completeness:def:banach}
+A \emph{Banach space} is a normed space that is complete for the metric
+$\norm{x-y}$.
+\end{definition}
+
+$\K^n$ with any $p$-norm, $\ell^\infty$, $\Cont_b(X)$ and $\Cont[a,b]$ with
+the supremum norm are Banach spaces; $\Cont[0,1]$ with $\norm f_1$ is a normed
+space that is not. A series $\sum_kx_k$ in a normed space \emph{converges}
+if its partial sums do, and \emph{converges absolutely} if
+$\sum_k\norm{x_k}<\infty$.
+
+\begin{theorem}[Absolutely convergent series]
+\label{completeness:thm:series}
+A normed space is complete if and only if every absolutely convergent series
+in it converges.
+\end{theorem}
+
+\begin{proof}
+If $V$ is complete and $\sum\norm{x_k}<\infty$, the partial sums
+$s_n=x_1+\dots+x_n$ have $\norm{s_{n+1}-s_n}=\norm{x_{n+1}}$ summable, so
+they form a Cauchy sequence (\cref{convergence:exr:summable}) and converge.
+
+Conversely, let $(y_n)$ be Cauchy. Choose $n_1<n_2<\cdots$ with
+$\norm{y_m-y_n}<2^{-k}$ for $m,n\ge n_k$. The series
+$y_{n_1}+\sum_k(y_{n_{k+1}}-y_{n_k})$ converges absolutely, so by hypothesis
+it converges; its partial sums are $y_{n_k}$. So $(y_n)$ has a convergent
+subsequence, and converges (\cref{convergence:prop:cauchy}).
+\end{proof}
+
+\begin{corollary}[Weierstrass M-test]
+\label{completeness:cor:mtest}
+Let $f_k\in\Cont_b(X)$ with $\norm{f_k}_\infty\le M_k$ and
+$\sum_kM_k<\infty$. Then $\sum_kf_k$ converges uniformly to a bounded
+continuous function.
+\end{corollary}
+
+For example, $\sum_k\frac{\sin(kx)}{k^2}$ is a continuous function on $\R$.
+
+\begin{mlthread}[Why completeness matters for learning]
+Many learning problems minimize a functional over a space of functions:
+kernel methods over a reproducing kernel Hilbert space, regression over
+$L^2$. A minimizing sequence of a strongly convex functional is Cauchy, so
+a minimizer exists \emph{if the space is complete}. This is why these
+spaces are defined as completions: a reproducing kernel Hilbert space is the
+completion of the span of the kernel functions $k(x,\cdot)$, and $L^2$ is the
+completion of the continuous functions for the norm
+$(\int\abs f^2)^{1/2}$. Over $\Cont[0,1]$ with that norm, the best
+approximation of a discontinuous target may simply not exist.
+\end{mlthread}
+
+% =====================================================================
+\section{The Hausdorff metric}
+\label{completeness:sec:hausdorff}
+% =====================================================================
+
+\begin{theorem}[Completeness of the Hausdorff metric]
+\label{completeness:thm:hausdorff}
+$X$ is complete if and only if the space $\mathcal F(X)$ of non-empty closed
+bounded subsets, with the Hausdorff metric, is complete.
+\end{theorem}
+
+\begin{proof}
+Suppose $X$ is complete and $(A_n)$ is Cauchy in $\mathcal F(X)$. Let
+\[
+  A=\bigcap_{n\ge1}\cl{\textstyle\bigcup_{k\ge n}A_k},
+\]
+a closed set. Let $\eps>0$ and choose $N_0<N_1<N_2<\cdots$ such that
+$h(A_m,A_k)<\eps2^{-j}$ for $m,k\ge N_j$.
+
+\emph{Points of $A_n$ are close to $A$.} Let $n\ge N_0$ and $a\in A_n$. Let
+$m_j=\max\{N_j,n\}$, so $m_0=n$. Put $x_0=a$ and, recursively, choose
+$x_{j+1}\in A_{m_{j+1}}$ with $d(x_j,x_{j+1})<\eps2^{-j}$, possible because
+$h(A_{m_j},A_{m_{j+1}})<\eps2^{-j}$. The sequence $(x_j)$ has summable steps,
+so it is Cauchy and converges to some $x$ with $d(a,x)<2\eps$. Since
+$m_j\to\infty$, for each $p$ the points $x_j$ lie in
+$\bigcup_{k\ge p}A_k$ for large $j$, so $x$ lies in its closure: $x\in A$.
+Hence $A\ne\varnothing$ and $\dist(a,A)<2\eps$.
+
+\emph{Points of $A$ are close to $A_n$.} Let $n\ge N_0$ and $x\in A$. Then
+$x$ is in the closure of $\bigcup_{k\ge n}A_k$, so some $y\in A_k$, $k\ge
+n$, has $d(x,y)<\eps$, and $\dist(y,A_n)\le h(A_k,A_n)<\eps$. So
+$\dist(x,A_n)<2\eps$.
+
+The second step shows that $A$ lies in the $2\eps$-neighbourhood of the
+bounded set $A_{N_0}$, so $A$ is bounded; thus $A\in\mathcal F(X)$, and both
+steps give $h(A_n,A)\le2\eps$ for $n\ge N_0$. So $A_n\to A$.
+
+Conversely, $x\mapsto\{x\}$ is an isometry of $X$ into $\mathcal F(X)$
+(\cref{boundedness:thm:hausdorff}) whose image is closed: if
+$h(F,\{x_n\})\to0$, then $\diam F\le2h(F,\{x_n\})\to0$, so $F$ is a single
+point. A closed subset of a complete space is complete, so $X$ is complete.
+\end{proof}
+
+This theorem is used in \cref{ch:fixed-points-baire} to construct fractals,
+such as the Cantor set, as fixed points of contractions of
+$\mathcal F(\R^n)$.
+
+% =====================================================================
+\section{Extending uniformly continuous maps}
+\label{completeness:sec:extension}
+% =====================================================================
+
+\begin{theorem}[Extension from a dense subset]
+\label{completeness:thm:extension}
+Let $S$ be dense in $X$, $Y$ complete, and $f\colon S\to Y$ uniformly
+continuous. Then $f$ has a unique continuous extension $F\colon X\to Y$, and
+$F$ is uniformly continuous. If $f$ is an isometry, so is $F$.
+\end{theorem}
+
+\begin{proof}
+\emph{Definition.} For $x\in X$, choose $s_n\in S$ with $s_n\to x$. Then
+$(s_n)$ is Cauchy, so $(f(s_n))$ is Cauchy
+(\cref{uniform-continuity:thm:preserve}) and converges in $Y$. The limit does
+not depend on the sequence: if also $t_n\to x$, the interleaved sequence
+$s_1,t_1,s_2,t_2,\dots$ converges to $x$, so its image converges, and the two
+subsequences $(f(s_n))$ and $(f(t_n))$ have the same limit. Let $F(x)$ be this
+limit. For $x\in S$, the constant sequence gives $F(x)=f(x)$.
+
+\emph{Uniform continuity.} Given $\eps>0$, choose $\delta$ for $f$ and
+$\eps$. Let $x,y\in X$ with $d(x,y)<\delta$, and $s_n\to x$, $t_n\to y$ in
+$S$. For large $n$, $d(s_n,t_n)<\delta$
+(\cref{convergence:prop:metric-continuous}), so $e(f(s_n),f(t_n))<\eps$,
+and in the limit $e(F(x),F(y))\le\eps$.
+
+\emph{Uniqueness.} Two continuous maps that agree on a dense set are equal
+(\cref{continuity:exr:graph}). If $f$ is an isometry,
+$e(F(x),F(y))=\lim e(f(s_n),f(t_n))=\lim d(s_n,t_n)=d(x,y)$.
+\end{proof}
+
+\begin{example}
+\label{completeness:ex:extension}
+Uniform continuity cannot be weakened to continuity: $\sin\frac1x$ on the
+dense subset $(0,1]$ of $[0,1]$ is continuous and has no continuous
+extension, since $\sin\frac1x$ has no limit at $0$. Completeness of $Y$ is
+needed: the identity of $\Q$, viewed as a map into $\Q$, has no continuous
+extension $\R\to\Q$.
+\end{example}
+
+% =====================================================================
+\section{The completion of a metric space}
+\label{completeness:sec:completion}
+% =====================================================================
+
+\begin{definition}[Completion]
+\label{completeness:def:completion}
+A \emph{completion} of a metric space $X$ is a complete metric space
+$\hat X$ together with an isometry $\iota\colon X\to\hat X$ whose image is
+dense.
+\end{definition}
+
+\begin{theorem}[Existence and uniqueness of completions]
+\label{completeness:thm:completion}
+Every metric space has a completion. If $(\hat X,\iota)$ and
+$(\tilde X,\jmath)$ are completions of $X$, there is a unique isometry
+$\Phi$ of $\hat X$ onto $\tilde X$ with $\Phi\circ\iota=\jmath$.
+\end{theorem}
+
+\begin{proof}
+\emph{Existence.} We may assume $X\ne\varnothing$; fix $x_0\in X$. For
+$x\in X$, let $\phi_x(y)=d(x,y)-d(x_0,y)$. By the triangle inequality,
+$\abs{\phi_x(y)}\le d(x,x_0)$, so $\phi_x$ is bounded; it is continuous. And
+\[
+  \abs{\phi_x(y)-\phi_{x'}(y)}=\abs{d(x,y)-d(x',y)}\le d(x,x'),
+\]
+with equality at $y=x'$. So $d_\infty(\phi_x,\phi_{x'})=d(x,x')$: the map
+$\iota(x)=\phi_x$ is an isometry of $X$ into the complete space $\Cont_b(X)$
+(\cref{completeness:thm:functions}). Let $\hat X$ be the closure of
+$\iota(X)$; it is complete (\cref{completeness:thm:subsets}) and $\iota(X)$
+is dense in it.
+
+\emph{Uniqueness.} The map $\jmath\circ\iota^{-1}$ is an isometry from the
+dense subset $\iota(X)$ of $\hat X$ into the complete space $\tilde X$. By
+\cref{completeness:thm:extension} it extends uniquely to an isometry
+$\Phi\colon\hat X\to\tilde X$. Its image is complete, hence closed in
+$\tilde X$, and contains the dense set $\jmath(X)$; so $\Phi$ is onto.
+\end{proof}
+
+\begin{example}
+\label{completeness:ex:completion}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item The completion of a dense subset of a complete space is that space,
+        with the inclusion: $(0,1)$ has completion $[0,1]$, $\Q^n$ has
+        completion $\R^n$.
+  \item The completion of $\Cont[0,1]$ with $d_1$ is the Lebesgue space
+        $L^1[0,1]$; this is how the companion book on measure theory meets
+        it.
+  \item The construction above uses $\R$, so it cannot be used to construct
+        $\R$ from $\Q$. That construction replaces $\Cont_b(X)$ by
+        equivalence classes of Cauchy sequences of rationals; the
+        ideas are the same.
+\end{enumerate}
+\end{example}
+
+\begin{theorem}[Completeness as universal closedness]
+\label{completeness:thm:universal}
+A metric space is complete if and only if it is closed in every metric
+space that contains it as a subspace.
+\end{theorem}
+
+\begin{proof}
+A complete subspace is closed (\cref{completeness:thm:subsets}). Conversely,
+suppose $X$ is not complete, and let $(x_n)$ be a Cauchy sequence that does
+not converge in $X$. In a completion $\hat X$ (replace $\iota(X)$ by $X$
+itself, renaming points), $(x_n)$ converges to a point outside $X$, so $X$ is
+not closed in $\hat X$.
+\end{proof}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-\'O Searc\'oid & 4.6--4.7, 10.1--10.9, 10.12 \\
-L\'opez & --- \\
-McCluskey \& McMaster & ---
-\end{tabular}
+\textbf{Ó Searcóid.} He defines completeness as being closed in every
+superspace (his Definition~4.6.3) and proves the equivalence with the Cauchy
+criterion in Theorem~6.11.3, after showing (6.11.1) that a non-convergent
+Cauchy sequence can be made to converge by adding one point. His
+Theorem~10.2.1 lists further criteria, among them nests of closed sets
+(Cantor's theorem, his 4.7.1--4.7.2) and ``virtual points'', the pointlike
+functions with infimum $0$ not attained. Then: complete subsets (10.3.2),
+unions and intersections (10.4.1), products (10.5.1), continuity
+(10.6.1), the Hausdorff metric (10.7.2, with a different proof), function
+spaces (10.8.1), extensions (10.9.1, and Tietze's theorem 10.9.4, which the
+book proves in \cref{ch:separation}), and the completion (10.12.2), built
+from point functions and virtual points; the book uses the closely related
+embedding $x\mapsto d(x,\cdot)-d(x_0,\cdot)$.
+
+\textbf{López} and \textbf{McCluskey \& McMaster} do not treat completeness.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item Complete: every Cauchy sequence converges. $\R^n$, discrete spaces
+        and closed subsets of complete spaces are complete; $\Q$, $(0,1)$ and
+        $(\Cont[0,1],d_1)$ are not. Completeness is not preserved by
+        homeomorphisms.
+  \item A complete subspace is closed in every superspace, and conversely.
+  \item Cantor: $X$ is complete iff nested non-empty closed sets with
+        diameters tending to $0$ meet in a point.
+  \item $\Bnd(S,Y)$ and $\Cont_b(X,Y)$ are complete when $Y$ is. A normed
+        space is a Banach space iff absolutely convergent series converge.
+  \item $\mathcal F(X)$ with the Hausdorff metric is complete iff $X$ is.
+  \item Uniformly continuous maps into complete spaces extend uniquely
+        from dense subsets; every space has a completion, unique up to
+        isometry.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[The integral metric is incomplete]
+\label{completeness:exr:d1}
+Let $f_n\in\Cont[0,1]$ be $0$ on $[0,\frac12]$, $1$ on
+$[\frac12+\frac1n,1]$, and linear in between. Show that $(f_n)$ is Cauchy for
+$d_1(f,g)=\int_0^1\abs{f-g}$ but does not converge in $\Cont[0,1]$.
+\end{exercise}
+
+\begin{exercise}[Sequence spaces]
+\label{completeness:exr:c0}
+Show that $c$ and $c_0$ are closed in $\ell^\infty$, hence Banach spaces.
+\end{exercise}
+
+\begin{exercise}[Nested sets of constant diameter]
+\label{completeness:exr:cantor-diam}
+Show that the sets $F_n=\{e^{(k)}:k\ge n\}$ of $\ell^\infty$ are closed, of
+diameter $1$, decreasing, and have empty intersection.
+\end{exercise}
+
+\begin{exercise}[Complete metrics on open sets]
+\label{completeness:exr:open}
+Let $X$ be complete, $U\subsetneq X$ open and non-empty, and
+$g(x)=\frac1{\dist(x,X\setminus U)}$ for $x\in U$. Show that
+$e(x,y)=d(x,y)+\abs{g(x)-g(y)}$ is a metric on $U$ with the same open sets
+as $d$, and that $(U,e)$ is complete. For $U=(0,1)\subset\R$, write $e$
+explicitly.
+\end{exercise}
+
+\begin{exercise}[Images of complete spaces]
+\label{completeness:exr:images}
+Find a Lipschitz map $f\colon\R\to\R$ whose image is not complete. Show that
+the image of a complete space under a \emph{continuous} map $f$ with
+$e(f(x),f(y))\ge c\,d(x,y)$ for some $c>0$ is complete, and that continuity
+cannot be dropped.
+\end{exercise}
+
+\begin{exercise}[A uniformly convergent series]
+\label{completeness:exr:mtest}
+Show that $f(x)=\sum_{k\ge1}2^{-k}\cos(3^kx)$ defines a continuous function
+on $\R$. (It is a version of Weierstrass's continuous nowhere differentiable
+function.)
+\end{exercise}
+
+\begin{exercise}[Completions]
+\label{completeness:exr:completions}
+Let $X$ be a dense subset of a complete space $Y$. Show that $Y$, with the
+inclusion, is a completion of $X$. What is the completion of
+$\{\frac1n:n\in\N\}$, and of the irrational numbers?
+\end{exercise}
