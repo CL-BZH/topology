@@ -1,0 +1,223 @@
+% Reading guide to Lopez, Chapter 7: Product Topology
+\chapter{Product Topology}
+\label{lo7}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+López & Topic & The book \\
+\midrule
+7.1 & product of two spaces; $\R^n\times\R^m$; metric products &
+  Definition~\bookref{products:def:product},
+  Proposition~\bookref{products:prop:metric} \\
+7.2 & continuity into and out of products &
+  Theorem~\bookref{products:thm:universal} \\
+7.3 & infinite products; box topology &
+  Proposition~\bookref{products:prop:base},
+  Example~\bookref{products:ex:box} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What López does differently}
+% =====================================================================
+
+\paragraph{Two factors first.} López develops products of two spaces in
+detail (Sections~7.1--7.2) before stating the general definition
+(Section~7.3). The book defines arbitrary products at once and states the
+universal property, from which the results for two factors follow.
+
+\paragraph{Topological groups.} His worked exercises end with topological
+groups (Exercises~7.26--7.28); the book meets them as a source of quotient
+spaces (Example~\bookref{quotients:ex:groups}).
+
+\paragraph{What the book adds.} Countable products of metric spaces are
+metrizable, $\R^{[0,1]}$ is not first countable, and the Sorgenfrey plane
+(\bookch{ch:products}).
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Products of closed maps]
+Products of open maps are open, but products of closed maps need not be
+closed (Exercise~7.5.5): the projection $\R\times\R\to\R$ is
+$\mathrm{id}\times c$ with $c$ constant, and it maps the closed hyperbola
+$xy=1$ onto $\R\setminus\{0\}$.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{lexercise}{7.5.1}{Products of excluded point topologies}
+Compare the product of the excluded point topologies for $p\in X$ and $q\in
+Y$ with the excluded point topology of $X\times Y$ for $(p,q)$.
+\end{lexercise}
+\solutionhead
+A basic product set $O_1\times O_2$ is $X\times Y$ or misses $(p,q)$ (if
+$O_1\ne X$ then $p\notin O_1$, and likewise for $O_2$). So every product-open
+set is $X\times Y$ or misses $(p,q)$: the product topology is contained in
+the excluded point topology for $(p,q)$. It is strictly smaller when $X$ has a
+point $x\ne p$ and $Y$ a point $y\ne q$: $\{(p,y)\}$ misses $(p,q)$, but a
+product-open set containing $(p,y)$ contains some $O_1\times O_2$ with $p\in
+O_1$, so $O_1=X$ and the set contains $(x,y)$. If $X=\{p\}$ or $Y=\{q\}$,
+the two topologies coincide.
+
+\begin{lexercise}{7.5.2}{Sections}
+For $A\subset X_1\times X_2$ open (closed), show that every section
+$A_{x_1}=\{x_2:(x_1,x_2)\in A\}$ is open (closed). Find subsets of $\R^2$
+whose sections are all open (closed) but which are not open (closed).
+\end{lexercise}
+\solutionhead
+$A_{x_1}=i^{-1}(A)$ for the continuous map $i(x_2)=(x_1,x_2)$. Let
+$A=\{(x,y):y\ne0\}\cup\{(0,0)\}$. Its vertical sections are $\R\setminus\{0\}$
+or $\R$, all open, but $A$ is not a neighbourhood of $(0,0)$. Its complement
+$\{(x,0):x\ne0\}$ has sections $\{0\}$ or $\varnothing$, all closed, but is not
+closed.
+
+\begin{lexercise}{7.5.3}{Productive properties}
+Are $T_0$, $T_1$, $T_2$, first and second countability productive?
+\end{lexercise}
+\solutionhead
+For two (or finitely many) factors, all are. If $(x_1,x_2)\ne(y_1,y_2)$, say
+$x_1\ne y_1$: an open set $U$ of $X_1$ that contains one of them and not the
+other gives $U\times X_2$ ($T_0$); singletons $\{x_1\}\times\{x_2\}$ are
+products of closed sets ($T_1$); disjoint $U\ni x_1$, $V\ni y_1$ give the
+disjoint $U\times X_2$, $V\times X_2$ ($T_2$). Products of countable
+neighbourhood bases, and of countable bases, are countable and are bases of
+the product. For arbitrary products, $T_0$, $T_1$ and $T_2$ remain
+productive by the same arguments, but the countability axioms survive only
+countable products: $\R^{[0,1]}$ is not first countable
+(\bookch{ch:products}).
+
+\begin{lexercise}{7.5.4}{Maps indexed by a finite discrete set}
+For $X=\{x_1,\dots,x_n\}$ discrete and continuous $f_i\colon Y\to Y$, show that
+$\phi(x_i,y)=f_i(y)$ is continuous.
+\end{lexercise}
+\solutionhead
+The sets $\{x_i\}\times Y$ are open and cover $X\times Y$, and on each of them
+$\phi=f_i\circ\pi_Y$ is continuous; apply the pasting lemma.
+
+\begin{lexercise}{7.5.5}{Products of open and of closed maps}
+If $f_1$, $f_2$ are open, show that $f_1\times f_2$ is open. Is the converse
+true? Same questions with ``closed''.
+\end{lexercise}
+\solutionhead
+$(f_1\times f_2)(O_1\times O_2)=f_1(O_1)\times f_2(O_2)$, and images commute
+with unions, so open maps give an open product. Conversely (with non-empty
+spaces) $f_1(O_1)=\pi_1\bigl((f_1\times f_2)(O_1\times X_2)\bigr)$, and
+projections are open. For closed maps the first statement fails: the
+identity of $\R$ and the constant map $\R\to\{0\}$ are closed, but their
+product is essentially the projection $\R^2\to\R$, which maps the closed
+hyperbola $xy=1$ onto the non-closed set $\R\setminus\{0\}$. The converse
+holds: $f_1(F)\times f_2(X_2)=(f_1\times f_2)(F\times X_2)$ is closed, and a
+section of a closed set is closed (7.5.2), so $f_1(F)$ is closed.
+
+\begin{lexercise}{7.5.6}{Included point topologies}
+For the included point topology on $X$ (point $p$), are the projections of
+$X\times X$ closed? Is $f(x,y)=x$ for $x,y\ne p$, $f(x,y)=p$ otherwise,
+continuous?
+\end{lexercise}
+\solutionhead
+Every basic set containing $(x,y)$ contains $\{x,p\}\times\{y,p\}$. So $U$
+is open iff $(x,y)\in U$ implies $(x,p),(p,y),(p,p)\in U$, and a set $C$ is
+closed iff it is the whole space or $(p,p)\notin C$ and $C$ contains $\{x\}
+\times X$ whenever it contains $(x,p)$, and $X\times\{y\}$ whenever it
+contains $(p,y)$. \emph{Projections.} If a closed $C$ contains a point
+$(p,y)$, it contains $X\times\{y\}$ and $\pi_1(C)=X$; otherwise
+$p\notin\pi_1(C)$ and $\pi_1(C)$ is closed. So $\pi_1$ (and $\pi_2$) are
+closed. \emph{The map $f$.} Let $O\ni p$ be open. If $(x,y)\in f^{-1}(O)$,
+then $(x,p)$, $(p,y)$, $(p,p)$ have a coordinate $p$ and are mapped to $p\in
+O$; so $f^{-1}(O)$ is open, and $f$ is continuous.
+
+\begin{lexercise}{7.5.7}{Closure of a product}
+Is $\cl{\prod_iA_i}=\prod_i\cl{A_i}$ for the product and for the box
+topology?
+\end{lexercise}
+\solutionhead
+Yes for both. $\prod\cl{A_i}=\bigcap_i\pi_i^{-1}(\cl{A_i})$ is closed in the
+product topology, hence in the finer box topology, and contains $\prod A_i$.
+Conversely, if $x\in\prod\cl{A_i}$ and $\prod U_i$ is a basic box
+neighbourhood of $x$ (this covers the product topology too), each $U_i$ meets
+$A_i$, and choosing a point in each $U_i\cap A_i$ gives a point of
+$\prod U_i\cap\prod A_i$.
+
+\begin{lexercise}{7.5.8}{Punctured space}
+Show that $\R^n\setminus\{0\}\cong S^{n-1}\times(0,\infty)$.
+\end{lexercise}
+\solutionhead
+$x\mapsto(\frac x{\norm x},\norm x)$, with continuous inverse $(u,t)\mapsto
+tu$.
+
+\begin{lexercise}{7.5.9}{Below and above a graph}
+For continuous $f\colon\R^n\to\R$, show that $\{y<f(x)\}$ and $\{y>f(x)\}$ are
+homeomorphic to $\R^n\times(0,\infty)$.
+\end{lexercise}
+\solutionhead
+$(x,y)\mapsto(x,f(x)-y)$ and $(x,y)\mapsto(x,y-f(x))$, with inverses
+$(x,t)\mapsto(x,f(x)-t)$ and $(x,t)\mapsto(x,f(x)+t)$.
+
+\begin{lexercise}{7.5.10}{An initial topology}
+Show that the initial topology on $\R$ for $f_1(x)=x+1$ and $f_2(x)=-x$
+into $(\R,\tau_S)$ is discrete.
+\end{lexercise}
+\solutionhead
+$f_1^{-1}([x+1,x+1+\eps))=[x,x+\eps)$ and $f_2^{-1}([-x,-x+\eps))=(x-\eps,x]$
+are open, and their intersection is $\{x\}$.
+
+\begin{lexercise}{7.5.11}{Sum of closed sets of $\R$}
+Show that $\N$ and $F_2=\{-n+\frac1n:n\ge2\}$ are closed but $\N+F_2$ is not.
+\end{lexercise}
+\solutionhead
+Both sets have points at mutual distance at least $\frac12$, so no sequence
+of distinct points converges and they are closed. $n+(-n+\frac1n)=\frac1n\in
+\N+F_2$ tends to $0$, and $0\notin\N+F_2$: $m-n+\frac1n=0$ would make
+$\frac1n$ an integer with $n\ge2$.
+
+\begin{lexercise}{7.5.12}{Sum of closed sets of the plane}
+Show that the graph $F_1$ of $\exp$ and $F_2=\R\times\{0\}$ are closed in
+$\R^2$, but $F_1+F_2$ is not.
+\end{lexercise}
+\solutionhead
+$F_1$ is the zero set of $(x,y)\mapsto y-e^x$, $F_2$ that of $(x,y)\mapsto y$.
+$F_1+F_2=\{(x+t,e^x)\}$ is the open upper half-plane: $(x,0)$ is the limit
+of $(x,e^{-n})\in F_1+F_2$ but is not in it.
+
+\begin{lexercise}{7.5.13}{Unions of Hausdorff subspaces}
+Using that $Y$ is Hausdorff iff its diagonal is closed (Exercise~7.25), show
+that the union of two closed Hausdorff subspaces is Hausdorff, and that
+``closed'' cannot be replaced by ``open''.
+\end{lexercise}
+\solutionhead
+Let $X=A\cup B$. The diagonal of $X$ is $\Delta_A\cup\Delta_B$. $\Delta_A$ is
+closed in $A\times A$, which is closed in $X\times X$; so $\Delta_A$ is
+closed in $X\times X$, and so is $\Delta_B$. Their union is closed, and $X$ is
+Hausdorff. The line with two origins is the union of two open subspaces
+homeomorphic to $\R$, and is not Hausdorff
+(Exercise~\bookref{quotients:exr:two-origins}).
+
+\begin{lexercise}{7.5.14}{Box products of Hausdorff spaces}
+Are arbitrary box products of Hausdorff spaces Hausdorff?
+\end{lexercise}
+\solutionhead
+Yes: the product topology is Hausdorff, and the box topology is finer.
+
+\begin{lexercise}{7.5.15}{Neighbourhoods of the identity}
+In a topological group, for every neighbourhood $U$ of $e$ find
+neighbourhoods $V$ of $e$ with (1) $VV\subset U$; (2) $V^{-1}\subset U$; (3)
+$VV^{-1}\subset U$; (4) $aVa^{-1}\subset U$ for a given $a$; (5)
+$V=V^{-1}\subset U$.
+\end{lexercise}
+\solutionhead
+(1) Multiplication $m$ is continuous at $(e,e)$ and $m(e,e)=e$, so
+$m^{-1}(U)$ contains some $W_1\times W_2$ with $W_i$ neighbourhoods of $e$;
+take $V=W_1\cap W_2$. (3) is the same with $(x,y)\mapsto xy^{-1}$. (2)
+Inversion is a homeomorphism fixing $e$, so $V=U^{-1}$ is a neighbourhood of
+$e$ and $V^{-1}=U$. (4) Conjugation $x\mapsto axa^{-1}$ is continuous and
+fixes $e$; take the preimage of $U$. (5) $V=U\cap U^{-1}$.
