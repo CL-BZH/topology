@@ -1,2 +1,66 @@
-% Solutions to the exercises of Chapter 17: Product Spaces
-% (none yet: the chapter is not written)
+% Solutions to the exercises of Chapter 17 (Product Spaces)
+\solchapter{ch:products}{Product Spaces}
+
+% ---------------------------------------------------------------------
+\solution{products:exr:interior}
+\emph{Finite products.} $\prod_i\interior{A_i}$ is open and contained in
+$\prod_iA_i$, so it lies in the interior. Conversely, if $x$ is interior, a
+basic set $U_1\times\dots\times U_n$ with $x\in U_1\times\dots\times
+U_n\subset\prod A_i$ exists; since all $X_i$ are non-empty (if some $A_i$ is
+empty there is nothing to prove), $U_i\subset A_i$, so $x_i\in\interior{A_i}$.
+
+\emph{Infinite products.} If $\prod_iA_i$ has an interior point, it contains
+a basic set $\prod_iU_i$ with $U_i=X_i$ for all $i$ outside a finite set $F$;
+projecting, $A_i\supset U_i=X_i$ for $i\notin F$.
+
+% ---------------------------------------------------------------------
+\solution{products:exr:diagonal}
+For $x\ne y$, a basic neighbourhood $U\times V$ of $(x,y)$ misses the diagonal
+iff $U\cap V=\varnothing$. So the complement of the diagonal is open iff any
+two distinct points have disjoint neighbourhoods. If $f\colon X\to Y$ is
+continuous and $Y$ Hausdorff, the graph is the preimage of the diagonal of
+$Y\times Y$ under the continuous map $(x,y)\mapsto(f(x),y)$, hence closed.
+
+% ---------------------------------------------------------------------
+\solution{products:exr:complete}
+Let $(x^{(k)})$ be $d$-Cauchy. For each $n$ and $0<\eps<1$, if
+$d(x^{(k)},x^{(m)})<2^{-n}\eps$ then $\min\{\abs{x^{(k)}_n-x^{(m)}_n},1\}<\eps$,
+so $\abs{x^{(k)}_n-x^{(m)}_n}<\eps$. Each coordinate sequence is Cauchy in
+$\R$, hence converges, to $x_n$ say. Then $x^{(k)}\to x$ coordinatewise, that
+is, in the product topology, which is the topology of $d$
+(Theorem~\ref*{book-products:thm:countable-metric}). So $d(x^{(k)},x)\to0$.
+
+% ---------------------------------------------------------------------
+\solution{products:exr:second-countable}
+Let $\mathcal B_n$ be a countable base of $X_n$. The sets $\prod_nU_n$ with
+$U_n\in\mathcal B_n$ for $n\le N$ and $U_n=X_n$ for $n>N$, for all $N$, form a
+countable family. It is a base: a basic open set of the product restricts
+finitely many coordinates to open sets $V_n$, and around a point $x$ we may
+shrink each $V_n$ to a member of $\mathcal B_n$ containing $x_n$.
+
+For separability, let $D_n$ be countable and dense in $X_n$, and fix
+$a\in\prod X_n$. The set $D$ of points $x$ with $x_n\in D_n$ for $n\le N$ and
+$x_n=a_n$ for $n>N$, for some $N$, is countable. A non-empty basic open set
+restricts finitely many coordinates, say those $\le N$, to non-empty open
+sets $V_n$; choosing $x_n\in D_n\cap V_n$ for $n\le N$ gives a point of $D$ in
+it.
+
+% ---------------------------------------------------------------------
+\solution{products:exr:swap}
+$(x,y)\mapsto(y,x)$ is continuous, its components being the projections, and
+it is its own inverse (with the roles exchanged). Similarly
+$((x,y),z)\mapsto(x,(y,z))$ has continuous components, and so does its
+inverse. If $f\colon X\to X'$ and $g\colon Y\to Y'$ are homeomorphisms,
+$f\times g\colon(x,y)\mapsto(f(x),g(y))$ has continuous components
+$f\circ\pi_1$, $g\circ\pi_2$, and its inverse is $f^{-1}\times g^{-1}$.
+
+% ---------------------------------------------------------------------
+\solution{products:exr:box-first}
+Let $N_1,N_2,\dots$ be neighbourhoods of $0$ in the box topology. Each
+contains a box $\prod_nU^{(k)}_n$ around $0$, and $U^{(k)}_k$ contains an
+interval $(-r_k,r_k)$. Let $V=\prod_n(-\frac{r_n}2,\frac{r_n}2)$, a box
+neighbourhood of $0$. For each $k$, the point with $k$-th coordinate
+$\frac34r_k$ and all other coordinates $0$ lies in $\prod_nU^{(k)}_n\subset
+N_k$ but not in $V$. So no $N_k$ is contained in $V$, and the $N_k$ do not
+form a neighbourhood base. The box topology is not first countable, hence not
+metrizable.

@@ -27,7 +27,7 @@ The repository holds two kinds of documents.
 It is one book of a series written on the same conventions; the others
 cite its results instead of proving them again (see *Related* below).
 
-**Status: in progress.** Chapters 1–16 are drafted; the other chapters are
+**Status: in progress.** Chapters 1–17 are drafted; the other chapters are
 planned, with their contents listed in the PDF. The status column below says, for each chapter, whether it is
 *planned*, *drafted* (written, not yet checked) or *reviewed* (checked by
 the author).
@@ -65,7 +65,7 @@ the topic.
 | 14 | Bases, Neighbourhoods and Countability | drafted | — | 2.2, 2.4, 3.1–3.2 | 4 (Separability), 5 (Base, Complete separability) |
 | 15 | Sequences, Nets and Filters | drafted | — | 3.4 | 3 (Convergent sequences, Nets, Filters) |
 | 16 | Continuous Maps and Homeomorphisms | drafted | 8.4 | 5, 6 | 3 (Continuity) |
-| 17 | Product Spaces | planned | 4.5 | 7 | 5 (Product spaces, Product theorems, Infinite products) |
+| 17 | Product Spaces | drafted | 4.5 | 7 | 5 (Product spaces, Product theorems, Infinite products) |
 | 18 | Quotient Spaces | planned | — | 10 | — |
 | 19 | Connectedness | planned | 11 | 8 | 4 (Connectedness) |
 | 20 | Compactness | planned | 12 (cover arguments) | 9.1 | 4 (Compactness, Local compactness), 5 |

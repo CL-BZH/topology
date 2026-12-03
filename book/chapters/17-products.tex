@@ -1,21 +1,321 @@
-% Chapter 17: Product Spaces -- not written yet
+% Chapter 17: Product Spaces
 \chapter{Product Spaces}
 \label{ch:products}
-\chaptersubtitle{The coarsest topology that makes the projections continuous}
+\chaptersubtitle{The coarsest topology that makes the coordinates continuous}
 
-\begin{chapterplan}
+\begin{chapterintro}
+For finitely many factors, the product topology is the obvious one: open
+rectangles, or products of open sets, form a base, and on $\R^n$ it is the
+Euclidean topology. For infinitely many factors there are two candidates.
+The \emph{box topology} takes all products of open sets; the \emph{product
+topology} only those that are unrestricted in all but finitely many
+coordinates. The product topology is the right one: it is the coarsest
+topology making all coordinate maps continuous, convergence in it is
+convergence coordinate by coordinate, and it is the topology for which
+Tychonoff's theorem holds (\cref{ch:compactness}). On the set $\R^S$ of all
+real functions on $S$, the product topology is the topology of pointwise
+convergence. Spaces of this kind are where stochastic processes and Gaussian
+processes live, and they show that pointwise convergence is not, in general,
+convergence for any metric.
+
+You will learn:
 \begin{itemize}
-  \item finite products; the product topology and its basis
-  \item continuity into a product
-  \item infinite products: product versus box topology
-  \item products of metric spaces
+  \item the product topology of finitely and infinitely many spaces, its
+        bases and its universal property;
+  \item the box topology, and why it is not used;
+  \item which properties pass to products: Hausdorff, closures, countable
+        products of metrizable spaces;
+  \item that pointwise convergence on $\R^{[0,1]}$ is not metrizable;
+  \item the Sorgenfrey plane.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:continuous-maps}.}
+\end{chapterintro}
 
+% =====================================================================
+\section{The product topology}
+\label{products:sec:product}
+% =====================================================================
+
+Let $(X_i)_{i\in I}$ be a family of topological spaces. Their product
+$\prod_iX_i$ is the set of families $x=(x_i)_{i\in I}$ with $x_i\in X_i$, and
+$\pi_j\colon\prod_iX_i\to X_j$, $x\mapsto x_j$, is the $j$-th projection. When
+all $X_i$ equal $X$, the product is the set $X^I$ of maps $I\to X$.
+
+\begin{definition}[Product and box topologies]
+\label{products:def:product}
+The \emph{product topology} on $\prod_iX_i$ is the initial topology of the
+projections: it has as subbase the sets $\pi_j^{-1}(U)$, $U$ open in $X_j$.
+The \emph{box topology} has as base all products $\prod_iU_i$ of open sets
+$U_i\subset X_i$.
+\end{definition}
+
+\begin{proposition}[A base of the product topology]
+\label{products:prop:base}
+The sets $\prod_iU_i$ with $U_i$ open in $X_i$ and $U_i=X_i$ for all but
+finitely many $i$ form a base of the product topology. For finitely many
+factors, the product and box topologies coincide.
+\end{proposition}
+
+\begin{proof}
+A finite intersection $\pi_{j_1}^{-1}(U_1)\cap\dots\cap\pi_{j_k}^{-1}(U_k)$
+is a product of this kind (intersect the $U$'s with the same index), and
+conversely every such product is such an intersection. Apply
+\cref{bases-neighbourhoods:prop:subbase}.
+\end{proof}
+
+\begin{theorem}[Universal property]
+\label{products:thm:universal}
+Each projection is continuous and open. A map $f\colon Z\to\prod_iX_i$ is
+continuous if and only if every component $f_i=\pi_i\circ f$ is continuous.
+A net $x^\alpha$ converges to $x$ in the product iff $x^\alpha_i\to x_i$ for
+every $i$.
+\end{theorem}
+
+\begin{proof}
+Continuity of the projections and the criterion for maps into the product
+are \cref{continuous-maps:thm:initial}. A projection maps a basic set
+$\prod_iU_i$ onto $U_j$ (when the product is non-empty), so it is open. For
+nets: if $x^\alpha\to x$, then $\pi_i(x^\alpha)\to\pi_i(x)$ by continuity.
+Conversely, a basic neighbourhood of $x$ restricts finitely many coordinates
+$j_1,\dots,j_k$ to open sets $U_{j_m}\ni x_{j_m}$; each $x^\alpha_{j_m}$ is
+eventually in $U_{j_m}$, and beyond a common upper bound of the $k$
+thresholds, $x^\alpha$ is in the basic set.
+\end{proof}
+
+So the product topology on $\R^S$ is the topology of \emph{pointwise
+convergence}: $f_\alpha\to f$ iff $f_\alpha(s)\to f(s)$ for every $s\in S$
+(\cref{convergence-nets:exr:pointwise}).
+
+\begin{proposition}[Finite products of metric spaces]
+\label{products:prop:metric}
+For metric spaces $X_1,\dots,X_n$, each metric $\mu_p$ induces the product
+topology. In particular, the product topology of $n$ copies of $\R$ is the
+Euclidean topology of $\R^n$.
+\end{proposition}
+
+\begin{proof}
+\Cref{open-closed:thm:product}: the $\mu_p$-open sets are the unions of
+products of balls, which are the unions of products of open sets.
+\end{proof}
+
+\begin{example}[The box topology is too fine]
+\label{products:ex:box}
+On $\R^\N$ with the box topology:
+\begin{enumerate}[label=(\alph*)]
+  \item The diagonal map $\Delta(t)=(t,t,t,\dots)$ from $\R$ is not
+        continuous, although each component is the identity: the preimage of
+        the box $\prod_n(-\frac1n,\frac1n)$ is $\{0\}$, not open.
+  \item The sequence $x^{(k)}=(\frac1k,\frac1k,\dots)$ does not converge to
+        $0$, although every coordinate does: the same box contains no
+        $x^{(k)}$.
+\end{enumerate}
+In the product topology both statements hold, by
+\cref{products:thm:universal}.
+\end{example}
+
+% =====================================================================
+\section{Properties of products}
+\label{products:sec:properties}
+% =====================================================================
+
+\begin{proposition}
+\label{products:prop:properties}
+Let $X=\prod_iX_i$ with the product topology, all $X_i$ non-empty.
+\begin{enumerate}[label=(\roman*)]
+  \item For $A_i\subset X_i$, $\cl{\prod_iA_i}=\prod_i\cl{A_i}$. In particular
+        a product of closed sets is closed.
+  \item $X$ is Hausdorff if and only if every $X_i$ is.
+  \item Each $X_j$ is homeomorphic to a subspace of $X$ (a ``slice'').
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $x\in\prod\cl{A_i}$ and $\prod_iU_i$ a basic neighbourhood of $x$.
+Each $U_i$ meets $A_i$ (for $U_i=X_i$ trivially), so the box meets $\prod
+A_i$: $x\in\cl{\prod A_i}$. Conversely, $\prod_i\cl{A_i}=\bigcap_i
+\pi_i^{-1}(\cl{A_i})$ is closed and contains $\prod A_i$.
+
+(ii) If $x\ne y$, they differ in some coordinate $j$; disjoint open
+$U,V\subset X_j$ separating $x_j,y_j$ give disjoint open sets
+$\pi_j^{-1}(U)$, $\pi_j^{-1}(V)$. The converse follows from (iii), since
+subspaces of Hausdorff spaces are Hausdorff.
+
+(iii) Fix $a\in X$. The map $s_j\colon X_j\to X$ sending $t$ to the point
+with $j$-th coordinate $t$ and other coordinates $a_i$ is continuous (its
+components are the identity and constants), injective, and its inverse on
+the image is the restriction of $\pi_j$, which is continuous. So it is an
+embedding.
+\end{proof}
+
+\begin{theorem}[Countable products of metric spaces]
+\label{products:thm:countable-metric}
+A countable product of metrizable spaces is metrizable. If $d_n$ metrizes
+$X_n$, the product topology on $\prod_nX_n$ is induced by
+\[
+  d(x,y)=\sum_{n\ge1}2^{-n}\min\{d_n(x_n,y_n),1\}.
+\]
+\end{theorem}
+
+\begin{proof}
+$d$ is a metric (each term is a pseudometric, and $d(x,y)=0$ forces
+$x_n=y_n$ for all $n$). Write $\bar d_n=\min\{d_n,1\}$, which induces the
+topology of $X_n$ (\cref{open-closed:ex:same-topology}).
+
+\emph{$d$-balls are product-open.} Let $y\in B_d(x;r)$ and $s=r-d(x,y)$.
+Choose $N$ with $2^{-N}<\frac s2$. The basic set $W=\{z:\bar d_n(y_n,z_n)<
+\frac s2\text{ for }n\le N\}$ contains $y$, and for $z\in W$,
+$d(y,z)<\sum_{n\le N}2^{-n}\frac s2+\sum_{n>N}2^{-n}<\frac s2+\frac s2$. So
+$W\subset B_d(y;s)\subset B_d(x;r)$.
+
+\emph{Basic sets are $d$-open.} Let $W=\{z:z_n\in U_n,\ n\le N\}$ and $x\in
+W$; choose $r_n\le1$ with $B_{\bar d_n}(x_n;r_n)\subset U_n$, and
+$r=\min_{n\le N}2^{-n}r_n$. If $d(x,z)<r$, then $2^{-n}\bar d_n(x_n,z_n)<
+2^{-n}r_n$, so $z_n\in U_n$ for $n\le N$: $B_d(x;r)\subset W$.
+\end{proof}
+
+So $\R^\N$, the space of real sequences with coordinatewise convergence, is
+metrizable, and so is the Hilbert cube $[0,1]^\N$. Uncountable products are
+not:
+
+\begin{theorem}[Pointwise convergence is not metrizable]
+\label{products:thm:not-metrizable}
+$\R^{[0,1]}$ with the product topology is Hausdorff and not first countable,
+hence not metrizable.
+\end{theorem}
+
+\begin{proof}
+It is Hausdorff by \cref{products:prop:properties}. Let $A$ be the set of
+indicator functions $\ind_F$ of finite sets $F\subset[0,1]$, and $\mathbf1$
+the constant function $1$. Every basic neighbourhood of $\mathbf1$ restricts
+finitely many coordinates $t_1,\dots,t_k$ to neighbourhoods of $1$, and
+contains $\ind_{\{t_1,\dots,t_k\}}\in A$; so $\mathbf1\in\cl A$. If a
+sequence $\ind_{F_m}\in A$ converged to $\mathbf1$, then
+$\bigcup_mF_m$ would be countable, and at a point $t\notin\bigcup_mF_m$ all
+values $\ind_{F_m}(t)=0$ would converge to $\mathbf1(t)=1$, which is false.
+In a first countable space the closure is reached by sequences
+(\cref{convergence-nets:thm:first-countable}).
+\end{proof}
+
+\begin{mlthread}[Random functions]
+A stochastic process indexed by $S$, for example a Gaussian process prior
+over regression functions $f\colon\R^d\to\R$, is a random element of the
+product $\R^S$. Kolmogorov's extension theorem builds its distribution on
+$\R^S$ from the finite-dimensional marginals, using exactly the product
+structure: the basic sets of the product topology restrict finitely many
+coordinates. The price is that events like ``$f$ is continuous'' involve
+uncountably many coordinates and are not even measurable in this
+construction; one has to show that the process has a continuous version,
+living in the much smaller space $\Cont(\R^d)$.
+\end{mlthread}
+
+% =====================================================================
+\section{The Sorgenfrey plane}
+\label{products:sec:sorgenfrey}
+% =====================================================================
+
+The \emph{Sorgenfrey plane} is $\R_\ell\times\R_\ell$, with the product
+topology; its basic open sets are the half-open rectangles
+$[a,b)\times[c,d)$.
+
+\begin{theorem}
+\label{products:thm:sorgenfrey-plane}
+The Sorgenfrey plane is separable, but its closed subspace
+$L=\{(x,-x):x\in\R\}$ is uncountable and discrete, hence not separable. The
+Sorgenfrey plane is not Lindelöf, although $\R_\ell$ is.
+\end{theorem}
+
+\begin{proof}
+$\Q\times\Q$ is dense: every non-empty half-open rectangle contains a point
+with rational coordinates. $L$ is closed in the usual topology of $\R^2$,
+which is coarser, so it is closed here. For $p=(x,-x)$,
+$([x,x+1)\times[-x,-x+1))\cap L=\{p\}$: a point $(y,-y)$ of this rectangle has
+$y\ge x$ and $-y\ge-x$, so $y=x$. So $L$ is discrete, and an uncountable
+discrete space is not separable (\cref{bases-neighbourhoods:exr:disjoint}).
+
+Not Lindelöf: the open sets $U_x=[x,x+1)\times[-x,-x+1)$, $x\in\R$, together
+with the open set $\R^2\setminus L$, cover the plane. Each $U_x$ contains
+exactly one point of $L$, and $\R^2\setminus L$ none, so every subcover
+contains all the uncountably many $U_x$.
+\end{proof}
+
+So separability does not pass to closed subspaces, and the Lindelöf property
+does not pass to products; neither space is metrizable
+(\cref{bases-neighbourhoods:thm:metric}).
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-\'O Searc\'oid & 4.5 \\
-L\'opez & 7 \\
-McCluskey \& McMaster & 5 (Product spaces, Product theorems, Infinite products)
-\end{tabular}
+\textbf{López.} His Chapter~7: the product of two spaces (Definition~7.1.1),
+Euclidean spaces (Theorem~7.1.3), products of metric spaces (7.1.4),
+subspaces of products (7.1.5), continuity into products (Section~7.2, with
+Corollaries~7.2.2--7.2.4), and infinite products with the box topology
+(Section~7.3, Definitions~7.3.2--7.3.5).
+
+\textbf{McCluskey \& McMaster.} Their Chapter~5: bases (5.1--5.12),
+finite products (Definitions~5.14--5.19), product theorems (5.24--5.29), and
+infinite products (Definitions~5.31--5.34).
+
+\textbf{Ó Searcóid.} Finite products of metric spaces with conserving metrics
+(his 4.5); his Note~8.8.6 states that the product topology is the smallest
+making the projections continuous, and warns about infinite products.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item The product topology is the initial topology of the projections;
+        its basic sets restrict finitely many coordinates. Maps into a
+        product are continuous iff their components are; nets converge iff
+        they converge coordinatewise.
+  \item The box topology agrees for finite products and is too fine for
+        infinite ones.
+  \item Products of Hausdorff spaces are Hausdorff; closures of products
+        are products of closures; countable products of metrizable spaces
+        are metrizable.
+  \item Pointwise convergence on $\R^{[0,1]}$ is not metrizable.
+  \item The Sorgenfrey plane is separable with a non-separable closed
+        subspace, and not Lindelöf.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Interiors of products]
+\label{products:exr:interior}
+Show that the interior of a finite product is the product of the
+interiors. For an infinite product of non-empty spaces, show that
+$\prod_iA_i$ has empty interior unless $A_i=X_i$ for all but finitely many
+$i$.
+\end{exercise}
+
+\begin{exercise}[The diagonal]
+\label{products:exr:diagonal}
+Show that $X$ is Hausdorff iff the diagonal $\{(x,x)\}$ is closed in
+$X\times X$, and deduce that the graph of a continuous map into a Hausdorff
+space is closed.
+\end{exercise}
+
+\begin{exercise}[A complete metric on $\R^\N$]
+\label{products:exr:complete}
+Show that the metric of \cref{products:thm:countable-metric} on $\R^\N$ is
+complete.
+\end{exercise}
+
+\begin{exercise}[Countable products of second countable spaces]
+\label{products:exr:second-countable}
+Show that a countable product of second countable spaces is second
+countable, and that a countable product of separable spaces is separable.
+\end{exercise}
+
+\begin{exercise}[Swapping factors]
+\label{products:exr:swap}
+Show that $X\times Y\cong Y\times X$ and $(X\times Y)\times Z\cong X\times
+(Y\times Z)$, and that if $X\cong X'$ and $Y\cong Y'$, then $X\times Y\cong
+X'\times Y'$.
+\end{exercise}
+
+\begin{exercise}[Box topology and metrizability]
+\label{products:exr:box-first}
+Show that $\R^\N$ with the box topology is not first countable.
+\hint{given countably many boxes $\prod_nU^{(k)}_n$ around $0$, build a box
+that contains none of them by a diagonal argument.}
+\end{exercise}
