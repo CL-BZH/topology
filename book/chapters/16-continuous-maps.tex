@@ -1,22 +1,415 @@
-% Chapter 16: Continuous Maps and Homeomorphisms -- not written yet
+% Chapter 16: Continuous Maps and Homeomorphisms
 \chapter{Continuous Maps and Homeomorphisms}
 \label{ch:continuous-maps}
-\chaptersubtitle{Maps that respect the open sets}
+\chaptersubtitle{Maps that pull open sets back to open sets}
 
-\begin{chapterplan}
+\begin{chapterintro}
+A map between topological spaces is continuous when the preimage of every
+open set is open. Everything else in the theory of continuous maps between
+metric spaces that was proved from this criterion carries over: compositions,
+restrictions, gluing, the closure criterion. A homeomorphism, a continuous
+bijection with continuous inverse, identifies two spaces completely as far as
+topology can tell; the properties it preserves are the \emph{topological
+invariants}, and proving that two spaces are \emph{not} homeomorphic means
+finding an invariant that separates them. Constructing homeomorphisms is
+often a matter of geometry: a square and a disc are homeomorphic, as is any
+compact convex body with non-empty interior and a closed ball, by a radial
+map; a sphere minus a point and a plane are homeomorphic, by stereographic
+projection. The chapter ends with \emph{initial topologies}, the coarsest
+topologies making given maps continuous, which produce subspaces and
+products in one stroke.
+
+You will learn:
 \begin{itemize}
-  \item continuous maps between topological spaces; equivalent forms
-  \item homeomorphisms and topological invariants
-  \item constructing homeomorphisms between subsets of Euclidean spaces
-  \item embeddings; open and closed maps
-  \item initial topologies
+  \item continuous maps between topological spaces, and how to check
+        continuity on a base or subbase;
+  \item homeomorphisms and topological invariants;
+  \item homeomorphisms between subsets of Euclidean spaces: radial maps and
+        stereographic projection;
+  \item embeddings, open maps and closed maps;
+  \item initial topologies and their universal property.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:continuity,ch:bases-neighbourhoods}.}
+\end{chapterintro}
 
+% =====================================================================
+\section{Continuous maps}
+\label{continuous-maps:sec:continuous}
+% =====================================================================
+
+\begin{definition}[Continuity]
+\label{continuous-maps:def:continuous}
+A map $f\colon X\to Y$ between topological spaces is \emph{continuous} if
+$f^{-1}(V)$ is open in $X$ for every open $V\subset Y$, and
+\emph{continuous at} $x$ if for every neighbourhood $N$ of $f(x)$,
+$f^{-1}(N)$ is a neighbourhood of $x$.
+\end{definition}
+
+\begin{theorem}[Criteria for continuity]
+\label{continuous-maps:thm:criteria}
+For $f\colon X\to Y$ the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item $f$ is continuous;
+  \item $f$ is continuous at every point;
+  \item $f^{-1}(F)$ is closed for every closed $F\subset Y$;
+  \item $f(\cl A)\subset\cl{f(A)}$ for every $A\subset X$;
+  \item $f^{-1}(S)$ is open for every $S$ in a fixed subbase (or base) of $Y$;
+  \item $f(x_\alpha)\to f(x)$ for every net $x_\alpha\to x$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)$\Leftrightarrow$(ii): an open set is a set that is a neighbourhood of
+each of its points. (i)$\Leftrightarrow$(iii): complements.
+(iii)$\Rightarrow$(iv): $f^{-1}(\cl{f(A)})$ is closed and contains $A$, so
+it contains $\cl A$. (iv)$\Rightarrow$(iii): with $A=f^{-1}(F)$,
+$f(\cl A)\subset\cl F=F$, so $\cl A\subset A$. (i)$\Rightarrow$(v) is
+clear; (v)$\Rightarrow$(i) because preimages commute with unions and
+intersections: an open $V$ is a union of finite intersections of subbasic
+sets, and $f^{-1}(V)$ is the corresponding union of finite intersections of
+open sets. (ii)$\Leftrightarrow$(vi) is
+\cref{convergence-nets:thm:nets}~(iii).
+\end{proof}
+
+In first countable spaces, nets can be replaced by sequences
+(\cref{convergence-nets:thm:first-countable}).
+
+\begin{example}
+\label{continuous-maps:ex:continuous}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item Every map from a discrete space and every map into an indiscrete
+        space is continuous; constant maps are continuous.
+  \item The identity $(X,\topo_1)\to(X,\topo_2)$ is continuous iff
+        $\topo_2\subset\topo_1$: a finer topology on the domain or a coarser
+        one on the codomain helps continuity.
+  \item A map $f\colon X\to\R$ is continuous iff $\{f<b\}$ and $\{f>a\}$ are
+        open for all $a,b$: the rays form a subbase of $\R$.
+  \item A map $f\colon X\to\R$ is continuous for the topology of right rays
+        on $\R$ iff $\{f>a\}$ is open for every $a$: these are the
+        \emph{lower semicontinuous} functions.
+\end{enumerate}
+\end{example}
+
+\begin{proposition}[Building continuous maps]
+\label{continuous-maps:prop:building}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item Compositions of continuous maps are continuous.
+  \item Restrictions of continuous maps to subspaces are continuous; a map
+        into a subspace $B\subset Y$ is continuous iff it is continuous
+        into $Y$.
+  \item (Gluing) If $X=A_1\cup\dots\cup A_m$ with the $A_i$ closed, or
+        $X=\bigcup_iA_i$ with the $A_i$ open, and each $f|_{A_i}$ is
+        continuous, then $f$ is continuous.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+As in \cref{continuity:prop:composition,continuity:thm:gluing}; only open and
+closed sets were used. For (ii), the open sets of $B$ are the traces $V\cap
+B$, and $f^{-1}(V\cap B)=f^{-1}(V)$ when $f(X)\subset B$.
+\end{proof}
+
+% =====================================================================
+\section{Homeomorphisms and invariants}
+\label{continuous-maps:sec:homeomorphisms}
+% =====================================================================
+
+\begin{definition}[Homeomorphism, topological invariant]
+\label{continuous-maps:def:homeomorphism}
+A \emph{homeomorphism} is a bijection $f\colon X\to Y$ such that $f$ and
+$f^{-1}$ are continuous; $X$ and $Y$ are then \emph{homeomorphic}, $X\cong
+Y$. A property of spaces is a \emph{topological invariant} if it holds for
+$Y$ whenever it holds for a space homeomorphic to $Y$.
+\end{definition}
+
+A bijection $f$ is a homeomorphism iff $f(U)$ is open exactly when $U$ is
+open: it carries the topology of $X$ onto that of $Y$. Being homeomorphic is
+an equivalence relation. A continuous bijection is a homeomorphism iff it is
+open, iff it is closed.
+
+\begin{example}[Homeomorphisms]
+\label{continuous-maps:ex:homeomorphisms}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item Any two open intervals of $\R$ are homeomorphic (affine maps, and
+        $x\mapsto\frac x{1-\abs x}$ from $(-1,1)$ onto $\R$); so are any two
+        closed bounded intervals with more than one point.
+  \item The open unit ball of $\R^n$ and $\R^n$, by
+        $x\mapsto\frac x{1-\norm x}$ with inverse $y\mapsto\frac y{1+\norm
+        y}$ (any norm).
+  \item The graph of a continuous $f\colon\R^n\to\R^m$ is homeomorphic to
+        $\R^n$, by $x\mapsto(x,f(x))$, with inverse the projection.
+  \item The identity of $\R$ from the discrete topology to the usual one is
+        a continuous bijection, not a homeomorphism.
+\end{enumerate}
+\end{example}
+
+\begin{proposition}[Invariants]
+\label{continuous-maps:prop:invariants}
+Cardinality, the Hausdorff property, first and second countability,
+separability, the Lindelöf property, metrizability, compactness and
+connectedness are topological invariants. Boundedness and completeness of a
+metric are not.
+\end{proposition}
+
+\begin{proof}
+Each property is defined from the open sets (and points), which a
+homeomorphism carries over. For metrizability: if $d$ induces the topology of
+$X$ and $f\colon X\to Y$ is a homeomorphism, then $d(f^{-1}(u),f^{-1}(v))$
+induces that of $Y$. For the last statement, $(-1,1)\cong\R$.
+\end{proof}
+
+So $[0,1]$ and $\R$ are not homeomorphic ($[0,1]$ is compact); $\R$ with the
+usual topology is not homeomorphic to $\R$ with the cofinite topology
+(Hausdorff), nor to the Sorgenfrey line (second countable); $\Q$ and $\Z$ are
+not homeomorphic ($\Z$ is discrete, $\Q$ has no isolated point). Other proofs
+of non-homeomorphy use connectedness: $(0,1)$ and $[0,1)$ are not
+homeomorphic, because removing the point $0$ from $[0,1)$ leaves a connected
+space, while removing any point from $(0,1)$ disconnects it
+(\cref{ch:connectedness}). That $\R^m$ and $\R^n$ are not homeomorphic for
+$m\ne n$ is true but requires algebraic topology beyond this book.
+
+\begin{mlthread}[Normalizing flows and topology]
+A normalizing flow is an invertible network $T\colon\R^n\to\R^n$, a
+diffeomorphism and in particular a homeomorphism, that pushes a simple
+distribution (a Gaussian) to the data distribution. Topological invariants
+then constrain what can be represented exactly: the image of $\R^n$ is
+homeomorphic to $\R^n$, so it is connected, and $T$ cannot map the
+Gaussian's support onto a data set supported on two separate components.
+In practice flows approximate such targets by squeezing mass into thin
+bridges, with very large Lipschitz constants. Augmenting the dimension or
+using mixtures of flows are ways around the obstruction.
+\end{mlthread}
+
+% =====================================================================
+\section{Homeomorphisms between subsets of Euclidean spaces}
+\label{continuous-maps:sec:euclidean}
+% =====================================================================
+
+\begin{theorem}[Convex bodies are balls]
+\label{continuous-maps:thm:convex}
+Let $K\subset\R^n$ be compact and convex, with $0$ in its interior. Then
+$K$ is homeomorphic to the closed unit ball, by a homeomorphism of $\R^n$
+that maps $K$ onto the ball, its boundary onto the sphere and its interior
+onto the open ball.
+\end{theorem}
+
+\begin{proof}
+Let $\mu(x)=\inf\{t>0:x\in tK\}$, the \emph{gauge} of $K$. Choose $0<r<R$ with
+$\cball0r\subset K\subset\cball0R$ (Euclidean norm). Then
+$\frac{\norm x}R\le\mu(x)\le\frac{\norm x}r$.
+
+\emph{Properties of $\mu$.} $\mu(\lambda x)=\lambda\mu(x)$ for $\lambda\ge0$.
+If $x\in sK$ and $y\in tK$, then by convexity
+$x+y=(s+t)\bigl(\frac s{s+t}\frac xs+\frac t{s+t}\frac yt\bigr)\in(s+t)K$, so
+$\mu(x+y)\le\mu(x)+\mu(y)$. Hence
+$\abs{\mu(x)-\mu(y)}\le\max\{\mu(x-y),\mu(y-x)\}\le\frac{\norm{x-y}}r$:
+$\mu$ is continuous. Since $K$ is closed, $K=\{\mu\le1\}$: if $\mu(x)\le1$,
+then $x\in tK$ for $t$ slightly above $1$, so $\frac xt\in K$, and
+$\frac xt\to x$. Moreover $\{\mu<1\}$ is the interior of $K$ and $\{\mu=1\}$
+its boundary (\cref{continuous-maps:exr:gauge}).
+
+\emph{The map.} Let $h(x)=\frac{\mu(x)}{\norm x}x$ for $x\ne0$ and $h(0)=0$.
+It is continuous on $\R^n\setminus\{0\}$, and at $0$ because
+$\norm{h(x)}=\mu(x)\le\frac{\norm x}r$. Its inverse is
+$g(y)=\frac{\norm y}{\mu(y)}y$, $g(0)=0$, continuous in the same way since
+$\norm{g(y)}=\frac{\norm y^2}{\mu(y)}\le R\norm y$. Indeed $h$ and $g$
+preserve rays from $0$, and on each ray $h$ multiplies by
+$\frac{\mu(x)}{\norm x}$, a constant along the ray; checking $g(h(x))=x$ is
+direct. Finally $\norm{h(x)}=\mu(x)$, so $h$ maps $\{\mu\le1\}=K$ onto the
+closed unit ball, and similarly for the interior and the boundary.
+\end{proof}
+
+So a square, a triangle, a cube and a simplex are all homeomorphic to balls
+of the same dimension; their corners are invisible to topology.
+
+\begin{proposition}[Stereographic projection]
+\label{continuous-maps:prop:stereographic}
+Let $S^n=\{x\in\R^{n+1}:\norm x=1\}$ and $N=(0,\dots,0,1)$. The map
+\[
+  \sigma(x_1,\dots,x_{n+1})=\frac1{1-x_{n+1}}(x_1,\dots,x_n)
+\]
+is a homeomorphism of $S^n\setminus\{N\}$ onto $\R^n$, with inverse
+$\sigma^{-1}(y)=\frac1{\norm y^2+1}\bigl(2y,\ \norm y^2-1\bigr)$.
+\end{proposition}
+
+\begin{proof}
+Both maps are continuous (rational functions with non-vanishing
+denominators). For $y\in\R^n$, $\sigma^{-1}(y)$ has norm $1$ and last
+coordinate less than $1$, and $\sigma(\sigma^{-1}(y))=y$ since
+$1-\frac{\norm y^2-1}{\norm y^2+1}=\frac2{\norm y^2+1}$. For $x\in
+S^n\setminus\{N\}$, write $y=\sigma(x)$; using $x_1^2+\dots+x_n^2=1-x_{n+1}^2$,
+$\norm y^2=\frac{1+x_{n+1}}{1-x_{n+1}}$, and substitution gives
+$\sigma^{-1}(y)=x$.
+\end{proof}
+
+Geometrically, $\sigma(x)$ is the point where the line through $N$ and $x$
+meets the hyperplane $x_{n+1}=0$. The sphere is the plane plus one point at
+infinity: this is the one-point compactification of \cref{ch:compactness}.
+
+% =====================================================================
+\section{Embeddings, open maps and closed maps}
+\label{continuous-maps:sec:embeddings}
+% =====================================================================
+
+\begin{definition}[Embedding]
+\label{continuous-maps:def:embedding}
+An \emph{embedding} is a continuous injection $f\colon X\to Y$ that is a
+homeomorphism of $X$ onto the subspace $f(X)$.
+\end{definition}
+
+\begin{example}
+\label{continuous-maps:ex:embeddings}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item The inclusion of a subspace, and $x\mapsto(x,0)$ from $\R^n$ into
+        $\R^{n+m}$, are embeddings.
+  \item $t\mapsto(\cos t,\sin t)$ from $[0,2\pi)$ onto the circle is a
+        continuous injection and not an embedding
+        (\cref{continuity:ex:homeo}).
+  \item The ``figure eight'' $t\mapsto(\sin2t,\sin t)$ on $(-\pi,\pi)$ is a
+        continuous injection into $\R^2$ and not an embedding
+        (\cref{continuous-maps:exr:eight}).
+\end{enumerate}
+\end{example}
+
+A continuous injection that is open (or closed) as a map into $Y$ is an
+embedding; the converse fails ($\R\to\R^2$, $x\mapsto(x,0)$, is an embedding
+but not open). Open and closed maps are independent of each other and of
+continuity (\cref{continuity:ex:homeo} and
+\cref{continuous-maps:exr:open-closed}). In \cref{ch:compactness} we prove
+that a continuous injection from a compact space into a Hausdorff space is
+always an embedding.
+
+% =====================================================================
+\section{Initial topologies}
+\label{continuous-maps:sec:initial}
+% =====================================================================
+
+\begin{definition}[Initial topology]
+\label{continuous-maps:def:initial}
+Let $X$ be a set and $f_i\colon X\to Y_i$ maps into topological spaces
+($i\in I$). The \emph{initial topology} on $X$ is the topology generated by
+the sets $f_i^{-1}(V)$, $i\in I$, $V$ open in $Y_i$: the coarsest topology
+for which every $f_i$ is continuous.
+\end{definition}
+
+\begin{theorem}[Universal property]
+\label{continuous-maps:thm:initial}
+With the initial topology on $X$, a map $g\colon Z\to X$ from any space $Z$
+is continuous if and only if every $f_i\circ g$ is continuous.
+\end{theorem}
+
+\begin{proof}
+If $g$ is continuous, so are the compositions. Conversely, the sets
+$f_i^{-1}(V)$ form a subbase, and $g^{-1}(f_i^{-1}(V))=(f_i\circ
+g)^{-1}(V)$ is open; apply \cref{continuous-maps:thm:criteria}~(v).
+\end{proof}
+
+\begin{example}[Initial topologies]
+\label{continuous-maps:ex:initial}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item The subspace topology on $A\subset X$ is the initial topology of the
+        inclusion $A\to X$.
+  \item For an injective $f\colon X\to(Y,d)$, the initial topology is
+        induced by the pull-back metric $d(f(x),f(y))$.
+  \item The \emph{product topology} on $\prod_iX_i$ is the initial topology
+        of the projections (\cref{ch:products}); the topology of pointwise
+        convergence on functions $S\to\R$ is the initial topology of the
+        evaluations $f\mapsto f(s)$
+        (\cref{convergence-nets:exr:pointwise}).
+  \item The \emph{weak topology} of a normed space $V$ is the initial
+        topology of all continuous linear functionals $V\to\K$; it is coarser
+        than the norm topology, and strictly so in infinite dimension.
+\end{enumerate}
+\end{example}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-\'O Searc\'oid & 8.4 \\
-L\'opez & 5, 6 \\
-McCluskey \& McMaster & 3 (Continuity)
-\end{tabular}
+\textbf{López.} Continuity is his Chapter~5: Definition~5.1.1, the
+equivalent forms Theorem~5.1.3, sequences Proposition~5.1.5, subspaces
+Proposition~5.2.2, the pasting lemma Theorem~5.2.5, Euclidean spaces
+Section~5.3. Homeomorphisms are his Chapter~6: Definition~6.1.1, criteria
+Theorems~6.1.2--6.1.3, open intervals Theorem~6.1.7, the classification of
+intervals Theorem~6.1.9, invariants Section~6.2, constructions in Euclidean
+spaces Section~6.3 (affine maps, radial maps, balls and $\R^n$
+Example~6.15, annuli and cylinders Example~6.18), embeddings and open maps
+Section~6.4 (Definitions~6.4.1, 6.4.3). His Theorem~6.1.6 states that $\R^m$
+and $\R^n$ are homeomorphic only if $m=n$, proved for small dimensions.
+
+\textbf{McCluskey \& McMaster.} Continuity is Definition~3.1 with
+Lemma~3.2, homeomorphisms and open and closed maps follow in their
+Chapter~3.
+
+\textbf{Ó Searcóid.} Open and closed maps are his Section~8.4,
+homeomorphisms his Section~13.6.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $f$ is continuous iff preimages of open (closed, subbasic) sets are
+        open (closed, open), iff $f(\cl A)\subset\cl{f(A)}$, iff it preserves
+        limits of nets.
+  \item Homeomorphisms carry topologies onto topologies; topological
+        invariants (Hausdorff, countability, compactness, connectedness,
+        metrizability) distinguish non-homeomorphic spaces.
+  \item Compact convex bodies with interior are homeomorphic to balls (gauge
+        map); spheres minus a point are homeomorphic to $\R^n$ (stereographic
+        projection).
+  \item Embeddings are homeomorphisms onto their images.
+  \item The initial topology of a family of maps is the coarsest making them
+        continuous; maps into it are continuous iff their compositions are.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[The gauge]
+\label{continuous-maps:exr:gauge}
+In the proof of \cref{continuous-maps:thm:convex}, show that the interior of
+$K$ is $\{\mu<1\}$ and its boundary $\{\mu=1\}$.
+\end{exercise}
+
+\begin{exercise}[The figure eight]
+\label{continuous-maps:exr:eight}
+Show that $\gamma(t)=(\sin2t,\sin t)$ is a continuous injection of
+$(-\pi,\pi)$ into $\R^2$ but not an embedding.
+\hint{look at $\gamma(t)$ as $t\to\pm\pi$.}
+\end{exercise}
+
+\begin{exercise}[Annulus and cylinder]
+\label{continuous-maps:exr:annulus}
+Show that the open annulus $\{x\in\R^2:1<\norm x<2\}$ is homeomorphic to the
+cylinder $S^1\times(0,1)\subset\R^3$ and to $\R^2\setminus\{0\}$.
+\end{exercise}
+
+\begin{exercise}[Open, closed, neither]
+\label{continuous-maps:exr:open-closed}
+Find a continuous map $\R\to\R$ that is closed but not open, and one that is
+neither open nor closed.
+\end{exercise}
+
+\begin{exercise}[Lower semicontinuity]
+\label{continuous-maps:exr:lsc}
+Show that the supremum of any family of continuous functions $X\to\R$ is
+lower semicontinuous (\cref{continuous-maps:ex:continuous}~(d)) where it is
+finite, and that the indicator function of an open set is lower
+semicontinuous.
+\end{exercise}
+
+\begin{exercise}[Pull-back metrics as initial topologies]
+\label{continuous-maps:exr:initial-metric}
+Let $f\colon X\to(Y,d)$ be injective. Show that the initial topology of $f$
+on $X$ is induced by the metric $e(x,y)=d(f(x),f(y))$.
+\end{exercise}
+
+\begin{exercise}[Invariants]
+\label{continuous-maps:exr:invariants}
+Show that no two of the following spaces are homeomorphic: $\R$; $\R$ with
+the cofinite topology; the Sorgenfrey line; $\R$ with the discrete topology;
+$[0,1]$.
+\end{exercise}

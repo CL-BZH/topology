@@ -1,2 +1,62 @@
-% Solutions to the exercises of Chapter 16: Continuous Maps and Homeomorphisms
-% (none yet: the chapter is not written)
+% Solutions to the exercises of Chapter 16 (Continuous Maps and Homeomorphisms)
+\solchapter{ch:continuous-maps}{Continuous Maps and Homeomorphisms}
+
+% ---------------------------------------------------------------------
+\solution{continuous-maps:exr:gauge}
+If $\mu(x)<1$, then by continuity $\mu<1$ on a neighbourhood of $x$, which is
+therefore contained in $\{\mu\le1\}=K$: $x$ is interior. If $\mu(x)=1$, the
+points $(1+\eps)x$ have $\mu=1+\eps>1$, so they are outside $K$, and they tend
+to $x$: $x$ is not interior. Since $K=\{\mu\le1\}$ is closed, its interior is
+$\{\mu<1\}$ and its boundary $K\setminus\interior K=\{\mu=1\}$.
+
+% ---------------------------------------------------------------------
+\solution{continuous-maps:exr:eight}
+$\gamma$ is continuous. \emph{Injective}: suppose $\gamma(t)=\gamma(s)$ with
+$t\ne s$ in $(-\pi,\pi)$. From $\sin t=\sin s$, $s=\pi-t$ or $s=-\pi-t$. In
+both cases $\sin2s=-\sin2t$, and $\sin2s=\sin2t$ gives $\sin2t=0$, so
+$t\in\{0,\frac\pi2,-\frac\pi2\}$. For $t=0$, $s=\pm\pi$, outside the domain;
+for $t=\frac\pi2$, $s=\frac\pi2=t$ or $s=-\frac{3\pi}2$; for $t=-\frac\pi2$,
+$s=\frac{3\pi}2$ or $s=-\frac\pi2=t$. Each case is excluded.
+\emph{Not an embedding}: as $t\to\pi^-$, $\gamma(t)\to(0,0)=\gamma(0)$, while
+$t\not\to0$; so $\gamma^{-1}$ is not continuous at $(0,0)$ on the image.
+
+% ---------------------------------------------------------------------
+\solution{continuous-maps:exr:annulus}
+In polar coordinates, $(r\cos\theta,r\sin\theta)\mapsto(\cos\theta,\sin\theta,
+r-1)$ maps the annulus onto $S^1\times(0,1)$; it is $x\mapsto\bigl(\frac
+x{\norm x},\norm x-1\bigr)$, continuous with continuous inverse
+$(u,s)\mapsto(1+s)u$. For $\R^2\setminus\{0\}$, use a homeomorphism
+$\phi\colon(1,2)\to(0,\infty)$, for instance $\phi(r)=\frac{r-1}{2-r}$, and
+$x\mapsto\phi(\norm x)\frac x{\norm x}$, with inverse
+$y\mapsto\phi^{-1}(\norm y)\frac y{\norm y}$.
+
+% ---------------------------------------------------------------------
+\solution{continuous-maps:exr:open-closed}
+A constant map is closed (images of all sets are one point, which is closed)
+and not open. The sine is neither: $\sin((0,2\pi))=[-1,1]$ is not open, and
+the closed set $\{2\pi n+\frac1n:n\ge1\}$ (a set of points at mutual distance
+greater than $1$) has image $\{\sin\frac1n\}$, which is not closed since its
+limit $0$ is not in it.
+
+% ---------------------------------------------------------------------
+\solution{continuous-maps:exr:lsc}
+If $f=\sup_if_i$ is finite, $\{f>a\}=\bigcup_i\{f_i>a\}$, a union of open
+sets. For the indicator of an open set $U$, $\{\ind_U>a\}$ is $X$ for $a<0$,
+$U$ for $0\le a<1$ and $\varnothing$ for $a\ge1$; all open.
+
+% ---------------------------------------------------------------------
+\solution{continuous-maps:exr:initial-metric}
+The initial topology has subbase $\{f^{-1}(V):V\text{ open in }Y\}$, which
+is already a topology (preimages commute with unions and intersections). The
+balls of $e$ are $B_e(x;r)=f^{-1}(B_d(f(x);r))$, so $e$-open sets are
+preimages of unions of balls, that is, of open sets; and if $V$ is open in $Y$
+and $x\in f^{-1}(V)$, a ball $B_d(f(x);r)\subset V$ gives
+$B_e(x;r)\subset f^{-1}(V)$. So the two topologies coincide.
+
+% ---------------------------------------------------------------------
+\solution{continuous-maps:exr:invariants}
+Label the spaces $A=\R$, $B=$ cofinite $\R$, $C=$ Sorgenfrey line, $D=$
+discrete $\R$, $E=[0,1]$. $B$ is the only one that is not Hausdorff, which
+separates it from all others. $A$ and $E$ are second countable, $C$ and $D$
+are not; $C$ is separable and $D$ is not. $A$ and $E$ differ by compactness
+($E$ is compact, $A$ is not: Heine--Borel). This separates all ten pairs.
