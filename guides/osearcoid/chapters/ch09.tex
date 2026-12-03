@@ -151,9 +151,11 @@ that $f^{-1}\colon f(X)\to X$ is Lipschitz, and that $f$ is open if $f(X)$
 is open in $Y$.
 \end{osexercise}
 \solutionhead
-If $f(a)=f(b)$, then $k\,d(a,b)\le0$, so $a=b$. For $u=f(a)$, $v=f(b)$,
-$d(f^{-1}(u),f^{-1}(v))=d(a,b)\le\frac1ke(u,v)$: $f^{-1}$ is
-$\frac1k$-Lipschitz, hence continuous. For $U$ open in $X$,
+If $f(a)=f(b)$, then $k\,d(a,b)\le0$, so $a=b$. For $u=f(a)$ and $v=f(b)$,
+\[
+  d(f^{-1}(u),f^{-1}(v))=d(a,b)\le\tfrac1k\,e(u,v),
+\]
+so $f^{-1}$ is $\frac1k$-Lipschitz, hence continuous. For $U$ open in $X$,
 $f(U)=(f^{-1})^{-1}(U)$ is open in $f(X)$; if $f(X)$ is open in $Y$, so is
 $f(U)$ (Theorem~\bookref{open-closed:thm:subspace}~(iii)). No continuity of
 $f$ is needed.
