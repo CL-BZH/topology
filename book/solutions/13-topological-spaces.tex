@@ -1,2 +1,84 @@
-% Solutions to the exercises of Chapter 13: Topological Spaces
-% (none yet: the chapter is not written)
+% Solutions to the exercises of Chapter 13 (Topological Spaces)
+\solchapter{ch:topological-spaces}{Topological Spaces}
+
+% ---------------------------------------------------------------------
+\solution{topological-spaces:exr:small}
+On $\{a,b\}$ there are four topologies: $\{\varnothing,X\}$,
+$\{\varnothing,\{a\},X\}$, $\{\varnothing,\{b\},X\}$, and the discrete
+topology.
+Only the discrete one is metrizable: the others are not Hausdorff (in each,
+one of the points lies in no open set other than $X$).
+
+On $\{a,b,c\}$, a topology containing $\{a\}$ and $\{b\}$ contains
+$\{a,b\}$, so it contains
+\[
+  \topo_0=\{\varnothing,\{a\},\{b\},\{a,b\},X\},
+\]
+which is a topology. The
+remaining candidates are $\{c\}$, $\{a,c\}$, $\{b,c\}$. Adding $\{a,c\}$
+alone gives a topology (its unions and intersections with members of
+$\topo_0$ are $\{a\}$, $\{a,c\}$, $X$, $\varnothing$); likewise $\{b,c\}$
+alone. Adding both forces $\{a,c\}\cap\{b,c\}=\{c\}$, and adding $\{c\}$
+forces $\{a,c\}$ and $\{b,c\}$: either gives the discrete topology. So there
+are four such topologies.
+
+% ---------------------------------------------------------------------
+\solution{topological-spaces:exr:compare}
+Each ray $(a,\infty)$ is open in the usual topology, so the topology of rays
+is coarser; it is strictly coarser, since $(0,1)$ is not a ray. The ray
+$(0,\infty)$ is not cofinite, and the cofinite set $\R\setminus\{0\}$ is not
+a ray (nor $\R$, nor $\varnothing$); so the two topologies are not
+comparable. The closed sets are $\varnothing$, $\R$ and the half-lines
+$(-\infty,a]$. The closure of $\{0\}$ is the smallest of these containing
+$0$, namely $(-\infty,0]$.
+
+% ---------------------------------------------------------------------
+\solution{topological-spaces:exr:union}
+$\topo_1=\{\varnothing,\{a\},X\}$ and $\topo_2=\{\varnothing,\{b\},X\}$. Their
+union contains $\{a\}$ and $\{b\}$ but not $\{a,b\}$.
+
+% ---------------------------------------------------------------------
+\solution{topological-spaces:exr:kuratowski}
+First, $c$ is monotone: if $A\subset B$, then
+$c(B)=c(A\cup B)=c(A)\cup c(B)\supset c(A)$. Call $F$ closed if $c(F)=F$.
+$\varnothing$ is closed by hypothesis, and $X$ is closed since $X\subset
+c(X)\subset X$. If $F,G$ are closed, $c(F\cup G)=F\cup G$. If $F_i$ are
+closed and $F=\bigcap_iF_i$, then $c(F)\subset c(F_i)=F_i$ for each $i$, so
+$c(F)\subset F\subset c(F)$. So the complements of closed sets form a
+topology. For any $A$, $c(A)$ is closed ($c(c(A))=c(A)$) and contains $A$;
+and if $F$ is closed with $A\subset F$, then $c(A)\subset c(F)=F$. So $c(A)$
+is the smallest closed set containing $A$: its closure.
+
+% ---------------------------------------------------------------------
+\solution{topological-spaces:exr:subspace-interior}
+$\interior S\cap A$ is open in $A$ (the trace of an open set) and contained in
+$S$, so it is contained in the largest such set, $\operatorname{Int}_AS$. For
+$S=A=[0,1]\subset\R$: $\operatorname{Int}_AS=A=[0,1]$, while
+$\interior S\cap A=(0,1)$.
+
+% ---------------------------------------------------------------------
+\solution{topological-spaces:exr:cocountable}
+The closed sets are the complements of open sets: $\R$ and the countable
+sets. Two non-empty open sets $U,V$ have countable complements, so
+$\R\setminus(U\cap V)$ is countable and $U\cap V\ne\varnothing$; the space is
+not Hausdorff, hence not metrizable.
+
+Let $x_n\to x$. The set $S=\{x_n:x_n\ne x\}$ is countable, so $U=\R\setminus
+S$ is open, and contains $x$. A tail of the sequence lies in $U$, that is,
+$x_n=x$ for all large $n$. But $\{x\}$ is not open, its complement being
+uncountable. So the convergent sequences are those of the discrete topology,
+while the topology is far from discrete: sequences do not determine this
+topology (see Chapter~\ref*{book-ch:convergence-nets}).
+
+% ---------------------------------------------------------------------
+\solution{topological-spaces:exr:dense-open}
+Let $U,V$ be dense and open, and $W$ non-empty and open. Then $W\cap U$ is
+open and non-empty ($U$ is dense), so it meets $V$
+(Proposition~\ref*{book-topological-spaces:prop:closure}~(iv)). So $U\cap V$ meets
+every non-empty open set: it is dense, and it is open.
+
+If $D$ is dense and $U$ open, a non-empty open subset $W$ of the subspace
+$U$ is open in $X$ (Proposition~\ref*{book-topological-spaces:prop:subspace}~(iii)),
+so it meets $D$, hence $D\cap U$. So $D\cap U$ is dense in $U$.
+
+Two dense sets can be disjoint: $\Q$ and $\R\setminus\Q$.

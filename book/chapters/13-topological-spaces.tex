@@ -1,23 +1,382 @@
-% Chapter 13: Topological Spaces -- not written yet
+% Chapter 13: Topological Spaces
 \chapter{Topological Spaces}
 \label{ch:topological-spaces}
-\chaptersubtitle{Open sets without a distance}
+\chaptersubtitle{Open sets without a metric}
 
-\begin{chapterplan}
+\begin{chapterintro}
+Part~I kept finding that the important notions depend only on the open
+sets: convergence, closure, continuity and compactness are the same for any
+two metrics with the same topology. General topology takes this seriously:
+it starts from a family of subsets declared open, subject to three axioms,
+and forgets the metric altogether. Some spaces need this freedom. The
+topology of pointwise convergence of functions, the weak topologies of
+functional analysis, the Zariski topology of algebraic geometry and the
+topology of convergence in distribution in probability are not defined by a
+natural metric, and some cannot be defined by any. The price is that
+familiar facts can fail: limits of sequences need not be unique, and
+sequences need not detect closure. Part~II identifies which properties
+survive, adds conditions (separation, countability) that restore the others,
+and develops the constructions (products, quotients) that metric spaces
+handle badly.
+
+You will learn:
 \begin{itemize}
-  \item the axioms of a topology; examples: metric, discrete, indiscrete,
-        cofinite, Sierpi\'nski
-  \item closed sets, closure, interior and boundary in a topological space
-  \item comparing topologies: finer and coarser
-  \item subspace topology
-  \item metrizable and non-metrizable spaces
+  \item the axioms of a topology and the standard examples;
+  \item closed sets, closure, interior, boundary and dense sets in a
+        topological space;
+  \item neighbourhoods;
+  \item how to compare topologies on the same set;
+  \item the subspace topology;
+  \item metrizable spaces, the Hausdorff property, and spaces that are not
+        metrizable.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:open-closed}; the rest of Part~I supplies the
+examples.}
+\end{chapterintro}
 
+% =====================================================================
+\section{Topologies}
+\label{topological-spaces:sec:topologies}
+% =====================================================================
+
+\begin{definition}[Topological space]
+\label{topological-spaces:def:topology}
+A \emph{topology} on a set $X$ is a family $\topo$ of subsets of $X$ such
+that
+\begin{enumerate}[label=(T\arabic*)]
+  \item $\varnothing\in\topo$ and $X\in\topo$;
+  \item every union of members of $\topo$ is in $\topo$;
+  \item every intersection of finitely many members of $\topo$ is in
+        $\topo$.
+\end{enumerate}
+The pair $(X,\topo)$ is a \emph{topological space}, and the members of
+$\topo$ are its \emph{open sets}.
+\end{definition}
+
+When the topology is clear, we write $X$ for the space. By induction, (T3)
+is equivalent to: the intersection of two open sets is open.
+
+\begin{example}[Topologies]
+\label{topological-spaces:ex:topologies}
+Let $X$ be a set.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Metric topologies.} The open sets of a metric space form a
+        topology (\cref{open-closed:thm:topology}), the \emph{topology
+        induced} by the metric. On $\R^n$ it is the \emph{usual} or
+        \emph{Euclidean} topology.
+  \item \emph{Discrete and indiscrete.} The discrete topology $\Pow(X)$
+        (every set is open) and the indiscrete topology
+        $\{\varnothing,X\}$. The first is induced by the discrete metric.
+  \item \emph{Cofinite.} $\topo_{\mathrm{cf}}$ consists of $\varnothing$
+        and the sets whose complement is finite. (T2): a union of non-empty
+        cofinite sets has complement contained in the complement of any one
+        of them, so finite. (T3): $X\setminus(U\cap V)=(X\setminus
+        U)\cup(X\setminus V)$ is finite. Similarly, the \emph{cocountable}
+        topology: $\varnothing$ and the sets with countable complement.
+  \item \emph{Sierpiński space.} $X=\{0,1\}$ with
+        $\topo=\{\varnothing,\{1\},X\}$.
+  \item \emph{Particular point.} For $p\in X$, $\topo_p$ consists of
+        $\varnothing$ and the sets containing $p$.
+  \item \emph{Right rays.} On $\R$, the sets $(a,\infty)$, $a\in\R$,
+        together with $\varnothing$ and $\R$. An arbitrary union of rays is a
+        ray (with $a$ the infimum of the left ends) or $\R$; an intersection
+        of two rays is a ray.
+\end{enumerate}
+\end{example}
+
+\begin{mlthread}[Topologies without a metric]
+Two topologies used in machine learning theory are not given by a metric in
+an obvious way. On the set of all functions $\R^d\to\R$, \emph{pointwise
+convergence} ($f_n(x)\to f(x)$ for every $x$) is convergence for a topology
+that no metric induces (\cref{ch:products}). On probability distributions,
+\emph{convergence in distribution}, $\int g\,dP_n\to\int g\,dP$ for every
+bounded continuous $g$, is convergence for the weak topology; on nice spaces
+it happens to be metrizable (by the Wasserstein or Lévy--Prokhorov metrics),
+but it is defined, and best understood, by its open sets. Results such as
+``the empirical distribution converges to the true one'' or ``a GAN
+generator converges to the data distribution'' are statements about these
+topologies.
+\end{mlthread}
+
+% =====================================================================
+\section{Closed sets, closure and interior}
+\label{topological-spaces:sec:closure}
+% =====================================================================
+
+\begin{definition}[Closed set, closure, interior, boundary]
+\label{topological-spaces:def:closure}
+A subset of $X$ is \emph{closed} if its complement is open. For $A\subset
+X$, the \emph{closure} $\cl A$ is the intersection of all closed sets
+containing $A$, the \emph{interior} $\interior A$ is the union of all open
+sets contained in $A$, and the \emph{boundary} is $\bd A=\cl A\setminus
+\interior A$. $A$ is \emph{dense} if $\cl A=X$.
+\end{definition}
+
+By De Morgan's laws, the closed sets satisfy: $\varnothing$ and $X$ are
+closed, arbitrary intersections and finite unions of closed sets are closed.
+So $\cl A$ is the smallest closed set containing $A$ and $\interior A$ the
+largest open set contained in $A$; in a metric space they agree with the
+definitions of \cref{ch:closure-interior}
+(\cref{open-closed:thm:balls-open}).
+
+A \emph{neighbourhood} of a point $x$ is a set $N$ that contains an open
+set $U$ with $x\in U$. A set is open if and only if it is a neighbourhood of
+each of its points: if so, it is the union of the open sets $U_x$ chosen for
+its points.
+
+\begin{proposition}[Closure and interior by neighbourhoods]
+\label{topological-spaces:prop:closure}
+Let $A\subset X$ and $x\in X$.
+\begin{enumerate}[label=(\roman*)]
+  \item $x\in\cl A$ if and only if every open set containing $x$ meets $A$.
+  \item $x\in\interior A$ if and only if $A$ is a neighbourhood of $x$.
+  \item $x\in\bd A$ if and only if every open set containing $x$ meets $A$
+        and $X\setminus A$.
+  \item $X\setminus\cl A=\interior{(X\setminus A)}$; $A$ is dense if and only
+        if it meets every non-empty open set.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If some open $U\ni x$ misses $A$, then $X\setminus U$ is a closed set
+containing $A$ and not $x$, so $x\notin\cl A$. Conversely, if
+$x\notin\cl A$, some closed $F\supset A$ misses $x$, and $X\setminus F$ is an
+open set containing $x$ and missing $A$.
+(ii) is the definition of the interior. (iv) The complement of the smallest
+closed set containing $A$ is the largest open set disjoint from $A$. The
+second statement follows from (i). (iii) combines (i) for $A$ and (ii) in
+the form $x\notin\interior A$ iff every open $U\ni x$ meets $X\setminus A$.
+\end{proof}
+
+The rules of \cref{ch:closure-interior} that were proved from these
+descriptions hold in every topological space: $A\subset\cl A$,
+$\cl{\cl A}=\cl A$, $\cl{A\cup B}=\cl A\cup\cl B$, $A\subset B\Rightarrow
+\cl A\subset\cl B$, and dually for interiors; $\bd A$ is closed and
+$\bd A=\cl A\cap\cl{X\setminus A}$.
+
+\begin{example}[Closures in some spaces]
+\label{topological-spaces:ex:closure}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Cofinite topology on an infinite set.} The closed sets are $X$
+        and the finite sets. So a finite set is its own closure, and every
+        infinite set is dense. Any two non-empty open sets meet.
+  \item \emph{Indiscrete topology.} Every non-empty set is dense; the only
+        open set containing $x$ is $X$.
+  \item \emph{Particular point topology.} $\cl A=X$ if $p\in A$, and
+        $\cl A=A$ if $p\notin A$ (a set not containing $p$ is closed, since
+        its complement contains $p$). So $\{p\}$ is dense.
+  \item \emph{Sierpiński space.} $\cl{\{1\}}=\{0,1\}$ and
+        $\cl{\{0\}}=\{0\}$.
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{Comparing topologies}
+\label{topological-spaces:sec:compare}
+% =====================================================================
+
+\begin{definition}[Finer and coarser]
+\label{topological-spaces:def:finer}
+If $\topo_1\subset\topo_2$ are topologies on $X$, then $\topo_2$ is
+\emph{finer} (or stronger, or larger) and $\topo_1$ \emph{coarser} (weaker,
+smaller).
+\end{definition}
+
+A finer topology has more open sets, hence more closed sets, smaller
+closures, fewer dense sets and fewer convergent sequences. On any set, the
+discrete topology is the finest and the indiscrete the coarsest. On $\R$:
+\[
+  \{\varnothing,\R\}\subset\topo_{\mathrm{cf}}\subset\topo_{\mathrm{usual}}
+  \subset\Pow(\R),
+\]
+and the topology of right rays is coarser than the usual one but not
+comparable with the cofinite one (\cref{topological-spaces:exr:compare}).
+For metrics, ``finer'' is ``topologically stronger''
+(\cref{equivalent-metrics:thm:compare}).
+
+\begin{proposition}[Intersections of topologies]
+\label{topological-spaces:prop:intersection}
+Any intersection of topologies on $X$ is a topology. Hence, for every family
+$\mathcal S$ of subsets of $X$, there is a coarsest topology containing
+$\mathcal S$, the intersection of all topologies containing it; it is the
+topology \emph{generated} by $\mathcal S$.
+\end{proposition}
+
+\begin{proof}
+Each axiom holds in each topology of the family, hence in the intersection.
+The discrete topology contains $\mathcal S$, so the intersection is over a
+non-empty family.
+\end{proof}
+
+A union of two topologies need not be a topology
+(\cref{topological-spaces:exr:union}). The generated topology is described
+explicitly in \cref{ch:bases-neighbourhoods}.
+
+% =====================================================================
+\section{Subspaces}
+\label{topological-spaces:sec:subspaces}
+% =====================================================================
+
+\begin{definition}[Subspace topology]
+\label{topological-spaces:def:subspace}
+For $A\subset X$, the \emph{subspace} (or relative) topology on $A$ is
+$\topo_A=\{U\cap A:U\in\topo\}$.
+\end{definition}
+
+It is a topology: $\bigcup_i(U_i\cap A)=(\bigcup_iU_i)\cap A$ and $(U\cap
+A)\cap(V\cap A)=(U\cap V)\cap A$. For a metric space, it is the topology of
+the metric subspace (\cref{open-closed:thm:subspace}).
+
+\begin{proposition}[Closed sets and closures in subspaces]
+\label{topological-spaces:prop:subspace}
+Let $A\subset X$.
+\begin{enumerate}[label=(\roman*)]
+  \item The closed sets of $A$ are the sets $F\cap A$ with $F$ closed in $X$.
+  \item For $S\subset A$, $\operatorname{Cl}_AS=\cl S\cap A$ (closure in $A$ and in $X$).
+  \item If $A$ is open (closed) in $X$, the open (closed) sets of $A$ are
+        the open (closed) sets of $X$ contained in $A$.
+  \item If $B\subset A\subset X$, the topology of $B$ as a subspace of $A$
+        equals its topology as a subspace of $X$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $A\setminus(U\cap A)=(X\setminus U)\cap A$. (ii) $\cl S\cap A$ is closed
+in $A$ and contains $S$; and if $F\cap A$ is closed in $A$ and contains $S$,
+then $F\supset S$, so $F\supset\cl S$ and $F\cap A\supset\cl S\cap A$.
+(iii) An intersection of two open (closed) sets of $X$ is open (closed) in
+$X$. (iv) $(U\cap A)\cap B=U\cap B$.
+\end{proof}
+
+Interiors do not behave as well: $\operatorname{Int}_AS\supset\interior S\cap A$, with
+strict inclusion in general (\cref{topological-spaces:exr:subspace-interior}).
+
+% =====================================================================
+\section{Metrizable spaces}
+\label{topological-spaces:sec:metrizable}
+% =====================================================================
+
+\begin{definition}[Metrizable, Hausdorff]
+\label{topological-spaces:def:metrizable}
+A topological space is \emph{metrizable} if its topology is induced by some
+metric. It is \emph{Hausdorff} if any two distinct points lie in disjoint
+open sets.
+\end{definition}
+
+\begin{proposition}
+\label{topological-spaces:prop:metrizable-hausdorff}
+Metrizable spaces are Hausdorff, and their one-point sets are closed.
+Subspaces of metrizable spaces are metrizable.
+\end{proposition}
+
+\begin{proof}
+If $x\ne y$ and $r=\frac12d(x,y)$, the balls $\ball xr$ and $\ball yr$ are
+disjoint. One-point sets are closed in a metric space. The subspace topology
+is induced by the restricted metric.
+\end{proof}
+
+\begin{example}[Non-metrizable spaces]
+\label{topological-spaces:ex:non-metrizable}
+The following are not Hausdorff, hence not metrizable: an indiscrete space
+with at least two points; the Sierpiński space ($\{0\}$ is not closed); a
+particular point space with at least two points (every non-empty open set
+contains $p$); an infinite cofinite space (any two non-empty open sets meet);
+$\R$ with the cocountable topology (likewise). Hausdorff spaces that are not
+metrizable exist too, for instance uncountable products of $\R$
+(\cref{ch:products}); deciding which spaces are metrizable is the subject of
+the metrization theorems (\cref{ch:separation}).
+\end{example}
+
+\begin{pitfall}[Properties that are not topological]
+Distances, diameters, balls, boundedness, Cauchy sequences, completeness,
+total boundedness, uniform continuity and Lipschitz constants have no
+meaning in a topological space. The notions of Part~I that survive are those
+of the first block of the table at the end of
+\cref{ch:equivalent-metrics}.
+\end{pitfall}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-\'O Searc\'oid & 4.3--4.4 \\
-L\'opez & 2.1, 2.3, 2.5, 3.3 \\
-McCluskey \& McMaster & 2
-\end{tabular}
+\textbf{López.} Topological spaces and examples are his Section~2.1
+(Definition~2.1.1, Examples~2.2--2.5: discrete, Sierpiński, cofinite,
+particular point), closed sets and comparison of topologies Definitions~2.1.2
+and~2.1.4, the Euclidean topology Section~2.3, subspaces Section~2.5
+(Definition~2.5.1, Theorem~2.5.2), and interior and closure Section~3.3.
+
+\textbf{McCluskey \& McMaster.} Their Chapter~2: topology (Definition~2.1)
+with examples (2.2), neighbourhoods (2.3), closed sets (2.7), closure (2.10,
+Proposition~2.11), subspaces (2.15--2.20), and hereditary properties (2.21).
+
+\textbf{Ó Searcóid.} His Sections~4.3--4.4: the topology of a metric space
+and of a subspace; his Note~4.5.3 and Question~4.3.5 already observe that
+the metric cannot be recovered from the topology.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A topology is a family of subsets containing $\varnothing$ and $X$,
+        closed under arbitrary unions and finite intersections. Examples:
+        metric, discrete, indiscrete, cofinite, cocountable, Sierpiński,
+        particular point.
+  \item Closure (smallest closed superset) and interior (largest open
+        subset) are described by open sets: $x\in\cl A$ iff every open set
+        containing $x$ meets $A$.
+  \item Topologies on a set are ordered by inclusion; intersections of
+        topologies are topologies; every family generates a topology.
+  \item The subspace topology consists of traces $U\cap A$; closures in a
+        subspace are traces of closures.
+  \item Metrizable spaces are Hausdorff; many natural spaces are not.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Small spaces]
+\label{topological-spaces:exr:small}
+List the topologies on a two-point set, and decide which are metrizable.
+How many topologies are there on $\{a,b,c\}$ that contain $\{a\}$ and
+$\{b\}$?
+\end{exercise}
+
+\begin{exercise}[Comparing topologies on $\R$]
+\label{topological-spaces:exr:compare}
+Show that the topology of right rays is coarser than the usual topology and
+not comparable with the cofinite topology. What are the closed sets, and the
+closure of $\{0\}$, in the topology of right rays?
+\end{exercise}
+
+\begin{exercise}[Unions of topologies]
+\label{topological-spaces:exr:union}
+On $X=\{a,b,c\}$, find two topologies whose union is not a topology.
+\end{exercise}
+
+\begin{exercise}[Kuratowski's closure axioms]
+\label{topological-spaces:exr:kuratowski}
+Let $c\colon\Pow(X)\to\Pow(X)$ satisfy $c(\varnothing)=\varnothing$,
+$A\subset c(A)$, $c(c(A))=c(A)$ and $c(A\cup B)=c(A)\cup c(B)$. Show that the
+sets $F$ with $c(F)=F$ are the closed sets of a topology, and that $c(A)$ is
+the closure of $A$ for it.
+\end{exercise}
+
+\begin{exercise}[Interiors in subspaces]
+\label{topological-spaces:exr:subspace-interior}
+Show that $\operatorname{Int}_AS\supset\interior S\cap A$ for $S\subset A\subset X$,
+and give an example in $\R$ where the inclusion is strict.
+\end{exercise}
+
+\begin{exercise}[The cocountable topology]
+\label{topological-spaces:exr:cocountable}
+Show that $\R$ with the cocountable topology is not metrizable, that its
+closed sets are $\R$ and the countable sets, and that a sequence converges
+to $x$ in this topology (every open set containing $x$ contains a tail) only
+if it is eventually equal to $x$. Yet $\{x\}$ is not open.
+\end{exercise}
+
+\begin{exercise}[Dense open sets]
+\label{topological-spaces:exr:dense-open}
+In a topological space, show that the intersection of two dense open sets is
+dense and open, and that $D\cap U$ is dense in $U$ when $D$ is dense and $U$
+is open. Is the intersection of two dense sets dense?
+\end{exercise}
