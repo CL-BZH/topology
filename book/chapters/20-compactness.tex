@@ -1,23 +1,493 @@
-% Chapter 20: Compactness -- not written yet
+% Chapter 20: Compactness
 \chapter{Compactness}
 \label{ch:compactness}
 \chaptersubtitle{Finite subcovers, in any topological space}
 
-\begin{chapterplan}
-\begin{itemize}
-  \item compact spaces and subsets; the finite intersection property
-  \item compact subsets of Hausdorff spaces are closed; continuous bijections
-        from compact to Hausdorff spaces
-  \item Tychonoff's theorem (with Zorn's lemma)
-  \item local compactness; the one-point compactification
-  \item where the metric chapter's results hold in general and where they fail
-\end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+In metric spaces, compactness had many equivalent forms: finite subcovers,
+convergent subsequences, completeness with total boundedness
+(\cref{ch:metric-compactness}). In general spaces they come apart, and the
+open-cover definition is the one that keeps the good properties. Compact
+subsets of Hausdorff spaces are closed, so continuous maps from compact to
+Hausdorff spaces are closed; in particular a continuous bijection between them
+is a homeomorphism. Subsequences must be replaced by subnets: a space is
+compact exactly when every net has a convergent subnet, and there are compact
+spaces with sequences that have no convergent subsequence. The central result
+is Tychonoff's theorem, that every product of compact spaces is compact, which
+we prove with ultrafilters. Finally, a locally compact Hausdorff space becomes
+compact by adding one point, which is how $\R^n$ becomes the sphere $S^n$.
+In machine learning, compactness is the reason a regularized loss has a
+minimizer, and Tychonoff's theorem is the reason spaces of functions can be
+compact in the pointwise topology.
 
+You will learn:
+\begin{itemize}
+  \item compact spaces and subsets, and the finite intersection property;
+  \item compactness and the Hausdorff property: closed maps, homeomorphisms,
+        embeddings;
+  \item compactness through nets and ultrafilters;
+  \item Tychonoff's theorem;
+  \item local compactness and the one-point compactification.
+\end{itemize}
+\prerequisites{\cref{ch:metric-compactness,ch:convergence-nets,ch:products}.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Compact spaces}
+\label{compactness:sec:compact}
+% =====================================================================
+
+\begin{definition}[Compact]
+\label{compactness:def:compact}
+A topological space $X$ is \emph{compact} if every open cover of $X$ has a
+finite subcover. A subset is compact if it is compact as a subspace.
+\end{definition}
+
+Open sets of a subspace $K$ are traces of open sets of $X$, so $K\subset X$ is
+compact iff every family of open sets of $X$ whose union contains $K$ has a
+finite subfamily whose union contains $K$. In particular compactness of $K$
+does not depend on the space in which $K$ sits. By complementation, $X$ is
+compact iff every family of closed sets with the finite intersection property
+has non-empty intersection (as in
+\cref{metric-compactness:thm:equivalent}).
+
+\begin{example}
+\label{compactness:ex:compact}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item Finite spaces, indiscrete spaces and finite unions of compact subsets
+        are compact. A discrete space is compact iff it is finite.
+  \item A cofinite space is compact: one member of a cover leaves out finitely
+        many points, and finitely many more members cover them. In fact every
+        subset is compact. In the cocountable topology on $\R$, only finite
+        sets are compact (\cref{compactness:exr:cofinite}).
+  \item If $x_n\to x$ in any space, $\{x\}\cup\{x_n:n\in\N\}$ is compact: the
+        member of a cover containing $x$ contains all but finitely many
+        $x_n$.
+  \item A metric space is compact in the sense of
+        \cref{ch:metric-compactness} iff its topology is compact; so closed
+        bounded subsets of $\R^n$ are compact, and $\R$ is not.
+\end{enumerate}
+\end{example}
+
+\begin{proposition}[Basic properties]
+\label{compactness:prop:basic}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item A closed subset of a compact space is compact.
+  \item A continuous image of a compact space is compact.
+  \item A continuous real function on a non-empty compact space is bounded and
+        attains its bounds.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Add the open set $X\setminus F$ to a cover of $F$ by open sets of $X$; a
+finite subcover of $X$ gives one of $F$. (ii) If $f\colon X\to Y$ is
+continuous and onto, the preimages of an open cover of $Y$ cover $X$; finitely
+many do, and the corresponding sets cover $Y$. (iii) $f(X)$ is a compact
+subset of $\R$, hence closed and bounded, so it contains its supremum and
+infimum.
+\end{proof}
+
+% =====================================================================
+\section{Compactness and the Hausdorff property}
+\label{compactness:sec:hausdorff}
+% =====================================================================
+
+\begin{proposition}[Separating compact sets]
+\label{compactness:prop:separate}
+Let $X$ be Hausdorff.
+\begin{enumerate}[label=(\roman*)]
+  \item If $K$ is compact and $x\notin K$, there are disjoint open sets
+        $U\ni x$ and $V\supset K$. Hence compact subsets of $X$ are closed.
+  \item Two disjoint compact sets $K$, $L$ lie in disjoint open sets.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) For each $y\in K$, choose disjoint open $U_y\ni x$ and $V_y\ni y$.
+Finitely many $V_{y_1},\dots,V_{y_n}$ cover $K$; take $V=\bigcup_jV_{y_j}$ and
+$U=\bigcap_jU_{y_j}$. So $X\setminus K$ is a neighbourhood of each of its
+points. (ii) For each $x\in K$, (i) gives disjoint open $U_x\ni x$ and
+$V_x\supset L$. Finitely many $U_{x_j}$ cover $K$; take their union and the
+intersection of the $V_{x_j}$.
+\end{proof}
+
+The Hausdorff hypothesis is needed: in an infinite cofinite space, every
+subset is compact, but only finite sets and the whole space are closed.
+
+\begin{theorem}[Maps from compact to Hausdorff spaces]
+\label{compactness:thm:closed-map}
+Let $f\colon X\to Y$ be continuous, $X$ compact and $Y$ Hausdorff. Then $f$ is
+a closed map. Consequently:
+\begin{enumerate}[label=(\roman*)]
+  \item if $f$ is a bijection, it is a homeomorphism;
+  \item if $f$ is injective, it is an embedding;
+  \item if $f$ is surjective, it is a quotient map.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+A closed $F\subset X$ is compact, so $f(F)$ is compact, hence closed in $Y$.
+(i) The inverse of a closed continuous bijection is continuous. (ii) Apply
+(i) to $f\colon X\to f(X)$, noting that $f(X)$ is Hausdorff. (iii) A closed
+continuous surjection is a quotient map (\cref{quotients:prop:recognize}).
+\end{proof}
+
+This extends \cref{quotients:prop:compact} and settles the claim of
+\cref{continuous-maps:sec:embeddings}. It also shows that a compact Hausdorff
+topology cannot be made finer and stay compact, nor coarser and stay Hausdorff
+(\cref{compactness:exr:minimal}).
+
+% =====================================================================
+\section{Nets, filters and sequences}
+\label{compactness:sec:nets}
+% =====================================================================
+
+\begin{theorem}[Compactness by nets]
+\label{compactness:thm:nets}
+A space is compact if and only if every net in it has a cluster point, if and
+only if every net in it has a convergent subnet.
+\end{theorem}
+
+\begin{proof}
+The last two conditions are equivalent by \cref{convergence-nets:thm:cluster}.
+
+Let $X$ be compact and $(x_\alpha)_{\alpha\in D}$ a net. The closed sets
+$T_\alpha=\cl{\{x_\beta:\beta\ge\alpha\}}$ have the finite intersection
+property (an upper bound of $\alpha_1,\dots,\alpha_n$ indexes a point in all
+of them), so some $x$ lies in all of them. Given $N\in\nbhd(x)$ and
+$\alpha_0$, since $x\in T_{\alpha_0}$, $N$ meets $\{x_\beta:\beta\ge\alpha_0
+\}$: $x$ is a cluster point.
+
+Conversely, suppose $X$ is not compact: there is a family $\mathcal C$ of
+closed sets with the finite intersection property and empty intersection.
+Let $D$ be the set of finite subfamilies of $\mathcal C$, directed by
+inclusion, and choose $x_F\in\bigcap F$ for $F\in D$. Let $x\in X$; some
+$C\in\mathcal C$ does not contain $x$, and $N=X\setminus C$ is a
+neighbourhood of $x$. For $F\ge\{C\}$, $x_F\in C$, so $x_F\notin N$: the net
+is eventually outside $N$, and $x$ is not a cluster point. So this net has no
+cluster point.
+\end{proof}
+
+\begin{example}[A compact space with a sequence without convergent
+subsequence]
+\label{compactness:ex:no-subsequence}
+Let $S$ be the set of all sequences $s=(s_1,s_2,\dots)$ of $0$s and $1$s, and
+$X=\{0,1\}^S$ with the product topology, which is compact by Tychonoff's
+theorem below. Define $x_n\in X$ by $x_n(s)=s_n$. Convergence in $X$ is
+pointwise (\cref{products:sec:product}). Given any subsequence $(x_{n_k})$, let $s$ have
+$s_{n_k}=0$ for even $k$ and $s_{n_k}=1$ for odd $k$; then
+$x_{n_k}(s)=s_{n_k}$ does not converge, so $(x_{n_k})$ does not converge. By
+\cref{compactness:thm:nets}, the sequence $(x_n)$ still has convergent
+subnets; none of them is a subsequence.
+\end{example}
+
+For filters, recall from \cref{convergence-nets:sec:filters} that an
+ultrafilter is a maximal filter, and that a filter $\mathcal U$ is an
+ultrafilter iff for every $A\subset X$, $A\in\mathcal U$ or $X\setminus
+A\in\mathcal U$ (\cref{convergence-nets:exr:ultrafilter}). It follows that if
+$A_1\cup\dots\cup A_n\in\mathcal U$, some $A_j\in\mathcal U$: otherwise all
+the complements are in $\mathcal U$, and so is their intersection, which is
+disjoint from the union.
+
+\begin{lemma}[Ultrafilters]
+\label{compactness:lem:ultrafilter}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item Every filter is contained in an ultrafilter.
+  \item If $\mathcal U$ is an ultrafilter on $X$ and $f\colon X\to Y$, then
+        $f_*\mathcal U=\{B\subset Y:f^{-1}(B)\in\mathcal U\}$ is an
+        ultrafilter on $Y$. If $f$ is continuous and $\mathcal U\to x$, then
+        $f_*\mathcal U\to f(x)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Order the filters containing $\mathcal F$ by inclusion. The union of a
+chain of filters is a filter (two members lie in a common filter of the
+chain), so by Zorn's lemma there is a maximal one. (ii) $f_*\mathcal U$ is a
+filter, since $f^{-1}$ preserves intersections and inclusions and
+$f^{-1}(\varnothing)=\varnothing$. For $B\subset Y$, one of $f^{-1}(B)$ and
+$f^{-1}(Y\setminus B)=X\setminus f^{-1}(B)$ is in $\mathcal U$, so one of $B$,
+$Y\setminus B$ is in $f_*\mathcal U$. If $N$ is a neighbourhood of $f(x)$,
+$f^{-1}(N)$ is a neighbourhood of $x$, hence in $\mathcal U$, so
+$N\in f_*\mathcal U$.
+\end{proof}
+
+\begin{theorem}[Compactness by ultrafilters]
+\label{compactness:thm:ultrafilters}
+A space is compact if and only if every ultrafilter on it converges.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be compact and $\mathcal U$ an ultrafilter that converges to no
+point. Each $x$ has an open neighbourhood $O_x\notin\mathcal U$. Finitely many
+$O_x$ cover $X\in\mathcal U$, so one of them is in $\mathcal U$: a
+contradiction.
+
+If $X$ is not compact, let $\mathcal O$ be an open cover with no finite
+subcover. The sets $X\setminus(O_1\cup\dots\cup O_n)$, $O_j\in\mathcal O$, are
+non-empty and closed under finite intersections, so the sets containing one of
+them form a filter, contained in an ultrafilter $\mathcal U$. If
+$\mathcal U\to x$, choose $O\in\mathcal O$ containing $x$: then
+$O\in\mathcal U$ and $X\setminus O\in\mathcal U$, which is impossible.
+\end{proof}
+
+% =====================================================================
+\section{Tychonoff's theorem}
+\label{compactness:sec:tychonoff}
+% =====================================================================
+
+\begin{lemma}[Convergence in products]
+\label{compactness:lem:product-filters}
+A filter $\mathcal F$ on $X=\prod_iX_i$ converges to $x$ if and only if
+$(\pi_i)_*\mathcal F$ converges to $x_i$ for every $i$.
+\end{lemma}
+
+\begin{proof}
+Necessity holds because projections are continuous (the proof of
+\cref{compactness:lem:ultrafilter}~(ii) does not use maximality). Conversely,
+every neighbourhood of $x$ contains a basic one
+$\bigcap_{i\in F}\pi_i^{-1}(V_i)$, with $F$ finite and $V_i$ a neighbourhood
+of $x_i$. Each $\pi_i^{-1}(V_i)$ is in $\mathcal F$ since $V_i\in(\pi_i)_*
+\mathcal F$, hence so is their finite intersection, and every superset.
+\end{proof}
+
+\begin{theorem}[Tychonoff]
+\label{compactness:thm:tychonoff}
+A product of compact spaces is compact.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal U$ be an ultrafilter on $X=\prod_iX_i$. For each $i$,
+$(\pi_i)_*\mathcal U$ is an ultrafilter on the compact space $X_i$, so it
+converges to some $x_i$ (\cref{compactness:lem:ultrafilter,compactness:thm:ultrafilters}); choose one for each $i$. By
+\cref{compactness:lem:product-filters}, $\mathcal U\to x=(x_i)_i$. So every
+ultrafilter on $X$ converges, and $X$ is compact.
+\end{proof}
+
+The proof uses the axiom of choice twice (Zorn's lemma, and choosing the
+limits $x_i$), and this cannot be avoided: Tychonoff's theorem implies the
+axiom of choice. For finitely many factors there is an elementary proof by the
+``tube lemma'' (\cref{compactness:exr:tube}). The converse holds: if the
+product is non-empty and compact, so are the factors, as continuous images.
+
+\begin{example}
+\label{compactness:ex:tychonoff}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item The Hilbert cube $[0,1]^\N$, the Cantor space $\{0,1\}^\N$
+        (homeomorphic to the Cantor set) and $[0,1]^I$ for any set $I$ are
+        compact.
+  \item The functions $f\colon I\to[-1,1]$ form a compact subset of $\R^I$
+        with pointwise convergence. Closed subsets of it, such as the
+        $1$-Lipschitz functions on a metric space $I$, are compact too. This
+        is the source of many compactness theorems in analysis (for instance
+        the Banach--Alaoglu theorem in the companion book on functional
+        analysis).
+\end{enumerate}
+\end{example}
+
+\begin{mlthread}[Why regularized losses have minimizers]
+Gradient descent looks for a minimizer of a loss $\mathcal L\colon\R^p\to
+[0,\infty)$, but a continuous function on a non-compact space need not have
+one: logistic regression on separable data has a loss that decreases to $0$
+along a ray, with no minimizer. Adding a penalty $\lambda\norm\theta^2$ makes
+the sublevel sets $\{\mathcal L+\lambda\norm\cdot^2\le c\}$ closed and
+bounded, hence compact, and a minimizer exists
+(\cref{compactness:exr:coercive}). Tychonoff's theorem appears in learning
+theory too: hypothesis classes of functions with values in $[-1,1]$ are
+compact for pointwise convergence (\cref{compactness:ex:tychonoff}), so a
+sequence of predictors always has a cluster point there, though perhaps no
+convergent subsequence (\cref{compactness:ex:no-subsequence}).
+\end{mlthread}
+
+% =====================================================================
+\section{Local compactness and the one-point compactification}
+\label{compactness:sec:local}
+% =====================================================================
+
+\begin{definition}[Locally compact]
+\label{compactness:def:local}
+A space is \emph{locally compact} if every point has a compact
+neighbourhood.
+\end{definition}
+
+$\R^n$, discrete spaces, compact spaces and closed subspaces of locally
+compact spaces are locally compact; $\Q$, the Sorgenfrey line
+(\cref{compactness:exr:sorgenfrey}) and infinite-dimensional normed spaces
+(\cref{metric-compactness:thm:riesz}) are not.
+
+\begin{definition}[One-point compactification]
+\label{compactness:def:alexandroff}
+Let $X$ be a space and $\infty$ a point not in $X$. On $X^*=X\cup\{\infty\}$,
+declare open the open subsets of $X$ and the sets $\{\infty\}\cup(X\setminus
+K)$ with $K\subset X$ compact and closed.
+\end{definition}
+
+\begin{theorem}[One-point compactification]
+\label{compactness:thm:alexandroff}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item $X^*$ is a compact topological space containing $X$ as an open
+        subspace; $X$ is dense in $X^*$ iff $X$ is not compact.
+  \item $X^*$ is Hausdorff if and only if $X$ is Hausdorff and locally
+        compact.
+  \item If $Y$ is compact Hausdorff, $p\in Y$, and $h\colon X\to
+        Y\setminus\{p\}$ is a homeomorphism, then $h$ extends to a
+        homeomorphism $X^*\to Y$ with $\infty\mapsto p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Topology: unions and finite intersections of open sets of the second kind
+correspond to intersections and finite unions of compact closed sets, which
+are compact and closed; $U\cap(\{\infty\}\cup(X\setminus K))=U\setminus K$ and
+$U\cup(\{\infty\}\cup(X\setminus K))=\{\infty\}\cup(X\setminus(K\setminus
+U))$, where $K\setminus U$ is compact and closed. The traces on $X$ are open
+sets of $X$, and every open set of $X$ is open in $X^*$, so $X$ is an open
+subspace. Compactness: a member $\{\infty\}\cup(X\setminus K)$ of an open cover
+contains $\infty$, and finitely many members cover the compact set $K$. $X$ is
+not dense iff $\{\infty\}$ is open iff $X$ is compact.
+
+(ii) $X$ is a subspace of $X^*$, so if $X^*$ is Hausdorff so is $X$, and for
+$x\in X$, disjoint open sets $U\ni x$ and $\{\infty\}\cup(X\setminus K)$ give
+$U\subset K$: $K$ is a compact neighbourhood of $x$. Conversely, two points of
+$X$ are separated in $X$, and $x\in X$ is separated from $\infty$ by
+$\interior K$ and $\{\infty\}\cup(X\setminus K)$, where $K$ is a compact
+neighbourhood of $x$, closed since $X$ is Hausdorff.
+
+(iii) Let $H$ extend $h$ by $H(\infty)=p$; it is a bijection. Let $V\subset
+Y$ be open. If $p\notin V$, $H^{-1}(V)=h^{-1}(V)$ is open in $X$. If $p\in V$,
+$Y\setminus V$ is closed in $Y$, hence compact, and lies in $Y\setminus\{p\}$;
+so $K=h^{-1}(Y\setminus V)$ is compact, and closed in $X$ (which is Hausdorff
+as a subspace of $Y$), and $H^{-1}(V)=\{\infty\}\cup(X\setminus K)$ is open. So
+$H$ is a continuous bijection from a compact space to a Hausdorff space, a
+homeomorphism by \cref{compactness:thm:closed-map}.
+\end{proof}
+
+\begin{example}
+\label{compactness:ex:alexandroff}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item $(\R^n)^*\cong S^n$: stereographic projection is a homeomorphism from
+        $S^n$ minus the north pole onto $\R^n$
+        (\cref{continuous-maps:prop:stereographic}), and $S^n$ is compact
+        Hausdorff.
+  \item $\N^*\cong\{0\}\cup\{\frac1n:n\in\N\}$, with $\infty\mapsto0$.
+  \item $(0,1)^*$ is a circle and $[0,1)^*\cong[0,1]$
+        (\cref{compactness:exr:alexandroff}).
+  \item $\Q^*$ is compact and not Hausdorff.
+\end{enumerate}
+\end{example}
+
+\begin{keyidea}[What survives from metric spaces]
+In general spaces: compactness is preserved by continuous maps, closed
+subsets and products, and gives extreme values; compact subsets are closed if
+the space is Hausdorff. What needs metrics is the equivalence with
+sequential compactness (\cref{compactness:ex:no-subsequence}), and everything
+about Cauchy sequences, total boundedness, Lebesgue numbers and uniform
+continuity, which needs metrics (or at least a uniform structure).
+\end{keyidea}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-\'O Searc\'oid & 12 (cover arguments) \\
-L\'opez & 9.1 \\
-McCluskey \& McMaster & 4 (Compactness, Local compactness), 5
-\end{tabular}
+\textbf{Ó Searcóid.} His Chapter~12 treats compact metric spaces (the
+book's \cref{ch:metric-compactness}); the open-cover arguments of 12.2--12.5
+(compact subsets, continuity, unions and intersections, finite products) are
+the ones that hold in every topological space.
+
+\textbf{López.} His Chapter~9: compact spaces (Definition~9.1.1,
+Proposition~9.1.2 on subsets, Theorem~9.1.3 with closed sets and bases),
+compact subsets of Hausdorff spaces (Proposition~9.1.5), maps from compact to
+Hausdorff spaces (Theorem~9.1.6), and Tychonoff's theorem for two factors
+(Theorem~9.1.7, by the tube argument). His Theorem~9.2.3 is the
+accumulation-point form of Bolzano--Weierstrass in compact spaces.
+
+\textbf{McCluskey \& McMaster.} Compactness and local compactness in their
+Chapter~4 (Definitions~4.11 and~4.21, Lemma~4.16, Theorem~4.18 for metrizable
+spaces), compactness by filters (Proposition~3.43), Tychonoff's theorem
+(5.28 for finitely many factors, 5.36 in general, via Alexander's subbase
+lemma 5.35), and compact sets in Hausdorff spaces (6.6--6.9, 6.23).
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item Compactness: every open cover has a finite subcover; equivalently,
+        closed families with the finite intersection property meet.
+  \item Closed subsets and continuous images of compact sets are compact;
+        in Hausdorff spaces compact sets are closed, and continuous maps
+        from compact to Hausdorff spaces are closed.
+  \item Compact iff every net has a convergent subnet iff every ultrafilter
+        converges; sequences are not enough.
+  \item Tychonoff: products of compact spaces are compact.
+  \item A locally compact Hausdorff space is an open dense subspace of a
+        compact Hausdorff space with one more point; $(\R^n)^*\cong S^n$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Cofinite and cocountable]
+\label{compactness:exr:cofinite}
+Show that every subset of a cofinite space is compact, and that the compact
+subsets of $\R$ with the cocountable topology are the finite sets.
+\end{exercise}
+
+\begin{exercise}[Intersections of compact sets]
+\label{compactness:exr:intersections}
+Show that in a Hausdorff space, an intersection of compact sets is compact.
+Using the line with two origins (\cref{quotients:exr:two-origins}), show
+that this fails without the Hausdorff property.
+\end{exercise}
+
+\begin{exercise}[Compact subsets of the Sorgenfrey line]
+\label{compactness:exr:sorgenfrey}
+Show that every compact subset $K$ of the Sorgenfrey line is countable, and
+deduce that the Sorgenfrey line is not locally compact.
+\hint{for $x\in K$, cover $K$ by $[x,\infty)$ and the sets
+$(-\infty,x-\frac1n)$, and show that $K\cap(x-\eps_x,x)=\varnothing$ for some
+$\eps_x>0$.}
+\end{exercise}
+
+\begin{exercise}[Comparing compact Hausdorff topologies]
+\label{compactness:exr:minimal}
+Let $\tau\subset\tau'$ be topologies on $X$ with $(X,\tau')$ compact and
+$(X,\tau)$ Hausdorff. Show that $\tau=\tau'$.
+\end{exercise}
+
+\begin{exercise}[The tube lemma and closed graphs]
+\label{compactness:exr:tube}
+Let $Y$ be compact.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that if $W\subset X\times Y$ is open and contains
+        $\{x\}\times Y$, then $W$ contains $U\times Y$ for some open $U\ni x$.
+        Deduce that the projection $X\times Y\to X$ is a closed map, and that
+        $X\times Y$ is compact when $X$ is.
+  \item Let $Y$ also be Hausdorff. Show that $f\colon X\to Y$ is continuous if
+        and only if its graph is closed in $X\times Y$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Unique cluster points]
+\label{compactness:exr:unique-cluster}
+Show that a net in a compact space with exactly one cluster point $x$
+converges to $x$.
+\end{exercise}
+
+\begin{exercise}[One-point compactifications]
+\label{compactness:exr:alexandroff}
+Show that $(0,1)^*$ is homeomorphic to the circle $S^1$ and $[0,1)^*$ to
+$[0,1]$.
+\end{exercise}
+
+\begin{exercise}[Coercive functions]
+\label{compactness:exr:coercive}
+Let $f\colon\R^n\to\R$ be continuous with $f(x)\to\infty$ as
+$\norm x\to\infty$. Show that $f$ attains its minimum. Deduce that
+$\theta\mapsto\mathcal L(\theta)+\lambda\norm\theta^2$ has a minimizer when
+$\mathcal L\ge0$ is continuous and $\lambda>0$.
+\end{exercise}

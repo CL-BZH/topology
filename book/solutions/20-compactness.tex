@@ -1,2 +1,115 @@
-% Solutions to the exercises of Chapter 20: Compactness
-% (none yet: the chapter is not written)
+% Solutions to the exercises of Chapter 20 (Compactness)
+\solchapter{ch:compactness}{Compactness}
+
+% ---------------------------------------------------------------------
+\solution{compactness:exr:cofinite}
+Let $K$ be a non-empty subset of a cofinite space and $\mathcal O$ a family of
+open sets covering $K$. A member $O_0$ containing a point of $K$ is non-empty,
+so it misses only finitely many points of $X$, among them finitely many
+points of $K$, each in some member of $\mathcal O$. These finitely many
+members and $O_0$ cover $K$.
+
+In the cocountable topology, finite sets are compact. Let $K$ be infinite and
+choose distinct $a_1,a_2,\ldots\in K$; let $C=\{a_n:n\in\N\}$. The sets
+$O_n=(\R\setminus C)\cup\{a_n\}$ are open (their complements are countable)
+and cover $K$. Any finitely many of them, $O_1,\dots,O_N$ say (after enlarging
+the list), miss $a_{N+1}$. So $K$ is not compact.
+
+% ---------------------------------------------------------------------
+\solution{compactness:exr:intersections}
+In a Hausdorff space compact sets are closed
+(Proposition~\ref*{book-compactness:prop:separate}), so an intersection of
+compact sets is closed, and it is a closed subset of any one of them, hence
+compact (Proposition~\ref*{book-compactness:prop:basic}).
+
+In the line with two origins, let $q\colon\R\times\{0,1\}\to X$ be the quotient
+map, $A=q([-1,1]\times\{0\})$ and $B=q([-1,1]\times\{1\})$. They are compact,
+as continuous images of compact sets. Their intersection is
+$q\bigl(([-1,1]\setminus\{0\})\times\{0\}\bigr)$, which lies in the open set
+$U_0=q(\R\times\{0\})$; by the solution of
+Exercise~\ref*{book-quotients:exr:two-origins}, $q$ restricts to a homeomorphism
+from $\R\times\{0\}$ onto $U_0$. So $A\cap B$ is homeomorphic to
+$[-1,1]\setminus\{0\}$, which is not compact (the open sets $\{t:\abs t>\frac1n
+\}$ cover it with no finite subcover).
+
+% ---------------------------------------------------------------------
+\solution{compactness:exr:sorgenfrey}
+In the Sorgenfrey line, $[x,\infty)$ and $(-\infty,x-\frac1n)$ are open, and
+together they cover $\R$. If $K$ is compact and $x\in K$, finitely many of
+them cover $K$, so $K\subset[x,\infty)\cup(-\infty,x-\frac1N)$ for some $N$:
+with $\eps_x=\frac1N$, $K\cap(x-\eps_x,x)=\varnothing$. The intervals
+$I_x=(x-\eps_x,x)$, $x\in K$, are pairwise disjoint: if $x<y$ in $K$ and
+$z\in I_x\cap I_y$, then $y-\eps_y<z<x<y$, so $x\in K\cap I_y$, which is
+impossible. Choosing a rational in each $I_x$ gives an injection of $K$ into
+$\Q$, so $K$ is countable.
+
+A neighbourhood of $x$ contains some $[x,x+\delta)$, which is uncountable; so
+no neighbourhood is compact, and the Sorgenfrey line is not locally compact.
+
+% ---------------------------------------------------------------------
+\solution{compactness:exr:minimal}
+The identity $(X,\tau')\to(X,\tau)$ is continuous, since $\tau\subset\tau'$.
+It is a bijection from a compact space onto a Hausdorff space, hence a
+homeomorphism (Theorem~\ref*{book-compactness:thm:closed-map}): its inverse is
+continuous, so $\tau'\subset\tau$.
+
+% ---------------------------------------------------------------------
+\solution{compactness:exr:tube}
+(a) For each $y\in Y$, $(x,y)\in W$, so there are open $U_y\ni x$ and
+$V_y\ni y$ with $U_y\times V_y\subset W$. Finitely many $V_{y_1},\dots,
+V_{y_n}$ cover $Y$; then $U=\bigcap_jU_{y_j}$ is an open neighbourhood of $x$
+with $U\times Y\subset\bigcup_jU_{y_j}\times V_{y_j}\subset W$.
+
+If $F\subset X\times Y$ is closed and $x\notin\pi(F)$, then $\{x\}\times Y$
+lies in the open set $W=(X\times Y)\setminus F$, so some $U\times Y\subset W$:
+$U$ is a neighbourhood of $x$ disjoint from $\pi(F)$. So $\pi(F)$ is closed.
+
+If $X$ is also compact and $\mathcal O$ is an open cover of $X\times Y$, for
+each $x$ the compact set $\{x\}\times Y$ (homeomorphic to $Y$) is covered by
+finitely many members of $\mathcal O$, whose union contains a tube
+$U_x\times Y$. Finitely many $U_x$ cover $X$, and the corresponding finitely
+many finite families cover $X\times Y$.
+
+(b) Let $G$ be the graph. If $f$ is continuous and $y\ne f(x)$, choose
+disjoint open $V\ni y$ and $V'\ni f(x)$; then $f^{-1}(V')\times V$ is a
+neighbourhood of $(x,y)$ disjoint from $G$, so $G$ is closed. Conversely, if
+$G$ is closed and $C\subset Y$ is closed, then
+$f^{-1}(C)=\pi\bigl(G\cap(X\times C)\bigr)$ is the projection of a closed set,
+hence closed by (a). (This direction does not use the Hausdorff property.)
+
+% ---------------------------------------------------------------------
+\solution{compactness:exr:unique-cluster}
+Let $(x_\alpha)_{\alpha\in D}$ be such a net and suppose it does not converge
+to $x$: there is an open neighbourhood $N$ of $x$ such that
+$D'=\{\alpha:x_\alpha\notin N\}$ is cofinal in $D$ (for every $\alpha_0$ there
+is $\alpha\ge\alpha_0$ in $D'$). Then $D'$ is directed (an upper bound in $D$ of
+two elements of $D'$ is below some element of $D'$), and
+$(x_\alpha)_{\alpha\in D'}$ is a subnet (the inclusion is cofinal). It lies in
+the closed, hence compact, set $X\setminus N$, so it has a cluster point $y$
+in $X\setminus N$ (Theorem~\ref*{book-compactness:thm:nets}). A cluster point
+of a subnet is a cluster point of the net, so $y$ is a cluster point of
+$(x_\alpha)$ different from $x$: a contradiction.
+
+% ---------------------------------------------------------------------
+\solution{compactness:exr:alexandroff}
+We use (iii) of Theorem~\ref*{book-compactness:thm:alexandroff}.
+
+$[0,1]$ is compact Hausdorff and $[0,1]\setminus\{1\}=[0,1)$, so
+$[0,1)^*\cong[0,1]$.
+
+Let $p=(1,0)\in S^1$ and $h(t)=(\cos2\pi t,\sin2\pi t)$ for $t\in(0,1)$. It is
+a continuous bijection onto $S^1\setminus\{p\}$. Its inverse is continuous:
+for $\theta=2\pi t\in(0,2\pi)$, the half-angle formula
+$\cot\frac\theta2=\frac{\sin\theta}{1-\cos\theta}$ gives
+$h^{-1}(x,y)=\frac1\pi\operatorname{arccot}\frac y{1-x}$, with
+$\operatorname{arccot}\colon\R\to(0,\pi)$ continuous and $1-x>0$ on
+$S^1\setminus\{p\}$. As $S^1$ is compact Hausdorff, $(0,1)^*\cong S^1$.
+
+% ---------------------------------------------------------------------
+\solution{compactness:exr:coercive}
+Fix $x_0$. There is $R$ with $f(x)>f(x_0)$ for $\norm x>R$. The closed ball
+$\cball0R$ is compact and contains $x_0$, so $f$ attains a minimum on it at
+some $x^*$ (Proposition~\ref*{book-compactness:prop:basic}), with
+$f(x^*)\le f(x_0)<f(x)$ for $\norm x>R$. So $f(x^*)$ is the global minimum.
+For $f(\theta)=\mathcal L(\theta)+\lambda\norm\theta^2$, continuity is clear
+and $f(\theta)\ge\lambda\norm\theta^2\to\infty$.
