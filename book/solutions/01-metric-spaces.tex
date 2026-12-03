@@ -1,2 +1,251 @@
-% Solutions to the exercises of Chapter 1: Metric Spaces
-% (none yet: the chapter is not written)
+% Solutions to the exercises of Chapter 1 (Metric Spaces)
+\solchapter{ch:metric-spaces}{Metric Spaces}
+
+% ---------------------------------------------------------------------
+\solution{metric-spaces:exr:sum-max}
+\emph{Sum.} $d(a,b)+e(a,b)\ge0$, with equality if and only if both terms
+are $0$ (they are non-negative), that is, if and only if $a=b$. Symmetry is
+that of $d$ and $e$. Adding the triangle inequalities
+$d(a,b)\le d(a,c)+d(c,b)$ and $e(a,b)\le e(a,c)+e(c,b)$ gives that of
+$d+e$.
+
+\emph{Maximum.} Write $m=\max\{d,e\}$. Then $m(a,b)\ge0$, and $m(a,b)=0$ if
+and only if $d(a,b)=e(a,b)=0$, that is, $a=b$. Symmetry is clear. For the
+triangle inequality,
+\[
+  d(a,b)\le d(a,c)+d(c,b)\le m(a,c)+m(c,b),
+\]
+and in the same way $e(a,b)\le m(a,c)+m(c,b)$; the larger of $d(a,b)$ and
+$e(a,b)$ is therefore also at most $m(a,c)+m(c,b)$.
+
+\emph{Multiple.} $\lambda d(a,b)\ge0$ with equality if and only if
+$d(a,b)=0$, because $\lambda>0$; symmetry is clear; multiplying the
+triangle inequality of $d$ by $\lambda>0$ gives that of $\lambda d$.
+
+\emph{Minimum.} The two functions of the statement are metrics: they come
+from the norms $\abs{x_1}+2\abs{x_2}$ and $2\abs{x_1}+\abs{x_2}$ (each is
+non-negative, vanishes only at $0$, is homogeneous, and satisfies the
+triangle inequality coordinate by coordinate). Let $a=(0,0)$, $c=(1,0)$,
+$b=(1,1)$ and $m=\min\{d,e\}$. Then
+\[
+  m(a,c)=\min\{1,2\}=1,\qquad m(c,b)=\min\{2,1\}=1,\qquad
+  m(a,b)=\min\{1+2,\,2+1\}=3,
+\]
+and $3>1+1$: the triangle inequality fails, and $\min\{d,e\}$ is not a
+metric.
+
+% ---------------------------------------------------------------------
+\solution{metric-spaces:exr:sqrt}
+Let $\varphi(t)=\sqrt t$ on $[0,\infty)$. It vanishes only at $0$ and is
+increasing. It is subadditive: for $s,t\ge0$, both $\sqrt{s+t}$ and
+$\sqrt s+\sqrt t$ are non-negative, and
+\[
+  \bigl(\sqrt s+\sqrt t\bigr)^2=s+t+2\sqrt{st}\ge s+t=\bigl(\sqrt{s+t}\bigr)^2,
+\]
+so $\sqrt{s+t}\le\sqrt s+\sqrt t$. By
+Lemma~\ref*{book-metric-spaces:lem:subadditive}, $\sqrt d$ is a metric. With the
+Euclidean metric of $\R$, the distances between $0$, $1$ and $4$ are
+\[
+  \sqrt{\abs{0-1}}=1,\qquad\sqrt{\abs{1-4}}=\sqrt3\approx1.732,\qquad
+  \sqrt{\abs{0-4}}=2,
+\]
+and indeed $2\le1+1.732$.
+
+% ---------------------------------------------------------------------
+\solution{metric-spaces:exr:between}
+Let $s=a-x$ and $t=x-b$, so that $s+t=a-b$. We first show that
+$\abs{s+t}=\abs s+\abs t$ if and only if $st\ge0$. Both sides are
+non-negative, so the equality is equivalent to the equality of their
+squares:
+\[
+  \abs{s+t}^2=s^2+2st+t^2,\qquad\bigl(\abs s+\abs t\bigr)^2
+  =s^2+2\abs{st}+t^2 .
+\]
+These are equal if and only if $st=\abs{st}$, that is, $st\ge0$.
+
+Now $st\ge0$ means that $s$ and $t$ are both $\ge0$ or both $\le0$. Both
+$\ge0$: $a-x\ge0$ and $x-b\ge0$, that is, $b\le x\le a$. Both $\le0$:
+$a\le x\le b$. So $\abs{a-b}=\abs{a-x}+\abs{x-b}$ if and only if $x$ lies
+between $a$ and $b$.
+
+% ---------------------------------------------------------------------
+\solution{metric-spaces:exr:inverse}
+Let $f\colon\tilde\N\to\R$ be given by $f(n)=\frac1n$ for $n\in\N$ and
+$f(\infty)=0$. It is injective: the numbers $\frac1n$ are distinct and
+non-zero. The metric pulled back from the Euclidean metric of $\R$ is
+\[
+  \abs{f(m)-f(n)}=\Bigl|\frac1m-\frac1n\Bigr|,\qquad
+  \abs{f(n)-f(\infty)}=\frac1n,\qquad\abs{f(\infty)-f(\infty)}=0,
+\]
+which is $d$. By Proposition~\ref*{book-metric-spaces:prop:pullback}, $d$ is a metric.
+
+The points at distance less than $\frac1{100}$ from $\infty$ are $\infty$
+itself and the integers $n$ with $\frac1n<\frac1{100}$, that is,
+$n\ge101$.
+
+% ---------------------------------------------------------------------
+\solution{metric-spaces:exr:intervals}
+Let $f\colon\mathcal I\to\R\times\R$, $f([a,b])=(a,b)$. It is well defined
+and injective, because a closed bounded interval determines its end
+points: $a$ is its least element and $b$ its greatest. Give $\R\times\R$ the
+product metric $\mu_\infty$ of Theorem~\ref*{book-metric-spaces:thm:product} (each
+factor with its Euclidean metric). Then
+\[
+  \mu_\infty\bigl(f([a,b]),f([r,s])\bigr)=\max\{\abs{a-r},\abs{b-s}\}
+  =D([a,b],[r,s]),
+\]
+so $D$ is the metric pulled back by $f$, and is a metric by
+Proposition~\ref*{book-metric-spaces:prop:pullback}. For the given intervals,
+\[
+  D([0.5,2.2],[1.5,2.8])=\max\{\abs{0.5-1.5},\abs{2.2-2.8}\}
+  =\max\{1,0.6\}=1 .
+\]
+
+% ---------------------------------------------------------------------
+\solution{metric-spaces:exr:ultrametric}
+\emph{(a)} By symmetry of the roles of $a$ and $b$, we may suppose
+$d(a,c)<d(c,b)$. The ultrametric inequality gives
+$d(a,b)\le\max\{d(a,c),d(c,b)\}=d(c,b)$. It also gives, for the points
+$c,b$ with intermediate point $a$,
+\[
+  d(c,b)\le\max\{d(c,a),d(a,b)\}.
+\]
+The maximum on the right cannot be $d(c,a)$, which is smaller than
+$d(c,b)$; so it is $d(a,b)$, and $d(c,b)\le d(a,b)$. Hence
+$d(a,b)=d(c,b)=\max\{d(a,c),d(c,b)\}$.
+
+\emph{(b)} The exponent $k$ is well defined: if
+$p^k\frac rs=p^l\frac uv$ with $k<l$ and $r,s,u,v$ not divisible by $p$,
+then $rv=p^{l-k}us$, so $p$ divides $rv$; since $p$ is prime, it divides
+$r$ or $v$, a contradiction. By symmetry $k>l$ is impossible too.
+
+Now let $x,y\in\Q$. If $x=0$, $y=0$ or $x+y=0$, the inequality
+$\abs{x+y}_p\le\max\{\abs x_p,\abs y_p\}$ is clear (the left-hand side is
+then $\abs y_p$, $\abs x_p$ or $0$). Otherwise write $x=p^k\frac rs$ and
+$y=p^l\frac uv$ as in the statement, with, say, $k\le l$. Then
+\[
+  x+y=p^k\,\frac{rv+p^{l-k}us}{sv}.
+\]
+The integer $N=rv+p^{l-k}us$ is non-zero (since $x+y\ne0$); write
+$N=p^jN'$ with $j\ge0$ and $p$ not dividing $N'$. The integer $sv$ is not
+divisible by $p$. So $x+y=p^{k+j}\frac{N'}{sv}$ and
+\[
+  \abs{x+y}_p=p^{-k-j}\le p^{-k}=\max\{p^{-k},p^{-l}\}
+  =\max\{\abs x_p,\abs y_p\},
+\]
+where $p^{-k}\ge p^{-l}$ because $k\le l$.
+
+$d_p$ is a metric: $\abs{x-y}_p\ge0$ with equality if and only if $x=y$;
+$\abs{y-x}_p=\abs{-(x-y)}_p=\abs{x-y}_p$ (replace $r$ by $-r$); and with
+$x-y=(x-z)+(z-y)$,
+\[
+  d_p(x,y)\le\max\{d_p(x,z),d_p(z,y)\}\le d_p(x,z)+d_p(z,y).
+\]
+The first inequality is the ultrametric property.
+
+\emph{(c)} With $p=3$: $9=3^2\cdot\frac11$, so $d_3(0,9)=3^{-2}=\frac19$;
+$\frac19=3^{-2}\cdot\frac11$, so $d_3(0,\frac19)=3^{2}=9$; $10-1=9$, so
+$d_3(1,10)=\frac19$; $2-\frac52=-\frac12=3^0\cdot\frac{-1}{2}$, so
+$d_3(2,\frac52)=3^0=1$. Large powers of $3$ are $3$-adically small.
+
+% ---------------------------------------------------------------------
+\solution{metric-spaces:exr:railway}
+Say that $a,b\in\R^2$ are \emph{aligned} if some line through $0$ contains
+both. Every point is aligned with itself and with $0$; if $c\ne0$ and $c$
+is aligned with $a$ and with $b$, then $a$ and $b$ both lie on the line
+$\R c$, so they are aligned. In all cases
+$\rho(a,b)\ge\norm{a-b}_2$, since $\norm{a-b}_2\le\norm a_2+\norm b_2$.
+
+\emph{Positivity.} If $a,b$ are aligned, $\rho(a,b)=\norm{a-b}_2$, which is
+$\ge0$ and is $0$ only for $a=b$. If they are not aligned, neither is $0$,
+and $\rho(a,b)=\norm a_2+\norm b_2>0$. \emph{Symmetry} is clear.
+
+\emph{Triangle inequality.} Let $a,b,c\in\R^2$; we show
+$\rho(a,b)\le\rho(a,c)+\rho(c,b)$. If $a,b$ are aligned,
+$\rho(a,b)=\norm{a-b}_2\le\norm{a-c}_2+\norm{c-b}_2\le\rho(a,c)+\rho(c,b)$.
+Suppose now $a,b$ are not aligned, so $\rho(a,b)=\norm a_2+\norm b_2$.
+\begin{itemize}
+  \item If $c$ is not aligned with $a$:
+        $\rho(a,c)=\norm a_2+\norm c_2$ and
+        $\rho(c,b)\ge\norm{c-b}_2\ge\norm b_2-\norm c_2$, so the sum is at
+        least $\norm a_2+\norm b_2$.
+  \item If $c$ is aligned with $a$ but not with $b$: in the same way,
+        $\rho(c,b)=\norm c_2+\norm b_2$ and
+        $\rho(a,c)\ge\norm a_2-\norm c_2$.
+  \item If $c$ is aligned with both: then $c=0$ (otherwise $a$ and $b$
+        would be aligned), and $\rho(a,0)+\rho(0,b)=\norm a_2+\norm b_2$.
+\end{itemize}
+
+\emph{Computations.} $(1,0)$ and $(2,0)$ lie on the horizontal axis, so
+$\rho=\norm{(-1,0)}_2=1$. $(1,0)$ and $(0,1)$ are not aligned, so
+$\rho=1+1=2$: the trip goes through the capital.
+
+% ---------------------------------------------------------------------
+\solution{metric-spaces:exr:tent}
+The function $f_n$ is non-negative, so $d_1(f_n,0)=\int_0^1f_n$, the area
+of a triangle with base $\frac1n$ and height $1$:
+\[
+  d_1(f_n,0)=\int_0^{1/n}(1-nx)\,dx=\frac1n-n\cdot\frac{1}{2n^2}
+  =\frac1{2n}.
+\]
+And $d_\infty(f_n,0)=\sup_x f_n(x)=f_n(0)=1$. As $n\to\infty$,
+$d_1(f_n,0)\to0$ while $d_\infty(f_n,0)=1$ for every $n$: the tents get
+arbitrarily close to $0$ for the integral metric, but not for the supremum
+metric.
+
+% ---------------------------------------------------------------------
+\solution{metric-spaces:exr:norm-comparison}
+First, $\norm x_2^2=\sum_{i=1}^n\abs{x_i}^2\le n\norm x_\infty^2$, since
+each term is at most $\norm x_\infty^2$; take square roots. Second, by the
+Cauchy--Schwarz inequality (Theorem~\ref*{book-metric-spaces:thm:holder} with
+$p=q=2$) for $(\abs{x_i})_i$ and $(1,\dots,1)$,
+\[
+  \norm x_1=\sum_{i=1}^n\abs{x_i}\cdot1
+  \le\Bigl(\sum_i\abs{x_i}^2\Bigr)^{1/2}\Bigl(\sum_i1^2\Bigr)^{1/2}
+  =\sqrt n\,\norm x_2 .
+\]
+For $x=(1,\dots,1)$, $\norm x_\infty=1$, $\norm x_2=\sqrt n$ and
+$\norm x_1=n$, so both inequalities are equalities:
+$\sqrt n=\sqrt n\cdot1$ and $n=\sqrt n\cdot\sqrt n$.
+
+% ---------------------------------------------------------------------
+\solution{metric-spaces:exr:parallelogram}
+\emph{(a)} As in the proof of Corollary~\ref*{book-metric-spaces:cor:inner-norm},
+$\norm{u+v}^2=\norm u^2+2\operatorname{Re}\inner uv+\norm v^2$. Replacing
+$v$ by $-v$, and using $\inner u{-v}=-\inner uv$,
+$\norm{u-v}^2=\norm u^2-2\operatorname{Re}\inner uv+\norm v^2$. Adding
+gives $2\norm u^2+2\norm v^2$.
+
+\emph{(b)} Let $u=(1,0)$ and $v=(0,1)$, so $u+v=(1,1)$ and $u-v=(1,-1)$.
+For $\norm\cdot_1$: the left-hand side is $2^2+2^2=8$ and the right-hand
+side $2\cdot1+2\cdot1=4$. For $\norm\cdot_\infty$: the left-hand side is
+$1^2+1^2=2$ and the right-hand side is $4$. Neither norm satisfies the law,
+so by (a) neither comes from an inner product.
+
+% ---------------------------------------------------------------------
+\solution{metric-spaces:exr:edit-hamming}
+If $u$ and $v$ have the same length, substituting, in each position where
+they differ, the letter of $u$ by that of $v$ turns $u$ into $v$ in $h(u,v)$
+edits; so $L(u,v)\le h(u,v)$.
+
+For the second inequality, an insertion increases the length by $1$, a
+deletion decreases it by $1$, and a substitution does not change it. After
+$k$ edits, the length has therefore changed by at most $k$. A sequence of
+$L(u,v)$ edits takes $u$ to $v$, so $\bigl|\abs v-\abs u\bigr|\le L(u,v)$.
+
+% ---------------------------------------------------------------------
+\solution{metric-spaces:exr:pseudo-point}
+Let $\mathrm{ev}\colon\Cont[0,1]\to\R$, $\mathrm{ev}(f)=f(0)$. Then
+$d(f,g)=\abs{\mathrm{ev}(f)-\mathrm{ev}(g)}$, so by
+Proposition~\ref*{book-metric-spaces:prop:pullback} $d$ is non-negative, symmetric and
+satisfies the triangle inequality; and $d(f,f)=0$. So $d$ is a pseudometric.
+It is not a metric: the zero function and $x\mapsto x$ are distinct but both
+vanish at $0$, so their distance is $0$.
+
+$f\sim g$ means $f(0)=g(0)$: a class consists of all the continuous
+functions with a given value at $0$. The map $[f]\mapsto f(0)$ from the
+metric quotient to $\R$ is well defined (all members of a class have the
+same value at $0$), injective (distinct classes have distinct values),
+surjective (the constant function $c$ has value $c$), and preserves
+distances, since $\hat d([f],[g])=\abs{f(0)-g(0)}$. It is a bijective
+isometry onto $\R$.

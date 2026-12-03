@@ -19,8 +19,8 @@ textbooks, and with exercises; the solutions are in a separate volume.
 It is one book of a series written on the same conventions; the others
 cite its results instead of proving them again (see *Related* below).
 
-**Status: planned.** The plan of every chapter is in place; no chapter is
-written yet. The status column below says, for each chapter, whether it is
+**Status: in progress.** Chapter 1 is drafted; the other chapters are
+planned, with their contents listed in the PDF. The status column below says, for each chapter, whether it is
 *planned*, *drafted* (written, not yet checked) or *reviewed* (checked by
 the author).
 
@@ -39,7 +39,7 @@ the topic.
 | | Chapter | Status | Ó Searcóid | López | McCluskey & McMaster |
 |---|---|---|---|---|---|
 | | **Part I — Metric Spaces** | | | | |
-| 1 | Metric Spaces | planned | 1 | 4.1 | 1 (Metric spaces) |
+| 1 | Metric Spaces | drafted | 1 | 4.1 | 1 (Metric spaces) |
 | 2 | Distance to a Set | planned | 2 | — | — |
 | 3 | Interior, Closure and Boundary | planned | 3, 4.2 | 4.3 | — |
 | 4 | Open and Closed Sets | planned | 4.1, 4.3–4.7, 5 | 4.2 | 1 (Metric spaces) |

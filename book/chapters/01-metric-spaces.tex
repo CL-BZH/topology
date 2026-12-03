@@ -1,23 +1,1431 @@
-% Chapter 1: Metric Spaces -- not written yet
+% Chapter 1: Metric Spaces
 \chapter{Metric Spaces}
 \label{ch:metric-spaces}
 \chaptersubtitle{Distance, made into axioms}
 
-\begin{chapterplan}
-\begin{itemize}
-  \item the axioms of a metric, and why each one is there
-  \item examples: $\R^n$ with the $p$-metrics, the discrete metric, sequence
-        and function spaces, the Hamming and edit distances
-  \item metrics from norms on vector spaces
-  \item subspaces, isometries, metrics on products
-  \item pseudometrics and the quotient that makes them metrics
-\end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+The distance between two points of the plane is measured along the
+straight segment that joins them. Three of its properties are so basic that
+we rarely notice them: the distance between two distinct points is
+positive, it is the same in both directions, and going through a third
+point is never shorter. A \emph{metric} is any function with these three
+properties. Remarkably many quantities are metrics: the number of letters
+in which two words differ, the largest gap between the graphs of two
+functions, the area between them. Machine learning uses such distances
+constantly, to find the nearest neighbours of a point, to cluster data, to
+compare a prediction with a target. It also uses many ``distances'' that
+are \emph{not} metrics, and knowing which axiom fails is the first step in
+understanding what can go wrong. This chapter sets up the definition and a
+stock of examples that the rest of the book uses.
 
+You will learn:
+\begin{itemize}
+  \item the three axioms of a metric, what each one excludes, and the
+        inequalities that follow from them;
+  \item examples on numbers, strings, functions and vector spaces, and
+        general ways of building new metrics from old ones;
+  \item norms and the metrics they define, including the $p$-norms on
+        $\K^n$ (with the inequalities of Young, H\"older and Minkowski);
+  \item subspaces, isometries, and metrics on finite products;
+  \item pseudometrics, which allow distinct points at distance zero, and
+        the metric space obtained by identifying such points.
+\end{itemize}
+\prerequisites{the real numbers (absolute value, supremum and infimum of
+a bounded set); vector spaces over $\R$ or $\C$; for two examples,
+continuity of real functions, the derivative test for monotonicity and the
+Riemann integral of a continuous function. The set-theoretic vocabulary
+(maps, products, equivalence relations) is recalled in \cref{ch:sets}.}
+\end{chapterintro}
+
+% =====================================================================
+\section{The axioms of a metric}
+\label{metric-spaces:sec:axioms}
+% =====================================================================
+
+Look at the ordinary distance between points of the plane. It assigns a
+real number $d(a,b)$ to each ordered pair of points $(a,b)$, and three of
+its properties do not depend on anything else we know about the plane:
+\begin{itemize}
+  \item $d(a,b)$ is positive when $a\ne b$, and $d(a,a)=0$;
+  \item $d(a,b)=d(b,a)$;
+  \item for every third point $c$, $d(a,b)\le d(a,c)+d(c,b)$: a detour
+        through $c$ cannot be shorter than the straight segment
+        (\cref{metric-spaces:fig:triangle}).
+\end{itemize}
+A metric is a function with these three properties and nothing else. In
+particular, a metric knows nothing of segments, angles, addition or
+coordinates.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1,>=Stealth]
+  \coordinate (a) at (0,0);
+  \coordinate (b) at (5,0.4);
+  \coordinate (c) at (2.2,2.0);
+  \draw[very thick,bookaccent] (a) -- node[below,black]{$d(a,b)$} (b);
+  \draw[thick,dashed] (a) -- node[above left]{$d(a,c)$} (c);
+  \draw[thick,dashed] (c) -- node[above right]{$d(c,b)$} (b);
+  \foreach \p/\pos in {a/left,b/right,c/above}
+    \fill (\p) circle (1.6pt) node[\pos]{$\p$};
+\end{tikzpicture}
+\caption{The triangle inequality in the plane: the direct distance
+$d(a,b)$ (solid) is at most the length $d(a,c)+d(c,b)$ of the detour
+through $c$ (dashed).}
+\label{metric-spaces:fig:triangle}
+\end{figure}
+
+\begin{definition}[Metric, metric space]
+\label{metric-spaces:def:metric}
+Let $X$ be a set. A \emph{metric} on $X$ is a function
+$d\colon X\times X\to\R$ such that, for all $a,b,c\in X$:
+\begin{enumerate}[label=(M\arabic*)]
+  \item \label{metric-spaces:ax:positive}
+        (positivity) $d(a,b)\ge0$, and $d(a,b)=0$ if and only if $a=b$;
+  \item \label{metric-spaces:ax:symmetric}
+        (symmetry) $d(a,b)=d(b,a)$;
+  \item \label{metric-spaces:ax:triangle}
+        (triangle inequality) $d(a,b)\le d(a,c)+d(c,b)$.
+\end{enumerate}
+A \emph{metric space} is a pair $(X,d)$ made of a set $X$ and a metric $d$
+on $X$. The number $d(a,b)$ is the \emph{distance} from $a$ to $b$. When
+the metric is clear from the context we write simply $X$ for the metric
+space.
+\end{definition}
+
+\begin{intuition}
+A metric is a rule that gives every pair of points a distance, with three
+guarantees: distinct points are told apart (they are at positive
+distance), the distance does not depend on the direction, and there are no
+shortcuts: travelling through an intermediate point never beats going
+directly. Nothing else is assumed. The empty set, with the empty function,
+is a metric space; so is a set with one point, whose only distance is $0$.
+\end{intuition}
+
+The condition $d(a,b)\ge0$ in \ref{metric-spaces:ax:positive} is in fact
+a consequence of the other conditions. We prove this, because the argument
+is the simplest use of the triangle inequality, and because it shows which
+part of \ref{metric-spaces:ax:positive} carries information.
+
+\begin{proposition}[Non-negativity is automatic]
+\label{metric-spaces:prop:nonneg}
+Let $d\colon X\times X\to\R$ be a function such that $d(a,a)=0$ for every
+$a\in X$, and that satisfies \ref{metric-spaces:ax:symmetric} and
+\ref{metric-spaces:ax:triangle}. Then $d(a,b)\ge0$ for all $a,b\in X$.
+\end{proposition}
+
+\begin{proof}
+Let $a,b\in X$. The triangle inequality
+\ref{metric-spaces:ax:triangle}, applied to the points $a,a$ with $b$ as
+the intermediate point, gives $d(a,a)\le d(a,b)+d(b,a)$. The left-hand
+side is $0$ by hypothesis, and $d(b,a)=d(a,b)$ by symmetry, so
+$0\le 2\,d(a,b)$, that is, $d(a,b)\ge0$.
+\end{proof}
+
+Each of the three axioms excludes functions that one might be tempted to
+call distances.
+
+\begin{example}[Three functions that are not metrics]
+\label{metric-spaces:ex:non-metrics}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Symmetry fails.} In a town with one-way streets, let
+        $t(a,b)$ be the shortest driving time from $a$ to $b$. If the
+        trip from the station $s$ to the market $m$ takes $t(s,m)=4$
+        minutes but the way back, around a one-way loop, takes
+        $t(m,s)=9$ minutes, then $t(s,m)\ne t(m,s)$ and $t$ is not a
+        metric. (It does satisfy the triangle inequality: a shortest trip
+        from $a$ to $b$ is never longer than a trip that goes through $c$.)
+  \item \emph{The triangle inequality fails.} On $\R$, let
+        $e(a,b)=(a-b)^2$. Then $e$ satisfies
+        \ref{metric-spaces:ax:positive} and
+        \ref{metric-spaces:ax:symmetric}, but with $a=0$, $c=1$, $b=2$,
+        \[
+          e(a,b)=(0-2)^2=4,\qquad e(a,c)+e(c,b)=(0-1)^2+(1-2)^2=2,
+        \]
+        so $e(a,b)>e(a,c)+e(c,b)$. Squaring a metric does not give a
+        metric.
+  \item \emph{Distinct points at distance zero.} On $\R$, let
+        $p(a,b)=\abs{a^2-b^2}$. It is symmetric, non-negative and satisfies
+        the triangle inequality (it is $\abs{f(a)-f(b)}$ with
+        $f(x)=x^2$; see \cref{metric-spaces:prop:pullback} below for the
+        general argument), but $p(1,-1)=\abs{1-1}=0$ although $1\ne-1$. Such
+        a function is a \emph{pseudometric}
+        (\cref{metric-spaces:sec:pseudometrics}).
+\end{enumerate}
+\end{example}
+
+The triangle inequality bounds a distance \emph{from above} by a sum.
+Rearranged, it also bounds the \emph{difference} of two distances, and
+this second form is the one used most often in the rest of the book.
+
+\begin{proposition}[Consequences of the triangle inequality]
+\label{metric-spaces:prop:triangle-consequences}
+Let $d$ be a function on $X\times X$ that satisfies
+\ref{metric-spaces:ax:symmetric} and \ref{metric-spaces:ax:triangle} (in
+particular, let $d$ be a metric). Then, for all points of $X$:
+\begin{enumerate}[label=(\roman*)]
+  \item \label{metric-spaces:it:reverse}
+        (reverse triangle inequality)
+        $\abs{d(a,c)-d(b,c)}\le d(a,b)$;
+  \item \label{metric-spaces:it:quadrilateral}
+        (quadrilateral inequality)
+        $\abs{d(a,b)-d(a',b')}\le d(a,a')+d(b,b')$;
+  \item \label{metric-spaces:it:polygon}
+        (polygon inequality) for every $n\ge1$ and all
+        $x_0,x_1,\dots,x_n\in X$,
+        $d(x_0,x_n)\le\sum_{i=1}^{n}d(x_{i-1},x_i)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\ref{metric-spaces:it:reverse} The triangle inequality with intermediate
+point $b$ gives $d(a,c)\le d(a,b)+d(b,c)$, that is,
+\[
+  d(a,c)-d(b,c)\le d(a,b).
+\]
+The triangle inequality for $b,c$ with intermediate point $a$ gives
+$d(b,c)\le d(b,a)+d(a,c)$; since $d(b,a)=d(a,b)$ by symmetry, this is
+\[
+  d(b,c)-d(a,c)\le d(a,b).
+\]
+The number $d(a,c)-d(b,c)$ and its opposite are both at most $d(a,b)$, so
+its absolute value is at most $d(a,b)$.
+
+\ref{metric-spaces:it:quadrilateral} Write the difference in two steps,
+changing one argument at a time:
+\[
+  d(a,b)-d(a',b')=\bigl(d(a,b)-d(a',b)\bigr)+\bigl(d(a',b)-d(a',b')\bigr).
+\]
+By \ref{metric-spaces:it:reverse} with the points $a,a'$ and $c=b$, the
+first bracket has absolute value at most $d(a,a')$. For the second,
+symmetry gives $d(a',b)-d(a',b')=d(b,a')-d(b',a')$, and
+\ref{metric-spaces:it:reverse} with the points $b,b'$ and $c=a'$ bounds its
+absolute value by $d(b,b')$. The triangle inequality for real numbers,
+$\abs{s+t}\le\abs s+\abs t$, then gives
+$\abs{d(a,b)-d(a',b')}\le d(a,a')+d(b,b')$.
+
+\ref{metric-spaces:it:polygon} By induction on $n$. For $n=1$ the
+inequality reads $d(x_0,x_1)\le d(x_0,x_1)$. Suppose it holds for $n$, and
+let $x_0,\dots,x_{n+1}\in X$. The triangle inequality with intermediate
+point $x_n$, followed by the induction hypothesis, gives
+\[
+  d(x_0,x_{n+1})\le d(x_0,x_n)+d(x_n,x_{n+1})
+  \le\sum_{i=1}^{n}d(x_{i-1},x_i)+d(x_n,x_{n+1})
+  =\sum_{i=1}^{n+1}d(x_{i-1},x_i).\qedhere
+\]
+\end{proof}
+
+\begin{intuition}
+The reverse triangle inequality says that moving one point from $a$ to $b$
+changes its distance to any fixed point $c$ by at most $d(a,b)$: distances
+to a fixed point cannot jump. The quadrilateral inequality says the same
+when both ends move. The polygon inequality says that a path through
+several points is never shorter than the direct distance between its ends.
+\end{intuition}
+
+% =====================================================================
+\section{First examples}
+\label{metric-spaces:sec:examples}
+% =====================================================================
+
+\subsection{Numbers}
+
+\begin{example}[The Euclidean metric on $\R$ and on $\C$]
+\label{metric-spaces:ex:real-line}
+On $\R$, let $d(a,b)=\abs{a-b}$. Positivity holds because $\abs x\ge0$
+with equality only for $x=0$, and symmetry because $\abs{-x}=\abs x$. For
+the triangle inequality we first check that $\abs{s+t}\le\abs s+\abs t$
+for all real $s,t$: from $-\abs s\le s\le\abs s$ and
+$-\abs t\le t\le\abs t$ we get, by adding,
+$-(\abs s+\abs t)\le s+t\le\abs s+\abs t$, which is the claim. With
+$s=a-c$ and $t=c-b$,
+\[
+  d(a,b)=\abs{a-b}=\abs{(a-c)+(c-b)}\le\abs{a-c}+\abs{c-b}=d(a,c)+d(c,b).
+\]
+This is the \emph{Euclidean metric} on $\R$; unless we say otherwise, $\R$
+carries it.
+
+On $\C$, let $d(z,w)=\abs{z-w}$, where $\abs{x+iy}=\sqrt{x^2+y^2}$.
+Positivity and symmetry are checked as on $\R$. For the triangle
+inequality, let $u,v\in\C$. Since $\abs{u}^2=u\bar u$ and
+$\operatorname{Re}(u\bar v)\le\abs{u\bar v}=\abs u\abs v$,
+\[
+  \abs{u+v}^2=(u+v)(\bar u+\bar v)
+  =\abs u^2+2\operatorname{Re}(u\bar v)+\abs v^2
+  \le\abs u^2+2\abs u\abs v+\abs v^2=\bigl(\abs u+\abs v\bigr)^2,
+\]
+so $\abs{u+v}\le\abs u+\abs v$; with $u=z-c$ and $v=c-w$ this is the
+triangle inequality. On real numbers this metric is the Euclidean metric
+of $\R$.
+\end{example}
+
+Two numbers have a distance in many other ways. A useful one comes from
+\emph{relabelling} the points: compute the distance between their images
+under a one-to-one map.
+
+\begin{proposition}[Metrics pulled back by injective maps]
+\label{metric-spaces:prop:pullback}
+Let $(Y,e)$ be a metric space, $X$ a set and $f\colon X\to Y$ a map.
+Define $d_f(a,b)=e\bigl(f(a),f(b)\bigr)$ for $a,b\in X$. Then $d_f$ is
+non-negative and satisfies \ref{metric-spaces:ax:symmetric} and
+\ref{metric-spaces:ax:triangle}; it is a metric on $X$ if and only if $f$
+is injective.
+\end{proposition}
+
+\begin{proof}
+Non-negativity and symmetry of $d_f$ are those of $e$ at the points
+$f(a),f(b)$. For the triangle inequality, let $a,b,c\in X$; the triangle
+inequality of $e$ at the points $f(a),f(b),f(c)$ gives
+\[
+  d_f(a,b)=e\bigl(f(a),f(b)\bigr)\le e\bigl(f(a),f(c)\bigr)
+  +e\bigl(f(c),f(b)\bigr)=d_f(a,c)+d_f(c,b).
+\]
+It remains to compare the condition ``$d_f(a,b)=0$ only if $a=b$'' with
+injectivity. By positivity of $e$, $d_f(a,b)=0$ if and only if
+$f(a)=f(b)$. So $d_f(a,b)=0$ implies $a=b$ for all $a,b$ exactly when
+$f(a)=f(b)$ implies $a=b$, that is, when $f$ is injective. In that case
+$d_f(a,a)=e(f(a),f(a))=0$ as well, so all of \ref{metric-spaces:ax:positive}
+holds.
+\end{proof}
+
+\begin{example}[Stretching and shrinking the line]
+\label{metric-spaces:ex:exp-arctan}
+The exponential is injective on $\R$, so
+$d_{\exp}(a,b)=\abs{e^a-e^b}$ is a metric on $\R$. It stretches the
+positive half-line and shrinks the negative one: for instance
+\begin{align*}
+  d_{\exp}(1,2)&=e^2-e^1\approx7.389-2.718=4.671,\\
+  d_{\exp}(-2,-1)&=e^{-1}-e^{-2}\approx0.368-0.135=0.233,
+\end{align*}
+although both pairs are at Euclidean distance $1$. Similarly,
+$d_{\arctan}(a,b)=\abs{\arctan a-\arctan b}$ is a metric on $\R$, and since
+$\arctan$ takes its values in $(-\frac\pi2,\frac\pi2)$, no two real numbers
+are at distance $\pi$ or more for it. A metric can therefore make $\R$
+``small''; we return to this when we study bounded sets
+(\cref{ch:boundedness}) and equivalent metrics
+(\cref{ch:equivalent-metrics}).
+\end{example}
+
+\subsection{Discrete spaces and strings}
+
+\begin{example}[The discrete metric]
+\label{metric-spaces:ex:discrete}
+On any set $X$, let $\delta(a,b)=0$ if $a=b$ and $\delta(a,b)=1$ if
+$a\ne b$. Positivity and symmetry are clear. For the triangle inequality,
+let $a,b,c\in X$. If $a=b$, the left-hand side $\delta(a,b)$ is $0$ and
+there is nothing to prove. If $a\ne b$, then $c$ cannot equal both $a$ and
+$b$, so at least one of $\delta(a,c)$, $\delta(c,b)$ is $1$, and
+$\delta(a,b)=1\le\delta(a,c)+\delta(c,b)$. So every set carries at least
+one metric, the \emph{discrete metric}, and $(X,\delta)$ is called a
+\emph{discrete metric space}.
+\end{example}
+
+\begin{example}[The Hamming distance]
+\label{metric-spaces:ex:hamming}
+Fix an alphabet $\Sigma$ (any non-empty set) and a length $n\ge1$. For
+two words $x=x_1\cdots x_n$ and $y=y_1\cdots y_n$ in $\Sigma^n$, let
+$D(x,y)=\{i: x_i\ne y_i\}$ be the set of positions where they differ, and
+$h(x,y)$ the number of its elements. For instance, with $\Sigma=\{0,1\}$,
+\[
+  x=10110,\quad y=11100:\qquad D(x,y)=\{2,4\},\quad h(x,y)=2.
+\]
+Positivity holds since $h(x,y)=0$ means that $x$ and $y$ agree in every
+position, and symmetry since $D(x,y)=D(y,x)$. For the triangle inequality,
+let $x,y,z\in\Sigma^n$. If $x_i\ne z_i$, then $x_i\ne y_i$ or
+$y_i\ne z_i$ (if both were equalities, then $x_i=y_i=z_i$). So
+$D(x,z)\subset D(x,y)\cup D(y,z)$, and counting elements,
+\[
+  h(x,z)\le h(x,y)+h(y,z).
+\]
+So $h$ is a metric on $\Sigma^n$, the \emph{Hamming distance}.
+\end{example}
+
+Words of different lengths call for a different count: the number of
+elementary edits needed to change one word into the other.
+
+\begin{example}[The edit distance]
+\label{metric-spaces:ex:edit}
+Let $\Sigma^*$ be the set of finite words (including the empty word) over
+an alphabet $\Sigma$. An \emph{edit} changes a word by one of three
+operations: inserting one letter at some position, deleting one letter, or
+substituting one letter by another. For $u,v\in\Sigma^*$, let $L(u,v)$ be
+the smallest number of edits that turn $u$ into $v$. This minimum exists:
+there is always at least one sequence of edits (delete the letters of $u$
+one by one, then insert those of $v$), and a non-empty set of natural
+numbers has a least element. We check that $L$ is a metric on
+$\Sigma^*$, the \emph{edit distance} (or Levenshtein distance).
+
+\emph{Positivity.} $L(u,v)\ge0$ is clear. $L(u,u)=0$ (no edit is needed),
+and if $L(u,v)=0$, the empty sequence of edits turns $u$ into $v$, so
+$u=v$.
+
+\emph{Symmetry.} Each edit can be undone by one edit: an insertion by the
+deletion of the inserted letter, a deletion by the insertion of the deleted
+letter at the same place, a substitution of $\alpha$ by $\beta$ by the
+substitution of $\beta$ by $\alpha$. Reversing a sequence of $k$ edits from
+$u$ to $v$ and undoing each one gives a sequence of $k$ edits from $v$ to
+$u$. So $L(v,u)\le L(u,v)$, and exchanging $u$ and $v$ gives the reverse
+inequality.
+
+\emph{Triangle inequality.} Let $u,v,w\in\Sigma^*$. Take a sequence of
+$L(u,w)$ edits from $u$ to $w$ and a sequence of $L(w,v)$ edits from $w$
+to $v$. Performed one after the other, they turn $u$ into $v$ in
+$L(u,w)+L(w,v)$ edits, so $L(u,v)\le L(u,w)+L(w,v)$.
+
+Two small computations show how $L$ differs from the Hamming distance on
+words of the same length. For $u=\mathtt{ab}$ and $v=\mathtt{ba}$, two
+substitutions suffice, so $L(u,v)\le2$. One edit is not enough: an
+insertion or a deletion changes the length, and a substitution changes only
+one position, whereas $u$ and $v$ differ in two. So $L(u,v)=2=h(u,v)$. For
+$u=\mathtt{abc}$ and $v=\mathtt{bca}$, the words differ in all three
+positions, so $h(u,v)=3$; but deleting the first letter and appending
+$\mathtt a$ at the end takes two edits, and one edit is not enough for the
+same reason as before. So $L(u,v)=2<3=h(u,v)$.
+\end{example}
+
+\begin{mlthread}[Distances between discrete objects]
+Binary hash codes, used to search large collections of images or
+documents, compare items by the Hamming distance between their codes, which
+a computer evaluates by counting the bits of an exclusive-or. The edit
+distance compares character strings and DNA sequences; spelling correction
+proposes the dictionary words at smallest edit distance from a typo. In
+both cases the triangle inequality is what makes fast search possible:
+if a query $q$ is far from a reference word $r$ and $r$ is close to $w$,
+then $L(q,w)\ge L(q,r)-L(r,w)$
+(\cref{metric-spaces:prop:triangle-consequences}) shows that $w$ is far
+from $q$ without computing $L(q,w)$.
+\end{mlthread}
+
+\subsection{Metrics built from other metrics}
+
+A metric can be modified by an increasing function, provided the function
+does not destroy the triangle inequality. The following lemma says exactly
+what is needed.
+
+\begin{lemma}[Composing a metric with a subadditive function]
+\label{metric-spaces:lem:subadditive}
+Let $\varphi\colon[0,\infty)\to[0,\infty)$ satisfy:
+\begin{enumerate}[label=(\alph*)]
+  \item $\varphi(t)=0$ if and only if $t=0$;
+  \item $\varphi$ is non-decreasing: $s\le t$ implies
+        $\varphi(s)\le\varphi(t)$;
+  \item $\varphi$ is subadditive: $\varphi(s+t)\le\varphi(s)+\varphi(t)$
+        for all $s,t\ge0$.
+\end{enumerate}
+If $d$ is a metric on $X$, then $\varphi\circ d$ is a metric on $X$.
+\end{lemma}
+
+\begin{proof}
+Write $e=\varphi\circ d$. Positivity: $e(a,b)\ge0$ because $\varphi$ takes
+non-negative values, and $e(a,b)=0$ if and only if $d(a,b)=0$ by (a), that
+is, if and only if $a=b$. Symmetry: $e(a,b)=\varphi(d(a,b))
+=\varphi(d(b,a))=e(b,a)$. Triangle inequality: let $a,b,c\in X$. Since
+$d(a,b)\le d(a,c)+d(c,b)$, property (b) and then (c) give
+\[
+  e(a,b)=\varphi\bigl(d(a,b)\bigr)\le\varphi\bigl(d(a,c)+d(c,b)\bigr)
+  \le\varphi\bigl(d(a,c)\bigr)+\varphi\bigl(d(c,b)\bigr)
+  =e(a,c)+e(c,b).\qedhere
+\]
+\end{proof}
+
+\begin{example}[Two bounded metrics]
+\label{metric-spaces:ex:bounded-metrics}
+Let $d$ be a metric on $X$.
+\begin{enumerate}[label=(\alph*)]
+  \item $\varphi(t)=\min\{t,1\}$ satisfies (a) and (b) of
+        \cref{metric-spaces:lem:subadditive}. For (c), let $s,t\ge0$. If
+        $s\ge1$ or $t\ge1$, the right-hand side
+        $\min\{s,1\}+\min\{t,1\}$ is at least $1\ge\min\{s+t,1\}$.
+        Otherwise $s,t<1$, the right-hand side is $s+t$, and
+        $\min\{s+t,1\}\le s+t$. So $\min\{d,1\}$ is a metric on $X$.
+  \item $\psi(t)=\frac{t}{1+t}$ satisfies (a). It is increasing, since
+        $\psi(t)=1-\frac1{1+t}$ and $\frac1{1+t}$ decreases. For (c), let
+        $s,t\ge0$. Since $1+s+t$ is at least $1+s$ and at least $1+t$,
+        \[
+          \psi(s+t)=\frac{s}{1+s+t}+\frac{t}{1+s+t}
+          \le\frac{s}{1+s}+\frac{t}{1+t}=\psi(s)+\psi(t).
+        \]
+        So $\frac{d}{1+d}$ is a metric on $X$.
+\end{enumerate}
+Both new metrics take their values in $[0,1]$, whatever $d$. On $\R$ with
+$a=0$ and $b=3$, for example, they give $\min\{3,1\}=1$ and
+$\frac{3}{1+3}=0.75$. For distances smaller than $1$ the first metric does
+not change anything, and the second changes little: $\psi(t)$ lies between
+$\frac t2$ and $t$ when $t\le1$. \Cref{ch:equivalent-metrics} makes precise
+the sense in which these metrics ``see the same space'' as $d$.
+\end{example}
+
+\subsection{Functions}
+
+Distances between functions measure how far apart their graphs are. The
+first one takes the largest vertical gap. For it to be a real number, the
+gap must be bounded.
+
+\begin{lemma}[The supremum of the gap is finite]
+\label{metric-spaces:lem:sup-finite}
+Let $S$ be a non-empty set and let $f,g\colon S\to\R$ be bounded functions,
+with $\abs{f(x)}\le M$ and $\abs{g(x)}\le N$ for all $x\in S$. Then the set
+$\{\abs{f(x)-g(x)}:x\in S\}$ is bounded above by $M+N$, so it has a
+supremum in $[0,M+N]$.
+\end{lemma}
+
+\begin{proof}
+For every $x\in S$,
+$\abs{f(x)-g(x)}\le\abs{f(x)}+\abs{g(x)}\le M+N$ by the triangle
+inequality of \cref{metric-spaces:ex:real-line}. The set is non-empty
+(since $S$ is) and bounded above, so it has a supremum by the completeness
+axiom of $\R$; the supremum is at least $0$ because the elements are, and
+at most $M+N$ because $M+N$ is an upper bound.
+\end{proof}
+
+\begin{definition}[The supremum metric]
+\label{metric-spaces:def:sup-metric}
+For a non-empty set $S$, let $\Bnd(S)$ be the set of bounded functions
+$S\to\R$. For $f,g\in\Bnd(S)$, let
+\[
+  d_\infty(f,g)=\sup_{x\in S}\abs{f(x)-g(x)},
+\]
+which is a real number by \cref{metric-spaces:lem:sup-finite}.
+\end{definition}
+
+\begin{proposition}
+\label{metric-spaces:prop:sup-metric}
+$d_\infty$ is a metric on $\Bnd(S)$.
+\end{proposition}
+
+\begin{proof}
+Positivity: $d_\infty(f,g)\ge0$ by \cref{metric-spaces:lem:sup-finite}.
+If $d_\infty(f,g)=0$, then $0\le\abs{f(x)-g(x)}\le0$ for every $x$, so
+$f(x)=g(x)$ for every $x$ and $f=g$; conversely $d_\infty(f,f)=\sup\{0\}=0$.
+Symmetry holds because $\abs{f(x)-g(x)}=\abs{g(x)-f(x)}$ for every $x$.
+Triangle inequality: let $f,g,h\in\Bnd(S)$. For every $x\in S$,
+\[
+  \abs{f(x)-g(x)}\le\abs{f(x)-h(x)}+\abs{h(x)-g(x)}
+  \le d_\infty(f,h)+d_\infty(h,g),
+\]
+the first inequality by the triangle inequality in $\R$ and the second
+because each term is at most the supremum over all points. So
+$d_\infty(f,h)+d_\infty(h,g)$ is an upper bound of the set whose supremum
+is $d_\infty(f,g)$, and the supremum, being the least upper bound, is at
+most this number.
+\end{proof}
+
+\begin{example}
+\label{metric-spaces:ex:sup-numbers}
+On $S=[0,1]$, let $f(x)=x$ and $g(x)=x^2$; both are bounded by $1$. The
+gap is $\abs{f(x)-g(x)}=x-x^2$ (non-negative on $[0,1]$), a parabola with
+its maximum at $x=\frac12$. So
+\[
+  d_\infty(f,g)=\tfrac12-\bigl(\tfrac12\bigr)^2=\tfrac14 .
+\]
+\end{example}
+
+The second distance between functions takes the \emph{area} between the
+graphs instead of the largest gap. To show that two continuous functions
+with zero area between them are equal, we need a fact about integrals.
+
+\begin{lemma}[A non-negative continuous function with zero integral]
+\label{metric-spaces:lem:zero-integral}
+Let $h\colon[a,b]\to\R$ be continuous, with $a<b$, $h(x)\ge0$ for all $x$
+and $\int_a^bh(x)\,dx=0$. Then $h(x)=0$ for all $x\in[a,b]$.
+\end{lemma}
+
+\begin{proof}
+Suppose, to the contrary, that $h(x_0)>0$ for some $x_0\in[a,b]$, and let
+$\eps=\frac12h(x_0)$. By continuity at $x_0$, there is $\delta>0$ such that
+$\abs{h(x)-h(x_0)}<\eps$, and hence $h(x)>h(x_0)-\eps=\eps$, for every
+$x\in[a,b]$ with $\abs{x-x_0}<\delta$. These points form an interval
+$J=[a,b]\cap(x_0-\delta,x_0+\delta)$ of some length $\ell>0$ (positive
+because $a<b$). Since $h\ge0$ on $[a,b]$ and $h>\eps$ on $J$, and the
+integral is monotone,
+\[
+  \int_a^bh(x)\,dx\ \ge\ \int_Jh(x)\,dx\ \ge\ \eps\,\ell>0,
+\]
+which contradicts the hypothesis.
+\end{proof}
+
+\begin{proposition}[The integral metric]
+\label{metric-spaces:prop:integral-metric}
+Let $a<b$ and let $\Cont[a,b]$ be the set of continuous functions
+$[a,b]\to\R$. Then
+\[
+  d_1(f,g)=\int_a^b\abs{f(x)-g(x)}\,dx
+\]
+is a metric on $\Cont[a,b]$.
+\end{proposition}
+
+\begin{proof}
+The integrand $\abs{f-g}$ is continuous and non-negative, so the integral
+exists and is $\ge0$. If $d_1(f,g)=0$, \cref{metric-spaces:lem:zero-integral}
+applied to $h=\abs{f-g}$ gives $f=g$; and $d_1(f,f)=\int_a^b0=0$.
+Symmetry is clear. For the triangle inequality, the pointwise inequality
+$\abs{f(x)-g(x)}\le\abs{f(x)-h(x)}+\abs{h(x)-g(x)}$ integrates, by
+monotonicity and linearity of the integral, to
+$d_1(f,g)\le d_1(f,h)+d_1(h,g)$.
+\end{proof}
+
+For the functions $f(x)=x$ and $g(x)=x^2$ of
+\cref{metric-spaces:ex:sup-numbers},
+\[
+  d_1(f,g)=\int_0^1(x-x^2)\,dx=\frac12-\frac13=\frac16,
+\]
+smaller than $d_\infty(f,g)=\frac14$. In general
+$d_1(f,g)\le(b-a)\,d_\infty(f,g)$ on $\Cont[a,b]$, since the integrand is
+at most $d_\infty(f,g)$; but two functions can have a small area between
+them and a large maximal gap (\cref{metric-spaces:exr:tent}).
+
+\begin{pitfall}[Continuity is needed]
+On the larger set of Riemann integrable functions on $[0,1]$, the formula
+$\int_0^1\abs{f-g}$ no longer defines a metric. The function $f$ equal to
+$1$ at $x=\frac12$ and to $0$ elsewhere is integrable, $\int_0^1\abs f=0$,
+but $f$ is not the zero function. On that set, the formula gives only a
+pseudometric (\cref{metric-spaces:sec:pseudometrics}). Identifying the
+functions at distance zero is exactly how the spaces $L^1$ are built in
+measure theory.
+\end{pitfall}
+
+% =====================================================================
+\section{Norms and the metrics they define}
+\label{metric-spaces:sec:norms}
+% =====================================================================
+
+On a vector space we can subtract points, and a single function of one
+variable, the \emph{length} of a vector, then gives the distance between
+any two points: the length of their difference. Throughout, $\K$ is $\R$
+or $\C$.
+
+\begin{definition}[Norm, normed space]
+\label{metric-spaces:def:norm}
+Let $V$ be a vector space over $\K$. A \emph{norm} on $V$ is a function
+$\norm{\cdot}\colon V\to\R$ such that, for all $u,v\in V$ and
+$\lambda\in\K$:
+\begin{enumerate}[label=(N\arabic*)]
+  \item \label{metric-spaces:ax:N1}
+        $\norm v\ge0$, and $\norm v=0$ if and only if $v=0$;
+  \item \label{metric-spaces:ax:N2}
+        $\norm{\lambda v}=\abs\lambda\,\norm v$ (homogeneity);
+  \item \label{metric-spaces:ax:N3}
+        $\norm{u+v}\le\norm u+\norm v$ (triangle inequality).
+\end{enumerate}
+A \emph{normed space} is a vector space with a norm.
+\end{definition}
+
+\begin{proposition}[The metric of a norm]
+\label{metric-spaces:prop:norm-metric}
+Let $(V,\norm\cdot)$ be a normed space. Then $d(u,v)=\norm{u-v}$ is a metric
+on $V$. It is \emph{translation invariant} and \emph{homogeneous}: for all
+$u,v,w\in V$ and $\lambda\in\K$,
+\[
+  d(u+w,v+w)=d(u,v),\qquad d(\lambda u,\lambda v)=\abs\lambda\,d(u,v).
+\]
+\end{proposition}
+
+\begin{proof}
+Positivity is \ref{metric-spaces:ax:N1} applied to $u-v$, since $u-v=0$
+if and only if $u=v$. Symmetry: by \ref{metric-spaces:ax:N2} with
+$\lambda=-1$, $\norm{v-u}=\norm{(-1)(u-v)}=\abs{-1}\norm{u-v}=\norm{u-v}$.
+Triangle inequality: by \ref{metric-spaces:ax:N3},
+$\norm{u-v}=\norm{(u-w)+(w-v)}\le\norm{u-w}+\norm{w-v}$. Translation
+invariance holds because $(u+w)-(v+w)=u-v$, and homogeneity because
+$\norm{\lambda u-\lambda v}=\norm{\lambda(u-v)}=\abs\lambda\norm{u-v}$.
+\end{proof}
+
+The two extra properties characterize the metrics that come from norms.
+
+\begin{proposition}[Metrics that come from a norm]
+\label{metric-spaces:prop:metric-norm}
+Let $d$ be a translation invariant and homogeneous metric on a vector space
+$V$. Then $\norm v=d(v,0)$ is a norm on $V$, and $d(u,v)=\norm{u-v}$ for
+all $u,v\in V$.
+\end{proposition}
+
+\begin{proof}
+First, translation invariance with $w=-v$ gives
+$d(u,v)=d(u-v,v-v)=d(u-v,0)=\norm{u-v}$, which is the last claim. Now the
+axioms. \ref{metric-spaces:ax:N1}: $d(v,0)\ge0$, with equality if and only
+if $v=0$, by positivity of $d$. \ref{metric-spaces:ax:N2}: by homogeneity,
+$\norm{\lambda v}=d(\lambda v,\lambda 0)=\abs\lambda\,d(v,0)
+=\abs\lambda\norm v$ (note that $\lambda0=0$).
+\ref{metric-spaces:ax:N3}: by the triangle inequality with intermediate
+point $u$, then translation invariance and symmetry,
+\[
+  \norm{u+v}=d(u+v,0)\le d(u+v,u)+d(u,0)=d(v,0)+d(u,0)=\norm u+\norm v,
+\]
+where $d(u+v,u)=d(v,0)$ is translation invariance with $w=-u$.
+\end{proof}
+
+\begin{example}[A metric on $\R$ that comes from no norm]
+\label{metric-spaces:ex:discrete-no-norm}
+The discrete metric $\delta$ on $\R$ (\cref{metric-spaces:ex:discrete})
+is translation invariant, but it is not homogeneous:
+\[
+  \delta(2\cdot1,2\cdot0)=\delta(2,0)=1,\qquad
+  \abs2\,\delta(1,0)=2.
+\]
+By \cref{metric-spaces:prop:norm-metric}, every metric that comes from a
+norm is homogeneous, so $\delta$ comes from no norm on $\R$.
+\end{example}
+
+\subsection{The \texorpdfstring{$p$}{p}-norms on
+\texorpdfstring{$\K^n$}{Kn}}
+
+For $x=(x_1,\dots,x_n)\in\K^n$ and a real number $p\ge1$, let
+\[
+  \norm x_p=\Bigl(\sum_{i=1}^{n}\abs{x_i}^p\Bigr)^{1/p},\qquad
+  \norm x_\infty=\max_{1\le i\le n}\abs{x_i}.
+\]
+For $x=(3,-4)$, for instance, $\norm x_1=3+4=7$,
+$\norm x_2=\sqrt{9+16}=5$ and $\norm x_\infty=4$. The number $\norm x_2$ is
+the Euclidean length. That $\norm\cdot_1$ and $\norm\cdot_\infty$ are norms
+follows directly from the triangle inequality in $\K$
+(\cref{metric-spaces:ex:real-line}): for each $i$,
+$\abs{x_i+y_i}\le\abs{x_i}+\abs{y_i}$; summing over $i$ gives
+$\norm{x+y}_1\le\norm x_1+\norm y_1$, and bounding the right-hand side by
+$\norm x_\infty+\norm y_\infty$ and taking the maximum over $i$ gives
+$\norm{x+y}_\infty\le\norm x_\infty+\norm y_\infty$; \ref{metric-spaces:ax:N1}
+and \ref{metric-spaces:ax:N2} are immediate. For $1<p<\infty$ the triangle
+inequality is harder and rests on three inequalities. For such $p$, the
+\emph{conjugate exponent} $q$ is the number with $\frac1p+\frac1q=1$, that
+is, $q=\frac{p}{p-1}$; it also satisfies $1<q<\infty$, $(p-1)(q-1)=1$ and
+$(p-1)q=p$. (For $p=2$, $q=2$.)
+
+\begin{lemma}[Young's inequality]
+\label{metric-spaces:lem:young}
+Let $1<p<\infty$ with conjugate exponent $q$. For all $a,b\ge0$,
+\[
+  ab\le\frac{a^p}{p}+\frac{b^q}{q}.
+\]
+\end{lemma}
+
+\begin{proof}
+If $b=0$ the left-hand side is $0$ and the right-hand side is $\ge0$. Let
+$b>0$ and consider $F(a)=ab-\frac{a^p}{p}$ for $a\ge0$; we show that
+$F(a)\le\frac{b^q}{q}$. $F$ is differentiable with
+$F'(a)=b-a^{p-1}$. Let $a^*=b^{q-1}$; since $(p-1)(q-1)=1$,
+$(a^*)^{p-1}=b^{(q-1)(p-1)}=b$. As $a\mapsto a^{p-1}$ is increasing on
+$[0,\infty)$, $F'(a)\ge0$ for $a\le a^*$ and $F'(a)\le0$ for $a\ge a^*$. So
+$F$ is non-decreasing on $[0,a^*]$ and non-increasing on $[a^*,\infty)$
+(by the mean value theorem), and its largest value is
+\[
+  F(a^*)=b^{q-1}\,b-\frac{b^{(q-1)p}}{p}=b^q-\frac{b^q}{p}
+  =b^q\Bigl(1-\frac1p\Bigr)=\frac{b^q}{q},
+\]
+where we used $(q-1)p=q$ (which is $(p-1)q=p$ with the roles of $p$ and $q$
+exchanged). Hence $ab-\frac{a^p}p=F(a)\le\frac{b^q}q$ for all $a\ge0$.
+\end{proof}
+
+\begin{theorem}[H\"older's inequality]
+\label{metric-spaces:thm:holder}
+Let $1<p<\infty$ with conjugate exponent $q$. For all $x,y\in\K^n$,
+\[
+  \sum_{i=1}^{n}\abs{x_iy_i}\le\norm x_p\,\norm y_q .
+\]
+The inequality $\sum_i\abs{x_iy_i}\le\norm x_1\norm y_\infty$ also holds.
+\end{theorem}
+
+\begin{proof}
+If $x=0$ or $y=0$, both sides are $0$. Otherwise $\norm x_p>0$ and
+$\norm y_q>0$; let $a_i=\abs{x_i}/\norm x_p$ and $b_i=\abs{y_i}/\norm y_q$.
+Then $\sum_ia_i^p=\norm x_p^{-p}\sum_i\abs{x_i}^p=1$, and likewise
+$\sum_ib_i^q=1$. By Young's inequality for each $i$, then summing,
+\[
+  \sum_{i=1}^na_ib_i\le\frac1p\sum_{i=1}^na_i^p+\frac1q\sum_{i=1}^nb_i^q
+  =\frac1p+\frac1q=1.
+\]
+Multiplying by $\norm x_p\norm y_q$ gives the inequality. The last claim:
+$\abs{x_iy_i}\le\abs{x_i}\norm y_\infty$ for each $i$; sum over $i$.
+\end{proof}
+
+For $p=q=2$, H\"older's inequality is the \emph{Cauchy--Schwarz
+inequality} $\sum_i\abs{x_iy_i}\le\norm x_2\norm y_2$.
+
+\begin{theorem}[Minkowski's inequality]
+\label{metric-spaces:thm:minkowski}
+For every $p\in[1,\infty]$, $\norm\cdot_p$ is a norm on $\K^n$. In
+particular, $\norm{x+y}_p\le\norm x_p+\norm y_p$ for all $x,y\in\K^n$.
+\end{theorem}
+
+\begin{proof}
+The cases $p=1$ and $p=\infty$ were done above. Let $1<p<\infty$, with
+conjugate exponent $q$. \ref{metric-spaces:ax:N1}: $\norm x_p\ge0$, and
+$\norm x_p=0$ if and only if every $\abs{x_i}^p$ is $0$, that is, $x=0$.
+\ref{metric-spaces:ax:N2}: $\norm{\lambda x}_p
+=(\sum_i\abs\lambda^p\abs{x_i}^p)^{1/p}=\abs\lambda\norm x_p$.
+
+\ref{metric-spaces:ax:N3}: let $x,y\in\K^n$ and
+$S=\sum_i\abs{x_i+y_i}^p=\norm{x+y}_p^p$. If $S=0$ there is nothing to
+prove. Otherwise write $\abs{x_i+y_i}^p=\abs{x_i+y_i}\,
+\abs{x_i+y_i}^{p-1}$ and use $\abs{x_i+y_i}\le\abs{x_i}+\abs{y_i}$:
+\[
+  S\le\sum_i\abs{x_i}\,\abs{x_i+y_i}^{p-1}
+  +\sum_i\abs{y_i}\,\abs{x_i+y_i}^{p-1}.
+\]
+Apply H\"older's inequality to each sum, with the vectors $(\abs{x_i})_i$
+(respectively $(\abs{y_i})_i$) and $z=(\abs{x_i+y_i}^{p-1})_i$. Since
+$(p-1)q=p$,
+\[
+  \norm z_q=\Bigl(\sum_i\abs{x_i+y_i}^{(p-1)q}\Bigr)^{1/q}
+  =\Bigl(\sum_i\abs{x_i+y_i}^{p}\Bigr)^{1/q}=S^{1/q}.
+\]
+Therefore $S\le\bigl(\norm x_p+\norm y_p\bigr)S^{1/q}$. Dividing by
+$S^{1/q}>0$ and using $1-\frac1q=\frac1p$ gives
+$S^{1/p}\le\norm x_p+\norm y_p$, that is,
+$\norm{x+y}_p\le\norm x_p+\norm y_p$.
+\end{proof}
+
+\begin{corollary}[The $p$-metrics]
+\label{metric-spaces:cor:p-metrics}
+For every $p\in[1,\infty]$, $d_p(x,y)=\norm{x-y}_p$ is a metric on $\K^n$.
+The metric $d_2$ is the \emph{Euclidean metric}; unless we say otherwise,
+$\R^n$ and $\C^n$ carry it. On $\R$ (and on $\C$), all the $d_p$ are the
+Euclidean metric of \cref{metric-spaces:ex:real-line}.
+\end{corollary}
+
+\begin{proof}
+The first claim is \cref{metric-spaces:thm:minkowski,metric-spaces:prop:norm-metric}.
+For $n=1$, $\norm x_p=(\abs{x_1}^p)^{1/p}=\abs{x_1}=\norm x_\infty$.
+\end{proof}
+
+\Cref{metric-spaces:fig:unit-spheres} shows the points at distance $1$
+from the origin of $\R^2$ for several values of $p$. Only for $p=2$ are they
+a circle; for $p=1$ they form a square standing on a corner, and for
+$p=\infty$ a square with horizontal sides.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=7.2cm, height=7.2cm, axis equal image,
+  xmin=-1.3, xmax=1.3, ymin=-1.3, ymax=1.3,
+  axis lines=middle, xtick={-1,1}, ytick={-1,1},
+  xticklabel style={anchor=north west, font=\small},
+  yticklabel style={anchor=south east, font=\small},
+  legend style={at={(1.05,0.5)}, anchor=west, draw=none,
+    font=\small, cells={anchor=west}},
+  every axis plot/.append style={thick, samples=361, domain=0:360,
+    smooth}]
+  % |x|^p + |y|^p = 1, parametrized by x = sgn(cos t)|cos t|^(2/p)
+  \addplot[bookpitfall, dashed, variable=\t]
+    ({sign(cos(\t))*abs(cos(\t))^4}, {sign(sin(\t))*abs(sin(\t))^4});
+  \addlegendentry{$p=\tfrac12$ (not a norm)}
+  \addplot[bookdef, variable=\t]
+    ({sign(cos(\t))*abs(cos(\t))^2}, {sign(sin(\t))*abs(sin(\t))^2});
+  \addlegendentry{$p=1$}
+  \addplot[bookaccent, variable=\t]
+    ({cos(\t)}, {sin(\t)});
+  \addlegendentry{$p=2$}
+  \addplot[bookexample, variable=\t]
+    ({sign(cos(\t))*abs(cos(\t))^(0.5)}, {sign(sin(\t))*abs(sin(\t))^(0.5)});
+  \addlegendentry{$p=4$}
+  \addplot[bookkey, sharp plot] coordinates
+    {(1,1) (-1,1) (-1,-1) (1,-1) (1,1)};
+  \addlegendentry{$p=\infty$}
+\end{axis}
+\end{tikzpicture}
+\caption{The points $x\in\R^2$ with $\norm x_p=1$, for
+$p=\frac12,1,2,4,\infty$. The curves are drawn from the parametrization
+$x_1=\pm\abs{\cos t}^{2/p}$, $x_2=\pm\abs{\sin t}^{2/p}$ (signs of $\cos t$
+and $\sin t$), for which $\abs{x_1}^p+\abs{x_2}^p=\cos^2t+\sin^2t=1$. As $p$
+grows, the curve moves outwards towards the square of $p=\infty$. The dashed
+curve, for $p=\frac12$, bends inwards: this is the failure of the triangle
+inequality described in the pitfall below.}
+\label{metric-spaces:fig:unit-spheres}
+\end{figure}
+
+\begin{pitfall}[Exponents below $1$]
+The formula $\norm x_p=(\sum_i\abs{x_i}^p)^{1/p}$ makes sense for
+$0<p<1$, but it is not a norm. With $p=\frac12$, $u=(1,0)$ and $v=(0,1)$,
+\[
+  \norm{u+v}_{1/2}=\bigl(1^{1/2}+1^{1/2}\bigr)^2=4,\qquad
+  \norm u_{1/2}+\norm v_{1/2}=1+1=2,
+\]
+so the triangle inequality fails. Geometrically
+(\cref{metric-spaces:fig:unit-spheres}), $u$ and $v$ lie on the curve
+$\norm x_{1/2}=1$, but their midpoint $(\frac12,\frac12)$, with
+$\norm{\cdot}_{1/2}=(2\cdot\frac1{\sqrt2})^2=2$, lies outside it.
+\end{pitfall}
+
+The $p$-norms are all within a factor $n$ of each other.
+
+\begin{proposition}[Comparing the $p$-norms]
+\label{metric-spaces:prop:norm-comparison}
+For all $x\in\K^n$ and all $p\in[1,\infty]$,
+\[
+  \norm x_\infty\le\norm x_p\le\norm x_1\le n\,\norm x_\infty .
+\]
+\end{proposition}
+
+\begin{proof}
+The third inequality holds because each of the $n$ terms of
+$\norm x_1=\sum_i\abs{x_i}$ is at most $\norm x_\infty$. Now let
+$1\le p<\infty$. Let $j$ be an index with
+$\abs{x_j}=\norm x_\infty$. Then
+$\norm x_\infty^p=\abs{x_j}^p\le\sum_i\abs{x_i}^p=\norm x_p^p$, which gives
+the first inequality. For the second, if $x=0$ there is nothing to prove;
+otherwise let $y=x/\norm x_1$, so that $\norm y_1=1$ and every
+$\abs{y_i}\le1$. Then $\abs{y_i}^p\le\abs{y_i}$, so
+$\norm y_p^p\le\norm y_1=1$, hence $\norm y_p\le1$, and by homogeneity
+$\norm x_p=\norm x_1\norm y_p\le\norm x_1$. Finally, for $p=\infty$ the
+chain reads $\norm x_\infty\le\norm x_\infty\le\norm x_1$, and the last
+inequality is the first one for $p=1$.
+\end{proof}
+
+For $x=(3,-4)$ the chain reads $4\le5\le7\le8$.
+
+\subsection{Inner products}
+
+The Euclidean norm has more structure than the other $p$-norms: it comes
+from an inner product, which measures angles as well as lengths.
+
+\begin{definition}[Inner product]
+\label{metric-spaces:def:inner}
+An \emph{inner product} on a vector space $V$ over $\K$ is a map
+$\inner\cdot\cdot\colon V\times V\to\K$ such that, for all $u,v,w\in V$ and
+$\lambda\in\K$: $\inner{u+w}{v}=\inner uv+\inner wv$ and
+$\inner{\lambda u}{v}=\lambda\inner uv$ (linearity in the first variable);
+$\inner vu=\overline{\inner uv}$; and $\inner vv>0$ for $v\ne0$. We write
+$\norm v=\sqrt{\inner vv}$ (a real number, since $\inner vv=\overline{\inner
+vv}$ is real, and $\ge0$, with $\inner00=0$).
+\end{definition}
+
+On $\K^n$, $\inner xy=\sum_ix_i\overline{y_i}$ is an inner product, and
+$\sqrt{\inner xx}=\norm x_2$. On the space of real $m\times n$ matrices,
+$\inner AB=\sum_{i,j}A_{ij}B_{ij}=\tr(A^\top B)$ is an inner product; its
+norm is the \emph{Frobenius norm}. That $\sqrt{\inner vv}$ is always a norm
+is the content of the next two results.
+
+\begin{theorem}[Cauchy--Schwarz inequality]
+\label{metric-spaces:thm:cauchy-schwarz}
+For all $u,v$ in a space with an inner product,
+$\abs{\inner uv}\le\norm u\,\norm v$.
+\end{theorem}
+
+\begin{proof}
+If $v=0$, then $\inner uv=\inner u{0\cdot v}=\overline{\inner{0\cdot v}u}
+=\overline{0\cdot\inner vu}=0$, and both sides are $0$. Let $v\ne0$ and
+$\lambda=\inner uv/\norm v^2$. Expanding with the rules of
+\cref{metric-spaces:def:inner} (linearity in the first variable, conjugate
+linearity in the second),
+\[
+  0\le\inner{u-\lambda v}{u-\lambda v}
+  =\norm u^2-\overline\lambda\inner uv-\lambda\inner vu
+   +\lambda\overline\lambda\,\norm v^2 .
+\]
+Now $\overline\lambda\inner uv=\lambda\inner vu
+=\lambda\overline\lambda\norm v^2=\abs{\inner uv}^2/\norm v^2$, so the
+right-hand side is $\norm u^2-\abs{\inner uv}^2/\norm v^2$. Hence
+$\abs{\inner uv}^2\le\norm u^2\norm v^2$, and taking square roots gives the
+claim.
+\end{proof}
+
+\begin{corollary}
+\label{metric-spaces:cor:inner-norm}
+If $\inner\cdot\cdot$ is an inner product on $V$, then
+$\norm v=\sqrt{\inner vv}$ is a norm on $V$.
+\end{corollary}
+
+\begin{proof}
+\ref{metric-spaces:ax:N1} is the positivity of the inner product.
+\ref{metric-spaces:ax:N2}: $\inner{\lambda v}{\lambda v}
+=\lambda\overline\lambda\inner vv=\abs\lambda^2\norm v^2$.
+\ref{metric-spaces:ax:N3}: expanding as in the previous proof,
+$\norm{u+v}^2=\norm u^2+\inner uv+\inner vu+\norm v^2
+=\norm u^2+2\operatorname{Re}\inner uv+\norm v^2$, and by Cauchy--Schwarz
+$\operatorname{Re}\inner uv\le\abs{\inner uv}\le\norm u\norm v$, so
+$\norm{u+v}^2\le(\norm u+\norm v)^2$.
+\end{proof}
+
+\begin{mlthread}[Cosine similarity is not a distance]
+For non-zero vectors $u,v\in\R^n$, Cauchy--Schwarz shows that
+$\cos(u,v)=\inner uv/(\norm u_2\norm v_2)$ lies in $[-1,1]$. Retrieval
+systems often compare embeddings with the ``cosine distance''
+$1-\cos(u,v)$. It is not a metric. Positivity fails, since
+$1-\cos(u,2u)=0$; that could be repaired by working with directions only.
+But the triangle inequality fails too: in $\R^2$, with $u=(1,0)$, $w=(1,1)$
+and $v=(0,1)$,
+\[
+  1-\cos(u,v)=1,\qquad
+  \bigl(1-\cos(u,w)\bigr)+\bigl(1-\cos(w,v)\bigr)
+  =2\Bigl(1-\tfrac{1}{\sqrt2}\Bigr)\approx0.586 .
+\]
+For unit vectors, $\norm{u-v}_2^2=2-2\inner uv=2\bigl(1-\cos(u,v)\bigr)$,
+so $\sqrt{2(1-\cos)}$ \emph{is} a metric on the unit sphere: it is the
+Euclidean metric restricted to the sphere (\cref{metric-spaces:sec:subspaces}).
+Taking the square root is what restores the triangle inequality.
+\end{mlthread}
+
+% =====================================================================
+\section{Subspaces and isometries}
+\label{metric-spaces:sec:subspaces}
+% =====================================================================
+
+A subset of a metric space inherits a metric: measure distances between its
+points as before.
+
+\begin{proposition}[Restricting a metric]
+\label{metric-spaces:prop:restriction}
+Let $(X,d)$ be a metric space and $A\subset X$. The restriction
+$d_A$ of $d$ to $A\times A$ is a metric on $A$.
+\end{proposition}
+
+\begin{proof}
+Each axiom of \cref{metric-spaces:def:metric} is a statement about all
+points of $X$; it holds in particular for all points of $A$.
+\end{proof}
+
+\begin{definition}[Subspace]
+\label{metric-spaces:def:subspace}
+With the notation of \cref{metric-spaces:prop:restriction}, $(A,d_A)$ is a
+\emph{subspace} of $(X,d)$, and $d_A$ the \emph{induced metric}. We usually
+write $d$ for $d_A$.
+\end{definition}
+
+For example, $\Z$, $\Q$ and $[0,1]$ are subspaces of $\R$; the unit
+circle $\{x\in\R^2:\norm x_2=1\}$ is a subspace of $\R^2$, on which the
+distance between two points is the length of the chord joining them, not
+the length of an arc. The metric of \cref{metric-spaces:prop:pullback}
+generalizes this: $d_f$ is the metric that makes $f$ an isometry onto the
+subspace $f(X)$ of $Y$, in the following sense.
+
+\begin{definition}[Isometry]
+\label{metric-spaces:def:isometry}
+Let $(X,d)$ and $(Y,e)$ be metric spaces. A map $\varphi\colon X\to Y$ is an
+\emph{isometry} if $e\bigl(\varphi(a),\varphi(b)\bigr)=d(a,b)$ for all
+$a,b\in X$. The spaces are \emph{isometric} if there is a bijective
+isometry $X\to Y$.
+\end{definition}
+
+\begin{proposition}[Properties of isometries]
+\label{metric-spaces:prop:isometries}
+Let $\varphi\colon X\to Y$ and $\psi\colon Y\to Z$ be isometries between
+metric spaces $(X,d)$, $(Y,e)$, $(Z,f)$.
+\begin{enumerate}[label=(\roman*)]
+  \item $\varphi$ is injective.
+  \item $\psi\circ\varphi$ is an isometry.
+  \item If $\varphi$ is bijective, $\varphi^{-1}$ is an isometry.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If $\varphi(a)=\varphi(b)$, then $d(a,b)=e(\varphi(a),\varphi(b))=0$,
+so $a=b$.
+
+(ii) For $a,b\in X$,
+$f\bigl(\psi(\varphi(a)),\psi(\varphi(b))\bigr)
+=e\bigl(\varphi(a),\varphi(b)\bigr)=d(a,b)$, using first that $\psi$ and
+then that $\varphi$ is an isometry.
+
+(iii) Let $y,y'\in Y$, and let $a=\varphi^{-1}(y)$ and
+$a'=\varphi^{-1}(y')$, so that $\varphi(a)=y$ and $\varphi(a')=y'$. Then
+\[
+  d\bigl(\varphi^{-1}(y),\varphi^{-1}(y')\bigr)=d(a,a')
+  =e\bigl(\varphi(a),\varphi(a')\bigr)=e(y,y').
+\]
+\end{proof}
+
+An isometry $\varphi\colon X\to Y$ is a bijective isometry from $X$ onto the
+subspace $\varphi(X)$: as metric spaces, $X$ and $\varphi(X)$ are
+indistinguishable, and we say that $\varphi$ \emph{embeds} $X$ in $Y$.
+
+\begin{example}[Isometries]
+\label{metric-spaces:ex:isometries}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item The map $x+iy\mapsto(x,y)$ from $\C$ to $\R^2$ is a bijective
+        isometry for the Euclidean metrics, since
+        $\abs{(x+iy)-(x'+iy')}=\sqrt{(x-x')^2+(y-y')^2}$.
+  \item The map $t\mapsto(t,0)$ embeds $\R$ in $(\R^2,d_p)$ for every
+        $p\in[1,\infty]$, since $\norm{(t-s,0)}_p=\abs{t-s}$.
+  \item In a normed space, each translation $v\mapsto v+w$ is a bijective
+        isometry (\cref{metric-spaces:prop:norm-metric}).
+  \item Let $Q$ be a real $n\times n$ matrix with $Q^\top Q=I$. Then
+        $x\mapsto Qx$ is an isometry of $(\R^n,d_2)$, because
+        $\norm{Qx}_2^2=(Qx)^\top Qx=x^\top Q^\top Qx=\norm x_2^2$ and $Q$ is
+        linear, so $\norm{Qx-Qy}_2=\norm{Q(x-y)}_2=\norm{x-y}_2$.
+  \item The same rotation need not be an isometry for another metric. The
+        rotation by $45^\circ$ of $\R^2$ sends $(1,0)$ to
+        $(\frac1{\sqrt2},\frac1{\sqrt2})$. For $d_1$, the distance of
+        $(1,0)$ to the origin is $1$, but that of its image is
+        $\frac2{\sqrt2}=\sqrt2\approx1.414$. So this rotation is not an
+        isometry of $(\R^2,d_1)$.
+\end{enumerate}
+\end{example}
+
+\begin{pitfall}[Preserving lengths is not preserving distances]
+In a normed space, a map $\varphi$ with $\norm{\varphi(v)}=\norm v$ for
+all $v$ need not be an isometry. On $\R$, $\varphi(x)=\abs x$ preserves the
+absolute value, but $\abs{\varphi(1)-\varphi(-1)}=0\ne2=\abs{1-(-1)}$. For
+a \emph{linear} map, preserving lengths does imply preserving distances,
+by the computation in \cref{metric-spaces:ex:isometries}~(d).
+\end{pitfall}
+
+% =====================================================================
+\section{Metrics on products}
+\label{metric-spaces:sec:products}
+% =====================================================================
+
+Let $(X_1,d_1),\dots,(X_n,d_n)$ be metric spaces and
+$X=X_1\times\dots\times X_n$. A point of $X$ is a list
+$a=(a_1,\dots,a_n)$ with $a_i\in X_i$. Two points $a,b\in X$ give $n$
+distances $d_1(a_1,b_1),\dots,d_n(a_n,b_n)$, one per coordinate, and a
+metric on $X$ should combine them into one number. Each $p$-norm does so.
+We use one more property of the $p$-norms.
+
+\begin{lemma}[The $p$-norms are monotone]
+\label{metric-spaces:lem:monotone}
+If $u,v\in\R^n$ satisfy $0\le u_i\le v_i$ for every $i$, then
+$\norm u_p\le\norm v_p$ for every $p\in[1,\infty]$.
+\end{lemma}
+
+\begin{proof}
+For $p<\infty$, $u_i^p\le v_i^p$ for each $i$, since $t\mapsto t^p$ is
+increasing on $[0,\infty)$; summing and taking the power $\frac1p$, which is
+also increasing, gives the claim. For $p=\infty$, $u_i\le v_i\le\norm v_\infty$
+for each $i$.
+\end{proof}
+
+\begin{theorem}[Product metrics]
+\label{metric-spaces:thm:product}
+For $p\in[1,\infty]$ and $a,b\in X=X_1\times\dots\times X_n$, let
+\[
+  \mu_p(a,b)=\bigl\|\bigl(d_1(a_1,b_1),\dots,d_n(a_n,b_n)\bigr)\bigr\|_p .
+\]
+Then $\mu_p$ is a metric on $X$, and
+$\mu_\infty\le\mu_p\le\mu_1\le n\,\mu_\infty$.
+\end{theorem}
+
+\begin{proof}
+Write $\Delta(a,b)=\bigl(d_1(a_1,b_1),\dots,d_n(a_n,b_n)\bigr)\in\R^n$, a
+vector with non-negative entries. Positivity: $\mu_p(a,b)\ge0$, and
+$\mu_p(a,b)=0$ if and only if $\Delta(a,b)=0$, that is, $a_i=b_i$ for every
+$i$, that is, $a=b$. Symmetry: $\Delta(a,b)=\Delta(b,a)$. Triangle
+inequality: let $a,b,c\in X$. Coordinate by coordinate,
+$0\le d_i(a_i,b_i)\le d_i(a_i,c_i)+d_i(c_i,b_i)$, so by
+\cref{metric-spaces:lem:monotone} and then Minkowski's inequality,
+\[
+  \mu_p(a,b)=\norm{\Delta(a,b)}_p\le\norm{\Delta(a,c)+\Delta(c,b)}_p
+  \le\norm{\Delta(a,c)}_p+\norm{\Delta(c,b)}_p=\mu_p(a,c)+\mu_p(c,b).
+\]
+The inequalities are \cref{metric-spaces:prop:norm-comparison} applied to
+$\Delta(a,b)$.
+\end{proof}
+
+When every factor is $\R$ with its Euclidean metric,
+$d_i(a_i,b_i)=\abs{a_i-b_i}$ and $\mu_p$ is the metric $d_p$ of
+\cref{metric-spaces:cor:p-metrics}. The factors need not be alike, however.
+
+\begin{example}[A product of a line and a two-point space]
+\label{metric-spaces:ex:mixed-product}
+Let $X_1=\R$ with the Euclidean metric and $X_2=\{\text{red},\text{green}\}$
+with the discrete metric. For $a=(0,\text{red})$ and $b=(3,\text{green})$,
+$\Delta(a,b)=(3,1)$, so
+\[
+  \mu_1(a,b)=3+1=4,\quad
+  \mu_2(a,b)=\sqrt{3^2+1^2}=\sqrt{10}\approx3.162,\quad
+  \mu_\infty(a,b)=\max\{3,1\}=3 .
+\]
+\end{example}
+
+Ó Searcóid singles out the metrics on a product that lie between
+$\mu_\infty$ and $\mu_1$: they are the ones that do not change distances
+along a coordinate.
+
+\begin{definition}[Conserving metric]
+\label{metric-spaces:def:conserving}
+A metric $e$ on $X_1\times\dots\times X_n$ is \emph{conserving} if
+$\mu_\infty(a,b)\le e(a,b)\le\mu_1(a,b)$ for all $a,b$.
+\end{definition}
+
+By \cref{metric-spaces:thm:product}, every $\mu_p$ is conserving. To state
+what they conserve, fix a point $a\in X$ and an index $j$, and let
+$X_{j,a}$ be the set of points of $X$ whose coordinates other than the
+$j$-th are those of $a$: the ``line through $a$ parallel to the $j$-th
+factor''.
+
+\begin{proposition}[Conserving metrics preserve the factors]
+\label{metric-spaces:prop:conserving}
+Let $e$ be a conserving metric on $X=X_1\times\dots\times X_n$, $a\in X$
+and $j\in\{1,\dots,n\}$. The map $\iota\colon X_j\to X$ that replaces the
+$j$-th coordinate of $a$ by $t$,
+$\iota(t)=(a_1,\dots,a_{j-1},t,a_{j+1},\dots,a_n)$, is an isometry from
+$(X_j,d_j)$ onto the subspace $X_{j,a}$ of $(X,e)$.
+\end{proposition}
+
+\begin{proof}
+$\iota$ maps $X_j$ onto $X_{j,a}$ by definition of $X_{j,a}$. Let
+$s,t\in X_j$. The points $\iota(s)$ and $\iota(t)$ have equal coordinates
+except possibly the $j$-th, so $\Delta(\iota(s),\iota(t))$ has the single
+non-zero entry $d_j(s,t)$ (or none), and
+$\mu_\infty(\iota(s),\iota(t))=\mu_1(\iota(s),\iota(t))=d_j(s,t)$. Since $e$
+lies between these two, $e(\iota(s),\iota(t))=d_j(s,t)$.
+\end{proof}
+
+% =====================================================================
+\section{Pseudometrics}
+\label{metric-spaces:sec:pseudometrics}
+% =====================================================================
+
+Some natural distances fail only one axiom: distinct points may be at
+distance zero.
+
+\begin{definition}[Pseudometric]
+\label{metric-spaces:def:pseudometric}
+A \emph{pseudometric} on a set $X$ is a function
+$d\colon X\times X\to\R$ that satisfies \ref{metric-spaces:ax:symmetric},
+\ref{metric-spaces:ax:triangle}, and, in place of
+\ref{metric-spaces:ax:positive}, $d(a,a)=0$ for every $a\in X$.
+\end{definition}
+
+By \cref{metric-spaces:prop:nonneg}, a pseudometric takes non-negative
+values, and by \cref{metric-spaces:prop:triangle-consequences}, which uses
+only symmetry and the triangle inequality, it satisfies the reverse
+triangle, quadrilateral and polygon inequalities. Examples:
+$\abs{a^2-b^2}$ on $\R$ (\cref{metric-spaces:ex:non-metrics}); more
+generally $e(f(a),f(b))$ for any map $f$ into a metric space $(Y,e)$, by
+\cref{metric-spaces:prop:pullback}; and $\int_0^1\abs{f-g}$ on Riemann
+integrable functions. A pseudometric becomes a metric once the points at
+distance zero are identified.
+
+\begin{lemma}[Points at distance zero]
+\label{metric-spaces:lem:zero-classes}
+Let $d$ be a pseudometric on $X$, and write $a\sim b$ when $d(a,b)=0$.
+\begin{enumerate}[label=(\roman*)]
+  \item $\sim$ is an equivalence relation on $X$.
+  \item If $a\sim a'$ and $b\sim b'$, then $d(a,b)=d(a',b')$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Reflexivity: $d(a,a)=0$. Symmetry: $d(b,a)=d(a,b)$. Transitivity: if
+$d(a,b)=0$ and $d(b,c)=0$, then $0\le d(a,c)\le d(a,b)+d(b,c)=0$.
+(ii) By the quadrilateral inequality,
+$\abs{d(a,b)-d(a',b')}\le d(a,a')+d(b,b')=0$.
+\end{proof}
+
+\begin{definition}[Metric quotient]
+\label{metric-spaces:def:quotient}
+Let $d$ be a pseudometric on $X$, let $[a]$ denote the class of $a$ for the
+relation $\sim$ of \cref{metric-spaces:lem:zero-classes}, and let
+$X/{\sim}$ be the set of classes. For two classes, let
+$\hat d([a],[b])=d(a,b)$; by \cref{metric-spaces:lem:zero-classes}~(ii),
+this number does not depend on the points $a,b$ chosen in the classes.
+\end{definition}
+
+\begin{proposition}
+\label{metric-spaces:prop:quotient}
+$\hat d$ is a metric on $X/{\sim}$.
+\end{proposition}
+
+\begin{proof}
+Symmetry and the triangle inequality of $\hat d$ are those of $d$ at chosen
+representatives. Positivity: $\hat d([a],[b])=d(a,b)\ge0$, and it is $0$ if
+and only if $a\sim b$, that is, $[a]=[b]$.
+\end{proof}
+
+\begin{example}
+\label{metric-spaces:ex:square-quotient}
+For $d(a,b)=\abs{a^2-b^2}$ on $\R$, $a\sim b$ means $a^2=b^2$, so the
+classes are the pairs $\{a,-a\}$ (and $\{0\}$). The map $[a]\mapsto a^2$ is
+well defined (it takes the same value on $a$ and $-a$), bijective from
+$\R/{\sim}$ onto $[0,\infty)$, and an isometry for the Euclidean metric of
+$[0,\infty)$: $\abs{a^2-b^2}=\hat d([a],[b])$. The metric quotient is
+``$[0,\infty)$ in disguise''.
+\end{example}
+
+\begin{mlthread}[Distances between embeddings]
+A trained network maps each input $x$ to a feature vector $\phi(x)\in\R^k$,
+and inputs are often compared through $d(x,y)=\norm{\phi(x)-\phi(y)}_2$. By
+\cref{metric-spaces:prop:pullback} this is a pseudometric, and a metric
+only if $\phi$ is injective. Two inputs with the same features are at
+distance $0$: for every method built on $d$ (nearest neighbours,
+clustering), they are the same point. The metric quotient makes this
+literal: it is the set of feature vectors that actually occur.
+\end{mlthread}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}ll@{}}
-\'O Searc\'oid & 1 \\
-L\'opez & 4.1 \\
-McCluskey \& McMaster & 1 (Metric spaces)
-\end{tabular}
+\textbf{Ó Searcóid.} Chapter~1 covers the same ground in a different
+order. Definition~1.1.1 is \cref{metric-spaces:def:metric}, with the same
+three axioms, and Theorem~1.1.2 is the reverse triangle inequality. Among
+the examples of Section~1.1: the discrete metric (1.1.7), metrics from
+injective maps (1.1.11, proved in his Exercise~Q\,1.12), the taxicab and
+maximum metrics $\mu_1,\mu_\infty$ on $\R^n$ (1.1.13, 1.1.14), the $p$-adic
+metric (1.1.16; here \cref{metric-spaces:exr:ultrametric}), the supremum
+metric on functions $[0,1]\to[0,1]$ (1.1.17) and a metric on closed
+intervals (1.1.18; here \cref{metric-spaces:exr:intervals}). He leaves the
+triangle inequality of the Euclidean metric on $\R^n$ to an exercise and
+proves it in general only in 12.11.3; here it is
+\cref{metric-spaces:thm:minkowski}. Section~1.2 introduces \emph{point
+functions} $x\mapsto d(z,x)$ and \emph{pointlike functions}, which he uses
+in Section~1.5 to build an extension of every metric space; this book uses
+them for the completion, in \cref{ch:completeness}. Section~1.3 is
+\cref{metric-spaces:def:subspace}, Section~1.4 is
+\cref{metric-spaces:def:isometry}, and Section~1.6 has the product metrics
+(Theorem~1.6.1, for $p=1,2,\infty$) and conserving metrics
+(Definition~1.6.2, Theorem~1.6.4). Section~1.7 is about norms (Definition
+1.7.1, Theorem~1.7.2).
+
+\textbf{López.} Section~4.1: Definition~4.1.1 (he says \emph{distance} for
+metric), the Euclidean distance, the discrete distance, induced distances on
+subsets, the distance of a Euclidean vector space (with the matrix example
+of the Frobenius inner product), the taxicab and maximum distances, normed
+spaces, and a space of sequences. Balls, in Definition~4.1.2, are the
+subject of \cref{ch:open-closed}.
+
+\textbf{McCluskey \& McMaster.} Chapter~1, section \emph{Metric spaces}:
+a short review (Definition~1.8 and Examples~1.9) meant as background for
+the topological spaces of their Chapter~2.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A metric is a function $d\colon X\times X\to\R$ that is positive on
+        distinct points and zero on equal ones, symmetric, and satisfies the
+        triangle inequality. It implies
+        $\abs{d(a,c)-d(b,c)}\le d(a,b)$.
+  \item Metrics can be pulled back by injective maps, composed with
+        non-decreasing subadditive functions vanishing only at $0$
+        ($\min\{t,1\}$, $\frac t{1+t}$), restricted to subsets, and
+        combined on products by any $p$-norm.
+  \item Examples: the Euclidean, discrete, Hamming and edit distances; the
+        supremum metric on bounded functions; the integral metric on
+        continuous functions.
+  \item A norm defines a translation invariant, homogeneous metric, and every
+        such metric comes from a norm. The $p$-norms on $\K^n$ are norms for
+        $p\ge1$ (Young, H\"older, Minkowski), not for $p<1$; they satisfy
+        $\norm x_\infty\le\norm x_p\le\norm x_1\le n\norm x_\infty$. Inner
+        products define norms (Cauchy--Schwarz).
+  \item An isometry preserves distances; it is injective, and a bijective
+        isometry has an isometric inverse.
+  \item A pseudometric allows distinct points at distance zero; identifying
+        them gives a metric space.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Sums, maxima and multiples of metrics]
+\label{metric-spaces:exr:sum-max}
+Let $d$ and $e$ be metrics on $X$ and $\lambda>0$. Show that $d+e$,
+$\max\{d,e\}$ and $\lambda d$ are metrics on $X$. Show that $\min\{d,e\}$
+need not be one: on $\R^2$, let $d(x,y)=\abs{x_1-y_1}+2\abs{x_2-y_2}$ and
+$e(x,y)=2\abs{x_1-y_1}+\abs{x_2-y_2}$, and test the triangle inequality of
+$\min\{d,e\}$ at the points $(0,0)$, $(1,0)$, $(1,1)$.
+\hint{for the minimum, each leg of the path $(0,0)\to(1,0)\to(1,1)$ is
+short for a different metric.}
+\end{exercise}
+
+\begin{exercise}[Square roots of metrics]
+\label{metric-spaces:exr:sqrt}
+Let $d$ be a metric on $X$. Show that $\sqrt d$ is a metric on $X$. Deduce
+that $\sqrt{\abs{a-b}}$ is a metric on $\R$, and compute the three
+distances between $0$, $1$ and $4$ for it.
+\hint{\cref{metric-spaces:lem:subadditive}; square both sides of
+$\sqrt{s+t}\le\sqrt s+\sqrt t$.}
+\end{exercise}
+
+\begin{exercise}[Equality in the triangle inequality on $\R$]
+\label{metric-spaces:exr:between}
+Let $a,b,x\in\R$. Show that $\abs{a-b}=\abs{a-x}+\abs{x-b}$ if and only if
+$x$ lies between $a$ and $b$ (that is, $a\le x\le b$ or $b\le x\le a$).
+\hint{the equality $\abs{s+t}=\abs s+\abs t$ holds exactly when $s$ and $t$
+have the same sign (or one of them is $0$).}
+\end{exercise}
+
+\begin{exercise}[The inverse metric on $\N\cup\{\infty\}$]
+\label{metric-spaces:exr:inverse}
+On $\tilde\N=\{1,2,3,\dots\}\cup\{\infty\}$, let
+$d(m,n)=\abs{\frac1m-\frac1n}$, $d(n,\infty)=d(\infty,n)=\frac1n$ for
+$m,n\in\N$, and $d(\infty,\infty)=0$. Show that $d$ is a metric. Which
+points are at distance less than $\frac1{100}$ from $\infty$?
+\hint{find an injective map $\tilde\N\to\R$ that pulls the Euclidean metric
+back to $d$.}
+\end{exercise}
+
+\begin{exercise}[A metric on intervals]
+\label{metric-spaces:exr:intervals}
+Let $\mathcal I$ be the set of closed bounded intervals $[a,b]$ of $\R$,
+$a\le b$. Show that $D([a,b],[r,s])=\max\{\abs{r-a},\abs{s-b}\}$ is a
+metric on $\mathcal I$. Compute $D([0.5,2.2],[1.5,2.8])$.
+\hint{pull back a product metric of \cref{metric-spaces:thm:product}.}
+\end{exercise}
+
+\begin{exercise}[Ultrametrics and the $p$-adic metric]
+\label{metric-spaces:exr:ultrametric}
+A metric is an \emph{ultrametric} if
+$d(a,b)\le\max\{d(a,c),d(c,b)\}$ for all $a,b,c$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that in an ultrametric space every triangle is isosceles: if
+        $d(a,c)\ne d(c,b)$, then $d(a,b)=\max\{d(a,c),d(c,b)\}$.
+  \item Fix a prime $p$. Every non-zero rational $x$ can be written
+        $x=p^k\frac rs$ with $k\in\Z$ and integers $r,s$ not divisible by
+        $p$, and $k$ does not depend on the choice of $r,s$. Let
+        $\abs x_p=p^{-k}$ and $\abs0_p=0$. Show that
+        $\abs{x+y}_p\le\max\{\abs x_p,\abs y_p\}$, and deduce that
+        $d_p(x,y)=\abs{x-y}_p$ is an ultrametric on $\Q$.
+  \item For $p=3$, compute $d_3(0,9)$, $d_3(0,\frac1{9})$, $d_3(1,10)$ and
+        $d_3(2,\frac52)$.
+\end{enumerate}
+\hint{(b) if $x=p^k\frac rs$ and $y=p^l\frac uv$ with $k\le l$, then
+$x+y=p^k\frac{rv+p^{l-k}us}{sv}$, and $p$ does not divide $sv$.}
+\end{exercise}
+
+\begin{exercise}[The French railway metric]
+\label{metric-spaces:exr:railway}
+In a country where every railway line goes through the capital, located at
+the origin $0$ of $\R^2$, let $\rho(a,b)=\norm{a-b}_2$ if $a$ and $b$ lie on
+a common line through $0$, and $\rho(a,b)=\norm a_2+\norm b_2$ otherwise.
+Show that $\rho$ is a metric on $\R^2$. Compute
+$\rho\bigl((1,0),(2,0)\bigr)$ and $\rho\bigl((1,0),(0,1)\bigr)$.
+\hint{for the triangle inequality, distinguish the cases according to
+which of the pairs $(a,c)$, $(c,b)$, $(a,b)$ lie on a line through $0$, and
+use $\norm{a-b}_2\le\norm a_2+\norm b_2$.}
+\end{exercise}
+
+\begin{exercise}[Small area, large gap]
+\label{metric-spaces:exr:tent}
+For $n\ge1$, let $f_n\in\Cont[0,1]$ be the ``tent'' with $f_n(0)=1$,
+$f_n(x)=1-nx$ for $0\le x\le\frac1n$ and $f_n(x)=0$ for $x\ge\frac1n$.
+Compute $d_1(f_n,0)$ and $d_\infty(f_n,0)$, where $0$ is the zero
+function. What happens as $n\to\infty$?
+\end{exercise}
+
+\begin{exercise}[Comparing $\norm\cdot_1$, $\norm\cdot_2$, $\norm\cdot_\infty$
+more sharply]
+\label{metric-spaces:exr:norm-comparison}
+Show that $\norm x_2\le\sqrt n\,\norm x_\infty$ and
+$\norm x_1\le\sqrt n\,\norm x_2$ for all $x\in\K^n$, and find, for each of
+the two inequalities, a non-zero $x$ for which it is an equality.
+\hint{for the second, apply the Cauchy--Schwarz inequality to the vectors
+$(\abs{x_i})_i$ and $(1,\dots,1)$.}
+\end{exercise}
+
+\begin{exercise}[The parallelogram law]
+\label{metric-spaces:exr:parallelogram}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item Show that a norm that comes from an inner product satisfies
+        $\norm{u+v}^2+\norm{u-v}^2=2\norm u^2+2\norm v^2$.
+  \item Show that $\norm\cdot_1$ and $\norm\cdot_\infty$ on $\R^2$ do not
+        satisfy it, and conclude that they do not come from any inner
+        product.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Edit distance and Hamming distance]
+\label{metric-spaces:exr:edit-hamming}
+Let $L$ be the edit distance and $h$ the Hamming distance
+(\cref{metric-spaces:ex:hamming,metric-spaces:ex:edit}). Show that
+$L(u,v)\le h(u,v)$ for words $u,v$ of the same length, and that
+$L(u,v)\ge\bigl|\abs u-\abs v\bigr|$ for all words, where $\abs u$ is the
+length of $u$.
+\end{exercise}
+
+\begin{exercise}[A pseudometric on continuous functions]
+\label{metric-spaces:exr:pseudo-point}
+On $\Cont[0,1]$, let $d(f,g)=\abs{f(0)-g(0)}$. Show that $d$ is a
+pseudometric but not a metric, describe the classes of the relation $\sim$
+of \cref{metric-spaces:lem:zero-classes}, and show that the metric quotient
+is isometric to $\R$.
+\end{exercise}
