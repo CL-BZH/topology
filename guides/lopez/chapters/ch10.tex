@@ -1,0 +1,246 @@
+% Reading guide to Lopez, Chapter 10: Quotient Topology
+\chapter{Quotient Topology}
+\label{lo10}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+López & Topic & The book \\
+\midrule
+10.1 & quotient topology &
+  Definition~\bookref{quotients:def:quotient},
+  Theorem~\bookref{quotients:thm:universal} \\
+10.2 & final topology; identifications &
+  Proposition~\bookref{quotients:prop:recognize} \\
+10.3 & homeomorphisms from quotients &
+  Theorem~\bookref{quotients:thm:induced},
+  Example~\bookref{quotients:ex:identifications} \\
+10.4 & maps between quotients &
+  Theorem~\bookref{quotients:thm:universal} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+His Chapter~10 corresponds to the book's \bookch{ch:quotients}.
+
+% =====================================================================
+\section{What López does differently}
+% =====================================================================
+
+\paragraph{Identifications.} López calls a quotient map an
+\emph{identification} and phrases the main criterion (Theorem~10.3.1,
+Corollary~10.3.2) as: a continuous surjection from a compact space onto a
+Hausdorff space is an identification. The book proves this in
+\bookch{ch:compactness} (Theorem~\bookref{compactness:thm:closed-map}); in
+\bookch{ch:quotients} it uses the metric version
+(Proposition~\bookref{quotients:prop:compact}).
+
+\paragraph{Maps between quotients.} His Theorem~10.4.1 says when compatible
+maps pass to quotients and give homeomorphisms; the book derives the same
+from the universal property.
+
+\paragraph{The recipe.} Almost every exercise below follows one recipe: to
+show $X/{\sim}\cong Y$, find a continuous surjection $f\colon X\to Y$ whose
+fibres are exactly the classes, and check that $f$ is a quotient map, because
+it is open, or closed, or goes from a compact space to a Hausdorff space;
+then $f$ induces the homeomorphism (Theorem~\bookref{quotients:thm:induced}).
+We refer to this as \emph{the recipe}.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Exercise 10.6.18]
+The integer $m$ must be non-zero: for $m=0$ the relation is equality and the
+quotient is $\R$.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{lexercise}{10.6.1}{Collapsing an open or closed set}
+If $A$ is open (closed), show that $p\colon X\to X/A$ is open (closed). Is
+the converse true?
+\end{lexercise}
+\solutionhead
+For $U\subset X$, $p^{-1}(p(U))$ is $U$ if $U\cap A=\varnothing$ and $U\cup A$
+otherwise. If $A$ and $U$ are open, this is open, so $p(U)$ is open; the same
+with ``closed''. The converse fails: if $A=\{a\}$ is a single point, $p$ is a
+homeomorphism, hence open and closed, whatever $A$ is (for instance $\{0\}$ is
+not open in $\R$, and $\{a\}$ is not closed in the Sierpiński space with open
+point $a$). In general, $p$ is open iff $U\cup A$ is open for every open $U$
+meeting $A$.
+
+\begin{lexercise}{10.6.2}{A cylinder from the plane}
+Show that $\R^2/{\sim}$, with $(t,s)\sim(t',s')$ iff $t-t'\in\Z$ and $s=s'$, is
+homeomorphic to $S^1\times\R$.
+\end{lexercise}
+\solutionhead
+Apply the recipe to $f(t,s)=(e^{2\pi it},s)$: it is continuous, onto, its
+fibres are the classes, and it is open, since $t\mapsto e^{2\pi it}$ is open
+(it maps small open intervals homeomorphically onto open arcs) and products
+of open maps are open.
+
+\begin{lexercise}{10.6.3}{$T_1$ but not Hausdorff}
+On $[-1,1]$, identify $x$ with $-x$ for $\abs x<1$, keeping $-1$ and $1$
+apart. Show that the quotient is $T_1$ and not Hausdorff.
+\end{lexercise}
+\solutionhead
+Every class is finite, hence closed, so every point of the quotient is
+closed. Let $U\ni[1]$ and $V\ni[-1]$ be open. $p^{-1}(U)$ is an open saturated
+set containing $1$, so it contains $(1-\eps,1]$ and, by saturation,
+$(-1,-1+\eps)$; similarly $p^{-1}(V)$ contains $(1-\delta,1)$. So
+$p^{-1}(U)\cap p^{-1}(V)\ne\varnothing$, and $U\cap V\ne\varnothing$.
+
+\begin{lexercise}{10.6.4}{Dense classes}
+If every class is dense in $X$, show that the quotient topology is trivial.
+\end{lexercise}
+\solutionhead
+If $U$ is open and non-empty in the quotient, $p^{-1}(U)$ is open, non-empty
+and saturated. Every class, being dense, meets it, hence is contained in it.
+So $p^{-1}(U)=X$ and $U$ is the whole quotient.
+
+\begin{lexercise}{10.6.5}{Identifying the ends of a chain}
+On $X=\{1,\dots,n\}$ with open sets $\varnothing$ and $\{1,\dots,k\}$,
+identify $1$ and $n$. Show that the quotient is trivial.
+\end{lexercise}
+\solutionhead
+A non-empty open saturated set is an initial segment $\{1,\dots,k\}$
+containing $1$, hence containing $n$; so it is $X$.
+
+\begin{lexercise}{10.6.6}{Two copies collapsed}
+Show that $(X\times\{0,1\})/{\sim}$, with $(x,t)\sim(x',t')$ iff $x=x'$, is
+homeomorphic to $X$.
+\end{lexercise}
+\solutionhead
+The projection onto $X$ is continuous, onto, open, and its fibres are the
+classes: apply the recipe.
+
+\begin{lexercise}{10.6.7}{A circle from an interval}
+Show that $[-1,2]/A\cong S^1$ for $A=[-1,0]\cup[1,2]$.
+\end{lexercise}
+\solutionhead
+Let $f=1$ on $A$ and $f(t)=e^{2\pi it}$ on $[0,1]$ (in $\C$). It is continuous
+(pasting on three closed pieces, which agree at $0$ and $1$), onto, and
+$f(t)=1$ exactly on $A$; it is injective elsewhere. $[-1,2]$ is compact and
+$S^1$ Hausdorff: apply the recipe.
+
+\begin{lexercise}{10.6.8}{Collapsing an end segment}
+Show that $[-1,2]/[-1,0]\cong[0,1]$.
+\end{lexercise}
+\solutionhead
+$f(t)=\frac12\max\{t,0\}$ maps $[-1,2]$ onto $[0,1]$, is constant exactly on
+$[-1,0]$ and injective elsewhere; compact to Hausdorff.
+
+\begin{lexercise}{10.6.9}{A figure eight}
+Show that $[0,2]/\{0,1,2\}$ is homeomorphic to two tangent circles.
+\end{lexercise}
+\solutionhead
+Let $f(t)=(-1+\cos2\pi t,\sin2\pi t)$ on $[0,1]$ and
+$f(t)=(1-\cos2\pi t,\sin2\pi t)$ on $[1,2]$. It runs over the circles of
+radius $1$ centred at $(\mp1,0)$, which touch at the origin, and $f(t)=(0,0)$
+exactly for $t\in\{0,1,2\}$; elsewhere it is injective. Compact to Hausdorff.
+
+\begin{lexercise}{10.6.10}{Identifying circles}
+Show that $\R^2/{\sim}$, with points identified when they have the same
+norm, is homeomorphic to $[0,\infty)$.
+\end{lexercise}
+\solutionhead
+$f(p)=\norm p$ is continuous and onto $[0,\infty)$, with the classes as
+fibres. It is open: the image of the ball $B_r(p)$ is
+$(\norm p-r,\norm p+r)\cap[0,\infty)$ (move along the ray through $p$, or
+through $0$), which is open in $[0,\infty)$. Apply the recipe.
+
+\begin{lexercise}{10.6.11}{Level sets of $x^2+y$}
+Identify the quotient of $\R^2$ by $x_1^2+y_1=x_2^2+y_2$.
+\end{lexercise}
+\solutionhead
+It is $\R$. $f(x,y)=x^2+y$ is continuous and onto, with the classes as fibres,
+and it is a quotient map because it has a continuous section $s(t)=(0,t)$:
+if $f^{-1}(U)$ is open, then $U=s^{-1}(f^{-1}(U))$ is open.
+
+\begin{lexercise}{10.6.12}{Closed curves}
+If $\alpha\colon\R\to\R^n$ is continuous and $T$-periodic, show that
+$\alpha(\R)$ is compact, and homeomorphic to $S^1$ if $\alpha$ is injective on
+$[0,T)$.
+\end{lexercise}
+\solutionhead
+$\alpha(\R)=\alpha([0,T])$ is compact. If $\alpha$ is injective on $[0,T)$,
+then $\alpha|_{[0,T]}$ identifies exactly $0$ and $T$, so by the recipe
+(compact to Hausdorff) $\alpha(\R)\cong[0,T]/\{0,T\}$. The same argument with
+$t\mapsto e^{2\pi it/T}$ shows $[0,T]/\{0,T\}\cong S^1$.
+
+\begin{lexercise}{10.6.13}{Cones}
+For $A=S^1\times\{0\}$, show that $(S^1\times[0,\infty))/A$ is homeomorphic to
+the half-cone $\{x^2+y^2=z^2,\ z\ge0\}$ and $(S^1\times[0,1])/A$ to the disc
+$D^2$.
+\end{lexercise}
+\solutionhead
+$f(u,t)=(tu,t)$ maps $S^1\times[0,\infty)$ onto the half-cone, sends $A$ to
+the vertex and is injective elsewhere. It is closed: if $f(u_n,t_n)\to(w,s)$
+with $(u_n,t_n)\in F$ closed, then $t_n\to s$ and a subsequence of $(u_n)$
+converges to some $u\in S^1$, so $(u,s)\in F$ and $f(u,s)=(w,s)$. Apply the
+recipe. For the disc, $g(u,t)=tu$ from the compact $S^1\times[0,1]$ onto
+$D^2$.
+
+\begin{lexercise}{10.6.14}{Even and odd naturals}
+In $\R$, identify all even natural numbers to one point and all odd ones to
+another. Is the quotient connected? Compact?
+\end{lexercise}
+\solutionhead
+It is connected, as a continuous image of $\R$. It is not compact: the sets
+$V_n=(-n,n)\cup\bigcup_{k\in\N}(k-\frac14,k+\frac14)$ are open and saturated,
+so their images are open; they cover the quotient, increase with $n$, and
+none contains the class of $n+\frac12$; so there is no finite subcover.
+
+\begin{lexercise}{10.6.15}{The cone over the sphere}
+Show that the cone $(S^2\times[0,1])/(S^2\times\{1\})$ is homeomorphic to
+$D^3$.
+\end{lexercise}
+\solutionhead
+$f(u,t)=(1-t)u$ maps the compact $S^2\times[0,1]$ onto $D^3$, sends
+$S^2\times\{1\}$ to $0$ and is injective elsewhere; apply the recipe.
+
+\begin{lexercise}{10.6.16}{Translating by a vector}
+For $v\ne0$, identify $x$ and $x+nv$, $n\in\Z$. Show that $\R^2/{\sim}\cong
+S^1\times\R$ and that the projection is open.
+\end{lexercise}
+\solutionhead
+The projection is open: $p^{-1}(p(U))=\bigcup_n(U+nv)$ is open for open $U$.
+Choose $w$ with $(v,w)$ a basis, and let $L$ be the linear isomorphism with
+$L(av+bw)=(a,b)$. Then $x\sim y$ iff $L(x)-L(y)\in\Z\times\{0\}$, so the map
+$x\mapsto f(L(x))$, with $f$ from 10.6.2, is an open continuous surjection
+whose fibres are the classes.
+
+\begin{lexercise}{10.6.17}{A torus from a lattice}
+For independent $v_1$, $v_2$, identify $x$ and $x+nv_1+mv_2$. Show that the
+quotient is a torus.
+\end{lexercise}
+\solutionhead
+With $L(av_1+bv_2)=(a,b)$, the map $x\mapsto(e^{2\pi ia},e^{2\pi ib})$, where
+$(a,b)=L(x)$, is continuous, onto $S^1\times S^1$, open (a composition of
+open maps), and its fibres are the classes.
+
+\begin{lexercise}{10.6.18}{Real numbers modulo $m$}
+For an integer $m\ne0$, identify $x$ and $y$ when $x-y\in m\Z$. Show that the
+quotient is homeomorphic to $S^1$.
+\end{lexercise}
+\solutionhead
+$x\mapsto e^{2\pi ix/m}$ is continuous, open, onto $S^1$, with the classes
+as fibres.
+
+\begin{lexercise}{10.6.19}{A torus from an annulus}
+On $X=\{1\le\abs x\le2\}\subset\R^2$, identify each $u$ with $\abs u=1$ with
+$2u$. Show that the quotient is a torus.
+\end{lexercise}
+\solutionhead
+Write points of $X$ as $ru$ with $r\in[1,2]$ and $u\in S^1$, and let
+$f(ru)=(u,e^{2\pi i(r-1)})\in S^1\times S^1$. It is continuous and onto, and
+$f(ru)=f(r'u')$ iff $u=u'$ and $r-r'\in\Z$, that is, iff $ru=r'u'$ or
+$\{r,r'\}=\{1,2\}$: the fibres are the classes. $X$ is compact and the torus
+Hausdorff: apply the recipe.

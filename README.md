@@ -22,7 +22,7 @@ The repository holds two kinds of documents.
   explain the theory again. For each chapter of its textbook it says where
   the material is in the book, what the author does differently, what to
   watch for in the text, and it solves the textbook's exercises. The guide
-  to Ó Searcóid covers all his chapters; the guide to López is in progress.
+  to Ó Searcóid covers all his chapters; the guide to López covers his Chapters 2–10.
 
 It is one book of a series written on the same conventions; the others
 cite its results instead of proving them again (see *Related* below).
