@@ -203,6 +203,16 @@ maps. On $\Cont[0,1]$, the supremum norm and the norm $\norm f_1=\int\abs f$
 are not equivalent.
 \end{corollary}
 
+For norms, then, completeness depends only on the topology: two norms on the
+same vector space with the same open sets are Lipschitz equivalent, so they
+have the same Cauchy sequences, and one is complete if and only if the other
+is. This fails for metrics that do not come from norms. The metric
+$d_{\arctan}$ of \cref{metric-spaces:ex:exp-arctan} has the same open sets as
+the usual metric of $\R$ ($\arctan$ is a homeomorphism onto its image), but
+$(n)$ is $d_{\arctan}$-Cauchy, since $\arctan n\to\frac\pi2$, and has no
+$d_{\arctan}$-limit, since a limit $x$ would satisfy $\arctan x=\frac\pi2$. So $\R$ is
+complete for one metric and not for the other.
+
 So, for a model with finitely many parameters, ``$\theta_k$ converges'' and
 ``$\theta_k$ is bounded'' mean the same thing for every norm on parameter
 space, and Lipschitz constants change only by fixed factors (by $\sqrt n$

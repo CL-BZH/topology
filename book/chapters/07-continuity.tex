@@ -386,6 +386,32 @@ distances, boundedness or Cauchy sequences.
 \end{enumerate}
 \end{example}
 
+\begin{definition}[Topological property]
+\label{continuity:def:topological-property}
+A property of metric spaces is \emph{topological} if, whenever $X$ has it and
+$Y$ is homeomorphic to $X$, $Y$ has it too.
+\end{definition}
+
+A property that can be stated with open sets alone (or with notions built
+from them: closed sets, neighbourhoods, convergent sequences, continuous
+maps) is topological, because a homeomorphism matches the open sets of $X$
+with those of $Y$. A property stated with distances may not be, and the way to
+show this is to find two homeomorphic spaces, one with the property and one
+without. By \cref{continuity:ex:homeo}~(a), boundedness is not topological.
+Nor is being Cauchy: the same homeomorphism $x\mapsto\frac x{1-\abs x}$ sends
+the Cauchy sequence $(1-\frac1n)$ of $(-1,1)$ to $(n-1)$, which is not
+Cauchy in $\R$. Hence completeness (\cref{ch:completeness}) is not
+topological either: $\R$ is complete and $(-1,1)$ is not. Compactness,
+connectedness and separability are topological; for general topological
+spaces such properties are called topological invariants
+(\cref{continuous-maps:def:homeomorphism}).
+
+Two metrics on the same set with the same open sets are a special case: the
+identity is then a homeomorphism. So a property that differs for two such
+metrics, as boundedness and being Cauchy do in
+\cref{boundedness:ex:metric,convergence:ex:cauchy-metric}, is not
+topological.
+
 % =====================================================================
 \section{Uniform limits and spaces of continuous functions}
 \label{continuity:sec:uniform}
