@@ -57,7 +57,8 @@ By \cref{uniform-continuity:thm:iterates}, $(x_n)$ is Cauchy with
 $d(x_n,x_{n+p})\le\frac{k^n}{1-k}d(x_0,x_1)$, and $f$ has at most one fixed
 point. Since $X$ is complete, $x_n\to x^*$ for some $x^*$, and since $f$ is
 continuous, $x^*=\lim x_{n+1}=\lim f(x_n)=f(x^*)$. Letting $p\to\infty$ in the
-inequality gives the a priori bound. For the a posteriori bound, apply the a
+inequality gives the a priori bound, since $d(x_n,x_{n+p})\to d(x_n,x^*)$
+(\cref{convergence:prop:metric-continuous,convergence:lem:inequalities}). For the a posteriori bound, apply the a
 priori bound to the iteration started at $x_{n-1}$: after one step,
 $d(x_n,x^*)\le\frac k{1-k}d(x_{n-1},x_n)$.
 \end{proof}
@@ -66,7 +67,7 @@ $d(x_n,x^*)\le\frac k{1-k}d(x_{n-1},x_n)$.
 Three hypotheses, three roles. The \emph{contraction constant $k<1$} makes the
 iterates Cauchy with a geometric rate; \emph{completeness} provides the
 limit; \emph{continuity} (automatic for a contraction) makes the limit a
-fixed point. Remove any one and the theorem fails: $x\mapsto\frac x2$ on
+fixed point. Remove completeness or the bound $k<1$ and the theorem fails: $x\mapsto\frac x2$ on
 $(0,1]$ (no completeness), $x\mapsto\sqrt{x^2+1}$ on $\R$
 (\cref{uniform-continuity:exr:no-fixed}: distances shrink, but not by a
 fixed factor).
@@ -93,8 +94,9 @@ $q\in\N$, converges to $x^*$, so the whole sequence does.
 % =====================================================================
 
 \paragraph{Linear systems.} To solve $Ax=c$ in $\R^n$, write it as $x=g(x)$
-with $g(x)=x-Ax+c$. If $\norm{I-A}<1$ for some operator norm, $g$ is a
-contraction of the complete space $(\R^n,\norm\cdot)$ and the iteration
+with $g(x)=x-Ax+c$. If $\norm{I-A}<1$ for the operator norm of one of the
+$p$-norms, $g$ is a contraction of the complete space $(\R^n,\norm\cdot_p)$
+(\cref{convergence:thm:R-complete}) and the iteration
 $x_{k+1}=x_k-Ax_k+c$ converges to the unique solution. For the
 $\infty$-norm, the condition is that every row of $I-A$ has absolute sum
 less than $1$ (\cref{uniform-continuity:exr:matrix}); see
@@ -208,7 +210,9 @@ reason deep Q-learning can diverge.
 \begin{theorem}[Picard--Lindelöf]
 \label{fixed-points-baire:thm:picard}
 Let $F\colon[0,T]\times\R^n\to\R^n$ be continuous and $L$-Lipschitz in the
-second variable: $\norm{F(t,y)-F(t,z)}\le L\norm{y-z}$. For every
+second variable: $\norm{F(t,y)-F(t,z)}\le L\norm{y-z}$, for one of the
+$p$-norms of $\R^n$ (any norm would do, by
+\cref{metric-compactness:thm:norms}). For every
 $y_0\in\R^n$, the problem $y'(t)=F(t,y(t))$, $y(0)=y_0$, has exactly one
 solution $y\in\Cont^1([0,T],\R^n)$.
 \end{theorem}
@@ -224,15 +228,20 @@ and its value at $0$ is $y_0$.
 
 \emph{Step 2: the space.} Let $E=\Cont([0,T],\R^n)$ and $\Phi(y)(t)=y_0+\int_0^tF(s,y(s))\,ds$;
 by Step~1, $\Phi(y)$ is continuous, so $\Phi\colon E\to E$, and the solutions are the
-fixed points of $\Phi$. On $E$ use the norm
-$\norm y_\lambda=\sup_te^{-\lambda t}\norm{y(t)}$ with $\lambda=2L$ (any $\lambda>0$ if
+fixed points of $\Phi$. The functions in $E$ are bounded
+(\cref{uniform-continuity:prop:bounded}), and on $E$ we use the norm
+$\norm y_\lambda=\sup_te^{-\lambda t}\norm{y(t)}$ (a norm, as the supremum
+norm is, since the weight $e^{-\lambda t}$ is positive) with $\lambda=2L$ (any $\lambda>0$ if
 $L=0$). Since $e^{-\lambda T}\le e^{-\lambda t}\le1$ on $[0,T]$,
 $e^{-\lambda T}\norm y_\infty\le\norm y_\lambda\le\norm y_\infty$; so this norm has the
 same Cauchy and convergent sequences as the supremum norm, and $E$ is complete
-for it (\cref{completeness:thm:functions}).
+for it (\cref{completeness:thm:functions}, with $\R^n$ complete by
+\cref{convergence:thm:R-complete}).
 
 \emph{Step 3: $\Phi$ is a contraction.} For $y,z\in E$ and $s\in[0,T]$,
 $\norm{y(s)-z(s)}\le e^{\lambda s}\norm{y-z}_\lambda$ by definition of $\norm\cdot_\lambda$. So
+using $\norm{\int_0^tv}\le\int_0^t\norm v$ for continuous $v$ (the norm of a
+Riemann sum is at most the Riemann sum of the norms; pass to the limit),
 \[
   \norm{\Phi y(t)-\Phi z(t)}\le\int_0^tL\norm{y(s)-z(s)}\,ds
   \le L\norm{y-z}_\lambda\int_0^te^{\lambda s}\,ds
@@ -321,10 +330,14 @@ $H^j(A)\to K$.
 \end{proof}
 
 For $f_1(x)=\frac x3$ and $f_2(x)=\frac{x+2}3$ on $\R$, $H([0,1])=I_1$, and
-by induction $H(I_j)=I_{j+1}$: the iterates of $[0,1]$ are the stages of the
-Cantor set construction, which
-converge to the Cantor set $K$ (\cref{boundedness:exr:hausdorff-limit}); so
-$K$ is the fixed point of $H$. Starting instead from $\{0\}$, the iterates are
+by induction $H(I_j)=I_{j+1}$ (stages of
+\cref{closure-interior:lem:cantor-stages}): each $f_i$ is affine with ratio
+$\frac13$, so it maps an interval $[u,u+3^{-j}]$ onto an interval of length
+$3^{-j-1}$, and the two intervals that replace $[u,u+3^{-j}]$ onto the two
+that replace its image. So the iterates of $[0,1]$ are the stages of the
+Cantor set construction, and these converge to the Cantor set $K$ for $h$
+(\cref{boundedness:exr:hausdorff-limit}); so $K$ is the fixed point of
+$H$. Starting instead from $\{0\}$, the iterates are
 finite sets converging to the same $K$. The three maps $x\mapsto\frac12(x+c)$
 with $c$ the vertices of a triangle give the Sierpiński triangle
 (\cref{fixed-points-baire:exr:sierpinski}).
@@ -659,17 +672,17 @@ $\bigcap_nU_n\subset X\setminus A$ is dense, and $A$ has empty interior.
 \begin{tikzpicture}[scale=1.35]
   \draw[thick,bookaccent] (-2.2,-1.2) rectangle (4.9,1.6);
   \node[bookaccent,font=\small,anchor=north east] at (4.9,1.6) {$W$};
-  % closed nowhere dense sets (dashed)
-  \draw[thick,gray,dashed] (-2.2,0.0) .. controls (-1.5,0.9) and (-1.0,1.3) .. (-0.6,1.6);
-  \draw[thick,gray,dashed] (-0.45,-1.2) .. controls (-0.1,-0.4) and (-0.1,0.6) .. (-0.75,1.6);
-  \node[gray,font=\small,anchor=east] at (-1.7,0.75) {$\cl{A_1}$};
-  \node[gray,font=\small,anchor=north] at (-0.45,-1.2) {$\cl{A_2}$};
   % nested closed balls
   \fill[bookdef!12] (0.2,0) circle (1.0);   \draw[bookdef] (0.2,0) circle (1.0);
   \fill[bookdef!28] (0.55,-0.1) circle (0.48); \draw[bookdef] (0.55,-0.1) circle (0.48);
   \fill[bookdef!50] (0.68,-0.16) circle (0.2); \draw[bookdef] (0.68,-0.16) circle (0.2);
   \fill[bookdef!75] (0.72,-0.18) circle (0.08);
   \fill[bookpitfall] (0.73,-0.18) circle (1.2pt);
+  % closed nowhere dense sets (dashed), drawn over the balls
+  \draw[thick,gray,dashed] (-2.2,0.0) .. controls (-1.5,0.9) and (-1.0,1.3) .. (-0.6,1.6);
+  \draw[thick,gray,dashed] (-0.45,-1.2) .. controls (-0.1,-0.4) and (-0.1,0.6) .. (-0.75,1.6);
+  \node[gray,font=\small,anchor=east] at (-1.7,0.75) {$\cl{A_1}$};
+  \node[gray,font=\small,anchor=south west] at (-0.22,-1.18) {$\cl{A_2}$};
   \draw[bookdef] (0.85,0.75) -- (1.55,1.25) node[right,font=\small] {$\cball{x_1}{r_1}$, misses $\cl{A_1}$};
   \draw[bookdef] (0.85,0.25) -- (1.55,0.55) node[right,font=\small] {$\cball{x_2}{r_2}$, misses $\cl{A_2}$};
   \draw[bookpitfall] (0.73,-0.18) -- (1.55,-0.75) node[right,font=\small] {$x$};
@@ -744,8 +757,13 @@ $\Q\setminus\Q=\varnothing$, contradicting Baire's theorem.
 
 (ii) For $x\in\R$ and $\delta>0$, let
 $\omega(x,\delta)=\sup\{\abs{f(y)-f(z)}:y,z\in\ball x\delta\}$ and
-$\omega(x)=\inf_{\delta>0}\omega(x,\delta)$, the \emph{oscillation} of $f$ at
-$x$. Then $f$ is continuous at $x$ if and only if $\omega(x)=0$. The set
+$\omega(x)=\inf_{\delta>0}\omega(x,\delta)$, in $[0,\infty]$, the
+\emph{oscillation} of $f$ at $x$. Then $f$ is continuous at $x$ if and only
+if $\omega(x)=0$. Indeed, if $f$ is continuous at $x$ and $\eps>0$, take
+$\delta$ with $\abs{f(y)-f(x)}<\eps$ on $\ball x\delta$; then
+$\abs{f(y)-f(z)}<2\eps$ for $y,z\in\ball x\delta$, so $\omega(x)\le2\eps$.
+Conversely, if $\omega(x)=0$ and $\eps>0$, some $\omega(x,\delta)<\eps$, and
+$\abs{f(y)-f(x)}\le\omega(x,\delta)<\eps$ for $y\in\ball x\delta$. The set
 $G_n=\{x:\omega(x)<\frac1n\}$ is open: if $\omega(x,\delta)<\frac1n$ and
 $\abs{x'-x}<\frac\delta2$, then $\ball{x'}{\delta/2}\subset\ball x\delta$, so
 $\omega(x')\le\omega(x',\frac\delta2)<\frac1n$. The continuity set is
@@ -757,7 +775,8 @@ irrationals; the proposition shows that the roles cannot be exchanged.
 
 \begin{theorem}[Nowhere-differentiable functions are generic]
 \label{fixed-points-baire:thm:nowhere}
-In $\Cont[0,1]$ with the supremum norm, the functions that are not
+In $\Cont[0,1]$ with the supremum norm (complete by
+\cref{completeness:thm:functions,uniform-continuity:prop:bounded}), the functions that are not
 differentiable at any point of $[0,1]$ (one-sided at the end points) form a
 dense set whose complement is meagre.
 \end{theorem}
@@ -815,8 +834,11 @@ The sets $F_n=\{x:\norm{Tx}\le n\text{ for all }T\in\mathcal T\}$ are closed
 (intersections of preimages of $[0,n]$ under the continuous maps
 $x\mapsto\norm{Tx}$) and cover $V$ by hypothesis. By Baire's theorem, some
 $F_n$ contains a ball $\ball{x_0}r$. For $\norm x<r$ and $T\in\mathcal T$,
-$\norm{Tx}\le\norm{T(x_0+x)}+\norm{Tx_0}\le2n$. So $\norm T\le\frac{2n}r$ for
-every $T\in\mathcal T$.
+$\norm{Tx}\le\norm{T(x_0+x)}+\norm{Tx_0}\le2n$. For $y\ne0$ and $0<t<r$,
+the vector $x=\frac t{\norm y}y$ has $\norm x<r$, so
+$\norm{Ty}=\frac{\norm y}t\norm{Tx}\le\frac{2n}t\norm y$; letting $t\to r$,
+$\norm{Ty}\le\frac{2n}r\norm y$. So $\norm T\le\frac{2n}r$ for every
+$T\in\mathcal T$.
 \end{proof}
 
 Pointwise boundedness of a family of continuous linear maps implies uniform
