@@ -233,12 +233,13 @@ $X_n$, the product topology on $\prod_nX_n$ is induced by
 \end{theorem}
 
 \begin{proof}
-$d$ is a metric. The series converges, since its $n$-th term is at most
-$2^{-n}$. Each $\min\{d_n(x_n,y_n),1\}$ is non-negative, symmetric and
-satisfies the triangle inequality (\cref{metric-spaces:ex:bounded-metrics}
-applied to $d_n$, at the coordinates $x_n,y_n,z_n$); summing these
+Write $\bar d_n=\min\{d_n,1\}$, a metric on $X_n$
+(\cref{metric-spaces:ex:bounded-metrics}). Then $d$ is a metric. The series
+converges, since its $n$-th term is at most $2^{-n}$. Each term
+$2^{-n}\bar d_n(x_n,y_n)$ is non-negative, symmetric and satisfies the
+triangle inequality at the coordinates $x_n,y_n,z_n$; summing these
 inequalities gives the triangle inequality for $d$; and $d(x,y)=0$ forces
-$x_n=y_n$ for all $n$. Write $\bar d_n=\min\{d_n,1\}$, which induces the
+$x_n=y_n$ for all $n$. The metric $\bar d_n$ induces the
 topology of $X_n$ (\cref{open-closed:ex:same-topology}).
 
 \emph{$d$-balls are product-open.} Let $y\in B_d(x;r)$ and $s=r-d(x,y)$.
