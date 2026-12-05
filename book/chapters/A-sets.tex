@@ -55,8 +55,11 @@ Each statement is checked by following one point. For instance, $x\in
 f^{-1}(Y\setminus B)$ iff $f(x)\notin B$ iff $x\notin f^{-1}(B)$. For (ii),
 if $f(a)=f(a')=y$ with $a\ne a'$, then $f(\{a\}\cap\{a'\})=\varnothing\ne
 \{y\}=f(\{a\})\cap f(\{a'\})$; conversely, if $f$ is injective and
-$y=f(a_i)$ with $a_i\in A_i$ for every $i$, all the $a_i$ are equal. (iii) is
-similar.
+$y=f(a_i)$ with $a_i\in A_i$ for every $i$, all the $a_i$ are equal. (iii)
+$y\in f(f^{-1}(B))$ iff $y=f(x)$ for some $x$ with $f(x)\in B$, iff $y\in
+B\cap f(X)$. If $x\in A$, then $f(x)\in f(A)$, so $x\in f^{-1}(f(A))$. If $f$
+is injective, $f(x)\in f(A)$ forces $x\in A$; if $f(a)=f(a')$ with $a\ne a'$,
+then $f^{-1}(f(\{a\}))$ contains $a'$, so it is larger than $\{a\}$.
 \end{proof}
 
 This is why topology is phrased with preimages: they preserve every set
@@ -79,8 +82,30 @@ one with no $x\ne m$ such that $m\le x$.
 % =====================================================================
 
 A set is \emph{countable} if it is empty or the image of a surjection from
-$\N$, equivalently if it injects into $\N$; otherwise it is
-\emph{uncountable}. Subsets and images of countable sets are countable.
+$\N$; otherwise it is \emph{uncountable}.
+
+\begin{lemma}[Countability]
+\label{sets:lem:countable}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item A set $A$ is countable if and only if there is an injection
+        $A\to\N$.
+  \item Subsets and images of countable sets are countable.
+  \item An infinite countable set is in bijection with $\N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $s\colon\N\to A$ is onto, $x\mapsto\min s^{-1}(x)$ is an injection
+$A\to\N$. Conversely, if $j\colon A\to\N$ is injective and $A$ contains a
+point $x_0$, the map sending $n$ to $j^{-1}(n)$ if $n\in j(A)$ and to $x_0$
+otherwise is onto. (ii) A subset of $A$ injects into $\N$ by the restriction
+of an injection; if $s\colon\N\to A$ is onto and $f$ is a map, $f\circ s$
+is onto $f(A)$. (iii) By (i), $A$ is in bijection with an infinite subset $S$
+of $\N$; listing the elements of $S$ in increasing order,
+$s_1<s_2<\cdots$ (each $s_{k+1}$ the least element of $S$ larger than $s_k$),
+gives a bijection $k\mapsto s_k$ from $\N$ onto $S$.
+\end{proof}
 
 \begin{proposition}[Countable sets]
 \label{sets:prop:countable}
@@ -95,14 +120,19 @@ $\N$, equivalently if it injects into $\N$; otherwise it is
 \end{proposition}
 
 \begin{proof}
-(i) $(m,n)\mapsto2^m3^n$ is injective (unique factorization). (ii) If
-$A=\bigcup_mA_m$ and $s_m\colon\N\to A_m$ are surjections (chosen for every
-$m$ at once, which uses the axiom of countable choice), then
+(i) $(m,n)\mapsto2^m3^n$ is injective (unique factorization). If $A$ and $B$
+inject into $\N$ by $j$ and $k$, then $A\times B$ injects into $\N\times\N$ by
+$(a,b)\mapsto(j(a),k(b))$, hence into $\N$; by induction, finite products of
+countable sets are countable (\cref{sets:lem:countable}). (ii) Discard the
+empty $A_m$. If $A=\bigcup_mA_m$ and $s_m\colon\N\to A_m$ are surjections
+(chosen for every $m$ at once, which uses the axiom of countable choice),
+then
 $(m,n)\mapsto s_m(n)$ is a surjection from $\N\times\N$ onto $A$. (iii) $\Z$
 is an image of $\N\times\N$ by $(m,n)\mapsto m-n$, and $\Q$ is an image of
 $\Z\times\N$ by $(p,q)\mapsto p/q$. A finite sequence $(n_1,\dots,n_k)$ maps
 injectively to $2^{n_1}3^{n_2}\cdots p_k^{n_k}$ (the $k$-th prime) when we
 first add $1$ to each term; finite subsets are increasing finite sequences.
+$\Q^n$ is countable by (i).
 \end{proof}
 
 \begin{theorem}[Cantor]
@@ -271,7 +301,7 @@ have the same cardinality. In particular $\R$ is uncountable.
 
 \begin{proof}
 $\Pow(\N)$ and $\{0,1\}^\N$ correspond by indicator functions, and $\Pow(D)$
-corresponds to $\Pow(\N)$ through a bijection $D\to\N$. The map
+corresponds to $\Pow(\N)$ through a bijection $D\to\N$ (\cref{sets:lem:countable}~(iii)). The map
 $A\mapsto\sum_{n\in A}2\cdot3^{-n}$ from $\Pow(\N)$ to $\R$ is injective: if
 $A\ne B$ and $n$ is the least element of the symmetric difference, say $n\in
 A$, the sums differ by at least $2\cdot3^{-n}-\sum_{k>n}2\cdot3^{-k}=3^{-n}>0$.
@@ -299,7 +329,8 @@ If every chain in a non-empty partially ordered set has an upper bound, the
 set has a maximal element.
 \end{theorem}
 
-Zorn's lemma is equivalent to the axiom of choice; we take it as an axiom.
+Zorn's lemma is equivalent to the axiom of choice, a classical theorem of set
+theory that we do not prove; we take Zorn's lemma as an axiom.
 The book uses it for ultrafilters (\cref{compactness:lem:ultrafilter}), hence
 for Tychonoff's theorem, which is itself equivalent to the axiom of choice. A
 typical application:
@@ -311,8 +342,12 @@ subsets of $V$ by inclusion. The union of a chain of independent sets is
 independent (a finite subset of the union lies in one member of the chain),
 so it is an upper bound. A maximal independent set $M$ spans $V$: if $v\notin
 \operatorname{span}M$, then $M\cup\{v\}$ is independent and larger. For
-infinite-dimensional Banach spaces such a basis is uncountable (by Baire's
-theorem, \cref{fixed-points-baire:thm:baire}) and is not the useful notion of
+infinite-dimensional Banach spaces such a basis is uncountable: a countable
+basis $(e_n)$ would make the space the union of the finite-dimensional
+subspaces spanned by $e_1,\dots,e_n$, which are closed
+(\cref{metric-compactness:thm:norms}) with empty interior (a proper subspace
+contains no ball), contradicting Baire's theorem
+(\cref{fixed-points-baire:thm:baire}) and is not the useful notion of
 basis; Hilbert bases are the subject of the companion book on functional
 analysis.
 \end{example}
