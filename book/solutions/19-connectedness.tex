@@ -2,20 +2,6 @@
 \solchapter{ch:connectedness}{Connectedness}
 
 % ---------------------------------------------------------------------
-\solution{connectedness:exr:sine}
-Suppose $\gamma=(x,y)\colon[0,1]\to S$ is a path with $\gamma(0)=(0,0)$ and
-$\gamma(1)=(1,\sin1)$. The set $T=\gamma^{-1}(J)$ is closed, contains $0$ and
-not $1$; let $t_0=\max T<1$. For $t>t_0$, $\gamma(t)\in\Gamma$, so $x(t)>0$
-and $y(t)=\sin\frac1{x(t)}$, while $x(t_0)=0$. By continuity of $y$ at $t_0$,
-there is $\delta>0$ with $t_0+\delta\le1$ and $\abs{y(t)-y(t_0)}<\frac12$ for
-$t\in[t_0,t_0+\delta]$. The image $x([t_0,t_0+\delta])$ is connected, so it is
-an interval containing $0$ and $c=x(t_0+\delta)>0$, hence $[0,c]$. For large
-$k$ it contains $u_k=1/(\frac\pi2+2\pi k)$ and $v_k=1/(-\frac\pi2+2\pi k)$,
-which are positive; at parameters $t>t_0$ where $x(t)=u_k$ and $x(t)=v_k$,
-$y$ equals $1$ and $-1$. Both are within $\frac12$ of $y(t_0)$, which is
-impossible since they are $2$ apart.
-
-% ---------------------------------------------------------------------
 \solution{connectedness:exr:sublevel}
 If $f(x)\le c$ and $f(y)\le c$, then for $t\in[0,1]$,
 $f((1-t)x+ty)\le(1-t)f(x)+tf(y)\le c$: the segment from $x$ to $y$, a path,
@@ -28,7 +14,11 @@ disjoint closed intervals).
 Let $A$ be the union of the closed discs of radius $1$ centred at $(-1,0)$ and
 $(1,0)$. They are connected and meet at the origin, so $A$ is connected
 (Proposition~\ref*{book-connectedness:prop:unions}). Its interior is the union
-of the two open discs, which are disjoint, non-empty and open: a separation.
+of the two open discs: these are open and contained in $A$, and a point of a
+boundary circle is not interior, since points just outside that circle and
+away from the other disc are not in $A$ (for the origin, the points
+$(0,\eps)$, at distance $\sqrt{1+\eps^2}>1$ from both centres). The two open
+discs are disjoint, non-empty and open: a separation.
 For the second part, $[0,1)$ and $[1,2]$ are disjoint and connected, and their
 union $[0,2]$ is connected.
 

@@ -59,15 +59,30 @@ For a space $X$, the following are equivalent:
 
 \begin{proof}
 A separation $X=U\cup V$ is the same as a clopen set $U\ne\varnothing,X$
-(with $V=X\setminus U$), the same as a proper non-empty set with empty
-boundary ($\bd U=\cl U\setminus\interior U=\varnothing$ iff $U$ is clopen), and
-the same as a continuous surjection onto $\{0,1\}$ (the indicator of $U$).
+(with $V=X\setminus U$, open as the complement of the closed set $U$). A set
+$U$ has empty boundary iff $\cl U=\interior U$, that is, iff $U$ is closed
+($\cl U\subset U$) and open ($U\subset\interior U$), since $\interior U\subset
+U\subset\cl U$. A map $f\colon X\to\{0,1\}$ is continuous iff the preimages of
+the four subsets of $\{0,1\}$ are open, that is, iff $f^{-1}(0)$ and its
+complement $f^{-1}(1)$ are open; so the continuous surjections onto $\{0,1\}$
+are the indicators of the clopen sets $U\ne\varnothing,X$.
 \end{proof}
 
+\begin{lemma}[Connected subsets]
+\label{connectedness:lem:subsets}
 A subset $S\subset X$ is disconnected iff there are open sets $U,V$ of $X$
 with $S\subset U\cup V$, $S\cap U\cap V=\varnothing$, and $S\cap U$, $S\cap V$
-non-empty: the separation of the subspace consists of traces. Whether $S$ is
-connected does not depend on the space in which it sits.
+non-empty. Whether $S$ is connected does not depend on the space in which it
+sits.
+\end{lemma}
+
+\begin{proof}
+The open sets of the subspace $S$ are the traces $U\cap S$ of the open sets
+of $X$, so a separation of $S$ is a pair of traces $S\cap U$, $S\cap V$ with
+the stated properties, and conversely. If $S\subset Y\subset X$, the topology
+of $S$ as a subspace of $Y$ is its topology as a subspace of $X$
+(\cref{topological-spaces:prop:subspace}~(iv)).
+\end{proof}
 
 \begin{example}
 \label{connectedness:ex:connected}
@@ -159,16 +174,19 @@ algebraic topology.
 
 \begin{corollary}[Compact connected subsets of $\R$]
 \label{connectedness:cor:compact-intervals}
-The compact connected subsets of $\R$ are the closed bounded intervals
-$[a,b]$ (including single points). A continuous real function on a connected
-compact metric space, in particular on $[a,b]$, has as image a closed bounded
-interval $[\min f,\max f]$.
+The non-empty compact connected subsets of $\R$ are the closed bounded
+intervals $[a,b]$ (including single points). A continuous real function on a
+non-empty connected compact metric space, in particular on $[a,b]$, has as
+image a closed bounded interval $[\min f,\max f]$.
 \end{corollary}
 
 \begin{proof}
 A compact subset of $\R$ is closed and bounded
-(\cref{metric-compactness:thm:heine-borel}), and a closed bounded interval is
-$[a,b]$. The image of $f$ is connected and compact
+(\cref{metric-compactness:thm:heine-borel}), and a non-empty closed bounded
+interval $I$ is $[a,b]$ with $a=\inf I$ and $b=\sup I$: $a$ and $b$ belong to
+$I$ because it is closed (\cref{distance:prop:dist-sup}), and every point
+between them because it is an interval. Conversely $[a,b]$ is compact and
+connected (\cref{metric-compactness:thm:heine-borel,connectedness:thm:intervals}). The image of $f$ is connected and compact
 (\cref{connectedness:thm:image,metric-compactness:thm:image}).
 \end{proof}
 
@@ -177,72 +195,6 @@ discrete space is constant: its fibres are clopen. This is why a classifier
 with finitely many labels cannot be continuous on $\R^m$ unless it is
 constant
 (\cref{continuity:sec:building}).
-
-\begin{proposition}[Removing points]
-\label{connectedness:prop:removing}
-\leavevmode
-\begin{enumerate}[label=(\roman*)]
-  \item $\R$ is not homeomorphic to $\R^n$ for $n\ge2$.
-  \item No two of $(0,1)$, $[0,1)$, $[0,1]$ are homeomorphic.
-  \item There is no continuous injection from $\R^2$ (or a disc) into $\R$.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-\emph{Step 1: removing a point.} A homeomorphism $h\colon X\to Y$ restricts to a
-homeomorphism of $X\setminus\{x\}$ onto $Y\setminus\{h(x)\}$ (the restriction and its
-inverse are restrictions of continuous maps). Since connectedness is preserved
-by homeomorphisms, $X\setminus\{x\}$ is connected if and only if
-$Y\setminus\{h(x)\}$ is. So the number of points whose removal leaves a connected
-space is the same for homeomorphic spaces.
-
-\emph{Step 2: (i).} Let $n\ge2$ and $p\in\R^n$. Two points $a,b\ne p$ are joined
-in $\R^n\setminus\{p\}$ by the segment $[a,b]$ if it misses $p$, and otherwise by
-two segments $[a,c]\cup[c,b]$ through a point $c$ off the line through $a$ and $b$
-(\cref{connectedness:fig:removing}). So $\R^n\setminus\{p\}$ is path-connected, hence connected
-(\cref{connectedness:thm:path-connected}). But $\R\setminus\{t\}$ is the union of the
-disjoint open sets $(-\infty,t)$ and $(t,\infty)$, so it is disconnected. By Step~1,
-no homeomorphism $h\colon\R\to\R^n$ exists: $\R\setminus\{t\}$ would be homeomorphic
-to $\R^n\setminus\{h(t)\}$.
-
-\emph{Step 3: (ii).} Removing an end point from $[0,1]$ leaves an interval,
-which is connected (\cref{connectedness:thm:intervals}); removing a point
-$t\in(0,1)$ leaves $[0,t)\cup(t,1]$, which is disconnected. So exactly $2$ points of
-$[0,1]$ have connected complements. In the same way, exactly $1$ point of $[0,1)$
-does (the point $0$), and none of $(0,1)$. By Step~1 the three spaces are pairwise
-non-homeomorphic.
-
-\emph{Step 4: (iii).} Let $D$ be a disc and $f\colon D\to\R$ a continuous injection.
-$f(D)$ is connected, hence an interval (\cref{connectedness:thm:image,connectedness:thm:intervals}), with more than one point since $f$ is injective.
-Choose $x\in D$ with $f(x)$ an interior point of this interval (two points of
-$f(D)$ and the intermediate value theorem give one). Then
-$f(D\setminus\{x\})=f(D)\setminus\{f(x)\}$ by injectivity, which is disconnected; but
-$D\setminus\{x\}$ is connected by the argument of Step~2 (the disc is convex), and its
-continuous image would be connected. For $\R^2$, restrict $f$ to a disc.
-\end{proof}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=1.2]
-  \draw[thick] (-2,0) -- (-0.08,0); \draw[thick] (0.08,0) -- (2,0);
-  \draw[bookpitfall,fill=white,thick] (0,0) circle (2.2pt) node[below=3pt,font=\small] {$t$};
-  \node[font=\small] at (0,-0.75) {$\R\setminus\{t\}$: two pieces};
-  \begin{scope}[xshift=5cm]
-    \fill[bookaccent!8] (-1.9,-1.1) rectangle (1.9,1.1);
-    \draw[bookpitfall,fill=white,thick] (0,0) circle (2.2pt) node[below=3pt,font=\small] {$p$};
-    \fill (-1.4,0) circle (1.3pt) node[left,font=\small] {$a$};
-    \fill (1.4,0) circle (1.3pt) node[right,font=\small] {$b$};
-    \fill (0,0.8) circle (1.3pt) node[above,font=\small] {$c$};
-    \draw[dashed,gray] (-1.4,0) -- (1.4,0);
-    \draw[thick,bookdef] (-1.4,0) -- (0,0.8) -- (1.4,0);
-    \node[font=\small] at (0,-1.45) {$\R^2\setminus\{p\}$: still connected};
-  \end{scope}
-\end{tikzpicture}
-\caption{Removing a point (\cref{connectedness:prop:removing}). The line falls
-apart into two pieces; in the plane, the segment from $a$ to $b$ through $p$ is
-replaced by a path through a point $c$ off the line.}
-\label{connectedness:fig:removing}
-\end{figure}
 
 % =====================================================================
 \section{Building connected sets}
@@ -267,7 +219,8 @@ replaced by a path through a point $c$ off the line.}
 on each $A_i$, and equal on two members that meet, hence on any chain; so it
 is constant. (ii) Let $f\colon B\to\{0,1\}$ be continuous. It is constant on
 $A$, say equal to $0$. Then $f^{-1}(0)$ is closed in $B$ and contains $A$, so
-it contains $\cl A\cap B=B$.
+it contains $\cl A\cap B=B$, the closure of $A$ in $B$
+(\cref{topological-spaces:prop:subspace}~(ii)).
 \end{proof}
 
 \begin{theorem}[Products]
@@ -280,20 +233,28 @@ Factors are continuous images of the product. Conversely, let all $X_i$ be
 connected. \emph{Two factors.} Fix $b\in Y$. For $x\in X$, the set
 $T_x=(\{x\}\times Y)\cup(X\times\{b\})$ is connected by
 \cref{connectedness:prop:unions}~(i): it is the union of copies of $Y$ and
-$X$, both connected, which meet at $(x,b)$. The sets $T_x$ all contain
+$X$ (slices, \cref{products:prop:properties}~(iii)), both connected, which meet
+at $(x,b)$. The sets $T_x$ all contain
 $X\times\{b\}$, and their union is $X\times Y$, which is therefore connected.
-By induction, finite products are connected.
+By induction, finite products are connected, since
+$X_1\times\dots\times X_n$ is homeomorphic to $(X_1\times\dots\times X_{n-1})\times
+X_n$ (both carry the product topology of the same coordinates).
 
 \emph{Arbitrary products.} Fix $a\in X=\prod_iX_i$. For a finite set
-$F\subset I$, let $X_F$ be the set of points that agree with $a$ outside $F$;
-it is homeomorphic to $\prod_{i\in F}X_i$, hence connected, and contains $a$.
+$F\subset I$, let $X_F$ be the set of points that agree with $a$ outside $F$.
+It is the image of the finite product $\prod_{i\in F}X_i$ under the map that
+fills the coordinates outside $F$ with those of $a$; this map is continuous,
+its components being projections or constants (\cref{products:thm:universal}).
+So $X_F$ is connected (\cref{connectedness:thm:image}), and it contains $a$.
 So $D=\bigcup_FX_F$ is connected. $D$ is dense: a basic open set restricts
 finitely many coordinates $F$, and contains a point agreeing with $a$
 outside $F$. Hence $X=\cl D$ is connected.
 \end{proof}
 
-So $\R^n$, cubes, balls of normed spaces (convex sets are path-connected),
-$\R^\N$ and $[0,1]^I$ are connected.
+So $\R^n$, cubes, $\R^\N$ and $[0,1]^I$ are connected. So are convex sets
+of normed spaces, such as balls: a convex set containing $a$ is the union of
+the segments $[a,b]$ for its points $b$, connected as images of $[0,1]$, all
+containing $a$ (\cref{connectedness:prop:unions}~(i)).
 
 % =====================================================================
 \section{Components}
@@ -316,7 +277,8 @@ components, each is also open.
 
 \begin{proof}
 $C_x$ is connected by \cref{connectedness:prop:unions}~(i) and contains
-every connected set containing $x$. If $C_x\cap C_y\ne\varnothing$, then
+every connected set containing $x$; it contains $x$, since $\{x\}$ is
+connected. If $C_x\cap C_y\ne\varnothing$, then
 $C_x\cup C_y$ is connected and contains $x$, so $C_y\subset C_x$, and
 symmetrically. $\cl{C_x}$ is connected and contains $x$, so it equals $C_x$.
 If there are finitely many, each is the complement of the finite union of
@@ -328,14 +290,26 @@ the others, which is closed.
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item $\Q$ and the irrationals are totally disconnected: a connected subset
-        of $\R$ with two points contains an interval. So is the Cantor set,
-        which contains no interval. None of them is discrete.
+        of $\R$ with two points contains an interval
+        (\cref{connectedness:thm:intervals}), and both sets have empty
+        interior. So is the Cantor set, whose interior is empty
+        (\cref{closure-interior:prop:cantor}). None of them is discrete: none
+        has an isolated point (every point of $\Q$ or of $\R\setminus\Q$ is a
+        limit of other points of the same set, by density, and for the Cantor
+        set see \cref{closure-interior:prop:cantor}).
   \item In $\{0\}\cup\{\frac1n:n\in\N\}$, the component $\{0\}$ is not open.
-  \item The open subsets of $\R$ have the open intervals of
-        \cref{open-closed:exr:open-R} as components.
+  \item The components of an open set $U\subset\R$ are open intervals. A
+        component $C_x$ is connected, hence an interval
+        (\cref{connectedness:thm:intervals}). If an end point $c$ of $C_x$
+        belonged to $C_x$, then $(c-r,c+r)\subset U$ for some $r>0$, and
+        $C_x\cup(c-r,c+r)$ would be a larger connected subset of $U$
+        containing $x$ (\cref{connectedness:prop:unions}~(i)). (They are the
+        intervals of \cref{open-closed:exr:open-R}.)
   \item The invertible $n\times n$ real matrices form a disconnected open
         subset of $\R^{n\times n}$: $\det$ is continuous and takes both signs
-        but never $0$. (It has exactly two components.)
+        but never $0$. (For $n=2$ it has exactly two components,
+        \cref{connectedness:exr:gl}; this holds for every $n$, which we do not
+        prove.)
 \end{enumerate}
 \end{example}
 
@@ -367,7 +341,8 @@ points are joined by a path.
 
 Paths can be reversed ($t\mapsto\gamma(1-t)$) and concatenated (run
 $\gamma_1$ on $[0,\frac12]$ and $\gamma_2$ on $[\frac12,1]$, a continuous map
-by gluing), so ``joined by a path'' is an equivalence relation, whose classes
+by gluing on two closed pieces, \cref{continuous-maps:prop:building}~(iii)),
+and constant paths join a point to itself, so ``joined by a path'' is an equivalence relation, whose classes
 are the \emph{path components}.
 
 \begin{theorem}
@@ -382,14 +357,97 @@ connected (an image of $[0,1]$), and all contain $a$. For images: compose
 paths with the map.
 \end{proof}
 
+\begin{proposition}[Removing points]
+\label{connectedness:prop:removing}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item $\R$ is not homeomorphic to $\R^n$ for $n\ge2$.
+  \item No two of $(0,1)$, $[0,1)$, $[0,1]$ are homeomorphic.
+  \item There is no continuous injection from $\R^2$ (or a disc) into $\R$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: removing a point.} A homeomorphism $h\colon X\to Y$ restricts to a
+homeomorphism of $X\setminus\{x\}$ onto $Y\setminus\{h(x)\}$ (the restriction and its
+inverse are restrictions of continuous maps). Since connectedness is preserved
+by homeomorphisms, $X\setminus\{x\}$ is connected if and only if
+$Y\setminus\{h(x)\}$ is. So the number of points whose removal leaves a connected
+space is the same for homeomorphic spaces.
+
+\emph{Step 2: (i).} Let $n\ge2$ and $p\in\R^n$. Two points $a,b\ne p$ are joined
+in $\R^n\setminus\{p\}$ by the segment $[a,b]$ if it misses $p$, and otherwise by
+two segments $[a,c]\cup[c,b]$ through a point $c$ off the line through $a$ and $b$
+(\cref{connectedness:fig:removing}); these segments miss $p$, since $p$ lies
+on the line through $a$ and $b$, which $[a,c]$ meets only at $a$ and $[c,b]$
+only at $b$. So $\R^n\setminus\{p\}$ is path-connected, hence connected
+(\cref{connectedness:thm:path-connected}). But $\R\setminus\{t\}$ is the union of the
+disjoint open sets $(-\infty,t)$ and $(t,\infty)$, so it is disconnected. By Step~1,
+no homeomorphism $h\colon\R\to\R^n$ exists: $\R\setminus\{t\}$ would be homeomorphic
+to $\R^n\setminus\{h(t)\}$.
+
+\emph{Step 3: (ii).} Removing an end point from $[0,1]$ leaves an interval,
+which is connected (\cref{connectedness:thm:intervals}); removing a point
+$t\in(0,1)$ leaves $[0,t)\cup(t,1]$, which is disconnected. So exactly $2$ points of
+$[0,1]$ have connected complements. In the same way, exactly $1$ point of $[0,1)$
+does (the point $0$), and none of $(0,1)$. By Step~1 the three spaces are pairwise
+non-homeomorphic.
+
+\emph{Step 4: (iii).} Let $D$ be a disc and $f\colon D\to\R$ a continuous injection.
+$f(D)$ is connected, hence an interval (\cref{connectedness:thm:image,connectedness:thm:intervals}), with more than one point since $f$ is injective.
+Choose $x\in D$ with $f(x)$ an interior point of this interval (two points of
+$f(D)$ and the intermediate value theorem give one). Then
+$f(D\setminus\{x\})=f(D)\setminus\{f(x)\}$ by injectivity, which is disconnected; but
+$D\setminus\{x\}$ is connected by the argument of Step~2 (the disc is convex, and
+it contains a point $c$ off any given line), and its
+continuous image would be connected. For $\R^2$, restrict $f$ to a disc.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.2]
+  \draw[thick] (-2,0) -- (-0.08,0); \draw[thick] (0.08,0) -- (2,0);
+  \draw[bookpitfall,fill=white,thick] (0,0) circle (2.2pt) node[below=3pt,font=\small] {$t$};
+  \node[font=\small] at (0,-0.75) {$\R\setminus\{t\}$: two pieces};
+  \begin{scope}[xshift=5cm]
+    \fill[bookaccent!8] (-1.9,-1.1) rectangle (1.9,1.1);
+    \draw[bookpitfall,fill=white,thick] (0,0) circle (2.2pt) node[below=3pt,font=\small] {$p$};
+    \fill (-1.4,0) circle (1.3pt) node[left,font=\small] {$a$};
+    \fill (1.4,0) circle (1.3pt) node[right,font=\small] {$b$};
+    \fill (0,0.8) circle (1.3pt) node[above,font=\small] {$c$};
+    \draw[dashed,gray] (-1.4,0) -- (1.4,0);
+    \draw[thick,bookdef] (-1.4,0) -- (0,0.8) -- (1.4,0);
+    \node[font=\small] at (0,-1.45) {$\R^2\setminus\{p\}$: still connected};
+  \end{scope}
+\end{tikzpicture}
+\caption{Removing a point (\cref{connectedness:prop:removing}). The line falls
+apart into two pieces; in the plane, the segment from $a$ to $b$ through $p$ is
+replaced by a path through a point $c$ off the line.}
+\label{connectedness:fig:removing}
+\end{figure}
+
 \begin{example}[The topologist's sine curve]
 \label{connectedness:ex:sine}
 Let $\Gamma=\{(x,\sin\frac1x):0<x\le1\}$ and $S=\cl\Gamma=\Gamma\cup J$ with
-$J=\{0\}\times[-1,1]$ (as in \cref{closure-interior:prop:sine}, whose proof
-applies verbatim to $0<x\le1$). $\Gamma$ is
-path-connected (a continuous image of $(0,1]$), so $S$ is connected
-(\cref{connectedness:prop:unions}~(ii)). But $S$ is not path-connected: no
-path joins $(0,0)$ to $(1,\sin1)$ (\cref{connectedness:exr:sine}).
+$J=\{0\}\times[-1,1]$. Indeed, with $G$ the graph over $(0,\infty)$ of
+\cref{closure-interior:prop:sine}, $\Gamma=G\cap([0,1]\times\R)$, where
+$[0,1]\times\R$ is closed, so $\cl\Gamma\subset\cl G\cap([0,1]\times\R)=\Gamma\cup
+J$; and $J\subset\cl\Gamma$, because the points $x_k$ of that proof tend to $0$,
+so they are eventually at most $1$. $\Gamma$ is path-connected (a continuous
+image of $(0,1]$), so $S$ is connected (\cref{connectedness:prop:unions}~(ii)).
+
+But $S$ is not path-connected: no path joins $(0,0)$ to $(1,\sin1)$. Suppose
+$\gamma=(x,y)\colon[0,1]\to S$ is such a path. The set $T=\gamma^{-1}(J)$ is
+closed, contains $0$ and not $1$; let $t_0=\max T<1$. For $t>t_0$,
+$\gamma(t)\in\Gamma$, so $x(t)>0$ and $y(t)=\sin\frac1{x(t)}$, while $x(t_0)=0$.
+By continuity of $y$ at $t_0$, there is $\delta>0$ with $t_0+\delta\le1$ and
+$\abs{y(t)-y(t_0)}<\frac12$ for $t\in[t_0,t_0+\delta]$. The image
+$x([t_0,t_0+\delta])$ is connected, so it is an interval containing $0$ and
+$c=x(t_0+\delta)>0$, hence $[0,c]$. For large $k$ it contains
+$u_k=1/(\frac\pi2+2\pi k)$ and $v_k=1/(-\frac\pi2+2\pi k)$, which are
+positive; at parameters $t>t_0$ where $x(t)=u_k$ and $x(t)=v_k$, $y$ equals
+$1$ and $-1$. Both are within $\frac12$ of $y(t_0)$, which is impossible since
+they are $2$ apart.
 \end{example}
 
 \begin{figure}[ht]
@@ -424,9 +482,10 @@ polygonal path, a finite concatenation of segments in $U$.
 Let $U$ be connected and non-empty, fix $a\in U$, and let $P$ be the set of
 points of $U$ joined to $a$ by a polygonal path in $U$. $P$ is open: if $x\in
 P$ and $\ball xr\subset U$, every $y\in\ball xr$ is joined to $x$ by a segment
-in the convex ball. $U\setminus P$ is open: if $x\notin P$ and $\ball
+in the ball, which is convex. $U\setminus P$ is open: if $x\notin P$ and $\ball
 xr\subset U$, no point of the ball is in $P$ (otherwise, adding a segment,
-$x$ would be). Since $a\in P$ and $U$ is connected, $P=U$.
+$x$ would be). Since $a\in P$ and $U$ is connected, $P=U$. Conversely, a
+path-connected set is connected (\cref{connectedness:thm:path-connected}).
 \end{proof}
 
 \begin{figure}[ht]
@@ -454,7 +513,12 @@ balls are convex.}
 
 The proof uses that $U$ is \emph{locally path-connected}: every point has
 arbitrarily small path-connected neighbourhoods. In such spaces components
-and path components coincide and are open.
+and path components coincide and are open. A path component $P$ is open: a
+point of $P$ has a path-connected neighbourhood, which lies in $P$. So each
+path component is also closed, as the complement of the union of the others.
+A component $C$ is connected and is the union of the path components that
+meet it (each is connected, so lies in $C$); these form a separation of $C$
+unless there is only one. So $C$ is a path component.
 
 % =====================================================================
 \begin{sources}
@@ -495,14 +559,6 @@ and fixed point theorems (4.36--4.37) and closures (4.38).
 
 \section*{Exercises}
 \addcontentsline{toc}{section}{Exercises}
-
-\begin{exercise}[The topologist's sine curve]
-\label{connectedness:exr:sine}
-Show that no path in $S$ (\cref{connectedness:ex:sine}) joins $(0,0)$ to
-$(1,\sin1)$.
-\hint{if $\gamma$ is such a path, let $t_0=\sup\{t:\gamma(t)\in J\}$ and look
-at $\gamma$ just after $t_0$.}
-\end{exercise}
 
 \begin{exercise}[Sublevel sets]
 \label{connectedness:exr:sublevel}
