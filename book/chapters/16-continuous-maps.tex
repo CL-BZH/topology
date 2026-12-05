@@ -108,6 +108,22 @@ closed sets were used. For (ii), the open sets of $B$ are the traces $V\cap
 B$, and $f^{-1}(V\cap B)=f^{-1}(V)$ when $f(X)\subset B$.
 \end{proof}
 
+\begin{lemma}[Uniform limits]
+\label{continuous-maps:lem:uniform-limit}
+Let $X$ be a topological space, $(Y,e)$ a metric space, and $f_n\colon X\to Y$
+continuous maps converging uniformly to $f$: $\sup_{x}e(f_n(x),f(x))\to0$.
+Then $f$ is continuous.
+\end{lemma}
+
+\begin{proof}
+Let $z\in X$ and $\eps>0$. Choose $n$ with $e(f_n(x),f(x))<\frac\eps3$ for
+all $x$, and, by continuity of $f_n$ at $z$, a neighbourhood $N$ of $z$ on
+which $e(f_n(x),f_n(z))<\frac\eps3$ (the preimage of a ball). For $x\in N$,
+$e(f(x),f(z))\le e(f(x),f_n(x))+e(f_n(x),f_n(z))+e(f_n(z),f(z))<\eps$. So
+$f^{-1}(\ball{f(z)}\eps)$ contains $N$; as the balls form a neighbourhood
+base at $f(z)$, $f$ is continuous at $z$.
+\end{proof}
+
 % =====================================================================
 \section{Homeomorphisms and invariants}
 \label{continuous-maps:sec:homeomorphisms}

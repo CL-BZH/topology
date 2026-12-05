@@ -15,7 +15,7 @@ coarsest $T_1$ topology.
 % ---------------------------------------------------------------------
 \solution{separation:exr:k-topology}
 The topology contains every Euclidean open set ($C=\varnothing$), so it is
-Hausdorff. $K$ is closed, since $\R\setminus K=\R\setminus K$ is of the form
+Hausdorff. $K$ is closed, since $\R\setminus K$ is of the form
 $U\setminus C$ with $U=\R$, $C=K$; and $0\notin K$. Let $U\ni0$ and
 $V\supset K$ be open. Then $U\supset(-\eps,\eps)\setminus K$ for some $\eps>0$
 (write $U=U_0\setminus C$ with $U_0$ Euclidean open, $0\in U_0$). Choose
@@ -68,12 +68,15 @@ and $g=1$ outside the basic neighbourhood, in particular on $F$.
 Complete regularity passes to subspaces: if $S\subset X$, $F$ is closed in $S$
 and $x\in S\setminus F$, then $F=G\cap S$ with $G=\cl F$ closed in $X$ and
 $x\notin G$; restrict to $S$ a function separating $x$ from $G$. So subspaces
-of cubes are completely regular. Finally, if each $X_i$ embeds in
-$[0,1]^{C_i}$, then $\prod_iX_i$ embeds in $\prod_i[0,1]^{C_i}$, which is a
-cube $[0,1]^{\bigsqcup_iC_i}$ (apply the embeddings coordinatewise; the
-product of embeddings is an embedding, by the universal property and the
-description of basic open sets). So products of completely regular spaces are
-completely regular.
+of cubes are completely regular. Finally, let each $X_i$ be completely
+regular and $X=\prod_iX_i$. $X$ is $T_1$, since
+$\{y\}=\bigcap_i\pi_i^{-1}(\{y_i\})$ is closed. If $F$ is closed and $x\notin
+F$, a basic neighbourhood $\bigcap_{i\in J}\pi_i^{-1}(U_i)$ of $x$, $J$
+finite, misses $F$. For $i\in J$, choose a continuous $g_i\colon
+X_i\to[0,1]$ with $g_i(x_i)=0$ and $g_i=1$ on the closed set $X_i\setminus
+U_i$. Then $g=\max_{i\in J}g_i\circ\pi_i$ is continuous, $g(x)=0$, and $g=1$ on
+$F$: a point of $F$ lies outside some $\pi_i^{-1}(U_i)$. So products of
+completely regular spaces are completely regular.
 
 % ---------------------------------------------------------------------
 \solution{separation:exr:mcshane}
