@@ -187,16 +187,18 @@ only if every net in it has a convergent subnet.
 \end{theorem}
 
 \begin{proof}
-The last two conditions are equivalent by \cref{convergence-nets:thm:cluster}.
+\emph{Step 1: the last two conditions.} They are equivalent by
+\cref{convergence-nets:thm:cluster}.
 
-Let $X$ be compact and $(x_\alpha)_{\alpha\in D}$ a net. The closed sets
+\emph{Step 2: compact spaces.} Let $X$ be compact and $(x_\alpha)_{\alpha\in D}$ a net. The closed sets
 $T_\alpha=\cl{\{x_\beta:\beta\ge\alpha\}}$ have the finite intersection
 property (an upper bound of $\alpha_1,\dots,\alpha_n$ indexes a point in all
 of them), so some $x$ lies in all of them. Given $N\in\nbhd(x)$ and
 $\alpha_0$, since $x\in T_{\alpha_0}$, $N$ meets $\{x_\beta:\beta\ge\alpha_0
 \}$: $x$ is a cluster point.
 
-Conversely, suppose $X$ is not compact: there is a family $\mathcal C$ of
+\emph{Step 3: non-compact spaces.} Conversely, suppose $X$ is not compact:
+there is a family $\mathcal C$ of
 closed sets with the finite intersection property and empty intersection.
 Let $D$ be the set of finite subfamilies of $\mathcal C$, directed by
 inclusion, and choose $x_F\in\bigcap F$ for $F\in D$. Let $x\in X$; some
