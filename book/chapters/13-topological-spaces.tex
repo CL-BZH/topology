@@ -74,9 +74,12 @@ Let $X$ be a set.
         U)\cup(X\setminus V)$ is finite. Similarly, the \emph{cocountable}
         topology: $\varnothing$ and the sets with countable complement.
   \item \emph{Sierpiński space.} $X=\{0,1\}$ with
-        $\topo=\{\varnothing,\{1\},X\}$.
+        $\topo=\{\varnothing,\{1\},X\}$: a union or intersection of members
+        is again one of the three.
   \item \emph{Particular point.} For $p\in X$, $\topo_p$ consists of
-        $\varnothing$ and the sets containing $p$.
+        $\varnothing$ and the sets containing $p$: a union of sets
+        containing $p$ (or empty) contains $p$ or is empty, and an
+        intersection of two sets containing $p$ contains $p$.
   \item \emph{Right rays.} On $\R$, the sets $(a,\infty)$, $a\in\R$,
         together with $\varnothing$ and $\R$. An arbitrary union of rays is a
         ray (with $a$ the infimum of the left ends) or $\R$; an intersection
@@ -198,11 +201,40 @@ second statement follows from (i). (iii) combines (i) for $A$ and (ii) in
 the form $x\notin\interior A$ iff every open $U\ni x$ meets $X\setminus A$.
 \end{proof}
 
-The rules of \cref{ch:closure-interior} that were proved from these
-descriptions hold in every topological space: $A\subset\cl A$,
-$\cl{\cl A}=\cl A$, $\cl{A\cup B}=\cl A\cup\cl B$, $A\subset B\Rightarrow
-\cl A\subset\cl B$, and dually for interiors; $\bd A$ is closed and
-$\bd A=\cl A\cap\cl{X\setminus A}$.
+The rules of \cref{ch:closure-interior} were proved there with distances;
+in a topological space they follow from the definitions.
+
+\begin{proposition}[Rules for closure, interior and boundary]
+\label{topological-spaces:prop:rules}
+Let $A,B\subset X$.
+\begin{enumerate}[label=(\roman*)]
+  \item $\cl A$ is closed and contains $A$; $A$ is closed if and only if
+        $\cl A=A$; $\cl{\cl A}=\cl A$.
+  \item If $A\subset B$, then $\cl A\subset\cl B$.
+  \item $\cl{A\cup B}=\cl A\cup\cl B$.
+  \item Dually, $\interior A$ is open and contained in $A$, $A$ is open if
+        and only if $\interior A=A$, $\interior{(\interior A)}=\interior A$,
+        $A\subset B$ implies $\interior A\subset\interior B$, and
+        $\interior{(A\cap B)}=\interior A\cap\interior B$.
+  \item $\bd A=\cl A\cap\cl{X\setminus A}$, and $\bd A$ is closed.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $\cl A$ is an intersection of closed sets containing $A$, so it is closed
+and contains $A$. If $A$ is closed, it is one of these sets, so $\cl
+A\subset A$, hence $\cl A=A$; conversely $\cl A$ is closed. Applied to the
+closed set $\cl A$, this gives $\cl{\cl A}=\cl A$.
+(ii) $\cl B$ is closed and contains $B\supset A$, so it contains $\cl A$.
+(iii) $\cl A\cup\cl B$ is closed (a finite union) and contains $A\cup B$, so it
+contains $\cl{A\cup B}$; the reverse inclusion follows from (ii).
+(iv) By \cref{topological-spaces:prop:closure}~(iv) applied to $X\setminus A$,
+$\interior A=X\setminus\cl{X\setminus A}$; take complements in (i)--(iii),
+applied to $X\setminus A$ and $X\setminus B$.
+(v) By the same formula, $X\setminus\interior A=\cl{X\setminus A}$, so
+$\bd A=\cl A\setminus\interior A=\cl A\cap\cl{X\setminus A}$, an intersection
+of two closed sets.
+\end{proof}
 
 \begin{example}[Closures in some spaces]
 \label{topological-spaces:ex:closure}
@@ -234,14 +266,15 @@ smaller).
 \end{definition}
 
 A finer topology has more open sets, hence more closed sets, smaller
-closures, fewer dense sets and fewer convergent sequences. On any set, the
+closures and fewer dense sets. On any set, the
 discrete topology is the finest and the indiscrete the coarsest. On $\R$:
 \[
   \{\varnothing,\R\}\subset\topo_{\mathrm{cf}}\subset\topo_{\mathrm{usual}}
   \subset\Pow(\R),
 \]
-and the topology of right rays is coarser than the usual one but not
-comparable with the cofinite one (\cref{topological-spaces:exr:compare}).
+and the topology of right rays is coarser than the usual one (rays are open
+intervals) but not comparable with the cofinite one: $(0,\infty)$ is a ray
+and not cofinite, and $\R\setminus\{0\}$ is cofinite and not a ray.
 For metrics, ``finer'' is ``topologically stronger''
 (\cref{equivalent-metrics:thm:compare}).
 
@@ -291,11 +324,22 @@ explicitly in \cref{ch:bases-neighbourhoods}.
 \begin{definition}[Subspace topology]
 \label{topological-spaces:def:subspace}
 For $A\subset X$, the \emph{subspace} (or relative) topology on $A$ is
-$\topo_A=\{U\cap A:U\in\topo\}$.
+$\topo_A=\{U\cap A:U\in\topo\}$, a topology on $A$ by
+\cref{topological-spaces:lem:subspace}.
 \end{definition}
 
-It is a topology: $\bigcup_i(U_i\cap A)=(\bigcup_iU_i)\cap A$ and $(U\cap
-A)\cap(V\cap A)=(U\cap V)\cap A$. For a metric space, it is the topology of
+\begin{lemma}
+\label{topological-spaces:lem:subspace}
+$\topo_A$ is a topology on $A$.
+\end{lemma}
+
+\begin{proof}
+$\varnothing=\varnothing\cap A$ and $A=X\cap A$ are in $\topo_A$;
+$\bigcup_i(U_i\cap A)=(\bigcup_iU_i)\cap A$ and $(U\cap A)\cap(V\cap
+A)=(U\cap V)\cap A$, with $\bigcup_iU_i$ and $U\cap V$ open in $X$.
+\end{proof}
+
+For a metric space, it is the topology of
 the metric subspace (\cref{open-closed:thm:subspace}).
 
 \begin{proposition}[Closed sets and closures in subspaces]
@@ -349,14 +393,14 @@ is induced by the restricted metric.
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=1.2]
-  \fill[bookaccent!12] (0,0) circle (0.9); \draw[thick,bookaccent] (0,0) circle (0.9);
-  \fill[bookdef!12] (2,0) circle (0.9); \draw[thick,bookdef] (2,0) circle (0.9);
+  \fill[bookaccent!12] (0,0) circle (1); \draw[thick,bookaccent,dashed] (0,0) circle (1);
+  \fill[bookdef!12] (2,0) circle (1); \draw[thick,bookdef,dashed] (2,0) circle (1);
   \fill (0,0) circle (1.4pt) node[below,font=\small] {$x$};
   \fill (2,0) circle (1.4pt) node[below,font=\small] {$y$};
   \draw[dashed] (0,0) -- (2,0);
   \node[font=\small,above] at (1,0.02) {$d$};
-  \node[bookaccent,font=\small] at (-0.75,1.0) {$\ball xr$};
-  \node[bookdef,font=\small] at (2.75,1.0) {$\ball yr$};
+  \node[bookaccent,font=\small] at (-0.8,1.05) {$\ball xr$};
+  \node[bookdef,font=\small] at (2.8,1.05) {$\ball yr$};
   \begin{scope}[xshift=5.2cm]
     \fill[bookpitfall!10] (-0.9,-0.9) rectangle (2.9,0.9);
     \draw[thick] (-0.9,0) -- (2.9,0) node[right,font=\small] {$\R$};
@@ -368,7 +412,9 @@ is induced by the restricted metric.
   \end{scope}
 \end{tikzpicture}
 \caption{Left: in a metric space, two points at distance $d$ lie in the
-disjoint balls of radius $r=\frac d2$, so metric spaces are Hausdorff
+disjoint open balls of radius $r=\frac d2$ (the dashed circles are not part
+of them; they touch at one point, which neither ball contains), so metric
+spaces are Hausdorff
 (\cref{topological-spaces:prop:metrizable-hausdorff}). Right: in the cofinite
 topology on $\R$, an open set containing $x$ misses only finitely many points
 (red), and so does one containing $y$ (blue); since $\R$ is infinite, the two
@@ -380,7 +426,8 @@ sets meet, and $x,y$ cannot be separated
 \begin{example}[Non-metrizable spaces]
 \label{topological-spaces:ex:non-metrizable}
 The following are not Hausdorff, hence not metrizable: an indiscrete space
-with at least two points; the Sierpiński space ($\{1\}$ is not closed); a
+with at least two points; the Sierpiński space (the only open set containing $0$ is $X$, which
+contains $1$); a
 particular point space with at least two points (every non-empty open set
 contains $p$); an infinite cofinite space (any two non-empty open sets meet);
 $\R$ with the cocountable topology (likewise). Hausdorff spaces that are not
