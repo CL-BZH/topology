@@ -25,8 +25,10 @@ $\abs{a^{(m)}_i-a^{(m)}_j}<\frac\eps3$ for $i,j\ge N$. Then for $i,j\ge N$,
   +\abs{a^{(m)}_j-a_j}<\eps .
 \]
 So $(a_i)$ is Cauchy in $\R$, hence convergent: $a\in c$. Thus $c$ is closed
-in $\ell^\infty$. The map $a\mapsto\lim a_i$ is $1$-Lipschitz on $c$ (the
-guide's solution of Ó Searcóid's Q\,8.11), so $c_0$, its zero set, is closed in
+in $\ell^\infty$. The map $a\mapsto\lim a_i$ is $1$-Lipschitz on $c$: for
+$a,b\in c$, $\abs{a_i-b_i}\le d_\infty(a,b)$ for every $i$, and passing to
+the limit gives $\abs{\lim a_i-\lim b_i}\le d_\infty(a,b)$
+(Lemma~\ref*{book-convergence:lem:inequalities}). So $c_0$, its zero set, is closed in
 $c$, hence in $\ell^\infty$. Both are linear subspaces and closed subsets of
 the Banach space $\ell^\infty$ (Theorem~\ref*{book-completeness:thm:functions}),
 so they are Banach spaces (Theorem~\ref*{book-completeness:thm:subsets}).

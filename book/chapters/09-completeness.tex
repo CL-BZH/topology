@@ -276,8 +276,8 @@ converges to a limit we call $f(x)$. This defines $f\colon S\to Y$.
 \emph{Step 2: the convergence is uniform.} Given $\eps>0$, choose $N$ with
 $d_\infty(f_m,f_n)<\eps$ for $m,n\ge N$. Fix $x\in S$ and $n\ge N$. For all
 $m\ge N$, $e(f_n(x),f_m(x))<\eps$; letting $m\to\infty$ and using the continuity
-of the metric (\cref{convergence:prop:metric-continuous}),
-$e(f_n(x),f(x))\le\eps$. This holds for every $x$ with the same $N$, so
+of the metric (\cref{convergence:prop:metric-continuous}) and
+\cref{convergence:lem:inequalities}, $e(f_n(x),f(x))\le\eps$. This holds for every $x$ with the same $N$, so
 $\sup_xe(f_n(x),f(x))\le\eps$ for $n\ge N$: $f_n\to f$ uniformly.
 
 \emph{Step 3: the limit is in the space.} A uniform limit of bounded maps is
@@ -300,7 +300,9 @@ $\norm{x-y}$.
 \end{definition}
 
 $\K^n$ with any $p$-norm, $\ell^\infty$, $\Cont_b(X)$ and $\Cont[a,b]$ with
-the supremum norm are Banach spaces; $\Cont[0,1]$ with $\norm f_1$ is a normed
+the supremum norm are Banach spaces (\cref{convergence:thm:R-complete,%
+completeness:thm:functions}; recall that $\Cont[a,b]=\Cont_b([a,b])$ by
+\cref{uniform-continuity:prop:bounded}); $\Cont[0,1]$ with $\norm f_1$ is a normed
 space that is not. A series $\sum_kx_k$ in a normed space \emph{converges}
 if its partial sums do, and \emph{converges absolutely} if
 $\sum_k\norm{x_k}<\infty$.
@@ -329,6 +331,14 @@ Let $f_k\in\Cont_b(X)$ with $\norm{f_k}_\infty\le M_k$ and
 $\sum_kM_k<\infty$. Then $\sum_kf_k$ converges uniformly to a bounded
 continuous function.
 \end{corollary}
+
+\begin{proof}
+$\Cont_b(X)$ is a Banach space for $\norm\cdot_\infty$
+(\cref{completeness:thm:functions}), and
+$\sum_k\norm{f_k}_\infty\le\sum_kM_k<\infty$. By
+\cref{completeness:thm:series} the partial sums converge in $\Cont_b(X)$,
+that is, uniformly, to an element of $\Cont_b(X)$.
+\end{proof}
 
 For example, $\sum_k\frac{\sin(kx)}{k^2}$ is a continuous function on $\R$.
 Here $\norm{\sin(k\,\cdot)/k^2}_\infty=\frac1{k^2}$ and $\sum_k\frac1{k^2}<\infty$; the
@@ -391,7 +401,8 @@ $h(A_m,A_k)<\eps2^{-j}$ for $m,k\ge N_j$.
 $m_j=\max\{N_j,n\}$, so $m_0=n$. Put $x_0=a$ and, recursively, choose
 $x_{j+1}\in A_{m_{j+1}}$ with $d(x_j,x_{j+1})<\eps2^{-j}$, possible because
 $h(A_{m_j},A_{m_{j+1}})<\eps2^{-j}$. The sequence $(x_j)$ has summable steps,
-so it is Cauchy and converges to some $x$ with $d(a,x)<2\eps$. Since
+so it is Cauchy (\cref{convergence:prop:summable}) and converges to some
+$x$, with $d(a,x)\le\sum_jd(x_j,x_{j+1})<\sum_j\eps2^{-j}=2\eps$. Since
 $m_j\to\infty$, for each $p$ the points $x_j$ lie in
 $\bigcup_{k\ge p}A_k$ for large $j$, so $x$ lies in its closure: $x\in A$.
 Hence $A\ne\varnothing$ and $\dist(a,A)<2\eps$.
@@ -437,13 +448,15 @@ subsequences $(f(s_n))$ and $(f(t_n))$ have the same limit. Let $F(x)$ be this
 limit. For $x\in S$, the constant sequence gives $F(x)=f(x)$.
 
 \emph{Uniform continuity.} Given $\eps>0$, choose $\delta$ for $f$ and
-$\eps$. Let $x,y\in X$ with $d(x,y)<\delta$, and $s_n\to x$, $t_n\to y$ in
+$\frac\eps2$. Let $x,y\in X$ with $d(x,y)<\delta$, and $s_n\to x$, $t_n\to y$ in
 $S$. For large $n$, $d(s_n,t_n)<\delta$
-(\cref{convergence:prop:metric-continuous}), so $e(f(s_n),f(t_n))<\eps$,
-and in the limit $e(F(x),F(y))\le\eps$.
+(\cref{convergence:prop:metric-continuous}), so
+$e(f(s_n),f(t_n))<\frac\eps2$, and in the limit
+$e(F(x),F(y))\le\frac\eps2<\eps$ (\cref{convergence:prop:metric-continuous,%
+convergence:lem:inequalities}).
 
-\emph{Uniqueness.} Two continuous maps that agree on a dense set are equal
-(\cref{continuity:exr:graph}). If $f$ is an isometry,
+\emph{Uniqueness.} If $G$ is another continuous extension and $x\in X$, take
+$s_n\in S$ with $s_n\to x$; then $G(x)=\lim G(s_n)=\lim f(s_n)=F(x)$. If $f$ is an isometry,
 $e(F(x),F(y))=\lim e(f(s_n),f(t_n))=\lim d(s_n,t_n)=d(x,y)$.
 \end{proof}
 
@@ -453,7 +466,10 @@ Uniform continuity cannot be weakened to continuity: $\sin\frac1x$ on the
 dense subset $(0,1]$ of $[0,1]$ is continuous and has no continuous
 extension, since $\sin\frac1x$ has no limit at $0$. Completeness of $Y$ is
 needed: the identity of $\Q$, viewed as a map into $\Q$, has no continuous
-extension $\R\to\Q$.
+extension $F\colon\R\to\Q$. Such an $F$, viewed as a map into $\R$, would be
+a continuous extension of the identity of $\Q$, and so would the identity of
+$\R$; by the uniqueness part of the theorem ($\R$ is complete) $F$ would be
+the identity, but $F(\sqrt2)=\sqrt2\notin\Q$.
 \end{example}
 
 % =====================================================================
@@ -521,9 +537,17 @@ space that contains it as a subspace.
 \begin{proof}
 A complete subspace is closed (\cref{completeness:thm:subsets}). Conversely,
 suppose $X$ is not complete, and let $(x_n)$ be a Cauchy sequence that does
-not converge in $X$. In a completion $\hat X$ (replace $\iota(X)$ by $X$
-itself, renaming points), $(x_n)$ converges to a point outside $X$, so $X$ is
-not closed in $\hat X$.
+not converge in $X$. Let $(\hat X,\iota)$ be a completion
+(\cref{completeness:thm:completion}). Rename the points of $\hat X$ by
+$\iota(x)\mapsto x$ on $\iota(X)$ (and keep the others, renamed if needed so
+that they are not in $X$): this gives a set $Y\supset X$ and a bijection
+$j\colon Y\to\hat X$ equal to $\iota$ on $X$, and
+$\rho(y,y')=\hat d(j(y),j(y'))$ is a metric on $Y$ for which $j$ is an
+isometry. As $\iota$ is an isometry, $X$ is a subspace of $Y$, and $Y$ is
+complete. The sequence $(x_n)$ is Cauchy in $Y$, so it converges to some
+$y\in Y$; if $y$ were in $X$, $(x_n)$ would converge in $X$
+(\cref{convergence:thm:subspace}). So $y\in\cl X\setminus X$, and $X$ is not
+closed in $Y$.
 \end{proof}
 
 % =====================================================================
