@@ -74,7 +74,7 @@ then $\ball{x_k}{\frac1k}\subset\ball x\eps\subset U$, a contradiction.
   \draw[bookaccent,thick,fill=bookaccent,fill opacity=0.08] (0.6,0.6) circle (1.15);
   \draw[bookdef,thick,fill=bookdef,fill opacity=0.08] (1.9,1.7) circle (1.15);
   \draw[bookexample,thick,fill=bookexample,fill opacity=0.08] (3.3,0.8) circle (1.2);
-  \draw[bookkey,thick,fill=bookkey,fill opacity=0.08] (0.7,2.2) circle (0.9);
+  \draw[bookkey,thick,fill=bookkey,fill opacity=0.08] (0.7,2.2) circle (0.95);
   \draw[bookpitfall,thick,fill=bookpitfall,fill opacity=0.08] (3.4,2.3) circle (0.8);
   \draw[bookaccent!60!black,thick,fill=bookaccent!40,fill opacity=0.08] (1.9,0.2) circle (0.9);
   \foreach \c in {(1.25,1.05),(2.6,0.45),(3.55,1.9),(0.35,1.7)} {
@@ -176,9 +176,24 @@ of $(0,\frac1N]$: no finite subcover exists, and $(0,1]$ is not compact.}
 \label{metric-compactness:sec:subsets}
 % =====================================================================
 
-A subset $K$ of $X$ is compact if the subspace $K$ is. Since the open sets of
-$K$ are the traces of those of $X$, $K$ is compact if and only if every cover
-of $K$ by open sets \emph{of $X$} has a finite subcover.
+A subset $K$ of $X$ is compact if the subspace $K$ is.
+
+\begin{lemma}[Covers by open sets of the ambient space]
+\label{metric-compactness:lem:ambient}
+$K\subset X$ is compact if and only if every family of open sets of $X$
+whose union contains $K$ has a finite subfamily whose union contains $K$.
+\end{lemma}
+
+\begin{proof}
+The open sets of $K$ are the traces $U\cap K$ of the open sets $U$ of $X$
+(\cref{open-closed:thm:subspace}). If $K$ is compact and $\mathcal U$ is a
+family of open sets of $X$ whose union contains $K$, the traces $U\cap K$
+form an open cover of $K$; a finite subcover $U_1\cap K,\dots,U_m\cap K$
+gives $K\subset U_1\cup\dots\cup U_m$. Conversely, given an open cover of $K$,
+write each member as $U\cap K$ with $U$ open in $X$ (choosing one such $U$);
+these $U$ have a union containing $K$, a finite subfamily does too, and the
+corresponding traces form a finite subcover.
+\end{proof}
 
 \begin{proposition}[Compact subsets]
 \label{metric-compactness:prop:subsets}
@@ -202,9 +217,11 @@ infinitely many terms in some $K_i$, hence a subsequence converging in
 $K_i$. An intersection of compact sets is a closed subset of any one of them.
 (iv) Extract successively subsequences along which the first, second, \dots,
 $k$-th coordinates converge (\cref{convergence:thm:product}). Conversely,
-$X_i$ is the image of the product under the continuous projection, and
-continuous images of compact spaces are compact
-(\cref{metric-compactness:thm:image}).
+let $(a_n)$ be a sequence in $X_i$. Fix a point $b_j$ in each other factor,
+and let $x_n$ be the point of the product with $i$-th coordinate $a_n$ and
+$j$-th coordinate $b_j$ for $j\ne i$. A subsequence $(x_{n_k})$ converges,
+and its $i$-th coordinates $a_{n_k}$ converge
+(\cref{convergence:thm:product}).
 \end{proof}
 
 \begin{theorem}[Heine--Borel]
@@ -245,7 +262,8 @@ compact.
 \begin{proof}
 If $\mathcal V$ is a cover of $f(X)$ by open sets of $Y$, the sets
 $f^{-1}(V)$, $V\in\mathcal V$, form an open cover of $X$; a finite subcover
-$f^{-1}(V_1),\dots,f^{-1}(V_k)$ gives $f(X)\subset V_1\cup\dots\cup V_k$.
+$f^{-1}(V_1),\dots,f^{-1}(V_k)$ gives $f(X)\subset V_1\cup\dots\cup V_k$. By
+\cref{metric-compactness:lem:ambient}, $f(X)$ is compact.
 \end{proof}
 
 \begin{corollary}[Extreme values]
@@ -266,9 +284,10 @@ Let $X$ be compact.
   \item Every continuous map from $X$ is uniformly continuous
         (\cref{uniform-continuity:thm:heine-cantor}).
   \item A continuous bijection $f\colon X\to Y$ is a homeomorphism.
-  \item If $K\subset Y$ is compact and $F\subset Y$ is closed and disjoint
-        from $K$, then $\dist(K,F)>0$; and, if $K\ne\varnothing$, $\dist(y,K)$ is
-        attained at some point of $K$.
+  \item Let $Y$ be a metric space. If $K\subset Y$ is compact and
+        $F\subset Y$ is closed and disjoint from $K$, then $\dist(K,F)>0$;
+        and, if $K\ne\varnothing$, $\dist(y,K)$ is attained at some point
+        of $K$, for every $y\in Y$.
   \item $\Cont(X,Y)=\Cont_b(X,Y)$: continuous maps on $X$ are bounded, and
         $\Cont(X)$ with the supremum norm is a Banach space.
 \end{enumerate}
@@ -277,8 +296,11 @@ Let $X$ be compact.
 \begin{proof}
 (ii) If $F\subset X$ is closed, it is compact, so $f(F)$ is compact, hence
 closed; so $f$ is a closed map and $f^{-1}$ is continuous.
-(iii) The function $y\mapsto\dist(y,F)$ is continuous and positive on $K$
-(as $F$ is closed and disjoint from $K$), so its minimum on $K$ is positive.
+(iii) If $K$ or $F$ is empty, $\dist(K,F)=+\infty$. Otherwise the function
+$y\mapsto\dist(y,F)$ is real, continuous and positive on $K$ (as $F$ is
+closed and disjoint from $K$), so its minimum $m$ on $K$ is positive
+(\cref{metric-compactness:cor:extreme}), and
+$\dist(K,F)=\inf_{k\in K}\dist(k,F)=m$ (\cref{distance:prop:dist-sets}).
 For $y\in Y$, $k\mapsto d(y,k)$ attains its minimum on $K$.
 (iv) Images of compact spaces are bounded; apply
 \cref{completeness:thm:functions}.
@@ -357,7 +379,7 @@ $r+1$ from $x$, so $\dist(x,A)=\dist(x,K)$, which is attained on $K$
   \node[bookdef] at (3.6,1.5) {$A$};
   \coordinate (x) at (0,0);
   \fill (x) circle (1.4pt) node[left] {$x$};
-  \coordinate (a) at (1.7116,0.1870);
+  \coordinate (a) at (1.7116,0.1869);
   \draw[dashed,bookaccent] (x) circle (1.7218);
   \draw[thick,bookaccent] (x) circle (2.7218);
   \begin{scope}
@@ -393,9 +415,15 @@ point nearest to $(0,1)$.
 \begin{definition}[Locally compact]
 \label{metric-compactness:def:local}
 $X$ is \emph{locally compact} if every point has a compact closed ball
-$\cball xr$, $r>0$, around it; equivalently, it has an open neighbourhood
-with compact closure.
+$\cball xr$, $r>0$, around it.
 \end{definition}
+
+Equivalently, every point $x$ has an open neighbourhood with compact closure.
+If $\cball xr$ is compact, $\ball xr$ is such a neighbourhood: its closure is
+a closed subset of $\cball xr$, hence compact
+(\cref{metric-compactness:prop:subsets}). Conversely, if $U\ni x$ is open
+with $\cl U$ compact, choose $\ball x{2r}\subset U$; then $\cball xr\subset
+\cl U$ is closed in a compact set, hence compact.
 
 Proper spaces are locally compact; so are open subsets of $\R^n$ (take a
 small closed ball inside) and discrete spaces (the ball $\cball x{\frac12}$
@@ -419,7 +447,13 @@ $c,C>0$ with $c\norm x\le\norm x'\le C\norm x$ for all $x$.
 
 Equivalent norms have the same open sets
 (\cref{open-closed:prop:same-topology}), the same bounded sets, the same
-Cauchy and convergent sequences, and the same continuous linear maps.
+Cauchy and convergent sequences, and the same continuous linear maps: the
+inequalities $c\norm{x-y}\le\norm{x-y}'\le C\norm{x-y}$ show that a set is
+bounded, or a sequence is Cauchy or tends to $x$, for one norm if and only if
+it is for the other, and continuity of a linear map can be tested by
+sequences. Equivalence of norms is an equivalence relation: it is reflexive
+($c=C=1$), symmetric ($\frac1C\norm x'\le\norm x\le\frac1c\norm x'$) and
+transitive (multiply the constants).
 
 \begin{theorem}[All norms on $\K^n$ are equivalent]
 \label{metric-compactness:thm:norms}
@@ -449,7 +483,10 @@ For $x\ne0$, $\frac x{\norm x_\infty}\in S$, so $\norm{\frac x{\norm x_\infty}}\
 $\norm x\ge m\norm x_\infty$; this also holds for $x=0$.
 
 \emph{Step 4: consequences.} $(\K^n,\norm\cdot_\infty)$ is complete
-(\cref{convergence:thm:R-complete}) and proper (Heine--Borel), and these
+(\cref{convergence:thm:R-complete}) and proper (Heine--Borel); for $\K=\C$,
+argue coordinatewise as in Step~3, viewing $\C^n$ as a product of $n$
+Euclidean planes (\cref{convergence:prop:cauchy-sub-prod,%
+metric-compactness:prop:subsets}). These these
 properties pass to equivalent norms, which have the same Cauchy sequences,
 convergent sequences and bounded sets. A finite-dimensional subspace of a
 normed space is complete for the restricted norm, hence closed
@@ -516,7 +553,8 @@ onto $\cball01$, which is therefore compact (\cref{metric-compactness:thm:image}
 \emph{Compact unit ball implies finite dimension.} Suppose $V$ is
 infinite-dimensional; we show that $\cball01$ is not compact. Choose $x_1$ with $\norm{x_1}=1$ and, recursively, a
 unit vector $x_{n+1}$ at distance at least $\frac12$ from the subspace spanned
-by $x_1,\dots,x_n$, which is closed and proper (Riesz's lemma). Then
+by $x_1,\dots,x_n$, which is closed (\cref{metric-compactness:thm:norms})
+and different from $V$, since $V$ is infinite-dimensional (Riesz's lemma). Then
 $\norm{x_m-x_n}\ge\frac12$ for $m\ne n$, and $(x_n)$ is a sequence in the
 closed unit ball without Cauchy subsequence: the ball is not compact.
 \end{proof}
