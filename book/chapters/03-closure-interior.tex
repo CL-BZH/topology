@@ -95,6 +95,42 @@ The fourth combination, both distances positive, never happens: $x$ lies
 in $A$ or in $A^c$, and its distance to the set that contains it is $0$.
 \end{intuition}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.65,>=Stealth]
+  % the set A: a blob whose lower boundary belongs to A (solid), upper not (dashed)
+  \fill[bookdef!15] (-0.2,1.2) .. controls (-0.3,-0.4) and (2.5,-0.8)
+    .. (3.3,0.7) .. controls (3.6,2.6) and (0.3,2.8) .. (-0.2,1.2);
+  \draw[thick,bookdef] (-0.2,1.2) .. controls (-0.3,-0.4) and (2.5,-0.8)
+    .. (3.3,0.7);
+  \draw[thick,bookdef,dashed] (3.3,0.7) .. controls (3.6,2.6) and (0.3,2.8)
+    .. (-0.2,1.2);
+  \node[bookdef] at (2.2,1.5) {$A$};
+  % interior point
+  \fill (1.3,0.9) circle (1.3pt) node[below] {$x$};
+  \draw[bookaccent] (1.3,0.9) circle (0.45);
+  \draw[->,bookaccent] (1.3,0.9) -- ++(0.45,0) node[midway,above,font=\scriptsize] {$r$};
+  % boundary point on the dashed part (not in A)
+  \coordinate (y) at (2.771,1.948);
+  \fill (y) circle (1.3pt) node[above right=5pt] {$y$};
+  \draw[bookpitfall] (y) circle (0.3);
+  % boundary point on the solid part (in A)
+  \coordinate (w) at (0.551,-0.009);
+  \fill (w) circle (1.3pt) node[below left=5pt] {$w$};
+  \draw[bookpitfall] (w) circle (0.3);
+  % exterior point
+  \fill (4.3,0.4) circle (1.3pt) node[right] {$z$};
+  \draw[bookexample] (4.3,0.4) circle (0.55);
+\end{tikzpicture}
+\caption{Interior, boundary and exterior points of a set $A$ in $\R^2$; the
+solid part of the outline belongs to $A$, the dashed part does not. The
+interior point $x$ has a disc of some radius $r>0$ inside $A$, so
+$\dist(x,A^c)\ge r$. Every disc about the boundary points $y$ and $w$ meets
+both $A$ and $A^c$, whether the point belongs to $A$ ($w$) or not ($y$).
+The exterior point $z$ has a disc that misses $A$.}
+\label{closure-interior:fig:int-bd-ext}
+\end{figure}
+
 \begin{theorem}[The basic relations]
 \label{closure-interior:thm:basic}
 For every $A\subset X$:
@@ -456,9 +492,15 @@ Let $\mathcal C$ be a non-empty collection of subsets of $X$.
 \end{theorem}
 
 \begin{proof}
-The four inclusions follow from monotonicity, since
-$\bigcap\mathcal C\subset A\subset\bigcup\mathcal C$ for every
-$A\in\mathcal C$.
+\emph{The four inclusions.} For every $A\in\mathcal C$ we have
+$\bigcap\mathcal C\subset A\subset\bigcup\mathcal C$, so by monotonicity
+(\cref{closure-interior:prop:monotone})
+$\cl{\bigcap\mathcal C}\subset\cl A\subset\cl{\bigcup\mathcal C}$ and
+$\interior{(\bigcap\mathcal C)}\subset\interior A\subset
+\interior{(\bigcup\mathcal C)}$. Taking the union over $A\in\mathcal C$ of
+$\cl A\subset\cl{\bigcup\mathcal C}$ gives (i); taking the intersection of
+$\cl{\bigcap\mathcal C}\subset\cl A$ gives (ii); and the same two operations
+on the inclusions for interiors give (iii) and (iv).
 
 \emph{Equality in (i).} Let $\mathcal C=\{A_1,\dots,A_k\}$ and
 $x\in\cl{A_1\cup\dots\cup A_k}$. By \cref{distance:prop:union},
@@ -499,6 +541,29 @@ same $i$, that is, in $\bd A_i$. For the intersection, $\bd(\bigcap_iA_i)
         even for two sets.
 \end{enumerate}
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=9cm,y=0.42cm]
+  \foreach \n in {1,...,8} {
+    \draw[line width=2.2pt,bookaccent] ({1/\n},-\n) -- (1,-\n);
+    \fill[bookaccent] ({1/\n},-\n) circle (2.4pt);
+    \node[left,font=\small] at (-0.03,-\n) {$n=\n$};}
+  \node[left,font=\small] at (-0.03,-9.4) {$\vdots$};
+  \draw[line width=2.2pt,bookdef] (0,-11) -- (1,-11);
+  \draw[bookdef,fill=white,thick] (0,-11) circle (2.6pt);
+  \fill[bookdef] (1,-11) circle (2.4pt);
+  \node[left,font=\small,bookdef] at (-0.03,-11) {union $(0,1]$};
+  \draw[dashed,bookpitfall] (0,0.4) -- (0,-12.2) node[below,font=\small] {$0$};
+  \draw[dashed] (1,0.4) -- (1,-12.2) node[below,font=\small] {$1$};
+\end{tikzpicture}
+\caption{The closed intervals $[\frac1n,1]$ of
+\cref{closure-interior:ex:unions}~(a), for $n=1,\dots,8$, and their union
+$(0,1]$. Each interval is its own closure and none of them comes close to
+$0$; but the union does, so $0$ lies in the closure of the union without
+lying in the closure of any of the sets.}
+\label{closure-interior:fig:unions}
+\end{figure}
 
 % =====================================================================
 \section{The role of the ambient space and of the metric}
@@ -547,6 +612,46 @@ $\bd_ZS\subset\bd_XS$.
         $\R$ as a subset of $\R$.
 \end{enumerate}
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.47cm,y=0.47cm]
+  % left panel: (7,17] in R
+  \begin{scope}
+    \draw[thick] (5,0) -- (19,0);
+    \draw[line width=2.5pt,bookaccent] (7,0) -- (17,0);
+    \draw[bookaccent,fill=white,thick] (7,0) circle (3pt);
+    \fill[bookaccent] (17,0) circle (3pt);
+    \node[below,font=\small] at (7,-0.2) {$7$};
+    \node[below,font=\small] at (17,-0.2) {$17$};
+    \fill (12,0) circle (2.5pt) node[below=2pt,font=\small] {$x$};
+    \draw[bookdef,very thick] (10.5,0.45) -- (10.5,-0.45);
+    \draw[bookdef,very thick] (13.5,0.45) -- (13.5,-0.45);
+    \node[font=\small] at (12,3.8) {in $\R$: $x$ is interior};
+  \end{scope}
+  % right panel: (7,17] in R^2
+  \begin{scope}[xshift=7.4cm]
+    \fill[gray!8] (5,-3) rectangle (19,3);
+    \draw[thick] (5,0) -- (19,0);
+    \draw[line width=2.5pt,bookaccent] (7,0) -- (17,0);
+    \draw[bookaccent,fill=white,thick] (7,0) circle (3pt);
+    \fill[bookaccent] (17,0) circle (3pt);
+    \node[below,font=\small] at (7,-0.2) {$7$};
+    \node[below,font=\small] at (17,-0.2) {$17$};
+    \fill (12,0) circle (2.5pt) node[below=2pt,font=\small] {$x$};
+    \draw[bookpitfall,thick] (12,0) circle (1.5);
+    \fill[bookpitfall] (12,0.9) circle (2.5pt);
+    \node[font=\small] at (12,3.8) {in $\R^2$: $x$ is a boundary point};
+  \end{scope}
+\end{tikzpicture}
+\caption{The interval $(7,17]$ of \cref{closure-interior:ex:relative}~(a)
+in two ambient spaces. In $\R$ (left), the interval of radius $1.5$ about
+$x=12$ stays inside $(7,17]$. In $\R^2$ (right), every disc about $x$
+contains points off the horizontal axis (such as the point drawn above $x$),
+which are not in the set: $x$ is a boundary point, and the interior is
+empty.}
+\label{closure-interior:fig:relative}
+\end{figure}
 
 The metric matters as much as the space. In \cref{closure-interior:exr:metric}
 the set of continuous functions on $[0,1]$ that vanish at $0$ is its own
