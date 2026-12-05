@@ -35,7 +35,7 @@ You will learn:
   \item dense sets.
 \end{itemize}
 \prerequisites{\cref{ch:distance} (distance to a set, isolated and
-accumulation points).}
+accumulation points); for one example, continuity of real functions.}
 \end{chapterintro}
 
 Throughout, $(X,d)$ is a metric space, and for $A\subset X$ we write
@@ -226,7 +226,9 @@ closure and the same boundary.
   \item Let $S=\{\frac1n:n\in\N\}\subset\R$. Its only accumulation point is
         $0$: $0$ is one (\cref{distance:ex:isolated}), and a point $x\ne0$
         has only finitely many points of $S$ within $\frac{\abs x}2$ of it
-        (\cref{distance:prop:infinitely-many}). So
+        (if $\abs{\frac1n-x}<\frac{\abs x}2$, then $x>0$ and
+        $\frac1n>\frac x2$, that is, $n<\frac2x$), so it is not an
+        accumulation point (\cref{distance:prop:infinitely-many}). So
         $\cl S=S\cup\{0\}$ by \cref{closure-interior:thm:basic}~(vi). Its
         interior is empty: between $\frac1n$ and any nearby point there are
         irrational numbers, which are not in $S$.
@@ -248,13 +250,35 @@ Start from $I_0=[0,1]$. Remove its open middle third
 $(\frac13,\frac23)$: what remains, $I_1=[0,\frac13]\cup[\frac23,1]$, is
 the union of $2$ closed intervals of length $\frac13$. Remove the open
 middle third of each of them: $I_2$ is the union of $4$ closed intervals of
-length $\frac19$. Continuing, $I_n$ is the union of $2^n$ disjoint closed
-intervals of length $3^{-n}$, and $I_{n+1}\subset I_n$
-(\cref{closure-interior:fig:cantor}).
+length $\frac19$, and so on (\cref{closure-interior:fig:cantor}). The next
+lemma makes the construction precise.
+
+\begin{lemma}[The stages of the construction]
+\label{closure-interior:lem:cantor-stages}
+Let $I_0=[0,1]$. If $I_n$ is the union of $2^n$ pairwise disjoint closed
+intervals of length $3^{-n}$, let $I_{n+1}$ be obtained by replacing each of
+them, $[u,u+3^{-n}]$, by the two intervals $[u,u+3^{-n-1}]$ and
+$[u+2\cdot3^{-n-1},u+3^{-n}]$. Then for every $n$, $I_n$ is the union of
+$2^n$ pairwise disjoint closed intervals of length $3^{-n}$, and
+$I_{n+1}\subset I_n$.
+\end{lemma}
+
+\begin{proof}
+By induction on $n$; the case $n=0$ is $I_0=[0,1]$. Suppose the statement
+holds for $I_n$. Each interval $J=[u,u+3^{-n}]$ of $I_n$ is replaced by two
+closed intervals of length $3^{-n-1}$ contained in $J$, and disjoint from each
+other since the first ends at $u+3^{-n-1}$ and the second starts at
+$u+2\cdot3^{-n-1}$. Two new intervals coming from different intervals of
+$I_n$ lie in disjoint sets, so they are disjoint. So $I_{n+1}$ is the union
+of $2\cdot2^n=2^{n+1}$ pairwise disjoint closed intervals of length
+$3^{-n-1}$, and $I_{n+1}\subset I_n$ since each new interval lies in an
+interval of $I_n$.
+\end{proof}
 
 \begin{definition}[Cantor set]
 \label{closure-interior:def:cantor}
-The \emph{Cantor set} is $K=\bigcap_{n\ge0}I_n$.
+The \emph{Cantor set} is $K=\bigcap_{n\ge0}I_n$, where the sets $I_n$ are
+those of \cref{closure-interior:lem:cantor-stages}.
 \end{definition}
 
 \begin{figure}[ht]
@@ -270,7 +294,8 @@ later, so they belong to the Cantor set $K$.}
 \begin{proposition}[The Cantor set is its own boundary]
 \label{closure-interior:prop:cantor}
 $K$ contains $0$ and $1$, and every end point of every interval of every
-$I_n$. Moreover $\cl K=K$, $\interior K=\varnothing$ and $\bd K=K$.
+$I_n$. Moreover $\cl K=K$, $\interior K=\varnothing$ and $\bd K=K$, and every
+point of $K$ is an accumulation point of $K$.
 \end{proposition}
 
 \begin{proof}
@@ -290,13 +315,21 @@ $\dist(x,K)\ge\dist(x,I_m)>0$. So $x\notin\cl K$.
 
 \emph{$K\subset\bd K$.} Let $x\in K$ and $n\ge0$. Then $x$ lies in one of
 the intervals $J$ of $I_n$, of length $3^{-n}$. The open middle third of
-$J$ is removed at the next step, so its points are not in $I_{n+1}$, hence
-not in $K$. Every point of $J$ is within $3^{-n}$ of that middle third, so
+$J$ is removed at the next step: its points are not in the two intervals
+that replace $J$, nor in the other intervals of $I_{n+1}$, which lie in the
+other intervals of $I_n$, disjoint from $J$. So they are not in $I_{n+1}$,
+hence not in $K$. Every point of $J$ is within $3^{-n}$ of that middle third, so
 $\dist(x,K^c)\le3^{-n}$. As $n$ is arbitrary, $\dist(x,K^c)=0$, and since
 $\dist(x,K)=0$, $x\in\bd K$.
 
 Together: $K\subset\bd K\subset\cl K\subset K$, so $\bd K=\cl K=K$, and
 $\interior K=\cl K\setminus\bd K=\varnothing$.
+
+\emph{Accumulation points.} Let $x\in K$ and $n\ge0$, and let
+$J=[u,u+3^{-n}]$ be the interval of $I_n$ that contains $x$. Its end points
+are in $K$ by the first part, and at least one of them differs from $x$; it
+is within $3^{-n}$ of $x$. So $\dist(x,K\setminus\{x\})\le3^{-n}$ for every
+$n$, that is, $\dist(x,K\setminus\{x\})=0$.
 \end{proof}
 
 \subsection{The graph of \texorpdfstring{$\sin\frac1x$}{sin(1/x)}}
@@ -653,8 +686,11 @@ empty.}
 \label{closure-interior:fig:relative}
 \end{figure}
 
-The metric matters as much as the space. In \cref{closure-interior:exr:metric}
-the set of continuous functions on $[0,1]$ that vanish at $0$ is its own
+The metric matters as much as the space. Already on $\R$: for the Euclidean
+metric $\cl{(0,1)}=[0,1]$ (\cref{closure-interior:ex:intervals}), while for
+the discrete metric every set is its own closure
+(\cref{closure-interior:ex:finite}~(d)), so $\cl{(0,1)}=(0,1)$. In
+\cref{closure-interior:exr:metric} the set of continuous functions on $[0,1]$ that vanish at $0$ is its own
 closure for the supremum metric, but its closure is the whole space for the
 integral metric.
 
@@ -818,13 +854,6 @@ $\interior U=U$ and $\bd U=\{x:\inner wx=c\}$.
 \hint{for $x$ with $\inner wx>c$, bound $\norm{x-y}$ from below for
 $y\in U$ with the Cauchy--Schwarz inequality, as in the proof of
 \cref{distance:thm:hyperplane}.}
-\end{exercise}
-
-\begin{exercise}[The Cantor set has no isolated points]
-\label{closure-interior:exr:cantor-perfect}
-Show that every point of the Cantor set $K$ is an accumulation point of $K$.
-\hint{a point of $K$ lies in an interval of $I_n$ whose end points are in
-$K$ (\cref{closure-interior:prop:cantor}).}
 \end{exercise}
 
 \begin{exercise}[Dyadic numbers]
