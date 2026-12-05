@@ -16,6 +16,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check the figure data
+        run: pip install numpy && python3 tools/figure_data.py
+
       - name: Compile the book
         uses: xu-cheng/latex-action@v3
         with:
