@@ -195,6 +195,27 @@ $f(S)\subset\ball w{r+1}$. (iii) is the definition.
 \end{enumerate}
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9cm,height=5.2cm,xmin=0,xmax=1.02,ymin=0,ymax=1.15,
+  axis lines=left,xtick={0,0.2,0.5,1},xticklabels={$0$,$\frac15$,$\frac12$,$1$},
+  ytick={1},tick label style={font=\small},
+  legend style={font=\scriptsize,draw=none,at={(0.98,0.95)},anchor=north east}]
+  \addplot[thick,bookaccent,domain=0:1,samples=400] {max(0,1-abs(2*x-1))}; \addlegendentry{$n=2$}
+  \addplot[thick,bookdef,domain=0:1,samples=400] {max(0,1-abs(3*x-1))}; \addlegendentry{$n=3$}
+  \addplot[thick,bookexample,domain=0:1,samples=400] {max(0,1-abs(5*x-1))}; \addlegendentry{$n=5$}
+  \addplot[thick,bookpitfall,domain=0:1,samples=400] {max(0,1-abs(10*x-1))}; \addlegendentry{$n=10$}
+\end{axis}
+\end{tikzpicture}
+\caption{The moving bumps $f_n(x)=\max\{0,1-\abs{nx-1}\}$ of
+\cref{boundedness:ex:pointwise}~(b), for $n=2,3,5,10$: a tent of height $1$
+on $[0,\frac2n]$. At each fixed $x>0$ the tents eventually pass to the left of
+$x$, so $f_n(x)\to0$; but each tent still reaches height $1$, so
+$\sup\abs{f_n-0}=1$ and the convergence is not uniform.}
+\label{boundedness:fig:bumps}
+\end{figure}
+
 \begin{pitfall}[Which limit?]
 To show that $(f_n)$ does not converge uniformly, it is enough to find its
 pointwise limit $f$ and show that $\sup_x e(f_n(x),f(x))\not\to0$: by
@@ -275,6 +296,45 @@ $r$-neighbourhood of the other.
         being exactly that far. Finite sets converge to an interval.
 \end{enumerate}
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \begin{scope}[scale=0.85]
+    \fill[bookaccent!12] (0,0) circle (2);
+    \draw[thick,bookaccent] (0,0) circle (2);
+    \fill[bookdef!25] (0,0) circle (1);
+    \draw[thick,bookdef] (0,0) circle (1);
+    \node[bookaccent] at (-1.35,1.05) {$A$};
+    \node[bookdef] at (0,0.35) {$B$};
+    \draw[<->,bookpitfall,thick] (30:1) -- (30:2) node[midway,above left=-1pt,font=\small] {$1$};
+    \node[font=\small,align=center] at (0,-2.55) {$h(A,B)=1$, $\dist(A,B)=0$};
+  \end{scope}
+  \begin{scope}[xshift=3.2cm,yshift=0.6cm,x=6cm]
+    \draw[line width=3pt,bookaccent] (0,0) -- (1,0);
+    \node[bookaccent,left,font=\small] at (-0.02,0) {$[0,1]$};
+  \fill[bookpitfall] (0.0000,-0.35) circle (2pt);
+  \fill[bookpitfall] (0.2500,-0.35) circle (2pt);
+  \fill[bookpitfall] (0.5000,-0.35) circle (2pt);
+  \fill[bookpitfall] (0.7500,-0.35) circle (2pt);
+  \fill[bookpitfall] (1.0000,-0.35) circle (2pt);
+    \node[bookpitfall,left,font=\small] at (-0.02,-0.35) {$F_4$};
+    \draw[dashed] (0.25,-0.35) -- (0.25,0); \draw[dashed] (0.375,-0.2) -- (0.375,0.2);
+    \fill (0.375,0) circle (1.6pt);
+    \draw[<->,bookdef] (0.25,0.3) -- (0.375,0.3) node[midway,above,font=\small] {$\frac18$};
+    \foreach \k/\l in {0/0,1/1} {\node[below,font=\small] at (\k,-0.45) {$\l$};}
+    \node[font=\small,align=center] at (0.5,-1.35) {$h(F_4,[0,1])=\frac18$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The two Hausdorff distances of \cref{boundedness:ex:hausdorff}. Left:
+the disc $B$ of radius $1$ inside the disc $A$ of radius $2$; the points of
+the outer circle are at distance $1$ from $B$, the worst case, so
+$h(A,B)=1$, although the discs meet. Right: the grid
+$F_4=\{0,\frac14,\frac12,\frac34,1\}$ and the interval $[0,1]$; the midpoint
+$\frac38$ of a grid interval is the point of $[0,1]$ furthest from the grid,
+at distance $\frac18$, so $h(F_4,[0,1])=\frac18$.}
+\label{boundedness:fig:hausdorff}
+\end{figure}
 
 Closedness is needed for $h$ to be a metric: on all bounded sets, the same
 formula gives $h(A,\cl A)=0$, so it is only a pseudometric
@@ -407,6 +467,54 @@ $N([0,1]^n,\eps)=m^n$ with $m=\lfloor\frac1{2\eps}\rfloor+1$
 (\cref{boundedness:exr:cube}). For $\eps=0.1$ and $n=100$ this is $6^{100}$,
 about $6.5\times10^{77}$.
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=4.2]
+  \draw[very thick,bookaccent] (0,0) rectangle (1,1);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (-0.0250,-0.0250) rectangle (0.2750,0.2750);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (-0.0250,0.2250) rectangle (0.2750,0.5250);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (-0.0250,0.4750) rectangle (0.2750,0.7750);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (-0.0250,0.7250) rectangle (0.2750,1.0250);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.2250,-0.0250) rectangle (0.5250,0.2750);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.2250,0.2250) rectangle (0.5250,0.5250);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.2250,0.4750) rectangle (0.5250,0.7750);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.2250,0.7250) rectangle (0.5250,1.0250);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.4750,-0.0250) rectangle (0.7750,0.2750);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.4750,0.2250) rectangle (0.7750,0.5250);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.4750,0.4750) rectangle (0.7750,0.7750);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.4750,0.7250) rectangle (0.7750,1.0250);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.7250,-0.0250) rectangle (1.0250,0.2750);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.7250,0.2250) rectangle (1.0250,0.5250);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.7250,0.4750) rectangle (1.0250,0.7750);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.7250,0.7250) rectangle (1.0250,1.0250);
+  \fill[bookpitfall] (0.1250,0.1250) circle (0.012);
+  \fill[bookpitfall] (0.1250,0.3750) circle (0.012);
+  \fill[bookpitfall] (0.1250,0.6250) circle (0.012);
+  \fill[bookpitfall] (0.1250,0.8750) circle (0.012);
+  \fill[bookpitfall] (0.3750,0.1250) circle (0.012);
+  \fill[bookpitfall] (0.3750,0.3750) circle (0.012);
+  \fill[bookpitfall] (0.3750,0.6250) circle (0.012);
+  \fill[bookpitfall] (0.3750,0.8750) circle (0.012);
+  \fill[bookpitfall] (0.6250,0.1250) circle (0.012);
+  \fill[bookpitfall] (0.6250,0.3750) circle (0.012);
+  \fill[bookpitfall] (0.6250,0.6250) circle (0.012);
+  \fill[bookpitfall] (0.6250,0.8750) circle (0.012);
+  \fill[bookpitfall] (0.8750,0.1250) circle (0.012);
+  \fill[bookpitfall] (0.8750,0.3750) circle (0.012);
+  \fill[bookpitfall] (0.8750,0.6250) circle (0.012);
+  \fill[bookpitfall] (0.8750,0.8750) circle (0.012);
+  \foreach \t/\l in {0/0,1/1} {\node[below,font=\small] at (\t,-0.02) {$\l$};
+    \node[left,font=\small] at (-0.02,\t) {$\l$};}
+  \draw[<->] (0.875,1.08) -- (1.025,1.08) node[midway,above,font=\small] {$\eps$};
+\end{tikzpicture}
+\caption{An $\eps$-net for the square $([0,1]^2,d_\infty)$ with $\eps=0.15$
+(\cref{boundedness:ex:cube}): here $m=\lfloor\frac1{0.3}\rfloor+1=4$, and the
+$m^2=16$ points with coordinates $\frac18,\frac38,\frac58,\frac78$ are the
+centres of $d_\infty$-balls of radius $\eps$ (squares of side $0.3$) that
+cover the square. In dimension $n$ the same construction needs $m^n$ points.}
+\label{boundedness:fig:net}
+\end{figure}
 
 \begin{mlthread}[Covering numbers in learning theory]
 Generalization bounds control the gap between training and test error
