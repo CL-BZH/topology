@@ -2,16 +2,6 @@
 \solchapter{ch:continuity}{Continuity}
 
 % ---------------------------------------------------------------------
-\solution{continuity:exr:limit-unique}
-Suppose $y$ and $y'$ are both limits and let $\eps>0$. There are
-$\delta,\delta'>0$ such that $e(f(x),y)<\eps$ when $0<d(x,z)<\delta$ and
-$e(f(x),y')<\eps$ when $0<d(x,z)<\delta'$. Since $z$ is an accumulation
-point of $A$, there is $x\in A$ with $0<d(x,z)<\min\{\delta,\delta'\}$; then
-$e(y,y')\le e(y,f(x))+e(f(x),y')<2\eps$. As $\eps$ is arbitrary, $y=y'$.
-The hypothesis is used to produce $x$: if $z$ were isolated in $A$, the
-condition would be vacuous and every $y$ would be a ``limit''.
-
-% ---------------------------------------------------------------------
 \solution{continuity:exr:thomae}
 \emph{Rationals.} At $z=\frac pq$, $f(z)=\frac1q>0$, while the irrational
 numbers $z+\frac{\sqrt2}n$ tend to $z$ and have $f=0$. So $f$ is not
@@ -58,16 +48,6 @@ are radii $r_j>0$ with $\ball{x_1}{r_1}\times\dots\times\ball{x_k}{r_k}\subset
 U$. Each ball contains its centre, so the projection of this product is
 $\ball{x_i}{r_i}$, and $\ball a{r_i}\subset\pi_i(U)$. So $\pi_i(U)$ is
 open.
-
-% ---------------------------------------------------------------------
-\solution{continuity:exr:homeomorphism}
-$\phi$ is continuous on $(-1,1)$ as a quotient of continuous functions with
-non-vanishing denominator, and $\psi$ is continuous on $\R$, with
-$\abs{\psi(y)}=\frac{\abs y}{1+\abs y}<1$. For $x\in(-1,1)$,
-$1+\abs{\phi(x)}=1+\frac{\abs x}{1-\abs x}=\frac1{1-\abs x}$, so
-$\psi(\phi(x))=\frac x{1-\abs x}\cdot(1-\abs x)=x$. For $y\in\R$,
-$1-\abs{\psi(y)}=\frac1{1+\abs y}$, so $\phi(\psi(y))=y$. Hence $\phi$ is a
-bijection with continuous inverse $\psi$.
 
 % ---------------------------------------------------------------------
 \solution{continuity:exr:zero-sets}
