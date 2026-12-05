@@ -2,28 +2,6 @@
 \solchapter{ch:convergence}{Convergence and Cauchy Sequences}
 
 % ---------------------------------------------------------------------
-\solution{convergence:exr:inequalities}
-Suppose $x>y$ and let $\eps=\frac{x-y}2$. For large $n$,
-$x_n>x-\eps=y+\eps>y_n$, contradicting $x_n\le y_n$. So $x\le y$. For the
-example, $x_n=0<\frac1n=y_n$ for every $n$, but both limits are $0$.
-
-% ---------------------------------------------------------------------
-\solution{convergence:exr:summable}
-Write $\delta_k=d(x_k,x_{k+1})$ and $r_n=\sum_{k\ge n}\delta_k$, the tails
-of a convergent series, so $r_n\to0$. For $m<n$, the triangle inequality
-along $x_m,x_{m+1},\dots,x_n$ gives
-\[
-  d(x_m,x_n)\le\delta_m+\dots+\delta_{n-1}\le r_m .
-\]
-Given $\eps>0$, choose $N$ with $r_N<\eps$; then $d(x_m,x_n)\le r_m\le
-r_N<\eps$ for $n>m\ge N$. So $(x_n)$ is Cauchy.
-
-If $x_n\to x$, then for $m>n$, $d(x_n,x)\le d(x_n,x_m)+d(x_m,x)\le
-r_n+d(x_m,x)$. Letting $m\to\infty$ gives $d(x_n,x)\le r_n$
-(Exercise~\ref*{book-convergence:exr:inequalities}). If $\delta_k\le Cq^k$,
-then $r_n\le\sum_{k\ge n}Cq^k=\frac{Cq^n}{1-q}$.
-
-% ---------------------------------------------------------------------
 \solution{convergence:exr:subsub}
 If $x_n\to x$, every subsequence converges to $x$, and is its own further
 subsequence. Conversely, suppose $x_n\not\to x$. Then there is $\eps>0$ such

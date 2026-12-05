@@ -185,8 +185,9 @@ Criterion (iv) of \cref{convergence:prop:criteria} uses only open sets.
 \end{tikzpicture}
 \caption{The functions $f_k(t)=t^k$ of \cref{convergence:ex:spaces}~(d), for
 $k=1,2,5,10,30$, and their pointwise limit $f$, which is $0$ on $[0,1)$ and
-$1$ at $1$. Each $f_k$ climbs from near $0$ to $1$ on a short interval just
-left of $1$, so the largest gap $\sup_t\abs{f_k(t)-f(t)}$ stays equal to $1$:
+$1$ at $1$. For every $k$, $f_k(t)$ is close to $1$ for $t<1$ close to $1$
+(for large $k$, $f_k$ climbs from near $0$ to $1$ on a short interval just
+left of $1$), so the largest gap $\sup_t\abs{f_k(t)-f(t)}$ stays equal to $1$:
 the convergence is not uniform. The area between $f_k$ and $0$,
 $\frac1{k+1}$, does tend to $0$.}
 \label{convergence:fig:powers}
@@ -229,6 +230,21 @@ to $0$. Finally $\abs{\norm{x_n}-\norm x}\le\norm{x_n-x}$.
 With $X=\K$ this contains the familiar rules for sums and products of real
 or complex sequences (for products, apply it with $x_n\in\K$ as well).
 
+\begin{lemma}[Limits preserve weak inequalities]
+\label{convergence:lem:inequalities}
+Let $(x_n)$, $(y_n)$ be real sequences with $x_n\to x$ and $y_n\to y$. If
+$x_n\le y_n$ for all large $n$, then $x\le y$.
+\end{lemma}
+
+\begin{proof}
+Suppose $x>y$ and let $\eps=\frac{x-y}2$. For large $n$, $x_n>x-\eps$ and
+$y_n<y+\eps$, and $x-\eps=y+\eps$, so $x_n>y_n$, contradicting the
+hypothesis. So $x\le y$.
+\end{proof}
+
+Strict inequalities are not preserved: $x_n=0<\frac1n=y_n$ for every $n$,
+but both limits are $0$.
+
 % =====================================================================
 \section{Real sequences: monotone limits, limsup and liminf}
 \label{convergence:sec:limsup}
@@ -261,11 +277,13 @@ $i_m=\inf_{n\ge m}x_n$, in $[-\infty,\infty]$. Then
   \liminf_{n\to\infty}x_n=\sup_mi_m .
 \]
 We write $x_n\to\infty$ if for every $c\in\R$, $x_n>c$ for all large $n$,
-and similarly $x_n\to-\infty$.
+and $x_n\to-\infty$ if for every $c\in\R$, $x_n<c$ for all large $n$.
 \end{definition}
 
-Since $i_m\le s_m$ and $i_m\le i_k\le s_k\le s_m$ for $k\ge m$, always
-$\liminf x_n\le\limsup x_n$. If the sequence is bounded, both are real, and
+For all $m,k$, with $j=\max\{m,k\}$, the tail from $j$ lies in the tails from
+$m$ and from $k$, so $i_m\le i_j\le s_j\le s_k$. So every $i_m$ is a lower
+bound of the $s_k$, hence $i_m\le\inf_ks_k$, and then
+$\sup_mi_m\le\inf_ks_k$: always $\liminf x_n\le\limsup x_n$. If the sequence is bounded, both are real, and
 by \cref{convergence:prop:monotone} they are the limits of the monotone
 sequences $(s_m)$ and $(i_m)$.
 
@@ -376,8 +394,8 @@ sequence in $A$ converges to $x$. Use whichever is most convenient.
 The set $F=\{(x,y)\in\R^2:x\ge0,\ xy\ge1\}$ is closed. If
 $(x_k,y_k)\in F$ converges to $(x,y)$, then $x_k\to x$ and $y_k\to y$
 (coordinates, \cref{convergence:thm:product}), so $x=\lim x_k\ge0$ and
-$xy=\lim x_ky_k\ge1$ (\cref{convergence:prop:algebra}, and limits preserve
-weak inequalities, \cref{convergence:exr:inequalities}). Compare the
+$xy=\lim x_ky_k\ge1$ (\cref{convergence:prop:algebra,%
+convergence:lem:inequalities}). Compare the
 direct proof with balls of \cref{open-closed:exr:classify}.
 \end{example}
 
@@ -425,7 +443,8 @@ $n_1<n_2<\cdots$. A point $z$ is a \emph{cluster point} of $(x_n)$ if some
 subsequence converges to $z$.
 \end{definition}
 
-Since $n_k\ge k$ for every $k$, every tail of a subsequence is contained
+Since $n_k\ge k$ for every $k$ (by induction: $n_1\ge1$, and
+$n_{k+1}>n_k\ge k$ gives $n_{k+1}\ge k+1$), every tail of a subsequence is contained
 in the corresponding tail of the sequence. Hence a subsequence of a sequence
 converging to $x$ converges to $x$.
 
@@ -470,8 +489,9 @@ cluster point (\cref{convergence:exr:cluster-acc}).
 \label{convergence:thm:bolzano}
 If $(x_n)$ is a bounded real sequence, then $\limsup x_n$ and
 $\liminf x_n$ are its largest and its smallest cluster points. In
-particular, every bounded real sequence has a convergent subsequence. The
-same holds in $\R^n$.
+particular, every bounded real sequence has a convergent subsequence. Every
+bounded sequence in $\R^n$, for any of the metrics $d_p$, has a convergent
+subsequence.
 \end{theorem}
 
 \begin{proof}
@@ -487,15 +507,21 @@ indices $n$, and $L$ is a cluster point by \cref{convergence:thm:cluster}.
 \emph{Step 2: it is the largest one.} Let $z$ be a cluster point and
 $x_{n_j}\to z$ a subsequence. Fix $m$. Once $n_j\ge m$, the term $x_{n_j}$
 lies in the tail $T_m$, so $x_{n_j}\le s_m$; passing to the limit,
-$z\le s_m$ (\cref{convergence:exr:inequalities}). As $m$ is arbitrary,
+$z\le s_m$ (\cref{convergence:lem:inequalities}). As $m$ is arbitrary,
 $z\le\inf_ms_m=L$.
 
-\emph{Step 3: the limit inferior.} The cluster points of $(-x_n)$ are the
-opposites of those of $(x_n)$, and $\limsup(-x_n)=-\liminf x_n$. Applying Steps~1 and~2
+\emph{Step 3: the limit inferior.} A subsequence satisfies $x_{n_j}\to z$ if
+and only if $-x_{n_j}\to-z$ (\cref{convergence:prop:algebra} with
+$\lambda_n=-1$), so the cluster points of $(-x_n)$ are the opposites of those
+of $(x_n)$. A number bounds a tail of $(-x_n)$ above exactly when its
+opposite bounds the tail of $(x_n)$ below, so $\sup_{n\ge m}(-x_n)=-i_m$, and
+$\limsup(-x_n)=\inf_m(-i_m)=-\sup_mi_m=-\liminf x_n$. Applying Steps~1 and~2
 to $(-x_n)$ shows that $\liminf x_n$ is the smallest cluster point. In
 particular there is a cluster point, that is, a convergent subsequence.
 
-\emph{Step 4: $\R^n$.} Let $(x^{(k)})$ be bounded. Extract a subsequence along which the
+\emph{Step 4: $\R^n$.} Let $(x^{(k)})$ be bounded for $d_p$. Since
+$\abs{x_i}\le\norm x_p$ (\cref{metric-spaces:prop:norm-comparison}), each
+coordinate sequence is a bounded real sequence. Extract a subsequence along which the
 first coordinates converge, then from it a further subsequence along which
 the second coordinates converge, and so on. After $n$ extractions all
 coordinates converge, and so does the subsequence
@@ -511,12 +537,21 @@ coordinates converge still has convergent $i$-th coordinates.
 \begin{definition}[Cauchy sequence]
 \label{convergence:def:cauchy}
 A sequence $(x_n)$ in $X$ is \emph{Cauchy} if for every $\eps>0$ there is
-$N$ such that $d(x_m,x_n)<\eps$ for all $m,n\ge N$; equivalently,
-$\diam T_N\to0$ as $N\to\infty$.
+$N$ such that $d(x_m,x_n)<\eps$ for all $m,n\ge N$.
 \end{definition}
 
-(The two forms agree because $\diam T_N\le\eps$ when all pairs in $T_N$ are
-at distance less than $\eps$, and conversely.)
+\begin{lemma}[Cauchy sequences and tails]
+\label{convergence:lem:cauchy-tails}
+A sequence is Cauchy if and only if $\diam T_N\to0$ as $N\to\infty$.
+\end{lemma}
+
+\begin{proof}
+If $(x_n)$ is Cauchy and $\eps>0$, choose $N$ as in the definition. For
+$N'\ge N$, all pairs of points of $T_{N'}$ are at distance less than $\eps$,
+so $\diam T_{N'}\le\eps$. Hence $\diam T_N\to0$. Conversely, if
+$\diam T_N\to0$ and $\eps>0$, choose $N$ with $\diam T_N<\eps$; for $m,n\ge
+N$, $x_m,x_n\in T_N$, so $d(x_m,x_n)\le\diam T_N<\eps$.
+\end{proof}
 
 \begin{proposition}[First properties]
 \label{convergence:prop:cauchy}
@@ -532,9 +567,10 @@ at distance less than $\eps$, and conversely.)
 \begin{proof}
 (i) If $x_n\to x$ and $d(x_n,x)<\frac\eps2$ for $n\ge N$, then
 $d(x_m,x_n)<\eps$ for $m,n\ge N$.
-(ii) With $\eps=1$, the tail $T_N$ has diameter at most $1$, and the
-finitely many other terms add a finite amount:
-$\diam\{x_n:n\in\N\}\le1+2\max_{n<N}d(x_n,x_N)$.
+(ii) With $\eps=1$, there is $N$ with $d(x_n,x_N)<1$ for $n\ge N$. Let
+$M=\max\{1,d(x_1,x_N),\dots,d(x_N,x_N)\}$. Then $d(x_n,x_N)\le M$ for every
+$n$, and $d(x_m,x_n)\le d(x_m,x_N)+d(x_N,x_n)\le2M$: the sequence is
+bounded.
 (iii) Let $x_{n_k}\to x$ and $\eps>0$. Choose $N$ with
 $d(x_m,x_n)<\frac\eps2$ for $m,n\ge N$, and then $k$ with $n_k\ge N$ and
 $d(x_{n_k},x)<\frac\eps2$. For $n\ge N$,
@@ -556,8 +592,9 @@ bounded sets and the same convergent sequences
 (\cref{metric-spaces:prop:norm-comparison}), and $\C$ is $\R^2$.
 \end{proof}
 
-The hidden ingredient is the existence of suprema in $\R$, used in
-\cref{convergence:prop:monotone} through the limit superior. In $\Q$, the
+The hidden ingredient is the existence of suprema in $\R$, used in the
+definition of the limit superior and in Step~1 of the proof of
+\cref{convergence:thm:bolzano}. In $\Q$, the
 decimal approximations $1, 1.4, 1.41, 1.414,\dots$ of $\sqrt2$ form a Cauchy
 sequence (any two approximations from the $N$-th on differ by less than
 $10^{-N+1}$) with no limit in $\Q$.
@@ -567,7 +604,10 @@ $10^{-N+1}$) with no limit in $\Q$.
 On $(0,\infty)$ consider the Euclidean metric and $e(a,b)=\abs{\frac1a-\frac
 1b}$. A sequence converges for $e$ if and only if it converges for the
 Euclidean metric, with the same limit, since $a_n\to a$ if and only if
-$\frac1{a_n}\to\frac1a$ for $a>0$ (continuity of $t\mapsto\frac1t$ on $(0,\infty)$). By \cref{convergence:thm:closure}~(iii)
+$\frac1{a_n}\to\frac1a$ for $a>0$: if $a_n\to a$, then $a_n>\frac a2$ for
+large $n$, and then $\abs{\frac1{a_n}-\frac1a}=\frac{\abs{a_n-a}}{a_na}\le
+\frac{2\abs{a_n-a}}{a^2}\to0$; the converse is the same statement for the
+sequence $(\frac1{a_n})$ and its limit $\frac1a$. By \cref{convergence:thm:closure}~(iii)
 the two metrics have the same closed sets, hence the same open sets. But
 $(n)$ is $e$-Cauchy, since $e(m,n)=\abs{\frac1m-\frac1n}\le\frac1{\min\{m,n\}}$,
 and not Euclidean Cauchy; and $(\frac1n)$ is Euclidean Cauchy but not
@@ -597,13 +637,38 @@ $d_i(x^{(m)}_i,x^{(n)}_i)\le\mu_p(x^{(m)},x^{(n)})\le
 \sum_jd_j(x^{(m)}_j,x^{(n)}_j)$, as in \cref{convergence:thm:product}.
 \end{proof}
 
+\begin{proposition}[Summable steps]
+\label{convergence:prop:summable}
+Let $(x_n)$ be a sequence in a metric space with
+$\sum_{n=1}^\infty d(x_n,x_{n+1})<\infty$. Then $(x_n)$ is Cauchy. If
+moreover $x_n\to x$, then $d(x_n,x)\le\sum_{k\ge n}d(x_k,x_{k+1})$; in
+particular, if $d(x_n,x_{n+1})\le Cq^n$ with $0\le q<1$, then
+$d(x_n,x)\le\frac{Cq^n}{1-q}$.
+\end{proposition}
+
+\begin{proof}
+Write $\delta_k=d(x_k,x_{k+1})$ and $r_n=\sum_{k\ge n}\delta_k$, the tails
+of a convergent series, so $r_n\to0$. For $m<n$, the triangle inequality
+along $x_m,x_{m+1},\dots,x_n$ gives
+\[
+  d(x_m,x_n)\le\delta_m+\dots+\delta_{n-1}\le r_m .
+\]
+Given $\eps>0$, choose $N$ with $r_N<\eps$; then $d(x_m,x_n)\le r_m\le
+r_N<\eps$ for $n>m\ge N$, as $r_m$ decreases with $m$. So $(x_n)$ is Cauchy.
+
+If $x_n\to x$, then for $m>n$, $d(x_n,x)\le d(x_n,x_m)+d(x_m,x)\le
+r_n+d(x_m,x)$. Letting $m\to\infty$ gives $d(x_n,x)\le r_n$
+(\cref{convergence:lem:inequalities}). If $\delta_k\le Cq^k$, then
+$r_n\le\sum_{k\ge n}Cq^k=\frac{Cq^n}{1-q}$.
+\end{proof}
+
 \begin{pitfall}[Small steps are not enough]
 If $d(x_n,x_{n+1})\to0$, the sequence need not be Cauchy. The partial sums
 $x_n=1+\frac12+\dots+\frac1n$ of the harmonic series have steps $\frac1{n+1}$
 tending to $0$, but $x_{2n}-x_n\ge n\cdot\frac1{2n}=\frac12$ for every
 $n$, and $x_n\to\infty$. What does suffice is that the steps be
 \emph{summable}: $\sum_nd(x_n,x_{n+1})<\infty$
-(\cref{convergence:exr:summable}).
+(\cref{convergence:prop:summable}).
 \end{pitfall}
 
 \begin{mlthread}[Stopping rules]
@@ -614,7 +679,7 @@ the iterates converge, nor that $\theta_k$ is close to a limit. What
 convergence proofs establish instead is a summable bound, typically
 $\norm{\theta_{k+1}-\theta_k}\le Cq^k$ with $q<1$, from which the Cauchy
 property and an explicit error bound follow
-(\cref{convergence:exr:summable}). \Cref{ch:fixed-points-baire} obtains such
+(\cref{convergence:prop:summable}). \Cref{ch:fixed-points-baire} obtains such
 bounds for contractions.
 \end{mlthread}
 
@@ -665,22 +730,6 @@ there; see \cref{ch:convergence-nets}.
 
 \section*{Exercises}
 \addcontentsline{toc}{section}{Exercises}
-
-\begin{exercise}[Limits and inequalities]
-\label{convergence:exr:inequalities}
-Let $(x_n)$, $(y_n)$ be real sequences with $x_n\to x$ and $y_n\to y$.
-Show that if $x_n\le y_n$ for all large $n$, then $x\le y$. Show by an
-example that $x_n<y_n$ for all $n$ does not imply $x<y$.
-\end{exercise}
-
-\begin{exercise}[Summable steps]
-\label{convergence:exr:summable}
-Let $(x_n)$ be a sequence in a metric space with
-$\sum_{n=1}^\infty d(x_n,x_{n+1})<\infty$. Show that $(x_n)$ is Cauchy. If
-moreover $x_n\to x$, show that $d(x_n,x)\le\sum_{k\ge n}d(x_k,x_{k+1})$. In
-particular, if $d(x_n,x_{n+1})\le Cq^n$ with $0\le q<1$, then
-$d(x_n,x)\le\frac{Cq^n}{1-q}$.
-\end{exercise}
 
 \begin{exercise}[Subsequences of subsequences]
 \label{convergence:exr:subsub}
