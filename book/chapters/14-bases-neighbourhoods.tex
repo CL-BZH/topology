@@ -42,8 +42,9 @@ that every open set is a union of members of $\mathcal B$.
 \end{definition}
 
 Equivalently: for every open $U$ and $x\in U$ there is $B\in\mathcal B$ with
-$x\in B\subset U$. (If so, $U$ is the union of the $B$ chosen for its
-points.)
+$x\in B\subset U$. (If $\mathcal B$ is a base, $U$ is a union of members of
+$\mathcal B$, one of which contains $x$; conversely, if the condition holds,
+$U$ is the union of the $B$ chosen for its points.)
 
 \begin{theorem}[When a family is a base]
 \label{bases-neighbourhoods:thm:base}
@@ -101,19 +102,32 @@ a union of discs.}
 \begin{enumerate}[label=(\alph*)]
   \item In a metric space, the open balls form a base
         (\cref{open-closed:prop:union-balls}), and so do the balls
-        $\ball x{\frac1n}$, $x\in X$, $n\in\N$.
+        $\ball x{\frac1n}$, $x\in X$, $n\in\N$: an open $U\ni x$ contains
+        some $\ball xr$, hence $\ball x{\frac1n}$ for $\frac1n<r$.
   \item In $\R$, the open intervals with rational end points form a
-        \emph{countable} base; in $\R^n$, the products of such intervals, or
-        the balls with rational centres and radii.
+        \emph{countable} base: an open $U\ni x$ contains some $(x-r,x+r)$,
+        and density of $\Q$ gives rationals $p,q$ with $x-r<p<x<q<x+r$. In
+        $\R^n$, the products of such intervals form a countable base: $U\ni
+        x$ contains a cube $\prod_i(x_i-r,x_i+r)$ (a ball for $d_\infty$), and
+        rationals $p_i<x_i<q_i$ in $(x_i-r,x_i+r)$ give a product inside it.
+        So do the balls with rational centres and radii: for $x\in\ball
+        xr\subset U$, choose a rational $s\in(0,\frac r2)$ and $q\in\Q^n$
+        with $d(x,q)<s$ (\cref{closure-interior:prop:Qn-dense}); then
+        $x\in\ball qs\subset\ball x{2s}\subset U$. These families are
+        countable, as $\Q^{2n}$ and $\Q^{n+1}$ are (\cref{sets:prop:countable}).
   \item In a discrete space, the one-point sets form a base, and every base
         contains them.
   \item The half-open intervals $[a,b)$ satisfy (B1) and (B2) (an
         intersection of two of them is empty or of the same form). The
         topology they generate on $\R$ is the \emph{Sorgenfrey topology}
         (\cref{bases-neighbourhoods:sec:sorgenfrey}).
-  \item On a totally ordered set $X$ with at least two points, the open intervals $(a,b)$ and the rays
-        $(a,\to)$ and $(\leftarrow,b)$ form a base of the \emph{order
-        topology}. On $\R$ it is the usual topology; on $\N$ the discrete one.
+  \item On a totally ordered set $X$ with at least two points, the open
+        intervals $(a,b)$ and the rays $(a,\to)$ and $(\leftarrow,b)$ form a
+        base of the \emph{order topology}. (B1): with two points $a<b$, every
+        $x$ lies in $(\leftarrow,b)$ (if $x<b$) or in $(a,\to)$. (B2): the
+        intersection of two members is empty or again a member; for
+        instance $(a,b)\cap(c,\to)=(\max\{a,c\},b)$ and
+        $(a,\to)\cap(\leftarrow,d)=(a,d)$. On $\R$ it is the usual topology; on $\N$ the discrete one.
 \end{enumerate}
 \end{example}
 
@@ -144,7 +158,8 @@ contains no open interval around $0$.
 \begin{definition}[Subbase]
 \label{bases-neighbourhoods:def:subbase}
 A family $\mathcal S$ of open sets is a \emph{subbase} of $\topo$ if the
-finite intersections of members of $\mathcal S$ form a base of $\topo$.
+finite intersections of members of $\mathcal S$ (with $X$ as the empty
+intersection) form a base of $\topo$.
 \end{definition}
 
 \begin{proposition}
@@ -298,11 +313,13 @@ separable, and we conclude by the first case.
 \label{bases-neighbourhoods:ex:countability}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item $\R^n$ is second countable; so is every subspace of $\R^n$ (traces of
-        a countable base form a base) and every compact metric space
-        (\cref{metric-compactness:exr:separable}).
+  \item $\R^n$ is second countable (\cref{bases-neighbourhoods:ex:bases}~(b));
+        so is every subspace of $\R^n$ (traces of a countable base form a
+        base) and every compact metric space, which is Lindelöf since every
+        open cover has a finite subcover (\cref{bases-neighbourhoods:thm:metric}).
   \item An uncountable discrete space is metrizable and first countable, but
-        not separable. $\ell^\infty$ is not separable (Ó Searcóid's Q\,7.18; his
+        not separable: every subset is closed, so the only dense subset is
+        the whole space. $\ell^\infty$ is not separable (Ó Searcóid's Q\,7.18; his
         Q\,4.28 treats its closed unit ball); $\Cont[0,1]$ with the supremum norm is (by the
         Weierstrass approximation theorem, \cref{ch:function-spaces}).
   \item An uncountable set with the cofinite topology is separable (every
@@ -460,7 +477,9 @@ topology.
 \begin{exercise}[Clopen sets of the Sorgenfrey line]
 \label{bases-neighbourhoods:exr:clopen}
 Show that every interval $[a,b)$ is both open and closed in $\R_\ell$, and
-describe the sequences converging to $x$ in $\R_\ell$.
+describe the sequences converging to $x$ in $\R_\ell$ (a sequence converges to
+$x$ if every open set containing $x$ contains all its terms from some index
+on).
 \end{exercise}
 
 \begin{exercise}[Cofinite topology]
