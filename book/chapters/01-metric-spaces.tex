@@ -306,6 +306,38 @@ are at distance $\pi$ or more for it. A metric can therefore make $\R$
 (\cref{ch:equivalent-metrics}).
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=8cm,height=7cm,xmin=-2.6,xmax=2.4,ymin=-0.3,ymax=8.2,
+  axis lines=middle,xtick={-2,-1,1,2},ytick={1,2,3,4,5,6,7},
+  tick label style={font=\small},xlabel={$a$},ylabel={$e^a$},
+  xlabel style={anchor=north west},ylabel style={anchor=south east}]
+  \addplot[thick,bookaccent,domain=-2.6:2.1,samples=80] {exp(x)};
+  % the two pairs at Euclidean distance 1
+  \draw[line width=2.5pt,bookexample] (axis cs:-2,0) -- (axis cs:-1,0);
+  \draw[line width=2.5pt,bookdef] (axis cs:1,0) -- (axis cs:2,0);
+  \draw[dashed,bookexample] (axis cs:-2,0) -- (axis cs:-2,0.1353)
+    -- (axis cs:0,0.1353);
+  \draw[dashed,bookexample] (axis cs:-1,0) -- (axis cs:-1,0.3679)
+    -- (axis cs:0,0.3679);
+  \draw[dashed,bookdef] (axis cs:1,0) -- (axis cs:1,2.7183) -- (axis cs:0,2.7183);
+  \draw[dashed,bookdef] (axis cs:2,0) -- (axis cs:2,7.3891) -- (axis cs:0,7.3891);
+  \draw[line width=2.5pt,bookdef] (axis cs:0,2.7183) -- (axis cs:0,7.3891);
+  \draw[line width=2.5pt,bookexample] (axis cs:0,0.1353) -- (axis cs:0,0.3679);
+  \node[bookdef,anchor=west,font=\small] at (axis cs:0.1,5.05) {$4.671$};
+  \node[bookexample,anchor=south,font=\small] at (axis cs:-1.5,0.45) {$0.233$};
+\end{axis}
+\end{tikzpicture}
+\caption{The metric $d_{\exp}(a,b)=\abs{e^a-e^b}$ of
+\cref{metric-spaces:ex:exp-arctan}. The intervals $[-2,-1]$ and $[1,2]$ both
+have Euclidean length $1$ (thick, on the horizontal axis); the exponential
+sends them to intervals of lengths $e^{-1}-e^{-2}\approx0.233$ and
+$e^2-e^1\approx4.671$ (thick, on the vertical axis), which are their
+lengths for $d_{\exp}$.}
+\label{metric-spaces:fig:exp-metric}
+\end{figure}
+
 \subsection{Discrete spaces and strings}
 
 \begin{example}[The discrete metric]
@@ -558,7 +590,8 @@ is a metric on $\Cont[a,b]$.
 The integrand $\abs{f-g}$ is continuous and non-negative, so the integral
 exists and is $\ge0$. If $d_1(f,g)=0$, \cref{metric-spaces:lem:zero-integral}
 applied to $h=\abs{f-g}$ gives $f=g$; and $d_1(f,f)=\int_a^b0=0$.
-Symmetry is clear. For the triangle inequality, the pointwise inequality
+Symmetry holds because the integrands $\abs{f-g}$ and $\abs{g-f}$ are the
+same function. For the triangle inequality, the pointwise inequality
 $\abs{f(x)-g(x)}\le\abs{f(x)-h(x)}+\abs{h(x)-g(x)}$ integrates, by
 monotonicity and linearity of the integral, to
 $d_1(f,g)\le d_1(f,h)+d_1(h,g)$.
@@ -573,6 +606,37 @@ smaller than $d_\infty(f,g)=\frac14$. In general
 $d_1(f,g)\le(b-a)\,d_\infty(f,g)$ on $\Cont[a,b]$, since the integrand is
 at most $d_\infty(f,g)$; but two functions can have a small area between
 them and a large maximal gap (\cref{metric-spaces:exr:tent}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.5cm,height=6.5cm,xmin=0,xmax=1.08,ymin=0,ymax=1.08,
+  axis lines=left,xtick={0,0.5,1},xticklabels={$0$,$\frac12$,$1$},
+  ytick={0.25,0.5,1},yticklabels={$\frac14$,$\frac12$,$1$},
+  tick label style={font=\small},clip=false]
+  \addplot[fill=bookexample!25,draw=none,domain=0:1,samples=60]
+    {x} \closedcycle;
+  \addplot[fill=white,draw=none,domain=0:1,samples=60] {x^2} \closedcycle;
+  \addplot[thick,bookaccent,domain=0:1,samples=60] {x};
+  \addplot[thick,bookdef,domain=0:1,samples=60] {x^2};
+  \node[bookaccent,anchor=south east,font=\small] at (axis cs:0.33,0.36)
+    {$f(x)=x$};
+  \node[bookdef,anchor=west,font=\small] at (axis cs:0.9,0.6) {$g(x)=x^2$};
+  \draw[very thick,bookpitfall,<->] (axis cs:0.5,0.25) -- (axis cs:0.5,0.5);
+  \node[bookpitfall,anchor=west,font=\small] at (axis cs:0.52,0.33)
+    {$d_\infty=\frac14$};
+  \draw[bookexample!80!black] (axis cs:0.72,0.62) -- (axis cs:0.95,0.3);
+  \node[bookexample!80!black,anchor=west,font=\small] at (axis cs:0.95,0.3)
+    {$d_1=\frac16$ (area)};
+\end{axis}
+\end{tikzpicture}
+\caption{The two metrics on functions, for $f(x)=x$ and $g(x)=x^2$ on
+$[0,1]$ (\cref{metric-spaces:ex:sup-numbers}). The supremum metric
+$d_\infty(f,g)=\frac14$ is the largest vertical gap, reached at
+$x=\frac12$ (arrow); the integral metric $d_1(f,g)=\frac16$ is the shaded
+area between the graphs.}
+\label{metric-spaces:fig:sup-integral}
+\end{figure}
 
 \begin{pitfall}[Continuity is needed]
 On the larger set of Riemann integrable functions on $[0,1]$, the formula
@@ -1126,6 +1190,30 @@ $\Delta(a,b)=(3,1)$, so
 \]
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.4cm,y=1.8cm,>=Stealth]
+  \draw[thick,bookpitfall] (-1.3,0) -- (4.3,0) node[right,black]{red};
+  \draw[thick,bookdef] (-1.3,1) -- (4.3,1) node[right,black]{green};
+  \foreach \x in {-1,0,1,2,3,4} {
+    \draw (\x,-0.06) -- (\x,0.06);
+    \draw (\x,0.94) -- (\x,1.06);
+    \node[below,font=\small] at (\x,-0.06) {$\x$};}
+  \fill (0,0) circle (2pt) node[above left] {$a$};
+  \fill (3,1) circle (2pt) node[above right] {$b$};
+  \draw[dashed,->] (0,0) -- node[above,font=\small,pos=0.75]{$3$} (3,0);
+  \draw[dashed,->] (3,0) -- node[right,font=\small]{$1$} (3,1);
+  \draw[bookaccent,thick] (0,0) -- node[above left=-1pt,font=\small]{$\mu_2=\sqrt{10}$} (3,1);
+\end{tikzpicture}
+\caption{The product $\R\times\{\text{red},\text{green}\}$ of
+\cref{metric-spaces:ex:mixed-product}, drawn as two parallel copies of the
+line at height $0$ and $1$, which is the discrete distance between the two
+colours. The vector of coordinate distances of $a=(0,\text{red})$ and
+$b=(3,\text{green})$ is $\Delta(a,b)=(3,1)$ (dashed); the three product
+metrics combine it into $\mu_1=4$, $\mu_2=\sqrt{10}$ and $\mu_\infty=3$.}
+\label{metric-spaces:fig:mixed-product}
+\end{figure}
+
 Ó Searcóid singles out the metrics on a product that lie between
 $\mu_\infty$ and $\mu_1$; such metrics do not change distances along a
 coordinate (\cref{metric-spaces:prop:conserving}).
@@ -1231,6 +1319,34 @@ $\R/{\sim}$ onto $[0,\infty)$, and an isometry for the Euclidean metric of
 $[0,\infty)$: $\abs{a^2-b^2}=\hat d([a],[b])$. The metric quotient is
 ``$[0,\infty)$ in disguise''.
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.5cm,y=1.2cm,>=Stealth]
+  \draw[thick] (-2.4,0) -- (2.4,0) node[right]{$\R$};
+  \draw[thick,bookaccent] (0,-1.2) -- (4.6,-1.2) node[right,black]{$[0,\infty)$};
+  \foreach \a/\c in {1/bookdef,1.5/bookexample,2/bookpitfall} {
+    \fill[\c] (\a,0) circle (2pt);
+    \fill[\c] (-\a,0) circle (2pt);
+    \pgfmathsetmacro{\sq}{\a*\a}
+    \fill[\c] (\sq,-1.2) circle (2pt);
+    \draw[->,\c,shorten >=3pt,shorten <=3pt] (\a,0) -- (\sq,-1.2);
+    \draw[->,\c,shorten >=3pt,shorten <=3pt] (-\a,0) -- (\sq,-1.2);}
+  \fill (0,0) circle (2pt);
+  \draw[->,shorten >=3pt,shorten <=3pt] (0,0) -- (0,-1.2);
+  \fill (0,-1.2) circle (2pt);
+  \foreach \x/\l in {-2/-2,-1.5/-\frac32,-1/-1,0/0,1/1,1.5/\frac32,2/2}
+    \node[above,font=\small] at (\x,0.05) {$\l$};
+  \foreach \x/\l in {0/0,1/1,2.25/\frac94,4/4}
+    \node[below,font=\small] at (\x,-1.25) {$\l$};
+\end{tikzpicture}
+\caption{The metric quotient of \cref{metric-spaces:ex:square-quotient}. For
+$d(a,b)=\abs{a^2-b^2}$, the points $a$ and $-a$ are at distance $0$ (same
+colour); each class $\{a,-a\}$ is sent to $a^2$, and $\hat d$ becomes the
+Euclidean distance on $[0,\infty)$: for instance
+$\hat d([1],[2])=\abs{1-4}=3$.}
+\label{metric-spaces:fig:square-quotient}
+\end{figure}
 
 \begin{mlthread}[Distances between embeddings]
 A trained network maps each input $x$ to a feature vector $\phi(x)\in\R^k$,
