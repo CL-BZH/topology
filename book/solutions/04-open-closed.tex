@@ -46,7 +46,8 @@ $x-\eps$ and $x+\eps$, so $a_x=\inf A<x<b_x=\sup B$. If $a\in A$ and
 $a<a'<x$, then $a'\in A$.
 
 (a) Let $a_x<y\le x$. By the approximation property
-(Lemma~\ref*{book-distance:lem:inf}) there is $a\in A$ with $a<y$, so
+(Lemma~\ref*{book-distance:lem:inf}) there is $a\in A$ with $a<y$ (if
+$a_x=-\infty$, $A$ is not bounded below, and again some $a\in A$ is $<y$), so
 $y\in(a,x]\subset U$. In the same way every $y$ with $x\le y<b_x$ lies in
 $U$; so $I_x\subset U$. Suppose $a_x$ is finite and lies in $U$. Since $U$
 is open, $(a_x-\eta,a_x+\eta)\subset U$ for some $\eta>0$, and with what we
@@ -101,8 +102,9 @@ about $0$ in $K$ contains the points $\frac1n$ with $n>\frac1r$.
 If $a$ and $b$ lie in every $F_n$, then $d(a,b)\le\diam F_n$ for every $n$,
 so $d(a,b)=0$ and $a=b$.
 
-In the subspace $Z=(0,1)$, the sets $F_n=(0,\frac1n]$ are non-empty, nested,
-closed in $Z$ (they equal $[0,\frac1n]\cap Z$), with diameter $\frac1n$, and
+In the subspace $Z=(0,1)$, the sets $F_n=(0,\frac1{n+1}]$ are non-empty,
+nested, closed in $Z$ (they equal $[0,\frac1{n+1}]\cap Z$), with diameter
+$\frac1{n+1}$, and
 their intersection is empty.
 
 In $\R$ this cannot happen with closed sets: since $\diam F_n\to0$, some

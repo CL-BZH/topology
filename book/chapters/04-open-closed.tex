@@ -84,7 +84,7 @@ $\dist(x,A^c)>0$. (iii) combines (i) for $A$ and for $A^c$.
         $S(x;r)=\{x-r,x+r\}$.
   \item In $(\R^2,d_p)$ the balls centred at $0$ have the shapes of
         \cref{metric-spaces:fig:unit-spheres}: their boundaries are the
-        curves $\norm y_p=r$. For $p=\infty$, $\ball0r$ is the open square
+        curves $\norm y_p=r$ (\cref{open-closed:thm:normed-balls}). For $p=\infty$, $\ball0r$ is the open square
         $(-r,r)^2$; for $p=1$, a square standing on a corner.
   \item In a discrete space, $\ball x1=\{x\}$ and $\cball x1=X$; more
         generally, $\ball xr=\{x\}$ for $r\le1$ and $\ball xr=X$ for $r>1$.
@@ -120,7 +120,7 @@ $\dist(x,A^c)>0$. (iii) combines (i) for $A$ and for $A^c$.
   \node[bookexample,font=\small] at (axis cs:0.2,0.58) {$g$};
   \node[bookdef,anchor=west,font=\small] at (axis cs:1.01,1.0) {$f+r$};
   \node[bookdef,anchor=west,font=\small] at (axis cs:1.01,0.5) {$f-r$};
-  \draw[<->,bookpitfall] (axis cs:0.06,0.6474) -- (axis cs:0.06,0.8974)
+  \draw[<->,bookpitfall] (axis cs:0.06,0.6254) -- (axis cs:0.06,0.8754)
     node[midway,right,font=\small] {$r$};
 \end{axis}
 \end{tikzpicture}
@@ -228,13 +228,13 @@ $A\subset F$, then $\cl A\subset\cl F=F$. (iv) $\cl{\bd A}=\bd A$
   \draw[thick,bookaccent,dashed] (0,0) circle (1.5);
   \fill (0,0) circle (1.2pt) node[below left] {$x$};
   \coordinate (y) at (0.75,0.55);
-  \fill (y) circle (1.2pt) node[below right] {$y$};
+  \fill (y) circle (1.2pt);
   \pgfmathsetmacro{\dxy}{sqrt(0.75^2+0.55^2)}
   \pgfmathsetmacro{\s}{1.5-\dxy}
   \fill[bookdef!25] (y) circle (\s);
   \draw[thick,bookdef,dashed] (y) circle (\s);
-  \fill (y) circle (1.2pt);
-  \draw (0,0) -- node[pos=0.4,below right=-1pt,font=\small] {$d(x,y)$} (y);
+  \fill (y) circle (1.2pt) node[above left=-1pt] {$y$};
+  \draw (0,0) -- node[pos=0.2,below right=-1pt,font=\small] {$d(x,y)$} (y);
   \draw[->,bookdef] (y) -- ++(36.25:\s) node[pos=1,above right=-1pt,font=\small] {$s$};
   \draw[->,bookaccent] (0,0) -- (-120:1.5) node[midway,left,font=\small] {$r$};
   \node[bookaccent] at (-0.9,0.75) {$\ball xr$};
@@ -259,17 +259,31 @@ everything it can approximate.
 \label{open-closed:ex:open-closed}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item In $\R$: open intervals are open; closed intervals $[a,b]$, half-lines
-        $[a,\infty)$, $\Z$ and finite sets are closed
-        (\cref{closure-interior:ex:intervals,closure-interior:ex:finite});
-        $[0,1)$ and $\Q$ are neither, since they contain some but not all of
-        their boundary points.
+  \item In $\R$: bounded open intervals are open and closed intervals
+        $[a,b]$ and finite sets are closed
+        (\cref{closure-interior:ex:intervals,closure-interior:ex:finite}).
+        Half-lines $(a,\infty)$ are open and $[a,\infty)$ closed: a point
+        $x>a$ has $\dist(x,(-\infty,a])=x-a>0$, and a point $x<a$ has
+        $\dist(x,[a,\infty))=a-x>0$ (\cref{open-closed:thm:criteria}); the
+        same holds for $(-\infty,a)$ and $(-\infty,a]$. $\Z$ is closed: a
+        point $x\notin\Z$ is at distance at least
+        $\min\{x-\lfloor x\rfloor,\lfloor x\rfloor+1-x\}>0$ from every
+        integer. $[0,1)$ and $\Q$ are neither, since they contain some but
+        not all of their boundary points.
   \item In every metric space, $\varnothing$ and $X$ are both open and
         closed (their boundaries are empty). In a discrete space, every set
         is both.
-  \item In $\R^n$, an open half-space $\{\inner wx<c\}$ is open and a
-        closed one $\{\inner wx\le c\}$ is closed
-        (\cref{closure-interior:exr:half-space}); a hyperplane is closed.
+  \item In $\R^n$, let $w\ne0$ and $c\in\R$. The open half-space
+        $U=\{\inner wx<c\}$ is open: if $\inner wx<c$ and
+        $\norm{y-x}<(c-\inner wx)/\norm w$, then by Cauchy--Schwarz
+        $\inner wy\le\inner wx+\norm w\norm{y-x}<c$. The closed half-space
+        $\{\inner wx\le c\}$ is the complement of the open half-space
+        $\{\inner{-w}x<-c\}$, so it is closed. The complement of the
+        hyperplane $\{\inner wx=c\}$ is the union of the open half-spaces
+        $\{\inner wx<c\}$ and $\{\inner{-w}x<-c\}$; each of its points has a
+        ball inside one of them, so the complement is open and the
+        hyperplane is closed. (\Cref{closure-interior:exr:half-space}
+        computes the closures and interiors.)
   \item The Cantor set is closed (\cref{closure-interior:prop:cantor}).
 \end{enumerate}
 \end{example}
@@ -365,8 +379,8 @@ Let $d$ be a metric on $X$, $e=\min\{d,1\}$ and $f=\frac d{1+d}$
         applies both ways: $e$ and $d$ have the same topology.
   \item For $0<r<1$, $f(x,y)<r$ means $d<r(1+d)$, that is,
         $d(x,y)<\frac r{1-r}$. So $B_f(x;r)=B_d(x;\frac r{1-r})$, and
-        $B_d(x;\rho)=B_f(x;\frac\rho{1+\rho})$ for every $\rho>0$. Again the
-        topologies agree.
+        $B_d(x;\rho)=B_f(x;\frac\rho{1+\rho})$ for every $\rho>0$; for
+        $r\ge1$, $B_f(x;r)=X$ since $f<1$. Again the topologies agree.
 \end{enumerate}
 On the other hand, the discrete metric and the Euclidean metric on $\R$ do
 not have the same topology: $\{0\}$ is open for the first and not for the
@@ -596,8 +610,8 @@ proves the version with $\diam F_n\to0$ in every complete metric space, and
 % =====================================================================
 
 In a general metric space, the closure of an open ball can be smaller than
-the closed ball: in a discrete space, $\ball x1=\{x\}$ is closed, while
-$\cball x1=X$. In normed spaces, balls behave as in the plane.
+the closed ball: in a discrete space with at least two points,
+$\ball x1=\{x\}$ is closed, while $\cball x1=X$. In normed spaces, balls behave as in the plane.
 
 \begin{theorem}[Balls in a normed space]
 \label{open-closed:thm:normed-balls}
