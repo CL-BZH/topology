@@ -137,6 +137,26 @@ a convergent subsequence (\cref{convergence:thm:bolzano}), whose limit lies
 in $S$ because $S$ is closed.
 \end{proof}
 
+The same subsequence argument shows that such maps are bounded.
+
+\begin{proposition}[Boundedness]
+\label{uniform-continuity:prop:bounded}
+Let $S$ be as in \cref{uniform-continuity:thm:heine-cantor}. Every
+continuous $f\colon S\to Y$ has a bounded image. In particular a continuous
+function on $[a,b]$ is bounded: $\Cont[a,b]=\Cont_b([a,b])$.
+\end{proposition}
+
+\begin{proof}
+If $S=\varnothing$ there is nothing to prove. Otherwise fix $s_0\in S$ and
+suppose $f(S)$ unbounded. Then for each $n$ there is $x_n\in S$ with
+$e(f(x_n),f(s_0))>n$ (otherwise $f(S)$ would lie in a ball of radius $n$).
+A subsequence converges to some $z\in S$, so $f(x_{n_k})\to f(z)$ and
+$e(f(x_{n_k}),f(s_0))\to e(f(z),f(s_0))$
+(\cref{convergence:prop:metric-continuous}): a convergent real sequence,
+hence bounded, while $e(f(x_{n_k}),f(s_0))>n_k\ge k$. This is a
+contradiction.
+\end{proof}
+
 The sets of the theorem are the \emph{compact} metric spaces of
 \cref{ch:metric-compactness}. For instance, $\sin$ is uniformly continuous on
 $[-\pi,\pi]$ by the theorem, hence on $\R$ by periodicity
@@ -192,11 +212,17 @@ So $f(S)$ is totally bounded, by the same theorem.
 \label{uniform-continuity:def:lipschitz}
 $f\colon X\to Y$ is \emph{Lipschitz} with constant $L\ge0$, or
 \emph{$L$-Lipschitz}, if $e(f(x),f(y))\le L\,d(x,y)$ for all $x,y\in X$.
-If $X$ has at least two points, the smallest such $L$ is
+We write
 \[
-  \operatorname{Lip}(f)=\sup_{x\ne y}\frac{e(f(x),f(y))}{d(x,y)} .
+  \operatorname{Lip}(f)=\sup_{x\ne y}\frac{e(f(x),f(y))}{d(x,y)}\in[0,\infty],
 \]
+with $\operatorname{Lip}(f)=0$ if $X$ has at most one point.
 \end{definition}
+
+A number $L\ge0$ is a Lipschitz constant of $f$ exactly when it is an upper
+bound of the quotients $\frac{e(f(x),f(y))}{d(x,y)}$, $x\ne y$, so
+$\operatorname{Lip}(f)$ is the smallest Lipschitz constant when $f$ is
+Lipschitz, and $+\infty$ otherwise.
 
 An $L$-Lipschitz map with $L>0$ is uniformly continuous, with
 $\delta=\frac\eps L$, and it sends bounded sets to bounded sets:
@@ -216,9 +242,16 @@ $\diam f(S)\le L\diam S$.
           \norm T=\sup_{x\ne0}\frac{\norm{Tx}}{\norm x}
                  =\sup_{\norm x\le1}\norm{Tx},
         \]
-        the \emph{operator norm}, and $\operatorname{Lip}(T)=\norm T$.
-        For a matrix $A$ with the Euclidean norms, $\norm A$ is the largest
-        singular value of $A$.
+        the \emph{operator norm}, and $\operatorname{Lip}(T)=\norm T$ (if
+        $V\ne\{0\}$). Indeed, since $Tx-Ty=T(x-y)$, the quotients
+        $\frac{\norm{Tx-Ty}}{\norm{x-y}}$ are exactly the
+        $\frac{\norm{Tz}}{\norm z}$, $z\ne0$, so
+        $\operatorname{Lip}(T)=\norm T$. For the second formula,
+        $\frac{\norm{Tz}}{\norm z}=\norm{T(z/\norm z)}$ with
+        $\norm{z/\norm z}=1$, and conversely $\norm{Tx}\le
+        \frac{\norm{Tx}}{\norm x}$ for $0<\norm x\le1$ (and $T0=0$). For a
+        matrix $A$ with the Euclidean norms, $\norm A$ is the largest
+        singular value of $A$, a fact of linear algebra that we do not use.
   \item $x\mapsto\sqrt x$ on $[0,1]$ is uniformly continuous but not
         Lipschitz: $\frac{\sqrt x-0}{x-0}=\frac1{\sqrt x}$ is unbounded.
 \end{enumerate}
@@ -361,7 +394,9 @@ Two points at distance less than $\delta$ lie in the same $A_i$.
         union: $(n,\frac1n)$ and $(n,0)$ are $\frac1n$ apart.
   \item Infinitely many pieces: $x^2$ is uniformly continuous on each
         interval $[2n,2n+1]$, and these are at distance $1$ from each other,
-        but it is not uniformly continuous on their union.
+        but it is not uniformly continuous on their union: $x_n=2n+\frac1n$
+        and $y_n=2n$ lie in $[2n,2n+1]$, are $\frac1n$ apart, and
+        $x_n^2-y_n^2=4+\frac1{n^2}\ge4$.
   \item Lipschitz maps do not glue even on two pieces at positive distance:
         on $\N$, the map equal to $n$ on odd $n$ and to $2n$ on even $n$ is
         $1$-Lipschitz on the odd numbers and $2$-Lipschitz on the even ones,

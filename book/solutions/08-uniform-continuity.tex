@@ -7,11 +7,12 @@
 $y_n=2\pi n+\frac1n$. Then $x_n\sin x_n=0$ and
 $y_n\sin y_n=(2\pi n+\frac1n)\sin\frac1n\to2\pi$, since $n\sin\frac1n\to1$.
 Apply Proposition~\ref*{book-uniform-continuity:prop:sequential} with
-$\eps=1$.
+$\eps=1$. Hence it is not Lipschitz either.
 
 \emph{$\sin(x^2)$ on $\R$: not uniformly continuous.} Let
 $x_n=\sqrt{2\pi n}$ and $y_n=\sqrt{2\pi n+\frac\pi2}$. Then
 $y_n-x_n=\frac{\pi/2}{y_n+x_n}\to0$, while $\sin(y_n^2)-\sin(x_n^2)=1$.
+Hence it is not Lipschitz either.
 
 \emph{$\frac{\sin x}x$ on $(0,\infty)$: Lipschitz.} Its derivative is
 $g'(x)=\frac{x\cos x-\sin x}{x^2}$. For $x\ge1$,
@@ -83,8 +84,8 @@ For $x\ne y$,
 \]
 because $\abs{x+y}\le\abs x+\abs y<\sqrt{x^2+1}+\sqrt{y^2+1}$. A fixed point
 would satisfy $\sqrt{x^2+1}=x$, hence $x^2+1=x^2$, which is impossible. The
-ratio $\frac{\abs{x+y}}{\sqrt{x^2+1}+\sqrt{y^2+1}}$ tends to $1$ for large
-$x=y$, so $f$ is not a contraction; $\R$ is complete, so this example shows
+ratio $\frac{\abs{x+y}}{\sqrt{x^2+1}+\sqrt{y^2+1}}$ tends to $1$ for $y=x+1$
+and $x\to\infty$, so $f$ is not a contraction; $\R$ is complete, so this example shows
 that Banach's theorem needs $k<1$.
 
 % ---------------------------------------------------------------------
