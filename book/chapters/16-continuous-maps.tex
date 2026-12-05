@@ -200,30 +200,79 @@ onto the open ball.
 \end{theorem}
 
 \begin{proof}
-Let $\mu(x)=\inf\{t>0:x\in tK\}$, the \emph{gauge} of $K$. Choose $0<r<R$ with
-$\cball0r\subset K\subset\cball0R$ (Euclidean norm). Then
-$\frac{\norm x}R\le\mu(x)\le\frac{\norm x}r$.
+\emph{Step 1: the gauge.} Let $\mu(x)=\inf\{t>0:x\in tK\}$, the \emph{gauge} of
+$K$ (\cref{continuous-maps:fig:gauge}). Since $0$ is interior and $K$ is bounded,
+choose $0<r<R$ with $\cball0r\subset K\subset\cball0R$ (Euclidean norm). If
+$x\ne0$, then $x\in tK$ for $t=\frac{\norm x}r$, because $\frac{rx}{\norm x}\in\cball0r\subset K$;
+and $x\notin tK$ for $t<\frac{\norm x}R$, because $tK\subset\cball0{tR}$. So
+$\frac{\norm x}R\le\mu(x)\le\frac{\norm x}r$, and $\mu(0)=0$.
 
-\emph{Properties of $\mu$.} $\mu(\lambda x)=\lambda\mu(x)$ for $\lambda\ge0$.
-If $x\in sK$ and $y\in tK$, then by convexity
-$x+y=(s+t)\bigl(\frac s{s+t}\frac xs+\frac t{s+t}\frac yt\bigr)\in(s+t)K$, so
-$\mu(x+y)\le\mu(x)+\mu(y)$. Hence
-$\abs{\mu(x)-\mu(y)}\le\max\{\mu(x-y),\mu(y-x)\}\le\frac{\norm{x-y}}r$:
-$\mu$ is continuous. Since $K$ is closed, $K=\{\mu\le1\}$: if $\mu(x)\le1$,
-then $x\in tK$ for $t$ slightly above $1$, so $\frac xt\in K$, and
-$\frac xt\to x$. Moreover $\{\mu<1\}$ is the interior of $K$ and $\{\mu=1\}$
-its boundary (\cref{continuous-maps:exr:gauge}).
+\emph{Step 2: homogeneity and subadditivity.} For $\lambda>0$, $x\in tK$ if and
+only if $\lambda x\in\lambda tK$, so $\mu(\lambda x)=\lambda\mu(x)$; this also holds for
+$\lambda=0$. If $x\in sK$ and $y\in tK$ with $s,t>0$, then $\frac xs,\frac yt\in K$ and,
+by convexity,
+\[
+  x+y=(s+t)\Bigl(\frac s{s+t}\,\frac xs+\frac t{s+t}\,\frac yt\Bigr)\in(s+t)K .
+\]
+Taking infima over $s$ and $t$ gives $\mu(x+y)\le\mu(x)+\mu(y)$.
 
-\emph{The map.} Let $h(x)=\frac{\mu(x)}{\norm x}x$ for $x\ne0$ and $h(0)=0$.
-It is continuous on $\R^n\setminus\{0\}$, and at $0$ because
-$\norm{h(x)}=\mu(x)\le\frac{\norm x}r$. Its inverse is
-$g(y)=\frac{\norm y}{\mu(y)}y$, $g(0)=0$, continuous in the same way since
-$\norm{g(y)}=\frac{\norm y^2}{\mu(y)}\le R\norm y$. Indeed $h$ and $g$
-preserve rays from $0$, and on each ray $h$ multiplies by
-$\frac{\mu(x)}{\norm x}$, a constant along the ray; checking $g(h(x))=x$ is
-direct. Finally $\norm{h(x)}=\mu(x)$, so $h$ maps $\{\mu\le1\}=K$ onto the
-closed unit ball, and similarly for the interior and the boundary.
+\emph{Step 3: continuity.} By Step~2, $\mu(x)\le\mu(y)+\mu(x-y)$ and
+$\mu(y)\le\mu(x)+\mu(y-x)$, so by Step~1
+$\abs{\mu(x)-\mu(y)}\le\max\{\mu(x-y),\mu(y-x)\}\le\frac{\norm{x-y}}r$: $\mu$ is
+$\frac1r$-Lipschitz.
+
+\emph{Step 4: $K=\{\mu\le1\}$.} If $x\in K$ then $\mu(x)\le1$. Conversely, if
+$\mu(x)\le1$, then for every $t>1$ there is $s<t$ with $x\in sK$, and
+$\frac xt=\frac st\cdot\frac xs+(1-\frac st)\cdot0\in K$ by convexity (as $0\in K$). As
+$t\to1^+$, $\frac xt\to x$, and $K$ is closed, so $x\in K$. Moreover
+$\{\mu<1\}$ is the interior of $K$ and $\{\mu=1\}$ its boundary
+(\cref{continuous-maps:exr:gauge}).
+
+\emph{Step 5: the homeomorphism.} Let $h(x)=\frac{\mu(x)}{\norm x}x$ for $x\ne0$
+and $h(0)=0$, and $g(y)=\frac{\norm y}{\mu(y)}y$ for $y\ne0$ and $g(0)=0$ (note
+$\mu(y)>0$ for $y\ne0$ by Step~1). Both are continuous on $\R^n\setminus\{0\}$, as
+products and quotients of continuous functions, and at $0$ because
+$\norm{h(x)}=\mu(x)\le\frac{\norm x}r$ and $\norm{g(y)}=\frac{\norm y^2}{\mu(y)}\le R\norm y$.
+For $x\ne0$, $h(x)=cx$ with $c=\frac{\mu(x)}{\norm x}>0$, and by Step~2
+$\mu(h(x))=c\mu(x)$ and $\norm{h(x)}=c\norm x$; so
+\[
+  g(h(x))=\frac{c\norm x}{c\mu(x)}\,cx=\frac{\norm x}{\mu(x)}\cdot\frac{\mu(x)}{\norm x}\,x=x .
+\]
+In the same way $h(g(y))=y$. So $h$ is a homeomorphism of $\R^n$. Finally
+$\norm{h(x)}=\mu(x)$, so $h$ maps $\{\mu\le1\}=K$ onto the closed unit ball,
+$\{\mu<1\}$ onto the open ball and $\{\mu=1\}$ onto the sphere.
 \end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.5,>=Stealth]
+  \fill[bookdef!15] (-1.2,-0.8) -- (1.3,-0.9) -- (0.9,1.1) -- (-0.7,1.0) -- cycle;
+  \draw[thick,bookdef] (-1.2,-0.8) -- (1.3,-0.9) -- (0.9,1.1) -- (-0.7,1.0) -- cycle;
+  \node[bookdef] at (-0.85,0.65) {$K$};
+  \fill (0,0) circle (1.1pt) node[below left,font=\small] {$0$};
+  % ray through x
+  \draw[dashed] (0,0) -- (25:2.0);
+  \fill (25:0.75) circle (1.3pt) node[below right,font=\small] {$x$};
+  % boundary point of K on the ray: intersect with edge (1.3,-0.9)-(0.9,1.1)
+  \coordinate (b) at (25:1.1304);
+  \fill[bookpitfall] (b) circle (1.4pt) node[above left,font=\small] {$\frac x{\mu(x)}$};
+  \begin{scope}[xshift=4.2cm]
+    \fill[bookaccent!12] (0,0) circle (1);
+    \draw[thick,bookaccent] (0,0) circle (1);
+    \fill (0,0) circle (1.1pt) node[below left,font=\small] {$0$};
+    \draw[dashed] (0,0) -- (25:2.0);
+    \fill (25:{0.75/1.1304}) circle (1.3pt) node[below right,font=\small] {$h(x)$};
+    \fill[bookpitfall] (25:1) circle (1.4pt);
+  \end{scope}
+  \draw[->,thick] (2.0,-0.6) to[bend right=20] node[below,font=\small] {$h$} (3.0,-0.6);
+\end{tikzpicture}
+\caption{The homeomorphism of \cref{continuous-maps:thm:convex}. Along each
+ray from $0$, the gauge $\mu$ measures how far a point is along the ray in units
+of the boundary point $\frac x{\mu(x)}$ of $K$ (red). The map $h$ keeps each ray and
+rescales it so that this boundary point lands on the unit circle: $x$ goes to
+the point of norm $\mu(x)$ on its ray.}
+\label{continuous-maps:fig:gauge}
+\end{figure}
 
 So a square, a triangle, a cube and a simplex are all homeomorphic to balls
 of the same dimension; their corners are invisible to topology.
@@ -252,6 +301,33 @@ Geometrically, $\sigma(x)$ is the point where the line through $N$ and $x$
 meets the hyperplane $x_{n+1}=0$. The sphere is the plane plus one point at
 infinity: this is the one-point compactification of \cref{ch:compactness}.
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.6,>=Stealth]
+  \draw[thick,bookaccent] (0,0) circle (1);
+  \draw[thick] (-1.8,0) -- (4.1,0) node[right,font=\small] {$\R$};
+  \fill (0,1) circle (1.4pt) node[above,font=\small] {$N$};
+  % x at angle -40 deg; sigma = cos/(1-sin)
+  \pgfmathsetmacro{\c}{cos(-40)} \pgfmathsetmacro{\s}{sin(-40)}
+  \pgfmathsetmacro{\y}{\c/(1-\s)}
+  \draw[bookpitfall] (0,1) -- (\y,0);
+  \fill[bookpitfall] (\c,\s) circle (1.4pt) node[below right,font=\small] {$x$};
+  \fill[bookpitfall] (\y,0) circle (1.4pt) node[below,font=\small] {$\sigma(x)$};
+  \pgfmathsetmacro{\cc}{cos(60)} \pgfmathsetmacro{\ss}{sin(60)}
+  \pgfmathsetmacro{\yy}{\cc/(1-\ss)}
+  \draw[bookdef] (0,1) -- (\yy,0);
+  \fill[bookdef] (\yy,0) circle (1.4pt);
+  \fill[bookdef] (\cc,\ss) circle (1.4pt) node[above right,font=\small] {$x'$};
+  \node[bookdef,font=\small,anchor=north] at (\yy,-0.05) {$\sigma(x')\approx3.73$};
+\end{tikzpicture}
+\caption{Stereographic projection for $n=1$
+(\cref{continuous-maps:prop:stereographic}): $\sigma(x)$ is where the line from
+the north pole $N$ through $x$ meets the horizontal axis. Points of the lower
+half go into $(-1,1)$; points near $N$ go far out: the point $x'$ at angle
+$60^\circ$ goes to $\frac{\cos60^\circ}{1-\sin60^\circ}\approx3.73$. The pole itself has no image.}
+\label{continuous-maps:fig:stereographic}
+\end{figure}
+
 % =====================================================================
 \section{Embeddings, open maps and closed maps}
 \label{continuous-maps:sec:embeddings}
@@ -277,6 +353,26 @@ homeomorphism of $X$ onto the subspace $f(X)$.
         (\cref{continuous-maps:exr:eight}).
 \end{enumerate}
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=6.5cm,height=6.5cm,xmin=-1.2,xmax=1.2,ymin=-1.2,ymax=1.2,
+  axis lines=middle,axis equal image,xtick={-1,1},ytick={-1,1},tick label style={font=\scriptsize}]
+  \addplot[thick,bookaccent] coordinates {(0.0400,-0.0200) (0.0712,-0.0356) (0.1023,-0.0512) (0.1333,-0.0668) (0.1641,-0.0823) (0.1948,-0.0979) (0.2253,-0.1134) (0.2556,-0.1289) (0.2857,-0.1444) (0.3155,-0.1598) (0.3449,-0.1752) (0.3741,-0.1905) (0.4028,-0.2058) (0.4312,-0.2211) (0.4591,-0.2363) (0.4866,-0.2514) (0.5137,-0.2665) (0.5402,-0.2815) (0.5662,-0.2964) (0.5916,-0.3113) (0.6165,-0.3261) (0.6408,-0.3408) (0.6644,-0.3554) (0.6874,-0.3700) (0.7098,-0.3844) (0.7314,-0.3988) (0.7523,-0.4131) (0.7725,-0.4272) (0.7920,-0.4413) (0.8107,-0.4552) (0.8285,-0.4691) (0.8456,-0.4828) (0.8619,-0.4964) (0.8773,-0.5099) (0.8918,-0.5233) (0.9055,-0.5365) (0.9183,-0.5496) (0.9302,-0.5626) (0.9412,-0.5754) (0.9513,-0.5881) (0.9605,-0.6007) (0.9687,-0.6131) (0.9760,-0.6253) (0.9823,-0.6374) (0.9877,-0.6494) (0.9921,-0.6612) (0.9955,-0.6728) (0.9980,-0.6842) (0.9995,-0.6955) (1.0000,-0.7067) (0.9996,-0.7176) (0.9981,-0.7284) (0.9957,-0.7390) (0.9924,-0.7494) (0.9880,-0.7597) (0.9827,-0.7697) (0.9765,-0.7796) (0.9693,-0.7893) (0.9611,-0.7988) (0.9520,-0.8081) (0.9420,-0.8172) (0.9311,-0.8261) (0.9193,-0.8348) (0.9065,-0.8433) (0.8929,-0.8515) (0.8784,-0.8596) (0.8631,-0.8675) (0.8469,-0.8751) (0.8299,-0.8826) (0.8121,-0.8898) (0.7935,-0.8968) (0.7741,-0.9036) (0.7539,-0.9102) (0.7331,-0.9166) (0.7115,-0.9227) (0.6892,-0.9286) (0.6663,-0.9343) (0.6427,-0.9397) (0.6184,-0.9449) (0.5936,-0.9499) (0.5682,-0.9547) (0.5422,-0.9592) (0.5158,-0.9635) (0.4888,-0.9676) (0.4613,-0.9714) (0.4334,-0.9750) (0.4050,-0.9783) (0.3763,-0.9815) (0.3472,-0.9843) (0.3178,-0.9870) (0.2880,-0.9893) (0.2580,-0.9915) (0.2277,-0.9934) (0.1972,-0.9951) (0.1665,-0.9965) (0.1357,-0.9977) (0.1047,-0.9986) (0.0736,-0.9993) (0.0424,-0.9998) (0.0112,-1.0000) (-0.0200,-1.0000) (-0.0512,-0.9997) (-0.0823,-0.9992) (-0.1134,-0.9984) (-0.1444,-0.9974) (-0.1752,-0.9961) (-0.2058,-0.9946) (-0.2363,-0.9929) (-0.2665,-0.9909) (-0.2964,-0.9887) (-0.3261,-0.9862) (-0.3554,-0.9835) (-0.3844,-0.9806) (-0.4131,-0.9774) (-0.4413,-0.9740) (-0.4691,-0.9704) (-0.4964,-0.9665) (-0.5233,-0.9623) (-0.5496,-0.9580) (-0.5754,-0.9534) (-0.6007,-0.9486) (-0.6253,-0.9435) (-0.6494,-0.9382) (-0.6728,-0.9327) (-0.6955,-0.9270) (-0.7176,-0.9210) (-0.7390,-0.9148) (-0.7597,-0.9084) (-0.7796,-0.9017) (-0.7988,-0.8949) (-0.8172,-0.8878) (-0.8348,-0.8805) (-0.8515,-0.8730) (-0.8675,-0.8653) (-0.8826,-0.8574) (-0.8968,-0.8492) (-0.9102,-0.8409) (-0.9227,-0.8323) (-0.9343,-0.8236) (-0.9449,-0.8146) (-0.9547,-0.8055) (-0.9635,-0.7961) (-0.9714,-0.7866) (-0.9783,-0.7769) (-0.9843,-0.7669) (-0.9893,-0.7568) (-0.9934,-0.7465) (-0.9965,-0.7361) (-0.9986,-0.7254) (-0.9998,-0.7146) (-1.0000,-0.7036) (-0.9992,-0.6924) (-0.9974,-0.6810) (-0.9946,-0.6695) (-0.9909,-0.6579) (-0.9862,-0.6460) (-0.9806,-0.6340) (-0.9740,-0.6219) (-0.9665,-0.6096) (-0.9580,-0.5971) (-0.9486,-0.5845) (-0.9382,-0.5718) (-0.9270,-0.5589) (-0.9148,-0.5459) (-0.9017,-0.5328) (-0.8878,-0.5195) (-0.8730,-0.5061) (-0.8574,-0.4926) (-0.8409,-0.4789) (-0.8236,-0.4652) (-0.8055,-0.4513) (-0.7866,-0.4373) (-0.7669,-0.4232) (-0.7465,-0.4091) (-0.7254,-0.3948) (-0.7036,-0.3804) (-0.6810,-0.3659) (-0.6579,-0.3513) (-0.6340,-0.3367) (-0.6096,-0.3219) (-0.5845,-0.3071) (-0.5589,-0.2922) (-0.5328,-0.2773) (-0.5061,-0.2622) (-0.4789,-0.2471) (-0.4513,-0.2320) (-0.4232,-0.2168) (-0.3948,-0.2015) (-0.3659,-0.1862) (-0.3367,-0.1708) (-0.3071,-0.1554) (-0.2773,-0.1400) (-0.2471,-0.1245) (-0.2168,-0.1090) (-0.1862,-0.0935) (-0.1554,-0.0780) (-0.1245,-0.0624) (-0.0935,-0.0468) (-0.0624,-0.0312) (-0.0312,-0.0156) (0.0000,0.0000) (0.0312,0.0156) (0.0624,0.0312) (0.0935,0.0468) (0.1245,0.0624) (0.1554,0.0780) (0.1862,0.0935) (0.2168,0.1090) (0.2471,0.1245) (0.2773,0.1400) (0.3071,0.1554) (0.3367,0.1708) (0.3659,0.1862) (0.3948,0.2015) (0.4232,0.2168) (0.4513,0.2320) (0.4789,0.2471) (0.5061,0.2622) (0.5328,0.2773) (0.5589,0.2922) (0.5845,0.3071) (0.6096,0.3219) (0.6340,0.3367) (0.6579,0.3513) (0.6810,0.3659) (0.7036,0.3804) (0.7254,0.3948) (0.7465,0.4091) (0.7669,0.4232) (0.7866,0.4373) (0.8055,0.4513) (0.8236,0.4652) (0.8409,0.4789) (0.8574,0.4926) (0.8730,0.5061) (0.8878,0.5195) (0.9017,0.5328) (0.9148,0.5459) (0.9270,0.5589) (0.9382,0.5718) (0.9486,0.5845) (0.9580,0.5971) (0.9665,0.6096) (0.9740,0.6219) (0.9806,0.6340) (0.9862,0.6460) (0.9909,0.6579) (0.9946,0.6695) (0.9974,0.6810) (0.9992,0.6924) (1.0000,0.7036) (0.9998,0.7146) (0.9986,0.7254) (0.9965,0.7361) (0.9934,0.7465) (0.9893,0.7568) (0.9843,0.7669) (0.9783,0.7769) (0.9714,0.7866) (0.9635,0.7961) (0.9547,0.8055) (0.9449,0.8146) (0.9343,0.8236) (0.9227,0.8323) (0.9102,0.8409) (0.8968,0.8492) (0.8826,0.8574) (0.8675,0.8653) (0.8515,0.8730) (0.8348,0.8805) (0.8172,0.8878) (0.7988,0.8949) (0.7796,0.9017) (0.7597,0.9084) (0.7390,0.9148) (0.7176,0.9210) (0.6955,0.9270) (0.6728,0.9327) (0.6494,0.9382) (0.6253,0.9435) (0.6007,0.9486) (0.5754,0.9534) (0.5496,0.9580) (0.5233,0.9623) (0.4964,0.9665) (0.4691,0.9704) (0.4413,0.9740) (0.4131,0.9774) (0.3844,0.9806) (0.3554,0.9835) (0.3261,0.9862) (0.2964,0.9887) (0.2665,0.9909) (0.2363,0.9929) (0.2058,0.9946) (0.1752,0.9961) (0.1444,0.9974) (0.1134,0.9984) (0.0823,0.9992) (0.0512,0.9997) (0.0200,1.0000) (-0.0112,1.0000) (-0.0424,0.9998) (-0.0736,0.9993) (-0.1047,0.9986) (-0.1357,0.9977) (-0.1665,0.9965) (-0.1972,0.9951) (-0.2277,0.9934) (-0.2580,0.9915) (-0.2880,0.9893) (-0.3178,0.9870) (-0.3472,0.9843) (-0.3763,0.9815) (-0.4050,0.9783) (-0.4334,0.9750) (-0.4613,0.9714) (-0.4888,0.9676) (-0.5158,0.9635) (-0.5422,0.9592) (-0.5682,0.9547) (-0.5936,0.9499) (-0.6184,0.9449) (-0.6427,0.9397) (-0.6663,0.9343) (-0.6892,0.9286) (-0.7115,0.9227) (-0.7331,0.9166) (-0.7539,0.9102) (-0.7741,0.9036) (-0.7935,0.8968) (-0.8121,0.8898) (-0.8299,0.8826) (-0.8469,0.8751) (-0.8631,0.8675) (-0.8784,0.8596) (-0.8929,0.8515) (-0.9065,0.8433) (-0.9193,0.8348) (-0.9311,0.8261) (-0.9420,0.8172) (-0.9520,0.8081) (-0.9611,0.7988) (-0.9693,0.7893) (-0.9765,0.7796) (-0.9827,0.7697) (-0.9880,0.7597) (-0.9924,0.7494) (-0.9957,0.7390) (-0.9981,0.7284) (-0.9996,0.7176) (-1.0000,0.7067) (-0.9995,0.6955) (-0.9980,0.6842) (-0.9955,0.6728) (-0.9921,0.6612) (-0.9877,0.6494) (-0.9823,0.6374) (-0.9760,0.6253) (-0.9687,0.6131) (-0.9605,0.6007) (-0.9513,0.5881) (-0.9412,0.5754) (-0.9302,0.5626) (-0.9183,0.5496) (-0.9055,0.5365) (-0.8918,0.5233) (-0.8773,0.5099) (-0.8619,0.4964) (-0.8456,0.4828) (-0.8285,0.4691) (-0.8107,0.4552) (-0.7920,0.4413) (-0.7725,0.4272) (-0.7523,0.4131) (-0.7314,0.3988) (-0.7098,0.3844) (-0.6874,0.3700) (-0.6644,0.3554) (-0.6408,0.3408) (-0.6165,0.3261) (-0.5916,0.3113) (-0.5662,0.2964) (-0.5402,0.2815) (-0.5137,0.2665) (-0.4866,0.2514) (-0.4591,0.2363) (-0.4312,0.2211) (-0.4028,0.2058) (-0.3741,0.1905) (-0.3449,0.1752) (-0.3155,0.1598) (-0.2857,0.1444) (-0.2556,0.1289) (-0.2253,0.1134) (-0.1948,0.0979) (-0.1641,0.0823) (-0.1333,0.0668) (-0.1023,0.0512) (-0.0712,0.0356) (-0.0400,0.0200)};
+  \addplot[only marks,mark=*,mark size=1.6pt,bookpitfall] coordinates {(-0.2955,0.1494) (0.2955,-0.1494)};
+  \node[bookpitfall,font=\scriptsize,anchor=south] at (axis cs:-0.3,0.2) {$t\approx\pi$};
+  \node[bookpitfall,font=\scriptsize,anchor=north] at (axis cs:0.3,-0.2) {$t\approx-\pi$};
+  \node[font=\scriptsize,anchor=north west] at (axis cs:0.02,-0.02) {$t=0$};
+\end{axis}
+\end{tikzpicture}
+\caption{The figure eight $\gamma(t)=(\sin2t,\sin t)$, $t\in(-\pi,\pi)$
+(\cref{continuous-maps:ex:embeddings}~(c)). The curve passes through the
+origin only at $t=0$; but as $t\to\pm\pi$ the points (red, for $t=\pm(\pi-0.15)$)
+also approach the origin. So $\gamma(t)\to\gamma(0)$ without $t\to0$: the inverse
+of $\gamma$ is not continuous, and $\gamma$ is not an embedding.}
+\label{continuous-maps:fig:eight}
+\end{figure}
 
 A continuous injection that is open (or closed) as a map into $Y$ is an
 embedding; the converse fails ($\R\to\R^2$, $x\mapsto(x,0)$, is an embedding
