@@ -60,6 +60,37 @@ The following are equivalent:
 \end{enumerate}
 \end{theorem}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[thick,gray] plot[smooth cycle,tension=0.8] coordinates
+    {(0,0) (2.4,-0.4) (3.2,1.2) (2.2,2.6) (0.3,2.2) (-0.4,1)};
+  \node at (-0.2,2.4) {$X$};
+  \fill[bookdef!20] (1.5,1.1) circle (0.55);
+  \draw[bookdef,dashed] (1.5,1.1) circle (0.55);
+  \fill (1.5,1.1) circle (1.4pt) node[below] {$z$};
+  \draw[->,bookdef] (1.5,1.1) -- ++(120:0.55) node[pos=0.55,left,font=\small] {$\delta$};
+  \begin{scope}[xshift=6.3cm]
+    \draw[thick,gray] plot[smooth cycle,tension=0.8] coordinates
+      {(0,0) (2.6,0.1) (3,1.6) (1.8,2.7) (-0.2,2.1)};
+    \node at (3.1,2.5) {$Y$};
+    \fill[bookaccent!12] (1.4,1.3) circle (0.95);
+    \draw[bookaccent,dashed] (1.4,1.3) circle (0.95);
+    \fill[bookdef!30] plot[smooth cycle,tension=0.9] coordinates
+      {(1.0,1.0) (1.75,0.85) (2.0,1.45) (1.5,1.9) (0.95,1.6)};
+    \fill (1.4,1.3) circle (1.4pt) node[below] {$f(z)$};
+    \draw[->,bookaccent] (1.4,1.3) -- ++(200:0.95) node[pos=0.6,below,font=\small] {$\eps$};
+    \draw[bookdef,thin] (1.8,1.0) -- (2.75,0.35) node[right,font=\small] {$f(\ball z\delta)$};
+  \end{scope}
+  \draw[->,thick] (3.4,1.3) to[bend left=20] node[above] {$f$} (6.0,1.3);
+\end{tikzpicture}
+\caption{Continuity at $z$ (\cref{continuity:thm:local}~(ii)): for each
+radius $\eps$ around $f(z)$ (large dashed circle) there is a radius $\delta$
+around $z$ (small dashed circle) whose ball is sent inside $\ball{f(z)}\eps$.
+The image $f(\ball z\delta)$ (darker region) need not be a ball.}
+\label{continuity:fig:eps-delta}
+\end{figure}
+
 \begin{proof}
 (i)$\Leftrightarrow$(ii) is a rewording. (ii)$\Rightarrow$(iii): $V$
 contains a ball $\ball{f(z)}\eps$; take $U=\ball z\delta$.
@@ -101,6 +132,46 @@ on the point $z$; when one $\delta$ works for all points, the map is
         map $x\mapsto f(x,y)$ and $y\mapsto f(x,y)$ is continuous.
 \end{enumerate}
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.4]
+  \draw[thick,black!30] (0,0) -- (1.900,0.000);
+  \draw[thick,black!30] (0,0) -- (-1.900,-0.000);
+  \node[font=\scriptsize,anchor=west] at (2.000,00) {$0$};
+  \draw[thick,bookpitfall!62] (0,0) -- (1.843,0.461);
+  \draw[thick,bookpitfall!62] (0,0) -- (-1.843,-0.461);
+  \node[font=\scriptsize,anchor=west] at (1.940,0.485) {$0.24$};
+  \draw[thick,bookpitfall!86] (0,0) -- (1.699,0.850);
+  \draw[thick,bookpitfall!86] (0,0) -- (-1.699,-0.850);
+  \node[font=\scriptsize,anchor=west] at (1.789,0.894) {$0.4$};
+  \draw[thick,bookpitfall!100] (0,0) -- (1.344,1.344);
+  \draw[thick,bookpitfall!100] (0,0) -- (-1.344,-1.344);
+  \node[font=\scriptsize,anchor=west] at (1.414,1.414) {$0.5$};
+  \draw[thick,bookpitfall!86] (0,0) -- (0.850,1.699);
+  \draw[thick,bookpitfall!86] (0,0) -- (-0.850,-1.699);
+  \node[font=\scriptsize,anchor=west] at (0.894,1.789) {$0.4$};
+  \draw[thick,bookaccent!86] (0,0) -- (1.699,-0.850);
+  \draw[thick,bookaccent!86] (0,0) -- (-1.699,0.850);
+  \node[font=\scriptsize,anchor=west] at (1.789,-0.894) {$-0.4$};
+  \draw[thick,bookaccent!100] (0,0) -- (1.344,-1.344);
+  \draw[thick,bookaccent!100] (0,0) -- (-1.344,1.344);
+  \node[font=\scriptsize,anchor=west] at (1.414,-1.414) {$-0.5$};
+  \draw[thick,bookaccent!86] (0,0) -- (0.850,-1.699);
+  \draw[thick,bookaccent!86] (0,0) -- (-0.850,1.699);
+  \node[font=\scriptsize,anchor=west] at (0.894,-1.789) {$-0.4$};
+  \draw[->,gray] (-2.1,0) -- (2.6,0) node[right,black,font=\small] {$x$};
+  \draw[->,gray] (0,-2.1) -- (0,2.2) node[above,black,font=\small] {$y$};
+  \fill[white] (0,0) circle (2pt); \draw (0,0) circle (2pt);
+\end{tikzpicture}
+\caption{The function $f(x,y)=\frac{xy}{x^2+y^2}$ of
+\cref{continuity:ex:local}~(d) is constant on each line $y=mx$ through the
+origin (origin removed), with value $\frac m{1+m^2}$, written at the right end of
+the line: $0$ on the axes, $\frac12$ on the diagonal $y=x$, $-\frac12$ on
+$y=-x$. Every disc about $0$ meets all these lines, so no value at $0$ makes
+$f$ continuous there.}
+\label{continuity:fig:xy}
+\end{figure}
 
 \begin{definition}[Limit of a function]
 \label{continuity:def:limit}
@@ -386,6 +457,36 @@ distances, boundedness or Cauchy sequences.
 \end{enumerate}
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=6.4cm,height=6cm,xmin=-1.15,xmax=1.15,ymin=-6,ymax=6,
+  axis lines=middle,xtick={-1,1},ytick={-4,4},tick label style={font=\small},
+  clip=true]
+  \addplot[thick,bookaccent,domain=-0.86:0.86,samples=150] {x/(1-abs(x))};
+  \draw[dashed,gray] (axis cs:-1,-6) -- (axis cs:-1,6);
+  \draw[dashed,gray] (axis cs:1,-6) -- (axis cs:1,6);
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=1.25,>=Stealth]
+  \draw[thick] (0,-1.75) -- (3.1,-1.75);
+  \fill[bookpitfall] (0,-1.75) circle (1.8pt) node[below,font=\small] {$0$};
+  \draw[bookaccent,fill=white] (3.1,-1.75) circle (1.8pt) node[below,font=\small,black] {$2\pi$};
+  \foreach \t in {2.75,2.9,3.0} {\fill[bookaccent] (\t,-1.75) circle (1.3pt);}
+  \draw[thick] (1.55,0) circle (1);
+  \fill[bookpitfall] (2.55,0) circle (1.8pt) node[right,font=\small] {$(1,0)$};
+  \foreach \t in {2.75,2.9,3.0} {\fill[bookaccent] ({1.55+cos(deg(\t*2*pi/3.1))},{sin(deg(\t*2*pi/3.1))}) circle (1.3pt);}
+  \draw[->,gray] (2.9,-1.6) to[bend right=30] (2.5,-0.45);
+\end{tikzpicture}
+\caption{Two maps of \cref{continuity:ex:homeo}. Left: $x\mapsto\frac x{1-\abs x}$
+stretches the bounded interval $(-1,1)$ onto all of $\R$, homeomorphically.
+Right: $t\mapsto(\cos t,\sin t)$ wraps $[0,2\pi)$ once around the circle,
+bijectively, but the points $t$ close to $2\pi$ (blue) land next to $(1,0)$,
+the image of $0$ (red), although they are far from $0$: the inverse map is not
+continuous at $(1,0)$.}
+\label{continuity:fig:homeo}
+\end{figure}
+
 \begin{definition}[Topological property]
 \label{continuity:def:topological-property}
 A property of metric spaces is \emph{topological} if, whenever $X$ has it and
@@ -479,6 +580,27 @@ if $\dist(x,A)=0$, that is, $x\in A$; $u(x)=1$ if and only if $\dist(x,B)=0$.
 In the language of \cref{ch:separation}, metric spaces are \emph{normal}.
 The distance $\dist(A,B)$ may be $0$, as for the closed sets $\N$ and
 $\{n+\frac1n:n\ge2\}$ of $\R$; the function $u$ separates them anyway.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=4.6cm,xmin=-4,xmax=4,ymin=-0.15,ymax=1.2,
+  axis lines=middle,xtick={-3,-2,-1,0,1,2,3},ytick={0.5,1},
+  tick label style={font=\small},clip=false]
+  \draw[line width=3pt,bookdef] (axis cs:-2,0) -- (axis cs:-1,0);
+  \draw[line width=3pt,bookpitfall] (axis cs:1,0) -- (axis cs:3,0);
+  \node[bookdef,above,font=\small] at (axis cs:-1.5,0.05) {$A$};
+  \node[bookpitfall,above,font=\small] at (axis cs:2.35,0.03) {$B$};
+  \addplot[thick,bookaccent] coordinates {(-4.000,0.2857) (-3.975,0.2842) (-3.950,0.2826) (-3.925,0.2810) (-3.900,0.2794) (-3.875,0.2778) (-3.850,0.2761) (-3.825,0.2744) (-3.800,0.2727) (-3.775,0.2710) (-3.750,0.2692) (-3.725,0.2674) (-3.700,0.2656) (-3.675,0.2638) (-3.650,0.2619) (-3.625,0.2600) (-3.600,0.2581) (-3.575,0.2561) (-3.550,0.2541) (-3.525,0.2521) (-3.500,0.2500) (-3.475,0.2479) (-3.450,0.2458) (-3.425,0.2436) (-3.400,0.2414) (-3.375,0.2391) (-3.350,0.2368) (-3.325,0.2345) (-3.300,0.2321) (-3.275,0.2297) (-3.250,0.2273) (-3.225,0.2248) (-3.200,0.2222) (-3.175,0.2196) (-3.150,0.2170) (-3.125,0.2143) (-3.100,0.2115) (-3.075,0.2087) (-3.050,0.2059) (-3.025,0.2030) (-3.000,0.2000) (-2.975,0.1970) (-2.950,0.1939) (-2.925,0.1907) (-2.900,0.1875) (-2.875,0.1842) (-2.850,0.1809) (-2.825,0.1774) (-2.800,0.1739) (-2.775,0.1703) (-2.750,0.1667) (-2.725,0.1629) (-2.700,0.1591) (-2.675,0.1552) (-2.650,0.1512) (-2.625,0.1471) (-2.600,0.1429) (-2.575,0.1386) (-2.550,0.1341) (-2.525,0.1296) (-2.500,0.1250) (-2.475,0.1203) (-2.450,0.1154) (-2.425,0.1104) (-2.400,0.1053) (-2.375,0.1000) (-2.350,0.0946) (-2.325,0.0890) (-2.300,0.0833) (-2.275,0.0775) (-2.250,0.0714) (-2.225,0.0652) (-2.200,0.0588) (-2.175,0.0522) (-2.150,0.0455) (-2.125,0.0385) (-2.100,0.0313) (-2.075,0.0238) (-2.050,0.0161) (-2.025,0.0082) (-2.000,0.0000) (-1.975,0.0000) (-1.950,0.0000) (-1.925,0.0000) (-1.900,0.0000) (-1.875,0.0000) (-1.850,0.0000) (-1.825,0.0000) (-1.800,0.0000) (-1.775,0.0000) (-1.750,0.0000) (-1.725,0.0000) (-1.700,0.0000) (-1.675,0.0000) (-1.650,0.0000) (-1.625,0.0000) (-1.600,0.0000) (-1.575,0.0000) (-1.550,0.0000) (-1.525,0.0000) (-1.500,0.0000) (-1.475,0.0000) (-1.450,0.0000) (-1.425,0.0000) (-1.400,0.0000) (-1.375,0.0000) (-1.350,0.0000) (-1.325,0.0000) (-1.300,0.0000) (-1.275,0.0000) (-1.250,0.0000) (-1.225,0.0000) (-1.200,0.0000) (-1.175,0.0000) (-1.150,0.0000) (-1.125,0.0000) (-1.100,0.0000) (-1.075,0.0000) (-1.050,0.0000) (-1.025,0.0000) (-1.000,0.0000) (-0.975,0.0125) (-0.950,0.0250) (-0.925,0.0375) (-0.900,0.0500) (-0.875,0.0625) (-0.850,0.0750) (-0.825,0.0875) (-0.800,0.1000) (-0.775,0.1125) (-0.750,0.1250) (-0.725,0.1375) (-0.700,0.1500) (-0.675,0.1625) (-0.650,0.1750) (-0.625,0.1875) (-0.600,0.2000) (-0.575,0.2125) (-0.550,0.2250) (-0.525,0.2375) (-0.500,0.2500) (-0.475,0.2625) (-0.450,0.2750) (-0.425,0.2875) (-0.400,0.3000) (-0.375,0.3125) (-0.350,0.3250) (-0.325,0.3375) (-0.300,0.3500) (-0.275,0.3625) (-0.250,0.3750) (-0.225,0.3875) (-0.200,0.4000) (-0.175,0.4125) (-0.150,0.4250) (-0.125,0.4375) (-0.100,0.4500) (-0.075,0.4625) (-0.050,0.4750) (-0.025,0.4875) (0.000,0.5000) (0.025,0.5125) (0.050,0.5250) (0.075,0.5375) (0.100,0.5500) (0.125,0.5625) (0.150,0.5750) (0.175,0.5875) (0.200,0.6000) (0.225,0.6125) (0.250,0.6250) (0.275,0.6375) (0.300,0.6500) (0.325,0.6625) (0.350,0.6750) (0.375,0.6875) (0.400,0.7000) (0.425,0.7125) (0.450,0.7250) (0.475,0.7375) (0.500,0.7500) (0.525,0.7625) (0.550,0.7750) (0.575,0.7875) (0.600,0.8000) (0.625,0.8125) (0.650,0.8250) (0.675,0.8375) (0.700,0.8500) (0.725,0.8625) (0.750,0.8750) (0.775,0.8875) (0.800,0.9000) (0.825,0.9125) (0.850,0.9250) (0.875,0.9375) (0.900,0.9500) (0.925,0.9625) (0.950,0.9750) (0.975,0.9875) (1.000,1.0000) (1.025,1.0000) (1.050,1.0000) (1.075,1.0000) (1.100,1.0000) (1.125,1.0000) (1.150,1.0000) (1.175,1.0000) (1.200,1.0000) (1.225,1.0000) (1.250,1.0000) (1.275,1.0000) (1.300,1.0000) (1.325,1.0000) (1.350,1.0000) (1.375,1.0000) (1.400,1.0000) (1.425,1.0000) (1.450,1.0000) (1.475,1.0000) (1.500,1.0000) (1.525,1.0000) (1.550,1.0000) (1.575,1.0000) (1.600,1.0000) (1.625,1.0000) (1.650,1.0000) (1.675,1.0000) (1.700,1.0000) (1.725,1.0000) (1.750,1.0000) (1.775,1.0000) (1.800,1.0000) (1.825,1.0000) (1.850,1.0000) (1.875,1.0000) (1.900,1.0000) (1.925,1.0000) (1.950,1.0000) (1.975,1.0000) (2.000,1.0000) (2.025,1.0000) (2.050,1.0000) (2.075,1.0000) (2.100,1.0000) (2.125,1.0000) (2.150,1.0000) (2.175,1.0000) (2.200,1.0000) (2.225,1.0000) (2.250,1.0000) (2.275,1.0000) (2.300,1.0000) (2.325,1.0000) (2.350,1.0000) (2.375,1.0000) (2.400,1.0000) (2.425,1.0000) (2.450,1.0000) (2.475,1.0000) (2.500,1.0000) (2.525,1.0000) (2.550,1.0000) (2.575,1.0000) (2.600,1.0000) (2.625,1.0000) (2.650,1.0000) (2.675,1.0000) (2.700,1.0000) (2.725,1.0000) (2.750,1.0000) (2.775,1.0000) (2.800,1.0000) (2.825,1.0000) (2.850,1.0000) (2.875,1.0000) (2.900,1.0000) (2.925,1.0000) (2.950,1.0000) (2.975,1.0000) (3.000,1.0000) (3.025,0.9938) (3.050,0.9878) (3.075,0.9819) (3.100,0.9762) (3.125,0.9706) (3.150,0.9651) (3.175,0.9598) (3.200,0.9545) (3.225,0.9494) (3.250,0.9444) (3.275,0.9396) (3.300,0.9348) (3.325,0.9301) (3.350,0.9255) (3.375,0.9211) (3.400,0.9167) (3.425,0.9124) (3.450,0.9082) (3.475,0.9040) (3.500,0.9000) (3.525,0.8960) (3.550,0.8922) (3.575,0.8883) (3.600,0.8846) (3.625,0.8810) (3.650,0.8774) (3.675,0.8738) (3.700,0.8704) (3.725,0.8670) (3.750,0.8636) (3.775,0.8604) (3.800,0.8571) (3.825,0.8540) (3.850,0.8509) (3.875,0.8478) (3.900,0.8448) (3.925,0.8419) (3.950,0.8390) (3.975,0.8361) (4.000,0.8333)};
+  \draw[dashed,gray] (axis cs:-4,0.5) -- (axis cs:4,0.5);
+\end{axis}
+\end{tikzpicture}
+\caption{The function $u=\frac{\dist(\cdot,A)}{\dist(\cdot,A)+\dist(\cdot,B)}$ of
+\cref{continuity:prop:urysohn} on $\R$, for $A=[-2,-1]$ and $B=[1,3]$. It is $0$
+exactly on $A$ and $1$ exactly on $B$; the open sets $\{u<\frac12\}$ and
+$\{u>\frac12\}$ (below and above the dashed line) separate $A$ from $B$.}
+\label{continuity:fig:urysohn}
+\end{figure}
 
 % =====================================================================
 \begin{sources}
