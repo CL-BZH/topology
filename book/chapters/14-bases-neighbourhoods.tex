@@ -59,12 +59,41 @@ satisfies (B1) and (B2).
 \end{theorem}
 
 \begin{proof}
-$\varnothing$ is the empty union, $X$ is a union by (B1), and unions of
-unions are unions. If $U=\bigcup_iB_i$ and $V=\bigcup_jB'_j$, then $U\cap
-V=\bigcup_{i,j}(B_i\cap B'_j)$, and each $B_i\cap B'_j$ is a union of members
-of $\mathcal B$ by (B2). For the converse, $X$ is open, and $B_1\cap B_2$ is
-open, hence a union of members of the base.
+\emph{Step 1: (T1) and (T2).} $\varnothing$ is the union of the empty
+subfamily, $X$ is the union of all of $\mathcal B$ by (B1), and a union of
+unions of members of $\mathcal B$ is again a union of members of $\mathcal B$.
+
+\emph{Step 2: (T3).} Let $U=\bigcup_iB_i$ and $V=\bigcup_jB'_j$ with all
+$B_i,B'_j\in\mathcal B$. Then $U\cap V=\bigcup_{i,j}(B_i\cap B'_j)$. For each $i,j$
+and each $x\in B_i\cap B'_j$, (B2) gives $B_x\in\mathcal B$ with
+$x\in B_x\subset B_i\cap B'_j$; so $B_i\cap B'_j=\bigcup_xB_x$ is a union of members of
+$\mathcal B$, and so is $U\cap V$. By induction, finite intersections are
+covered too. So $\topo_{\mathcal B}$ is a topology, and $\mathcal B$ is a base
+of it by definition.
+
+\emph{Step 3: the converse.} If $\mathcal B$ is a base of a topology, then
+$X$, being open, is a union of members of $\mathcal B$, which is (B1); and
+$B_1\cap B_2$, being open, is a union of members of $\mathcal B$, one of
+which contains $x$: that is (B2) (\cref{bases-neighbourhoods:fig:base}).
 \end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.3]
+  \draw[thick,bookaccent,fill=bookaccent,fill opacity=0.08] (0,0) circle (1.1);
+  \draw[thick,bookdef,fill=bookdef,fill opacity=0.08] (1.3,0.2) circle (1.0);
+  \draw[thick,bookpitfall,fill=bookpitfall,fill opacity=0.18] (0.62,0.12) circle (0.28);
+  \fill (0.62,0.12) circle (1.2pt) node[below=1pt,font=\small] {$x$};
+  \node[bookaccent,font=\small] at (-0.6,0.75) {$B_1$};
+  \node[bookdef,font=\small] at (2.0,0.85) {$B_2$};
+  \draw[bookpitfall] (0.75,0.35) -- (0.95,1.35) node[above,font=\small] {$B_3$};
+\end{tikzpicture}
+\caption{Condition (B2) of \cref{bases-neighbourhoods:thm:base}: every point
+$x$ of the intersection of two basic sets lies in a third basic set inside the
+intersection. For open discs in the plane this holds, so the intersection is
+a union of discs.}
+\label{bases-neighbourhoods:fig:base}
+\end{figure}
 
 \begin{example}[Bases]
 \label{bases-neighbourhoods:ex:bases}
@@ -178,21 +207,35 @@ $\nbhd(x)$ for each of its points $x$.
 \end{theorem}
 
 \begin{proof}
-(N1)--(N3) are immediate. (N4): take $M$ open with $x\in M\subset N$; $N$ is
-a neighbourhood of every point of $M$.
+\emph{Step 1: the axioms hold.} Let $\nbhd(x)$ be the neighbourhoods of $x$ in a
+topological space. (N1): $X$ is open and contains $x$, so $X\in\nbhd(x)$; and a
+neighbourhood contains an open set containing $x$, so it contains $x$. (N2): if
+$x\in U\subset N\subset N'$ with $U$ open, then $N'$ contains $U$. (N3): if
+$x\in U\subset N$ and $x\in V\subset M$ with $U,V$ open, then $U\cap V$ is open,
+contains $x$ and lies in $N\cap M$. (N4): given $N$, take $M$ open with
+$x\in M\subset N$; $M$ is a neighbourhood of $x$, and $N$, containing the open
+set $M$, is a neighbourhood of every point of $M$.
 
-Conversely, let $\topo$ be the family of sets $U$ with $U\in\nbhd(x)$ for all
-$x\in U$. It contains $\varnothing$ and $X$ (N1), is closed under unions (N2)
-and finite intersections (N3): a topology. We show that the
-$\topo$-neighbourhoods of $x$ are exactly the members of $\nbhd(x)$. If $N$ is
-a $\topo$-neighbourhood, $x\in U\subset N$ with $U\in\topo$, so $U\in\nbhd(x)$
-and $N\in\nbhd(x)$ by (N2). Conversely, let $N\in\nbhd(x)$ and
-$U=\{y:N\in\nbhd(y)\}$. Then $x\in U\subset N$ (N1). For $y\in U$, (N4) gives
-$M\in\nbhd(y)$ with $N\in\nbhd(z)$ for all $z\in M$, so $M\subset U$ and
-$U\in\nbhd(y)$ by (N2). Thus $U\in\topo$, and $N$ is a
-$\topo$-neighbourhood. Uniqueness: a topology is determined by its
-neighbourhood systems, since its open sets are the sets that are
-neighbourhoods of each of their points.
+\emph{Step 2: a topology from the axioms.} Conversely, suppose each $x$ is
+assigned $\nbhd(x)$ satisfying (N1)--(N4), and let $\topo$ be the family of sets
+$U$ with $U\in\nbhd(x)$ for every $x\in U$. Then $\varnothing\in\topo$ (there is
+nothing to check) and $X\in\topo$ by (N1). If every $U_i$ is in $\topo$ and
+$x\in\bigcup_iU_i$, say $x\in U_{i_0}$, then $U_{i_0}\in\nbhd(x)$ and
+$\bigcup_iU_i\in\nbhd(x)$ by (N2). If $U,V\in\topo$ and $x\in U\cap V$, then
+$U\cap V\in\nbhd(x)$ by (N3). So $\topo$ is a topology.
+
+\emph{Step 3: its neighbourhoods are the $\nbhd(x)$.} If $N$ is a
+$\topo$-neighbourhood of $x$, there is $U\in\topo$ with $x\in U\subset N$; then
+$U\in\nbhd(x)$, and $N\in\nbhd(x)$ by (N2). Conversely, let $N\in\nbhd(x)$ and
+$U=\{y\in X:N\in\nbhd(y)\}$. Then $x\in U$, and $U\subset N$ because every member
+of $\nbhd(y)$ contains $y$ (N1). For $y\in U$, (N4) gives $M\in\nbhd(y)$ with
+$N\in\nbhd(z)$ for all $z\in M$, that is, $M\subset U$; by (N2),
+$U\in\nbhd(y)$. So $U\in\topo$, and $N$, which contains $U\ni x$, is a
+$\topo$-neighbourhood of $x$.
+
+\emph{Step 4: uniqueness.} In any topology, the open sets are exactly the sets
+that are neighbourhoods of each of their points. So two topologies with the
+same neighbourhood systems have the same open sets.
 \end{proof}
 
 % =====================================================================
@@ -306,24 +349,61 @@ so $\Q$ meets every non-empty open set.
 there is $B_x\in\mathcal B$ with $x\in B_x\subset[x,x+1)$. Then $x=\min B_x$,
 so $x\ne y$ implies $B_x\ne B_y$: $\mathcal B$ is uncountable.
 
-\emph{Lindelöf.} Let $\mathcal U$ be an open cover. Replacing it by the family
-of basic sets contained in some member of $\mathcal U$ (a countable subcover
-of this family yields one of $\mathcal U$, by choosing for each basic set a
-member containing it), we may assume its members are basic,
-$U=[a_U,b_U)$. Let $V$ be the union of the open intervals
-$(a_U,b_U)$, an open set of $\R$ in the usual topology. Since $\R$ (usual) is
-second countable, $V$ is covered by countably many of the $(a_U,b_U)$. It
-remains to cover $\R\setminus V$. A point $x\notin V$ lies in some
-$[a_U,b_U)$ but in no $(a_{U'},b_{U'})$, so $x=a_U$; then $(x,b_U)\subset V$,
-and distinct points $x<y$ of $\R\setminus V$ give disjoint intervals
-$(x,b_{U_x})$ (if $y<b_{U_x}$, then $y\in(x,b_{U_x})\subset V$). Each such
-interval contains a rational, so $\R\setminus V$ is countable, and one
-member of $\mathcal U$ for each of its points completes a countable
-subcover.
+\emph{Lindelöf, step 1: basic covers suffice.} Let $\mathcal U$ be an open
+cover, and let $\mathcal C$ be the family of basic sets $[a,b)$ contained in some
+member of $\mathcal U$. It covers $\R$, since every point of a member $U$ lies in
+a basic set inside $U$. If countably many members of $\mathcal C$ cover $\R$,
+choosing for each of them a member of $\mathcal U$ containing it gives a
+countable subcover of $\mathcal U$. So we may assume that the members of the
+cover are basic, $C=[a_C,b_C)$.
+
+\emph{Step 2: the open intervals.} Let $V$ be the union of the open intervals
+$(a_C,b_C)$, an open set of $\R$ in the usual topology. Since $V$ is open in $\R$,
+the open sets of the subspace $V$ are the open sets of $\R$ contained in $V$, and
+each is a union of open intervals with rational end points contained in $V$
+(\cref{bases-neighbourhoods:ex:bases}~(b)). These countably many intervals
+form a base of $V$, so $V$ is Lindelöf (\cref{bases-neighbourhoods:prop:second}),
+and countably many of the $(a_C,b_C)$ cover $V$; so do the corresponding
+$[a_C,b_C)$.
+
+\emph{Step 3: the left end points.} It remains to cover $\R\setminus V$. A point
+$x\notin V$ lies in some $[a_C,b_C)$ but in no $(a_{C'},b_{C'})$, so $x=a_C$ for a
+member $C_x$ of the cover, and $(x,b_{C_x})\subset V$. If $x<y$ are two points of
+$\R\setminus V$, then $y\ge b_{C_x}$: otherwise $y\in(x,b_{C_x})\subset V$. So the open
+intervals $(x,b_{C_x})$, $x\in\R\setminus V$, are pairwise disjoint (\cref{bases-neighbourhoods:fig:sorgenfrey}). Each contains a
+rational, and distinct intervals contain distinct rationals, so
+$\R\setminus V$ is countable. The members $C_x$, one for each $x\in\R\setminus V$,
+together with Step~2 give a countable subcover.
 
 \emph{Not metrizable}: a separable metrizable space is second countable
 (\cref{bases-neighbourhoods:thm:metric}).
 \end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.6cm,y=0.6cm]
+  \draw[thick] (-0.3,0) -- (7.3,0) node[right,font=\small] {$\R$};
+  \draw[thick,bookaccent] (-0.3,1) -- (1.2,1); \draw[bookaccent,fill=white] (1.2,1) circle (2pt);
+  \foreach \a/\b/\h/\c in {0.8/2.3/2/bookdef,2.3/3.1/1/bookexample,
+      2.7/4.4/2/bookaccent,4.4/5.0/1/bookdef,4.7/6.3/2/bookexample,6.0/7.1/3/bookaccent} {
+    \draw[thick,\c] (\a,\h) -- (\b,\h);
+    \fill[\c] (\a,\h) circle (2pt);
+    \draw[\c,fill=white] (\b,\h) circle (2pt);}
+  \foreach \x in {2.3,4.4} {
+    \draw[dashed,bookpitfall] (\x,0) -- (\x,3.3);
+    \fill[bookpitfall] (\x,0) circle (2.2pt);}
+  \node[bookpitfall,below,font=\small] at (2.3,-0.1) {$x$};
+  \node[bookpitfall,below,font=\small] at (4.4,-0.1) {$y$};
+\end{tikzpicture}
+\caption{A cover of part of the Sorgenfrey line by basic sets $[a,b)$ (closed
+dot: the left end point belongs to the set; open dot: the right one does not),
+as in the proof of \cref{bases-neighbourhoods:thm:sorgenfrey}. The open
+intervals $(a,b)$ cover everything except the points $x$ and $y$ (red), which
+are left end points of members but interior to none. The intervals
+$(x,b)$ starting at such points are disjoint, so there are only countably many
+such points.}
+\label{bases-neighbourhoods:fig:sorgenfrey}
+\end{figure}
 
 \begin{keyidea}
 The Sorgenfrey line shows that separability and second countability can
