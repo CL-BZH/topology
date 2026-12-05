@@ -98,6 +98,27 @@ $x_k\to x$, but $f(x_k)\notin V$ for all $k$ while $f(x)\in V$, so
 $f(x_k)\not\to f(x)$.
 \end{proof}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.4]
+  \foreach \r/\c in {1.6/8,1.15/16,0.8/24,0.5/32,0.28/40} {
+    \fill[bookaccent!\c] (0,0) circle (\r);
+    \draw[bookaccent] (0,0) circle (\r);}
+  \fill[bookpitfall] (0,0) circle (1.2pt) node[below=1pt,font=\small] {$x$};
+  \foreach \a/\r/\k in {150/1.38/1,40/0.97/2,250/0.65/3,330/0.39/4} {
+    \fill (\a:\r) circle (1.3pt) node[font=\small,anchor=south] {$x_\k$};}
+  \node[bookaccent,font=\small] at (-1.45,1.15) {$N_1$};
+  \node[bookaccent,font=\small] at (-0.55,0.95) {$N_2$};
+\end{tikzpicture}
+\caption{The construction in the proof of
+\cref{convergence-nets:thm:first-countable}: a decreasing countable
+neighbourhood base $N_1\supset N_2\supset\cdots$ at $x$ and a point $x_k$ in each
+$N_k$ (in $A$ for part (i)). Every neighbourhood of $x$ contains some $N_m$, hence
+all the later $x_k$: the sequence converges to $x$. Without a countable base,
+the same choice indexed by all neighbourhoods gives a net.}
+\label{convergence-nets:fig:first-countable}
+\end{figure}
+
 \begin{example}[Sequences fail]
 \label{convergence-nets:ex:fail}
 In $\R$ with the cocountable topology, $A=\R\setminus\{0\}$ is uncountable,
@@ -145,6 +166,42 @@ with $x_\alpha\in N$ for all $\alpha\ge\alpha_0$ (``eventually in $N$'').
 \end{enumerate}
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=6.4cm,height=5.5cm,xmin=0,xmax=1.02,ymin=0,ymax=1.05,
+  axis lines=left,xtick={0,0.25,0.5,0.75,1},ytick={1},tick label style={font=\scriptsize},
+  title={\small $P$: $4$ pieces, $S=0.3281$}]
+  \draw[bookexample,fill=bookexample,fill opacity=0.15] (axis cs:0.0000,0) rectangle (axis cs:0.2500,0.0156);
+  \draw[bookexample,fill=bookexample,fill opacity=0.15] (axis cs:0.2500,0) rectangle (axis cs:0.5000,0.1406);
+  \draw[bookexample,fill=bookexample,fill opacity=0.15] (axis cs:0.5000,0) rectangle (axis cs:0.7500,0.3906);
+  \draw[bookexample,fill=bookexample,fill opacity=0.15] (axis cs:0.7500,0) rectangle (axis cs:1.0000,0.7656);
+  \addplot[thick,bookaccent,domain=0:1,samples=60] {x^2};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=6.4cm,height=5.5cm,xmin=0,xmax=1.02,ymin=0,ymax=1.05,
+  axis lines=left,xtick={0,0.25,0.5,0.75,1},ytick={1},tick label style={font=\scriptsize},
+  title={\small $P'\ge P$: $8$ pieces, $S=0.3320$}]
+  \draw[bookdef,fill=bookdef,fill opacity=0.2] (axis cs:0.0000,0) rectangle (axis cs:0.1250,0.0039);
+  \draw[bookdef,fill=bookdef,fill opacity=0.2] (axis cs:0.1250,0) rectangle (axis cs:0.2500,0.0352);
+  \draw[bookdef,fill=bookdef,fill opacity=0.2] (axis cs:0.2500,0) rectangle (axis cs:0.3750,0.0977);
+  \draw[bookdef,fill=bookdef,fill opacity=0.2] (axis cs:0.3750,0) rectangle (axis cs:0.5000,0.1914);
+  \draw[bookdef,fill=bookdef,fill opacity=0.2] (axis cs:0.5000,0) rectangle (axis cs:0.6250,0.3164);
+  \draw[bookdef,fill=bookdef,fill opacity=0.2] (axis cs:0.6250,0) rectangle (axis cs:0.7500,0.4727);
+  \draw[bookdef,fill=bookdef,fill opacity=0.2] (axis cs:0.7500,0) rectangle (axis cs:0.8750,0.6602);
+  \draw[bookdef,fill=bookdef,fill opacity=0.2] (axis cs:0.8750,0) rectangle (axis cs:1.0000,0.8789);
+  \addplot[thick,bookaccent,domain=0:1,samples=60] {x^2};
+\end{axis}
+\end{tikzpicture}
+\caption{Two terms of the net of Riemann sums of \cref{convergence-nets:ex:nets}
+for $f(x)=x^2$ on $[0,1]$, with midpoint tags. The partition $P'$ contains the
+points of $P$, so $P\le P'$ in the directed set. Further along the net the sums
+approach $\int_0^1x^2\,dx=\frac13$. The index set is not totally ordered: two
+partitions need not be comparable, but they always have a common refinement.}
+\label{convergence-nets:fig:riemann}
+\end{figure}
+
 \begin{theorem}[Nets characterize the topology]
 \label{convergence-nets:thm:nets}
 Let $X$ be a topological space.
@@ -159,15 +216,19 @@ Let $X$ be a topological space.
 \end{theorem}
 
 \begin{proof}
-(i) If $x\in\cl A$, every $N\in\nbhd(x)$ meets $A$; choosing $x_N\in N\cap A$
-gives a net in $A$ converging to $x$
-(\cref{convergence-nets:ex:nets}~(b)). Conversely, if $x_\alpha\to x$ with
-$x_\alpha\in A$, every neighbourhood of $x$ contains some $x_\alpha$, hence
-meets $A$.
+(i) If $x\in\cl A$, every $N\in\nbhd(x)$ meets $A$
+(\cref{topological-spaces:prop:closure}); choosing $x_N\in N\cap A$ gives a net in
+$A$, indexed by $\nbhd(x)$ directed by reverse inclusion. It converges to $x$:
+given $N_0\in\nbhd(x)$, every $N\ge N_0$ satisfies $N\subset N_0$, so
+$x_N\in N_0$. Conversely, if $x_\alpha\to x$ with $x_\alpha\in A$, every
+neighbourhood of $x$ contains some $x_\alpha$, hence meets $A$, and
+$x\in\cl A$.
 
-(ii) If $U$ is not open, some $x\in U$ is in $\cl{X\setminus U}$, and by (i)
-a net in $X\setminus U$ converges to $x$; it is never in $U$. The converse is
-clear.
+(ii) If $U$ is open and $x_\alpha\to x\in U$, then $U$ is a neighbourhood of $x$,
+so the net is eventually in $U$. Conversely, if $U$ is not open, some $x\in U$
+is not an interior point, so every neighbourhood of $x$ meets $X\setminus U$, and
+$x\in\cl{X\setminus U}$. By (i) a net in $X\setminus U$ converges to $x$; it is never
+in $U$.
 
 (iii) If $f$ is continuous at $x$ and $N$ is a neighbourhood of $f(x)$,
 $f^{-1}(N)$ is a neighbourhood of $x$, so the net is eventually in it.
