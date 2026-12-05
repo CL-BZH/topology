@@ -32,7 +32,8 @@ You will learn:
   \item nearest points: why they may fail to exist or to be unique.
 \end{itemize}
 \prerequisites{\cref{ch:metric-spaces}; supremum and infimum of sets of
-real numbers.}
+real numbers; density of $\Q$ and of $\R\setminus\Q$ in $\R$ (every
+non-empty open interval contains a rational and an irrational number).}
 \end{chapterintro}
 
 % =====================================================================
@@ -60,7 +61,8 @@ bound is $+\infty$. We use three properties again and again.
 
 \begin{lemma}[Three properties of suprema and infima]
 \label{distance:lem:inf}
-Let $T,T'\subset\R$.
+Let $T,T'\subset[-\infty,+\infty]$ (sets of real numbers, to which
+$\pm\infty$ may belong).
 \begin{enumerate}[label=(\roman*)]
   \item (Monotonicity) If $T\subset T'$, then $\inf T'\le\inf T$ and
         $\sup T\le\sup T'$.
@@ -199,8 +201,12 @@ points of $A$ are at distance less than $r+\eps$, for every $\eps>0$.
   \item In the space $\Bnd([0,1])$ with the supremum metric
         (\cref{metric-spaces:def:sup-metric}), let $A$ be the set of
         constant functions. For $f(x)=x$ and a constant $c$,
-        $d_\infty(f,c)=\max\{\abs c,\abs{1-c}\}$, which is smallest, equal to
-        $\frac12$, for $c=\frac12$. So $\dist(f,A)=\frac12$, attained at the
+        $d_\infty(f,c)=\max\{\abs c,\abs{1-c}\}$: for $x\in[0,1]$,
+        $-c\le x-c\le1-c$, so $\abs{x-c}\le\max\{\abs c,\abs{1-c}\}$, with
+        equality at $x=0$ or $x=1$. This maximum is smallest for
+        $c=\frac12$: it is at least
+        $\frac12(\abs c+\abs{1-c})\ge\frac12\abs{c+(1-c)}=\frac12$, and equals
+        $\frac12$ for $c=\frac12$. So $\dist(f,A)=\frac12$, attained at the
         constant $\frac12$.
 \end{enumerate}
 \end{example}
@@ -304,13 +310,20 @@ $\dist(x,A)\le\dist(x,\bigcap\mathcal C)$ by
 \begin{example}[Two discs that touch]
 \label{distance:ex:kissing-discs}
 In $\R^2$, let $A$ be the closed disc of radius $1$ centred at $(1,0)$ and
-$B$ the one centred at $(-1,0)$. They meet only at the origin, so
-$\dist((0,1),A\cap B)=\norm{(0,1)}_2=1$. But the distance from $(0,1)$ to
-$A$ is its distance to the centre $(1,0)$, namely $\sqrt2$, minus the radius
-(\cref{distance:exr:disc}):
+$B$ the one centred at $(-1,0)$. They meet only at the origin: a common
+point $x$ has $(x_1-1)^2+x_2^2\le1$ and $(x_1+1)^2+x_2^2\le1$, and adding,
+$2x_1^2+2x_2^2+2\le2$, so $x=0$. Hence
+$\dist((0,1),A\cap B)=\norm{(0,1)}_2=1$. But every $x\in A$ satisfies
+$\norm{(0,1)-x}_2\ge\norm{(0,1)-(1,0)}_2-\norm{(1,0)-x}_2\ge\sqrt2-1$, and
+the point $(1-\frac1{\sqrt2},\frac1{\sqrt2})$ of $A$ is at distance exactly
+$\sqrt2(1-\frac1{\sqrt2})=\sqrt2-1$ from $(0,1)$. By the symmetry
+$(x_1,x_2)\mapsto(-x_1,x_2)$, an isometry that exchanges $A$ and $B$ and fixes
+$(0,1)$, the same holds for $B$:
 \[
   \dist((0,1),A)=\dist((0,1),B)=\sqrt2-1\approx0.414<1 .
 \]
+(\Cref{distance:exr:disc} computes the distance to any disc in the same
+way.)
 \end{example}
 
 \begin{figure}[ht]
@@ -371,7 +384,8 @@ for every $\eps$, hence $\dist(z,S)\le\abs{z-M}$. Moreover, every $x\in S$
 satisfies $x\le M\le z$, so $\abs{z-x}=z-x\ge z-M$; thus $z-M$ is a lower
 bound and $\dist(z,S)\ge z-M$. For $z=M$ this gives $\dist(M,S)=0$. The
 statement for infima follows by applying this one to
-$-S=\{-x:x\in S\}$, since $x\mapsto-x$ is an isometry of $\R$.
+$-S=\{-x:x\in S\}$ and the point $-z$: $\sup(-S)=-\inf S$, and
+$\dist(-z,-S)=\dist(z,S)$ since $x\mapsto-x$ is an isometry of $\R$.
 \end{proof}
 
 \begin{pitfall}[A supremum in a subspace]
@@ -442,14 +456,15 @@ indeed $3\cdot(-0.2)+4\cdot1.4=-0.6+5.6=5$.
   % right-angle mark at z*
   \draw ($(-0.2,1.4)+0.15*(0.8,-0.6)$) -- ++(0.12*0.6,0.12*0.8) -- ++(-0.15*0.8,0.15*0.6);
   % normal vector w=(3,4)/5 drawn from a point of H
-  \draw[->,thick,bookdef] (1.4,0.2) -- ++(0.6,0.8) node[right] {$w=(3,4)$};
+  \draw[->,thick,bookdef] (1.4,0.2) -- ++(0.6,0.8) node[right] {$\frac15w$};
   % another point of H, further away
   \fill (1,0.5) circle (1.2pt) node[below left,font=\small] {$x$};
   \draw[dashed] (1,3) -- (1,0.5);
 \end{tikzpicture}
 \caption{The distance from $z=(1,3)$ to the line $H=\{3x_1+4x_2=5\}$
 (\cref{distance:thm:hyperplane}). The nearest point $z^*=(-0.2,1.4)$ is
-reached by moving from $z$ along the normal vector $w=(3,4)$ (the segment
+reached by moving from $z$ along the normal vector $w=(3,4)$ (the arrow is
+$\frac15w$, of length $1$; the segment
 $zz^*$ is perpendicular to $H$), and $\norm{z-z^*}_2=2$. Any other point $x$
 of $H$, here $(1,0.5)$, is further away (dashed: $\norm{z-x}_2=2.5$).}
 \label{distance:fig:hyperplane}
@@ -504,11 +519,18 @@ point does by definition.
         every $S$ and $z$ (or $+\infty$), so every point of every set is
         isolated in it, and no set has accumulation points.
   \item In $\R$, every $n\in\N$ is isolated in $\N$:
-        $\dist(n,\N\setminus\{n\})=1$. No real number is an accumulation
-        point of $\N$.
+        $\dist(n,\N\setminus\{n\})=1$. No real number $z$ is an
+        accumulation point of $\N$: at most one integer $n_0$ is at
+        distance less than $\frac12$ from $z$ (two such integers would be
+        less than $1$ apart), so $\dist(z,\N\setminus\{z\})$ is at least
+        $\min\{\frac12,\abs{z-n_0}\}$ if there is such an $n_0\ne z$, and at
+        least $\frac12$ otherwise; in both cases it is positive.
   \item Let $S=\{\frac1n:n\in\N\}\cup\{0\}\subset\R$. For $n\ge1$, the
         point of $S\setminus\{\frac1n\}$ nearest to $\frac1n$ is
-        $\frac1{n+1}$, so
+        $\frac1{n+1}$: for $m>n$, $\frac1n-\frac1m\ge\frac1n-\frac1{n+1}$;
+        for $m<n$, $\frac1m-\frac1n\ge\frac1{n-1}-\frac1n=\frac1{n(n-1)}$, which
+        is larger than $\frac1{n(n+1)}$; and $0$ is at distance
+        $\frac1n>\frac1{n(n+1)}$. So
         $\dist(\frac1n,S\setminus\{\frac1n\})=\frac1n-\frac1{n+1}
         =\frac1{n(n+1)}>0$, and every $\frac1n$ is isolated. But
         $\dist(0,S\setminus\{0\})=\inf\{\frac1n:n\in\N\}=0$: the point $0$
@@ -646,9 +668,13 @@ as small as we like, $\dist(z,V\setminus\{z\})=0$.
 \label{distance:def:dist-sets}
 For $A,B\subset X$, the \emph{distance between $A$ and $B$} is
 \[
-  \dist(A,B)=\inf\{d(a,b):a\in A,\ b\in B\}\in[0,+\infty].
+  \dist(A,B)=\inf\{d(a,b):a\in A,\ b\in B\}.
 \]
 \end{definition}
+
+As for $\dist(x,A)$, this is $+\infty$ when $A$ or $B$ is empty, and a real
+number $\ge0$ otherwise, since then the set of distances is non-empty and
+bounded below by $0$.
 
 \begin{proposition}
 \label{distance:prop:dist-sets}
@@ -686,7 +712,11 @@ sets that ``touch''.
         $B=\{(x,0):x\in\R\}$ (the horizontal axis). They are disjoint, but
         $d_2((n,\frac1n),(n,0))=\frac1n$, so $\dist(A,B)=0$. Unlike the
         intervals in (a), neither set has a point at distance $0$ from the
-        other: $\dist(a,B)=\frac1x>0$ for $a=(x,\frac1x)\in A$. The distance
+        other: $\dist(a,B)=\frac1x>0$ for $a=(x,\frac1x)\in A$, since
+        $d_2(a,(t,0))\ge\frac1x$ for every $t$, with equality for $t=x$; and
+        $\dist(b,A)\ge\min\{1,\frac1{\abs t+1}\}>0$ for $b=(t,0)$, since a
+        point $(x,\frac1x)$ with $\abs{x-t}<1$ has $x<\abs t+1$, so its second
+        coordinate is larger than $\frac1{\abs t+1}$. The distance
         is approached only ``at infinity''.
 \end{enumerate}
 \end{example}
