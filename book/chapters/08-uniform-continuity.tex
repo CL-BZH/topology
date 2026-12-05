@@ -86,6 +86,32 @@ $d(x_n,y_n)<\frac1n$ and $e(f(x_n),f(y_n))\ge\eps$.
 \end{enumerate}
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=8cm,height=6.5cm,xmin=0,xmax=3.3,ymin=0,ymax=10,
+  axis lines=left,xtick={0.5,1,2.5,3},ytick={0.25,1,6.25,9},
+  yticklabels={$0.25$,$1$,$6.25$,$9$},tick label style={font=\small}]
+  \addplot[thick,bookaccent,domain=0:3.2,samples=80] {x^2};
+  \fill[bookdef!25] (axis cs:0.5,0) rectangle (axis cs:1,10);
+  \fill[bookpitfall!20] (axis cs:2.5,0) rectangle (axis cs:3,10);
+  \addplot[thick,bookaccent,domain=0:3.2,samples=80] {x^2};
+  \draw[very thick,bookdef] (axis cs:0,0.25) -- (axis cs:0,1);
+  \draw[very thick,bookpitfall] (axis cs:0,6.25) -- (axis cs:0,9);
+  \draw[dashed,bookdef] (axis cs:0.5,0.25) -- (axis cs:0,0.25);
+  \draw[dashed,bookdef] (axis cs:1,1) -- (axis cs:0,1);
+  \draw[dashed,bookpitfall] (axis cs:2.5,6.25) -- (axis cs:0,6.25);
+  \draw[dashed,bookpitfall] (axis cs:3,9) -- (axis cs:0,9);
+\end{axis}
+\end{tikzpicture}
+\caption{Why $x\mapsto x^2$ is not uniformly continuous on $\R$
+(\cref{uniform-continuity:ex:uniform}~(a)). The two intervals $[0.5,1]$ and
+$[2.5,3]$ have the same length $\frac12$, but their images $[0.25,1]$ and
+$[6.25,9]$ have lengths $0.75$ and $2.75$: the further right, the steeper the
+graph, so no single $\delta$ keeps all output changes below a given $\eps$.}
+\label{uniform-continuity:fig:square}
+\end{figure}
+
 The last example shows that uniform continuity, unlike continuity, is not
 a topological property: it depends on the metrics.
 
@@ -197,6 +223,32 @@ $\diam f(S)\le L\diam S$.
         Lipschitz: $\frac{\sqrt x-0}{x-0}=\frac1{\sqrt x}$ is unbounded.
 \end{enumerate}
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.5cm,height=6cm,xmin=0,xmax=1.05,ymin=0,ymax=1.1,
+  axis lines=left,xtick={0,0.25,1},xticklabels={$0$,$\frac14$,$1$},
+  ytick={0.25,0.5,1},tick label style={font=\small},clip=false]
+  \addplot[very thick,bookaccent,domain=0:1,samples=200] {sqrt(x)};
+  \addplot[dashed,bookdef,domain=0:1] {x};
+  \addplot[dashed,bookexample,domain=0:0.275] {4*x};
+  \node[bookaccent,anchor=west,font=\small] at (axis cs:1.0,1.0) {$\sqrt x$};
+  \node[bookdef,anchor=west,font=\small] at (axis cs:1.0,0.88) {slope $1$};
+  \node[bookexample,anchor=south,font=\small] at (axis cs:0.27,1.08) {slope $4$};
+  \fill[bookpitfall] (axis cs:0.0625,0.25) circle (1.8pt);
+  \fill[bookpitfall] (axis cs:0.25,0.5) circle (1.8pt);
+\end{axis}
+\end{tikzpicture}
+\caption{The square root on $[0,1]$ is not Lipschitz
+(\cref{uniform-continuity:ex:lipschitz}~(c)). An $L$-Lipschitz function with
+value $0$ at $0$ stays below the line of slope $L$ through the origin; but
+$\sqrt x$ crosses the line of slope $1$ at $x=1$ (dashed), the line of slope
+$2$ at $\frac14$, the line of slope $4$ at $\frac1{16}$ (dashed), and the line of
+slope $L$ at $\frac1{L^2}$: its graph is vertical at $0$. The red points
+are $(\frac1{16},\frac14)$ and $(\frac14,\frac12)$.}
+\label{uniform-continuity:fig:sqrt}
+\end{figure}
 
 \begin{theorem}[Mean value inequality]
 \label{uniform-continuity:thm:mvt}
@@ -342,11 +394,21 @@ Let $f$ be a contraction with constant $k<1$ and $f^n$ its $n$-th iterate.
 \end{theorem}
 
 \begin{proof}
-(i) By induction. (ii) By (i), $d(x_j,x_{j+1})\le k^jd(x_0,x_1)$, so
+(i) By induction on $n$. For $n=0$ both sides are $d(x,y)$. If the
+inequality holds for $n$, then, since $f$ is $k$-Lipschitz,
+$d(f^{n+1}(x),f^{n+1}(y))\le k\,d(f^n(x),f^n(y))\le k\cdot k^nd(x,y)$.
+
+(ii) By (i) applied to the points $x$ and $f(x)$,
+$d(x_j,x_{j+1})=d(f^j(x),f^j(f(x)))\le k^jd(x_0,x_1)$. By the polygon
+inequality and the sum of a geometric series,
 \[
-  d(x_n,x_{n+p})\le\sum_{j=n}^{n+p-1}k^jd(x_0,x_1)
-  \le\frac{k^n}{1-k}\,d(x_0,x_1)\to0 .
+  d(x_n,x_{n+p})\le\sum_{j=n}^{n+p-1}d(x_j,x_{j+1})
+  \le\sum_{j=n}^{n+p-1}k^jd(x_0,x_1)
+  \le k^n\sum_{i=0}^{\infty}k^i\,d(x_0,x_1)=\frac{k^n}{1-k}\,d(x_0,x_1).
 \]
+The right-hand side does not depend on $p$ and tends to $0$ as $n\to\infty$
+because $0\le k<1$; so $(x_n)$ is Cauchy.
+
 (iii) If $f(x)=x$ and $f(y)=y$, then $d(x,y)\le k\,d(x,y)$, so $d(x,y)=0$.
 \end{proof}
 
@@ -354,6 +416,30 @@ Whether the Cauchy sequence $f^n(x)$ converges, and hence whether $f$ has a
 fixed point, depends on the space: $x\mapsto\frac x2$ is a contraction of
 $(0,1]$ with no fixed point there. In a complete space it always has one;
 this is Banach's theorem (\cref{ch:fixed-points-baire}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.5cm,height=7.5cm,xmin=0,xmax=1.05,ymin=0,ymax=1.05,
+  axis lines=left,axis equal image,xtick={0,0.2,0.7391,1},
+  xticklabels={$0$,$x_0$,$x^*$,$1$},ytick={0,1},tick label style={font=\small},
+  clip=false]
+  \addplot[thick,bookaccent,domain=0:1,samples=80] {cos(deg(x))};
+  \addplot[gray,domain=0:1] {x};
+  \addplot[bookpitfall,thin] coordinates {(0.2000,0.0000) (0.2000,0.9801) (0.9801,0.9801) (0.9801,0.5570) (0.5570,0.5570) (0.5570,0.8489) (0.8489,0.8489) (0.8489,0.6608) (0.6608,0.6608) (0.6608,0.7895) (0.7895,0.7895) (0.7895,0.7042) (0.7042,0.7042) (0.7042,0.7621) (0.7621,0.7621) (0.7621,0.7234) (0.7234,0.7234)};
+  \fill[bookdef] (axis cs:0.7391,0.7391) circle (2pt);
+  \node[bookaccent,font=\small,anchor=north east] at (axis cs:0.55,0.82) {$y=\cos x$};
+  \node[gray,font=\small,anchor=west] at (axis cs:1.0,1.0) {$y=x$};
+\end{axis}
+\end{tikzpicture}
+\caption{The iterates of the contraction $f=\cos$ of $[0,1]$, whose constant is
+$k=\sin1\approx0.84$ by the mean value theorem
+(\cref{uniform-continuity:thm:mvt}), starting from $x_0=0.2$. Each step goes
+up to the graph ($x_{n+1}=\cos x_n$) and across to the diagonal (the new
+abscissa). The staircase spirals in to the unique fixed point
+$x^*\approx0.7391$, where the graph meets the diagonal.}
+\label{uniform-continuity:fig:cobweb}
+\end{figure}
 
 \begin{pitfall}[Shrinking distances is not enough]
 The condition $d(f(x),f(y))<d(x,y)$ for $x\ne y$ does not make $f$ a
