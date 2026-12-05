@@ -55,8 +55,11 @@ In a metric space this is the convergence of \cref{ch:convergence}
         converges to every point: a neighbourhood of $x$ misses only finitely
         many points, hence only finitely many terms.
   \item In a discrete space, and in $\R$ with the cocountable topology, only
-        eventually constant sequences converge
-        (\cref{topological-spaces:exr:cocountable}).
+        eventually constant sequences converge. In a discrete space, $\{x\}$
+        is a neighbourhood of $x$. In the cocountable topology, if $x_n\to
+        x$, the set $S=\{x_n:x_n\ne x\}$ is countable, so $\R\setminus S$ is
+        an open set containing $x$; it contains a tail, so $x_n=x$ for large
+        $n$.
 \end{enumerate}
 \end{example}
 
@@ -69,10 +72,30 @@ In a Hausdorff space a sequence has at most one limit.
 If $x\ne y$, take disjoint open $U\ni x$, $V\ni y$; a tail cannot lie in both.
 \end{proof}
 
+Continuity of maps between topological spaces is defined by open sets, as
+\cref{continuity:thm:global} suggests for metric spaces.
+
+\begin{definition}[Continuity]
+\label{convergence-nets:def:continuous}
+A map $f\colon X\to Y$ between topological spaces is \emph{continuous} if
+$f^{-1}(V)$ is open in $X$ for every open $V\subset Y$, and
+\emph{continuous at} $x$ if for every neighbourhood $N$ of $f(x)$,
+$f^{-1}(N)$ is a neighbourhood of $x$.
+\end{definition}
+
+A map is continuous if and only if it is continuous at every point. If $f$ is
+continuous and $N$ is a neighbourhood of $f(x)$, $N$ contains an open $V\ni
+f(x)$, and $f^{-1}(V)$ is an open set containing $x$ inside $f^{-1}(N)$.
+Conversely, if $f$ is continuous at every point and $V$ is open, $V$ is a
+neighbourhood of $f(x)$ for each $x\in f^{-1}(V)$, so $f^{-1}(V)$ is a
+neighbourhood of each of its points, hence open. \Cref{ch:continuous-maps}
+studies continuous maps in detail.
+
 In any space, if $a_n\in A$ and $a_n\to x$, then $x\in\cl A$ (every
 neighbourhood of $x$ contains terms of the sequence); and if $f$ is
-continuous and $x_n\to x$, then $f(x_n)\to f(x)$ (preimages of
-neighbourhoods are neighbourhoods). The converses are what can fail.
+continuous at $x$ and $x_n\to x$, then $f(x_n)\to f(x)$ (preimages of
+neighbourhoods of $f(x)$ are neighbourhoods of $x$). The converses are what
+can fail.
 
 \begin{theorem}[Sequences suffice in first countable spaces]
 \label{convergence-nets:thm:first-countable}
@@ -161,8 +184,16 @@ with $x_\alpha\in N$ for all $\alpha\ge\alpha_0$ (``eventually in $N$'').
         convergence.
   \item \emph{Riemann sums.} Tagged partitions $P$ of $[a,b]$, with $P\le P'$
         when the points of $P'$ include those of $P$ (the tags play no
-        role). A function $f$ is Riemann integrable with integral $I$
-        exactly when the net of Riemann sums $S(f,P)$ converges to $I$.
+        role). With the Darboux definition of the integral (by upper and
+        lower sums $U(f,P)$, $L(f,P)$), a bounded function $f$ is Riemann
+        integrable with integral $I$ exactly when the net of Riemann sums
+        $S(f,P)$ converges to $I$. If $f$ is integrable and $\eps>0$, choose
+        $P_0$ with $U(f,P_0)-L(f,P_0)<\eps$; for $P\ge P_0$, both $S(f,P)$ and
+        $I$ lie between $L(f,P_0)\le L(f,P)$ and $U(f,P)\le U(f,P_0)$, so
+        $\abs{S(f,P)-I}<\eps$. Conversely, if $\abs{S(f,P)-I}<\eps$ for all
+        $P\ge P_0$ and all tags, taking the supremum and the infimum over the
+        tags of $P_0$ gives $U(f,P_0)\le I+\eps$ and $L(f,P_0)\ge I-\eps$, so
+        $f$ is integrable, with integral $I$.
 \end{enumerate}
 \end{example}
 
@@ -256,8 +287,11 @@ every $\alpha_0$ there is $\alpha\ge\alpha_0$ with $x_\alpha\in N$
 (``frequently in $N$'').
 \end{definition}
 
-A subsequence is a subnet. Subnets of a net converging to $x$ converge to
-$x$.
+A subsequence $(x_{n_k})$ is a subnet: $h(k)=n_k$ satisfies $n_k\ge k$, so
+$h(k)\ge m$ for all $k\ge m$. Subnets of a net converging to $x$ converge to
+$x$: given a neighbourhood $N$ of $x$, take $\alpha_0$ with $x_\alpha\in N$
+for $\alpha\ge\alpha_0$, then $\beta_0$ with $h(\beta)\ge\alpha_0$ for
+$\beta\ge\beta_0$; so $x_{h(\beta)}\in N$ for $\beta\ge\beta_0$.
 
 \begin{theorem}[Cluster points are limits of subnets]
 \label{convergence-nets:thm:cluster}
@@ -307,13 +341,66 @@ that is, $\nbhd(x)\subset\mathcal F$. An \emph{ultrafilter} is a filter not
 contained in any larger filter.
 \end{definition}
 
-The neighbourhoods of $x$ form a filter, converging to $x$. A net
-$(x_\alpha)$ defines its \emph{tail filter}, the sets containing some tail
-$\{x_\alpha:\alpha\ge\alpha_0\}$; the net converges to $x$ iff its tail
-filter does. Conversely, a filter $\mathcal F$ defines a net indexed by
-$\{(x,F):x\in F\in\mathcal F\}$, directed by reverse inclusion of $F$, with
-value $x$; it converges to $x$ iff $\mathcal F$ does. So the two languages
-are equivalent. Filters avoid choosing points, which makes some proofs
+\begin{proposition}[Nets and filters]
+\label{convergence-nets:prop:nets-filters}
+Let $X$ be a topological space and $x\in X$.
+\begin{enumerate}[label=(\roman*)]
+  \item The neighbourhoods of $x$ form a filter, converging to $x$.
+  \item For a net $(x_\alpha)_{\alpha\in D}$, the sets containing some tail
+        $T_{\alpha_0}=\{x_\alpha:\alpha\ge\alpha_0\}$ form a filter, the
+        \emph{tail filter}; the net converges to $x$ iff its tail filter
+        does.
+  \item For a filter $\mathcal F$, the set $D=\{(y,F):y\in F\in\mathcal F\}$,
+        with $(y,F)\le(y',F')$ iff $F'\subset F$, is directed, and the net
+        $(y,F)\mapsto y$ converges to $x$ iff $\mathcal F$ does.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $X$ is a neighbourhood of $x$; $\varnothing$ is not; two neighbourhoods
+contain open sets $U,V\ni x$, so their intersection contains the open set
+$U\cap V\ni x$; and a superset of a neighbourhood is one. The filter contains
+$\nbhd(x)$, so it converges to $x$.
+(ii) Tails are non-empty, so $\varnothing$ is not in the family; $X$ is. Two
+tails $T_{\alpha_1}$, $T_{\alpha_2}$ contain $T_\gamma$ for an upper bound
+$\gamma$ of $\alpha_1,\alpha_2$, so the family is closed under intersections,
+and it is closed under supersets by definition. The net converges to $x$ iff
+every neighbourhood of $x$ contains a tail, that is, iff $\nbhd(x)$ is
+contained in the tail filter.
+(iii) $D$ is non-empty, since $\mathcal F$ is non-empty and its members are
+non-empty, and the relation is reflexive and transitive. Given $(y,F)$ and
+$(y',F')$ in $D$, the set $F\cap F'\in\mathcal F$ is non-empty; for $z$ in
+it, $(z,F\cap F')$ is an upper bound. If $\mathcal F$ converges to $x$ and $N$
+is a neighbourhood of $x$, then $N\in\mathcal F$; for $y_0\in N$ and every
+$(y,F)\ge(y_0,N)$, $y\in F\subset N$. Conversely, suppose the net converges to
+$x$, let $N$ be a neighbourhood of $x$, and $(y_0,F_0)$ such that $y\in N$
+for all $(y,F)\ge(y_0,F_0)$. Every $y\in F_0$ gives $(y,F_0)\ge(y_0,F_0)$, so
+$F_0\subset N$, and $N\in\mathcal F$.
+\end{proof}
+
+So the two languages are equivalent.
+
+\begin{lemma}[Ultrafilters]
+\label{convergence-nets:lem:ultrafilter}
+A filter $\mathcal F$ on $X$ is an ultrafilter if and only if, for every
+$A\subset X$, $A\in\mathcal F$ or $X\setminus A\in\mathcal F$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal F$ be an ultrafilter and $A\notin\mathcal F$. If every
+$F\in\mathcal F$ met $A$, the sets containing some $F\cap A$, $F\in\mathcal F$,
+would form a filter (it does not contain $\varnothing$, and $(F_1\cap
+A)\cap(F_2\cap A)=(F_1\cap F_2)\cap A$) containing $\mathcal F$ and $A$,
+contradicting maximality. So some $F\in\mathcal F$ is disjoint from $A$, that
+is, $F\subset X\setminus A$, and $X\setminus A\in\mathcal F$. Conversely,
+suppose $\mathcal F$ contains $A$ or $X\setminus A$ for every $A$, and
+$\mathcal G\supset\mathcal F$ is a filter. If $A\in\mathcal G\setminus\mathcal
+F$, then $X\setminus A\in\mathcal F\subset\mathcal G$, and
+$\varnothing=A\cap(X\setminus A)\in\mathcal G$, which is impossible. So
+$\mathcal G=\mathcal F$.
+\end{proof}
+
+Filters avoid choosing points, which makes some proofs
 shorter: for example, a space is compact iff every ultrafilter converges, the
 key to a short proof of Tychonoff's theorem.
 
@@ -390,6 +477,5 @@ every $t$.
 \begin{exercise}[Ultrafilters]
 \label{convergence-nets:exr:ultrafilter}
 Show that for $x\in X$, the family of all sets containing $x$ is an
-ultrafilter, and that a filter $\mathcal F$ is an ultrafilter iff for every
-$A\subset X$ either $A\in\mathcal F$ or $X\setminus A\in\mathcal F$.
+ultrafilter.
 \end{exercise}

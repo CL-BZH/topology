@@ -37,13 +37,10 @@ You will learn:
 \label{continuous-maps:sec:continuous}
 % =====================================================================
 
-\begin{definition}[Continuity]
-\label{continuous-maps:def:continuous}
-A map $f\colon X\to Y$ between topological spaces is \emph{continuous} if
-$f^{-1}(V)$ is open in $X$ for every open $V\subset Y$, and
-\emph{continuous at} $x$ if for every neighbourhood $N$ of $f(x)$,
-$f^{-1}(N)$ is a neighbourhood of $x$.
-\end{definition}
+Continuity of a map between topological spaces, and continuity at a point,
+were defined in \cref{convergence-nets:def:continuous}: preimages of open
+sets are open, and preimages of neighbourhoods of $f(x)$ are neighbourhoods
+of $x$.
 
 \begin{theorem}[Criteria for continuity]
 \label{continuous-maps:thm:criteria}
@@ -59,8 +56,8 @@ For $f\colon X\to Y$ the following are equivalent:
 \end{theorem}
 
 \begin{proof}
-(i)$\Leftrightarrow$(ii): an open set is a set that is a neighbourhood of
-each of its points. (i)$\Leftrightarrow$(iii): complements.
+(i)$\Leftrightarrow$(ii) was shown after
+\cref{convergence-nets:def:continuous}. (i)$\Leftrightarrow$(iii): complements.
 (iii)$\Rightarrow$(iv): $f^{-1}(\cl{f(A)})$ is closed and contains $A$, so
 it contains $\cl A$. (iv)$\Rightarrow$(iii): with $A=f^{-1}(F)$,
 $f(\cl A)\subset\cl F=F$, so $\cl A\subset A$. (i)$\Rightarrow$(v) is
