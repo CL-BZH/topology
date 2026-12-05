@@ -247,8 +247,9 @@ reach the other.
 Let $\mathcal F(X)$ be the set of non-empty, closed, bounded subsets of
 $X$. For $A,B\in\mathcal F(X)$,
 \[
-  h(A,B)=\max\Bigl\{\sup_{a\in A}\dist(a,B),\ \sup_{b\in B}\dist(b,A)\Bigr\}.
+  h(A,B)=\max\Bigl\{\sup_{a\in A}\dist(a,B),\ \sup_{b\in B}\dist(b,A)\Bigr\},
 \]
+a real number by \cref{boundedness:thm:hausdorff}.
 \end{definition}
 
 \begin{theorem}
@@ -288,7 +289,9 @@ $r$-neighbourhood of the other.
 \begin{enumerate}[label=(\alph*)]
   \item For the discs $A=\cball02$ and $B=\cball01$ of $\R^2$: $B\subset
         A$, so $\sup_B\dist(\cdot,A)=0$; for $a\in A$,
-        $\dist(a,B)=\max\{\norm a-1,0\}\le1$, with equality on the outer
+        $\dist(a,B)=\max\{\norm a-1,0\}\le1$ (if $\norm a>1$, every $b\in B$
+        has $\norm{a-b}\ge\norm a-\norm b\ge\norm a-1$, and $\frac a{\norm
+        a}\in B$ is at distance $\norm a-1$), with equality on the outer
         circle. So $h(A,B)=1$, while $\dist(A,B)=0$.
   \item In $\R$, the finite sets $F_n=\{\frac kn:k=0,\dots,n\}$ satisfy
         $h(F_n,[0,1])=\frac1{2n}$: every point of $[0,1]$ is within
@@ -361,9 +364,10 @@ inequality fails).
 Let $S\subset X$ and $\eps>0$. A finite set $F\subset X$ is an
 \emph{$\eps$-net} for $S$ if $S\subset\bigcup_{y\in F}\ball y\eps$, that is,
 every point of $S$ is within $\eps$ of a point of $F$. The set $S$ is
-\emph{totally bounded} if it has an $\eps$-net for every $\eps>0$. The
-smallest size of an $\eps$-net is the \emph{covering number}
-$N(S,\eps)$.
+\emph{totally bounded} if it has an $\eps$-net for every $\eps>0$. When $S$
+has an $\eps$-net, the smallest size of an $\eps$-net is the
+\emph{covering number} $N(S,\eps)$; it depends on the space $X$ in which the
+points of the nets are taken.
 \end{definition}
 
 The points of the net may be taken in $S$, at the cost of doubling $\eps$: if
@@ -453,7 +457,9 @@ totally bounded.
         $d_\infty(e^{(m)},e^{(k)})=1$ for $m\ne k$
         (\cref{convergence:exr:sequence-space}): no subsequence is Cauchy.
         The same happens in $\Cont[0,1]$ with the supremum metric, with
-        disjoint tents of height $1$.
+        the tents $g_n$ of height $1$ that vanish outside
+        $[\frac1{n+1},\frac1n]$ and are linear on each half of it: for
+        $m\ne n$, $g_m$ vanishes where $g_n$ peaks, so $d_\infty(g_m,g_n)=1$.
 \end{enumerate}
 In infinite-dimensional normed spaces, the unit ball is never totally
 bounded: it contains unit vectors pairwise at distance at least $\frac12$
@@ -462,9 +468,11 @@ bounded: it contains unit vectors pairwise at distance at least $\frac12$
 
 \begin{example}[Covering numbers of a cube]
 \label{boundedness:ex:cube}
-For the cube $[0,1]^n$ with $d_\infty$, the covering number is
-$N([0,1]^n,\eps)=m^n$ with $m=\lfloor\frac1{2\eps}\rfloor+1$
-(\cref{boundedness:exr:cube}). For $\eps=0.1$ and $n=100$ this is $6^{100}$,
+For the cube $[0,1]^n$ with $d_\infty$, let $m=\lfloor\frac1{2\eps}\rfloor+1$,
+so that $\frac1{2m}<\eps$. Every point of $[0,1]$ is within $\frac1{2m}$ of
+one of the numbers $\frac{2j-1}{2m}$, $j=1,\dots,m$, so the $m^n$ points with
+these coordinates form an $\eps$-net, and $N([0,1]^n,\eps)\le m^n$. In fact
+$N([0,1]^n,\eps)=m^n$ (\cref{boundedness:exr:cube}). For $\eps=0.1$ and $n=100$ this is $6^{100}$,
 about $6.5\times10^{77}$.
 \end{example}
 
