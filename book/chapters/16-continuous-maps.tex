@@ -124,10 +124,16 @@ $Y$ whenever it holds for a space homeomorphic to $Y$.
 For metric spaces this is the topological property of
 \cref{continuity:def:topological-property}; the two names mean the same thing.
 
-A bijection $f$ is a homeomorphism iff $f(U)$ is open exactly when $U$ is
-open: it carries the topology of $X$ onto that of $Y$. Being homeomorphic is
-an equivalence relation. A continuous bijection is a homeomorphism iff it is
-open, iff it is closed.
+As for metric spaces (\cref{continuity:def:homeomorphism}), a map $f\colon
+X\to Y$ between topological spaces is \emph{open} if $f(U)$ is open for every
+open $U\subset X$, and \emph{closed} if $f(F)$ is closed for every closed
+$F\subset X$. For a bijection $f$, $(f^{-1})^{-1}(U)=f(U)$, so $f^{-1}$ is
+continuous iff $f$ is open; and $f(X\setminus U)=Y\setminus f(U)$, so $f$ is
+open iff it is closed. Hence a bijection is a homeomorphism iff $f(U)$ is open
+exactly when $U$ is open: it carries the topology of $X$ onto that of $Y$; and
+a continuous bijection is a homeomorphism iff it is open, iff it is closed.
+Being homeomorphic is an equivalence relation: identities, inverses and
+composites of homeomorphisms are homeomorphisms.
 
 \begin{example}[Homeomorphisms]
 \label{continuous-maps:ex:homeomorphisms}
@@ -149,17 +155,36 @@ open, iff it is closed.
 \begin{proposition}[Invariants]
 \label{continuous-maps:prop:invariants}
 Cardinality, the Hausdorff property, first and second countability,
-separability, the Lindelöf property, metrizability, compactness and
-connectedness are topological invariants. Boundedness and completeness of a
-metric are not.
+separability, the Lindelöf property and metrizability are topological
+invariants. Boundedness and completeness of a metric are not.
 \end{proposition}
 
 \begin{proof}
-Each property is defined from the open sets (and points), which a
-homeomorphism carries over. For metrizability: if $d$ induces the topology of
-$X$ and $f\colon X\to Y$ is a homeomorphism, then $d(f^{-1}(u),f^{-1}(v))$
-induces that of $Y$. For the last statement, $(-1,1)\cong\R$.
+Let $f\colon X\to Y$ be a homeomorphism; $U\mapsto f(U)$ is a bijection from
+the open sets of $X$ onto those of $Y$, with inverse $V\mapsto f^{-1}(V)$.
+\emph{Cardinality}: $f$ is a bijection. \emph{Hausdorff}: for $u\ne v$ in
+$Y$, disjoint open sets $U\ni f^{-1}(u)$, $U'\ni f^{-1}(v)$ give disjoint open
+sets $f(U)\ni u$, $f(U')\ni v$ ($f$ is injective). \emph{Second
+countability}: if $\mathcal B$ is a countable base of $X$ and $V$ is open in
+$Y$, then $f^{-1}(V)$ is a union of members of $\mathcal B$, so $V$ is the
+union of their images: $\{f(B):B\in\mathcal B\}$ is a countable base of $Y$.
+\emph{First countability}: in the same way, the images of a countable
+neighbourhood base at $x$ form one at $f(x)$. \emph{Separability}: if $D$ is
+countable and dense in $X$ and $V\ne\varnothing$ is open in $Y$, then
+$f^{-1}(V)$ meets $D$, so $V$ meets $f(D)$, which is countable and dense.
+\emph{Lindelöf}: an open cover $\mathcal V$ of $Y$ gives the open cover
+$\{f^{-1}(V)\}$ of $X$; a countable subcover $f^{-1}(V_1),f^{-1}(V_2),\dots$
+gives $Y=\bigcup_kV_k$, as $f$ is onto. \emph{Metrizability}: if $d$ induces
+the topology of $X$, then $d(f^{-1}(u),f^{-1}(v))$ induces that of $Y$, since
+$f$ maps the $d$-balls onto its balls. For the last statement, $(-1,1)$ and
+$\R$ are homeomorphic (\cref{continuity:ex:homeo}~(a)), and $(-1,1)$ is
+bounded and not complete while $\R$ is unbounded and complete.
 \end{proof}
+
+Compactness and connectedness, defined in \cref{ch:connectedness,ch:compactness}
+for topological spaces, are invariants too, since continuous images of
+compact or connected spaces are compact or connected
+(\cref{compactness:prop:basic,connectedness:thm:image}).
 
 So $[0,1]$ and $\R$ are not homeomorphic ($[0,1]$ is compact); $\R$ with the
 usual topology is not homeomorphic to $\R$ with the cofinite topology
@@ -222,8 +247,12 @@ $\frac1r$-Lipschitz.
 $\mu(x)\le1$, then for every $t>1$ there is $s<t$ with $x\in sK$, and
 $\frac xt=\frac st\cdot\frac xs+(1-\frac st)\cdot0\in K$ by convexity (as $0\in K$). As
 $t\to1^+$, $\frac xt\to x$, and $K$ is closed, so $x\in K$. Moreover
-$\{\mu<1\}$ is the interior of $K$ and $\{\mu=1\}$ its boundary
-(\cref{continuous-maps:exr:gauge}).
+$\{\mu<1\}$ is the interior of $K$ and $\{\mu=1\}$ its boundary. If
+$\mu(x)<1$, then by continuity (Step~3) $\mu<1$ on a ball about $x$, which is
+therefore contained in $\{\mu\le1\}=K$: $x$ is interior. If $\mu(x)=1$, the
+points $(1+\eps)x$ have $\mu=1+\eps>1$ (Step~2), so they are outside $K$, and
+they tend to $x$: $x$ is not interior. Since $K$ is closed, its boundary is
+$K\setminus\interior K=\{\mu=1\}$.
 
 \emph{Step 5: the homeomorphism.} Let $h(x)=\frac{\mu(x)}{\norm x}x$ for $x\ne0$
 and $h(0)=0$, and $g(y)=\frac{\norm y}{\mu(y)}y$ for $y\ne0$ and $g(0)=0$ (note
@@ -235,8 +264,15 @@ $\mu(h(x))=c\mu(x)$ and $\norm{h(x)}=c\norm x$; so
 \[
   g(h(x))=\frac{c\norm x}{c\mu(x)}\,cx=\frac{\norm x}{\mu(x)}\cdot\frac{\mu(x)}{\norm x}\,x=x .
 \]
-In the same way $h(g(y))=y$. So $h$ is a homeomorphism of $\R^n$. Finally
-$\norm{h(x)}=\mu(x)$, so $h$ maps $\{\mu\le1\}=K$ onto the closed unit ball,
+In the same way, for $y\ne0$, $g(y)=c'y$ with $c'=\frac{\norm y}{\mu(y)}>0$, so
+$\mu(g(y))=c'\mu(y)$, $\norm{g(y)}=c'\norm y$, and
+\[
+  h(g(y))=\frac{c'\mu(y)}{c'\norm y}\,c'y=\frac{\mu(y)}{\norm y}\cdot
+  \frac{\norm y}{\mu(y)}\,y=y .
+\]
+So $h$ is a homeomorphism of $\R^n$. Finally
+$\norm{h(x)}=\mu(x)$, and $\mu(g(y))=\norm y$, so $h$ maps $\{\mu\le1\}=K$ onto the
+closed unit ball,
 $\{\mu<1\}$ onto the open ball and $\{\mu=1\}$ onto the sphere.
 \end{proof}
 
@@ -290,8 +326,10 @@ denominators). For $y\in\R^n$, $\sigma^{-1}(y)$ has norm $1$ and last
 coordinate less than $1$, and $\sigma(\sigma^{-1}(y))=y$ since
 $1-\frac{\norm y^2-1}{\norm y^2+1}=\frac2{\norm y^2+1}$. For $x\in
 S^n\setminus\{N\}$, write $y=\sigma(x)$; using $x_1^2+\dots+x_n^2=1-x_{n+1}^2$,
-$\norm y^2=\frac{1+x_{n+1}}{1-x_{n+1}}$, and substitution gives
-$\sigma^{-1}(y)=x$.
+$\norm y^2=\frac{1+x_{n+1}}{1-x_{n+1}}$, so $\norm y^2+1=\frac2{1-x_{n+1}}$ and
+$\norm y^2-1=\frac{2x_{n+1}}{1-x_{n+1}}$. Hence
+$\frac{2y}{\norm y^2+1}=(1-x_{n+1})y=(x_1,\dots,x_n)$ and
+$\frac{\norm y^2-1}{\norm y^2+1}=x_{n+1}$: $\sigma^{-1}(y)=x$.
 \end{proof}
 
 Geometrically, $\sigma(x)$ is the point where the line through $N$ and $x$
@@ -372,8 +410,10 @@ of $\gamma$ is not continuous, and $\gamma$ is not an embedding.}
 \end{figure}
 
 A continuous injection that is open (or closed) as a map into $Y$ is an
-embedding; the converse fails ($\R\to\R^2$, $x\mapsto(x,0)$, is an embedding
-but not open). Open and closed maps are independent of each other
+embedding: if $f$ is open and $U$ is open in $X$, then $f(U)=f(U)\cap f(X)$ is
+open in $f(X)$ (similarly with closed sets). The converse fails: the
+inclusion of $[0,1)$ in $\R$ is an embedding that is neither open nor
+closed. Open and closed maps are independent of each other
 (\cref{continuity:ex:homeo} and \cref{continuous-maps:exr:open-closed}),
 and of continuity: the inverse of the continuous bijection of
 \cref{continuity:ex:homeo}~(c) is open and closed but not continuous. In \cref{ch:compactness} we prove
@@ -389,9 +429,14 @@ always an embedding.
 \label{continuous-maps:def:initial}
 Let $X$ be a set and $f_i\colon X\to Y_i$ maps into topological spaces
 ($i\in I$). The \emph{initial topology} on $X$ is the topology generated by
-the sets $f_i^{-1}(V)$, $i\in I$, $V$ open in $Y_i$: the coarsest topology
-for which every $f_i$ is continuous.
+the sets $f_i^{-1}(V)$, $i\in I$, $V$ open in $Y_i$
+(\cref{bases-neighbourhoods:prop:subbase}).
 \end{definition}
+
+It is the coarsest topology for which every $f_i$ is continuous: a topology
+makes every $f_i$ continuous exactly when it contains all the sets
+$f_i^{-1}(V)$, and the topology generated by these sets is the coarsest one
+that contains them.
 
 \begin{theorem}[Universal property]
 \label{continuous-maps:thm:initial}
@@ -464,12 +509,6 @@ homeomorphisms his Section~13.6.
 
 \section*{Exercises}
 \addcontentsline{toc}{section}{Exercises}
-
-\begin{exercise}[The gauge]
-\label{continuous-maps:exr:gauge}
-In the proof of \cref{continuous-maps:thm:convex}, show that the interior of
-$K$ is $\{\mu<1\}$ and its boundary $\{\mu=1\}$.
-\end{exercise}
 
 \begin{exercise}[The figure eight]
 \label{continuous-maps:exr:eight}
