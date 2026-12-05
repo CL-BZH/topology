@@ -49,6 +49,11 @@ The \emph{box topology} has as base all products $\prod_iU_i$ of open sets
 $U_i\subset X_i$.
 \end{definition}
 
+The products of open sets do form a base of a topology
+(\cref{bases-neighbourhoods:thm:base}): the whole product is one of them,
+which is (B1), and $\prod_iU_i\cap\prod_iV_i=\prod_i(U_i\cap V_i)$ is
+another, which gives (B2).
+
 \begin{proposition}[A base of the product topology]
 \label{products:prop:base}
 The sets $\prod_iU_i$ with $U_i$ open in $X_i$ and $U_i=X_i$ for all but
@@ -206,7 +211,10 @@ A_i$: $x\in\cl{\prod A_i}$. Conversely, $\prod_i\cl{A_i}=\bigcap_i
 (ii) If $x\ne y$, they differ in some coordinate $j$; disjoint open
 $U,V\subset X_j$ separating $x_j,y_j$ give disjoint open sets
 $\pi_j^{-1}(U)$, $\pi_j^{-1}(V)$. The converse follows from (iii), since
-subspaces of Hausdorff spaces are Hausdorff.
+the Hausdorff property is a topological invariant
+(\cref{continuous-maps:prop:invariants}) and subspaces of Hausdorff spaces
+are Hausdorff: if disjoint open sets $U,V$ of $X$ separate two points of a
+subspace $A$, then $U\cap A$ and $V\cap A$ separate them in $A$.
 
 (iii) Fix $a\in X$. The map $s_j\colon X_j\to X$ sending $t$ to the point
 with $j$-th coordinate $t$ and other coordinates $a_i$ is continuous (its
@@ -225,8 +233,12 @@ $X_n$, the product topology on $\prod_nX_n$ is induced by
 \end{theorem}
 
 \begin{proof}
-$d$ is a metric (each term is a pseudometric, and $d(x,y)=0$ forces
-$x_n=y_n$ for all $n$). Write $\bar d_n=\min\{d_n,1\}$, which induces the
+$d$ is a metric. The series converges, since its $n$-th term is at most
+$2^{-n}$. Each $\min\{d_n(x_n,y_n),1\}$ is non-negative, symmetric and
+satisfies the triangle inequality (\cref{metric-spaces:ex:bounded-metrics}
+applied to $d_n$, at the coordinates $x_n,y_n,z_n$); summing these
+inequalities gives the triangle inequality for $d$; and $d(x,y)=0$ forces
+$x_n=y_n$ for all $n$. Write $\bar d_n=\min\{d_n,1\}$, which induces the
 topology of $X_n$ (\cref{open-closed:ex:same-topology}).
 
 \emph{$d$-balls are product-open.} Let $y\in B_d(x;r)$ and $s=r-d(x,y)$.
@@ -242,8 +254,9 @@ $r=\min_{n\le N}2^{-n}r_n$. If $d(x,z)<r$, then $2^{-n}\bar d_n(x_n,z_n)<
 \end{proof}
 
 So $\R^\N$, the space of real sequences with coordinatewise convergence, is
-metrizable, and so is the Hilbert cube $[0,1]^\N$. Uncountable products are
-not:
+metrizable, and so is the Hilbert cube $[0,1]^\N$. An uncountable product of
+copies of $\R$ is not; we prove it for $\R^{[0,1]}$ (the same argument
+works for any uncountable index set):
 
 \begin{theorem}[Pointwise convergence is not metrizable]
 \label{products:thm:not-metrizable}
@@ -282,8 +295,11 @@ living in the much smaller space $\Cont(\R^d)$.
 % =====================================================================
 
 The \emph{Sorgenfrey plane} is $\R_\ell\times\R_\ell$, with the product
-topology; its basic open sets are the half-open rectangles
-$[a,b)\times[c,d)$.
+topology. The half-open rectangles $[a,b)\times[c,d)$ form a base of it: they
+are open, as products of open sets, and if $(x,y)\in U\times V$ with $U,V$
+open in $\R_\ell$, there are $b>x$ and $d>y$ with $[x,b)\subset U$ and
+$[y,d)\subset V$, so $(x,y)\in[x,b)\times[y,d)\subset U\times V$; the sets
+$U\times V$ form a base by \cref{products:prop:base}.
 
 \begin{theorem}
 \label{products:thm:sorgenfrey-plane}
@@ -295,10 +311,14 @@ Sorgenfrey plane is not Lindelöf, although $\R_\ell$ is.
 \begin{proof}
 $\Q\times\Q$ is dense: every non-empty half-open rectangle contains a point
 with rational coordinates. $L$ is closed in the usual topology of $\R^2$,
-which is coarser, so it is closed here. For $p=(x,-x)$,
+and this topology is coarser: it is the product of the usual topologies
+(\cref{products:prop:metric}), and an open rectangle $(a,b)\times(c,d)$ is
+open in $\R_\ell\times\R_\ell$, as $(a,b)$ and $(c,d)$ are open in $\R_\ell$.
+So $L$ is closed here. For $p=(x,-x)$,
 $([x,x+1)\times[-x,-x+1))\cap L=\{p\}$: a point $(y,-y)$ of this rectangle has
 $y\ge x$ and $-y\ge-x$, so $y=x$. So $L$ is discrete, and an uncountable
-discrete space is not separable (\cref{bases-neighbourhoods:exr:disjoint}).
+discrete space is not separable: every subset of it is closed, so its only
+dense subset is the whole space.
 
 Not Lindelöf: the open sets $U_x=[x,x+1)\times[-x,-x+1)$, $x\in\R$, together
 with the open set $\R^2\setminus L$, cover the plane. Each $U_x$ contains
@@ -307,8 +327,8 @@ contains all the uncountably many $U_x$.
 \end{proof}
 
 So separability does not pass to closed subspaces, and the Lindelöf property
-does not pass to products; neither space is metrizable
-(\cref{bases-neighbourhoods:thm:metric}).
+does not pass to products; neither $\R_\ell$ nor $\R_\ell\times\R_\ell$ is
+metrizable (\cref{bases-neighbourhoods:thm:metric}).
 
 \begin{figure}[ht]
 \centering
