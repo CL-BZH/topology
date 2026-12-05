@@ -109,7 +109,9 @@ Chapter 13 (for topological ones) give the translation once.
 - Each figure and caption stands on its own: what is needed is redrawn,
   and the caption says which earlier figure or example it relates to.
 - Data of figures that are read quantitatively are computed by a script in
-  `tools/`, not sketched by hand.
+  `tools/`, not sketched by hand: `tools/figure_data.py` recomputes them and
+  checks every number printed in those figures (`python3 tools/figure_data.py`);
+  a new computed figure gets a generator there.
 - A notion whose definition and theory need no distance at all
   (connectedness) is treated once, in Part II. A notion that Part I builds
   from the distance (closure, open sets, continuity, compactness) is

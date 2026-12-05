@@ -1,0 +1,369 @@
+#!/usr/bin/env python3
+"""Data of the figures of the book that are read quantitatively.
+
+Each generator below recomputes the numbers that a figure of
+book/chapters/*.tex prints (coordinates of points and curves, values in
+captions, positions of computed points).  Run
+
+    python3 tools/figure_data.py            # check every figure
+    python3 tools/figure_data.py LABEL      # print the data of one figure
+
+The check extracts every number with at least three decimals from the
+figure environment with the given label and verifies that it agrees, to
+the printed precision, with a number produced by the generator.  Drawing
+constants (sizes, label offsets) are listed in the generator as such.
+"""
+import glob, math, os, re, sys
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CH = os.path.join(ROOT, 'book', 'chapters')
+GEN = {}
+
+
+def fig(label):
+    def deco(f):
+        GEN[label] = f
+        return f
+    return deco
+
+
+# ----------------------------------------------------------------- Part I
+@fig('metric-spaces:fig:exp-metric')
+def _():
+    e = math.exp
+    return [e(-2), e(-1), e(1), e(2), e(2) - e(1), e(-1) - e(-2)]
+
+
+@fig('distance:fig:isolated')
+def _():
+    # label positions: midpoints of the gaps (1/3,1/2) and (1/4,1/3);
+    # 0.005 is the tip of an arrow (drawing constant)
+    return [(1 / 2 + 1 / 3) / 2, (1 / 3 + 1 / 4) / 2, 0.005]
+
+
+@fig('open-closed:fig:sup-ball')
+def _():
+    f = lambda x: 0.5 + 0.3 * math.sin(2 * math.pi * x) + 0.25 * x
+    return [f(0.06), f(0.06) + 0.25]
+
+
+@fig('convergence:fig:convergence')
+def _():
+    # x_n = 1.2 n^{-0.7} (cos 1.1n, sin 1.1n), n = 1..30
+    out = []
+    for n in range(1, 31):
+        r = 1.2 * n ** -0.7
+        out += [r * math.cos(1.1 * n), r * math.sin(1.1 * n)]
+    return out
+
+
+@fig('convergence:fig:limsup')
+def _():
+    x = lambda n: (-1) ** n * (1 + 1 / n)
+    out = [x(n) for n in range(1, 21)]
+    out += [max(x(k) for k in range(m, 200)) for m in range(1, 21)]
+    out += [min(x(k) for k in range(m, 200)) for m in range(1, 22)]
+    return out
+
+
+@fig('boundedness:fig:hausdorff')
+def _():
+    return [k / 4 for k in range(5)] + [3 / 8]
+
+
+@fig('boundedness:fig:net')
+def _():
+    # centres (2j-1)/8 of the 1/8-cubes, squares of half-width 0.15, dot 0.012
+    c = [(2 * j - 1) / 8 for j in range(1, 5)]
+    return c + [t - 0.15 for t in c] + [t + 0.15 for t in c] + [0.012]
+
+
+@fig('continuity:fig:xy')
+def _():
+    out = [0.0]
+    for m in (0, 0.25, 0.5, 1, 2, -0.5, -1, -2):
+        th = math.atan(m)
+        for R in (1.9, 2.0):
+            out += [R * math.cos(th), R * math.sin(th), -R * math.cos(th), -R * math.sin(th)]
+        out.append(m / (1 + m * m))
+    return out
+
+
+@fig('continuity:fig:urysohn')
+def _():
+    dA = lambda x: max(-2 - x, 0, x + 1)
+    dB = lambda x: max(1 - x, 0, x - 3)
+    xs = [-4 + 0.025 * k for k in range(321)]
+    return xs + [dA(x) / (dA(x) + dB(x)) for x in xs]
+
+
+@fig('uniform-continuity:fig:cobweb')
+def _():
+    x, out = 0.2, [0.2, 0.0]
+    for _ in range(12):
+        y = math.cos(x)
+        out += [x, y]
+        x = y
+    out.append(0.7390851332)
+    return out
+
+
+@fig('completeness:fig:ramps')
+def _():
+    return [0.5 + 1 / n for n in (4, 8, 32)]
+
+
+@fig('completeness:fig:mtest')
+def _():
+    xs = [2 * math.pi * k / 240 for k in range(241)]
+    out = list(xs) + [math.pi, 2 * math.pi]
+    for N in (1, 2, 3, 20):
+        out += [sum(math.sin(k * x) / k ** 2 for k in range(1, N + 1)) for x in xs]
+    return out
+
+
+@fig('fixed-points-baire:fig:newton')
+def _():
+    f = lambda x: x * x - 2
+    x0 = 2.5
+    x1 = x0 - f(x0) / (2 * x0)
+    x2 = x1 - f(x1) / (2 * x1)
+    return [math.sqrt(2), x1, f(x1), 2 * x1, x2, x2, 1.41421, 1.41431]
+
+
+@fig('fixed-points-baire:fig:sierpinski')
+def _():
+    s, h = 2.6, 2.6 * math.sqrt(3) / 2
+    tri = [((0, 0), (s, 0), (s / 2, h))]
+    out = []
+    for j, shift in zip(range(6), (0, 3.2, 6.4, None, None, 9.6)):
+        if shift is not None:
+            for t in tri:
+                for (a, b) in t:
+                    out += [a + shift, b]
+        new = []
+        for t in tri:
+            for c in t:
+                new.append(tuple(((a + c[0]) / 2, (b + c[1]) / 2) for (a, b) in t))
+        tri = new
+    return out
+
+
+# ----------------------------------------------------------------- Part II
+@fig('metric-compactness:fig:nearest')
+def _():
+    t = np.linspace(0, 2 * math.pi, 2000001)
+    X, Y = 3.0 + 1.3 * np.cos(t), 0.4 + 1.6 * np.sin(t)
+    d = np.hypot(X, Y)
+    k = d.argmin()
+    return [X[k], Y[k], d[k], d[k] + 1]
+
+
+@fig('equivalent-metrics:fig:arctan')
+def _():
+    return [math.pi / 4, math.pi / 2]
+
+
+@fig('convergence-nets:fig:riemann')
+def _():
+    out = []
+    for n in (4, 8):
+        out += [k / n for k in range(n + 1)]
+        out += [((k + 0.5) / n) ** 2 for k in range(n)]
+        out.append(sum(((k + 0.5) / n) ** 2 for k in range(n)) / n)
+    return out
+
+
+@fig('continuous-maps:fig:gauge')
+def _():
+    # intersection of the ray at 25 degrees with the edge (1.3,-0.9)-(0.9,1.1)
+    u = (math.cos(math.radians(25)), math.sin(math.radians(25)))
+    P, Q = np.array([1.3, -0.9]), np.array([0.9, 1.1])
+    A = np.array([[u[0], P[0] - Q[0]], [u[1], P[1] - Q[1]]])
+    r, _ = np.linalg.solve(A, P)
+    return [r]
+
+
+@fig('continuous-maps:fig:eight')
+def _():
+    ts = np.linspace(-math.pi + 0.02, math.pi - 0.02, 401)
+    out = list(np.sin(2 * ts)) + list(np.sin(ts))
+    t = math.pi - 0.15
+    return out + [math.sin(2 * t), math.sin(t), -math.sin(2 * t), -math.sin(t)]
+
+
+@fig('products:fig:pointwise')
+def _():
+    f = lambda s: 0.5 + 0.3 * math.sin(2 * math.pi * s)
+    g = lambda s: f(s) + 0.45 * math.sin(math.pi * (s - 0.2) / 0.3)
+    xs = [k / 200 for k in range(201)]
+    out = xs + [f(s) for s in xs] + [g(s) for s in xs]
+    for s in (0.2, 0.5, 0.8):
+        out += [f(s) - 0.08, f(s) + 0.08]
+    return out
+
+
+@fig('products:fig:box')
+def _():
+    return [1 / n for n in range(1, 13)] + [-1 / n for n in range(1, 13)] + [1 / 3]
+
+
+@fig('connectedness:fig:fixed')
+def _():
+    f = lambda x: 0.3 + 0.25 * math.sin(5 * x) + 0.15 * x * x - x
+    a, b = 0.0, 1.0
+    for _ in range(80):
+        m = (a + b) / 2
+        a, b = (m, b) if f(m) > 0 else (a, m)
+    return [a]
+
+
+@fig('connectedness:fig:sine')
+def _():
+    u = [60 - 59 * k / 4000 for k in range(4001)]
+    return [1 / v for v in u] + [math.sin(v) for v in u] + [math.sin(1)]
+
+
+@fig('compactness:fig:tails')
+def _():
+    x = lambda n: (-1) ** n * (1 + 1 / n)
+    return [x(k) for k in range(1, 61)]
+
+
+@fig('compactness:fig:alexandroff')
+def _():
+    K = 2.0
+    u, v = 2 * K / (K * K + 1), (K * K - 1) / (K * K + 1)
+    a = math.degrees(math.atan2(v, u))
+    return [u, v, -u, a, 180 - a, 360 + a] + [1 / n for n in range(1, 13)] + [1 / 3.5]
+
+
+@fig('separation:fig:urysohn')
+def _():
+    out = [1.5 + 1.5 * r for r in (0, 0.25, 0.5, 0.75, 1)]
+    for R, a in ((1.5, 215), (2.25, 240), (3.0, 295)):
+        out += [R * math.cos(math.radians(a)), R * math.sin(math.radians(a))]
+    return out
+
+
+def tietze_data():
+    xs = np.linspace(-3, 3, 1201)
+    inA = (xs <= -0.8) | (xs >= 0.6)
+    f = lambda x: np.where(x < 0, 0.9 * np.sin(2.2 * x + 0.4), 0.8 * np.cos(1.7 * x))
+    fA = f(xs)
+    dist = lambda x, S: np.min(np.abs(x[:, None] - S[None, :]), axis=1)
+    g, c, S, parts = fA.copy(), 1.0, np.zeros_like(xs), []
+    for n in range(8):
+        P, Q = xs[inA & (g <= -c / 3)], xs[inA & (g >= c / 3)]
+        if len(P) and len(Q):
+            dp, dq = dist(xs, P), dist(xs, Q)
+            u = dp / (dp + dq)
+        elif len(P):
+            u = np.ones_like(xs)
+        elif len(Q):
+            u = np.zeros_like(xs)
+        else:
+            u = None
+        h = np.zeros_like(xs) if u is None else c / 3 * (2 * u - 1)
+        S = S + h
+        parts.append(S.copy())
+        g = np.where(inA, fA - S, 0)
+        c *= 2 / 3
+    return xs, inA, fA, parts
+
+
+@fig('separation:fig:tietze')
+def _():
+    xs, inA, fA, parts = tietze_data()
+    out = list(xs) + list(fA) + list(parts[0]) + list(parts[1]) + list(parts[7])
+    return out + [-0.8, 0.6, 0.9 * math.sin(2.2 * -0.8 + 0.4)]
+
+
+@fig('function-spaces:fig:arzela-ascoli')
+def _():
+    xs = np.linspace(0, 1, 201)
+    out = list(xs) + [0.9 ** 64]
+    for n in (1, 2, 4, 8, 16, 32, 64):
+        out += list(xs ** n)
+    for eta in (0.2, 0.1, 0.05):
+        out += list(np.sqrt((xs - 0.5) ** 2 + eta ** 2))
+    return out
+
+
+@fig('function-spaces:fig:infinite-length')
+def _():
+    ts = np.concatenate([np.linspace(0.02, 0.1, 800), np.linspace(0.1, 1, 400)])
+    out = list(ts) + list(ts * np.cos(np.pi / ts))
+    for k in range(1, 13):
+        out += [1 / k, (-1) ** k / k]
+    return out
+
+
+@fig('function-spaces:fig:sqrt')
+def _():
+    us = np.linspace(0, 1, 401)
+    q, out = np.zeros_like(us), list(us[::4])
+    for n in range(1, 21):
+        q = q + 0.5 * (us - q * q)
+        if n in (1, 2, 4, 8, 20):
+            out += list(q[::4])
+    uu = np.concatenate([np.linspace(0, 0.01, 50), np.linspace(0.01, 1, 300)])
+    # bound 2/(en) of the caption, for n = 20
+    return out + list(uu) + list(np.sqrt(uu)) + [2 / (math.e * 20)]
+
+
+@fig('function-spaces:fig:relu')
+def _():
+    taus = np.linspace(-math.pi, math.pi, 8)
+    tt = np.linspace(-math.pi, math.pi, 301)
+    return list(taus) + list(np.cos(taus)) + list(tt) + list(np.cos(tt)) + [math.pi, -math.pi]
+
+
+# ------------------------------------------------------------------ check
+def figure_body(label):
+    for path in sorted(glob.glob(os.path.join(CH, '*.tex'))):
+        s = open(path).read()
+        i = s.find('\\label{%s}' % label)
+        if i >= 0:
+            j = s.rfind('\\begin{figure}', 0, i)
+            k = s.find('\\end{figure}', i)
+            return path, s[j:k]
+    raise KeyError(label)
+
+
+def check(label):
+    path, body = figure_body(label)
+    body = re.sub(r'(?m)%.*$', '', body)
+    lits = re.findall(r'(?<![\w.])-?\d+\.(\d{3,})', body)
+    nums = re.findall(r'(?<![\w.])(-?\d+\.\d{3,})', body)
+    gen = np.sort(np.array(GEN[label](), dtype=float))
+    bad = []
+    for txt in nums:
+        v = float(txt)
+        d = len(txt.split('.')[1])
+        tol = 0.51 * 10.0 ** -d + 1e-9
+        k = np.searchsorted(gen, v)
+        near = min(abs(gen[max(k - 1, 0)] - v), abs(gen[min(k, len(gen) - 1)] - v))
+        if near > tol:
+            bad.append(txt)
+    return len(nums), bad
+
+
+def main():
+    if len(sys.argv) > 1:
+        for v in GEN[sys.argv[1]]():
+            print('%.6f' % v)
+        return
+    ok = True
+    for label in GEN:
+        n, bad = check(label)
+        status = 'ok' if not bad else 'MISMATCH %s' % bad[:5]
+        if bad:
+            ok = False
+        print('%-42s %5d numbers  %s' % (label, n, status))
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == '__main__':
+    main()
