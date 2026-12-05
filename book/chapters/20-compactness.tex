@@ -43,20 +43,44 @@ A topological space $X$ is \emph{compact} if every open cover of $X$ has a
 finite subcover. A subset is compact if it is compact as a subspace.
 \end{definition}
 
-Open sets of a subspace $K$ are traces of open sets of $X$, so $K\subset X$ is
-compact iff every family of open sets of $X$ whose union contains $K$ has a
-finite subfamily whose union contains $K$. In particular compactness of $K$
-does not depend on the space in which $K$ sits. By complementation, $X$ is
-compact iff every family of closed sets with the finite intersection property
-has non-empty intersection (as in
-\cref{metric-compactness:thm:equivalent}).
+\begin{proposition}[Compact subsets, closed families]
+\label{compactness:prop:fip}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item $K\subset X$ is compact iff every family of open sets of $X$ whose
+        union contains $K$ has a finite subfamily whose union contains $K$.
+        In particular compactness of $K$ does not depend on the space in
+        which $K$ sits.
+  \item $X$ is compact iff every family of closed sets with the finite
+        intersection property has non-empty intersection.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The open sets of $K$ are the traces $U\cap K$ of the open sets of $X$, so
+a family of open sets of $X$ covering $K$ gives an open cover of $K$ by
+traces, and an open cover of $K$ is a family of traces, each $U\cap K$ with
+$U$ open in $X$ (choose one such $U$); finite subfamilies correspond. The
+same holds with $X$ replaced by any subspace containing $K$
+(\cref{topological-spaces:prop:subspace}~(iv)).
+(ii) Let $X$ be compact and $\mathcal C$ a family of closed sets with empty
+intersection. The complements form an open cover; a finite subcover
+$X\setminus C_1,\dots,X\setminus C_n$ gives $C_1\cap\dots\cap C_n=\varnothing$,
+so $\mathcal C$ does not have the finite intersection property. Conversely,
+if an open cover $\mathcal U$ has no finite subcover, the complements of its
+members are closed, have empty intersection, and any finitely many of them
+meet, since the complement of their intersection is a finite union of members
+of $\mathcal U$, which is not $X$.
+\end{proof}
 
 \begin{example}
 \label{compactness:ex:compact}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item Finite spaces, indiscrete spaces and finite unions of compact subsets
-        are compact. A discrete space is compact iff it is finite.
+        are compact (a cover of $K_1\cup K_2$ has a finite subfamily covering
+        $K_1$ and one covering $K_2$). A discrete space is compact iff it is
+        finite.
   \item A cofinite space is compact: one member of a cover leaves out finitely
         many points, and finitely many more members cover them. In fact every
         subset is compact. In the cocountable topology on $\R$, only finite
@@ -193,12 +217,12 @@ only if every net in it has a convergent subnet.
 \emph{Step 2: compact spaces.} Let $X$ be compact and $(x_\alpha)_{\alpha\in D}$ a net. The closed sets
 $T_\alpha=\cl{\{x_\beta:\beta\ge\alpha\}}$ have the finite intersection
 property (an upper bound of $\alpha_1,\dots,\alpha_n$ indexes a point in all
-of them), so some $x$ lies in all of them. Given $N\in\nbhd(x)$ and
+of them), so some $x$ lies in all of them (\cref{compactness:prop:fip}~(ii)). Given $N\in\nbhd(x)$ and
 $\alpha_0$, since $x\in T_{\alpha_0}$, $N$ meets $\{x_\beta:\beta\ge\alpha_0
 \}$: $x$ is a cluster point.
 
 \emph{Step 3: non-compact spaces.} Conversely, suppose $X$ is not compact:
-there is a family $\mathcal C$ of
+by \cref{compactness:prop:fip}~(ii) there is a family $\mathcal C$ of
 closed sets with the finite intersection property and empty intersection.
 Let $D$ be the set of finite subfamilies of $\mathcal C$, directed by
 inclusion, and choose $x_F\in\bigcap F$ for $F\in D$. Let $x\in X$; some
@@ -509,7 +533,7 @@ ultrafilter on $X$ converges, and $X$ is compact.
 
 The proof uses the axiom of choice twice (Zorn's lemma, and choosing the
 limits $x_i$), and this cannot be avoided: Tychonoff's theorem implies the
-axiom of choice. For finitely many factors there is an elementary proof by the
+axiom of choice (a theorem of Kelley, 1950). For finitely many factors there is an elementary proof by the
 ``tube lemma'' (\cref{compactness:exr:tube}). The converse holds: if the
 product is non-empty and compact, so are the factors, as continuous images.
 
@@ -518,11 +542,17 @@ product is non-empty and compact, so are the factors, as continuous images.
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item The Hilbert cube $[0,1]^\N$, the Cantor space $\{0,1\}^\N$
-        (homeomorphic to the Cantor set) and $[0,1]^I$ for any set $I$ are
-        compact.
-  \item The functions $f\colon I\to[-1,1]$ form a compact subset of $\R^I$
-        with pointwise convergence. Closed subsets of it, such as the
-        $1$-Lipschitz functions on a metric space $I$, are compact too. This
+        (homeomorphic to the Cantor set, a fact we do not prove) and
+        $[0,1]^I$ for any set $I$ are compact.
+  \item The functions $f\colon I\to[-1,1]$ form the product $[-1,1]^I$,
+        compact by Tychonoff's theorem; its product topology is the topology
+        of a subspace of $\R^I$, since its basic open sets are the traces of
+        those of $\R^I$. So it is a compact subset of $\R^I$ with pointwise
+        convergence. Closed subsets of it are compact too, such as the
+        $1$-Lipschitz functions on a metric space $I$: they form the
+        intersection of the sets $\{f:\abs{f(s)-f(t)}\le d(s,t)\}$, closed
+        because $f\mapsto f(s)-f(t)$ is continuous (a difference of two
+        coordinates). This
         is the source of many compactness theorems in analysis (for instance
         the Banach--Alaoglu theorem in the companion book on functional
         analysis).
@@ -554,16 +584,24 @@ A space is \emph{locally compact} if every point has a compact
 neighbourhood.
 \end{definition}
 
-$\R^n$, discrete spaces, compact spaces and closed subspaces of locally
-compact spaces are locally compact; $\Q$, the Sorgenfrey line
+$\R^n$ (closed balls are compact), discrete spaces (with $\{x\}$), compact
+spaces (with $X$) and closed subspaces of locally compact spaces are locally
+compact: if $K$ is a compact neighbourhood of $x$ in $X$ and $F\ni x$ is
+closed, $K\cap F$ is closed in $K$, hence compact, and it is a neighbourhood
+of $x$ in $F$. $\Q$ is not: a compact neighbourhood $K$ of $q$ in $\Q$ would
+contain $[q-\eps,q+\eps]\cap\Q$ for some $\eps>0$, which is closed in $K$,
+hence compact, hence closed in $\R$ (\cref{compactness:prop:separate}); but
+its closure in $\R$ is $[q-\eps,q+\eps]$. Nor are the Sorgenfrey line
 (\cref{compactness:exr:sorgenfrey}) and infinite-dimensional normed spaces
-(\cref{metric-compactness:thm:riesz}) are not.
+(\cref{metric-compactness:thm:riesz}).
 
 \begin{definition}[One-point compactification]
 \label{compactness:def:alexandroff}
 Let $X$ be a space and $\infty$ a point not in $X$. On $X^*=X\cup\{\infty\}$,
 declare open the open subsets of $X$ and the sets $\{\infty\}\cup(X\setminus
-K)$ with $K\subset X$ compact and closed.
+K)$ with $K\subset X$ compact and closed. By
+\cref{compactness:thm:alexandroff}~(i) these sets form a topology; $X^*$ with
+it is the \emph{one-point compactification} of $X$.
 \end{definition}
 
 \begin{theorem}[One-point compactification]
@@ -601,7 +639,8 @@ compact. So any union is of one of the two kinds. For finite intersections it
 suffices to treat two sets: two sets of the first kind meet in a set of the
 first kind; $\{\infty\}\cup(X\setminus K_1)$ and $\{\infty\}\cup(X\setminus
 K_2)$ meet in $\{\infty\}\cup(X\setminus(K_1\cup K_2))$, and a finite union of
-compact closed sets is compact and closed; finally
+compact closed sets is compact (\cref{compactness:ex:compact}~(a)) and
+closed; finally
 $U\cap(\{\infty\}\cup(X\setminus K))=U\cap(X\setminus K)$ is open in $X$
 because $K$ is closed.
 
@@ -657,7 +696,11 @@ homeomorphism by \cref{compactness:thm:closed-map}.
         $S^n$ minus the north pole onto $\R^n$
         (\cref{continuous-maps:prop:stereographic}), and $S^n$ is compact
         Hausdorff.
-  \item $\N^*\cong\{0\}\cup\{\frac1n:n\in\N\}$, with $\infty\mapsto0$.
+  \item $\N^*\cong\{0\}\cup\{\frac1n:n\in\N\}$, with $\infty\mapsto0$, by
+        \cref{compactness:thm:alexandroff}~(iii): $Y=\{0\}\cup\{\frac1n\}$ is
+        compact (\cref{compactness:ex:compact}~(c)) and Hausdorff, and
+        $n\mapsto\frac1n$ is a homeomorphism of the discrete space $\N$ onto
+        $Y\setminus\{0\}$, which is discrete too ($\frac1n$ is isolated).
   \item $(0,1)^*$ is a circle and $[0,1)^*\cong[0,1]$
         (\cref{compactness:exr:alexandroff}).
   \item $\Q^*$ is compact and not Hausdorff.

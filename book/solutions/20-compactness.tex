@@ -86,9 +86,13 @@ is $\alpha\ge\alpha_0$ in $D'$). Then $D'$ is directed (an upper bound in $D$ of
 two elements of $D'$ is below some element of $D'$), and
 $(x_\alpha)_{\alpha\in D'}$ is a subnet (the inclusion is cofinal). It lies in
 the closed, hence compact, set $X\setminus N$, so it has a cluster point $y$
-in $X\setminus N$ (Theorem~\ref*{book-compactness:thm:nets}). A cluster point
-of a subnet is a cluster point of the net, so $y$ is a cluster point of
-$(x_\alpha)$ different from $x$: a contradiction.
+in $X\setminus N$ (Theorem~\ref*{book-compactness:thm:nets}); as the
+neighbourhoods of $y$ in $X\setminus N$ are the traces of those in $X$, $y$ is
+a cluster point of the subnet in $X$. A cluster point of a subnet is a
+cluster point of the net: given a neighbourhood $M$ of $y$ and $\alpha_0\in D$,
+take $\beta_0\in D'$ with $\beta_0\ge\alpha_0$, and then $\beta\ge\beta_0$ in
+$D'$ with $x_\beta\in M$. So $y$ is a cluster point of $(x_\alpha)$ different
+from $x$: a contradiction.
 
 % ---------------------------------------------------------------------
 \solution{compactness:exr:alexandroff}
