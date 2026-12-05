@@ -73,6 +73,52 @@ and never left again. Finitely many terms may be anywhere; only the tails
 matter. Criterion (iv) does not mention the metric, only open sets.
 \end{intuition}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.6,>=Stealth]
+  \fill[bookdef!12] (0,0) circle (0.4);
+  \draw[bookdef,dashed,thick] (0,0) circle (0.4);
+  \draw[gray!60] plot[smooth] coordinates {(0.5443,1.0694) (-0.4347,0.5972) (-0.5492,-0.0877) (-0.1397,-0.4327) (0.2756,-0.2744) (0.3253,0.1067) (0.0471,0.3037) (-0.2270,0.1637) (-0.2292,-0.1179) (0.0011,-0.2394) (0.2001,-0.1007) (0.1698,0.1248) (-0.0323,0.1966) (-0.1803,0.0573) (-0.1266,-0.1283) (0.0544,-0.1635) (0.1633,-0.0246) (0.0922,0.1291) (-0.0705,0.1355) (-0.1474,-0.0013) (-0.0635,-0.1275) (0.0821,-0.1107) (0.1318,0.0223) (0.0388,0.1238) (-0.0901,0.0882) (-0.1162,-0.0392) (-0.0173,-0.1182) (0.0951,-0.0673) (0.1006,0.0529) (-0.0015,0.1110)};
+  \fill[bookexample] (0.5443,1.0694) circle (0.6pt) node[anchor=south west,font=\small] {$x_1$};
+  \fill[bookexample] (-0.4347,0.5972) circle (0.6pt) node[anchor=south east,font=\small] {$x_2$};
+  \fill[bookexample] (-0.5492,-0.0877) circle (0.6pt) node[anchor=north east,font=\small] {$x_3$};
+  \fill[bookexample] (-0.1397,-0.4327) circle (0.6pt) node[anchor=north,font=\small] {$x_4$};
+  \fill[bookaccent] (0.2756,-0.2744) circle (0.45pt);
+  \fill[bookaccent] (0.3253,0.1067) circle (0.45pt);
+  \fill[bookaccent] (0.0471,0.3037) circle (0.45pt);
+  \fill[bookaccent] (-0.2270,0.1637) circle (0.45pt);
+  \fill[bookaccent] (-0.2292,-0.1179) circle (0.45pt);
+  \fill[bookaccent] (0.0011,-0.2394) circle (0.45pt);
+  \fill[bookaccent] (0.2001,-0.1007) circle (0.45pt);
+  \fill[bookaccent] (0.1698,0.1248) circle (0.45pt);
+  \fill[bookaccent] (-0.0323,0.1966) circle (0.45pt);
+  \fill[bookaccent] (-0.1803,0.0573) circle (0.45pt);
+  \fill[bookaccent] (-0.1266,-0.1283) circle (0.45pt);
+  \fill[bookaccent] (0.0544,-0.1635) circle (0.45pt);
+  \fill[bookaccent] (0.1633,-0.0246) circle (0.45pt);
+  \fill[bookaccent] (0.0922,0.1291) circle (0.45pt);
+  \fill[bookaccent] (-0.0705,0.1355) circle (0.45pt);
+  \fill[bookaccent] (-0.1474,-0.0013) circle (0.45pt);
+  \fill[bookaccent] (-0.0635,-0.1275) circle (0.45pt);
+  \fill[bookaccent] (0.0821,-0.1107) circle (0.45pt);
+  \fill[bookaccent] (0.1318,0.0223) circle (0.45pt);
+  \fill[bookaccent] (0.0388,0.1238) circle (0.45pt);
+  \fill[bookaccent] (-0.0901,0.0882) circle (0.45pt);
+  \fill[bookaccent] (-0.1162,-0.0392) circle (0.45pt);
+  \fill[bookaccent] (-0.0173,-0.1182) circle (0.45pt);
+  \fill[bookaccent] (0.0951,-0.0673) circle (0.45pt);
+  \fill[bookaccent] (0.1006,0.0529) circle (0.45pt);
+  \fill[bookaccent] (-0.0015,0.1110) circle (0.45pt);
+  \fill[bookpitfall] (0,0) circle (0.6pt) node[below=1pt,font=\small] {$x$};
+  \draw[->,bookdef] (0,0) -- (330:0.4) node[pos=1,below right=-1pt,font=\small] {$\eps$};
+\end{tikzpicture}
+\caption{A sequence converging to $x$ in $\R^2$, with
+$d(x_n,x)=1.2\,n^{-0.7}$. For $\eps=0.4$ the terms $x_1,\dots,x_4$ lie
+outside the ball $\ball x\eps$ and every term from $x_5$ on lies inside it:
+the tail $T_5$ is in the ball. A smaller $\eps$ needs a later index.}
+\label{convergence:fig:convergence}
+\end{figure}
+
 \begin{theorem}[Uniqueness of limits]
 \label{convergence:thm:unique}
 A sequence converges to at most one point.
@@ -119,6 +165,32 @@ Criterion (iv) of \cref{convergence:prop:criteria} uses only open sets.
         of metric decides which sequences converge.
 \end{enumerate}
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=8cm,height=6cm,xmin=0,xmax=1.05,ymin=-0.05,ymax=1.12,
+  axis lines=left,xtick={0,0.5,1},ytick={0,0.5,1},tick label style={font=\small},
+  clip=false,legend pos=north west,legend style={font=\scriptsize,draw=none}]
+  \addplot[thick,bookaccent!42,domain=0:1,samples=150] {x^1}; \addlegendentry{$k=1$}
+  \addplot[thick,bookaccent!44,domain=0:1,samples=150] {x^2}; \addlegendentry{$k=2$}
+  \addplot[thick,bookaccent!50,domain=0:1,samples=150] {x^5}; \addlegendentry{$k=5$}
+  \addplot[thick,bookaccent!60,domain=0:1,samples=150] {x^10}; \addlegendentry{$k=10$}
+  \addplot[thick,bookaccent!100,domain=0:1,samples=150] {x^30}; \addlegendentry{$k=30$}
+  \draw[very thick,bookpitfall] (axis cs:0,0) -- (axis cs:0.995,0);
+  \draw[bookpitfall,fill=white] (axis cs:1,0) circle (2pt);
+  \fill[bookpitfall] (axis cs:1,1) circle (2pt);
+  \node[bookpitfall,font=\small,anchor=south] at (axis cs:0.3,0.01) {limit $f$};
+\end{axis}
+\end{tikzpicture}
+\caption{The functions $f_k(t)=t^k$ of \cref{convergence:ex:spaces}~(d), for
+$k=1,2,5,10,30$, and their pointwise limit $f$, which is $0$ on $[0,1)$ and
+$1$ at $1$. Each $f_k$ climbs from near $0$ to $1$ on a short interval just
+left of $1$, so the largest gap $\sup_t\abs{f_k(t)-f(t)}$ stays equal to $1$:
+the convergence is not uniform. The area between $f_k$ and $0$,
+$\frac1{k+1}$, does tend to $0$.}
+\label{convergence:fig:powers}
+\end{figure}
 
 \begin{proposition}[The metric is continuous]
 \label{convergence:prop:metric-continuous}
@@ -205,6 +277,29 @@ $\ge m$), and $i_m=-(1+\frac1m)$ or $-(1+\frac1{m+1})$. So
 $\limsup x_n=1$ and $\liminf x_n=-1$, and the sequence does not converge.
 For $x_n=n$, $s_m=\infty$ and $i_m=m$, so both are $\infty$.
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=6cm,xmin=0,xmax=21,ymin=-2.15,ymax=1.7,
+  axis lines=middle,xtick={1,5,10,15,20},ytick={-2,-1,1},
+  tick label style={font=\small},xlabel={$n$},clip=false]
+  \addplot[only marks,mark=*,mark size=1.5pt,bookaccent] coordinates {(1,-2.0000) (2,1.5000) (3,-1.3333) (4,1.2500) (5,-1.2000) (6,1.1667) (7,-1.1429) (8,1.1250) (9,-1.1111) (10,1.1000) (11,-1.0909) (12,1.0833) (13,-1.0769) (14,1.0714) (15,-1.0667) (16,1.0625) (17,-1.0588) (18,1.0556) (19,-1.0526) (20,1.0500)};
+  \addplot[const plot,thick,bookdef] coordinates {(1,1.5000) (2,1.5000) (3,1.2500) (4,1.2500) (5,1.1667) (6,1.1667) (7,1.1250) (8,1.1250) (9,1.1000) (10,1.1000) (11,1.0833) (12,1.0833) (13,1.0714) (14,1.0714) (15,1.0625) (16,1.0625) (17,1.0556) (18,1.0556) (19,1.0500) (20,1.0500)};
+  \addplot[const plot,thick,bookexample] coordinates {(1,-2.0000) (2,-1.3333) (3,-1.3333) (4,-1.2000) (5,-1.2000) (6,-1.1429) (7,-1.1429) (8,-1.1111) (9,-1.1111) (10,-1.0909) (11,-1.0909) (12,-1.0769) (13,-1.0769) (14,-1.0667) (15,-1.0667) (16,-1.0588) (17,-1.0588) (18,-1.0526) (19,-1.0526) (20,-1.0476)};
+  \draw[dashed,gray] (axis cs:0,1) -- (axis cs:21,1);
+  \draw[dashed,gray] (axis cs:0,-1) -- (axis cs:21,-1);
+  \node[bookdef,anchor=west,font=\small] at (axis cs:21,1.1) {$s_m\downarrow\limsup=1$};
+  \node[bookexample,anchor=west,font=\small] at (axis cs:21,-1.1) {$i_m\uparrow\liminf=-1$};
+\end{axis}
+\end{tikzpicture}
+\caption{The sequence $x_n=(-1)^n(1+\frac1n)$ of \cref{convergence:ex:limsup}
+(dots), the suprema $s_m$ of its tails (upper staircase) and their infima $i_m$
+(lower staircase). The suprema decrease to $\limsup x_n=1$ and the infima
+increase to $\liminf x_n=-1$; since these differ, the sequence does not
+converge.}
+\label{convergence:fig:limsup}
+\end{figure}
 
 \begin{theorem}[Convergence and limsup, liminf]
 \label{convergence:thm:limsup}
@@ -380,21 +475,32 @@ same holds in $\R^n$.
 \end{theorem}
 
 \begin{proof}
-Let $L=\limsup x_n$, a real number, and $s_m=\sup_{n\ge m}x_n$, which
-decreases to $L$. Let $r>0$ and $m\in\N$. Choose $k\ge m$ with $s_k<L+r$.
-Since $s_k\ge L$, there is $n\ge k$ with $x_n>s_k-r\ge L-r$, and $x_n\le
-s_k<L+r$. So $\ball Lr$ contains some $x_n$ with $n\ge m$; as $m$ is
-arbitrary, it contains infinitely many terms, and $L$ is a cluster point by
-\cref{convergence:thm:cluster}. If $z$ is any cluster point, a subsequence
-$x_{n_j}\to z$ satisfies $x_{n_j}\le s_m$ once $n_j\ge m$, so $z\le s_m$ for
-every $m$ and $z\le L$ (\cref{convergence:exr:inequalities}). The statements
-on $\liminf$ follow by applying these to $(-x_n)$.
+\emph{Step 1: $\limsup x_n$ is a cluster point.} Let $L=\limsup x_n$, a real
+number since the sequence is bounded, and $s_m=\sup_{n\ge m}x_n$, which
+decreases to $L$. Let $r>0$ and $m\in\N$. Since $\inf_ks_k=L<L+r$ and the
+$s_k$ decrease, there is $k\ge m$ with $s_k<L+r$. Since $s_k\ge L$ and $s_k$
+is the supremum of the tail $T_k$, there is $n\ge k$ with
+$x_n>s_k-r\ge L-r$; and $x_n\le s_k<L+r$. So $\ball Lr$ contains some $x_n$
+with $n\ge m$. As $m$ is arbitrary, it contains $x_n$ for infinitely many
+indices $n$, and $L$ is a cluster point by \cref{convergence:thm:cluster}.
 
-In $\R^n$, let $(x^{(k)})$ be bounded. Extract a subsequence along which the
+\emph{Step 2: it is the largest one.} Let $z$ be a cluster point and
+$x_{n_j}\to z$ a subsequence. Fix $m$. Once $n_j\ge m$, the term $x_{n_j}$
+lies in the tail $T_m$, so $x_{n_j}\le s_m$; passing to the limit,
+$z\le s_m$ (\cref{convergence:exr:inequalities}). As $m$ is arbitrary,
+$z\le\inf_ms_m=L$.
+
+\emph{Step 3: the limit inferior.} The cluster points of $(-x_n)$ are the
+opposites of those of $(x_n)$, and $\limsup(-x_n)=-\liminf x_n$. Applying Steps~1 and~2
+to $(-x_n)$ shows that $\liminf x_n$ is the smallest cluster point. In
+particular there is a cluster point, that is, a convergent subsequence.
+
+\emph{Step 4: $\R^n$.} Let $(x^{(k)})$ be bounded. Extract a subsequence along which the
 first coordinates converge, then from it a further subsequence along which
 the second coordinates converge, and so on. After $n$ extractions all
 coordinates converge, and so does the subsequence
-(\cref{convergence:thm:product}).
+(\cref{convergence:thm:product}): a subsequence of a sequence whose $i$-th
+coordinates converge still has convergent $i$-th coordinates.
 \end{proof}
 
 % =====================================================================
