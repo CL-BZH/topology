@@ -37,16 +37,20 @@ You will learn:
 % =====================================================================
 
 For a compact space $K$ and a metric space $Y$, every continuous $f\colon
-K\to Y$ has compact, hence bounded, image, so $\Cont(K,Y)=\Cont_b(K,Y)$ and
+K\to Y$ has compact image (\cref{compactness:prop:basic}), hence bounded
+(\cref{metric-compactness:prop:subsets}), so $\Cont(K,Y)$ is a subset of the
+space $\Bnd(K,Y)$ of bounded maps, and
 \[
   d_\infty(f,g)=\sup_{x\in K}e(f(x),g(x))
 \]
-is a metric, finite and attained. Convergence for $d_\infty$ is uniform
-convergence, and uniform limits of continuous maps are continuous
-(\cref{continuity:thm:uniform-limit}, whose proof works for any topological
-space $K$). So $\Cont(K,Y)$ is complete when $Y$ is
-(\cref{completeness:thm:functions}), and $\Cont(K)=\Cont(K,\R)$ with
-$\norm f_\infty=\max\abs f$ is a Banach space.
+is a metric on it (\cref{metric-spaces:def:sup-metric}). If $K\ne\varnothing$,
+the supremum is attained, since $x\mapsto e(f(x),g(x))$ is continuous on the
+compact space $K$ (\cref{compactness:prop:basic}~(iii)). Convergence for
+$d_\infty$ is uniform convergence, and uniform limits of continuous maps are
+continuous (\cref{continuous-maps:lem:uniform-limit}), so $\Cont(K,Y)$ is
+closed in $\Bnd(K,Y)$. Hence $\Cont(K,Y)$ is complete when $Y$ is
+(\cref{completeness:thm:functions,completeness:thm:subsets}), and
+$\Cont(K)=\Cont(K,\R)$ with $\norm f_\infty=\max\abs f$ is a Banach space.
 
 \begin{definition}[Equicontinuity]
 \label{function-spaces:def:equicontinuous}
@@ -62,7 +66,12 @@ The point is that one $\delta$ serves every member of the family. A family
 of $L$-Lipschitz maps is uniformly equicontinuous ($\delta=\eps/L$); so is a
 family of differentiable functions on an interval with
 $\abs{f'}\le L$, by the mean value theorem. The family $f_n(x)=x^n$ on $[0,1]$
-is not equicontinuous at $1$, and $\sin(nx)$ is equicontinuous at no point.
+is not equicontinuous at $1$: for every $\delta\in(0,1)$, $f_n(1)-f_n(1-\frac\delta2)
+=1-(1-\frac\delta2)^n\to1$. The family $\sin(nx)$ on $\R$ is equicontinuous at
+no point $x_0$: for every $\delta>0$ and $n>\frac\pi\delta$, $n(x_0+h)$ runs over
+an interval of length $2n\delta>2\pi$ as $h$ runs over $(-\delta,\delta)$, so
+$\sin(n(x_0+h))$ takes the values $1$ and $-1$, one of which is at distance at
+least $1$ from $\sin(nx_0)$.
 
 \begin{lemma}
 \label{function-spaces:lem:uniform-equi}
@@ -98,7 +107,8 @@ $\Cont(K,Y)$ if and only if
   \item for each $x\in K$, the set $\mathcal F(x)=\{f(x):f\in\mathcal F\}$ is
         relatively compact in $Y$.
 \end{enumerate}
-For $Y=\R^n$, (ii) means that $\mathcal F$ is pointwise bounded.
+For $Y=\R^n$, (ii) means that $\mathcal F$ is pointwise bounded
+(\cref{metric-compactness:thm:heine-borel}).
 \end{theorem}
 
 \begin{proof}
@@ -123,7 +133,9 @@ For sufficiency, assume (i) and (ii); we first show that every sequence
 $(f_n)$ in $\mathcal F$ has a subsequence converging in $\Cont(K,Y)$.
 
 \emph{Step 3: convergence on a dense set.} A compact metric space is
-separable; let $D=\{d_1,d_2,\dots\}$ be dense in $K$. By (ii), $(f_n(d_1))$
+separable (it is Lindelöf, since every open cover has a finite subcover;
+apply \cref{bases-neighbourhoods:thm:metric}); let $D=\{d_1,d_2,\dots\}$ be
+dense in $K$. By (ii), $(f_n(d_1))$
 lies in a compact set, so it has a convergent subsequence; from it extract a
 subsequence converging at $d_2$; and so on. The diagonal sequence (the $k$-th
 term of the $k$-th subsequence), which we still write $(f_n)$, is from its
@@ -134,9 +146,9 @@ every point of $D$.
 let $\delta$ be given by uniform equicontinuity
 (\cref{function-spaces:lem:uniform-equi}): $d(x,x')<\delta$ implies
 $e(f(x),f(x'))<\eps$ for all $f\in\mathcal F$. As $K$ is totally bounded, it
-has a $\frac\delta2$-net $x_1,\dots,x_m$; by density, choose $d_i'\in D$ with
+has a $\frac\delta2$-net $x_1,\dots,x_r$; by density, choose $d_i'\in D$ with
 $d(x_i,d_i')<\frac\delta2$. The balls $\ball{d_i'}{\delta}$ then cover $K$.
-Choose $N$ with $e(f_n(d_i'),f_m(d_i'))<\eps$ for $i=1,\dots,m$ and $m,n\ge
+Choose $N$ with $e(f_n(d_i'),f_m(d_i'))<\eps$ for $i=1,\dots,r$ and $m,n\ge
 N$. For $x\in K$, pick $i$ with $d(x,d_i')<\delta$; then
 \[
   e(f_n(x),f_m(x))\le e(f_n(x),f_n(d_i'))+e(f_n(d_i'),f_m(d_i'))
@@ -240,15 +252,44 @@ The \emph{length} of a path $\gamma\colon[a,b]\to X$ in a metric space is
 \]
 \end{definition}
 
-Adding a point to a partition does not decrease the sum (triangle
-inequality). Hence $\ell(\gamma)\ge d(\gamma(a),\gamma(b))$, and length is
-additive: $\ell(\gamma|_{[a,c]})=\ell(\gamma|_{[a,b']})+\ell(\gamma|_{[b',c]})$
-for $a<b'<c$ (refine partitions to contain $b'$). If $\gamma$ is
-$L$-Lipschitz, every sum is at most $L\sum(t_i-t_{i-1})$, so
-$\ell(\gamma)\le L(b-a)$. A path can have infinite length: on $[0,1]$,
-$t\mapsto t\cos\frac\pi t$ (with value $0$ at $0$) takes the values
-$\frac{(-1)^k}k$ at $\frac1k$, and the sums over these points are partial
-sums of the harmonic series, larger than $\sum\frac1k$.
+The length of the restriction of a path to a one-point interval is $0$.
+
+\begin{lemma}[Properties of length]
+\label{function-spaces:lem:length}
+Let $\gamma\colon[a,b]\to X$ be a path.
+\begin{enumerate}[label=(\roman*)]
+  \item Adding a point to a partition does not decrease the sum, and
+        $\ell(\gamma)\ge d(\gamma(a),\gamma(b))$.
+  \item For $a<b'<c\le b$,
+        $\ell(\gamma|_{[a,c]})=\ell(\gamma|_{[a,b']})+\ell(\gamma|_{[b',c]})$.
+  \item If $\gamma$ is $L$-Lipschitz, $\ell(\gamma)\le L(b-a)$.
+  \item If $\phi\colon[c,d]\to[a,b]$ is an increasing affine bijection,
+        $\ell(\gamma\circ\phi)=\ell(\gamma)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If a point $s$ is added between $t_{i-1}$ and $t_i$, the term
+$d(\gamma(t_{i-1}),\gamma(t_i))$ of the sum is replaced by
+\[
+  d(\gamma(t_{i-1}),\gamma(s))+d(\gamma(s),\gamma(t_i)),
+\]
+which is not smaller, by the triangle inequality.
+The partition $a<b$ gives the inequality. (ii) Given a partition of $[a,c]$,
+add $b'$: by (i) the sum does not decrease, and it splits into a sum over a
+partition of $[a,b']$ and one over a partition of $[b',c]$; so it is at most
+the right-hand side. Conversely, a partition of $[a,b']$ and one of $[b',c]$
+together form a partition of $[a,c]$, whose sum is the sum of the two; taking
+suprema over each of them gives the other inequality. (iii) Every sum is at
+most $\sum_iL(t_i-t_{i-1})=L(b-a)$. (iv) $\phi$ maps the partitions of
+$[c,d]$ bijectively onto those of $[a,b]$, with the same sums.
+\end{proof}
+
+A path can have infinite length: on $[0,1]$, $t\mapsto t\cos\frac\pi t$ (with
+value $0$ at $0$) takes the value $\frac{(-1)^j}j$ at $\frac1j$. Consecutive
+values differ by $\frac1j+\frac1{j+1}$, so the sum over the partition
+$0<\frac1k<\dots<\frac12<1$ is at least $\frac12+\dots+\frac1k$, which is
+unbounded.
 
 \begin{figure}[ht]
 \centering
@@ -272,8 +313,8 @@ sums of the harmonic series, larger than $\sum\frac1k$.
   \fill[bookpitfall] (axis cs:0.0833,0.0833) circle (1.2pt);
 \end{axis}
 \end{tikzpicture}
-\caption{The path $t\mapsto t\cos\frac\pi t$ on $[0,1]$ (blue) has infinite
-length. At $t=\frac1k$ it takes the value $\frac{(-1)^k}k$ (red points), and
+\caption{The path $t\mapsto t\cos\frac\pi t$ on $[0,1]$ (blue, drawn from
+$t=0.02$, joined to $(0,0)$ by a segment) has infinite length. At $t=\frac1k$ it takes the value $\frac{(-1)^k}k$ (red points), and
 consecutive red values differ by $\frac1k+\frac1{k+1}$, so the partition
 through the first $k$ of these points (the dashed polygon joins them) has sum
 at least $\frac12+\dots+\frac1k$, which is unbounded.}
@@ -290,7 +331,8 @@ same end points and the same image as $\gamma$, namely $g(s(t)/\ell)=
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: monotonicity.} For $t<t'$, additivity gives
+\emph{Step 1: monotonicity.} For $t<t'$, additivity
+(\cref{function-spaces:lem:length}~(ii)) gives
 $s(t')=s(t)+\ell(\gamma|_{[t,t']})\ge s(t)$.
 
 \emph{Step 2: right continuity at $t_0<1$.} Let
@@ -307,7 +349,8 @@ with a point $t_1<t_0$ added to a partition of $[0,t_0]$.
 \emph{Step 3: the reparametrization.} By the intermediate value theorem $s$
 maps $[0,1]$ onto $[0,\ell]$, so every $u\in[0,1]$ is $s(t)/\ell$ for some
 $t$. If
-$s(t)=s(t')$ with $t<t'$, then $d(\gamma(t),\gamma(t'))\le\ell(\gamma|_{[t,
+$s(t)=s(t')$ with $t<t'$, then by \cref{function-spaces:lem:length}~(i)
+$d(\gamma(t),\gamma(t'))\le\ell(\gamma|_{[t,
 t']})=s(t')-s(t)=0$, so $\gamma(t)=\gamma(t')$ and $g$ is well defined on
 $[0,1]$; it has the same end points and image as $\gamma$.
 
@@ -327,10 +370,16 @@ finite length. Then there is a path from $a$ to $b$ of minimum length.
 \end{theorem}
 
 \begin{proof}
-Let $m>0$ be the infimum of the lengths of paths from $a$ to $b$, and
-$\gamma_n$ paths with $\ell(\gamma_n)=\ell_n\to m$, $\ell_n\le m+1$. By
-\cref{function-spaces:prop:arc-length} we may assume that $\gamma_n$ is
-$\ell_n$-Lipschitz on $[0,1]$. The paths $\gamma_n$ are $(m+1)$-Lipschitz
+Let $m$ be the infimum of the lengths of paths from $a$ to $b$; it is at
+least $d(a,b)>0$ (\cref{function-spaces:lem:length}~(i)). Let $\gamma_n$ be
+paths with $\ell(\gamma_n)=\ell_n\to m$, $\ell_n\le m+1$, reparametrized on
+$[0,1]$ by affine maps, which does not change their lengths
+(\cref{function-spaces:lem:length}~(iv)). By
+\cref{function-spaces:prop:arc-length}, $\gamma_n$ can be replaced by an
+$\ell_n$-Lipschitz path on $[0,1]$ with the same end points, whose length is
+between $m$ and $\ell_n$ (\cref{function-spaces:lem:length}~(iii)); so we may
+assume that $\gamma_n$ is $\ell_n$-Lipschitz, with lengths still tending to
+$m$. The paths $\gamma_n$ are $(m+1)$-Lipschitz
 and satisfy $\gamma_n(0)=a$, so by \cref{function-spaces:cor:lipschitz} a
 subsequence converges uniformly to a path $\gamma$, with $\gamma(0)=a$ and
 $\gamma(1)=b$. Passing to the limit in $d(\gamma_n(u),\gamma_n(v))\le
@@ -341,8 +390,13 @@ By definition of $m$, $\ell(\gamma)=m$.
 Properness cannot be dropped: in $X=\{z\in\C:\abs z>1\}$, the paths from $-2$
 to $2$ have lengths greater than, and arbitrarily close to, the length of the
 path that runs along tangent segments and an arc of the unit circle, which is
-not in $X$ (Ó Searcóid's Example~12.9.4). In $\R^n$ with the Euclidean norm,
-the shortest path is the segment; for other norms it need not be unique.
+not in $X$ (Ó Searcóid's Example~12.9.4). In a normed space, the segment
+from $a$ to $b$ has length $\norm{b-a}$ (the sums along a segment all equal
+$\norm{b-a}$), the least possible; for the Euclidean norm it is the only
+shortest path up to reparametrization, a fact we do not prove. For the norm
+$\norm\cdot_\infty$ on $\R^2$ shortest paths need not be unique: the path
+from $(0,0)$ to $(1,0)$ through $(\frac12,\frac12)$ along two segments has
+length $\frac12+\frac12=1$ as well.
 
 % =====================================================================
 \section{The Stone--Weierstrass theorem}
@@ -401,7 +455,10 @@ $\mathcal A$ is dense in $\Cont(K)$.
 
 \begin{proof}
 \emph{Step 1: the closure $\overline{\mathcal A}$ is a lattice.} The closure
-of a subalgebra is a subalgebra (sums and products are continuous). If
+of a subalgebra is a subalgebra: if $f_n\to f$ and $g_n\to g$ uniformly, then
+$f_n+g_n\to f+g$, $\lambda f_n\to\lambda f$ and, by
+$\norm{f_ng_n-fg}_\infty\le\norm{f_n}_\infty\norm{g_n-g}_\infty
++\norm g_\infty\norm{f_n-f}_\infty$, $f_ng_n\to fg$. If
 $f\in\overline{\mathcal A}$, $f\ne0$, then $\abs f=\norm f_\infty
 \abs{f/\norm f_\infty}$ is a uniform limit of $\norm f_\infty
 q_n(f^2/\norm f_\infty^2)$, which are in $\overline{\mathcal A}$ (constant
@@ -412,8 +469,9 @@ $\max\{f,g\}=\frac12(f+g+\abs{f-g})$ and $\min\{f,g\}$.
 \R$ there is $h\in\mathcal A$ with $h(x)=\alpha$, $h(y)=\beta$: take $f$ with
 $f(x)\ne f(y)$ and $h=\alpha+(\beta-\alpha)\frac{f-f(x)}{f(y)-f(x)}$.
 
-\emph{Step 3.} Let $g\in\Cont(K)$ and $\eps>0$. Fix $x$. For each $y$, step 2
-gives $h_y\in\mathcal A$ with $h_y(x)=g(x)$, $h_y(y)=g(y)$. The open sets
+\emph{Step 3.} Let $g\in\Cont(K)$ and $\eps>0$. Fix $x$. For each $y\ne x$, step 2
+gives $h_y\in\mathcal A$ with $h_y(x)=g(x)$, $h_y(y)=g(y)$; for $y=x$ take the
+constant $h_x=g(x)$. The open sets
 $\{h_y<g+\eps\}$ contain $y$ and cover $K$; let $\phi_x$ be the minimum of
 finitely many $h_y$ whose sets cover $K$. Then $\phi_x\in\overline{\mathcal
 A}$, $\phi_x<g+\eps$ on $K$ and $\phi_x(x)=g(x)$. The open sets
@@ -439,8 +497,13 @@ A}$ and $g-\eps<\psi<g+\eps$. So $g\in\overline{\mathcal A}$.
 (i) Polynomials form an algebra with the constants, and the coordinates
 separate points. A polynomial is approximated uniformly on the bounded set
 $K$ by rounding its coefficients to rationals, and there are countably many
-rational polynomials. (ii) Continuous $2\pi$-periodic functions are the
-continuous functions on the circle $S^1$ (\cref{ch:quotients}); trigonometric
+rational polynomials. (ii) The map $p(t)=(\cos t,\sin t)$ is a quotient map from $\R$ onto $S^1$
+(\cref{quotients:ex:groups}, after scaling by $2\pi$), identifying exactly the
+points that differ by a multiple of $2\pi$; so by
+\cref{quotients:thm:universal} the continuous $2\pi$-periodic functions are
+exactly the $F\circ p$ with $F\in\Cont(S^1)$, with the same supremum norm,
+and $\cos kt$, $\sin kt$ are of this form (they are polynomials in $\cos t$
+and $\sin t$); trigonometric
 polynomials form an algebra (by the product formulas for sine and cosine),
 contain the constants, and $\cos t$, $\sin t$ separate the points of the
 circle.
@@ -487,11 +550,15 @@ $w=\frac\pi2\frac{x-y}{\norm{x-y}^2}$ and $b=-w\cdot y$; then $\cos(w\cdot
 x+b)=\cos\frac\pi2=0$ and $\cos(w\cdot y+b)=1$.
 
 \emph{ReLU.} Let $g\in\Cont(K)$ and $\eps>0$. Take $h=\sum_jc_j\cos(w_j\cdot x
-+b_j)$ with $\norm{g-h}_\infty<\eps$. Each $t_j=w_j\cdot x+b_j$ ranges over a
-compact interval $[\alpha_j,\beta_j]$ as $x$ ranges over $K$. On that
-interval, $\cos$ is uniformly continuous, so the piecewise linear function
-$p_j$ that interpolates it at sufficiently many equally spaced points is
-within $\eps/(\sum_k\abs{c_k}+1)$ of it. A continuous piecewise linear function
++b_j)$ with $\norm{g-h}_\infty<\eps$. As $x$ ranges over the compact set $K$,
+$t_j=w_j\cdot x+b_j$ stays in a bounded interval $[\alpha_j,\beta_j]$ with
+$\alpha_j<\beta_j$. On that interval, $\cos$ is uniformly continuous; let
+$\eta=\eps/(\sum_k\abs{c_k}+1)$ and $\delta$ such that $\abs{\cos s-\cos
+t}<\eta$ for $\abs{s-t}<\delta$. The piecewise linear function $p_j$ that
+interpolates $\cos$ at equally spaced points of spacing less than $\delta$ is
+within $\eta$ of it: on each piece, $p_j(t)$ is a convex combination of the
+values of $\cos$ at the two neighbouring nodes, both within $\eta$ of
+$\cos t$. A continuous piecewise linear function
 on $[\alpha_j,\beta_j]$ with breakpoints $\tau_1<\dots<\tau_r$ is
 \[
   p_j(t)=p_j(\alpha_j)+s_0\max\{t-\alpha_j,0\}
