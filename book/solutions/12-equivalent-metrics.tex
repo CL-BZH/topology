@@ -2,17 +2,6 @@
 \solchapter{ch:equivalent-metrics}{Equivalent Metrics and Norms}
 
 % ---------------------------------------------------------------------
-\solution{equivalent-metrics:exr:pullback}
-For $a,b\in X$, $e(a,b)=m(f(a),f(b))$, so the identity
-$(X,d)\to(X,e)$ satisfies the $\eps$--$\delta$ condition at $a$ (respectively
-the uniform condition, respectively a Lipschitz bound) exactly when
-$f\colon(X,d)\to(Y,m)$ does: both conditions read ``$d(a,b)<\delta$ implies
-$m(f(a),f(b))<\eps$'' (respectively $m(f(a),f(b))\le C\,d(a,b)$). Likewise
-the identity $(X,e)\to(X,d)$ corresponds to $f^{-1}\colon(f(X),m)\to(X,d)$,
-with $u=f(a)$, $v=f(b)$: ``$m(u,v)<\delta$ implies
-$d(f^{-1}(u),f^{-1}(v))<\eps$''.
-
-% ---------------------------------------------------------------------
 \solution{equivalent-metrics:exr:snowflake}
 \emph{Metric.} Positivity and symmetry are clear. For the triangle
 inequality, $\abs{a-c}\le\abs{a-b}+\abs{b-c}\le\bigl(\sqrt{\abs{a-b}}
@@ -73,7 +62,7 @@ $\norm x'\le C\norm x$. By symmetry, $\norm x\le C'\norm x'$.
 \solution{equivalent-metrics:exr:gdelta}
 $\R\setminus\{0\}$ is open in the complete space $\R$, and the open disc is
 open in $\R^2$; both are completely metrizable by
-Exercise~\ref*{book-completeness:exr:open}. The irrationals are not open (every
+Proposition~\ref*{book-equivalent-metrics:prop:open-complete}. The irrationals are not open (every
 interval around an irrational contains rationals). They are dense, and they
 equal $\bigcap_{q\in\Q}(\R\setminus\{q\})$, a countable intersection of open
 sets.

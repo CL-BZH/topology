@@ -100,9 +100,11 @@ notions that are defined by open sets alone.
   \item If $f\colon X\to Y$ is injective and $m$ is a metric on $Y$, the
         pull-back $e(a,b)=m(f(a),f(b))$ is weaker than $d$ iff $f$ is
         continuous, and stronger iff $f^{-1}\colon f(X)\to X$ is continuous
-        (\cref{equivalent-metrics:exr:pullback}). So $\abs{e^a-e^b}$ and
-        $\abs{\frac1a-\frac1b}$ (on $(0,\infty)$) are topologically equivalent
-        to the Euclidean metric.
+        (\cref{equivalent-metrics:prop:pullback} below). So $\abs{e^a-e^b}$
+        (with $f=\exp$, whose inverse $\log$ is continuous on $(0,\infty)$)
+        and $\abs{\frac1a-\frac1b}$ on $(0,\infty)$ (with $f(a)=\frac1a$, its
+        own inverse) are topologically equivalent to the Euclidean
+        metric.
   \item On $\Cont[0,1]$, the supremum metric is stronger than $d_1$, since
         $d_1\le d_\infty$, and not equivalent: the tents $f_n(t)=\max\{1-nt,0\}$
         converge to $0$ for $d_1$, not for $d_\infty$.
@@ -155,6 +157,28 @@ Lipschitz implies uniform implies topological, for comparison and for
 equivalence. Each kind of equivalence is an equivalence relation, because
 identity maps compose.
 
+\begin{proposition}[Pull-back metrics]
+\label{equivalent-metrics:prop:pullback}
+Let $f\colon X\to Y$ be injective, $(X,d)$ and $(Y,m)$ metric spaces, and
+$e(a,b)=m(f(a),f(b))$, a metric on $X$. Then $e$ is topologically, uniformly
+or Lipschitz weaker than $d$ if and only if $f$ is continuous, uniformly
+continuous or Lipschitz, and stronger if and only if $f^{-1}\colon f(X)\to X$
+is.
+\end{proposition}
+
+\begin{proof}
+$e$ is a metric since $m$ is one and $f$ is injective ($e(a,b)=0$ forces
+$f(a)=f(b)$, so $a=b$). For $a,b\in X$, $e(a,b)=m(f(a),f(b))$, so the
+identity $(X,d)\to(X,e)$ satisfies the $\eps$--$\delta$ condition at $a$
+(respectively the uniform condition, respectively a Lipschitz bound) exactly
+when $f\colon(X,d)\to(Y,m)$ does: both conditions read ``$d(a,b)<\delta$
+implies $m(f(a),f(b))<\eps$'' (respectively $m(f(a),f(b))\le C\,d(a,b)$).
+Likewise the identity $(X,e)\to(X,d)$ corresponds to $f^{-1}\colon
+(f(X),m)\to(X,d)$, with $u=f(a)$, $v=f(b)$: both conditions read
+``$m(u,v)<\delta$ implies $d(f^{-1}(u),f^{-1}(v))<\eps$'' (respectively
+$d(f^{-1}(u),f^{-1}(v))\le C\,m(u,v)$).
+\end{proof}
+
 \begin{theorem}[What each equivalence preserves]
 \label{equivalent-metrics:thm:preserve}
 If $d$ and $e$ are
@@ -166,8 +190,8 @@ If $d$ and $e$ are
         sequences, complete sets, totally bounded sets, and uniformly
         continuous maps into and out of $X$;
   \item Lipschitz equivalent, they have in addition the same bounded sets,
-        proper subsets (closed balls compact), and Lipschitz maps into and
-        out of $X$.
+        subsets that are proper metric spaces (closed balls compact), and
+        Lipschitz maps into and out of $X$.
 \end{enumerate}
 \end{theorem}
 
@@ -254,8 +278,10 @@ $d_{\arctan}$ of \cref{metric-spaces:ex:exp-arctan} has the same open sets as
 the usual metric of $\R$ ($\arctan$ is a homeomorphism onto its image), but
 $(n)$ is $d_{\arctan}$-Cauchy, since $\arctan n\to\frac\pi2$, and has no
 $d_{\arctan}$-limit, since a limit $x$ would satisfy $\arctan x=\frac\pi2$. So $\R$ is
-complete for one metric and not for the other.
-(\cref{equivalent-metrics:fig:arctan}).
+complete for one metric and not for the other
+(\cref{equivalent-metrics:fig:arctan}). For normed spaces even more is
+true: a normed space homeomorphic to a complete metric space is complete
+(\emph{Functional Analysis}, Chapter~4), a consequence of Baire's theorem.
 
 \begin{figure}[ht]
 \centering
@@ -265,10 +291,10 @@ complete for one metric and not for the other.
   yticklabels={$\frac\pi4$,$\frac\pi2$},tick label style={font=\small},clip=false]
   \addplot[thick,bookaccent,domain=0:21,samples=150] {rad(atan(x))};
   \draw[dashed,gray] (axis cs:-1,1.5708) -- (axis cs:21,1.5708);
-  \foreach \n in {1,2,3,4,5,6,8,10,13,16,20} {
+  \foreach \n in {1,...,20} {
     \addplot[only marks,mark=*,mark size=1.3pt,bookpitfall] coordinates {(\n,0)};
     \addplot[only marks,mark=*,mark size=1.3pt,bookpitfall] coordinates {(\n,{rad(atan(\n))})};}
-  \foreach \n in {1,2,3,4,5,6,8,10,13,16,20} {
+  \foreach \n in {1,...,20} {
     \addplot[only marks,mark=-,mark size=3pt,bookdef] coordinates {(0,{rad(atan(\n))})};}
 \end{axis}
 \end{tikzpicture}
@@ -278,9 +304,7 @@ $\arctan n$ (marked on the vertical axis) crowd towards $\frac\pi2$: the sequenc
 $(n)$ is Cauchy for $d_{\arctan}$, and its would-be limit, a real number with
 arctangent $\frac\pi2$, does not exist.}
 \label{equivalent-metrics:fig:arctan}
-\end{figure} For normed spaces even more is
-true: a normed space homeomorphic to a complete metric space is complete
-(\emph{Functional Analysis}, Chapter~4), a consequence of Baire's theorem.
+\end{figure}
 
 So, for a model with finitely many parameters, ``$\theta_k$ converges'' and
 ``$\theta_k$ is bounded'' mean the same thing for every norm on parameter
@@ -335,12 +359,53 @@ says what each kind of map preserves. Note that equivalence of the
 \begin{definition}[Completely metrizable]
 \label{equivalent-metrics:def:complete-metrizable}
 A metric space is \emph{completely metrizable} if it is homeomorphic to a
-complete metric space; equivalently, its metric is topologically equivalent
-to a complete metric.
+complete metric space.
 \end{definition}
 
-Open subsets of complete spaces are completely metrizable
-(\cref{completeness:exr:open}); so is $(0,1)$, homeomorphic to $\R$. Baire's
+Equivalently, its metric is topologically equivalent to a complete metric.
+Indeed, if $h\colon(X,d)\to(Y,m)$ is a homeomorphism onto a complete space,
+the pull-back $e(a,b)=m(h(a),h(b))$ is topologically equivalent to $d$
+(\cref{equivalent-metrics:prop:pullback}, with $h$ and $h^{-1}$ continuous),
+and $(X,e)$ is complete, since $h$ is an isometry from $(X,e)$ onto $(Y,m)$.
+Conversely, if $d$ is topologically equivalent to a complete metric $e$, the
+identity $(X,d)\to(X,e)$ is a homeomorphism.
+
+\begin{proposition}[Open subsets of complete spaces]
+\label{equivalent-metrics:prop:open-complete}
+An open subset $U$ of a complete metric space $(X,d)$ is completely
+metrizable.
+\end{proposition}
+
+\begin{proof}
+If $U=X$ there is nothing to prove, and $U=\varnothing$ is complete. Otherwise
+let $g(x)=\frac1{\dist(x,X\setminus U)}$ for $x\in U$, and
+$e(x,y)=d(x,y)+\abs{g(x)-g(y)}$.
+
+\emph{Step 1: $e$ is a metric on $U$.} $g$ is defined and continuous on $U$:
+$\dist(x,X\setminus U)>0$ for $x\in U$ because $X\setminus U$ is closed, and
+$x\mapsto\dist(x,X\setminus U)$ is continuous. The term $\abs{g(x)-g(y)}$ is
+non-negative, symmetric, and satisfies the triangle inequality (that of $\R$);
+adding it to $d$ gives a metric, since $e(x,y)=0$ forces $d(x,y)=0$.
+
+\emph{Step 2: same open sets.} Since $e\ge d$, $B_e(x;r)\subset B_d(x;r)$,
+so $d$-open sets are $e$-open. Conversely, given $x\in U$ and $\eps>0$,
+continuity of $g$ at $x$ gives $\delta'$ with $\abs{g(y)-g(x)}<\frac\eps2$
+for $d(x,y)<\delta'$; for $\delta=\min\{\delta',\frac\eps2\}$,
+$B_d(x;\delta)\subset B_e(x;\eps)$ (balls in $U$). Apply
+\cref{open-closed:prop:same-topology}.
+
+\emph{Step 3: $(U,e)$ is complete.} Let $(x_n)$ be $e$-Cauchy. It is
+$d$-Cauchy, so $x_n\to z$ in $X$. Also $\abs{g(x_n)-g(x_m)}\le e(x_n,x_m)$,
+so $(g(x_n))$ is Cauchy, hence bounded, say by $M$. Since
+$\dist(x_n,X\setminus U)\to\dist(z,X\setminus U)$
+(\cref{convergence:prop:metric-continuous}) and
+$\dist(x_n,X\setminus U)\ge\frac1M$, this limit is positive
+(\cref{convergence:lem:inequalities}); so $z\in U$. Then $x_n\to z$ in
+$(U,d)$, hence in $(U,e)$ by Step~2.
+\end{proof}
+
+For $U=(0,1)\subset\R$, $\dist(x,\R\setminus U)=\min\{x,1-x\}$. The interval
+$(0,1)$ is also homeomorphic to $\R$. Baire's
 theorem holds in completely metrizable spaces, since its hypothesis and
 conclusion are topological. Hence $\Q$ is not completely metrizable: it is
 the union of countably many closed sets $\{q\}$ with empty interior.
@@ -409,14 +474,6 @@ and coarser) rather than metrics; see \cref{ch:topological-spaces}.
 
 \section*{Exercises}
 \addcontentsline{toc}{section}{Exercises}
-
-\begin{exercise}[Pull-back metrics]
-\label{equivalent-metrics:exr:pullback}
-Let $f\colon X\to Y$ be injective, $(X,d)$ and $(Y,m)$ metric spaces, and
-$e(a,b)=m(f(a),f(b))$. Show that $e$ is topologically, uniformly or
-Lipschitz weaker than $d$ iff $f$ is continuous, uniformly continuous or
-Lipschitz, and stronger iff $f^{-1}\colon f(X)\to X$ is.
-\end{exercise}
 
 \begin{exercise}[The snowflake metric]
 \label{equivalent-metrics:exr:snowflake}
