@@ -45,9 +45,27 @@ $q^{-1}(V)$ open in $X$. A surjection $q\colon X\to Y$ between spaces is a
 open in $Y$ iff $q^{-1}(V)$ is open in $X$.
 \end{definition}
 
-The quotient topology is a topology, since preimages commute with unions and
-intersections, and it is the finest topology on $Y$ making $q$ continuous.
-Equivalently, $F$ is closed in $Y$ iff $q^{-1}(F)$ is closed in $X$.
+\begin{proposition}
+\label{quotients:prop:quotient-topology}
+Let $q\colon X\to Y$ be a surjection from a space $X$ onto a set $Y$.
+\begin{enumerate}[label=(\roman*)]
+  \item The quotient topology is a topology on $Y$.
+  \item It is the finest topology on $Y$ for which $q$ is continuous.
+  \item For it, $F\subset Y$ is closed if and only if $q^{-1}(F)$ is closed
+        in $X$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $q^{-1}(\varnothing)=\varnothing$ and $q^{-1}(Y)=X$ are open, and
+preimages commute with unions and intersections
+(\cref{sets:prop:preimages}), so unions and finite intersections of sets of
+the quotient topology are in it. (ii) $q$ is continuous for it by
+definition; if $q$ is continuous for a topology $\topo$ on $Y$, every
+$V\in\topo$ has $q^{-1}(V)$ open, so $V$ is in the quotient topology.
+(iii) $q^{-1}(Y\setminus F)=X\setminus q^{-1}(F)$, so $Y\setminus F$ is open
+iff $q^{-1}(F)$ is closed.
+\end{proof}
 
 \begin{theorem}[Universal property]
 \label{quotients:thm:universal}
@@ -67,8 +85,11 @@ Compositions of quotient maps are quotient maps.
 \end{proposition}
 
 \begin{proof}
-If $q$ is open and $q^{-1}(V)$ is open, then $V=q(q^{-1}(V))$ (surjectivity)
-is open. The closed case is the same with closed sets. If $q_1,q_2$ are
+If $V$ is open, $q^{-1}(V)$ is open by continuity. Conversely, let
+$q^{-1}(V)$ be open. If $q$ is open, then $V=q(q^{-1}(V))$ (surjectivity) is
+open. If $q$ is closed, then $q^{-1}(Y\setminus V)=X\setminus q^{-1}(V)$ is
+closed, so $Y\setminus V=q(q^{-1}(Y\setminus V))$ is closed, and $V$ is
+open. If $q_1,q_2$ are
 quotient maps, $(q_2\circ q_1)^{-1}(V)$ is open iff $q_2^{-1}(V)$ is open iff
 $V$ is open.
 \end{proof}
@@ -132,7 +153,12 @@ original space is compact and the target metric (or Hausdorff), the gluing
 Each map below is a continuous surjection from a compact subset of a
 Euclidean space onto a subset of a Euclidean space, identifying exactly the
 indicated points; by \cref{quotients:thm:induced} the quotient is homeomorphic
-to the image.
+to the image. In (a)--(c), $(\cos2\pi t,\sin2\pi t)$ determines $t$ modulo
+$1$, so two points of $[0,1]$ have the same image iff they are equal or are
+$0$ and $1$; in (c) the four corners are therefore identified with each
+other, as the two rules generate. (For the torus of revolution, the first
+two coordinates determine $2\pi x$ modulo $2\pi$ and the radius
+$2+\cos2\pi y\ge1$, which with $\sin2\pi y$ determines $y$ modulo $1$.)
 \begin{enumerate}[label=(\alph*)]
   \item \emph{Circle.} $[0,1]$ with $0\sim1$: $t\mapsto(\cos2\pi t,\sin2\pi
         t)$ onto $S^1$.
@@ -148,14 +174,32 @@ to the image.
           \sin2\pi x,\ s\sin\pi x\bigr),\quad s=y-\tfrac12 ,
         \]
         a segment of length $1$ turning half a turn while its centre goes
-        once around the unit circle.
+        once around the unit circle. Since $\abs s\le\frac12$, the factor
+        $1+s\cos\pi x\ge\frac12$ is positive, so the first two coordinates
+        determine $2\pi x$ modulo $2\pi$. For $x\in(0,1)$, the pair
+        $(s\cos\pi x,s\sin\pi x)$ then determines $s$. The points with $x=0$
+        go to $(1+s,0,0)$ and those with $x=1$ to $(1-s,0,0)$, which agree
+        exactly when $s'=-s$, that is, $y'=1-y$.
   \item \emph{Sphere.} The closed disc $D^n$ with its boundary $S^{n-1}$
-        collapsed to a point is homeomorphic to $S^n$
-        (\cref{quotients:exr:collapse}).
+        collapsed to a point is homeomorphic to $S^n$: send $x\in D^n$ to the
+        point of $S^n$ at angle $\pi\norm x$ from the north pole in the
+        direction of $x$, that is,
+        $x\mapsto\bigl(\sin(\pi\norm x)\frac x{\norm x},\cos(\pi\norm x)\bigr)$
+        for $x\ne0$ and $0\mapsto(0,\dots,0,1)$. The angle $\pi\norm x$ and the
+        direction $\frac x{\norm x}$ determine the image when $\norm x<1$, and
+        the image is the south pole exactly when $\norm x=1$. The map is
+        continuous (at $0$ because $\sin(\pi\norm x)\to0$ and
+        $\cos(\pi\norm x)\to1$) and onto: a point $(\sin\theta\,v,\cos\theta)$
+        with $\theta\in(0,\pi)$ and $\norm v=1$ is the image of
+        $\frac\theta\pi v$.
   \item \emph{Projective spaces.} $\R P^n=S^n/(x\sim-x)$, the space of lines
         through $0$ in $\R^{n+1}$. The map $x\mapsto xx^\top$ from $S^n$ to
-        symmetric matrices identifies exactly $x$ and $-x$ (since $xx^\top$
-        determines $x$ up to sign), so $\R P^n$ is homeomorphic to the set of
+        symmetric matrices identifies exactly $x$ and $-x$: if
+        $xx^\top=yy^\top$, applying both sides to $y$ gives
+        $(x\cdot y)x=y$, and $\norm y=1$ forces $x\cdot y=\pm1$. Its image is
+        the set of rank-one orthogonal projections ($xx^\top$ is the
+        orthogonal projection onto $\R x$, and a rank-one orthogonal
+        projection onto $\R x$, $\norm x=1$, is $xx^\top$). So $\R P^n$ is homeomorphic to the set of
         rank-one orthogonal projections in $\R^{(n+1)\times(n+1)}$, a compact
         subset of a Euclidean space; in particular it is metrizable.
 \end{enumerate}
@@ -227,10 +271,16 @@ so the Möbius band of the gluing diagram is homeomorphic to this surface.}
 \label{quotients:ex:groups}
 If a group $G$ acts on $X$ by homeomorphisms, $x\sim gx$ defines the orbit
 space $X/G$. For instance $\R/\Z\cong S^1$ and $\R^n/\Z^n\cong(S^1)^n$, the
-$n$-torus: the map $t\mapsto e^{2\pi it}$ is continuous, surjective, open (it
-maps small open intervals onto open arcs) and identifies exactly the points
-differing by an integer, so it is a quotient map
-(\cref{quotients:prop:recognize}). Here the domain is not compact, and
+$n$-torus. The map $p(t)=e^{2\pi it}$ is continuous, surjective, and
+identifies exactly the points differing by an integer. It is open: every
+open subset of $\R$ is a union of intervals $(a,b)$ with $b-a<1$, and $p$
+maps such an interval onto $S^1$ minus the closed arc
+$\{e^{2\pi it}:b\le t\le a+1\}$, the image of a compact set, hence compact
+and closed. So $p$ is a quotient map (\cref{quotients:prop:recognize}), and
+$\R/\Z\cong S^1$ by \cref{quotients:thm:induced}. For $\R^n$, the map
+$(t_i)\mapsto(p(t_i))$ is open as well, since it maps a box $\prod_i(a_i,b_i)$
+onto the product of the open sets $p((a_i,b_i))$, and every open set of
+$\R^n$ is a union of boxes. Here the domain is not compact, and
 openness replaces the compactness argument.
 \end{example}
 
@@ -238,27 +288,27 @@ openness replaces the compactness argument.
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=7cm,height=7.5cm,view={25}{20},axis lines=none,
-  xmin=-1.3,xmax=1.3,ymin=-1.3,ymax=1.3,zmin=-0.3,zmax=2.6,clip=false]
+  xmin=-1.3,xmax=1.3,ymin=-1.3,ymax=1.3,zmin=-0.9,zmax=2.6,clip=false]
   \addplot3[thick,bookaccent,domain=0:2.5,samples=200,samples y=0]
     ({cos(deg(2*pi*x))},{sin(deg(2*pi*x))},{x});
   \addplot3[thick,bookdef,domain=0:1,samples=80,samples y=0]
-    ({cos(deg(2*pi*x))},{sin(deg(2*pi*x))},{-0.3});
+    ({cos(deg(2*pi*x))},{sin(deg(2*pi*x))},{-0.9});
   \foreach \t in {0.15,1.15,2.15} {
     \addplot3[only marks,mark=*,mark size=1.6pt,bookpitfall] coordinates
       {({cos(deg(2*pi*\t))},{sin(deg(2*pi*\t))},{\t})};
     \addplot3[dashed,gray] coordinates
-      {({cos(deg(2*pi*\t))},{sin(deg(2*pi*\t))},{\t}) ({cos(deg(2*pi*\t))},{sin(deg(2*pi*\t))},{-0.3})};}
+      {({cos(deg(2*pi*\t))},{sin(deg(2*pi*\t))},{\t}) ({cos(deg(2*pi*\t))},{sin(deg(2*pi*\t))},{-0.9})};}
   \addplot3[only marks,mark=*,mark size=2pt,bookpitfall] coordinates
-    {({cos(deg(2*pi*0.15))},{sin(deg(2*pi*0.15))},{-0.3})};
+    {({cos(deg(2*pi*0.15))},{sin(deg(2*pi*0.15))},{-0.9})};
   \node[bookaccent,font=\small] at (axis cs:1.2,0,2.4) {$\R$};
-  \node[bookdef,font=\small] at (axis cs:1.35,0,-0.45) {$S^1$};
+  \node[bookdef,font=\small] at (axis cs:1.35,0,-1.05) {$S^1$};
 \end{axis}
 \end{tikzpicture}
 \caption{The quotient map $t\mapsto e^{2\pi it}$ of \cref{quotients:ex:groups},
 with the real line drawn as a helix above the circle so that the map is the
 vertical projection. The points $0.15$, $1.15$ and $2.15$ (red), which differ by
-integers, lie above one another and are sent to the same point of $S^1$: the
-circle is $\R/\Z$.}
+integers, lie above one another and are sent to the same point of $S^1$ (the
+lowest red point): the circle is $\R/\Z$.}
 \label{quotients:fig:helix}
 \end{figure}
 
@@ -285,13 +335,14 @@ discontinuous on the circle.
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item $\R/\Q$: identify $x\sim y$ when $x-y\in\Q$. Every non-empty open
-        set of the quotient has a saturated open preimage, which is dense
-        (it contains a translate of an interval by all rationals), and the
-        quotient topology is indiscrete
+        set of the quotient has a saturated open preimage, which contains an
+        interval $I$ and all its rational translates, hence $I+\Q=\R$; so
+        the quotient topology is indiscrete
         (\cref{quotients:exr:rationals}).
   \item $\R/(0,1)$, collapsing an open interval: the point $[\frac12]$ and
         the point $[0]$ cannot be separated, since every saturated open set
-        containing $0$ meets $(0,1)$.
+        containing $0$ meets $(0,1)$, hence contains $(0,1)$, a class: every
+        open set containing $[0]$ contains $[\frac12]$.
   \item \emph{The line with two origins}: two copies of $\R$ glued along
         $\R\setminus\{0\}$. Every point has a neighbourhood homeomorphic to
         $\R$, but the two origins cannot be separated
@@ -301,9 +352,11 @@ discontinuous on the circle.
 
 \begin{proposition}
 \label{quotients:prop:hausdorff}
-If $X/{\sim}$ is Hausdorff, every class is closed in $X$. If $f\colon X\to Y$
-is continuous and constant on classes, with $Y$ Hausdorff, and $\bar f$ is
-injective, then $X/{\sim}$ is Hausdorff.
+If $X/{\sim}$ is Hausdorff, every class is closed in $X$. Let $f\colon X\to Y$
+be continuous and constant on classes, with $Y$ Hausdorff. Then
+$\bar f([x])=f(x)$ is well defined, and continuous by
+\cref{quotients:thm:universal}; if $\bar f$ is injective, then $X/{\sim}$ is
+Hausdorff.
 \end{proposition}
 
 \begin{proof}
