@@ -64,6 +64,27 @@ criterion for continuity, and (iii)$\Leftrightarrow$(iv) the sequential one
 (\cref{continuity:thm:global}).
 \end{proof}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.6]
+  \fill[bookaccent!10] (-1,-1) rectangle (1,1);
+  \draw[thick,bookaccent] (-1,-1) rectangle (1,1);
+  \fill[bookdef!20] (0,0) circle (1);
+  \draw[thick,bookdef] (0,0) circle (1);
+  \fill (0,0) circle (1.1pt) node[below,font=\small] {$x$};
+  \draw[->,bookdef] (0,0) -- (135:1) node[pos=0.6,above right=-2pt,font=\scriptsize] {$s$};
+  \draw[->,bookaccent] (0,0) -- (1,0) node[pos=0.6,below,font=\scriptsize] {$r$};
+  \node[bookaccent,font=\small,anchor=west] at (1.05,0.8) {$B_e(x;r)$};
+  \node[bookdef,font=\small,anchor=west] at (1.05,0.25) {$B_d(x;s)$};
+\end{tikzpicture}
+\caption{Criterion (ii) of \cref{equivalent-metrics:thm:compare}, for $d=d_2$
+and $e=d_\infty$ on $\R^2$: the $e$-ball of radius $r$ about $x$ (a square)
+contains the $d$-ball about $x$ of radius $s=r$ (the inscribed disc). The
+square in turn lies in the disc of radius $\sqrt2\,r$, so each metric is
+stronger than the other.}
+\label{equivalent-metrics:fig:compare}
+\end{figure}
+
 Topologically equivalent metrics have the same open and closed sets, the same
 closures, interiors and dense sets, the same convergent sequences, the same
 continuous maps into and out of $X$, and the same compact sets: all the
@@ -89,6 +110,28 @@ notions that are defined by open sets alone.
         metric: every set is open for it.
 \end{enumerate}
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=8cm,height=5cm,xmin=0,xmax=1.02,ymin=0,ymax=1.1,
+  axis lines=left,xtick={0,0.125,0.25,0.5,1},
+  xticklabels={$0$,$\frac18$,$\frac14$,$\frac12$,$1$},ytick={1},
+  tick label style={font=\small},
+  legend style={font=\scriptsize,draw=none,at={(0.98,0.95)},anchor=north east}]
+  \addplot[thick,bookexample,domain=0:1,samples=300] {max(1-1*x,0)}; \addlegendentry{$n=1$}
+  \addplot[thick,bookdef,domain=0:1,samples=300] {max(1-2*x,0)}; \addlegendentry{$n=2$}
+  \addplot[thick,bookpitfall,domain=0:1,samples=300] {max(1-4*x,0)}; \addlegendentry{$n=4$}
+  \addplot[thick,bookaccent,domain=0:1,samples=300] {max(1-8*x,0)}; \addlegendentry{$n=8$}
+\end{axis}
+\end{tikzpicture}
+\caption{The functions $f_n(t)=\max\{1-nt,0\}$ of
+\cref{equivalent-metrics:ex:topological}~(c), for $n=1,2,4,8$. The area under
+$f_n$ is $\frac1{2n}$, so $d_1(f_n,0)\to0$; but $f_n(0)=1$, so
+$d_\infty(f_n,0)=1$ for every $n$: the sequence converges for $d_1$ and not for
+$d_\infty$.}
+\label{equivalent-metrics:fig:tents}
+\end{figure}
 
 % =====================================================================
 \section{Uniform and Lipschitz equivalence}
@@ -211,7 +254,31 @@ $d_{\arctan}$ of \cref{metric-spaces:ex:exp-arctan} has the same open sets as
 the usual metric of $\R$ ($\arctan$ is a homeomorphism onto its image), but
 $(n)$ is $d_{\arctan}$-Cauchy, since $\arctan n\to\frac\pi2$, and has no
 $d_{\arctan}$-limit, since a limit $x$ would satisfy $\arctan x=\frac\pi2$. So $\R$ is
-complete for one metric and not for the other. For normed spaces even more is
+complete for one metric and not for the other.
+(\cref{equivalent-metrics:fig:arctan}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.2cm,xmin=-1,xmax=21,ymin=-0.2,ymax=1.85,
+  axis lines=middle,xtick={1,2,3,5,10,20},ytick={0.7854,1.5708},
+  yticklabels={$\frac\pi4$,$\frac\pi2$},tick label style={font=\small},clip=false]
+  \addplot[thick,bookaccent,domain=0:21,samples=150] {rad(atan(x))};
+  \draw[dashed,gray] (axis cs:-1,1.5708) -- (axis cs:21,1.5708);
+  \foreach \n in {1,2,3,4,5,6,8,10,13,16,20} {
+    \addplot[only marks,mark=*,mark size=1.3pt,bookpitfall] coordinates {(\n,0)};
+    \addplot[only marks,mark=*,mark size=1.3pt,bookpitfall] coordinates {(\n,{rad(atan(\n))})};}
+  \foreach \n in {1,2,3,4,5,6,8,10,13,16,20} {
+    \addplot[only marks,mark=-,mark size=3pt,bookdef] coordinates {(0,{rad(atan(\n))})};}
+\end{axis}
+\end{tikzpicture}
+\caption{The metric $d_{\arctan}(a,b)=\abs{\arctan a-\arctan b}$ on $\R$. The
+integers $n$ (on the horizontal axis) are evenly spaced, but their images
+$\arctan n$ (marked on the vertical axis) crowd towards $\frac\pi2$: the sequence
+$(n)$ is Cauchy for $d_{\arctan}$, and its would-be limit, a real number with
+arctangent $\frac\pi2$, does not exist.}
+\label{equivalent-metrics:fig:arctan}
+\end{figure} For normed spaces even more is
 true: a normed space homeomorphic to a complete metric space is complete
 (\emph{Functional Analysis}, Chapter~4), a consequence of Baire's theorem.
 
