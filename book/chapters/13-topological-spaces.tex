@@ -84,6 +84,55 @@ Let $X$ be a set.
 \end{enumerate}
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.3]
+  \begin{scope}[xshift=0cm]
+    \draw[thick,bookaccent] (0,0) circle (0.28);
+    \draw[thick,bookexample,rounded corners=8pt] (-0.42,-0.58) rectangle (1.42,0.42);
+    \draw[thick,rounded corners=10pt] (-0.62,-0.82) rectangle (2.62,0.66);
+    \fill (0,0) circle (1.5pt) node[below=7pt,font=\small] {$a$};
+    \fill (1,0) circle (1.5pt) node[below=7pt,font=\small] {$b$};
+    \fill (2,0) circle (1.5pt) node[below=7pt,font=\small] {$c$};
+    \node[font=\small,bookdef,align=center] at (1,-1.2) {topology};
+  \end{scope}
+  \begin{scope}[xshift=4.3cm]
+    \draw[thick,bookaccent] (0,0) circle (0.28);
+    \draw[thick,bookdef] (1,0) circle (0.28);
+    \draw[thick,bookexample,rounded corners=8pt] (-0.42,-0.58) rectangle (1.42,0.42);
+    \draw[thick,rounded corners=10pt] (-0.62,-0.82) rectangle (2.62,0.66);
+    \fill (0,0) circle (1.5pt) node[below=7pt,font=\small] {$a$};
+    \fill (1,0) circle (1.5pt) node[below=7pt,font=\small] {$b$};
+    \fill (2,0) circle (1.5pt) node[below=7pt,font=\small] {$c$};
+    \node[font=\small,bookdef,align=center] at (1,-1.2) {topology};
+  \end{scope}
+  \begin{scope}[yshift=-2.9cm]
+    \draw[thick,bookaccent] (0,0) circle (0.28);
+    \draw[thick,bookdef] (1,0) circle (0.28);
+    \draw[thick,rounded corners=10pt] (-0.62,-0.82) rectangle (2.62,0.66);
+    \fill (0,0) circle (1.5pt) node[below=7pt,font=\small] {$a$};
+    \fill (1,0) circle (1.5pt) node[below=7pt,font=\small] {$b$};
+    \fill (2,0) circle (1.5pt) node[below=7pt,font=\small] {$c$};
+    \node[font=\small,bookpitfall,align=center] at (1,-1.35) {not a topology:\\$\{a\}\cup\{b\}$ missing};
+  \end{scope}
+  \begin{scope}[xshift=4.3cm,yshift=-2.9cm]
+    \draw[thick,bookexample,rounded corners=8pt] (-0.42,-0.58) rectangle (1.42,0.42);
+    \draw[thick,bookkey,rounded corners=8pt] (0.58,-0.66) rectangle (2.42,0.5);
+    \draw[thick,rounded corners=10pt] (-0.62,-0.82) rectangle (2.62,0.66);
+    \fill (0,0) circle (1.5pt) node[below=7pt,font=\small] {$a$};
+    \fill (1,0) circle (1.5pt) node[below=7pt,font=\small] {$b$};
+    \fill (2,0) circle (1.5pt) node[below=7pt,font=\small] {$c$};
+    \node[font=\small,bookpitfall,align=center] at (1,-1.35) {not a topology:\\$\{a,b\}\cap\{b,c\}$ missing};
+  \end{scope}
+\end{tikzpicture}
+\caption{Four families of subsets of $\{a,b,c\}$; each drawn curve is a member,
+and $\varnothing$ belongs to every family. The first two are topologies. The
+third is not closed under unions: $\{a\}\cup\{b\}=\{a,b\}$ is not in it. The
+fourth is not closed under intersections: $\{a,b\}\cap\{b,c\}=\{b\}$ is not in
+it.}
+\label{topological-spaces:fig:families}
+\end{figure}
+
 \begin{mlthread}[Topologies without a metric]
 Two topologies used in machine learning theory are not given by a metric in
 an obvious way. On the set of all functions $\R^d\to\R$, \emph{pointwise
@@ -196,6 +245,26 @@ comparable with the cofinite one (\cref{topological-spaces:exr:compare}).
 For metrics, ``finer'' is ``topologically stronger''
 (\cref{equivalent-metrics:thm:compare}).
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.6cm,y=1.05cm,every node/.style={font=\small}]
+  \node[draw,rounded corners] (dis) at (0,3) {discrete $\Pow(\R)$};
+  \node[draw,rounded corners] (us) at (0,2) {usual};
+  \node[draw,rounded corners] (cf) at (-1.4,1) {cofinite};
+  \node[draw,rounded corners] (ray) at (1.4,1) {right rays};
+  \node[draw,rounded corners] (ind) at (0,0) {indiscrete $\{\varnothing,\R\}$};
+  \draw[thick] (ind) -- (cf) -- (us) -- (dis);
+  \draw[thick] (ind) -- (ray) -- (us);
+  \node[gray,align=center] at (0,1) {not\\comparable};
+  \draw[->,gray] (3.0,0.1) -- (3.0,2.9) node[midway,right,align=left] {finer:\\more open sets};
+\end{tikzpicture}
+\caption{Some topologies on $\R$, ordered by inclusion: a line joins a coarser
+topology (below) to a finer one (above). The cofinite topology and the
+topology of right rays are both coarser than the usual one, and neither
+contains the other (\cref{topological-spaces:exr:compare}).}
+\label{topological-spaces:fig:compare}
+\end{figure}
+
 \begin{proposition}[Intersections of topologies]
 \label{topological-spaces:prop:intersection}
 Any intersection of topologies on $X$ is a topology. Hence, for every family
@@ -276,6 +345,37 @@ If $x\ne y$ and $r=\frac12d(x,y)$, the balls $\ball xr$ and $\ball yr$ are
 disjoint. One-point sets are closed in a metric space. The subspace topology
 is induced by the restricted metric.
 \end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.2]
+  \fill[bookaccent!12] (0,0) circle (0.9); \draw[thick,bookaccent] (0,0) circle (0.9);
+  \fill[bookdef!12] (2,0) circle (0.9); \draw[thick,bookdef] (2,0) circle (0.9);
+  \fill (0,0) circle (1.4pt) node[below,font=\small] {$x$};
+  \fill (2,0) circle (1.4pt) node[below,font=\small] {$y$};
+  \draw[dashed] (0,0) -- (2,0);
+  \node[font=\small,above] at (1,0.02) {$d$};
+  \node[bookaccent,font=\small] at (-0.75,1.0) {$\ball xr$};
+  \node[bookdef,font=\small] at (2.75,1.0) {$\ball yr$};
+  \begin{scope}[xshift=5.2cm]
+    \fill[bookpitfall!10] (-0.9,-0.9) rectangle (2.9,0.9);
+    \draw[thick] (-0.9,0) -- (2.9,0) node[right,font=\small] {$\R$};
+    \fill (0,0) circle (1.4pt) node[below,font=\small] {$x$};
+    \fill (2,0) circle (1.4pt) node[below,font=\small] {$y$};
+    \foreach \t in {-0.5,0.45,1.3,2.6} {\draw[thick,bookpitfall,fill=white] (\t,0) circle (2pt);}
+    \foreach \t in {0.8,1.7} {\draw[thick,bookaccent,fill=white] (\t,0) circle (2pt);}
+    \node[font=\small,align=center] at (1,-1.35) {cofinite: $U\ni x$ and $V\ni y$\\miss finitely many points each};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: in a metric space, two points at distance $d$ lie in the
+disjoint balls of radius $r=\frac d2$, so metric spaces are Hausdorff
+(\cref{topological-spaces:prop:metrizable-hausdorff}). Right: in the cofinite
+topology on $\R$, an open set containing $x$ misses only finitely many points
+(red), and so does one containing $y$ (blue); since $\R$ is infinite, the two
+sets meet, and $x,y$ cannot be separated
+(\cref{topological-spaces:ex:non-metrizable}).}
+\label{topological-spaces:fig:hausdorff}
+\end{figure}
 
 \begin{example}[Non-metrizable spaces]
 \label{topological-spaces:ex:non-metrizable}
