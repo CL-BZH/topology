@@ -1,0 +1,163 @@
+% Essentials of Chapter 19: Connectedness
+\esschapter{ch:connectedness}{Connectedness}{A space is connected when it
+is not the union of two disjoint non-empty open sets. The connected subsets
+of $\R$ are the intervals; continuous images of connected spaces are
+connected, which gives the intermediate value theorem. Path-connected spaces
+are connected, and for open sets of $\R^n$ the two notions agree.}
+
+Throughout, $X$ and $Y$ are topological spaces.
+
+\esssection{Connected spaces}
+
+\begin{essdef}[3]{Connected space}{connectedness:def:connected}
+$X$ is disconnected if $X=U\cup V$ with $U$, $V$ open, disjoint and
+non-empty (a separation), and connected otherwise. A subset is connected
+if it is connected as a subspace; this does not depend on the ambient
+space (\bk{connectedness:lem:subsets}).
+\end{essdef}
+
+\begin{essthm}[3]{Criteria}{connectedness:prop:criteria}
+The following are equivalent: $X$ is connected; the only subsets of $X$
+that are open and closed are $\varnothing$ and $X$; every proper non-empty
+subset has non-empty boundary; every continuous map from $X$ to the
+discrete space $\{0,1\}$ is constant.
+\end{essthm}
+
+\begin{essex}[2]{Connected and disconnected spaces}{connectedness:ex:connected}
+Discrete spaces with two or more points are disconnected; indiscrete and
+infinite cofinite spaces are connected. $\Q$ is disconnected by
+$(-\infty,\sqrt2)\cap\Q$ and $(\sqrt2,\infty)\cap\Q$; so is
+$\R\setminus\{0\}$. A countable metric space with two or more points is
+disconnected.
+\end{essex}
+
+\begin{essthm}[3]{Connected subsets of $\R$}{connectedness:thm:intervals}
+A subset of $\R$ is connected if and only if it is an interval.
+\end{essthm}
+
+\begin{essproof}[3]{Intervals are connected}{connectedness:thm:intervals}
+If $I$ is not an interval, some $c\notin I$ lies between two points of
+$I$, and $(-\infty,c)$, $(c,\infty)$ separate $I$. Conversely, suppose open
+$U$, $V$ split an interval $I$, with $a\in I\cap U$, $b\in I\cap V$, $a<b$.
+Let $s=\sup([a,b]\cap U)\in I$. If $s\in U$, then $s<b$ and $U$ contains
+$[s,s+\eps)$; if $s\in V$, then $s>a$ and $V$ contains $(s-\eps,s]$, which
+then misses $U$. Both contradict the definition of $s$.
+\end{essproof}
+
+\begin{essthm}[3]{Continuous images; intermediate value theorem}{connectedness:thm:image}
+A continuous image of a connected space is connected. Hence, if $X$ is
+connected and $f\colon X\to\R$ is continuous, $f(X)$ is an interval: $f$
+takes every value between two of its values (\bk{connectedness:cor:ivt}).
+On a non-empty connected compact metric space, in particular on $[a,b]$,
+the image is $[\min f,\max f]$ (\bk{connectedness:cor:compact-intervals}).
+\end{essthm}
+
+\begin{essthm}[2]{Fixed points in dimension one}{connectedness:cor:fixed}
+Every continuous $f\colon[0,1]\to[0,1]$ has a fixed point: apply the
+intermediate value theorem to $f(x)-x$, which is $\ge0$ at $0$ and $\le0$
+at $1$.
+\end{essthm}
+
+\begin{essthm}[3]{Unions, closures, products}{connectedness:prop:unions}
+A union of connected sets with a common point is connected; more
+generally, so is a union of connected sets any two of which are joined by
+a finite chain of members, consecutive members meeting. If $A$ is
+connected and $A\subset B\subset\cl A$, then $B$ is connected; in
+particular $\cl A$ is. A product of non-empty spaces is connected if and
+only if every factor is (\bk{connectedness:thm:products}).
+\end{essthm}
+
+\esssection{Components and paths}
+
+\begin{essdef}[3]{Component, totally disconnected}{connectedness:def:component}
+The component $C_x$ of $x$ is the union of all connected sets containing
+$x$; it is the largest connected set containing $x$. The components
+partition $X$ and are closed; if there are finitely many, they are also
+open (\bk{connectedness:prop:components}). $X$ is totally disconnected if
+every component is a point.
+\end{essdef}
+
+\begin{essex}[2]{Components}{connectedness:ex:components}
+$\Q$, the irrationals and the Cantor set are totally disconnected, without
+being discrete. In $\{0\}\cup\{\frac1n\}$ the component $\{0\}$ is not
+open. The components of an open subset of $\R$ are open intervals. The
+invertible $n\times n$ real matrices form a disconnected open set of
+$\R^{n\times n}$ ($\det$ takes both signs and never $0$).
+\end{essex}
+
+\begin{essdef}[3]{Path, path-connected}{connectedness:def:path}
+A path from $a$ to $b$ is a continuous $\gamma\colon[0,1]\to X$ with
+$\gamma(0)=a$, $\gamma(1)=b$. $X$ is path-connected if any two points are
+joined by a path. Path-connected spaces are connected, and continuous
+images of path-connected spaces are path-connected
+(\bk{connectedness:thm:path-connected}).
+\end{essdef}
+
+\begin{essex}[3]{The topologist's sine curve}{connectedness:ex:sine}
+$S=\Gamma\cup J$ with $\Gamma=\{(x,\sin\frac1x):0<x\le1\}$ and $J=\{0\}
+\times[-1,1]$ is the closure of the path-connected set $\Gamma$, so it is
+connected; but no path joins $(0,0)$ to $(1,\sin1)$: connected does not
+imply path-connected.
+\end{essex}
+
+\begin{essthm}[3]{Open connected sets in $\R^n$}{connectedness:thm:open}
+An open subset $U$ of $\R^n$ (or of a normed space) is connected if and
+only if it is path-connected, and then any two points of $U$ are joined by
+a polygonal path in $U$.
+\end{essthm}
+
+\begin{essproof}[2]{Polygonal paths}{connectedness:thm:open}
+Fix $a\in U$. The set of points of $U$ joined to $a$ by a polygonal path is
+open (a ball around such a point lies in $U$ and is convex), and so is its
+complement in $U$ (same argument). By connectedness it is all of $U$.
+\end{essproof}
+
+\begin{essthm}[2]{Removing points}{connectedness:prop:removing}
+$\R$ is not homeomorphic to $\R^n$ for $n\ge2$; no two of $(0,1)$,
+$[0,1)$, $[0,1]$ are homeomorphic; there is no continuous injection from
+$\R^2$ (or a disc) into $\R$. Removing a point disconnects $\R$ but not
+$\R^n$, $n\ge2$.
+\end{essthm}
+
+\begin{essmethod}[3]{prove a set is connected, or is not}
+\begin{steps}
+  \item Connected: show it is path-connected, a continuous image of a
+        connected set, a chained union of connected sets, or squeezed
+        between a connected set and its closure.
+  \item Not connected: exhibit a separation, a non-trivial clopen set, or a
+        continuous non-constant map to $\{0,1\}$ (for instance a continuous
+        real function taking two signs and never $0$).
+  \item To distinguish spaces up to homeomorphism, count the components
+        after removing a point.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Connected does not imply path-connected: the topologist's sine
+        curve.
+  \item Components need not be open: $\{0\}$ in $\{0\}\cup\{\frac1n\}$.
+  \item Totally disconnected does not mean discrete: $\Q$, the Cantor set.
+  \item The interior of a connected set need not be connected: two closed
+        discs of radius $1$ centred at $(\pm1,0)$ touch at the origin, and
+        their interior is two disjoint open discs
+        (\exr{connectedness:exr:interior}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{connectedness:exr:antipodal}: every continuous $f\colon
+        S^1\to\R$ has $f(x)=f(-x)$ for some $x$ (\stars{3}).
+  \item \exr{connectedness:exr:sublevel}: sublevel sets of a convex
+        function are path-connected (\stars{2}).
+  \item \exr{connectedness:exr:interior}: the interior of a connected
+        set need not be connected; two disjoint connected sets can have a
+        connected union.
+  \item \exr{connectedness:exr:cofinite}: an infinite cofinite space,
+        and $\R$ with the cocountable topology, are connected.
+  \item \exr{connectedness:exr:gl}: the invertible $2\times2$ matrices with
+        positive determinant form a path-connected set, so
+        $\mathrm{GL}_2(\R)$ has two components.
+\end{tight}
+\end{essexercises}

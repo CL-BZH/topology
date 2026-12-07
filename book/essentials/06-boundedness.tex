@@ -1,0 +1,156 @@
+% Essentials of Chapter 6: Bounded and Totally Bounded Sets
+\esschapter{ch:boundedness}{Bounded and Totally Bounded Sets}{Bounded sets
+lie in a ball; bounded maps carry the supremum metric, whose convergence is
+uniform convergence; totally bounded sets are covered by finitely many
+balls of every radius, which is the same as every sequence having a Cauchy
+subsequence.}
+
+Throughout, $(X,d)$ is a metric space.
+
+\esssection{Bounded sets and bounded maps}
+
+\begin{essthm}[2]{Criteria for boundedness}{boundedness:prop:criteria}
+For a non-empty $A\subset X$ and any $z\in X$: $A$ is bounded ($\diam
+A<\infty$) $\iff$ $A$ lies in some ball about $z$ $\iff$ $A$ lies in some
+ball. Subsets, closures and finite unions of bounded sets are bounded; a
+subset of a product with any $\mu_p$ is bounded if and only if each
+projection is; convergent and Cauchy sequences are bounded
+(\bk{boundedness:prop:operations}).
+\end{essthm}
+
+\begin{essex}[2]{Boundedness depends on the metric}{boundedness:ex:metric}
+$\min\{d,1\}$ has the same open sets as $d$ and makes every set bounded. On
+$(0,\infty)$ with $e(a,b)=\abs{\frac1a-\frac1b}$, $\N$ is bounded and
+$\{\frac1n\}$ unbounded, the reverse of the Euclidean case, with the same
+open sets. Boundedness is not a topological property.
+\end{essex}
+
+\begin{essdef}[3]{Bounded maps, supremum metric}{boundedness:def:bounded-functions}
+For a non-empty set $S$ and a metric space $(Y,e)$, $f\colon S\to Y$ is
+bounded if $f(S)$ is bounded. On the set $\Bnd(S,Y)$ of bounded maps,
+$d_\infty(f,g)=\sup_{x\in S}e(f(x),g(x))$ is a metric
+(\bk{boundedness:prop:sup-metric}); for $S=\N$, $Y=\R$ this is
+$\ell^\infty$, which contains the strictly smaller spaces $c$ (convergent
+sequences) and $c_0$ (sequences tending to $0$)
+(\bk{boundedness:ex:sequence-spaces}).
+\end{essdef}
+
+\begin{essdef}[3]{Pointwise and uniform convergence}{boundedness:def:uniform}
+For $f_n,f\colon S\to Y$: $(f_n)$ converges pointwise to $f$ if $f_n(x)\to
+f(x)$ for every $x\in S$, and uniformly if $\sup_{x\in S}e(f_n(x),f(x))\to0$
+(the suprema being finite from some $n$ on).
+\end{essdef}
+
+\begin{essthm}[3]{Uniform convergence}{boundedness:prop:uniform}
+Uniform convergence implies pointwise convergence to the same limit; a
+uniform limit of bounded maps is bounded; for bounded maps, uniform
+convergence is convergence in $(\Bnd(S,Y),d_\infty)$.
+\end{essthm}
+
+\begin{essex}[3]{Pointwise but not uniform}{boundedness:ex:pointwise}
+On $[0,1]$, $x^n$ tends pointwise to the function equal to $0$ on $[0,1)$
+and $1$ at $1$, with $\sup_x\abs{x^n-f(x)}=1$: not uniformly; on $[0,a]$,
+$a<1$, it is uniform. The moving bump $\max\{0,1-\abs{nx-1}\}$ tends to $0$
+pointwise, with supremum $1$. On $(0,\infty)$, $\frac1{nx}\to0$ pointwise,
+not uniformly.
+\end{essex}
+
+\begin{essthm}[1]{Attaining bounds}{boundedness:prop:attain}
+If $f\colon S\to\R$ is bounded and $f(S)$ is closed in $\R$, then $f$ has a
+largest and a smallest value.
+\end{essthm}
+
+\begin{essdef}[2]{Hausdorff distance}{boundedness:def:hausdorff}
+On the set $\mathcal F(X)$ of non-empty, closed, bounded subsets of $X$,
+$h(A,B)=\max\{\sup_{a\in A}\dist(a,B),\sup_{b\in B}\dist(b,A)\}$ is a
+metric with $h(\{x\},\{y\})=d(x,y)$ (\bk{boundedness:thm:hausdorff}). For
+the discs $\cball02$ and $\cball01$ of $\R^2$, $h=1$
+(\bk{boundedness:ex:hausdorff}).
+\end{essdef}
+
+\esssection{Totally bounded sets}
+
+\begin{essdef}[3]{$\eps$-net, totally bounded set}{boundedness:def:totally-bounded}
+For $S\subset X$ and $\eps>0$, a finite $F\subset X$ is an $\eps$-net for
+$S$ if every point of $S$ is within $\eps$ of a point of $F$. A subset
+$S$ of $X$ is totally bounded if it has an $\eps$-net for every $\eps>0$; the
+smallest
+size of an $\eps$-net is the covering number $N(S,\eps)$. A totally
+bounded set is bounded (\bk{boundedness:prop:tb-bounded}).
+\end{essdef}
+
+\begin{essthm}[3]{Totally bounded means Cauchy subsequences}{boundedness:thm:cauchy}
+A subset $S$ of $X$ is totally bounded if and only if every sequence in $S$ has
+a Cauchy
+subsequence.
+\inwords{total boundedness is the metric half of compactness; with
+completeness it gives compactness (Chapter~\bk{ch:metric-compactness}).}
+\end{essthm}
+
+\begin{essproof}[2]{Totally bounded $\Rightarrow$ Cauchy subsequence}{boundedness:thm:cauchy}
+Cover $S$ by finitely many balls of radius $\frac12$: one of them
+contains $x_n$ for infinitely many $n$, say for $n$ in an infinite set
+$I_1$. Cover $S$ by finitely many balls of radius $\frac14$: one contains
+$x_n$ for infinitely many $n\in I_1$, say $n\in I_2$. Continuing gives
+infinite sets $I_1\supset I_2\supset\cdots$ with the points $x_n$,
+$n\in I_k$, pairwise at distance less than $2^{1-k}$. Choose $n_k\in I_k$
+with $n_1<n_2<\cdots$: for $j\ge k$, $d(x_{n_j},x_{n_k})<2^{1-k}$.
+\end{essproof}
+
+\begin{essthm}[3]{Operations}{boundedness:prop:tb-operations}
+Subsets, closures and finite unions of totally bounded sets are totally
+bounded; a subset of a product with any $\mu_p$ is totally bounded if and
+only if each projection is. A bounded subset of $\R^n$ is totally bounded.
+\end{essthm}
+
+\begin{essex}[3]{Bounded but not totally bounded}{boundedness:ex:not-tb}
+An infinite discrete space has diameter $1$ but no finite $\frac12$-net.
+In $\ell^\infty$, the unit vectors $e^{(m)}$ are at mutual distance $1$, so
+the unit ball is not totally bounded; in $\Cont[0,1]$ with $d_\infty$,
+tents of height $1$ with disjoint supports do the same.
+\end{essex}
+
+\begin{essex}[1]{Covering numbers of a cube}{boundedness:ex:cube}
+For $[0,1]^n$ with $d_\infty$ and $m=\lfloor\frac1{2\eps}\rfloor+1$, the
+$m^n$ points with coordinates $\frac{2j-1}{2m}$ form an $\eps$-net, so
+$N([0,1]^n,\eps)\le m^n$.
+\end{essex}
+
+\begin{essmethod}[3]{decide whether a convergence is uniform}
+\begin{steps}
+  \item Compute the pointwise limit $f$: it is the only possible uniform
+        limit.
+  \item Compute or bound $\sup_x e(f_n(x),f(x))$, for instance by
+        studying the function $x\mapsto\abs{f_n(x)-f(x)}$.
+  \item If it does not tend to $0$, exhibit points $x_n$ with
+        $e(f_n(x_n),f(x_n))$ bounded below.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Bounded does not imply totally bounded outside $\R^n$: the unit
+        ball of $\ell^\infty$ is bounded and not totally bounded.
+  \item ``Closed and bounded'' depends on the metric, not only on the open
+        sets (\bk{boundedness:ex:metric}).
+  \item Which limit? A sequence can only converge uniformly to its
+        pointwise limit.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{boundedness:exr:two-limits}: decide whether two sequences of
+        functions converge uniformly (\stars{3}).
+  \item \exr{boundedness:exr:products}: products of uniformly convergent
+        sequences converge uniformly when the limits are bounded;
+        boundedness cannot be dropped ($f_n(x)=x$, $g_n=\frac1n$ on $\R$)
+        (\stars{2}).
+  \item \exr{boundedness:exr:intervals}: the Hausdorff distance between two
+        closed intervals.
+  \item \exr{boundedness:exr:separable}: a totally bounded space is
+        separable (\stars{2}).
+  \item \exr{boundedness:exr:hilbert-cube}: $\{x\in\ell^\infty:\abs{x_n}\le
+        \frac1n\}$ is totally bounded.
+\end{tight}
+\end{essexercises}

@@ -1,0 +1,135 @@
+% Essentials of Chapter 21: Separation Axioms
+\esschapter{ch:separation}{Separation Axioms}{The separation axioms say how
+well open sets, or continuous functions, separate points and closed sets.
+Normal spaces have Urysohn functions and Tietze extensions; regular second
+countable spaces are metrizable.}
+
+Throughout, $X$ is a topological space.
+
+\esssection{The axioms}
+
+\begin{essdef}[3]{Separation axioms}{separation:def:axioms}
+$X$ is
+\begin{tight}
+  \item $T_1$ if every one-point set is closed;
+  \item Hausdorff ($T_2$) if distinct points lie in disjoint open sets;
+  \item regular ($T_3$) if it is $T_1$ and, for $F$ closed and $x\notin F$,
+        there are disjoint open sets $U\ni x$ and $V\supset F$;
+  \item completely regular if it is $T_1$ and, for $F$ closed and $x\notin
+        F$, some continuous $f\colon X\to[0,1]$ has $f(x)=0$ and $f=1$ on
+        $F$;
+  \item normal ($T_4$) if it is $T_1$ and any two disjoint closed sets lie
+        in disjoint open sets.
+\end{tight}
+\end{essdef}
+
+\begin{essthm}[3]{Reformulations}{separation:prop:closed-nbhds}
+Let $X$ be $T_1$. $X$ is regular if and only if for every open $W$ and
+$x\in W$ some open $U$ has $x\in U\subset\cl U\subset W$ (closed
+neighbourhoods form a neighbourhood base). $X$ is normal if and only if for
+every closed $F$ and open $W\supset F$ some open $U$ has $F\subset U\subset
+\cl U\subset W$.
+\end{essthm}
+
+\begin{essthm}[3]{Sources of normal spaces}{separation:thm:normal}
+Metrizable spaces, compact Hausdorff spaces, and regular Lindelöf spaces
+(in particular regular second countable spaces) are normal; closed
+subspaces of normal spaces are normal.
+\end{essthm}
+
+\begin{essex}[2]{The Sorgenfrey line and plane}{separation:thm:sorgenfrey-plane}
+The Sorgenfrey line is normal: it is $T_1$, regular (its basic sets $[a,b)$
+are closed) and Lindelöf (\bk{separation:ex:normal}). The Sorgenfrey plane
+$\R_\ell\times\R_\ell$ is regular but not normal: a product of two normal
+spaces need not be normal.
+\end{essex}
+
+\esssection{Urysohn and Tietze}
+
+\begin{essthm}[3]{Urysohn's lemma}{separation:thm:urysohn}
+Let $X$ be normal and $A$, $B$ disjoint closed subsets. There is a
+continuous $f\colon X\to[0,1]$ with $f=0$ on $A$ and $f=1$ on $B$. In
+particular normal spaces are completely regular. (In a metric space, for
+non-empty $A$ and $B$, $\frac{\dist(x,A)}{\dist(x,A)+\dist(x,B)}$ does it.)
+\end{essthm}
+
+\begin{essproof}[2]{Urysohn's lemma}{separation:thm:urysohn}
+\emph{Step 1: a scale of open sets.} Using the normality reformulation
+repeatedly, build open sets $U_r$, $r$ dyadic in $[0,1]$, with $A\subset
+U_0$, $U_1=X\setminus B$ and $\cl{U_r}\subset U_s$ for $r<s$; set $U_r=X$ for
+$r>1$.
+\emph{Step 2: the function.} $f(x)=\inf\{r:x\in U_r\}$ is $0$ on $A$ and
+$1$ on $B$.
+\emph{Step 3: continuity.} The nesting gives $\{f<s\}=\bigcup_{r<s}U_r$ and
+$\{f>s\}=\bigcup_{r>s}(X\setminus\cl{U_r})$ for $s\ge0$, both open; the rays
+form a
+subbase of $\R$.
+\end{essproof}
+
+\begin{essthm}[2]{Tietze}{separation:thm:tietze}
+Let $X$ be normal and $A\subset X$ closed. Every continuous $f\colon
+A\to[-1,1]$ extends to a continuous $F\colon X\to[-1,1]$, and every
+continuous $f\colon A\to\R$ extends to a continuous $F\colon X\to\R$.
+\end{essthm}
+
+\begin{essproof}[2]{Successive approximations}{separation:thm:tietze}
+\emph{Step 1.} If $g\colon A\to[-c,c]$ is continuous, Urysohn's lemma
+applied to $g^{-1}([-c,-\frac c3])$ and $g^{-1}([\frac c3,c])$ gives
+$h\colon X\to[-\frac c3,\frac c3]$ with $\abs{g-h}\le\frac{2c}3$ on $A$.
+\emph{Step 2.} Apply Step~1 to $f$, then to $f-h_1$ with $c=\frac23$, and
+so on: $\abs{h_n}\le\frac13(\frac23)^{n-1}$ and $\abs{f-\sum_{k\le n}h_k}
+\le(\frac23)^n$ on $A$. The series $\sum h_k$ converges uniformly to a
+continuous $F$ with values in $[-1,1]$ and $F=f$ on $A$.
+\end{essproof}
+
+\begin{essthm}[2]{Urysohn's metrization theorem}{separation:thm:metrization}
+A regular second countable space embeds in the Hilbert cube $[0,1]^\N$; in
+particular it is metrizable. Hence a second countable space is metrizable
+if and only if it is regular, and a compact Hausdorff space is metrizable if
+and only if it is second countable (\bk{separation:cor:metrization}).
+\end{essthm}
+
+\begin{essproof}[1]{Countably many Urysohn functions}{separation:thm:metrization}
+The space is normal. For each of the countably many pairs of basic sets
+$B$, $B'$ with $\cl B\subset B'$, Urysohn gives $f_{B,B'}$ equal to $1$ on
+$\cl B$ and $0$ off $B'$. Enumerating them as $f_1,f_2,\dots$, the map
+$x\mapsto(f_n(x))_n$ into $[0,1]^\N$ is an embedding.
+\end{essproof}
+
+\begin{essmethod}[3]{build a continuous function with prescribed values}
+\begin{steps}
+  \item In a metric space, for non-empty $A$, $B$, use distances:
+        $\frac{\dist(x,A)}{\dist(x,A)+
+        \dist(x,B)}$, or McShane's formula for Lipschitz extensions.
+  \item In a normal space, use Urysohn's lemma for $0$--$1$ values on two
+        closed sets, Tietze's theorem to extend from a closed set.
+  \item Check that the set you extend from is closed; from a dense set,
+        uniform continuity is needed instead.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Closedness matters: $\sin\frac1x$ on $(0,1]$ is continuous and
+        bounded with no continuous extension to $[0,1]$.
+  \item Hausdorff does not imply regular: on $\R$, the sets $U\setminus C$,
+        with $U$ open and $C\subset\{\frac1n:n\in\N\}$, form a Hausdorff
+        topology that is not regular (\exr{separation:exr:k-topology}).
+  \item Products of normal spaces need not be normal: the Sorgenfrey plane.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{separation:exr:t1}: $X$ is $T_1$ if and only if, for
+        distinct $x$, $y$, some open set contains $x$ and not $y$; the
+        cofinite topology is the coarsest $T_1$ topology.
+  \item \exr{separation:exr:k-topology}: a Hausdorff space that is not
+        regular (\stars{2}).
+  \item \exr{separation:exr:regular}: subspaces and products of regular
+        spaces are regular.
+  \item \exr{separation:exr:mcshane}: McShane's extension of Lipschitz
+        functions (\stars{2}).
+  \item \exr{separation:exr:cube}: completely regular spaces embed in cubes.
+\end{tight}
+\end{essexercises}

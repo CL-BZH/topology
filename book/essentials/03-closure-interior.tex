@@ -1,0 +1,142 @@
+% Essentials of Chapter 3: Interior, Closure and Boundary
+\esschapter{ch:closure-interior}{Interior, Closure and Boundary}{The
+closure of a set is what is at distance $0$ from it, the interior what is
+at positive distance from its complement, and the boundary what is at
+distance $0$ from both.}
+
+Throughout, $(X,d)$ is a metric space and $A\subset X$; $A^c=X\setminus A$.
+
+\esssection{Definitions and relations}
+
+\begin{essdef}[3]{Closure, interior, exterior, boundary}{closure-interior:def:cl-int}
+\begin{tight}
+  \item Closure: $\cl{A}=\{x:\dist(x,A)=0\}$, the adherent points.
+  \item Interior: $\interior{A}=\{x:\dist(x,A^c)>0\}$, the interior
+        points.
+  \item Exterior: $\{x:\dist(x,A)>0\}$.
+  \item Boundary: $\bd A=\{x:\dist(x,A)=0\text{ and }\dist(x,A^c)=0\}$.
+\end{tight}
+\end{essdef}
+
+\begin{essthm}[3]{The basic relations}{closure-interior:thm:basic}
+\begin{tight}
+  \item $\interior{A}\subset A\subset\cl{A}$, and $X$ is the disjoint union of
+        the interior, the boundary and the exterior of $A$.
+  \item $\cl{A}=A\cup\bd A$, $\interior{A}=A\setminus\bd A$, $\bd A=\cl{A}
+        \setminus\interior{A}=\cl{A}\cap\cl{A^c}=\bd(A^c)$.
+  \item Complements: $(\interior{A})^c=\cl{A^c}$ and $(\cl{A})^c=
+        \interior{(A^c)}$.
+  \item $\cl{A}=A\cup\operatorname{acc}(A)$.
+\end{tight}
+\end{essthm}
+
+\begin{essthm}[2]{Repeating the operations}{closure-interior:thm:idempotent}
+$\cl{\cl{A}}=\cl{A}$ and $\interior{(\interior{A})}=\interior{A}$; $\bd A$ is
+its
+own closure and $\bd(\cl{A})$, $\bd(\interior{A})$, $\bd(\bd A)$ are
+contained in $\bd A$. If $A\subset B\subset\cl{A}$, then $\cl{B}=\cl{A}$
+(\bk{closure-interior:cor:sandwich}).
+\end{essthm}
+
+\begin{essthm}[3]{Distances to the closure}{closure-interior:prop:dist-closure}
+For all $A,B\subset X$ and $x\in X$: $\dist(x,\cl{A})=\dist(x,A)$,
+$\diam\cl{A}=\diam A$ and $\dist(\cl{A},\cl{B})=\dist(A,B)$.
+\inwords{adding the points at distance $0$ changes no distance.}
+\end{essthm}
+
+\begin{essthm}[2]{Monotonicity, unions and intersections}{closure-interior:thm:unions}
+If $A\subset B$, then $\cl{A}\subset\cl{B}$ and
+$\interior{A}\subset\interior{B}$
+(\bk{closure-interior:prop:monotone}). For a non-empty collection $\mathcal C$:
+$\bigcup_{A}\cl{A}\subset\cl{\bigcup\mathcal C}$, with equality for finite
+$\mathcal C$; $\interior{\bigl(\bigcap\mathcal
+C\bigr)}\subset\bigcap_A\interior{A}$, with
+equality for finite $\mathcal C$; for finite $\mathcal C$, the boundaries
+of $\bigcup\mathcal C$ and $\bigcap\mathcal C$ lie in $\bigcup_A\bd A$.
+\end{essthm}
+
+\esssection{Examples}
+
+\begin{essex}[3]{Intervals and finite sets}{closure-interior:ex:intervals}
+For $a<b$, each of $(a,b)$, $[a,b)$, $(a,b]$, $[a,b]$ has closure $[a,b]$,
+interior $(a,b)$ and boundary $\{a,b\}$ in $\R$. In any metric space, a finite
+set is its own
+closure, and $\varnothing$ and $X$ have empty boundary
+(\bk{closure-interior:ex:finite}).
+\end{essex}
+
+\begin{essex}[3]{The Cantor set}{closure-interior:prop:cantor}
+Let $I_0=[0,1]$ and obtain $I_{n+1}$ by removing the open middle third of
+each of the $2^n$ intervals of $I_n$; the Cantor set is $K=\bigcap_nI_n$
+(\bk{closure-interior:def:cantor}). It contains all the end points, and
+$\cl{K}=K$, $\interior{K}=\varnothing$, $\bd K=K$, and every point of $K$ is
+an accumulation point of $K$.
+\end{essex}
+
+\begin{essex}[2]{The topologist's sine curve}{closure-interior:prop:sine}
+In $\R^2$, $G=\{(x,\sin\frac1x):x>0\}$ has closure $G\cup(\{0\}\times
+[-1,1])$ and empty interior, so $\bd G=\cl{G}$.
+\end{essex}
+
+\begin{essthm}[1]{Subspaces}{closure-interior:prop:subspace}
+For $S\subset Z\subset X$: $\cl{S}^Z=Z\cap\cl{S}^X$, but only
+$\operatorname{Int}_ZS\supset Z\cap\operatorname{Int}_XS$ and $\bd_ZS
+\subset\bd_XS$. Example: $(7,17]$ has boundary $\{7,17\}$ in $\R$, but
+$[7,17]$ in $\R^2$ (\bk{closure-interior:ex:relative}).
+\end{essthm}
+
+\esssection{Dense sets}
+
+\begin{essdef}[3]{Dense set}{closure-interior:def:dense}
+$A$ is dense in $X$ if $\cl{A}=X$, that is, $\dist(x,A)=0$ for every
+$x\in X$. Density is transitive: if $A$ is dense in the subspace $B$ and
+$B$ is dense in $X$, then $A$ is dense in $X$
+(\bk{closure-interior:prop:dense-transitive}). $\Q^n$ is dense in
+$(\R^n,d_p)$ for every $p$ (\bk{closure-interior:prop:Qn-dense}).
+\end{essdef}
+
+\begin{essmethod}[3]{determine closure, interior and boundary}
+\begin{steps}
+  \item For each region of points, compute or bound $\dist(x,A)$ and
+        $\dist(x,A^c)$.
+  \item Points with $\dist(x,A)=0$ form $\cl{A}$; those with
+        $\dist(x,A^c)>0$ form $\interior{A}$; the rest of $\cl{A}$ is $\bd A$.
+  \item Check with the relations: $\bd A=\cl{A}\cap\cl{A^c}$, and the three
+        parts must cover $X$.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Boundaries are not monotone: $\Q\subset\R$, but $\bd\Q=\R$ and
+        $\bd\R=\varnothing$.
+  \item Closure and interior do not undo each other: $\interior{(\cl{\Q})}=\R$
+        while $\interior{\Q}=\varnothing$; $\cl{(\interior{\Q})}=\varnothing$
+        while $\cl{\Q}=\R$.
+  \item For infinite unions, $\bigcup\cl{A_n}$ can be smaller than
+        $\cl{\bigcup A_n}$: the intervals $[\frac1n,1]$ are their own
+        closures, and their union $(0,1]$ has closure $[0,1]$: $0$ is in the
+        closure of the union but in the closure of none of the sets
+        (\bk{closure-interior:ex:unions}).
+  \item The interior depends on the ambient space; the closure in a
+        subspace is the trace of the closure.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{closure-interior:exr:three}: closure, interior and boundary
+        of $\Z$, $\Q\cap(0,1)$ and $\{\frac1m+\frac1n\}$ in $\R$
+        (\stars{3}).
+  \item \exr{closure-interior:exr:five-sets}: a set with $A$, $\interior
+        A$, $\cl{A}$, $\interior{(\cl{A})}$, $\cl{\interior{A}}$ all different
+        (\stars{2}).
+  \item \exr{closure-interior:exr:metric}: the functions vanishing at $0$
+        are closed with empty interior for $d_\infty$, dense for $d_1$
+        (\stars{2}).
+  \item \exr{closure-interior:exr:half-space}: closure, interior and
+        boundary of an open half-space.
+  \item \exr{closure-interior:exr:dyadic}: the dyadic numbers are dense in
+        $\R$.
+\end{tight}
+\end{essexercises}

@@ -1,0 +1,178 @@
+% Essentials of Chapter 1: Metric Spaces
+\esschapter{ch:metric-spaces}{Metric Spaces}{A metric is a distance
+function with three axioms; most of its uses come from the triangle
+inequality. Norms, the supremum metric on bounded functions, subspaces and
+products give the standard examples.}
+
+\esssection{Metrics}
+
+\begin{essdef}[3]{Metric, metric space}{metric-spaces:def:metric}
+Let $X$ be a set. A metric on $X$ is a function $d\colon X\times X\to\R$
+such that, for all $a,b,c\in X$:
+\begin{tight}
+  \item (positivity) $d(a,b)\ge0$, and $d(a,b)=0$ if and only if $a=b$;
+  \item (symmetry) $d(a,b)=d(b,a)$;
+  \item (triangle inequality) $d(a,b)\le d(a,c)+d(c,b)$.
+\end{tight}
+The pair $(X,d)$ is a metric space. Non-negativity follows from the other
+axioms and $d(a,a)=0$ (\bk{metric-spaces:prop:nonneg}).
+\end{essdef}
+
+\begin{essthm}[3]{Consequences of the triangle inequality}
+  {metric-spaces:prop:triangle-consequences}
+Let $d$ be a metric on $X$. For all points of $X$:
+\begin{tight}
+  \item reverse triangle inequality: $\abs{d(a,c)-d(b,c)}\le d(a,b)$;
+  \item quadrilateral inequality: $\abs{d(a,b)-d(a',b')}\le d(a,a')+
+        d(b,b')$;
+  \item polygon inequality: $d(a_0,a_n)\le\sum_{k=1}^nd(a_{k-1},a_k)$.
+\end{tight}
+\inwords{a distance changes by at most the distance its end points move.}
+\end{essthm}
+
+\begin{essex}[2]{Standard examples}{metric-spaces:ex:discrete}
+On $\R$ and $\C$, $\abs{a-b}$ (\bk{metric-spaces:ex:real-line}). On any
+set, the discrete metric: $\delta(a,b)=1$ if $a\ne b$, $0$ if $a=b$. On
+words of length $n$, the Hamming distance, the number of positions where
+two words differ (\bk{metric-spaces:ex:hamming}); on all finite words, the
+edit distance (\bk{metric-spaces:ex:edit}).
+\end{essex}
+
+\begin{essthm}[2]{Metrics pulled back by injective maps}{metric-spaces:prop:pullback}
+Let $(Y,e)$ be a metric space and $f\colon X\to Y$ a map. Then
+$d_f(a,b)=e(f(a),f(b))$ is a metric on $X$ if and only if $f$ is
+injective. For example $\abs{e^a-e^b}$ and $\abs{\arctan a-\arctan b}$
+are metrics on $\R$ (\bk{metric-spaces:ex:exp-arctan}).
+\end{essthm}
+
+\begin{essthm}[2]{Bounded metrics}{metric-spaces:ex:bounded-metrics}
+If $\varphi\colon[0,\infty)\to[0,\infty)$ vanishes only at $0$, is
+non-decreasing and subadditive ($\varphi(s+t)\le\varphi(s)+\varphi(t)$),
+then $\varphi\circ d$ is a metric whenever $d$ is
+(\bk{metric-spaces:lem:subadditive}). In particular $\min\{d,1\}$ and
+$\frac d{1+d}$ are metrics, bounded by $1$.
+\end{essthm}
+
+\esssection{Function spaces and normed spaces}
+
+\begin{essdef}[3]{The supremum metric}{metric-spaces:def:sup-metric}
+For a non-empty set $S$, let $\Bnd(S)$ be the set of bounded functions
+$S\to\R$. Then $d_\infty(f,g)=\sup_{x\in S}\abs{f(x)-g(x)}$ is a finite
+number (\bk{metric-spaces:lem:sup-finite}) and a metric on $\Bnd(S)$
+(\bk{metric-spaces:prop:sup-metric}). Example: on $[0,1]$,
+$d_\infty(x,x^2)=\frac14$, reached at $x=\frac12$.
+\end{essdef}
+
+\begin{essthm}[2]{The integral metric}{metric-spaces:prop:integral-metric}
+On the set $\Cont[a,b]$ of continuous functions $[a,b]\to\R$ ($a<b$),
+$d_1(f,g)=\int_a^b\abs{f(x)-g(x)}\,dx$ is a metric. Positivity uses that
+a continuous non-negative function with zero integral vanishes
+(\bk{metric-spaces:lem:zero-integral}).
+\end{essthm}
+
+\begin{essdef}[3]{Norm, normed space}{metric-spaces:def:norm}
+A norm on a vector space $V$ over $\K$ ($\R$ or $\C$) is a function
+$\norm\cdot\colon V\to\R$ with $\norm v\ge0$, $\norm v=0$ only for $v=0$,
+$\norm{\lambda v}=\abs\lambda\norm v$ and $\norm{u+v}\le\norm u+\norm v$.
+Then $d(u,v)=\norm{u-v}$ is a metric, translation invariant and
+homogeneous (\bk{metric-spaces:prop:norm-metric}); conversely, a metric
+with these two properties comes from the norm $\norm v=d(v,0)$
+(\bk{metric-spaces:prop:metric-norm}).
+\end{essdef}
+
+\begin{essthm}[2]{Hölder and Minkowski}{metric-spaces:thm:minkowski}
+For $p\in[1,\infty]$, $\norm x_p=(\sum_i\abs{x_i}^p)^{1/p}$ (and
+$\norm x_\infty=\max_i\abs{x_i}$) is a norm on $\K^n$; the triangle
+inequality is Minkowski's inequality. It rests on Hölder's inequality
+$\sum_i\abs{x_iy_i}\le\norm x_p\norm y_q$ for $\frac1p+\frac1q=1$
+(\bk{metric-spaces:thm:holder}), itself from Young's inequality
+$ab\le\frac{a^p}p+\frac{b^q}q$. The metric $d_2$ is the Euclidean metric.
+\end{essthm}
+
+\begin{essthm}[3]{Comparing the $p$-norms}{metric-spaces:prop:norm-comparison}
+For all $x\in\K^n$ and $p\in[1,\infty]$,
+$\norm x_\infty\le\norm x_p\le\norm x_1\le n\,\norm x_\infty$.
+\inwords{all the $p$-norms on $\K^n$ are within a factor $n$ of each
+other.}
+\end{essthm}
+
+\begin{essdef}[3]{Inner product, Cauchy--Schwarz}{metric-spaces:def:inner}
+An inner product on a vector space $V$ over $\K$ is a map $V\times V\to\K$
+that is linear in the first variable, conjugate
+symmetric ($\inner vu=\overline{\inner uv}$), and has $\inner vv>0$ for
+$v\ne0$. It satisfies $\abs{\inner uv}\le\norm u\norm v$ with $\norm
+v=\sqrt{\inner vv}$ (\bk{metric-spaces:thm:cauchy-schwarz}), which is a
+norm (\bk{metric-spaces:cor:inner-norm}).
+\end{essdef}
+
+\esssection{New spaces from old}
+
+\begin{essdef}[3]{Subspace, isometry}{metric-spaces:def:subspace}
+For $A\subset X$, the restriction of $d$ to $A\times A$ is a metric, and
+$(A,d)$ is a subspace. A map $\varphi\colon(X,d)\to(Y,e)$ is an isometry
+if $e(\varphi(a),\varphi(b))=d(a,b)$ for all $a,b$; it is then injective,
+and compositions of isometries, and the inverse of a bijective
+isometry, are isometries
+(\bk{metric-spaces:def:isometry}, \bk{metric-spaces:prop:isometries}).
+\end{essdef}
+
+\begin{essthm}[3]{Product metrics}{metric-spaces:thm:product}
+Let $(X_i,d_i)$, $i=1,\dots,n$, be metric spaces and $X=X_1\times\dots
+\times X_n$. For $p\in[1,\infty]$,
+$\mu_p(a,b)=\norm{(d_1(a_1,b_1),\dots,d_n(a_n,b_n))}_p$ is a metric on $X$,
+and $\mu_\infty\le\mu_p\le\mu_1\le n\,\mu_\infty$. Every metric between
+$\mu_\infty$ and $\mu_1$ (conserving) makes each factor an isometric copy
+of a slice (\bk{metric-spaces:prop:conserving}).
+\end{essthm}
+
+\begin{essdef}[1]{Pseudometric and metric quotient}{metric-spaces:def:pseudometric}
+A pseudometric satisfies symmetry, the triangle inequality and
+$d(a,a)=0$, but may vanish at $a\ne b$. Then $d(a,b)=0$ is an equivalence
+relation, $d$ is constant on pairs of classes, and $d$ induces a metric on
+the set of classes (\bk{metric-spaces:lem:zero-classes},
+\bk{metric-spaces:def:quotient}).
+\end{essdef}
+
+\begin{essmethod}[3]{prove that a function is a metric}
+\begin{steps}
+  \item Positivity and symmetry are usually immediate; check that
+        $d(a,b)=0$ forces $a=b$ (this is where an injectivity or a
+        continuity argument is needed).
+  \item For the triangle inequality, reduce to a known one: absolute
+        value, Minkowski, or a subadditive function of a metric.
+  \item Or recognise $d$ as built from known metrics: pulled back by an
+        injective map, restricted to a subset, a product metric, a norm.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item $\int_0^1\abs{f-g}$ is only a pseudometric on Riemann integrable
+        functions: the function equal to $1$ at $\frac12$ and $0$
+        elsewhere has integral $0$. Continuity is needed.
+  \item For $0<p<1$, $(\sum_i\abs{x_i}^p)^{1/p}$ is not a norm:
+        $\norm{(1,1)}_{1/2}=4>\norm{(1,0)}_{1/2}+\norm{(0,1)}_{1/2}=2$.
+  \item A map that preserves norms need not preserve distances:
+        $x\mapsto\abs x$ on $\R$. For linear maps it does.
+  \item $\min\{d,e\}$ of two metrics need not be a metric
+        (\exr{metric-spaces:exr:sum-max}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{metric-spaces:exr:tent}: the tents $f_n$ have $d_1(f_n,0)=
+        \frac1{2n}\to0$ but $d_\infty(f_n,0)=1$: the two metrics differ
+        (\stars{3}).
+  \item \exr{metric-spaces:exr:sqrt}: $\sqrt d$ is a metric whenever $d$
+        is (\stars{2}).
+  \item \exr{metric-spaces:exr:ultrametric}: ultrametrics and the $p$-adic
+        metric; every triangle is isosceles (\stars{1}).
+  \item \exr{metric-spaces:exr:parallelogram}: norms from inner products
+        satisfy the parallelogram law; $\norm\cdot_1$ does not
+        (\stars{2}).
+  \item \exr{metric-spaces:exr:norm-comparison}: sharper constants
+        $\norm x_2\le\sqrt n\norm x_\infty$, $\norm x_1\le\sqrt n
+        \norm x_2$.
+\end{tight}
+\end{essexercises}

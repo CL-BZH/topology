@@ -33,6 +33,12 @@ jobs:
           root_file: solutions.tex
           working_directory: book
 
+      - name: Compile the Essentials
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: essentials.tex
+          working_directory: book
+
       - name: Compile the guide to O Searcoid
         uses: xu-cheng/latex-action@v3
         with:
@@ -50,6 +56,7 @@ jobs:
           mkdir -p out
           cp book/main.pdf out/Topology.pdf
           cp book/solutions.pdf out/Topology_Solutions.pdf
+          cp book/essentials.pdf out/Topology_Essentials.pdf
           cp guides/osearcoid/main.pdf out/Guide_OSearcoid.pdf
           cp guides/lopez/main.pdf out/Guide_Lopez.pdf
 

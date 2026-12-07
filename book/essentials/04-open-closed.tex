@@ -1,0 +1,170 @@
+% Essentials of Chapter 4: Open and Closed Sets
+\esschapter{ch:open-closed}{Open and Closed Sets}{A set is open when it
+equals its interior and closed when it equals its closure; the open sets
+are the unions of open balls, they are stable under arbitrary unions and
+finite intersections, and they form the topology of the metric space.}
+
+Throughout, $(X,d)$ is a metric space.
+
+\esssection{Balls, open sets, closed sets}
+
+\begin{essdef}[3]{Balls and spheres}{open-closed:def:balls}
+For $x\in X$ and $r>0$: the open ball $\ball xr=\{y:d(x,y)<r\}$, the closed
+ball $\cball xr=\{y:d(x,y)\le r\}$ and the sphere $S(x;r)=\{y:d(x,y)=r\}$.
+\end{essdef}
+
+\begin{essthm}[3]{Closure, interior and boundary with balls}{open-closed:prop:balls-cl-int}
+For $A\subset X$ and $x\in X$: $x\in\cl A$ if and only if every open ball
+$\ball xr$ meets $A$; $x\in\interior A$ if and only if some open ball
+$\ball xr$ is contained in $A$; $x\in\bd A$ if and only if every open ball
+$\ball xr$ meets both $A$ and $A^c$.
+\end{essthm}
+
+\begin{essdef}[3]{Open set, closed set}{open-closed:def:open-closed}
+$U\subset X$ is open (in $X$) if $U=\interior U$, and $F\subset X$ is
+closed (in $X$) if $F=\cl F$.
+\end{essdef}
+
+\begin{essthm}[3]{Criteria}{open-closed:thm:criteria}
+Let $S\subset X$.
+\begin{tight}
+  \item $S$ is open $\iff$ every $x\in S$ is the centre of an open ball
+        contained in $S$ $\iff$ $\dist(x,S^c)>0$ for every $x\in S$ $\iff$
+        $S\cap\bd S=\varnothing$.
+  \item $S$ is closed $\iff$ every point at distance $0$ from $S$ belongs
+        to $S$ $\iff$ $\bd S\subset S$ $\iff$ $\operatorname{acc}(S)\subset
+        S$.
+  \item $S$ is open if and only if its complement $S^c$ is closed.
+  \item $S$ is both open and closed if and only if $\bd S=\varnothing$.
+\end{tight}
+\end{essthm}
+
+\begin{essthm}[3]{Balls, interiors and closures}{open-closed:thm:balls-open}
+Open balls are open; closed balls and spheres are closed. For every
+$A\subset X$, $\interior A$ is the largest open set contained in $A$, $\cl
+A$ is the smallest closed set containing $A$, and $\bd A$ is closed.
+\end{essthm}
+
+\begin{essproof}[2]{Open balls are open}{open-closed:thm:balls-open}
+If $y\in\ball xr$, let $s=r-d(x,y)>0$. For $z\in\ball ys$,
+$d(x,z)\le d(x,y)+d(y,z)<d(x,y)+s=r$, so $\ball ys\subset\ball xr$.
+\end{essproof}
+
+\begin{essex}[2]{Open, closed, both, neither}{open-closed:ex:open-closed}
+In $\R$, bounded open intervals and open half-lines are open; $[a,b]$,
+$[a,\infty)$, finite sets, $\Z$ and the Cantor set are closed; $[0,1)$
+and $\Q$ are neither. In every metric space $\varnothing$ and $X$ are both;
+in a discrete space every set is both. In $\R^n$, open half-spaces
+$\{\inner wx<c\}$ are open, closed half-spaces and hyperplanes are closed.
+\end{essex}
+
+\esssection{The topology of a metric space}
+
+\begin{essthm}[3]{Unions and intersections}{open-closed:thm:topology}
+$\varnothing$ and $X$ are open; every union of open sets is open; every
+finite intersection of open sets is open. Dually, $\varnothing$ and $X$ are
+closed; every intersection of closed sets is closed; every finite union of
+closed sets is closed. The finiteness is needed:
+$\bigcap_n(-\frac1n,\frac1n)=\{0\}$ is not open and
+$\bigcup_n[\frac1n,1]=(0,1]$ is not closed (\bk{open-closed:ex:infinite}).
+\end{essthm}
+
+\begin{essproof}[3]{Finite intersections}{open-closed:thm:topology}
+Let $U_1,\dots,U_n$ be open and $x\in\bigcap_kU_k$. Each $U_k$ contains a
+ball $\ball x{r_k}$; with $r=\min_kr_k>0$, $\ball xr\subset\bigcap_kU_k$.
+For infinitely many sets the infimum of the radii can be $0$.
+\end{essproof}
+
+\begin{essdef}[2]{Topology of a metric space}{open-closed:def:topology}
+The collection of open subsets of $(X,d)$ is the topology of $X$, or the
+topology determined by $d$. A set is open if and only if it is a union of
+open balls (\bk{open-closed:prop:union-balls}).
+\end{essdef}
+
+\begin{essthm}[3]{Comparing topologies through balls}{open-closed:prop:same-topology}
+Let $d$ and $e$ be metrics on $X$. If for every $x\in X$ and $r>0$ there is
+$s>0$ with $B_e(x;s)\subset B_d(x;r)$, then every $d$-open set is $e$-open.
+If this holds both ways, $d$ and $e$ determine the same topology.
+\end{essthm}
+
+\begin{essex}[3]{Same topology, different metrics}{open-closed:ex:same-topology}
+For a metric $d$, the bounded metrics $\min\{d,1\}$ and $\frac d{1+d}$
+have the same topology as $d$: for $r\le1$, $B_{\min\{d,1\}}(x;r)=
+B_d(x;r)$, and for $0<r<1$, $B_{d/(1+d)}(x;r)=B_d(x;\frac r{1-r})$. The
+discrete and the Euclidean metric on $\R$ do not: $\{0\}$ is open for the
+first only.
+\end{essex}
+
+\begin{essthm}[3]{Open and closed sets of a subspace}{open-closed:thm:subspace}
+Let $Z\subset X$ carry the induced metric. $V\subset Z$ is open in $Z$ if
+and only if $V=U\cap Z$ for some open $U$ of $X$; likewise for closed sets.
+If $Z$ is open in $X$, the open sets of $Z$ are the open sets of $X$
+contained in $Z$; if $Z$ is closed in $X$, the closed sets of $Z$ are the
+closed sets of $X$ contained in $Z$. Example: $[0,\frac12)$ is open in
+$[0,1]$; $\{q\in\Q:q^2<2\}$ is open and closed in $\Q$
+(\bk{open-closed:ex:subspace}).
+\end{essthm}
+
+\begin{essthm}[3]{The product topology}{open-closed:thm:product}
+Let $P=X_1\times\dots\times X_n$ with any of the product metrics $\mu_p$,
+$1\le p\le\infty$. $U\subset P$ is open if and only if every $x\in U$ has
+radii $r_1,\dots,r_n>0$ with $\ball{x_1}{r_1}\times\dots\times
+\ball{x_n}{r_n}\subset U$. Hence all $\mu_p$ give the same topology, and
+products of open (closed) sets are open (closed).
+\end{essthm}
+
+\begin{essthm}[3]{Balls in a normed space}{open-closed:thm:normed-balls}
+Let $V\ne\{0\}$ be a normed space, $x\in V$, $r>0$. Then $\cl{\ball xr}=
+\cball xr$, $\interior{\cball xr}=\ball xr$, $\bd\ball xr=\bd\cball xr=
+S(x;r)$, both balls have diameter $2r$, $\ball xr=x+r\,\ball01$, and both
+balls are convex.
+\end{essthm}
+
+\begin{essthm}[2]{Cantor's intersection theorem in $\R$}{open-closed:thm:cantor-intersection}
+If $F_1\supset F_2\supset\cdots$ are non-empty, closed and bounded subsets
+of $\R$, then $\bigcap_nF_n\ne\varnothing$; if moreover $\diam F_n\to0$,
+the intersection is a single point. Each hypothesis is needed: $(0,\frac1n)$
+(not closed), $[n,\infty)$ (not bounded), and
+$[\sqrt2-\frac1n,\sqrt2+\frac1n]\cap\Q$ in $\Q$ (not in $\R$) have empty
+intersection (\bk{open-closed:ex:cantor-hypotheses}).
+\end{essthm}
+
+\begin{essmethod}[3]{prove that a set is open, or closed}
+\begin{steps}
+  \item Open: take $x\in S$ and exhibit an explicit radius $r>0$ with
+        $\ball xr\subset S$ (or show $\dist(x,S^c)>0$).
+  \item Closed: show the complement is open, or that every point at
+        distance $0$ from $S$ lies in $S$ (from Chapter~\bk{ch:convergence}
+        on: every limit of points of $S$).
+  \item Build from known sets: unions of open sets, finite intersections,
+        products, traces on a subspace.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item ``Not open'' does not mean ``closed'': $\varnothing$ and $X$ are
+        both, and $[0,1)$ is neither. A set is open if and only if its
+        \emph{complement} is closed.
+  \item Open in what? $[0,\frac12)$ is open in $[0,1]$ but not in $\R$;
+        $(0,1)$ is closed in itself.
+  \item Without a norm, balls surprise: in $\Z$, $\ball01=\{0\}$ is its own
+        closure, $\cball01=\{-1,0,1\}$ is its own interior, and
+        $\diam\ball01=0$; so $\cl{\ball xr}\ne\cball xr$ in general.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{open-closed:exr:classify}: decide open, closed, both or
+        neither for several sets (\stars{3}).
+  \item \exr{open-closed:exr:open-R}: every open subset of $\R$ is a
+        countable disjoint union of open intervals (\stars{2}).
+  \item \exr{open-closed:exr:linf-l2}: $B_2(x;\eps)\subset B_\infty(x;\eps)
+        \subset B_2(x;\sqrt n\eps)$ in $\R^n$ (\stars{2}).
+  \item \exr{open-closed:exr:bd-open}: the boundary of an open set has
+        empty interior.
+  \item \exr{open-closed:exr:ultrametric-balls}: in an ultrametric space
+        every point of a ball is a centre.
+\end{tight}
+\end{essexercises}

@@ -1,0 +1,142 @@
+% Essentials of Chapter 13: Topological Spaces
+\esschapter{ch:topological-spaces}{Topological Spaces}{A topology is a
+family of ``open'' sets stable under all unions and finite intersections;
+closure, interior, boundary, density and subspaces are defined from it
+alone. Metric topologies are Hausdorff, and many natural topologies are
+not.}
+
+Throughout, $(X,\topo)$ is a topological space.
+
+\esssection{Topologies}
+
+\begin{essdef}[3]{Topological space}{topological-spaces:def:topology}
+A topology on a set $X$ is a family $\topo$ of subsets of $X$ such that
+$\varnothing,X\in\topo$, every union of members of $\topo$ is in $\topo$,
+and every intersection of finitely many members of $\topo$ is in $\topo$.
+The members of $\topo$ are the open sets of $(X,\topo)$.
+\end{essdef}
+
+\begin{essex}[3]{Topologies}{topological-spaces:ex:topologies}
+\begin{tight}
+  \item The open sets of a metric space (the induced topology); on $\R^n$,
+        the usual topology.
+  \item The discrete topology $\Pow(X)$ (induced by the discrete metric)
+        and the indiscrete topology $\{\varnothing,X\}$.
+  \item The cofinite topology: $\varnothing$ and the sets with finite
+        complement; likewise the cocountable topology.
+  \item The Sierpiński space $\{0,1\}$ with $\{\varnothing,\{1\},X\}$; the
+        particular point topology ($\varnothing$ and the sets containing a
+        fixed $p$); the right rays $(a,\infty)$ on $\R$, with $\varnothing$
+        and $\R$.
+\end{tight}
+\end{essex}
+
+\begin{essdef}[3]{Closed set, closure, interior, boundary, dense set}{topological-spaces:def:closure}
+A set is closed if its complement is open. For $A\subset X$, $\cl A$ is the
+intersection of all closed sets containing $A$, $\interior A$ the union of
+all open sets contained in $A$, and $\bd A=\cl A\setminus\interior A$. $A$
+is dense if $\cl A=X$.
+\end{essdef}
+
+\begin{essthm}[3]{Closure and interior by neighbourhoods}{topological-spaces:prop:closure}
+For $A\subset X$ and $x\in X$: $x\in\cl A$ if and only if every open set
+containing $x$ meets $A$; $x\in\interior A$ if and only if $A$ is a
+neighbourhood of $x$ (contains an open set containing $x$); $x\in\bd A$ if
+and only if every open set containing $x$ meets $A$ and $X\setminus A$.
+$X\setminus\cl A=\interior{(X\setminus A)}$, and $A$ is dense if and only
+if it meets every non-empty open set.
+\end{essthm}
+
+\begin{essthm}[2]{Rules for closure, interior and boundary}{topological-spaces:prop:rules}
+$\cl A$ is the smallest closed set containing $A$; $A$ is closed if and
+only if $\cl A=A$; $\cl{\cl A}=\cl A$; $A\subset B$ implies $\cl A\subset\cl
+B$; $\cl{A\cup B}=\cl A\cup\cl B$. Dually for interiors, with
+$\interior{(A\cap B)}=\interior A\cap\interior B$. $\bd A=\cl A\cap
+\cl{X\setminus A}$ is closed.
+\end{essthm}
+
+\begin{essex}[2]{Closures in some spaces}{topological-spaces:ex:closure}
+In an infinite cofinite space, finite sets are closed, every infinite set
+is dense, and any two non-empty open sets meet. In an indiscrete space
+every non-empty set is dense. In a particular point space, $\{p\}$ is
+dense. In the Sierpiński space, $\cl{\{1\}}=\{0,1\}$ and $\cl{\{0\}}=
+\{0\}$.
+\end{essex}
+
+\begin{essdef}[2]{Finer, coarser, generated topology}{topological-spaces:def:finer}
+If $\topo_1\subset\topo_2$, then $\topo_2$ is finer (stronger, larger) and
+$\topo_1$ coarser. Any intersection of topologies is a topology, so every
+family $\mathcal S$ of subsets generates a coarsest topology containing it
+(\bk{topological-spaces:prop:intersection}). A union of topologies need not
+be a topology (\exr{topological-spaces:exr:union}).
+\end{essdef}
+
+\esssection{Subspaces, Hausdorff and metrizable spaces}
+
+\begin{essdef}[3]{Subspace topology}{topological-spaces:def:subspace}
+For $A\subset X$, $\topo_A=\{U\cap A:U\in\topo\}$ is a topology on $A$
+(\bk{topological-spaces:lem:subspace}), the subspace (relative) topology.
+\end{essdef}
+
+\begin{essthm}[3]{Closed sets and closures in subspaces}{topological-spaces:prop:subspace}
+Let $A\subset X$. The closed sets of $A$ are the $F\cap A$ with $F$ closed
+in $X$; for $S\subset A$, the closure of $S$ in $A$ is $\cl S\cap A$; if $A$
+is open (closed) in $X$, the open (closed) sets of $A$ are the open (closed)
+sets of $X$ contained in $A$; for $B\subset A\subset X$, the topology of
+$B$ as a subspace of $A$ is its topology as a subspace of $X$. For
+interiors, only $\operatorname{Int}_AS\supset\interior S\cap A$ holds
+(\exr{topological-spaces:exr:subspace-interior}).
+\end{essthm}
+
+\begin{essdef}[3]{Metrizable, Hausdorff}{topological-spaces:def:metrizable}
+A topological space is metrizable if its topology is induced by some
+metric, and Hausdorff if any two distinct points lie in disjoint open
+sets. Metrizable spaces are Hausdorff with closed points, and subspaces of
+metrizable spaces are metrizable
+(\bk{topological-spaces:prop:metrizable-hausdorff}).
+\end{essdef}
+
+\begin{essex}[3]{Non-metrizable spaces}{topological-spaces:ex:non-metrizable}
+Not Hausdorff, hence not metrizable: an indiscrete space with at least two
+points; the Sierpiński space; a particular point space with at least two
+points; an infinite cofinite space; $\R$ with the cocountable topology.
+Uncountable products of $\R$ are Hausdorff and not metrizable
+(Chapter~\bk{ch:products}).
+\end{essex}
+
+\begin{essmethod}[3]{check that a family is a topology}
+\begin{steps}
+  \item Check $\varnothing$ and $X$.
+  \item Take an arbitrary union of members and show it is a member (write
+        its complement, or its defining property).
+  \item Check the intersection of two members; induction gives finite
+        intersections.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Distances, diameters, balls, boundedness, Cauchy sequences,
+        completeness, total boundedness, uniform continuity and Lipschitz
+        constants have no meaning in a topological space.
+  \item Open sets are stable under finite intersections only: in $\R$,
+        $\bigcap_n(-\frac1n,\frac1n)=\{0\}$.
+  \item Points need not be closed: in the Sierpiński space, $\{1\}$ is not
+        closed.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{topological-spaces:exr:small}: the topologies on a two-point
+        set and which are metrizable (\stars{2}).
+  \item \exr{topological-spaces:exr:compare}: compare the topology of right
+        rays with the usual topology of $\R$.
+  \item \exr{topological-spaces:exr:kuratowski}: Kuratowski's closure
+        axioms define a topology.
+  \item \exr{topological-spaces:exr:cocountable}: the cocountable topology
+        on $\R$ is not metrizable.
+  \item \exr{topological-spaces:exr:dense-open}: the intersection of two
+        dense open sets is dense and open (\stars{2}).
+\end{tight}
+\end{essexercises}

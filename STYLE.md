@@ -41,6 +41,30 @@ A chapter that is not written yet contains only its title, subtitle, a
 `tools/make_placeholders.py`, which holds the plan of the book and never
 overwrites an existing file.
 
+## Structure of a chapter of the Essentials
+
+One file per chapter of the book in `book/essentials/`, opened by
+`\esschapter{chapter label}{title}{what to retain, in one or two
+sentences}`, in one column. The boxes (defined in `tex/essentials.tex`)
+take the stars and the label of the book result they restate:
+`\begin{essthm}[stars]{Title}{label}`. `essdef`, `essthm`, `essex`,
+`essproof` (the idea of a proof worth knowing, a few sentences) and
+`essmethod[stars]{what it does}` (numbered `steps`) are followed by one
+`esspitfall` box and one `essexercises` box per chapter. Rules:
+
+- Every box is readable on its own, in full sentences: it states its
+  setting ("Let $(X,d)$ be a complete metric space and \dots") and all
+  its hypotheses. The book reference in the corner is a pointer, never a
+  prerequisite.
+- A pitfall gives the counterexample itself; an exercise line says what
+  the exercise shows.
+- Stars: 3 core (statement by heart, and the proof idea if a box gives
+  it), 2 working knowledge, 1 recognise, 0 reference. They are proposed
+  from how often a result is cited later in the book and the solutions,
+  then adjusted by hand and against the weight the result has in standard
+  textbooks of the same level.
+- Nothing that is not in the book.
+
 ## The three books
 
 | Short name | Book |

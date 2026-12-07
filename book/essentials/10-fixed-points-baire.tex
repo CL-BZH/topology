@@ -1,0 +1,171 @@
+% Essentials of Chapter 10: Fixed Points and Baire's Theorem
+\esschapter{ch:fixed-points-baire}{Fixed Points and Baire's
+Theorem}{Completeness has two great consequences: a contraction of a
+complete space has a unique fixed point, reached by iteration; and a
+complete space is not a countable union of nowhere dense sets.}
+
+Throughout, $(X,d)$ is a metric space.
+
+\esssection{Banach's fixed-point theorem}
+
+\begin{essthm}[3]{Banach's fixed-point theorem}{fixed-points-baire:thm:banach}
+Let $X$ be a non-empty complete metric space and $f\colon X\to X$ a
+contraction with constant $k<1$. Then $f$ has exactly one fixed point
+$x^*$. For every $x_0\in X$, the iterates $x_{n+1}=f(x_n)$ converge to
+$x^*$, with
+\[
+  d(x_n,x^*)\le\frac{k^n}{1-k}\,d(x_0,x_1)\ \text{(a priori)},\qquad
+  d(x_n,x^*)\le\frac k{1-k}\,d(x_{n-1},x_n)\ \text{(a posteriori)}.
+\]
+\end{essthm}
+
+\begin{essproof}[3]{Banach's fixed-point theorem}{fixed-points-baire:thm:banach}
+\emph{Step 1: Cauchy.} $d(x_n,x_{n+p})\le\frac{k^n}{1-k}d(x_0,x_1)$, by the
+triangle inequality and a geometric sum; so $(x_n)$ is Cauchy.
+\emph{Step 2: limit.} By completeness $x_n\to x^*$.
+\emph{Step 3: fixed point.} $f$ is continuous, so $x^*=\lim
+x_{n+1}=\lim f(x_n)=f(x^*)$.
+\emph{Step 4: uniqueness.} If $f(y)=y$, $d(x^*,y)=d(f(x^*),f(y))\le
+kd(x^*,y)$, so $d(x^*,y)=0$. Letting $p\to\infty$ in Step~1 gives the a
+priori bound; applying it from $x_{n-1}$ gives the a posteriori bound.
+\end{essproof}
+
+\begin{essthm}[2]{Iterates of a contraction}{fixed-points-baire:cor:power}
+If $X$ is complete and non-empty and $f\colon X\to X$ has an iterate $f^m$ that
+is a
+contraction,
+then $f$ has a unique fixed point, and $f^n(x)$ converges to it for every
+$x$.
+\end{essthm}
+
+\begin{essthm}[2]{Newton's method converges locally}{fixed-points-baire:thm:newton}
+Let $f$ be twice continuously differentiable near $x^*$, with $f(x^*)=0$
+and $f'(x^*)\ne0$. There is $r>0$ such that for every
+$x_0\in[x^*-r,x^*+r]$ the Newton iterates $x_{n+1}=x_n-\frac{f(x_n)}
+{f'(x_n)}$ stay in this interval and converge to $x^*$.
+\end{essthm}
+
+\begin{essthm}[2]{The Bellman equation}{fixed-points-baire:thm:bellman}
+For finite sets $S$ (states) and $A$ (actions), a reward $r(s,a)$,
+transition probabilities $P(s'\mid s,a)$ and $0\le\gamma<1$, the operator
+$(TV)(s)=\max_a\bigl(r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)V(s')\bigr)$ is a
+$\gamma$-contraction of $(\R^S,\norm\cdot_\infty)$. Its unique fixed point
+$V^*$ is the optimal value function, and value iteration $V_{k+1}=TV_k$
+satisfies $\norm{V_k-V^*}_\infty\le\gamma^k\norm{V_0-V^*}_\infty$.
+\end{essthm}
+
+\begin{essthm}[2]{Picard--Lindelöf}{fixed-points-baire:thm:picard}
+Let $F\colon[0,T]\times\R^n\to\R^n$ be continuous and $L$-Lipschitz in the
+second variable for a $p$-norm. For every $y_0\in\R^n$, $y'=F(t,y)$,
+$y(0)=y_0$ has exactly one solution $y\in\Cont^1([0,T],\R^n)$.
+\end{essthm}
+
+\begin{essproof}[2]{Picard--Lindelöf}{fixed-points-baire:thm:picard}
+\emph{Step 1.} A continuous $y$ solves the problem if and only if
+$y(t)=y_0+\int_0^tF(s,y(s))\,ds$.
+\emph{Step 2.} On $E=\Cont([0,T],\R^n)$ take $\Phi(y)(t)=y_0+\int_0^t
+F(s,y(s))\,ds$ and the weighted norm $\norm y_\lambda=\sup_te^{-\lambda t}
+\norm{y(t)}$, $\lambda=2L$; it is equivalent to the supremum norm, so $E$ is
+complete.
+\emph{Step 3.} $\Phi$ is a $\frac12$-contraction for $\norm\cdot_\lambda$;
+apply Banach's theorem. (Without a global Lipschitz constant, $y'=y^2$
+explodes in finite time: \exr{fixed-points-baire:exr:blowup}.)
+\end{essproof}
+
+\begin{essthm}[1]{Hutchinson: fractals as fixed points}{fixed-points-baire:thm:hutchinson}
+For contractions $f_1,\dots,f_m$ of $\R^n$ with constants $k_i<1$, the map
+$H(A)=\cl{f_1(A)\cup\dots\cup f_m(A)}$ is a contraction of $\mathcal F(\R^n)$
+with the Hausdorff metric, with constant $\max_ik_i$; its fixed point is
+the unique non-empty closed bounded $K$ with $K=\cl{f_1(K)\cup\dots\cup
+f_m(K)}$, and $H^j(A)\to K$ for every $A$.
+\end{essthm}
+
+\esssection{Baire's theorem}
+
+\begin{essdef}[2]{Nowhere dense, meagre, $G_\delta$}{fixed-points-baire:def:meagre}
+$A\subset X$ is nowhere dense if $\cl A$ has empty interior, and meagre (of
+the first category) if it is a countable union of nowhere dense sets. A
+$G_\delta$ is a countable intersection of open sets
+(\bk{fixed-points-baire:def:gdelta}).
+\end{essdef}
+
+\begin{essthm}[3]{Baire}{fixed-points-baire:thm:baire}
+Let $X$ be a complete metric space.
+\begin{tight}
+  \item If $U_1,U_2,\dots$ are open and dense, then $\bigcap_nU_n$ is
+        dense.
+  \item If $X\ne\varnothing$ and $X=\bigcup_nF_n$ with each $F_n$ closed,
+        some $F_n$ has non-empty interior.
+  \item A meagre subset of $X$ has empty interior; if $X\ne\varnothing$, $X$
+        is not meagre.
+\end{tight}
+\end{essthm}
+
+\begin{essproof}[3]{(i), nested balls}{fixed-points-baire:thm:baire}
+Let $W$ be non-empty open. $W\cap U_1$ is open and non-empty: it contains a
+closed ball $\cball{x_1}{r_1}$, $r_1<1$. Then $\ball{x_1}{r_1}\cap U_2$
+contains $\cball{x_2}{r_2}$, $r_2<\frac12$, and so on. The closed balls
+are non-empty, closed and decreasing, with diameters at most $2r_n\to0$; by
+Cantor's intersection theorem they have a common point, which lies in $W$
+and in every $U_n$.
+\end{essproof}
+
+\begin{essthm}[2]{Consequences}{fixed-points-baire:cor:uncountable}
+\begin{tight}
+  \item A non-empty complete metric space without isolated points is
+        uncountable: $\R$, $\R^n$ and the Cantor set are uncountable.
+  \item $\Q$ is not a $G_\delta$ in $\R$; the set of points of continuity
+        of any $f\colon\R\to\R$ is a $G_\delta$, so no function is
+        continuous exactly at the rationals
+        (\bk{fixed-points-baire:prop:gdelta}).
+  \item In $\Cont[0,1]$ with the supremum norm, the functions differentiable
+        at no point form a dense set with meagre complement
+        (\bk{fixed-points-baire:thm:nowhere}).
+\end{tight}
+\end{essthm}
+
+\begin{essthm}[2]{Uniform boundedness principle}{fixed-points-baire:thm:ubp}
+Let $V$ be a Banach space, $W$ a normed space and $\mathcal T$ a family of
+bounded linear maps $V\to W$ with $\sup_{T\in\mathcal T}\norm{Tx}<\infty$
+for every $x\in V$. Then $\sup_{T\in\mathcal T}\norm T<\infty$.
+\end{essthm}
+
+\begin{essmethod}[3]{apply Banach's fixed-point theorem}
+\begin{steps}
+  \item Write the problem as $x=f(x)$ (an integral equation, a
+        rearranged algebraic equation, a Bellman equation).
+  \item Choose a complete space, often a closed subset (an interval, a
+        closed ball) that $f$ maps into itself.
+  \item Prove a bound $d(f(x),f(y))\le kd(x,y)$ with $k<1$ (mean value
+        inequality, a weighted norm), then use the a priori bound to
+        count iterations.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Each hypothesis matters: $\frac x2$ on $(0,1]$ (not complete) has
+        no fixed point, nor has $\sqrt{x^2+1}$ on $\R$ (distances shrink,
+        but not by a fixed factor $k<1$).
+  \item Baire needs completeness: $\Q$ is the countable union of its
+        points, each closed with empty interior in $\Q$.
+  \item Meagre and small in measure are different notions: $\R$ is the
+        union of a meagre set and a set of Lebesgue measure zero
+        (\exr{fixed-points-baire:exr:meagre-null}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{fixed-points-baire:exr:cosine}: $\cos$ is a contraction of
+        $[0,1]$; estimate the number of iterations (\stars{3}).
+  \item \exr{fixed-points-baire:exr:linear}: Jacobi iteration converges for
+        strictly diagonally dominant matrices (\stars{2}).
+  \item \exr{fixed-points-baire:exr:blowup}: $y'=y^2$, $y(0)=1$ explodes at
+        $t=1$ (\stars{2}).
+  \item \exr{fixed-points-baire:exr:sierpinski}: Sierpiński's triangle as
+        a Hutchinson fixed point.
+  \item \exr{fixed-points-baire:exr:bellman-stop}: a stopping rule for
+        value iteration.
+\end{tight}
+\end{essexercises}

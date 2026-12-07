@@ -1,0 +1,155 @@
+% Essentials of Chapter 8: Uniform Continuity
+\esschapter{ch:uniform-continuity}{Uniform Continuity}{A map is uniformly
+continuous when one $\delta$ works at every point; such maps preserve
+Cauchy sequences and total boundedness. Lipschitz maps are the
+quantitative case, and contractions those with constant less than $1$.}
+
+Throughout, $(X,d)$, $(Y,e)$ are metric spaces and $f\colon X\to Y$.
+
+\esssection{Uniform continuity}
+
+\begin{essdef}[3]{Uniform continuity}{uniform-continuity:def:uniform}
+$f$ is uniformly continuous if for every $\eps>0$ there is $\delta>0$ such
+that $e(f(x),f(y))<\eps$ for all $x,y\in X$ with $d(x,y)<\delta$. Here
+$\delta$ depends on $\eps$ only, not on the point.
+\end{essdef}
+
+\begin{essthm}[3]{A sequential test}{uniform-continuity:prop:sequential}
+$f$ is not uniformly continuous if and only if there are $\eps>0$ and
+sequences $(x_n)$, $(y_n)$ with $d(x_n,y_n)\to0$ and $e(f(x_n),f(y_n))\ge
+\eps$ for all $n$.
+\end{essthm}
+
+\begin{essex}[3]{Uniform or not}{uniform-continuity:ex:uniform}
+\begin{tight}
+  \item $x^2$ on $\R$ is not ($x_n=n+\frac1n$, $y_n=n$); on $[-a,a]$ it is,
+        with $\abs{x^2-y^2}\le2a\abs{x-y}$.
+  \item $\frac1x$ on $(0,1]$ is not ($\frac1n$, $\frac1{n+1}$); on $[a,1]$,
+        $a>0$, it is.
+  \item $\sqrt x$ on $[0,\infty)$ is: $\abs{\sqrt x-\sqrt y}\le
+        \sqrt{\abs{x-y}}$.
+  \item Every map from a discrete metric space is; but $\frac1n\mapsto n$
+        on the subspace $\{\frac1n:n\in\N\}$ of $\R$, whose topology is also
+        discrete, is not.
+\end{tight}
+\end{essex}
+
+\begin{essthm}[3]{Continuity on closed bounded subsets of $\R^n$}{uniform-continuity:thm:heine-cantor}
+Let $S\subset X$ be a set in which every sequence has a subsequence
+converging to a point of $S$. Every continuous $f\colon S\to Y$ is
+uniformly continuous and has a bounded image
+(\bk{uniform-continuity:prop:bounded}). In particular, continuous maps on
+closed bounded subsets of $\R^n$ are uniformly continuous and bounded:
+$\Cont[a,b]=\Cont_b([a,b])$.
+\end{essthm}
+
+\begin{essproof}[3]{By contradiction}{uniform-continuity:thm:heine-cantor}
+If not, the sequential test gives $x_n,y_n\in S$ with $d(x_n,y_n)\to0$ and
+$e(f(x_n),f(y_n))\ge\eps$. A subsequence $x_{n_k}\to z\in S$; then
+$y_{n_k}\to z$ too, and by continuity $f(x_{n_k})$ and $f(y_{n_k})$ both
+tend to $f(z)$, so $e(f(x_{n_k}),f(y_{n_k}))\to0$: a contradiction.
+\end{essproof}
+
+\begin{essthm}[2]{What uniform continuity preserves}{uniform-continuity:thm:preserve}
+A uniformly continuous map sends Cauchy sequences to Cauchy sequences and
+totally bounded sets to totally bounded sets. Continuous maps do neither:
+$\frac1x$ sends $(\frac1n)$ to $(n)$ and $(0,1]$ to $[1,\infty)$.
+Uniformly continuous maps need not preserve boundedness: the identity from
+discrete $\N$ to Euclidean $\N$ (\bk{uniform-continuity:ex:fails}).
+\end{essthm}
+
+\esssection{Lipschitz maps and contractions}
+
+\begin{essdef}[3]{Lipschitz map}{uniform-continuity:def:lipschitz}
+$f$ is $L$-Lipschitz ($L\ge0$) if $e(f(x),f(y))\le L\,d(x,y)$ for all
+$x,y$; $\operatorname{Lip}(f)=\sup_{x\ne y}\frac{e(f(x),f(y))}{d(x,y)}
+\in[0,\infty]$. An $L$-Lipschitz map with $L>0$ is uniformly continuous, with
+$\delta=\frac\eps L$.
+\end{essdef}
+
+\begin{essex}[3]{Lipschitz maps}{uniform-continuity:ex:lipschitz}
+Isometries, $x\mapsto d(x,a)$, $x\mapsto\dist(x,A)$, norms, projections of
+a product with $\mu_p$ and evaluations $f\mapsto f(x)$ on $\Bnd(S,Y)$ are
+$1$-Lipschitz. A bounded linear map $T$ between normed spaces is Lipschitz
+with $\operatorname{Lip}(T)=\norm T=\sup_{x\ne0}\frac{\norm{Tx}}{\norm x}=
+\sup_{\norm x\le1}\norm{Tx}$, the operator norm (if $V\ne\{0\}$).
+\end{essex}
+
+\begin{essthm}[2]{Mean value inequality}{uniform-continuity:thm:mvt}
+A differentiable function on an interval $I\subset\R$ is Lipschitz if and
+only if $f'$ is bounded, and then $\operatorname{Lip}(f)=\sup_I\abs{f'}$.
+If $U\subset\R^n$ is open and convex and $f\colon U\to\R^m$ is
+differentiable with $\norm{Df(x)}\le L$ (operator norm for the Euclidean
+norms) on $U$, then $\norm{f(b)-f(a)}_2\le L\norm{b-a}_2$. Examples:
+$\sin$, $\cos$ are $1$-Lipschitz; $\exp$ is Lipschitz on $(-\infty,a]$, not
+on $\R$; $\sqrt{1-x^2}$ is uniformly continuous on $[0,1]$ but not
+Lipschitz (\bk{uniform-continuity:ex:mvt}).
+\end{essthm}
+
+\begin{essthm}[2]{Compositions, products, unions}{uniform-continuity:prop:operations}
+Compositions of uniformly continuous (Lipschitz) maps are uniformly
+continuous (Lipschitz, with $\operatorname{Lip}(g\circ f)\le
+\operatorname{Lip}(g)\operatorname{Lip}(f)$). A map into a product with
+$\mu_p$ is uniformly continuous (Lipschitz) if and only if each component
+is, with $\max_i\operatorname{Lip}(f_i)\le\operatorname{Lip}(f)\le\sum_i
+\operatorname{Lip}(f_i)$. If $X=A_1\cup\dots\cup A_k$ with $\dist(A_i,A_j)>0$
+for $i\ne j$, uniform continuity on each $A_i$ gives it on $X$
+(\bk{uniform-continuity:prop:unions}).
+\end{essthm}
+
+\begin{essdef}[3]{Contraction, fixed point}{uniform-continuity:def:contraction}
+$f\colon X\to X$ is a contraction if it is $k$-Lipschitz for some $k<1$. A
+fixed point of $f$ is a point $x^*$ with $f(x^*)=x^*$.
+\end{essdef}
+
+\begin{essthm}[3]{Iterating a contraction}{uniform-continuity:thm:iterates}
+Let $f$ be a contraction with constant $k<1$. Then $d(f^n(x),f^n(y))\le
+k^nd(x,y)$; for every $x$, $x_n=f^n(x)$ is Cauchy, with
+$d(x_n,x_{n+p})\le\frac{k^n}{1-k}d(x,f(x))$; and $f$ has at most one fixed
+point. (Existence needs completeness: Chapter~\bk{ch:fixed-points-baire}.)
+\end{essthm}
+
+\begin{essmethod}[3]{prove or disprove uniform continuity}
+\begin{steps}
+  \item Look for a Lipschitz bound, from an explicit estimate or from a
+        bounded derivative (mean value inequality).
+  \item On a closed bounded subset of $\R^n$, continuity is enough
+        (\bk{uniform-continuity:thm:heine-cantor}).
+  \item To disprove it, find $x_n,y_n$ with $d(x_n,y_n)\to0$ and
+        $e(f(x_n),f(y_n))\ge\eps$, typically where $f$ grows fast or near a
+        missing boundary point.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Uniform continuity depends on the metrics, not only on the
+        topologies: $\frac1n\mapsto n$ on $\{\frac1n\}$.
+  \item Gluing fails with pieces at distance $0$: the function equal to
+        $1$ on the hyperbola $xy=1$ and $0$ on the axis $y=0$ is uniformly
+        continuous on each, not on the union ($(n,\frac1n)$ and $(n,0)$
+        are $\frac1n$ apart); or with infinitely many pieces ($x^2$ on the
+        intervals $[2n,2n+1]$) (\bk{uniform-continuity:ex:unions}).
+  \item Shrinking distances is not enough: $d(f(x),f(y))<d(x,y)$ for $x\ne
+        y$ does not make $f$ a contraction; $\frac{x^2}2$ on $(0,1)$ has
+        ratio $\frac{x+y}2$, close to $1$, and $\sqrt{x^2+1}$ on $\R$ has no
+        fixed point (\exr{uniform-continuity:exr:no-fixed}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{uniform-continuity:exr:which}: uniform continuity and the
+        Lipschitz property for $x\sin x$, $\sin(x^2)$, $\frac{\sin x}x$,
+        $x\log x$ (\stars{3}).
+  \item \exr{uniform-continuity:exr:periodic}: a continuous periodic
+        function on $\R$ is uniformly continuous (\stars{2}).
+  \item \exr{uniform-continuity:exr:uniform-limit}: uniform limits of
+        uniformly continuous maps are uniformly continuous.
+  \item \exr{uniform-continuity:exr:mcshane}: a real-valued $L$-Lipschitz
+        function on a non-empty subset $A\subset X$ extends to an
+        $L$-Lipschitz function on $X$ (\stars{2}).
+  \item \exr{uniform-continuity:exr:network}: a Lipschitz constant for a
+        neural network.
+\end{tight}
+\end{essexercises}

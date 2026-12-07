@@ -1,0 +1,83 @@
+% =====================================================================
+%  Topology -- Essentials: what to retain from each chapter
+%  (definitions, statements, methods, proofs to know, classic examples,
+%  pitfalls, typical exercises), without the proofs.  Numbers and pages
+%  are read from main.aux: build the book first.   Build: make essentials
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage{xr-hyper}
+\input{../tex/packages}
+\input{../tex/style}
+\input{../tex/essentials}
+\externaldocument[book-]{main}
+\hypersetup{pdftitle={Topology: Essentials}}
+\pagestyle{fancy}
+
+\begin{document}
+\begin{center}
+  {\color{bookaccent}\Huge\bfseries Topology}\\[0.5em]
+  {\Large Essentials}\\[0.3em]
+  {\large\itshape Metric spaces and general topology: what to retain}\\[1em]
+  Christophe Louargant\quad\textperiodcentered\quad\today
+\end{center}
+
+\section*{How to use this volume}
+This volume gathers, chapter by chapter, what one should retain from
+\emph{Topology}: the
+definitions, the statements, the methods, the few proofs worth knowing,
+the classic examples and counterexamples, the pitfalls, and the
+exercises that train each skill. It contains no full proofs, only the
+idea of the proofs worth knowing. Every box can be read on its own: it
+states its setting and all its hypotheses. The number and page in the
+corner of a box point to the book, where the proof, the figures and the
+discussion are.
+
+\paragraph{Stars.} Each item carries from zero to three stars.
+\begin{tight}
+  \item \stars{3}\enspace\emph{Core.} Know the statement by heart, and
+        the idea of the proof when a ``Proof to know'' box is given.
+  \item \stars{2}\enspace\emph{Working knowledge.} Know the statement and
+        when to use it.
+  \item \stars{1}\enspace\emph{Recognise.} Know that it exists and what it
+        is for.
+  \item No star\enspace\emph{Reference.} Look it up when you need it.
+\end{tight}
+The stars were proposed from how often a result is used later in the
+book and in the exercises, then adjusted by hand and against how many
+standard textbooks on the subject, English and French (Licence, classes
+pr\'eparatoires, graduate and agr\'egation texts), state it.
+
+\paragraph{Boxes.} Green: definitions. Blue: results. Purple: methods,
+as numbered steps. Light blue: proofs to know, as their idea in a few
+lines. Orange: classic examples and counterexamples. Red: pitfalls.
+Grey: typical exercises, with what each one trains.
+
+\paragraph{How to revise.} Read a chapter, cover each box and restate
+it; redo the starred exercises; for a \stars{3} item, explain to
+yourself why it is true before checking the proof idea.
+
+{\small\tableofcontents}
+
+\input{essentials/01-metric-spaces}
+\input{essentials/02-distance}
+\input{essentials/03-closure-interior}
+\input{essentials/04-open-closed}
+\input{essentials/05-convergence}
+\input{essentials/06-boundedness}
+\input{essentials/07-continuity}
+\input{essentials/08-uniform-continuity}
+\input{essentials/09-completeness}
+\input{essentials/10-fixed-points-baire}
+\input{essentials/11-metric-compactness}
+\input{essentials/12-equivalent-metrics}
+\input{essentials/13-topological-spaces}
+\input{essentials/14-bases-neighbourhoods}
+\input{essentials/15-convergence-nets}
+\input{essentials/16-continuous-maps}
+\input{essentials/17-products}
+\input{essentials/18-quotients}
+\input{essentials/19-connectedness}
+\input{essentials/20-compactness}
+\input{essentials/21-separation}
+\input{essentials/22-function-spaces}
+\end{document}

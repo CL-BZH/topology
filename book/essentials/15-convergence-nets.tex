@@ -1,0 +1,148 @@
+% Essentials of Chapter 15: Convergence and Nets
+\esschapter{ch:convergence-nets}{Convergence and Nets}{In a general
+topological space sequences no longer describe closures and continuity;
+they still do in first countable spaces. Nets, indexed by directed sets,
+always do, and limits are unique exactly in Hausdorff spaces.}
+
+Throughout, $X$ and $Y$ are topological spaces.
+
+\esssection{Sequences}
+
+\begin{essdef}[3]{Convergent sequence}{convergence-nets:def:sequence}
+A sequence $(x_n)$ in $X$ converges to $x$ if every neighbourhood of $x$
+contains a tail $\{x_n:n\ge N\}$.
+\end{essdef}
+
+\begin{essex}[2]{Strange limits}{convergence-nets:ex:limits}
+In an indiscrete space every sequence converges to every point; in an
+infinite cofinite space a sequence of distinct points converges to every
+point; in a discrete space and in $\R$ with the cocountable topology only
+eventually constant sequences converge. In a Hausdorff space a sequence has
+at most one limit (\bk{convergence-nets:prop:hausdorff-unique}).
+\end{essex}
+
+\begin{essdef}[3]{Continuity}{convergence-nets:def:continuous}
+A map $f\colon X\to Y$ is continuous if $f^{-1}(V)$ is open for every open
+$V\subset Y$, and continuous at $x$ if for every neighbourhood $N$ of
+$f(x)$, $f^{-1}(N)$ is a neighbourhood of $x$.
+\end{essdef}
+
+\begin{essthm}[3]{Sequences suffice in first countable spaces}{convergence-nets:thm:first-countable}
+If $X$ is first countable: $x\in\cl A$ if and only if some sequence in $A$
+converges to $x$; and $f\colon X\to Y$ is continuous if and only if
+$f(x_n)\to f(x)$ whenever $x_n\to x$. This applies to metric spaces.
+\end{essthm}
+
+\begin{essex}[3]{Sequences fail}{convergence-nets:ex:fail}
+In $\R$ with the cocountable topology, $A=\R\setminus\{0\}$ has closure
+$\R$, but no sequence of $A$ converges to $0$. The identity from this space
+to $\R$ with the discrete topology preserves convergent sequences but is not
+continuous.
+\end{essex}
+
+\esssection{Nets}
+
+\begin{essdef}[2]{Directed set, net, convergence}{convergence-nets:def:net}
+A directed set is a non-empty set $D$ with a reflexive and transitive
+relation $\le$ such that any two elements have an upper bound. A net in
+$X$ is a map $D\to X$, written $(x_\alpha)_{\alpha\in D}$. It converges to
+$x$ if for every neighbourhood $N$ of $x$ there is $\alpha_0$ with
+$x_\alpha\in N$ for all $\alpha\ge\alpha_0$ (eventually in $N$).
+\end{essdef}
+
+\begin{essex}[2]{Directed sets and nets}{convergence-nets:ex:nets}
+\begin{tight}
+  \item $\N$: nets indexed by $\N$ are sequences.
+  \item $\nbhd(x)$ ordered by reverse inclusion: choosing $x_N\in N$ gives a
+        net converging to $x$.
+  \item Finite subsets of $I$ ordered by inclusion: the net of partial sums
+        $\sum_{i\in F}a_i$ defines unconditional sums; for $I=\N$ it
+        converges if and only if $\sum\abs{a_i}<\infty$.
+  \item Partitions of $[a,b]$ ordered by refinement: a bounded $f$ is
+        Riemann integrable with integral $I$ exactly when the net of Riemann
+        sums converges to $I$.
+\end{tight}
+\end{essex}
+
+\begin{essthm}[2]{Nets characterize the topology}{convergence-nets:thm:nets}
+Let $A\subset X$, $x\in X$ and $f\colon X\to Y$.
+\begin{tight}
+  \item $x\in\cl A$ if and only if some net in $A$ converges to $x$.
+  \item $U$ is open if and only if every net converging to a point of $U$
+        is eventually in $U$.
+  \item $f$ is continuous at $x$ if and only if $f(x_\alpha)\to f(x)$ for
+        every net $x_\alpha\to x$.
+  \item $X$ is Hausdorff if and only if every net has at most one limit.
+\end{tight}
+\end{essthm}
+
+\begin{essproof}[2]{(i)}{convergence-nets:thm:nets}
+If $x\in\cl A$, every $N\in\nbhd(x)$ meets $A$; choosing $x_N\in N\cap A$
+gives a net indexed by $\nbhd(x)$ (reverse inclusion) that converges to
+$x$. Conversely, if $x_\alpha\to x$ with $x_\alpha\in A$, every
+neighbourhood of $x$ contains some $x_\alpha$, so it meets $A$.
+\end{essproof}
+
+\begin{essdef}[2]{Subnet, cluster point}{convergence-nets:def:subnet}
+A subnet of $(x_\alpha)_{\alpha\in D}$ is a net $(x_{h(\beta)})_{\beta\in
+E}$ with $E$ directed and $h\colon E\to D$ cofinal: for every $\alpha_0$
+there is $\beta_0$ with $h(\beta)\ge\alpha_0$ for all $\beta\ge\beta_0$. $x$
+is a cluster point if for every neighbourhood $N$ of $x$ and every
+$\alpha_0$ some $\alpha\ge\alpha_0$ has $x_\alpha\in N$ (frequently in $N$).
+$x$ is a cluster point if and only if some subnet converges to $x$
+(\bk{convergence-nets:thm:cluster}).
+\end{essdef}
+
+\begin{essdef}[1]{Filter, ultrafilter}{convergence-nets:def:filter}
+A filter on $X$ is a non-empty family of subsets, not containing
+$\varnothing$, stable under finite intersections and supersets; it
+converges to $x$ if it contains $\nbhd(x)$. An ultrafilter is a maximal
+filter; equivalently, for every $A$ it contains $A$ or $X\setminus A$
+(\bk{convergence-nets:lem:ultrafilter}). Nets and filters describe the
+same convergence: a net converges if and only if its tail filter does
+(\bk{convergence-nets:prop:nets-filters}).
+\end{essdef}
+
+\begin{essmethod}[3]{use sequences or nets}
+\begin{steps}
+  \item If the space is first countable (in particular metric), use
+        sequences for closures, closed sets and continuity.
+  \item Otherwise replace sequences by nets, with the neighbourhood system
+        $\nbhd(x)$ as index set when a net must be built.
+  \item To show sequences are not enough, find a point in the closure of a
+        set that is not a limit of a sequence of the set.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Limits need not be unique without the Hausdorff property: in an
+        indiscrete space every sequence converges to every point.
+  \item Preserving convergent sequences does not imply continuity outside
+        first countable spaces (\bk{convergence-nets:ex:fail}).
+  \item Subnets are not subsequences: the index set can be larger than $\N$
+        and $h$ need not be injective. In every compact space every net has
+        a convergent subnet, while some compact spaces have sequences with
+        no convergent subsequence.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{convergence-nets:exr:sequential}: in the cocountable
+        topology on $\R$, the closure of $(0,1)$ is larger than the set of
+        limits of sequences in $(0,1)$ (\stars{2}).
+  \item \exr{convergence-nets:exr:unconditional}: for $a_i\ge0$, the net of
+        finite partial sums converges if and only if its supremum is
+        finite; for a real sequence, if and only if
+        $\sum\abs{a_n}<\infty$.
+  \item \exr{convergence-nets:exr:subnet}: a subnet of a sequence that is
+        not a subsequence.
+  \item \exr{convergence-nets:exr:pointwise}: in the space of functions
+        $[0,1]\to\R$ with the topology generated by the sets
+        $\{f:f(t)\in V\}$, nets converge if and only if they converge
+        pointwise.
+  \item \exr{convergence-nets:exr:ultrafilter}: the sets containing a given
+        point form an ultrafilter.
+\end{tight}
+\end{essexercises}
