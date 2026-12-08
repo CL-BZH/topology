@@ -10,16 +10,19 @@ $\{x_n:n\ge m\}$.
 \esssection{Convergent sequences}
 
 \begin{essdef}[3]{Convergence}{convergence:def:convergence}
-$(x_n)$ converges to $x\in X$, written $x_n\to x$, if for every $\eps>0$
+A sequence $(x_n)$ in a metric space $(X,d)$
+converges to $x\in X$, written $x_n\to x$, if for every $\eps>0$
 there is $N$ such that $d(x_n,x)<\eps$ for all $n\ge N$.
 \end{essdef}
 
 \begin{essthm}[3]{Criteria for convergence}{convergence:prop:criteria}
+Let $(x_n)$ be a sequence in a metric space $(X,d)$ and $x\in X$; a tail
+of $(x_n)$ is a set $T_m=\{x_n:n\ge m\}$.
 The following are equivalent: $x_n\to x$; the real sequence $d(x_n,x)$
 tends to $0$; every open ball about $x$ contains a tail of $(x_n)$; every
 open set containing $x$ contains a tail of $(x_n)$. Consequently, limits
-are unique (\bk{convergence:thm:unique}), and two metrics with the same
-open sets have the same convergent sequences and limits
+are unique (\bk{convergence:thm:unique}), and two metrics on $X$ with the
+same open sets have the same convergent sequences and limits
 (\bk{convergence:cor:same-topology}).
 \end{essthm}
 
@@ -30,9 +33,12 @@ sequence converges if and only if each coordinate does.
 \end{essex}
 
 \begin{essthm}[3]{The metric is continuous}{convergence:prop:metric-continuous}
-If $x_n\to x$ and $y_n\to y$, then $d(x_n,y_n)\to d(x,y)$; if $x_n\to x$,
-then $\dist(x_n,A)\to\dist(x,A)$ for every non-empty $A$. In a normed
-space, if moreover $\lambda_n\to\lambda$ in $\K$, then $x_n+y_n\to x+y$,
+Let $(X,d)$ be a metric space.
+If $x_n\to x$ and $y_n\to y$ in $X$, then $d(x_n,y_n)\to d(x,y)$; if
+$x_n\to x$, then $\dist(x_n,A)\to\dist(x,A)$ for every non-empty
+$A\subset X$. In a normed
+space over $\K$ ($\R$ or $\C$), if $x_n\to x$, $y_n\to y$ and
+$\lambda_n\to\lambda$ in $\K$, then $x_n+y_n\to x+y$,
 $\lambda_nx_n\to\lambda x$ and $\norm{x_n}\to\norm x$
 (\bk{convergence:prop:algebra}).
 \end{essthm}
@@ -45,7 +51,8 @@ limit is $0$.
 
 \begin{essthm}[2]{Monotone sequences; limsup and liminf}{convergence:prop:monotone}
 A non-decreasing real sequence bounded above converges to the supremum of
-its terms (dually for non-increasing). With $s_m=\sup_{n\ge m}x_n$ and
+its terms (dually for non-increasing). For a real sequence $(x_n)$, with
+$s_m=\sup_{n\ge m}x_n$ and
 $i_m=\inf_{n\ge m}x_n$, $\limsup x_n=\inf_ms_m$ and $\liminf x_n=\sup_m
 i_m$ (\bk{convergence:def:limsup}); a real sequence converges to $L\in\R$ if
 and only if $\liminf x_n=\limsup x_n=L$ (\bk{convergence:thm:limsup}).
@@ -55,7 +62,7 @@ Example: $(-1)^n(1+\frac1n)$ has $\limsup=1$, $\liminf=-1$.
 \esssection{Sequences and the topology}
 
 \begin{essthm}[3]{Closure, interior and closedness by sequences}{convergence:thm:closure}
-Let $A\subset X$ and $x\in X$.
+Let $(X,d)$ be a metric space, $A\subset X$ and $x\in X$.
 \begin{tight}
   \item $x\in\cl A$ if and only if some sequence of points of $A$
         converges to $x$.
@@ -63,8 +70,8 @@ Let $A\subset X$ and $x\in X$.
         has a tail in $A$.
   \item $A$ is closed if and only if it contains the limit of every
         sequence of its points that converges in $X$.
-  \item $A$ is dense if and only if every point of $X$ is a limit of points
-        of $A$.
+  \item $A$ is dense in $X$ if and only if every point of $X$ is a limit
+        of points of $A$.
 \end{tight}
 \inwords{``$x$ can be approximated by points of $A$'' has three equivalent
 forms: $\dist(x,A)=0$, every ball about $x$ meets $A$, some sequence in $A$
@@ -72,35 +79,45 @@ tends to $x$.}
 \end{essthm}
 
 \begin{essproof}[3]{(i)}{convergence:thm:closure}
+Let $A$ be a subset of a metric space $(X,d)$ and $x\in X$; the claim is
+that $x\in\cl A$ if and only if some sequence of points of $A$ converges
+to $x$.
 If $\dist(x,A)=0$, choose $a_n\in A$ with $d(x,a_n)<\frac1n$ (approximation
 property of the infimum); then $a_n\to x$. Conversely, if $a_n\to x$ with
 $a_n\in A$, then $\dist(x,A)\le d(x,a_n)\to0$.
 \end{essproof}
 
 \begin{essex}[2]{A closed set by sequences}{convergence:ex:closed-sequences}
+In $\R^2$ with the Euclidean metric,
 $F=\{(x,y)\in\R^2:x\ge0,\ xy\ge1\}$ is closed: if $(x_k,y_k)\in F$ tends to
 $(x,y)$, the coordinates converge, and the weak inequalities $x_k\ge0$,
 $x_ky_k\ge1$ pass to the limit.
 \end{essex}
 
 \begin{essthm}[3]{Subspaces and products}{convergence:thm:product}
-A sequence in a subspace $Z$ converges in $Z$ if and only if it converges
-in $X$ to a point of $Z$ (\bk{convergence:thm:subspace}). In
-$X_1\times\dots\times X_k$ with any $\mu_p$, a sequence converges if and
+A sequence in a subspace $Z$ of a metric space $(X,d)$ converges in $Z$ if
+and only if it converges
+in $X$ to a point of $Z$ (\bk{convergence:thm:subspace}). In a product
+$X_1\times\dots\times X_k$ of metric spaces with any of the product
+metrics $\mu_p$ (\bk{metric-spaces:thm:product}), a sequence converges if
+and
 only if each coordinate sequence converges, to the coordinates of the
 limit.
 \end{essthm}
 
 \begin{essdef}[3]{Subsequence, cluster point}{convergence:def:subsequence}
-A subsequence of $(x_n)$ is $(x_{n_k})_k$ with $n_1<n_2<\cdots$; $z$ is a
+Let $(x_n)$ be a sequence in a metric space $(X,d)$.
+A subsequence of $(x_n)$ is $(x_{n_k})_k$ with $n_1<n_2<\cdots$; a point
+$z\in X$ is a
 cluster point of $(x_n)$ if some subsequence converges to $z$. Equivalently,
 every ball $\ball zr$ contains $x_n$ for infinitely many indices $n$, or
-$z\in\cl{T_m}$ for every $m$; the set of cluster points $\bigcap_m
+$z\in\cl{T_m}$ for every tail $T_m=\{x_n:n\ge m\}$; the set of cluster
+points $\bigcap_m
 \cl{T_m}$ is closed (\bk{convergence:thm:cluster}).
 \end{essdef}
 
 \begin{essthm}[3]{Bolzano--Weierstrass}{convergence:thm:bolzano}
-For a bounded real sequence, $\limsup x_n$ and $\liminf x_n$ are its
+For a bounded real sequence $(x_n)$, $\limsup x_n$ and $\liminf x_n$ are its
 largest and smallest cluster points; in particular every bounded real
 sequence has a convergent subsequence. Every bounded sequence in $\R^n$, for
 any of the metrics $d_p$, has a convergent subsequence.
@@ -109,16 +126,20 @@ any of the metrics $d_p$, has a convergent subsequence.
 \esssection{Cauchy sequences}
 
 \begin{essdef}[3]{Cauchy sequence}{convergence:def:cauchy}
-$(x_n)$ is Cauchy if for every $\eps>0$ there is $N$ with $d(x_m,x_n)<
-\eps$ for all $m,n\ge N$; equivalently, $\diam T_N\to0$
+A sequence $(x_n)$ in a metric space $(X,d)$
+is Cauchy if for every $\eps>0$ there is $N$ with $d(x_m,x_n)<
+\eps$ for all $m,n\ge N$; equivalently, the tails $T_N=\{x_n:n\ge N\}$
+have $\diam T_N\to0$
 (\bk{convergence:lem:cauchy-tails}).
 \end{essdef}
 
 \begin{essthm}[3]{First properties}{convergence:prop:cauchy}
-Every convergent sequence is Cauchy; every Cauchy sequence is bounded; a
+In a metric space $(X,d)$,
+every convergent sequence is Cauchy; every Cauchy sequence is bounded; a
 Cauchy sequence with a convergent subsequence converges, to the same limit.
 A sequence in a subspace is Cauchy there if and only if it is Cauchy in
-$X$; in a product with $\mu_p$, if and only if each coordinate is Cauchy
+$X$; in a finite product of metric spaces with a product metric $\mu_p$,
+if and only if each coordinate is Cauchy
 (\bk{convergence:prop:cauchy-sub-prod}).
 \end{essthm}
 
@@ -128,12 +149,13 @@ $\R^n$ or $\C$, with the Euclidean metric or any $d_p$.
 \end{essthm}
 
 \begin{essproof}[3]{Completeness of $\R$}{convergence:thm:R-complete}
-A Cauchy sequence is bounded, so by Bolzano--Weierstrass it has a
+A Cauchy sequence in $\R$ is bounded, so by Bolzano--Weierstrass it has a
 convergent subsequence; a Cauchy sequence with a convergent subsequence
 converges. For $\R^n$, apply this to each coordinate.
 \end{essproof}
 
 \begin{essthm}[2]{Summable steps}{convergence:prop:summable}
+Let $(x_n)$ be a sequence in a metric space $(X,d)$.
 If $\sum_nd(x_n,x_{n+1})<\infty$, then $(x_n)$ is Cauchy; if moreover
 $x_n\to x$, then $d(x_n,x)\le\sum_{k\ge n}d(x_k,x_{k+1})$. In particular,
 if $d(x_n,x_{n+1})\le Cq^n$ with $0\le q<1$, then $d(x_n,x)\le
@@ -148,6 +170,7 @@ and not $e$-Cauchy.
 \end{essex}
 
 \begin{essmethod}[3]{prove a convergence or a closedness}
+Let $(X,d)$ be a metric space, $(x_n)$ a sequence in $X$ and $A\subset X$.
 \begin{steps}
   \item To prove $x_n\to x$, bound $d(x_n,x)$ by a real sequence known to
         tend to $0$.
@@ -162,11 +185,12 @@ and not $e$-Cauchy.
 
 \begin{esspitfall}
 \begin{tight}
-  \item Indices, not values: the constant sequence $x_n=z$ has one value,
+  \item Indices, not values: in a metric space, the constant sequence
+        $x_n=z$ has one value,
         yet $z$ is a cluster point; a cluster point need not be an
         accumulation point of the set of values.
-  \item Small steps are not enough: the partial sums of the harmonic series
-        have steps $\frac1{n+1}\to0$, but $x_{2n}-x_n\ge\frac12$ and
+  \item Small steps are not enough: the partial sums $x_n$ of the harmonic
+        series have steps $\frac1{n+1}\to0$, but $x_{2n}-x_n\ge\frac12$ and
         $x_n\to\infty$. Summable steps suffice.
   \item Being Cauchy depends on the metric, not only on the topology
         (\bk{convergence:ex:cauchy-metric}).
@@ -175,9 +199,11 @@ and not $e$-Cauchy.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{convergence:exr:subsub}: $x_n\to x$ if and only if every
+  \item \exr{convergence:exr:subsub}: in a metric space, $x_n\to x$ if and
+        only if every
         subsequence has a further subsequence tending to $x$ (\stars{2}).
-  \item \exr{convergence:exr:cesaro}: Cesàro means of a convergent sequence
+  \item \exr{convergence:exr:cesaro}: Cesàro means of a convergent real
+        sequence
         converge to the same limit; the converse fails (\stars{2}).
   \item \exr{convergence:exr:rationals}: a sequence enumerating
         $\Q\cap[0,1]$ has every point of $[0,1]$ as a cluster point.

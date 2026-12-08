@@ -11,19 +11,26 @@ $\pi_j\colon\prod_iX_i\to X_j$ the projections.
 \esssection{The product topology}
 
 \begin{essdef}[3]{Product and box topologies}{products:def:product}
+Let $(X_i)_{i\in I}$ be a family of topological spaces and
+$\pi_j\colon\prod_iX_i\to X_j$ the projections.
 The product topology on $\prod_iX_i$ is the initial topology of the
 projections: its subbase is the sets $\pi_j^{-1}(U)$, $U$ open in $X_j$.
-The box topology has as base all products $\prod_iU_i$ of open sets.
+The box topology has as base all products $\prod_iU_i$ of open sets
+$U_i\subset X_i$.
 \end{essdef}
 
 \begin{essthm}[3]{A base of the product topology}{products:prop:base}
+Let $(X_i)_{i\in I}$ be a family of topological spaces.
 The products $\prod_iU_i$ with $U_i$ open in $X_i$ and $U_i=X_i$ for all
 but finitely many $i$ form a base of the product topology. For finitely
 many factors the product and box topologies coincide.
 \end{essthm}
 
 \begin{essthm}[3]{Universal property}{products:thm:universal}
-Each projection is continuous and open. A map $f\colon Z\to\prod_iX_i$ is
+Let $(X_i)_{i\in I}$ be a family of topological spaces, $\prod_iX_i$ their
+product with the product topology and $\pi_i$ the projections.
+Each projection is continuous and open. A map $f\colon Z\to\prod_iX_i$
+from a topological space $Z$ is
 continuous if and only if every component $\pi_i\circ f$ is continuous. A
 net $x^\alpha$ converges to $x$ in the product if and only if
 $x^\alpha_i\to x_i$ for every $i$.
@@ -39,7 +46,9 @@ hold.
 \end{essex}
 
 \begin{essthm}[3]{Properties of products}{products:prop:properties}
-Let all $X_i$ be non-empty. $\cl{\prod_iA_i}=\prod_i\cl{A_i}$, so products
+Let $(X_i)_{i\in I}$ be a family of non-empty topological spaces and
+$\prod_iX_i$ their product with the product topology. For $A_i\subset X_i$,
+$\cl{\prod_iA_i}=\prod_i\cl{A_i}$, so products
 of closed sets are closed; $\prod_iX_i$ is Hausdorff if and only if every
 $X_i$ is; each $X_j$ is homeomorphic to a subspace (a slice). For finitely
 many metric spaces, each $\mu_p$ induces the product topology; the product
@@ -49,18 +58,21 @@ of $n$ copies of $\R$ is $\R^n$ (\bk{products:prop:metric}).
 \esssection{Metrizability of products}
 
 \begin{essthm}[3]{Countable products of metric spaces}{products:thm:countable-metric}
-A countable product of metrizable spaces is metrizable: if $d_n$ metrizes
+A countable product of metrizable spaces, with the product topology, is
+metrizable: if $d_n$ metrizes
 $X_n$, the product topology on $\prod_nX_n$ is induced by
 $d(x,y)=\sum_{n\ge1}2^{-n}\min\{d_n(x_n,y_n),1\}$.
 \end{essthm}
 
 \begin{essthm}[2]{Pointwise convergence is not metrizable}{products:thm:not-metrizable}
-$\R^{[0,1]}$ with the product topology is Hausdorff and not first
+The set $\R^{[0,1]}$ of all functions $[0,1]\to\R$, with the product
+topology, is Hausdorff and not first
 countable, hence not metrizable.
 \end{essthm}
 
 \begin{essproof}[2]{A closure not reached by sequences}{products:thm:not-metrizable}
-The constant function $\mathbf1$ is in the closure of the set $A$ of
+In $\R^{[0,1]}$ with the product topology,
+the constant function $\mathbf1$ is in the closure of the set $A$ of
 indicator functions of finite sets: a basic neighbourhood restricts
 finitely many coordinates $t_1,\dots,t_k$, and contains
 $\ind_{\{t_1,\dots,t_k\}}$. A sequence $\ind_{F_m}$ cannot tend to
@@ -69,12 +81,15 @@ In a first countable space closures are reached by sequences.
 \end{essproof}
 
 \begin{essthm}[2]{The Sorgenfrey plane}{products:thm:sorgenfrey-plane}
+Let $\R_\ell$ be the Sorgenfrey line, $\R$ with the base of intervals
+$[a,b)$.
 The Sorgenfrey plane $\R_\ell\times\R_\ell$ is separable, but its closed
 subspace $\{(x,-x):x\in\R\}$ is uncountable and discrete, hence not
 separable. It is not Lindelöf, although $\R_\ell$ is.
 \end{essthm}
 
 \begin{essmethod}[3]{work in a product}
+The product $\prod_iX_i$ of topological spaces has the product topology.
 \begin{steps}
   \item Continuity of a map into a product: check each component.
   \item Convergence in a product: check each coordinate.
@@ -88,24 +103,27 @@ separable. It is not Lindelöf, although $\R_\ell$ is.
 \begin{tight}
   \item The box topology is not the product topology for infinitely many
         factors, and it breaks the universal property.
-  \item In an infinite product, $\prod_iA_i$ has empty interior unless
+  \item In an infinite product of non-empty topological spaces $X_i$,
+        a set $\prod_iA_i$ has empty interior unless
         $A_i=X_i$ for all but finitely many $i$
         (\exr{products:exr:interior}).
-  \item Separability and the Lindelöf property behave badly: they need not
-        pass to closed subspaces or to products (the Sorgenfrey plane).
+  \item Separability and the Lindelöf property behave badly: separability
+        need not pass to closed subspaces, nor the Lindelöf property to
+        products (the Sorgenfrey plane).
 \end{tight}
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{products:exr:diagonal}: $X$ is Hausdorff if and only if the
+  \item \exr{products:exr:diagonal}: a topological space $X$ is Hausdorff
+        if and only if the
         diagonal is closed in $X\times X$ (\stars{3}).
   \item \exr{products:exr:interior}: the interior of a finite
         product is the product of the interiors; in an infinite product of
         non-empty spaces, $\prod_iA_i$ has empty interior unless $A_i=X_i$
         for all but finitely many $i$ (\stars{2}).
-  \item \exr{products:exr:complete}: the product metric on $\R^\N$ is
-        complete.
+  \item \exr{products:exr:complete}: the metric
+        $\sum_n2^{-n}\min\{\abs{x_n-y_n},1\}$ on $\R^\N$ is complete.
   \item \exr{products:exr:second-countable}: countable products of second
         countable spaces are second countable.
   \item \exr{products:exr:box-first}: $\R^\N$ with the box topology is not

@@ -10,36 +10,43 @@ Throughout, $X$, $Y$, $Z$ are topological spaces.
 \esssection{Quotient topology and quotient maps}
 
 \begin{essdef}[3]{Quotient topology, quotient map}{quotients:def:quotient}
-For a surjection $q\colon X\to Y$ onto a set $Y$, the quotient topology on
+For a surjection $q\colon X\to Y$ from a topological space $X$ onto a set
+$Y$, the quotient topology on
 $Y$ consists of the $V\subset Y$ with $q^{-1}(V)$ open in $X$. It is the
-finest topology making $q$ continuous, and $F$ is closed if and only if
+finest topology making $q$ continuous, and $F\subset Y$ is closed if and
+only if
 $q^{-1}(F)$ is closed (\bk{quotients:prop:quotient-topology}). A surjection
 between spaces is a quotient map if the topology of $Y$ is the quotient
-topology. For an equivalence relation $\sim$, $X/{\sim}$ carries the
+topology. For an equivalence relation $\sim$ on $X$, $X/{\sim}$ carries the
 quotient topology of $x\mapsto[x]$.
 \end{essdef}
 
 \begin{essthm}[3]{Universal property}{quotients:thm:universal}
+Let $X$, $Y$, $Z$ be topological spaces.
 If $q\colon X\to Y$ is a quotient map, a map $g\colon Y\to Z$ is
 continuous if and only if $g\circ q$ is continuous.
 \end{essthm}
 
 \begin{essproof}[2]{Universal property}{quotients:thm:universal}
+Let $q\colon X\to Y$ be a quotient map and $g\colon Y\to Z$ a map between
+topological spaces.
 For $W$ open in $Z$, $(g\circ q)^{-1}(W)=q^{-1}(g^{-1}(W))$; it is open in
 $X$ if and only if $g^{-1}(W)$ is open in $Y$, by definition of the
 quotient topology.
 \end{essproof}
 
 \begin{essthm}[3]{Recognizing quotient maps}{quotients:prop:recognize}
-A continuous surjection that is open, or closed, is a quotient map;
+A continuous surjection between topological spaces that is open, or
+closed, is a quotient map;
 compositions of quotient maps are quotient maps. A continuous surjection
 from a compact metric space onto a metric space is closed, hence a quotient
 map (\bk{quotients:prop:compact}).
 \end{essthm}
 
 \begin{essthm}[3]{Induced maps}{quotients:thm:induced}
-Let $f\colon X\to Y$ be a continuous surjection and $\sim_f$ identify
-points with the same image. Then $\bar f([x])=f(x)$ is a continuous
+Let $f\colon X\to Y$ be a continuous surjection between topological spaces
+and let $\sim_f$ identify
+points of $X$ with the same image. Then $\bar f([x])=f(x)$ is a continuous
 bijection $X/{\sim_f}\to Y$, a homeomorphism if and only if $f$ is a
 quotient map. In particular, if $X$ is a compact metric space and $Y$ a
 metric space, $X/{\sim_f}\cong Y$.
@@ -50,6 +57,7 @@ space that identifies exactly the glued points.}
 \esssection{Examples}
 
 \begin{essex}[3]{Classical identifications}{quotients:ex:identifications}
+Each quotient space is homeomorphic to the image of the given map.
 \begin{tight}
   \item Circle: $[0,1]$ with $0\sim1$, by $t\mapsto(\cos2\pi t,\sin2\pi t)$.
   \item Cylinder: $[0,1]^2$ with $(0,y)\sim(1,y)$, onto $S^1\times[0,1]$.
@@ -63,7 +71,8 @@ space that identifies exactly the glued points.}
 \end{essex}
 
 \begin{essex}[3]{Quotients by groups}{quotients:ex:groups}
-If a group $G$ acts on $X$ by homeomorphisms, $x\sim gx$ defines the orbit
+If a group $G$ acts on a topological space $X$ by homeomorphisms,
+$x\sim gx$ defines the orbit
 space $X/G$. $\R/\Z\cong S^1$ and $\R^n/\Z^n\cong(S^1)^n$: $t\mapsto
 e^{2\pi it}$ is a continuous open surjection identifying exactly the points
 differing by an integer. Here the domain is not compact; openness replaces
@@ -78,13 +87,15 @@ $\R\setminus\{0\}$, is locally homeomorphic to $\R$ but not Hausdorff.
 \end{essex}
 
 \begin{essthm}[2]{When a quotient is Hausdorff}{quotients:prop:hausdorff}
-Let $\sim$ be an equivalence relation on $X$. If $X/{\sim}$ is
+Let $\sim$ be an equivalence relation on a topological space $X$, and let
+$X/{\sim}$ carry the quotient topology. If $X/{\sim}$ is
 Hausdorff, every class is closed in $X$. If $f\colon X\to
-Y$ is continuous, constant on classes, with $Y$ Hausdorff, and the induced
-$\bar f$ is injective, then $X/{\sim}$ is Hausdorff.
+Y$ is continuous, constant on classes, with $Y$ a Hausdorff space, and the
+induced map $\bar f([x])=f(x)$ is injective, then $X/{\sim}$ is Hausdorff.
 \end{essthm}
 
 \begin{essmethod}[3]{identify a quotient space}
+Let $\sim$ be an equivalence relation on a topological space $X$.
 \begin{steps}
   \item Write a continuous surjection $f$ from $X$ onto a known space that
         identifies exactly the equivalent points.
@@ -97,7 +108,8 @@ $\bar f$ is injective, then $X/{\sim}$ is Hausdorff.
 \begin{esspitfall}
 \begin{tight}
   \item Quotients of nice spaces can be very bad: $\R/\Q$ is indiscrete.
-  \item The induced map $\bar f\colon X/{\sim_f}\to Y$ is always a
+  \item For a continuous surjection $f\colon X\to Y$ between topological
+        spaces, the induced map $\bar f\colon X/{\sim_f}\to Y$ is always a
         continuous bijection, but a homeomorphism only when $f$ is a
         quotient map.
   \item Quotients need not be Hausdorff even when every point looks like
@@ -107,12 +119,16 @@ $\bar f$ is injective, then $X/{\sim}$ is Hausdorff.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{quotients:exr:collapse}: $D^n/S^{n-1}\cong S^n$ (\stars{2}).
+  \item \exr{quotients:exr:collapse}: the closed unit ball with its
+        boundary sphere collapsed to a point is a sphere,
+        $D^n/S^{n-1}\cong S^n$ (\stars{2}).
   \item \exr{quotients:exr:rationals}: $\R/\Q$ is indiscrete.
   \item \exr{quotients:exr:two-origins}: every point of the line with
         two origins has a neighbourhood homeomorphic to $\R$, and the space
         is not Hausdorff.
-  \item \exr{quotients:exr:cone}: the cone on $S^{n-1}$ is $D^n$.
+  \item \exr{quotients:exr:cone}: the cone
+        $(S^{n-1}\times[0,1])/(S^{n-1}\times\{1\})$ on $S^{n-1}$ is
+        homeomorphic to $D^n$.
   \item \exr{quotients:exr:two-discs}: two discs glued along their boundary
         give a sphere.
 \end{tight}

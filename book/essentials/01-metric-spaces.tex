@@ -20,7 +20,8 @@ axioms and $d(a,a)=0$ (\bk{metric-spaces:prop:nonneg}).
 
 \begin{essthm}[3]{Consequences of the triangle inequality}
   {metric-spaces:prop:triangle-consequences}
-Let $d$ be a metric on $X$. For all points of $X$:
+Let $d$ be a metric on a set $X$. For all points $a,b,c,a',b'$ and
+$a_0,\dots,a_n$ ($n\ge1$) of $X$:
 \begin{tight}
   \item reverse triangle inequality: $\abs{d(a,c)-d(b,c)}\le d(a,b)$;
   \item quadrilateral inequality: $\abs{d(a,b)-d(a',b')}\le d(a,a')+
@@ -39,7 +40,7 @@ edit distance (\bk{metric-spaces:ex:edit}).
 \end{essex}
 
 \begin{essthm}[2]{Metrics pulled back by injective maps}{metric-spaces:prop:pullback}
-Let $(Y,e)$ be a metric space and $f\colon X\to Y$ a map. Then
+Let $(Y,e)$ be a metric space, $X$ a set and $f\colon X\to Y$ a map. Then
 $d_f(a,b)=e(f(a),f(b))$ is a metric on $X$ if and only if $f$ is
 injective. For example $\abs{e^a-e^b}$ and $\abs{\arctan a-\arctan b}$
 are metrics on $\R$ (\bk{metric-spaces:ex:exp-arctan}).
@@ -48,9 +49,9 @@ are metrics on $\R$ (\bk{metric-spaces:ex:exp-arctan}).
 \begin{essthm}[2]{Bounded metrics}{metric-spaces:ex:bounded-metrics}
 If $\varphi\colon[0,\infty)\to[0,\infty)$ vanishes only at $0$, is
 non-decreasing and subadditive ($\varphi(s+t)\le\varphi(s)+\varphi(t)$),
-then $\varphi\circ d$ is a metric whenever $d$ is
+then $\varphi\circ d$ is a metric on a set $X$ whenever $d$ is
 (\bk{metric-spaces:lem:subadditive}). In particular $\min\{d,1\}$ and
-$\frac d{1+d}$ are metrics, bounded by $1$.
+$\frac d{1+d}$ are metrics on $X$, bounded by $1$.
 \end{essthm}
 
 \esssection{Function spaces and normed spaces}
@@ -81,23 +82,28 @@ with these two properties comes from the norm $\norm v=d(v,0)$
 \end{essdef}
 
 \begin{essthm}[2]{Hölder and Minkowski}{metric-spaces:thm:minkowski}
-For $p\in[1,\infty]$, $\norm x_p=(\sum_i\abs{x_i}^p)^{1/p}$ (and
-$\norm x_\infty=\max_i\abs{x_i}$) is a norm on $\K^n$; the triangle
+Let $\K$ be $\R$ or $\C$ and $x=(x_1,\dots,x_n)\in\K^n$. For
+$p\in[1,\infty)$, $\norm x_p=(\sum_i\abs{x_i}^p)^{1/p}$, and
+$\norm x_\infty=\max_i\abs{x_i}$. Each $\norm\cdot_p$, $p\in[1,\infty]$,
+is a norm on $\K^n$; the triangle
 inequality is Minkowski's inequality. It rests on Hölder's inequality
-$\sum_i\abs{x_iy_i}\le\norm x_p\norm y_q$ for $\frac1p+\frac1q=1$
+$\sum_i\abs{x_iy_i}\le\norm x_p\norm y_q$ for $x,y\in\K^n$ and
+$1<p,q<\infty$ with $\frac1p+\frac1q=1$
 (\bk{metric-spaces:thm:holder}), itself from Young's inequality
-$ab\le\frac{a^p}p+\frac{b^q}q$. The metric $d_2$ is the Euclidean metric.
+$ab\le\frac{a^p}p+\frac{b^q}q$ for $a,b\ge0$. The metric $d_2$ of
+$\norm\cdot_2$ is the Euclidean metric.
 \end{essthm}
 
 \begin{essthm}[3]{Comparing the $p$-norms}{metric-spaces:prop:norm-comparison}
-For all $x\in\K^n$ and $p\in[1,\infty]$,
+Let $\K$ be $\R$ or $\C$. For all $x\in\K^n$ and $p\in[1,\infty]$,
 $\norm x_\infty\le\norm x_p\le\norm x_1\le n\,\norm x_\infty$.
 \inwords{all the $p$-norms on $\K^n$ are within a factor $n$ of each
 other.}
 \end{essthm}
 
 \begin{essdef}[3]{Inner product, Cauchy--Schwarz}{metric-spaces:def:inner}
-An inner product on a vector space $V$ over $\K$ is a map $V\times V\to\K$
+An inner product on a vector space $V$ over $\K$ ($\R$ or $\C$) is a map
+$\inner\cdot\cdot\colon V\times V\to\K$
 that is linear in the first variable, conjugate
 symmetric ($\inner vu=\overline{\inner uv}$), and has $\inner vv>0$ for
 $v\ne0$. It satisfies $\abs{\inner uv}\le\norm u\norm v$ with $\norm
@@ -108,9 +114,10 @@ norm (\bk{metric-spaces:cor:inner-norm}).
 \esssection{New spaces from old}
 
 \begin{essdef}[3]{Subspace, isometry}{metric-spaces:def:subspace}
-For $A\subset X$, the restriction of $d$ to $A\times A$ is a metric, and
-$(A,d)$ is a subspace. A map $\varphi\colon(X,d)\to(Y,e)$ is an isometry
-if $e(\varphi(a),\varphi(b))=d(a,b)$ for all $a,b$; it is then injective,
+Let $(X,d)$ and $(Y,e)$ be metric spaces. For $A\subset X$, the
+restriction of $d$ to $A\times A$ is a metric on $A$, and
+$(A,d)$ is a subspace. A map $\varphi\colon X\to Y$ is an isometry if
+$e(\varphi(a),\varphi(b))=d(a,b)$ for all $a,b\in X$; it is then injective,
 and compositions of isometries, and the inverse of a bijective
 isometry, are isometries
 (\bk{metric-spaces:def:isometry}, \bk{metric-spaces:prop:isometries}).
@@ -126,9 +133,11 @@ of a slice (\bk{metric-spaces:prop:conserving}).
 \end{essthm}
 
 \begin{essdef}[1]{Pseudometric and metric quotient}{metric-spaces:def:pseudometric}
-A pseudometric satisfies symmetry, the triangle inequality and
-$d(a,a)=0$, but may vanish at $a\ne b$. Then $d(a,b)=0$ is an equivalence
-relation, $d$ is constant on pairs of classes, and $d$ induces a metric on
+A pseudometric on a set $X$ is a function $d\colon X\times X\to\R$ that
+satisfies symmetry, the triangle inequality and $d(a,a)=0$ for every
+$a\in X$, but may vanish at $a\ne b$. Then $d(a,b)=0$ is an equivalence
+relation on $X$, $d$ is constant on pairs of classes, and $d$ induces a
+metric on
 the set of classes (\bk{metric-spaces:lem:zero-classes},
 \bk{metric-spaces:def:quotient}).
 \end{essdef}
@@ -154,18 +163,19 @@ the set of classes (\bk{metric-spaces:lem:zero-classes},
         $\norm{(1,1)}_{1/2}=4>\norm{(1,0)}_{1/2}+\norm{(0,1)}_{1/2}=2$.
   \item A map that preserves norms need not preserve distances:
         $x\mapsto\abs x$ on $\R$. For linear maps it does.
-  \item $\min\{d,e\}$ of two metrics need not be a metric
+  \item $\min\{d,e\}$ of two metrics on the same set need not be a metric
         (\exr{metric-spaces:exr:sum-max}).
 \end{tight}
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{metric-spaces:exr:tent}: the tents $f_n$ have $d_1(f_n,0)=
+  \item \exr{metric-spaces:exr:tent}: in $\Cont[0,1]$, the tents $f_n$
+        ($f_n(x)=1-nx$ on $[0,\frac1n]$, $0$ after) have $d_1(f_n,0)=
         \frac1{2n}\to0$ but $d_\infty(f_n,0)=1$: the two metrics differ
         (\stars{3}).
-  \item \exr{metric-spaces:exr:sqrt}: $\sqrt d$ is a metric whenever $d$
-        is (\stars{2}).
+  \item \exr{metric-spaces:exr:sqrt}: $\sqrt d$ is a metric on a set $X$
+        whenever $d$ is (\stars{2}).
   \item \exr{metric-spaces:exr:ultrametric}: ultrametrics and the $p$-adic
         metric; every triangle is isosceles (\stars{1}).
   \item \exr{metric-spaces:exr:parallelogram}: norms from inner products
@@ -173,6 +183,6 @@ the set of classes (\bk{metric-spaces:lem:zero-classes},
         (\stars{2}).
   \item \exr{metric-spaces:exr:norm-comparison}: sharper constants
         $\norm x_2\le\sqrt n\norm x_\infty$, $\norm x_1\le\sqrt n
-        \norm x_2$.
+        \norm x_2$ for all $x\in\K^n$.
 \end{tight}
 \end{essexercises}

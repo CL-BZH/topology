@@ -11,6 +11,7 @@ Throughout, $(X,\topo)$ is a topological space.
 \esssection{Bases and subbases}
 
 \begin{essdef}[3]{Base}{bases-neighbourhoods:def:base}
+Let $(X,\topo)$ be a topological space.
 A base of $\topo$ is a family $\mathcal B\subset\topo$ such that every open
 set is a union of members of $\mathcal B$.
 \end{essdef}
@@ -19,7 +20,8 @@ set is a union of members of $\mathcal B$.
 Let $\mathcal B$ be a family of subsets of a set $X$ that covers $X$ (B1)
 and such that whenever $x\in B_1\cap B_2$ with $B_1,B_2\in\mathcal B$,
 some $B_3\in\mathcal B$ has $x\in B_3\subset B_1\cap B_2$ (B2). Then the
-unions of members of $\mathcal B$ form a topology with base $\mathcal B$.
+unions of members of $\mathcal B$ form a topology on $X$ with base
+$\mathcal B$.
 Conversely, every base of a topology satisfies (B1) and (B2).
 \end{essthm}
 
@@ -39,16 +41,19 @@ Conversely, every base of a topology satisfies (B1) and (B2).
 \end{essex}
 
 \begin{essthm}[2]{Comparing topologies through bases}{bases-neighbourhoods:prop:compare}
-If $\mathcal B$, $\mathcal B'$ are bases of $\topo$, $\topo'$, then
+If $\mathcal B$, $\mathcal B'$ are bases of topologies $\topo$, $\topo'$ on
+the same set $X$, then
 $\topo\subset\topo'$ if and only if for every $B\in\mathcal B$ and $x\in B$
 some $B'\in\mathcal B'$ has $x\in B'\subset B$.
 \end{essthm}
 
 \begin{essdef}[2]{Subbase}{bases-neighbourhoods:def:subbase}
+Let $(X,\topo)$ be a topological space.
 A family $\mathcal S$ of open sets is a subbase of $\topo$ if the finite
 intersections of its members (with $X$ as the empty intersection) form a
-base of $\topo$. For any family $\mathcal S$ of subsets, these finite
-intersections are a base of the coarsest topology containing $\mathcal S$
+base of $\topo$. For any family $\mathcal S$ of subsets of a set $X$, these
+finite intersections are a base of the coarsest topology on $X$ containing
+$\mathcal S$
 (\bk{bases-neighbourhoods:prop:subbase}). Example: the open half-planes are
 a subbase of the topology of $\R^2$
 (\exr{bases-neighbourhoods:exr:half-planes}).
@@ -57,23 +62,29 @@ a subbase of the topology of $\R^2$
 \esssection{Neighbourhoods}
 
 \begin{essdef}[2]{Neighbourhood base}{bases-neighbourhoods:def:nbhd-base}
+Let $x$ be a point of a topological space $X$; a neighbourhood of $x$ is a
+set containing an open set that contains $x$.
 A family $\mathcal B_x$ of neighbourhoods of $x$ is a neighbourhood base at
 $x$ if every neighbourhood of $x$ contains a member of $\mathcal B_x$. In a
 metric space, the balls $\ball x{\frac1n}$, or $\cball x{\frac1n}$, form one.
 \end{essdef}
 
 \begin{essthm}[1]{Topologies from neighbourhoods}{bases-neighbourhoods:thm:nbhd}
+In a topological space $X$, let $\nbhd(x)$ be the family of all
+neighbourhoods of $x\in X$.
 The neighbourhood systems $\nbhd(x)$ satisfy: (N1) each $N\in\nbhd(x)$
 contains $x$, and $X\in\nbhd(x)$; (N2) supersets of neighbourhoods are
 neighbourhoods; (N3) $\nbhd(x)$ is stable under finite intersections; (N4)
 each $N\in\nbhd(x)$ contains some $M\in\nbhd(x)$ with $N\in\nbhd(y)$ for all
-$y\in M$. Conversely, families satisfying (N1)--(N4) are the neighbourhood
-systems of exactly one topology.
+$y\in M$. Conversely, families $\nbhd(x)$, one for each $x$ in a set $X$,
+satisfying (N1)--(N4) are the neighbourhood
+systems of exactly one topology on $X$.
 \end{essthm}
 
 \esssection{Countability}
 
 \begin{essdef}[3]{Countability properties}{bases-neighbourhoods:def:countability}
+A topological space
 $X$ is first countable if every point has a countable neighbourhood base;
 second countable if it has a countable base; separable if it has a
 countable dense subset; Lindelöf if every open cover has a countable
@@ -87,8 +98,11 @@ countable, separable and Lindelöf are equivalent.
 \end{essthm}
 
 \begin{essproof}[2]{Separable $\Rightarrow$ second countable}{bases-neighbourhoods:thm:metric}
-If $D$ is countable and dense, the balls $\ball q{\frac1n}$, $q\in D$,
-$n\in\N$, form a countable base: for $x\in\ball xr\subset U$, choose
+Let $(X,d)$ be a metric space.
+If $D\subset X$ is countable and dense, the balls $\ball q{\frac1n}$,
+$q\in D$,
+$n\in\N$, form a countable base: for $U$ open and $x\in\ball xr\subset U$,
+choose
 $\frac1n<\frac r2$ and $q\in D$ with $d(x,q)<\frac1n$; then $x\in\ball
 q{\frac1n}\subset\ball xr$.
 \end{essproof}
@@ -108,7 +122,8 @@ it is not metrizable. Its intervals $[a,b)$ are open and closed
 \end{essthm}
 
 \begin{essproof}[2]{Not second countable}{bases-neighbourhoods:thm:sorgenfrey}
-If $\mathcal B$ is a base, each $x\in\R$ has some $B_x\in\mathcal B$ with
+If $\mathcal B$ is a base of the Sorgenfrey line $\R_\ell$ ($\R$ with the
+base of intervals $[a,b)$), each $x\in\R$ has some $B_x\in\mathcal B$ with
 $x\in B_x\subset[x,x+1)$, so $x=\min B_x$; $x\mapsto B_x$ is injective, so
 $\mathcal B$ is uncountable.
 \end{essproof}
@@ -116,7 +131,9 @@ $\mathcal B$ is uncountable.
 \begin{essmethod}[3]{describe or compare topologies}
 \begin{steps}
   \item Give a base (or a subbase) rather than all the open sets; check
-        (B1) and (B2).
+        that the family covers the set (B1) and that every point of an
+        intersection of two members lies in a member inside it (B2)
+        (\bk{bases-neighbourhoods:thm:base}).
   \item Compare two topologies by fitting a basic set of one, around each
         of its points, inside a basic set of the other.
   \item For countability, exhibit a countable base or dense set; to deny
@@ -141,9 +158,11 @@ $\mathcal B$ is uncountable.
         subbase of the topology of $\R^2$.
   \item \exr{bases-neighbourhoods:exr:clopen}: the intervals $[a,b)$ are
         open and closed in the Sorgenfrey line (\stars{2}).
-  \item \exr{bases-neighbourhoods:exr:disjoint}: in a separable space,
-        families of disjoint non-empty open sets are countable (\stars{2}).
-  \item \exr{bases-neighbourhoods:exr:hereditary}: second countability
+  \item \exr{bases-neighbourhoods:exr:disjoint}: in a separable
+        topological space, families of pairwise disjoint non-empty open
+        sets are countable (\stars{2}).
+  \item \exr{bases-neighbourhoods:exr:hereditary}: second countability of
+        a topological space
         passes to subspaces, and so does separability in metric spaces.
   \item \exr{bases-neighbourhoods:exr:equivalent}: squares and discs
         generate the same topology on $\R^2$.

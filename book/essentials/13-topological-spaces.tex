@@ -17,6 +17,7 @@ The members of $\topo$ are the open sets of $(X,\topo)$.
 \end{essdef}
 
 \begin{essex}[3]{Topologies}{topological-spaces:ex:topologies}
+Let $X$ be a set.
 \begin{tight}
   \item The open sets of a metric space (the induced topology); on $\R^n$,
         the usual topology.
@@ -26,12 +27,14 @@ The members of $\topo$ are the open sets of $(X,\topo)$.
         complement; likewise the cocountable topology.
   \item The Sierpiński space $\{0,1\}$ with $\{\varnothing,\{1\},X\}$; the
         particular point topology ($\varnothing$ and the sets containing a
-        fixed $p$); the right rays $(a,\infty)$ on $\R$, with $\varnothing$
+        fixed $p\in X$); the right rays $(a,\infty)$ on $\R$, with
+        $\varnothing$
         and $\R$.
 \end{tight}
 \end{essex}
 
 \begin{essdef}[3]{Closed set, closure, interior, boundary, dense set}{topological-spaces:def:closure}
+Let $(X,\topo)$ be a topological space.
 A set is closed if its complement is open. For $A\subset X$, $\cl A$ is the
 intersection of all closed sets containing $A$, $\interior A$ the union of
 all open sets contained in $A$, and $\bd A=\cl A\setminus\interior A$. $A$
@@ -39,7 +42,8 @@ is dense if $\cl A=X$.
 \end{essdef}
 
 \begin{essthm}[3]{Closure and interior by neighbourhoods}{topological-spaces:prop:closure}
-For $A\subset X$ and $x\in X$: $x\in\cl A$ if and only if every open set
+Let $(X,\topo)$ be a topological space, $A\subset X$ and $x\in X$. Then
+$x\in\cl A$ if and only if every open set
 containing $x$ meets $A$; $x\in\interior A$ if and only if $A$ is a
 neighbourhood of $x$ (contains an open set containing $x$); $x\in\bd A$ if
 and only if every open set containing $x$ meets $A$ and $X\setminus A$.
@@ -48,6 +52,7 @@ if it meets every non-empty open set.
 \end{essthm}
 
 \begin{essthm}[2]{Rules for closure, interior and boundary}{topological-spaces:prop:rules}
+Let $A$, $B$ be subsets of a topological space $X$. Then
 $\cl A$ is the smallest closed set containing $A$; $A$ is closed if and
 only if $\cl A=A$; $\cl{\cl A}=\cl A$; $A\subset B$ implies $\cl A\subset\cl
 B$; $\cl{A\cup B}=\cl A\cup\cl B$. Dually for interiors, with
@@ -64,9 +69,11 @@ dense. In the Sierpiński space, $\cl{\{1\}}=\{0,1\}$ and $\cl{\{0\}}=
 \end{essex}
 
 \begin{essdef}[2]{Finer, coarser, generated topology}{topological-spaces:def:finer}
-If $\topo_1\subset\topo_2$, then $\topo_2$ is finer (stronger, larger) and
-$\topo_1$ coarser. Any intersection of topologies is a topology, so every
-family $\mathcal S$ of subsets generates a coarsest topology containing it
+If $\topo_1\subset\topo_2$ are topologies on a set $X$, then $\topo_2$ is
+finer (stronger, larger) and
+$\topo_1$ coarser. Any intersection of topologies on $X$ is a topology, so
+every family $\mathcal S$ of subsets of $X$ generates a coarsest topology
+containing it
 (\bk{topological-spaces:prop:intersection}). A union of topologies need not
 be a topology (\exr{topological-spaces:exr:union}).
 \end{essdef}
@@ -74,12 +81,14 @@ be a topology (\exr{topological-spaces:exr:union}).
 \esssection{Subspaces, Hausdorff and metrizable spaces}
 
 \begin{essdef}[3]{Subspace topology}{topological-spaces:def:subspace}
+Let $(X,\topo)$ be a topological space.
 For $A\subset X$, $\topo_A=\{U\cap A:U\in\topo\}$ is a topology on $A$
 (\bk{topological-spaces:lem:subspace}), the subspace (relative) topology.
 \end{essdef}
 
 \begin{essthm}[3]{Closed sets and closures in subspaces}{topological-spaces:prop:subspace}
-Let $A\subset X$. The closed sets of $A$ are the $F\cap A$ with $F$ closed
+Let $X$ be a topological space and $A\subset X$ with the subspace
+topology. The closed sets of $A$ are the $F\cap A$ with $F$ closed
 in $X$; for $S\subset A$, the closure of $S$ in $A$ is $\cl S\cap A$; if $A$
 is open (closed) in $X$, the open (closed) sets of $A$ are the open (closed)
 sets of $X$ contained in $A$; for $B\subset A\subset X$, the topology of
@@ -105,6 +114,7 @@ Uncountable products of $\R$ are Hausdorff and not metrizable
 \end{essex}
 
 \begin{essmethod}[3]{check that a family is a topology}
+The family is a family of subsets of a set $X$.
 \begin{steps}
   \item Check $\varnothing$ and $X$.
   \item Take an arbitrary union of members and show it is a member (write
@@ -119,9 +129,11 @@ Uncountable products of $\R$ are Hausdorff and not metrizable
   \item Distances, diameters, balls, boundedness, Cauchy sequences,
         completeness, total boundedness, uniform continuity and Lipschitz
         constants have no meaning in a topological space.
-  \item Open sets are stable under finite intersections only: in $\R$,
+  \item Open sets of a topological space are stable under finite
+        intersections only: in $\R$,
         $\bigcap_n(-\frac1n,\frac1n)=\{0\}$.
-  \item Points need not be closed: in the Sierpiński space, $\{1\}$ is not
+  \item Points of a topological space need not be closed: in the
+        Sierpiński space, $\{1\}$ is not
         closed.
 \end{tight}
 \end{esspitfall}
@@ -136,7 +148,8 @@ Uncountable products of $\R$ are Hausdorff and not metrizable
         axioms define a topology.
   \item \exr{topological-spaces:exr:cocountable}: the cocountable topology
         on $\R$ is not metrizable.
-  \item \exr{topological-spaces:exr:dense-open}: the intersection of two
+  \item \exr{topological-spaces:exr:dense-open}: in a topological space,
+        the intersection of two
         dense open sets is dense and open (\stars{2}).
 \end{tight}
 \end{essexercises}

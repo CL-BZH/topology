@@ -9,13 +9,15 @@ Throughout, $(X,d)$ is a metric space.
 \esssection{Complete spaces}
 
 \begin{essdef}[3]{Complete space}{completeness:def:complete}
-$X$ is complete if every Cauchy sequence in $X$ converges in $X$. A subset
-is complete if it is complete as a subspace.
+A metric space $(X,d)$
+is complete if every Cauchy sequence in $X$ converges in $X$. A subset
+of $X$ is complete if it is complete as a subspace.
 \end{essdef}
 
 \begin{essex}[3]{Complete and incomplete spaces}{completeness:ex:complete}
 $\R$, $\C$, $\R^n$ with any $d_p$, and every discrete metric space are
-complete. $\Q$, $(0,1]$ and the subspace $\{\frac1n\}$ of $\R$ are not
+complete. $\Q$, $(0,1]$ and the subspace $\{\frac1n:n\in\N\}$ of $\R$ are
+not
 (the last although its topology is discrete). $\Cont[0,1]$ with the
 integral metric $d_1$ is not (\exr{completeness:exr:d1}).
 \end{essex}
@@ -27,6 +29,7 @@ exactly its closed subsets.
 \end{essthm}
 
 \begin{essproof}[3]{Complete subsets}{completeness:thm:subsets}
+Let $S$ be a subset of a metric space $(X,d)$.
 If $S$ is complete and $s_n\in S$ tends to $x\in X$, then $(s_n)$ is Cauchy,
 so it converges in $S$; by uniqueness of limits $x\in S$. If $X$ is
 complete and $S$ closed, a Cauchy sequence of $S$ converges in $X$, and its
@@ -34,18 +37,22 @@ limit lies in $S$ since $S$ is closed.
 \end{essproof}
 
 \begin{essthm}[2]{Transfer, unions, products}{completeness:prop:transfer}
+Let $X$ and $Y$ be metric spaces.
 If $f\colon X\to Y$ is a bijection with $f$ continuous and $f^{-1}$
 uniformly continuous, and $X$ is complete, then $Y$ is complete; isometric
 spaces are complete together. Finite unions and arbitrary intersections of
-complete subsets are complete; a product of non-empty spaces with $\mu_p$ is
+complete subsets of a metric space are complete; a finite product of
+non-empty metric spaces with a product metric $\mu_p$ is
 complete if and only if each factor is (\bk{completeness:prop:operations}).
 \end{essthm}
 
 \begin{essthm}[2]{Cantor's intersection theorem}{completeness:thm:cantor}
+A metric space
 $X$ is complete if and only if every decreasing sequence $F_1\supset F_2
 \supset\cdots$ of non-empty closed sets with $\diam F_n\to0$ has non-empty
 intersection; the intersection is then a single point. The diameters
-matter: $[n,\infty)$ in $\R$, and $\{e^{(k)}:k\ge n\}$ in $\ell^\infty$
+matter: the sets $[n,\infty)$ in $\R$, and the sets of unit vectors
+$\{e^{(k)}:k\ge n\}$ in $\ell^\infty$
 (closed, of diameter $1$), have empty intersection
 (\bk{completeness:ex:cantor}).
 \end{essthm}
@@ -61,39 +68,47 @@ $d_\infty$) are complete.
 \end{essthm}
 
 \begin{essproof}[3]{$\Bnd(S,Y)$ is complete}{completeness:thm:functions}
+Let $S$ be a non-empty set and $(Y,e)$ a complete metric space.
 \emph{Step 1: pointwise limit.} If $(f_n)$ is Cauchy for $d_\infty$, each
 $(f_n(x))$ is Cauchy in $Y$, hence converges to some $f(x)$.
 \emph{Step 2: uniform convergence.} Given $\eps$, take $N$ with
 $e(f_m(x),f_n(x))<\eps$ for $m,n\ge N$ and all $x$; letting $m\to\infty$,
 $e(f(x),f_n(x))\le\eps$ for $n\ge N$ and all $x$.
 \emph{Step 3: conclusion.} $f$ is bounded as a uniform limit of bounded
-maps, and $f_n\to f$ in $d_\infty$. For $\Cont_b$, a uniform limit of
+maps, and $f_n\to f$ in $d_\infty$. For a metric space $X$, a uniform
+limit of
 continuous maps is continuous, so $\Cont_b(X,Y)$ is closed in $\Bnd(X,Y)$.
 \end{essproof}
 
 \begin{essdef}[3]{Banach space}{completeness:def:banach}
 A Banach space is a normed space that is complete for the metric
-$\norm{x-y}$. Examples: $\K^n$, $\ell^\infty$, $\Cont_b(X)$, and the closed
-subspaces $c$ and $c_0$ of $\ell^\infty$ (\exr{completeness:exr:c0}).
+$\norm{x-y}$. Examples: $\K^n$, $\ell^\infty$, $\Cont_b(X)$ for a metric
+space $X$, and the closed
+subspaces $c$ (convergent sequences) and $c_0$ (sequences tending to $0$)
+of $\ell^\infty$ (\exr{completeness:exr:c0}).
 \end{essdef}
 
 \begin{essthm}[3]{Absolutely convergent series}{completeness:thm:series}
 A normed space is complete if and only if every absolutely convergent
 series ($\sum\norm{x_k}<\infty$) converges in it. Weierstrass M-test: if
+$X$ is a metric space and
 $f_k\in\Cont_b(X)$ with $\norm{f_k}_\infty\le M_k$ and $\sum M_k<\infty$,
 then $\sum f_k$ converges uniformly to a bounded continuous function
 (\bk{completeness:cor:mtest}).
 \end{essthm}
 
 \begin{essthm}[1]{Completeness of the Hausdorff metric}{completeness:thm:hausdorff}
-$X$ is complete if and only if the space $\mathcal F(X)$ of non-empty closed
-bounded subsets, with the Hausdorff metric, is complete.
+A metric space
+$X$ is complete if and only if the space $\mathcal F(X)$ of its non-empty
+closed bounded subsets, with the Hausdorff metric
+(\bk{boundedness:def:hausdorff}), is complete.
 \end{essthm}
 
 \esssection{Extension and completion}
 
 \begin{essthm}[2]{Extension from a dense subset}{completeness:thm:extension}
-Let $S$ be dense in $X$, $Y$ complete and $f\colon S\to Y$ uniformly
+Let $X$ and $Y$ be metric spaces,
+$S$ dense in $X$, $Y$ complete and $f\colon S\to Y$ uniformly
 continuous. Then $f$ has a unique continuous extension $F\colon X\to Y$; it
 is uniformly continuous, and it is an isometry if $f$ is. Both hypotheses
 are needed: $\sin\frac1x$ on $(0,1]$ has no continuous extension to
@@ -102,7 +117,8 @@ $[0,1]$; the identity of $\Q$ has no continuous extension $\R\to\Q$
 \end{essthm}
 
 \begin{essdef}[2]{Completion}{completeness:def:completion}
-A completion of $X$ is a complete metric space $\hat X$ with an isometry
+A completion of a metric space $X$ is a complete metric space $\hat X$
+with an isometry
 $\iota\colon X\to\hat X$ whose image is dense.
 \end{essdef}
 
@@ -115,6 +131,7 @@ Lebesgue space $L^1[0,1]$ (\bk{completeness:ex:completion}).
 \end{essthm}
 
 \begin{essproof}[2]{Existence}{completeness:thm:completion}
+Let $(X,d)$ be a non-empty metric space.
 Fix $x_0\in X$ and set $\phi_x(y)=d(x,y)-d(x_0,y)$. Then $\phi_x\in
 \Cont_b(X)$ and $d_\infty(\phi_x,\phi_{x'})=d(x,x')$, so $x\mapsto\phi_x$ is
 an isometry into the complete space $\Cont_b(X)$. The closure of its image
@@ -129,8 +146,9 @@ space that contains it as a subspace.
 
 \begin{essmethod}[3]{prove that a space is complete}
 \begin{steps}
-  \item Show it is a closed subset of a known complete space ($\R^n$,
-        $\Bnd(S,Y)$, $\Cont_b(X)$, a Banach space).
+  \item Show it is a closed subset of a known complete metric space
+        ($\R^n$; $\Bnd(S,Y)$ or $\Cont_b(X,Y)$ with $Y$ complete; a Banach
+        space).
   \item Otherwise take a Cauchy sequence, build a candidate limit
         (pointwise, coordinatewise), show convergence to it, then show the
         limit lies in the space.
@@ -141,10 +159,12 @@ space that contains it as a subspace.
 
 \begin{esspitfall}
 \begin{tight}
-  \item Completeness is not topological: $(-1,1)$ is homeomorphic to $\R$;
+  \item Completeness of a metric space is not topological: $(-1,1)$ is
+        homeomorphic to $\R$;
         on $(0,\infty)$, $[1,\infty)$ is complete for the Euclidean metric
         and not for $\abs{\frac1a-\frac1b}$, which has the same open sets.
-  \item Shrinking diameters are needed in Cantor's theorem; in $\R$,
+  \item Shrinking diameters are needed in Cantor's intersection theorem
+        for complete metric spaces (\bk{completeness:thm:cantor}); in $\R$,
         boundedness suffices (\bk{open-closed:thm:cantor-intersection}).
 \end{tight}
 \end{esspitfall}
@@ -158,8 +178,8 @@ space that contains it as a subspace.
   \item \exr{completeness:exr:mtest}: $\sum2^{-k}\cos(3^kx)$ is continuous
         on $\R$ (\stars{2}).
   \item \exr{completeness:exr:images}: a Lipschitz image of a complete
-        space need not be complete.
-  \item \exr{completeness:exr:completions}: a complete space containing $X$
-        densely is its completion.
+        metric space need not be complete.
+  \item \exr{completeness:exr:completions}: a complete metric space
+        containing a metric space $X$ densely is a completion of $X$.
 \end{tight}
 \end{essexercises}

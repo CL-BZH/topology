@@ -9,7 +9,7 @@ Throughout, $X$ is a topological space.
 \esssection{The axioms}
 
 \begin{essdef}[3]{Separation axioms}{separation:def:axioms}
-$X$ is
+A topological space $X$ is
 \begin{tight}
   \item $T_1$ if every one-point set is closed;
   \item Hausdorff ($T_2$) if distinct points lie in disjoint open sets;
@@ -24,7 +24,8 @@ $X$ is
 \end{essdef}
 
 \begin{essthm}[3]{Reformulations}{separation:prop:closed-nbhds}
-Let $X$ be $T_1$. $X$ is regular if and only if for every open $W$ and
+Let $X$ be a $T_1$ topological space (one-point sets are closed). Then
+$X$ is regular if and only if for every open $W$ and
 $x\in W$ some open $U$ has $x\in U\subset\cl U\subset W$ (closed
 neighbourhoods form a neighbourhood base). $X$ is normal if and only if for
 every closed $F$ and open $W\supset F$ some open $U$ has $F\subset U\subset
@@ -32,13 +33,15 @@ every closed $F$ and open $W\supset F$ some open $U$ has $F\subset U\subset
 \end{essthm}
 
 \begin{essthm}[3]{Sources of normal spaces}{separation:thm:normal}
-Metrizable spaces, compact Hausdorff spaces, and regular Lindelöf spaces
+Among topological spaces,
+metrizable spaces, compact Hausdorff spaces, and regular Lindelöf spaces
 (in particular regular second countable spaces) are normal; closed
 subspaces of normal spaces are normal.
 \end{essthm}
 
 \begin{essex}[2]{The Sorgenfrey line and plane}{separation:thm:sorgenfrey-plane}
-The Sorgenfrey line is normal: it is $T_1$, regular (its basic sets $[a,b)$
+The Sorgenfrey line $\R_\ell$ ($\R$ with the base of intervals $[a,b)$) is
+normal: it is $T_1$, regular (its basic sets $[a,b)$
 are closed) and Lindelöf (\bk{separation:ex:normal}). The Sorgenfrey plane
 $\R_\ell\times\R_\ell$ is regular but not normal: a product of two normal
 spaces need not be normal.
@@ -47,15 +50,18 @@ spaces need not be normal.
 \esssection{Urysohn and Tietze}
 
 \begin{essthm}[3]{Urysohn's lemma}{separation:thm:urysohn}
-Let $X$ be normal and $A$, $B$ disjoint closed subsets. There is a
+Let $X$ be a normal topological space and $A$, $B$ disjoint closed subsets
+of $X$. There is a
 continuous $f\colon X\to[0,1]$ with $f=0$ on $A$ and $f=1$ on $B$. In
 particular normal spaces are completely regular. (In a metric space, for
 non-empty $A$ and $B$, $\frac{\dist(x,A)}{\dist(x,A)+\dist(x,B)}$ does it.)
 \end{essthm}
 
 \begin{essproof}[2]{Urysohn's lemma}{separation:thm:urysohn}
+Let $A$, $B$ be disjoint closed subsets of a normal space $X$.
 \emph{Step 1: a scale of open sets.} Using the normality reformulation
-repeatedly, build open sets $U_r$, $r$ dyadic in $[0,1]$, with $A\subset
+(\bk{separation:prop:closed-nbhds}) repeatedly, build open sets $U_r$, $r$
+dyadic in $[0,1]$, with $A\subset
 U_0$, $U_1=X\setminus B$ and $\cl{U_r}\subset U_s$ for $r<s$; set $U_r=X$ for
 $r>1$.
 \emph{Step 2: the function.} $f(x)=\inf\{r:x\in U_r\}$ is $0$ on $A$ and
@@ -67,12 +73,15 @@ subbase of $\R$.
 \end{essproof}
 
 \begin{essthm}[2]{Tietze}{separation:thm:tietze}
-Let $X$ be normal and $A\subset X$ closed. Every continuous $f\colon
+Let $X$ be a normal topological space and $A\subset X$ closed. Every
+continuous $f\colon
 A\to[-1,1]$ extends to a continuous $F\colon X\to[-1,1]$, and every
 continuous $f\colon A\to\R$ extends to a continuous $F\colon X\to\R$.
 \end{essthm}
 
 \begin{essproof}[2]{Successive approximations}{separation:thm:tietze}
+Let $A$ be a closed subset of a normal space $X$ and $f\colon A\to[-1,1]$
+continuous.
 \emph{Step 1.} If $g\colon A\to[-c,c]$ is continuous, Urysohn's lemma
 applied to $g^{-1}([-c,-\frac c3])$ and $g^{-1}([\frac c3,c])$ gives
 $h\colon X\to[-\frac c3,\frac c3]$ with $\abs{g-h}\le\frac{2c}3$ on $A$.
@@ -83,22 +92,26 @@ continuous $F$ with values in $[-1,1]$ and $F=f$ on $A$.
 \end{essproof}
 
 \begin{essthm}[2]{Urysohn's metrization theorem}{separation:thm:metrization}
-A regular second countable space embeds in the Hilbert cube $[0,1]^\N$; in
+A regular second countable topological space embeds in the Hilbert cube
+$[0,1]^\N$; in
 particular it is metrizable. Hence a second countable space is metrizable
 if and only if it is regular, and a compact Hausdorff space is metrizable if
 and only if it is second countable (\bk{separation:cor:metrization}).
 \end{essthm}
 
 \begin{essproof}[1]{Countably many Urysohn functions}{separation:thm:metrization}
+Let $X$ be a regular space with a countable base.
 The space is normal. For each of the countably many pairs of basic sets
-$B$, $B'$ with $\cl B\subset B'$, Urysohn gives $f_{B,B'}$ equal to $1$ on
+$B$, $B'$ with $\cl B\subset B'$, Urysohn's lemma gives a continuous
+$f_{B,B'}\colon X\to[0,1]$ equal to $1$ on
 $\cl B$ and $0$ off $B'$. Enumerating them as $f_1,f_2,\dots$, the map
 $x\mapsto(f_n(x))_n$ into $[0,1]^\N$ is an embedding.
 \end{essproof}
 
 \begin{essmethod}[3]{build a continuous function with prescribed values}
 \begin{steps}
-  \item In a metric space, for non-empty $A$, $B$, use distances:
+  \item In a metric space, for disjoint non-empty closed $A$, $B$, use
+        distances:
         $\frac{\dist(x,A)}{\dist(x,A)+
         \dist(x,B)}$, or McShane's formula for Lipschitz extensions.
   \item In a normal space, use Urysohn's lemma for $0$--$1$ values on two
@@ -110,9 +123,11 @@ $x\mapsto(f_n(x))_n$ into $[0,1]^\N$ is an embedding.
 
 \begin{esspitfall}
 \begin{tight}
-  \item Closedness matters: $\sin\frac1x$ on $(0,1]$ is continuous and
+  \item In Tietze's theorem (\bk{separation:thm:tietze}), closedness of
+        the subset matters: $\sin\frac1x$ on $(0,1]$ is continuous and
         bounded with no continuous extension to $[0,1]$.
-  \item Hausdorff does not imply regular: on $\R$, the sets $U\setminus C$,
+  \item A Hausdorff topological space need not be regular: on $\R$, the
+        sets $U\setminus C$,
         with $U$ open and $C\subset\{\frac1n:n\in\N\}$, form a Hausdorff
         topology that is not regular (\exr{separation:exr:k-topology}).
   \item Products of normal spaces need not be normal: the Sorgenfrey plane.
@@ -121,15 +136,18 @@ $x\mapsto(f_n(x))_n$ into $[0,1]^\N$ is an embedding.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{separation:exr:t1}: $X$ is $T_1$ if and only if, for
+  \item \exr{separation:exr:t1}: a topological space $X$ is $T_1$ if and
+        only if, for
         distinct $x$, $y$, some open set contains $x$ and not $y$; the
-        cofinite topology is the coarsest $T_1$ topology.
+        cofinite topology is the coarsest $T_1$ topology on a set.
   \item \exr{separation:exr:k-topology}: a Hausdorff space that is not
         regular (\stars{2}).
   \item \exr{separation:exr:regular}: subspaces and products of regular
         spaces are regular.
-  \item \exr{separation:exr:mcshane}: McShane's extension of Lipschitz
-        functions (\stars{2}).
-  \item \exr{separation:exr:cube}: completely regular spaces embed in cubes.
+  \item \exr{separation:exr:mcshane}: McShane's extension of a real
+        Lipschitz function from a non-empty subset of a metric space
+        (\stars{2}).
+  \item \exr{separation:exr:cube}: completely regular spaces embed in cubes
+        $[0,1]^C$.
 \end{tight}
 \end{essexercises}

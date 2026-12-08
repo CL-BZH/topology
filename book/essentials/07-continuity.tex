@@ -9,11 +9,13 @@ Throughout, $(X,d)$ and $(Y,e)$ are metric spaces and $f\colon X\to Y$.
 \esssection{Continuity at a point, limits}
 
 \begin{essdef}[3]{Continuity at a point}{continuity:def:local}
-$f$ is continuous at $z\in X$ if for every $\eps>0$ there is $\delta>0$
+Let $(X,d)$ and $(Y,e)$ be metric spaces. A map $f\colon X\to Y$
+is continuous at $z\in X$ if for every $\eps>0$ there is $\delta>0$
 such that $e(f(x),f(z))<\eps$ for all $x\in X$ with $d(x,z)<\delta$.
 \end{essdef}
 
 \begin{essthm}[3]{Criteria for continuity at a point}{continuity:thm:local}
+Let $(X,d)$ and $(Y,e)$ be metric spaces, $f\colon X\to Y$ and $z\in X$.
 The following are equivalent: $f$ is continuous at $z$; for every $\eps>0$
 there is $\delta>0$ with $f(\ball z\delta)\subset\ball{f(z)}\eps$; for every
 open $V\ni f(z)$ there is an open $U\ni z$ with $f(U)\subset V$; for every
@@ -21,14 +23,17 @@ sequence $x_n\to z$ in $X$, $f(x_n)\to f(z)$.
 \end{essthm}
 
 \begin{essex}[3]{Continuous and discontinuous maps}{continuity:ex:local}
+All maps are between metric spaces.
 \begin{tight}
-  \item Every map is continuous at an isolated point; every map from a
-        discrete space is continuous.
-  \item Maps that do not increase distances are continuous: $x\mapsto
-        d(x,a)$, $x\mapsto\dist(x,A)$, a norm, a projection of a product
-        with $\mu_p$.
+  \item Every map is continuous at an isolated point of its domain; every
+        map from a discrete space is continuous.
+  \item Maps that do not increase distances are continuous: on a metric
+        space $(X,d)$, $x\mapsto
+        d(x,a)$ for $a\in X$ and $x\mapsto\dist(x,A)$ for non-empty
+        $A\subset X$; a norm; a projection of a finite product
+        with a product metric $\mu_p$.
   \item The indicator function of $\Q$ is continuous nowhere on $\R$.
-  \item $f(x,y)=\frac{xy}{x^2+y^2}$, $f(0,0)=\alpha$, equals
+  \item On $\R^2$, $f(x,y)=\frac{xy}{x^2+y^2}$, $f(0,0)=\alpha$, equals
         $\frac m{1+m^2}$ on the line $y=mx$: it is discontinuous at $0$ for
         every $\alpha$, although for $\alpha=0$ both partial maps are
         continuous.
@@ -36,8 +41,10 @@ sequence $x_n\to z$ in $X$, $f(x_n)\to f(z)$.
 \end{essex}
 
 \begin{essdef}[2]{Limit of a function}{continuity:def:limit}
-Let $A\subset X$, $f\colon A\to Y$, $z$ an accumulation point of $A$ and
-$y\in Y$. $f(x)\to y$ as $x\to z$ if for every $\eps>0$ there is $\delta>0$
+Let $(X,d)$ and $(Y,e)$ be metric spaces,
+$A\subset X$, $f\colon A\to Y$, $z$ an accumulation point of $A$ and
+$y\in Y$. We write
+$f(x)\to y$ as $x\to z$ if for every $\eps>0$ there is $\delta>0$
 with $e(f(x),y)<\eps$ for all $x\in A$ with $0<d(x,z)<\delta$. Such a $y$
 is unique (\bk{continuity:lem:limit-unique}); the condition that $z$ is an
 accumulation point is what makes it unique.
@@ -46,6 +53,7 @@ accumulation point is what makes it unique.
 \esssection{Continuous maps}
 
 \begin{essthm}[3]{Criteria for continuity}{continuity:thm:global}
+Let $(X,d)$ and $(Y,e)$ be metric spaces and $f\colon X\to Y$.
 The following are equivalent, and define a continuous map:
 \begin{tight}
   \item $f$ is continuous at every point of $X$;
@@ -60,22 +68,26 @@ the same topology give the same continuous maps.}
 \end{essthm}
 
 \begin{essex}[3]{Sets defined by inequalities}{continuity:ex:inequalities}
+Let $X$ be a metric space and $c\in\R$.
 If $g\colon X\to\R$ is continuous, $\{g<c\}$ and $\{g>c\}$ are open, and
 $\{g\le c\}$, $\{g\ge c\}$ and $\{g=c\}$ are closed, as preimages of open or
 closed subsets of $\R$.
 \end{essex}
 
 \begin{essthm}[3]{Building continuous maps}{continuity:prop:algebra}
+All spaces are metric spaces.
 \begin{tight}
   \item Compositions of continuous maps are continuous; restrictions to a
         subspace are continuous; restricting or enlarging the codomain
         does not change continuity (\bk{continuity:prop:composition}).
-  \item A map into a product $Y_1\times\dots\times Y_k$ with $\mu_p$ is
-        continuous if and only if each component is
+  \item A map into a product $Y_1\times\dots\times Y_k$ with a product
+        metric $\mu_p$ is continuous if and only if each component is
         (\bk{continuity:prop:product}).
-  \item In a normed space over $\K$, addition, scalar multiplication and
+  \item In a normed space $V$ over $\K$ ($\R$ or $\C$), addition, scalar
+        multiplication and
         the norm are continuous; sums and scalar multiples of continuous
-        maps are continuous; for $\K$-valued maps so are $fg$, $\abs f$,
+        maps into $V$ are continuous; for continuous $\K$-valued maps $f$,
+        $g$ so are $fg$, $\abs f$,
         $\frac fg$ on $\{g\ne0\}$, and, for real ones, $\max\{f,g\}$,
         $\min\{f,g\}$; polynomials and rational functions (where defined)
         are continuous on $\K^n$.
@@ -83,9 +95,10 @@ closed subsets of $\R$.
 \end{essthm}
 
 \begin{essthm}[2]{Gluing}{continuity:thm:gluing}
+Let $X$ and $Y$ be metric spaces and $f\colon X\to Y$.
 If $X=A_1\cup\dots\cup A_m$ with each $A_i$ closed, or $X=\bigcup_iA_i$ (any
 number of pieces) with each $A_i$ open, and each restriction $f|_{A_i}$ is
-continuous, then $f$ is continuous. The hypotheses matter: $0$ on
+continuous, then $f$ is continuous. The hypotheses matter: on $\R$, $0$ on
 $(-\infty,0)$ and $1$ on $[0,\infty)$ is not continuous; infinitely many
 closed pieces (the singletons) do not suffice (\bk{continuity:ex:gluing}).
 \end{essthm}
@@ -93,10 +106,12 @@ closed pieces (the singletons) do not suffice (\bk{continuity:ex:gluing}).
 \begin{essthm}[3]{Continuity of linear maps}{continuity:thm:linear}
 For a linear map $T\colon V\to W$ between normed spaces, the following are
 equivalent: $T$ is continuous; $T$ is continuous at $0$; $T$ is bounded,
-that is, $\norm{Tx}\le C\norm x$ for some $C\ge0$ and all $x$.
+that is, $\norm{Tx}\le C\norm x$ for some $C\ge0$ and all $x\in V$.
 \end{essthm}
 
 \begin{essproof}[3]{Continuous at $0$ $\Rightarrow$ bounded}{continuity:thm:linear}
+Let $T\colon V\to W$ be a linear map between normed spaces, continuous at
+$0$.
 Take $\delta>0$ with $\norm{Tx}<1$ for $\norm x<\delta$. For $x\ne0$, $y=
 \frac{\delta}{2\norm x}x$ has $\norm y<\delta$, so $\norm{Tx}=\frac{2\norm
 x}\delta\norm{Ty}\le\frac2\delta\norm x$. Conversely, a bounded $T$ has
@@ -104,7 +119,8 @@ $\norm{Tx-Ty}\le C\norm{x-y}$.
 \end{essproof}
 
 \begin{essex}[3]{Linear maps}{continuity:ex:linear}
-Every linear map $\K^n\to W$ is continuous, for any $d_p$. On polynomials
+Every linear map from $\K^n$ to a normed space $W$ is continuous, for any
+$d_p$ on $\K^n$. On polynomials
 on $[0,1]$ with the supremum norm, differentiation is not continuous:
 $\norm{t^n}_\infty=1$, $\norm{nt^{n-1}}_\infty=n$. On $\Cont[0,1]$,
 $f\mapsto\int_0^1f$ is continuous for $\norm\cdot_\infty$ and
@@ -114,8 +130,10 @@ $\norm\cdot_1$; $f\mapsto f(0)$ only for $\norm\cdot_\infty$.
 \esssection{Homeomorphisms, uniform limits, separation}
 
 \begin{essdef}[3]{Open map, closed map, homeomorphism}{continuity:def:homeomorphism}
-$f$ is open if images of open sets are open, closed if images of closed
-sets are closed. A homeomorphism is a bijection $f$ with $f$ and $f^{-1}$
+Let $X$ and $Y$ be metric spaces. A map $f\colon X\to Y$
+is open if images of open sets are open, closed if images of closed
+sets are closed. A homeomorphism is a bijection $f\colon X\to Y$ with $f$
+and $f^{-1}$
 continuous. A property of metric spaces is topological if it passes to
 every homeomorphic space (\bk{continuity:def:topological-property}).
 \end{essdef}
@@ -133,12 +151,15 @@ every homeomorphic space (\bk{continuity:def:topological-property}).
 \end{essex}
 
 \begin{essthm}[3]{Uniform limits of continuous maps}{continuity:thm:uniform-limit}
+Let $(X,d)$ and $(Y,e)$ be metric spaces.
 If continuous maps $f_n\colon X\to Y$ converge uniformly to $f$, then $f$ is
 continuous. Hence the space $\Cont_b(X,Y)$ of bounded continuous maps is
 closed in $(\Bnd(X,Y),d_\infty)$ (\bk{continuity:cor:cb-closed}).
 \end{essthm}
 
 \begin{essproof}[3]{$\eps/3$ argument}{continuity:thm:uniform-limit}
+Let continuous maps $f_n\colon X\to Y$ between metric spaces $(X,d)$ and
+$(Y,e)$ converge uniformly to $f$.
 Let $z\in X$, $\eps>0$. Choose $n$ with $e(f_n(x),f(x))<\frac\eps3$ for
 all $x$, then $\delta>0$ with $e(f_n(x),f_n(z))<\frac\eps3$ when
 $d(x,z)<\delta$. For such $x$, $e(f(x),f(z))\le e(f(x),f_n(x))+
@@ -146,6 +167,7 @@ e(f_n(x),f_n(z))+e(f_n(z),f(z))<\eps$.
 \end{essproof}
 
 \begin{essthm}[2]{Separating closed sets}{continuity:prop:urysohn}
+Let $(X,d)$ be a metric space.
 For disjoint non-empty closed $A,B\subset X$, $u(x)=\frac{\dist(x,A)}
 {\dist(x,A)+\dist(x,B)}$ is continuous with values in $[0,1]$,
 $u^{-1}(0)=A$ and $u^{-1}(1)=B$; so $A$ and $B$ lie in the disjoint open
@@ -153,6 +175,7 @@ sets $\{u<\frac12\}$ and $\{u>\frac12\}$.
 \end{essthm}
 
 \begin{essmethod}[3]{prove that a map is continuous, or is not}
+Let $f\colon X\to Y$ be a map between metric spaces $(X,d)$ and $(Y,e)$.
 \begin{steps}
   \item Build it from continuous pieces: compositions, components,
         algebraic operations, gluing.
@@ -166,12 +189,15 @@ sets $\{u<\frac12\}$ and $\{u>\frac12\}$.
 
 \begin{esspitfall}
 \begin{tight}
-  \item Images are not preimages: a constant map sends the open set $\R$
+  \item Images are not preimages: a constant map $\R\to\R$ sends the open
+        set $\R$
         to a non-open point, and $e^x$ sends the closed set $\R$ to
         $(0,\infty)$, not closed.
-  \item A continuous bijection need not be a homeomorphism
+  \item A continuous bijection between metric spaces need not be a
+        homeomorphism
         (\bk{continuity:ex:homeo}).
-  \item Continuity in each variable separately is weaker than continuity
+  \item For a function on $\R^2$, continuity in each variable separately
+        is weaker than continuity
         (\bk{continuity:ex:local}).
 \end{tight}
 \end{esspitfall}
@@ -180,12 +206,14 @@ sets $\{u<\frac12\}$ and $\{u>\frac12\}$.
 \begin{tight}
   \item \exr{continuity:exr:thomae}: Thomae's function is continuous
         exactly at the irrationals (\stars{2}).
-  \item \exr{continuity:exr:graph}: the set where two continuous maps agree
-        is closed (\stars{3}).
-  \item \exr{continuity:exr:evaluation}: $f\mapsto f(0)$ is continuous for
+  \item \exr{continuity:exr:graph}: the set where two continuous maps
+        between metric spaces agree is closed (\stars{3}).
+  \item \exr{continuity:exr:evaluation}: on $\Cont[0,1]$, $f\mapsto f(0)$
+        is continuous for
         $\norm\cdot_\infty$, not for $\norm\cdot_1$ (\stars{2}).
-  \item \exr{continuity:exr:zero-sets}: every closed set is the zero set of
-        a continuous function.
-  \item \exr{continuity:exr:projection}: projections of a product are open.
+  \item \exr{continuity:exr:zero-sets}: every closed set of a metric space
+        $X$ is the zero set of a continuous function $X\to[0,\infty)$.
+  \item \exr{continuity:exr:projection}: the projections of a finite
+        product of metric spaces with a metric $\mu_p$ are open maps.
 \end{tight}
 \end{essexercises}

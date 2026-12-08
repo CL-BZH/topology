@@ -12,7 +12,8 @@ carries the supremum metric.
 \esssection{Arzelà--Ascoli}
 
 \begin{essdef}[3]{Equicontinuity}{function-spaces:def:equicontinuous}
-A family $\mathcal F$ of maps $X\to Y$ is equicontinuous at $x$ if for
+Let $(X,d)$ and $(Y,e)$ be metric spaces.
+A family $\mathcal F$ of maps $X\to Y$ is equicontinuous at $x\in X$ if for
 every $\eps>0$ there is $\delta>0$ such that $d(x,x')<\delta$ implies
 $e(f(x),f(x'))<\eps$ for all $f\in\mathcal F$; equicontinuous if it is so
 at every point; uniformly equicontinuous if $\delta$ does not depend on
@@ -22,7 +23,8 @@ equicontinuous (\bk{function-spaces:lem:uniform-equi}).
 
 \begin{essthm}[3]{Arzelà--Ascoli}{function-spaces:thm:arzela-ascoli}
 Let $K$ be a compact metric space, $Y$ a metric space and $\mathcal F
-\subset\Cont(K,Y)$. Then $\mathcal F$ is relatively compact in $\Cont(K,Y)$
+\subset\Cont(K,Y)$, the space of continuous maps $K\to Y$ with the supremum
+metric. Then $\mathcal F$ is relatively compact in $\Cont(K,Y)$
 if and only if $\mathcal F$ is equicontinuous and, for each $x\in K$, the
 set $\{f(x):f\in\mathcal F\}$ is relatively compact in $Y$. For
 $Y=\R^n$, the second condition means that $\mathcal F$ is pointwise
@@ -30,6 +32,9 @@ bounded.
 \end{essthm}
 
 \begin{essproof}[2]{Sufficiency: a diagonal argument}{function-spaces:thm:arzela-ascoli}
+Let $K$ be a compact metric space, $(Y,e)$ a metric space and
+$\mathcal F\subset\Cont(K,Y)$ equicontinuous with each
+$\{f(x):f\in\mathcal F\}$ relatively compact in $Y$.
 \emph{Step 1: a dense set.} $K$ is separable; let $D=\{d_1,d_2,\dots\}$ be
 dense. Given $(f_n)$ in $\mathcal F$, extract successively subsequences
 converging at $d_1$, $d_2$, \dots{} (the values lie in compact sets); the
@@ -43,14 +48,16 @@ hence complete, sets) and is a uniform, hence continuous, limit.
 \end{essproof}
 
 \begin{essthm}[3]{Lipschitz families}{function-spaces:cor:lipschitz}
-Let $K$ be a compact metric space and $Y$ a proper metric space. For
+Let $K$ be a compact metric space and $(Y,e)$ a proper metric space
+(closed balls are compact). For
 $L\ge0$, $y_0\in Y$, $x_0\in K$ and $R\ge0$, the $L$-Lipschitz maps
 $f\colon K\to Y$ with $e(f(x_0),y_0)\le R$ form a compact subset of
 $\Cont(K,Y)$.
 \end{essthm}
 
 \begin{essex}[3]{Compact and non-compact sets of functions}{function-spaces:ex:arzela-ascoli}
-The closed unit ball of $\Cont[0,1]$ is not compact: $(x^n)$ is bounded, not
+The closed unit ball of $\Cont[0,1]$ with the supremum norm is not compact:
+$(x^n)$ is bounded, not
 equicontinuous, and has no uniformly convergent subsequence. The
 $f\in\Cont^1[0,1]$ with $\abs{f(0)}\le1$ and $\abs{f'}\le1$ form a
 relatively compact set, whose limits need not be differentiable:
@@ -60,7 +67,8 @@ $\sqrt{(x-\frac12)^2+\eta^2}\to\abs{x-\frac12}$ uniformly as $\eta\to0$.
 \esssection{Paths and length}
 
 \begin{essdef}[2]{Length of a path}{function-spaces:def:length}
-The length of a path $\gamma\colon[a,b]\to X$ is the supremum, over
+The length of a path (a continuous map) $\gamma\colon[a,b]\to X$ in a
+metric space $(X,d)$ is the supremum, over
 partitions $a=t_0<\dots<t_k=b$, of $\sum_id(\gamma(t_{i-1}),\gamma(t_i))$.
 It is at least $d(\gamma(a),\gamma(b))$, additive on consecutive
 intervals, at most $L(b-a)$ for an $L$-Lipschitz path, and unchanged by
@@ -68,7 +76,8 @@ increasing affine reparametrization (\bk{function-spaces:lem:length}).
 \end{essdef}
 
 \begin{essthm}[2]{Arc length and shortest paths}{function-spaces:thm:shortest}
-A path of finite length $\ell>0$ can be reparametrized as an
+In a metric space, a path $\gamma\colon[0,1]\to X$ of finite length
+$\ell>0$ can be reparametrized as an
 $\ell$-Lipschitz path on $[0,1]$ with the same end points and image
 (\bk{function-spaces:prop:arc-length}). In a proper metric space, if $a\ne
 b$ are joined by a path of finite length, some path from $a$ to $b$ has
@@ -79,15 +88,19 @@ minimum length (Arzelà--Ascoli applied to Lipschitz parametrizations).
 
 \begin{essthm}[3]{Stone--Weierstrass}{function-spaces:thm:stone-weierstrass}
 Let $K$ be a compact Hausdorff space and $\mathcal A$ a subalgebra of
-$\Cont(K)$ (real-valued) that contains the constants and separates points.
+$\Cont(K)$ (the continuous real-valued functions on $K$) that contains the
+constants and separates points.
 Then $\mathcal A$ is dense in $\Cont(K)$ for the supremum norm.
 \end{essthm}
 
 \begin{essproof}[2]{Lattice and interpolation}{function-spaces:thm:stone-weierstrass}
+Let $K$ be a compact Hausdorff space and $\mathcal A$ a subalgebra of
+$\Cont(K)$ that contains the constants and separates points.
 \emph{Step 1.} $\abs t$ is a uniform limit of polynomials on $[-1,1]$
 (\bk{function-spaces:lem:sqrt}), so the closure of $\mathcal A$ is stable
 under $\abs\cdot$, hence under $\max$ and $\min$.
-\emph{Step 2.} For $x\ne y$ and any values $\alpha$, $\beta$, some $h\in
+\emph{Step 2.} For $x\ne y$ in $K$ and any real values $\alpha$, $\beta$,
+some $h\in
 \mathcal A$ has $h(x)=\alpha$, $h(y)=\beta$.
 \emph{Step 3.} For $g\in\Cont(K)$, take minima over finitely many
 interpolants to get functions below $g+\eps$ and equal to $g$ at a fixed
@@ -97,7 +110,8 @@ $\eps$ of $g$ everywhere.
 
 \begin{essthm}[3]{Weierstrass}{function-spaces:cor:weierstrass}
 For compact $K\subset\R^n$, polynomials (even with rational coefficients)
-are dense in $\Cont(K)$, so $\Cont(K)$ is separable. Trigonometric
+are dense in $\Cont(K)$ for the supremum norm, so $\Cont(K)$ is separable.
+Trigonometric
 polynomials are dense in the continuous $2\pi$-periodic functions with the
 supremum norm.
 \end{essthm}
@@ -105,14 +119,18 @@ supremum norm.
 \begin{essthm}[2]{Universal approximation}{function-spaces:thm:universal}
 Let $\mathcal N_\sigma$ be the functions $x\mapsto\sum_{j=1}^Nc_j\,
 \sigma(w_j\cdot x+b_j)$ on $\R^n$ (one hidden layer, any $N$ and
-parameters). For $\sigma=\exp$, $\cos$ or ReLU ($\max\{t,0\}$),
-$\mathcal N_\sigma$ is dense in $\Cont(K)$ for every compact
+parameters $c_j,b_j\in\R$, $w_j\in\R^n$), for $\sigma\colon\R\to\R$. For
+$\sigma=\exp$, $\cos$ or ReLU ($\max\{t,0\}$),
+$\mathcal N_\sigma$ is dense in $\Cont(K)$, with the supremum norm, for
+every compact
 $K\subset\R^n$. For a polynomial activation of degree $d$, $\mathcal
 N_\sigma$ consists of polynomials of degree at most $d$, a finite-dimensional
 space.
 \end{essthm}
 
 \begin{essmethod}[3]{prove compactness or density in $\Cont(K)$}
+Here $K$ is a compact metric space (compact Hausdorff suffices for
+density) and $\Cont(K)$ carries the supremum norm.
 \begin{steps}
   \item Compactness: check equicontinuity (for instance a common Lipschitz
         bound, or a bound on derivatives) and pointwise bounds.
@@ -125,14 +143,18 @@ space.
 
 \begin{esspitfall}
 \begin{tight}
-  \item Bounded is not enough in $\Cont(K)$: equicontinuity is the missing
+  \item Bounded is not enough for compactness in $\Cont(K)$, $K$ a compact
+        metric space: equicontinuity is the missing
         condition ($\{\sin(nx)\}$ is bounded and closed in $\Cont[0,\pi]$,
         not compact).
-  \item Real scalars: for complex functions the algebra must also be closed
+  \item Stone--Weierstrass (\bk{function-spaces:thm:stone-weierstrass})
+        is for real scalars: for complex functions the algebra must also be
+        closed
         under conjugation; polynomials in $z$ are not dense in $\Cont$ of the
         closed unit disc, since their uniform limits are holomorphic inside, and
         $\bar z$ is not.
-  \item Universal approximation is an existence statement on a compact set;
+  \item Universal approximation (\bk{function-spaces:thm:universal}) is an
+        existence statement on a compact subset of $\R^n$;
         it says nothing about how many units are needed or how to find the
         parameters.
 \end{tight}
@@ -142,13 +164,15 @@ space.
 \begin{tight}
   \item \exr{function-spaces:exr:not-equi}: $\{\sin(nx)\}$ is bounded and
         closed in $\Cont[0,\pi]$ but not compact (\stars{3}).
-  \item \exr{function-spaces:exr:integral}: integral operators with
-        continuous kernel map bounded sets to relatively compact sets
-        (\stars{2}).
-  \item \exr{function-spaces:exr:pointwise-uniform}: equicontinuous
-        pointwise convergence is uniform on compact sets (\stars{2}).
+  \item \exr{function-spaces:exr:integral}: an integral operator on
+        $\Cont[0,1]$ with continuous kernel on $[0,1]^2$ maps the closed
+        unit ball to a relatively compact set (\stars{2}).
+  \item \exr{function-spaces:exr:pointwise-uniform}: on a compact metric
+        space, an equicontinuous sequence of real functions that converges
+        pointwise converges uniformly (\stars{2}).
   \item \exr{function-spaces:exr:c1-length}: the length of a $\Cont^1$ path
-        is $\int\norm{\gamma'}$.
+        $\gamma\colon[a,b]\to\R^n$ is $\int_a^b\norm{\gamma'(t)}\,dt$
+        (Euclidean norm).
   \item \exr{function-spaces:exr:separable}: $\Cont(K)$ is separable for
         compact metric $K$.
 \end{tight}
