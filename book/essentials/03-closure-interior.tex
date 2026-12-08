@@ -4,8 +4,6 @@ closure of a set is what is at distance $0$ from it, the interior what is
 at positive distance from its complement, and the boundary what is at
 distance $0$ from both.}
 
-Throughout, $(X,d)$ is a metric space and $A\subset X$; $A^c=X\setminus A$.
-
 \esssection{Definitions and relations}
 
 \begin{essdef}[3]{Closure, interior, exterior, boundary}{closure-interior:def:cl-int}
@@ -33,32 +31,29 @@ Let $(X,d)$ be a metric space, $A\subset X$ and $A^c=X\setminus A$.
 \end{essthm}
 
 \begin{essthm}[2]{Repeating the operations}{closure-interior:thm:idempotent}
-Let $A$ be a subset of a metric space $(X,d)$. Then
-$\cl{\cl{A}}=\cl{A}$ and $\interior{(\interior{A})}=\interior{A}$; $\bd A$ is
-its
-own closure and $\bd(\cl{A})$, $\bd(\interior{A})$, $\bd(\bd A)$ are
-contained in $\bd A$. If $A\subset B\subset\cl{A}$, then $\cl{B}=\cl{A}$
+Let $A$ be a subset of a metric space $(X,d)$. Then $\cl{\cl{A}}=\cl{A}$ and
+$\interior{(\interior{A})}=\interior{A}$; $\bd A$ is its own closure and
+$\bd(\cl{A})$, $\bd(\interior{A})$, $\bd(\bd A)$ are contained in $\bd A$. If
+$A\subset B\subset\cl{A}$, then $\cl{B}=\cl{A}$
 (\bk{closure-interior:cor:sandwich}).
 \end{essthm}
 
 \begin{essthm}[3]{Distances to the closure}{closure-interior:prop:dist-closure}
-Let $(X,d)$ be a metric space.
-For all $A,B\subset X$ and $x\in X$: $\dist(x,\cl{A})=\dist(x,A)$,
-$\diam\cl{A}=\diam A$ and $\dist(\cl{A},\cl{B})=\dist(A,B)$.
-\inwords{adding the points at distance $0$ changes no distance.}
+Let $(X,d)$ be a metric space. For all $A,B\subset X$ and $x\in X$:
+$\dist(x,\cl{A})=\dist(x,A)$, $\diam\cl{A}=\diam A$ and
+$\dist(\cl{A},\cl{B})=\dist(A,B)$. \inwords{adding the points at distance $0$
+changes no distance.}
 \end{essthm}
 
 \begin{essthm}[2]{Monotonicity, unions and intersections}{closure-interior:thm:unions}
-Let $(X,d)$ be a metric space.
-If $A\subset B\subset X$, then $\cl{A}\subset\cl{B}$ and
-$\interior{A}\subset\interior{B}$
-(\bk{closure-interior:prop:monotone}). For a non-empty collection
-$\mathcal C$ of subsets of $X$:
-$\bigcup_{A}\cl{A}\subset\cl{\bigcup\mathcal C}$, with equality for finite
-$\mathcal C$; $\interior{\bigl(\bigcap\mathcal
-C\bigr)}\subset\bigcap_A\interior{A}$, with
-equality for finite $\mathcal C$; for finite $\mathcal C$, the boundaries
-of $\bigcup\mathcal C$ and $\bigcap\mathcal C$ lie in $\bigcup_A\bd A$.
+Let $(X,d)$ be a metric space. If $A\subset B\subset X$, then
+$\cl{A}\subset\cl{B}$ and $\interior{A}\subset\interior{B}$
+(\bk{closure-interior:prop:monotone}). For a non-empty collection $\mathcal C$
+of subsets of $X$: $\bigcup_{A}\cl{A}\subset\cl{\bigcup\mathcal C}$, with
+equality for finite $\mathcal C$; $\interior{\bigl(\bigcap\mathcal
+C\bigr)}\subset\bigcap_A\interior{A}$, with equality for finite $\mathcal C$;
+for finite $\mathcal C$, the boundaries of $\bigcup\mathcal C$ and
+$\bigcap\mathcal C$ lie in $\bigcup_A\bd A$.
 \end{essthm}
 
 \esssection{Examples}
@@ -66,8 +61,7 @@ of $\bigcup\mathcal C$ and $\bigcap\mathcal C$ lie in $\bigcup_A\bd A$.
 \begin{essex}[3]{Intervals and finite sets}{closure-interior:ex:intervals}
 For $a<b$, each of $(a,b)$, $[a,b)$, $(a,b]$, $[a,b]$ has closure $[a,b]$,
 interior $(a,b)$ and boundary $\{a,b\}$ in $\R$. In any metric space, a finite
-set is its own
-closure, and $\varnothing$ and $X$ have empty boundary
+set is its own closure, and $\varnothing$ and $X$ have empty boundary
 (\bk{closure-interior:ex:finite}).
 \end{essex}
 
@@ -95,11 +89,10 @@ $[7,17]$ in $\R^2$ (\bk{closure-interior:ex:relative}).
 \esssection{Dense sets}
 
 \begin{essdef}[3]{Dense set}{closure-interior:def:dense}
-Let $(X,d)$ be a metric space. A set $A\subset X$
-is dense in $X$ if $\cl{A}=X$, that is, $\dist(x,A)=0$ for every
-$x\in X$. Density is transitive: if $A$ is dense in the subspace $B$ and
-$B$ is dense in $X$, then $A$ is dense in $X$
-(\bk{closure-interior:prop:dense-transitive}). $\Q^n$ is dense in
+Let $(X,d)$ be a metric space. A set $A\subset X$ is dense in $X$ if
+$\cl{A}=X$, that is, $\dist(x,A)=0$ for every $x\in X$. Density is transitive:
+if $A$ is dense in the subspace $B$ and $B$ is dense in $X$, then $A$ is dense
+in $X$ (\bk{closure-interior:prop:dense-transitive}). $\Q^n$ is dense in
 $(\R^n,d_p)$ for every $p$ (\bk{closure-interior:prop:Qn-dense}).
 \end{essdef}
 
@@ -120,9 +113,8 @@ Let $A$ be a subset of a metric space $(X,d)$ and $A^c=X\setminus A$.
   \item Boundaries are not monotone: in $\R$, $\Q\subset\R$, but
         $\bd\Q=\R$ and $\bd\R=\varnothing$.
   \item Closure and interior do not undo each other: in $\R$,
-        $\interior{(\cl{\Q})}=\R$
-        while $\interior{\Q}=\varnothing$; $\cl{(\interior{\Q})}=\varnothing$
-        while $\cl{\Q}=\R$.
+        $\interior{(\cl{\Q})}=\R$ while $\interior{\Q}=\varnothing$;
+        $\cl{(\interior{\Q})}=\varnothing$ while $\cl{\Q}=\R$.
   \item For infinite unions, $\bigcup\cl{A_n}$ can be smaller than
         $\cl{\bigcup A_n}$: in $\R$, the intervals $[\frac1n,1]$ are their own
         closures, and their union $(0,1]$ has closure $[0,1]$: $0$ is in the
@@ -139,13 +131,11 @@ Let $A$ be a subset of a metric space $(X,d)$ and $A^c=X\setminus A$.
         of $\Z$, $\Q\cap(0,1)$ and $\{\frac1m+\frac1n\}$ in $\R$
         (\stars{3}).
   \item \exr{closure-interior:exr:five-sets}: a set $A\subset\R$ with $A$,
-        $\interior
-        A$, $\cl{A}$, $\interior{(\cl{A})}$, $\cl{\interior{A}}$ all different
-        (\stars{2}).
+        $\interior A$, $\cl{A}$, $\interior{(\cl{A})}$, $\cl{\interior{A}}$
+        all different (\stars{2}).
   \item \exr{closure-interior:exr:metric}: in $\Cont[0,1]$, the functions
-        vanishing at $0$ form a set that is
-        its own closure with empty interior for $d_\infty$, dense for $d_1$
-        (\stars{2}).
+        vanishing at $0$ form a set that is its own closure with empty
+        interior for $d_\infty$, dense for $d_1$ (\stars{2}).
   \item \exr{closure-interior:exr:half-space}: closure, interior and
         boundary of an open half-space of a real inner product space.
   \item \exr{closure-interior:exr:dyadic}: the dyadic numbers are dense in

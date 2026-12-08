@@ -4,38 +4,33 @@ topological space sequences no longer describe closures and continuity;
 they still do in first countable spaces. Nets, indexed by directed sets,
 always do, and limits are unique exactly in Hausdorff spaces.}
 
-Throughout, $X$ and $Y$ are topological spaces.
-
 \esssection{Sequences}
 
 \begin{essdef}[3]{Convergent sequence}{convergence-nets:def:sequence}
-A sequence $(x_n)$ in a topological space $X$ converges to $x\in X$ if
-every neighbourhood of $x$
-contains a tail $\{x_n:n\ge N\}$.
+A sequence $(x_n)$ in a topological space $X$ converges to $x\in X$ if every
+neighbourhood of $x$ contains a tail $\{x_n:n\ge N\}$.
 \end{essdef}
 
 \begin{essex}[2]{Strange limits}{convergence-nets:ex:limits}
-The spaces are topological spaces.
-In an indiscrete space every sequence converges to every point; in an
-infinite cofinite space a sequence of distinct points converges to every
-point; in a discrete space and in $\R$ with the cocountable topology only
-eventually constant sequences converge. In a Hausdorff space a sequence has
-at most one limit (\bk{convergence-nets:prop:hausdorff-unique}).
+The spaces are topological spaces. In an indiscrete space every sequence
+converges to every point; in an infinite cofinite space a sequence of distinct
+points converges to every point; in a discrete space and in $\R$ with the
+cocountable topology only eventually constant sequences converge. In a
+Hausdorff space a sequence has at most one limit
+(\bk{convergence-nets:prop:hausdorff-unique}).
 \end{essex}
 
 \begin{essdef}[3]{Continuity}{convergence-nets:def:continuous}
-A map $f\colon X\to Y$ between topological spaces is continuous if
-$f^{-1}(V)$ is open for every open
-$V\subset Y$, and continuous at $x\in X$ if for every neighbourhood $N$ of
-$f(x)$, $f^{-1}(N)$ is a neighbourhood of $x$.
+A map $f\colon X\to Y$ between topological spaces is continuous if $f^{-1}(V)$
+is open for every open $V\subset Y$, and continuous at $x\in X$ if for every
+neighbourhood $N$ of $f(x)$, $f^{-1}(N)$ is a neighbourhood of $x$.
 \end{essdef}
 
 \begin{essthm}[3]{Sequences suffice in first countable spaces}{convergence-nets:thm:first-countable}
-Let $X$ be a first countable topological space, $A\subset X$, $x\in X$
-and $Y$ a topological space. Then $x\in\cl A$ if and only if some sequence
-in $A$
-converges to $x$; and $f\colon X\to Y$ is continuous if and only if
-$f(x_n)\to f(x)$ whenever $x_n\to x$. This applies to metric spaces.
+Let $X$ be a first countable topological space, $A\subset X$, $x\in X$ and $Y$
+a topological space. Then $x\in\cl A$ if and only if some sequence in $A$
+converges to $x$; and $f\colon X\to Y$ is continuous if and only if $f(x_n)\to
+f(x)$ whenever $x_n\to x$. This applies to metric spaces.
 \end{essthm}
 
 \begin{essex}[3]{Sequences fail}{convergence-nets:ex:fail}
@@ -48,12 +43,11 @@ continuous.
 \esssection{Nets}
 
 \begin{essdef}[2]{Directed set, net, convergence}{convergence-nets:def:net}
-A directed set is a non-empty set $D$ with a reflexive and transitive
-relation $\le$ such that any two elements have an upper bound. A net in
-a topological space
-$X$ is a map $D\to X$, written $(x_\alpha)_{\alpha\in D}$. It converges to
-$x\in X$ if for every neighbourhood $N$ of $x$ there is $\alpha_0\in D$ with
-$x_\alpha\in N$ for all $\alpha\ge\alpha_0$ (eventually in $N$).
+A directed set is a non-empty set $D$ with a reflexive and transitive relation
+$\le$ such that any two elements have an upper bound. A net in a topological
+space $X$ is a map $D\to X$, written $(x_\alpha)_{\alpha\in D}$. It converges
+to $x\in X$ if for every neighbourhood $N$ of $x$ there is $\alpha_0\in D$
+with $x_\alpha\in N$ for all $\alpha\ge\alpha_0$ (eventually in $N$).
 \end{essdef}
 
 \begin{essex}[2]{Directed sets and nets}{convergence-nets:ex:nets}
@@ -62,20 +56,18 @@ $x_\alpha\in N$ for all $\alpha\ge\alpha_0$ (eventually in $N$).
   \item The neighbourhoods $\nbhd(x)$ of a point $x$ of a topological
         space, ordered by reverse inclusion: choosing $x_N\in N$ gives a
         net converging to $x$.
-  \item Finite subsets $F$ of a set $I$ ordered by inclusion: for real
-        $a_i$, the net of partial sums
-        $\sum_{i\in F}a_i$ defines unconditional sums; for $I=\N$ it
-        converges if and only if $\sum\abs{a_i}<\infty$.
+  \item Finite subsets $F$ of a set $I$ ordered by inclusion: for real $a_i$,
+        the net of partial sums $\sum_{i\in F}a_i$ defines unconditional sums;
+        for $I=\N$ it converges if and only if $\sum\abs{a_i}<\infty$.
   \item Tagged partitions of $[a,b]$ ordered by refinement: a bounded
-        $f\colon[a,b]\to\R$ is
-        Riemann integrable with integral $I$ exactly when the net of Riemann
-        sums converges to $I$.
+        $f\colon[a,b]\to\R$ is Riemann integrable with integral $I$ exactly
+        when the net of Riemann sums converges to $I$.
 \end{tight}
 \end{essex}
 
 \begin{essthm}[2]{Nets characterize the topology}{convergence-nets:thm:nets}
-Let $X$ and $Y$ be topological spaces,
-$A\subset X$, $U\subset X$, $x\in X$ and $f\colon X\to Y$.
+Let $X$ and $Y$ be topological spaces, $A\subset X$, $U\subset X$, $x\in X$
+and $f\colon X\to Y$.
 \begin{tight}
   \item $x\in\cl A$ if and only if some net in $A$ converges to $x$.
   \item $U$ is open if and only if every net converging to a point of $U$
@@ -87,48 +79,42 @@ $A\subset X$, $U\subset X$, $x\in X$ and $f\colon X\to Y$.
 \end{essthm}
 
 \begin{essproof}[2]{(i)}{convergence-nets:thm:nets}
-Let $A$ be a subset of a topological space $X$ and $x\in X$; the claim is
-that $x\in\cl A$ if and only if some net in $A$ converges to $x$.
-If $x\in\cl A$, every $N$ in the family $\nbhd(x)$ of neighbourhoods of
-$x$ meets $A$; choosing $x_N\in N\cap A$
-gives a net indexed by $\nbhd(x)$ (reverse inclusion) that converges to
-$x$. Conversely, if $x_\alpha\to x$ with $x_\alpha\in A$, every
-neighbourhood of $x$ contains some $x_\alpha$, so it meets $A$.
+Let $A$ be a subset of a topological space $X$ and $x\in X$; the claim is that
+$x\in\cl A$ if and only if some net in $A$ converges to $x$. If $x\in\cl A$,
+every $N$ in the family $\nbhd(x)$ of neighbourhoods of $x$ meets $A$;
+choosing $x_N\in N\cap A$ gives a net indexed by $\nbhd(x)$ (reverse
+inclusion) that converges to $x$. Conversely, if $x_\alpha\to x$ with
+$x_\alpha\in A$, every neighbourhood of $x$ contains some $x_\alpha$, so it
+meets $A$.
 \end{essproof}
 
 \begin{essdef}[2]{Subnet, cluster point}{convergence-nets:def:subnet}
-A subnet of a net $(x_\alpha)_{\alpha\in D}$ in a topological space $X$ is
-a net $(x_{h(\beta)})_{\beta\in
-E}$ with $E$ directed and $h\colon E\to D$ cofinal: for every $\alpha_0\in
-D$ there is $\beta_0\in E$ with $h(\beta)\ge\alpha_0$ for all
-$\beta\ge\beta_0$. A point $x\in X$
-is a cluster point of the net if for every neighbourhood $N$ of $x$ and
-every
-$\alpha_0$ some $\alpha\ge\alpha_0$ has $x_\alpha\in N$ (frequently in $N$).
-$x$ is a cluster point if and only if some subnet converges to $x$
+A subnet of a net $(x_\alpha)_{\alpha\in D}$ in a topological space $X$ is a
+net $(x_{h(\beta)})_{\beta\in E}$ with $E$ directed and $h\colon E\to D$
+cofinal: for every $\alpha_0\in D$ there is $\beta_0\in E$ with
+$h(\beta)\ge\alpha_0$ for all $\beta\ge\beta_0$. A point $x\in X$ is a cluster
+point of the net if for every neighbourhood $N$ of $x$ and every $\alpha_0$
+some $\alpha\ge\alpha_0$ has $x_\alpha\in N$ (frequently in $N$). $x$ is a
+cluster point if and only if some subnet converges to $x$
 (\bk{convergence-nets:thm:cluster}).
 \end{essdef}
 
 \begin{essdef}[1]{Filter, ultrafilter}{convergence-nets:def:filter}
-A filter on a set $X$ is a non-empty family of subsets of $X$, not
-containing
-$\varnothing$, stable under finite intersections and supersets; when $X$
-is a topological space, it
-converges to $x\in X$ if it contains the family $\nbhd(x)$ of
-neighbourhoods of $x$. An ultrafilter is a maximal
-filter; equivalently, for every $A\subset X$ it contains $A$ or
-$X\setminus A$
-(\bk{convergence-nets:lem:ultrafilter}). Nets and filters describe the
-same convergence: a net converges to $x$ if and only if its tail filter
-(the sets containing a tail $\{x_\alpha:\alpha\ge\alpha_0\}$) does
+A filter on a set $X$ is a non-empty family of subsets of $X$, not containing
+$\varnothing$, stable under finite intersections and supersets; when $X$ is a
+topological space, it converges to $x\in X$ if it contains the family
+$\nbhd(x)$ of neighbourhoods of $x$. An ultrafilter is a maximal filter;
+equivalently, for every $A\subset X$ it contains $A$ or $X\setminus A$
+(\bk{convergence-nets:lem:ultrafilter}). Nets and filters describe the same
+convergence: a net converges to $x$ if and only if its tail filter (the sets
+containing a tail $\{x_\alpha:\alpha\ge\alpha_0\}$) does
 (\bk{convergence-nets:prop:nets-filters}).
 \end{essdef}
 
 \begin{essmethod}[3]{use sequences or nets}
 \begin{steps}
-  \item If the topological space is first countable (in particular
-        metric), use
-        sequences for closures, closed sets and continuity.
+  \item If the topological space is first countable (in particular metric),
+        use sequences for closures, closed sets and continuity.
   \item Otherwise replace sequences by nets, with the neighbourhood system
         $\nbhd(x)$ as index set when a net must be built.
   \item To show sequences are not enough, find a point in the closure of a
@@ -138,17 +124,16 @@ same convergence: a net converges to $x$ if and only if its tail filter
 
 \begin{esspitfall}
 \begin{tight}
-  \item Limits in a topological space need not be unique without the
-        Hausdorff property: in an
-        indiscrete space every sequence converges to every point.
+  \item Limits in a topological space need not be unique without the Hausdorff
+        property: in an indiscrete space every sequence converges to every
+        point.
   \item For a map between topological spaces, preserving convergent
         sequences does not imply continuity outside
         first countable spaces (\bk{convergence-nets:ex:fail}).
   \item Subnets are not subsequences: the index set can be larger than $\N$
         and the map $h$ of indices need not be injective. In every compact
-        topological space every net has
-        a convergent subnet, while some compact spaces have sequences with
-        no convergent subsequence.
+        topological space every net has a convergent subnet, while some
+        compact spaces have sequences with no convergent subsequence.
 \end{tight}
 \end{esspitfall}
 
@@ -157,11 +142,9 @@ same convergence: a net converges to $x$ if and only if its tail filter
   \item \exr{convergence-nets:exr:sequential}: in the cocountable
         topology on $\R$, the closure of $(0,1)$ is larger than the set of
         limits of sequences in $(0,1)$ (\stars{2}).
-  \item \exr{convergence-nets:exr:unconditional}: for $a_i\ge0$, $i\in I$,
-        the net of
-        finite partial sums converges if and only if its supremum is
-        finite; for a real sequence, if and only if
-        $\sum\abs{a_n}<\infty$.
+  \item \exr{convergence-nets:exr:unconditional}: for $a_i\ge0$, $i\in I$, the
+        net of finite partial sums converges if and only if its supremum is
+        finite; for a real sequence, if and only if $\sum\abs{a_n}<\infty$.
   \item \exr{convergence-nets:exr:subnet}: a subnet of a sequence that is
         not a subsequence.
   \item \exr{convergence-nets:exr:pointwise}: in the space of functions

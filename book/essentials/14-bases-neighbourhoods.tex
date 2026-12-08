@@ -6,22 +6,19 @@ properties measure the size of a space; in metric spaces second
 countability, separability and the Lindelöf property coincide, and the
 Sorgenfrey line shows they differ in general.}
 
-Throughout, $(X,\topo)$ is a topological space.
-
 \esssection{Bases and subbases}
 
 \begin{essdef}[3]{Base}{bases-neighbourhoods:def:base}
-Let $(X,\topo)$ be a topological space.
-A base of $\topo$ is a family $\mathcal B\subset\topo$ such that every open
-set is a union of members of $\mathcal B$.
+Let $(X,\topo)$ be a topological space. A base of $\topo$ is a family
+$\mathcal B\subset\topo$ such that every open set is a union of members of
+$\mathcal B$.
 \end{essdef}
 
 \begin{essthm}[3]{When a family is a base}{bases-neighbourhoods:thm:base}
-Let $\mathcal B$ be a family of subsets of a set $X$ that covers $X$ (B1)
-and such that whenever $x\in B_1\cap B_2$ with $B_1,B_2\in\mathcal B$,
-some $B_3\in\mathcal B$ has $x\in B_3\subset B_1\cap B_2$ (B2). Then the
-unions of members of $\mathcal B$ form a topology on $X$ with base
-$\mathcal B$.
+Let $\mathcal B$ be a family of subsets of a set $X$ that covers $X$ (B1) and
+such that whenever $x\in B_1\cap B_2$ with $B_1,B_2\in\mathcal B$, some
+$B_3\in\mathcal B$ has $x\in B_3\subset B_1\cap B_2$ (B2). Then the unions of
+members of $\mathcal B$ form a topology on $X$ with base $\mathcal B$.
 Conversely, every base of a topology satisfies (B1) and (B2).
 \end{essthm}
 
@@ -34,62 +31,58 @@ Conversely, every base of a topology satisfies (B1) and (B2).
   \item In a discrete space, the one-point sets form a base, and every base
         contains them.
   \item The intervals $[a,b)$ form a base of a topology on $\R$, the
-        Sorgenfrey topology; on a totally ordered set with at least two points,
-        open intervals and
-        open rays form a base of the order topology.
+        Sorgenfrey topology; on a totally ordered set with at least two
+        points, open intervals and open rays form a base of the order
+        topology.
 \end{tight}
 \end{essex}
 
 \begin{essthm}[2]{Comparing topologies through bases}{bases-neighbourhoods:prop:compare}
 If $\mathcal B$, $\mathcal B'$ are bases of topologies $\topo$, $\topo'$ on
-the same set $X$, then
-$\topo\subset\topo'$ if and only if for every $B\in\mathcal B$ and $x\in B$
-some $B'\in\mathcal B'$ has $x\in B'\subset B$.
+the same set $X$, then $\topo\subset\topo'$ if and only if for every
+$B\in\mathcal B$ and $x\in B$ some $B'\in\mathcal B'$ has $x\in B'\subset B$.
 \end{essthm}
 
 \begin{essdef}[2]{Subbase}{bases-neighbourhoods:def:subbase}
-Let $(X,\topo)$ be a topological space.
-A family $\mathcal S$ of open sets is a subbase of $\topo$ if the finite
-intersections of its members (with $X$ as the empty intersection) form a
-base of $\topo$. For any family $\mathcal S$ of subsets of a set $X$, these
-finite intersections are a base of the coarsest topology on $X$ containing
-$\mathcal S$
-(\bk{bases-neighbourhoods:prop:subbase}). Example: the open half-planes are
-a subbase of the topology of $\R^2$
+Let $(X,\topo)$ be a topological space. A family $\mathcal S$ of open sets is
+a subbase of $\topo$ if the finite intersections of its members (with $X$ as
+the empty intersection) form a base of $\topo$. For any family $\mathcal S$ of
+subsets of a set $X$, these finite intersections are a base of the coarsest
+topology on $X$ containing $\mathcal S$
+(\bk{bases-neighbourhoods:prop:subbase}). Example: the open half-planes are a
+subbase of the topology of $\R^2$
 (\exr{bases-neighbourhoods:exr:half-planes}).
 \end{essdef}
 
 \esssection{Neighbourhoods}
 
 \begin{essdef}[2]{Neighbourhood base}{bases-neighbourhoods:def:nbhd-base}
-Let $x$ be a point of a topological space $X$; a neighbourhood of $x$ is a
-set containing an open set that contains $x$.
-A family $\mathcal B_x$ of neighbourhoods of $x$ is a neighbourhood base at
-$x$ if every neighbourhood of $x$ contains a member of $\mathcal B_x$. In a
-metric space, the balls $\ball x{\frac1n}$, or $\cball x{\frac1n}$, form one.
+Let $x$ be a point of a topological space $X$; a neighbourhood of $x$ is a set
+containing an open set that contains $x$. A family $\mathcal B_x$ of
+neighbourhoods of $x$ is a neighbourhood base at $x$ if every neighbourhood of
+$x$ contains a member of $\mathcal B_x$. In a metric space, the balls $\ball
+x{\frac1n}$, or $\cball x{\frac1n}$, form one.
 \end{essdef}
 
 \begin{essthm}[1]{Topologies from neighbourhoods}{bases-neighbourhoods:thm:nbhd}
-In a topological space $X$, let $\nbhd(x)$ be the family of all
-neighbourhoods of $x\in X$.
-The neighbourhood systems $\nbhd(x)$ satisfy: (N1) each $N\in\nbhd(x)$
-contains $x$, and $X\in\nbhd(x)$; (N2) supersets of neighbourhoods are
-neighbourhoods; (N3) $\nbhd(x)$ is stable under finite intersections; (N4)
-each $N\in\nbhd(x)$ contains some $M\in\nbhd(x)$ with $N\in\nbhd(y)$ for all
-$y\in M$. Conversely, families $\nbhd(x)$, one for each $x$ in a set $X$,
-satisfying (N1)--(N4) are the neighbourhood
-systems of exactly one topology on $X$.
+In a topological space $X$, let $\nbhd(x)$ be the family of all neighbourhoods
+of $x\in X$. The neighbourhood systems $\nbhd(x)$ satisfy: (N1) each
+$N\in\nbhd(x)$ contains $x$, and $X\in\nbhd(x)$; (N2) supersets of
+neighbourhoods are neighbourhoods; (N3) $\nbhd(x)$ is stable under finite
+intersections; (N4) each $N\in\nbhd(x)$ contains some $M\in\nbhd(x)$ with
+$N\in\nbhd(y)$ for all $y\in M$. Conversely, families $\nbhd(x)$, one for each
+$x$ in a set $X$, satisfying (N1)--(N4) are the neighbourhood systems of
+exactly one topology on $X$.
 \end{essthm}
 
 \esssection{Countability}
 
 \begin{essdef}[3]{Countability properties}{bases-neighbourhoods:def:countability}
-A topological space
-$X$ is first countable if every point has a countable neighbourhood base;
-second countable if it has a countable base; separable if it has a
-countable dense subset; Lindelöf if every open cover has a countable
-subcover. A second countable space is first countable, separable and
-Lindelöf (\bk{bases-neighbourhoods:prop:second}).
+A topological space $X$ is first countable if every point has a countable
+neighbourhood base; second countable if it has a countable base; separable if
+it has a countable dense subset; Lindelöf if every open cover has a countable
+subcover. A second countable space is first countable, separable and Lindelöf
+(\bk{bases-neighbourhoods:prop:second}).
 \end{essdef}
 
 \begin{essthm}[3]{Countability in metric spaces}{bases-neighbourhoods:thm:metric}
@@ -98,13 +91,10 @@ countable, separable and Lindelöf are equivalent.
 \end{essthm}
 
 \begin{essproof}[2]{Separable $\Rightarrow$ second countable}{bases-neighbourhoods:thm:metric}
-Let $(X,d)$ be a metric space.
-If $D\subset X$ is countable and dense, the balls $\ball q{\frac1n}$,
-$q\in D$,
-$n\in\N$, form a countable base: for $U$ open and $x\in\ball xr\subset U$,
-choose
-$\frac1n<\frac r2$ and $q\in D$ with $d(x,q)<\frac1n$; then $x\in\ball
-q{\frac1n}\subset\ball xr$.
+Let $(X,d)$ be a metric space. If $D\subset X$ is countable and dense, the
+balls $\ball q{\frac1n}$, $q\in D$, $n\in\N$, form a countable base: for $U$
+open and $x\in\ball xr\subset U$, choose $\frac1n<\frac r2$ and $q\in D$ with
+$d(x,q)<\frac1n$; then $x\in\ball q{\frac1n}\subset\ball xr$.
 \end{essproof}
 
 \begin{essex}[2]{Countability}{bases-neighbourhoods:ex:countability}
@@ -161,9 +151,9 @@ $\mathcal B$ is uncountable.
   \item \exr{bases-neighbourhoods:exr:disjoint}: in a separable
         topological space, families of pairwise disjoint non-empty open
         sets are countable (\stars{2}).
-  \item \exr{bases-neighbourhoods:exr:hereditary}: second countability of
-        a topological space
-        passes to subspaces, and so does separability in metric spaces.
+  \item \exr{bases-neighbourhoods:exr:hereditary}: second countability of a
+        topological space passes to subspaces, and so does separability in
+        metric spaces.
   \item \exr{bases-neighbourhoods:exr:equivalent}: squares and discs
         generate the same topology on $\R^2$.
 \end{tight}

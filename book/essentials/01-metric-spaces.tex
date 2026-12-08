@@ -19,9 +19,8 @@ axioms and $d(a,a)=0$ (\bk{metric-spaces:prop:nonneg}).
 \end{essdef}
 
 \begin{essthm}[3]{Consequences of the triangle inequality}
-  {metric-spaces:prop:triangle-consequences}
-Let $d$ be a metric on a set $X$. For all points $a,b,c,a',b'$ and
-$a_0,\dots,a_n$ ($n\ge1$) of $X$:
+  {metric-spaces:prop:triangle-consequences} Let $d$ be a metric on a set $X$.
+For all points $a,b,c,a',b'$ and $a_0,\dots,a_n$ ($n\ge1$) of $X$:
 \begin{tight}
   \item reverse triangle inequality: $\abs{d(a,c)-d(b,c)}\le d(a,b)$;
   \item quadrilateral inequality: $\abs{d(a,b)-d(a',b')}\le d(a,a')+
@@ -82,15 +81,13 @@ with these two properties comes from the norm $\norm v=d(v,0)$
 \end{essdef}
 
 \begin{essthm}[2]{Hölder and Minkowski}{metric-spaces:thm:minkowski}
-Let $\K$ be $\R$ or $\C$ and $x=(x_1,\dots,x_n)\in\K^n$. For
-$p\in[1,\infty)$, $\norm x_p=(\sum_i\abs{x_i}^p)^{1/p}$, and
-$\norm x_\infty=\max_i\abs{x_i}$. Each $\norm\cdot_p$, $p\in[1,\infty]$,
-is a norm on $\K^n$; the triangle
+Let $\K$ be $\R$ or $\C$ and $x=(x_1,\dots,x_n)\in\K^n$. For $p\in[1,\infty)$,
+$\norm x_p=(\sum_i\abs{x_i}^p)^{1/p}$, and $\norm x_\infty=\max_i\abs{x_i}$.
+Each $\norm\cdot_p$, $p\in[1,\infty]$, is a norm on $\K^n$; the triangle
 inequality is Minkowski's inequality. It rests on Hölder's inequality
-$\sum_i\abs{x_iy_i}\le\norm x_p\norm y_q$ for $x,y\in\K^n$ and
-$1<p,q<\infty$ with $\frac1p+\frac1q=1$
-(\bk{metric-spaces:thm:holder}), itself from Young's inequality
-$ab\le\frac{a^p}p+\frac{b^q}q$ for $a,b\ge0$. The metric $d_2$ of
+$\sum_i\abs{x_iy_i}\le\norm x_p\norm y_q$ for $x,y\in\K^n$ and $1<p,q<\infty$
+with $\frac1p+\frac1q=1$ (\bk{metric-spaces:thm:holder}), itself from Young's
+inequality $ab\le\frac{a^p}p+\frac{b^q}q$ for $a,b\ge0$. The metric $d_2$ of
 $\norm\cdot_2$ is the Euclidean metric.
 \end{essthm}
 
@@ -103,42 +100,39 @@ other.}
 
 \begin{essdef}[3]{Inner product, Cauchy--Schwarz}{metric-spaces:def:inner}
 An inner product on a vector space $V$ over $\K$ ($\R$ or $\C$) is a map
-$\inner\cdot\cdot\colon V\times V\to\K$
-that is linear in the first variable, conjugate
-symmetric ($\inner vu=\overline{\inner uv}$), and has $\inner vv>0$ for
-$v\ne0$. It satisfies $\abs{\inner uv}\le\norm u\norm v$ with $\norm
-v=\sqrt{\inner vv}$ (\bk{metric-spaces:thm:cauchy-schwarz}), which is a
-norm (\bk{metric-spaces:cor:inner-norm}).
+$\inner\cdot\cdot\colon V\times V\to\K$ that is linear in the first variable,
+conjugate symmetric ($\inner vu=\overline{\inner uv}$), and has $\inner vv>0$
+for $v\ne0$. It satisfies $\abs{\inner uv}\le\norm u\norm v$ with $\norm
+v=\sqrt{\inner vv}$ (\bk{metric-spaces:thm:cauchy-schwarz}), which is a norm
+(\bk{metric-spaces:cor:inner-norm}).
 \end{essdef}
 
 \esssection{New spaces from old}
 
 \begin{essdef}[3]{Subspace, isometry}{metric-spaces:def:subspace}
-Let $(X,d)$ and $(Y,e)$ be metric spaces. For $A\subset X$, the
-restriction of $d$ to $A\times A$ is a metric on $A$, and
-$(A,d)$ is a subspace. A map $\varphi\colon X\to Y$ is an isometry if
-$e(\varphi(a),\varphi(b))=d(a,b)$ for all $a,b\in X$; it is then injective,
-and compositions of isometries, and the inverse of a bijective
-isometry, are isometries
+Let $(X,d)$ and $(Y,e)$ be metric spaces. For $A\subset X$, the restriction of
+$d$ to $A\times A$ is a metric on $A$, and $(A,d)$ is a subspace. A map
+$\varphi\colon X\to Y$ is an isometry if $e(\varphi(a),\varphi(b))=d(a,b)$ for
+all $a,b\in X$; it is then injective, and compositions of isometries, and the
+inverse of a bijective isometry, are isometries
 (\bk{metric-spaces:def:isometry}, \bk{metric-spaces:prop:isometries}).
 \end{essdef}
 
 \begin{essthm}[3]{Product metrics}{metric-spaces:thm:product}
-Let $(X_i,d_i)$, $i=1,\dots,n$, be metric spaces and $X=X_1\times\dots
-\times X_n$. For $p\in[1,\infty]$,
+Let $(X_i,d_i)$, $i=1,\dots,n$, be metric spaces and $X=X_1\times\dots \times
+X_n$. For $p\in[1,\infty]$,
 $\mu_p(a,b)=\norm{(d_1(a_1,b_1),\dots,d_n(a_n,b_n))}_p$ is a metric on $X$,
 and $\mu_\infty\le\mu_p\le\mu_1\le n\,\mu_\infty$. Every metric between
-$\mu_\infty$ and $\mu_1$ (conserving) makes each factor an isometric copy
-of a slice (\bk{metric-spaces:prop:conserving}).
+$\mu_\infty$ and $\mu_1$ (conserving) makes each factor an isometric copy of a
+slice (\bk{metric-spaces:prop:conserving}).
 \end{essthm}
 
 \begin{essdef}[1]{Pseudometric and metric quotient}{metric-spaces:def:pseudometric}
 A pseudometric on a set $X$ is a function $d\colon X\times X\to\R$ that
-satisfies symmetry, the triangle inequality and $d(a,a)=0$ for every
-$a\in X$, but may vanish at $a\ne b$. Then $d(a,b)=0$ is an equivalence
-relation on $X$, $d$ is constant on pairs of classes, and $d$ induces a
-metric on
-the set of classes (\bk{metric-spaces:lem:zero-classes},
+satisfies symmetry, the triangle inequality and $d(a,a)=0$ for every $a\in X$,
+but may vanish at $a\ne b$. Then $d(a,b)=0$ is an equivalence relation on $X$,
+$d$ is constant on pairs of classes, and $d$ induces a metric on the set of
+classes (\bk{metric-spaces:lem:zero-classes},
 \bk{metric-spaces:def:quotient}).
 \end{essdef}
 

@@ -4,36 +4,31 @@ set is an infimum; it is $1$-Lipschitz in the point, and being at distance
 zero from a set, or from the rest of it, defines adherent, isolated and
 accumulation points.}
 
-Throughout, $(X,d)$ is a metric space.
-
 \esssection{Infima, diameter, distance}
 
 \begin{essthm}[3]{Three properties of infima and suprema}{distance:lem:inf}
-For subsets $T\subset T'$ of $[-\infty,+\infty]$: $\inf T'\le\inf T$ and
-$\sup T\le\sup T'$ (monotonicity). If $\inf T=m$ is real, then for every
-$\eps>0$ some $t\in T$ has $t<m+\eps$ (approximation). If $c\le t$ for
-every $t\in T$, then $c\le\inf T$ (lower bounds).
-\inwords{every argument about distances to sets is one of these three.}
+For subsets $T\subset T'$ of $[-\infty,+\infty]$: $\inf T'\le\inf T$ and $\sup
+T\le\sup T'$ (monotonicity). If $\inf T=m$ is real, then for every $\eps>0$
+some $t\in T$ has $t<m+\eps$ (approximation). If $c\le t$ for every $t\in T$,
+then $c\le\inf T$ (lower bounds). \inwords{every argument about distances to
+sets is one of these three.}
 \end{essthm}
 
 \begin{essdef}[3]{Diameter, bounded set}{distance:def:diameter}
-Let $(X,d)$ be a metric space.
-For $A\subset X$, $\diam A=\sup\{d(a,b):a,b\in A\}$, and $A$ is bounded
-if $\diam A<\infty$. For a non-empty $S\subset\R$, $\diam S=\sup S-\inf S$
-(\bk{distance:prop:diam-real}).
+Let $(X,d)$ be a metric space. For $A\subset X$, $\diam A=\sup\{d(a,b):a,b\in
+A\}$, and $A$ is bounded if $\diam A<\infty$. For a non-empty $S\subset\R$,
+$\diam S=\sup S-\inf S$ (\bk{distance:prop:diam-real}).
 \end{essdef}
 
 \begin{essdef}[3]{Distance from a point to a set}{distance:def:dist}
-Let $(X,d)$ be a metric space.
-For $A\subset X$ and $x\in X$, $\dist(x,A)=\inf\{d(x,a):a\in A\}\in
-[0,\infty]$ (it is $+\infty$ for $A=\varnothing$). A point at distance $0$
-need not belong to $A$: in $\R$, $\dist(1,(1,2))=0$
-(\bk{distance:ex:dist-real}).
+Let $(X,d)$ be a metric space. For $A\subset X$ and $x\in X$,
+$\dist(x,A)=\inf\{d(x,a):a\in A\}\in [0,\infty]$ (it is $+\infty$ for
+$A=\varnothing$). A point at distance $0$ need not belong to $A$: in $\R$,
+$\dist(1,(1,2))=0$ (\bk{distance:ex:dist-real}).
 \end{essdef}
 
 \begin{essthm}[3]{The distance to a set is $1$-Lipschitz}{distance:thm:lipschitz}
-Let $(X,d)$ be a metric space and $S\subset X$ non-empty. For all
-$a,b\in X$,
+Let $(X,d)$ be a metric space and $S\subset X$ non-empty. For all $a,b\in X$,
 $\abs{\dist(a,S)-\dist(b,S)}\le d(a,b)$, and $d(a,b)\le\dist(a,S)+\diam S
 +\dist(b,S)$.
 \end{essthm}
@@ -47,18 +42,16 @@ infimum over $s$: $\dist(a,S)\le d(a,b)+\dist(b,S)$. Exchange $a$ and $b$.
 \begin{essthm}[2]{Monotonicity and unions}{distance:prop:dist-monotone}
 Let $(X,d)$ be a metric space, $x\in X$ and $A\subset B\subset X$. Then
 $\dist(x,B)\le\dist(x,A)$, and if $A\ne\varnothing$,
-$\dist(x,A)\le\dist(x,B)+\diam B$. For a collection $\mathcal C$ of
-subsets of $X$,
-$\dist(x,\bigcup\mathcal C)=\inf_{A\in\mathcal C}\dist(x,A)$
+$\dist(x,A)\le\dist(x,B)+\diam B$. For a collection $\mathcal C$ of subsets of
+$X$, $\dist(x,\bigcup\mathcal C)=\inf_{A\in\mathcal C}\dist(x,A)$
 (\bk{distance:prop:union}).
 \end{essthm}
 
 \begin{essthm}[3]{Distance to a set of real numbers}{distance:prop:dist-sup}
-In $\R$ with the usual metric,
-let $S\subset\R$ be non-empty and bounded above, with $M=\sup S$. For
-$z\in\R$, $\dist(z,S)\le\abs{z-M}$, with equality if $z\ge M$; in
-particular $\dist(M,S)=0$. The same holds for $\inf S$ when $S$ is bounded
-below.
+In $\R$ with the usual metric, let $S\subset\R$ be non-empty and bounded
+above, with $M=\sup S$. For $z\in\R$, $\dist(z,S)\le\abs{z-M}$, with equality
+if $z\ge M$; in particular $\dist(M,S)=0$. The same holds for $\inf S$ when
+$S$ is bounded below.
 \end{essthm}
 
 \begin{essthm}[2]{Distance to a hyperplane}{distance:thm:hyperplane}
@@ -69,31 +62,29 @@ nearest point $z-\frac{\inner wz-c}{\norm w^2}w$.
 \end{essthm}
 
 \begin{essdef}[2]{Nearest points}{distance:def:nearest}
-Let $(X,d)$ be a metric space,
-$S\subset X$ and $z\in X$. A point $s\in S$ is a nearest point of
-$S$ to $z$ if $d(z,s)=\dist(z,S)$. There
-may be none ($\dist(5,(7,8))=2$ is not reached), one, or several (both $1$
-and $3$ are nearest to $2$ in $[0,1]\cup[3,4]$)
-(\bk{distance:ex:nearest}).
+Let $(X,d)$ be a metric space, $S\subset X$ and $z\in X$. A point $s\in S$ is
+a nearest point of $S$ to $z$ if $d(z,s)=\dist(z,S)$. There may be none
+($\dist(5,(7,8))=2$ is not reached), one, or several (both $1$ and $3$ are
+nearest to $2$ in $[0,1]\cup[3,4]$) (\bk{distance:ex:nearest}).
 \end{essdef}
 
 \esssection{Isolated and accumulation points}
 
 \begin{essdef}[3]{Isolated point, accumulation point}{distance:def:isolated}
-Let $(X,d)$ be a metric space, $S\subset X$ and $z\in X$. The point
-$z$ is an isolated point of $S$ if $z\in S$
-and $\dist(z,S\setminus\{z\})>0$; it is an accumulation (limit) point of
-$S$, $z\in\operatorname{acc}(S)$, if $\dist(z,S\setminus\{z\})=0$. If
-$z\notin S$, this means $\dist(z,S)=0$ (\bk{distance:thm:iso-acc}).
+Let $(X,d)$ be a metric space, $S\subset X$ and $z\in X$. The point $z$ is an
+isolated point of $S$ if $z\in S$ and $\dist(z,S\setminus\{z\})>0$; it is an
+accumulation (limit) point of $S$, $z\in\operatorname{acc}(S)$, if
+$\dist(z,S\setminus\{z\})=0$. If $z\notin S$, this means $\dist(z,S)=0$
+(\bk{distance:thm:iso-acc}).
 \end{essdef}
 
 \begin{essthm}[2]{Infinitely many points nearby}{distance:prop:infinitely-many}
 Let $(X,d)$ be a metric space, $S\subset X$ and $z\in X$. Then $z$ is an
-accumulation point of $S$, $z\in\operatorname{acc}(S)$, if and only if,
-for every $r>0$, infinitely
-many points of $S$ lie at distance less than $r$ from $z$. Hence a finite
-set has no accumulation point, and changing finitely many points of $S$
-does not change $\operatorname{acc}(S)$ (\exr{distance:exr:finite-change}).
+accumulation point of $S$, $z\in\operatorname{acc}(S)$, if and only if, for
+every $r>0$, infinitely many points of $S$ lie at distance less than $r$ from
+$z$. Hence a finite set has no accumulation point, and changing finitely many
+points of $S$ does not change $\operatorname{acc}(S)$
+(\exr{distance:exr:finite-change}).
 \end{essthm}
 
 \begin{essdef}[1]{Distance between two sets}{distance:def:dist-sets}
@@ -123,8 +114,8 @@ Let $(X,d)$ be a metric space, $S\subset X$ non-empty and $z\in X$.
         subspace: in $X=(0,1)\cup[4,7)$, the supremum of $(0,1)$ in $X$ is
         $4$, at distance $3$ from $(0,1)$.
   \item $\dist(A,B)$ is not a metric on the subsets of a metric space:
-        disjoint sets can be at
-        distance $0$, and the triangle inequality fails
+        disjoint sets can be at distance $0$, and the triangle inequality
+        fails
         ($\dist(\{0\},\{2\})=2>\dist(\{0\},[0,2])+\dist([0,2],\{2\})=0$).
   \item A nearest point of a set to a point of a metric space need not
         exist, and need not be unique.
@@ -134,13 +125,12 @@ Let $(X,d)$ be a metric space, $S\subset X$ non-empty and $z\in X$.
 \begin{essexercises}
 \begin{tight}
   \item \exr{distance:exr:disc}: in $(\R^2,d_2)$,
-        $\dist(z,D)=\max\{\norm{z-c}_2-r,0\}$ for
-        the closed disc $D$ of centre $c$ and radius $r>0$ (\stars{2}).
-  \item \exr{distance:exr:urysohn}: for non-empty subsets $A$, $B$ of a
-        metric space $(X,d)$ with
-        $\dist(A,B)>0$, $f(x)=\frac{\dist(x,A)}{\dist(x,A)+\dist(x,B)}$ is
-        defined on $X$, has values in $[0,1]$, and is $0$ on $A$ and $1$ on
-        $B$ (\stars{3}).
+        $\dist(z,D)=\max\{\norm{z-c}_2-r,0\}$ for the closed disc $D$ of
+        centre $c$ and radius $r>0$ (\stars{2}).
+  \item \exr{distance:exr:urysohn}: for non-empty subsets $A$, $B$ of a metric
+        space $(X,d)$ with $\dist(A,B)>0$,
+        $f(x)=\frac{\dist(x,A)}{\dist(x,A)+\dist(x,B)}$ is defined on $X$, has
+        values in $[0,1]$, and is $0$ on $A$ and $1$ on $B$ (\stars{3}).
   \item \exr{distance:exr:sup}: for $S\subset\R$ non-empty and bounded
         above, $\sup S$ is in $S$ or is an accumulation
         point of $S$ (\stars{2}).

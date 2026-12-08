@@ -1,11 +1,8 @@
 % Essentials of Chapter 8: Uniform Continuity
-\esschapter{ch:uniform-continuity}{Uniform Continuity and Lipschitz Maps}{A map
-is uniformly
-continuous when one $\delta$ works at every point; such maps preserve
-Cauchy sequences and total boundedness. Lipschitz maps are the
+\esschapter{ch:uniform-continuity}{Uniform Continuity and Lipschitz Maps}{A
+map is uniformly continuous when one $\delta$ works at every point; such maps
+preserve Cauchy sequences and total boundedness. Lipschitz maps are the
 quantitative case, and contractions those with constant less than $1$.}
-
-Throughout, $(X,d)$, $(Y,e)$ are metric spaces and $f\colon X\to Y$.
 
 \esssection{Uniform continuity}
 
@@ -17,11 +14,10 @@ $\delta$ depends on $\eps$ only, not on the point.
 \end{essdef}
 
 \begin{essthm}[3]{A sequential test}{uniform-continuity:prop:sequential}
-Let $(X,d)$ and $(Y,e)$ be metric spaces. A map $f\colon X\to Y$
-is not uniformly continuous if and only if there are $\eps>0$ and
-sequences $(x_n)$, $(y_n)$ in $X$ with $d(x_n,y_n)\to0$ and
-$e(f(x_n),f(y_n))\ge
-\eps$ for all $n$.
+Let $(X,d)$ and $(Y,e)$ be metric spaces. A map $f\colon X\to Y$ is not
+uniformly continuous if and only if there are $\eps>0$ and sequences $(x_n)$,
+$(y_n)$ in $X$ with $d(x_n,y_n)\to0$ and $e(f(x_n),f(y_n))\ge \eps$ for all
+$n$.
 \end{essthm}
 
 \begin{essex}[3]{Uniform or not}{uniform-continuity:ex:uniform}
@@ -40,10 +36,9 @@ Subsets of $\R$ carry the usual metric.
 \end{essex}
 
 \begin{essthm}[3]{Continuity on closed bounded subsets of $\R^n$}{uniform-continuity:thm:heine-cantor}
-Let $(X,d)$ and $(Y,e)$ be metric spaces and
-let $S\subset X$ be a set in which every sequence has a subsequence
-converging to a point of $S$. Every continuous $f\colon S\to Y$ is
-uniformly continuous and has a bounded image
+Let $(X,d)$ and $(Y,e)$ be metric spaces and let $S\subset X$ be a set in
+which every sequence has a subsequence converging to a point of $S$. Every
+continuous $f\colon S\to Y$ is uniformly continuous and has a bounded image
 (\bk{uniform-continuity:prop:bounded}). In particular, continuous maps on
 closed bounded subsets of $\R^n$ are uniformly continuous and bounded:
 $\Cont[a,b]=\Cont_b([a,b])$.
@@ -61,12 +56,11 @@ tend to $f(z)$, so $e(f(x_{n_k}),f(y_{n_k}))\to0$: a contradiction.
 
 \begin{essthm}[2]{What uniform continuity preserves}{uniform-continuity:thm:preserve}
 A uniformly continuous map between metric spaces sends Cauchy sequences to
-Cauchy sequences and
-totally bounded sets to totally bounded sets. Continuous maps do neither:
-$\frac1x$ on $(0,1]$ sends $(\frac1n)$ to $(n)$ and $(0,1]$ to
-$[1,\infty)$.
-Uniformly continuous maps need not preserve boundedness: the identity from
-discrete $\N$ to Euclidean $\N$ (\bk{uniform-continuity:ex:fails}).
+Cauchy sequences and totally bounded sets to totally bounded sets. Continuous
+maps do neither: $\frac1x$ on $(0,1]$ sends $(\frac1n)$ to $(n)$ and $(0,1]$
+to $[1,\infty)$. Uniformly continuous maps need not preserve boundedness: the
+identity from discrete $\N$ to Euclidean $\N$
+(\bk{uniform-continuity:ex:fails}).
 \end{essthm}
 
 \esssection{Lipschitz maps and contractions}
@@ -80,56 +74,49 @@ $\delta=\frac\eps L$.
 \end{essdef}
 
 \begin{essex}[3]{Lipschitz maps}{uniform-continuity:ex:lipschitz}
-Isometries between metric spaces, $x\mapsto d(x,a)$ and
-$x\mapsto\dist(x,A)$ on a metric space $(X,d)$ ($a\in X$, $A\subset X$
-non-empty), norms, projections of
-a finite product of metric spaces with a product metric $\mu_p$ and
-evaluations $f\mapsto f(x)$ on the space $\Bnd(S,Y)$ of bounded maps from
-a set $S$ to a metric space $Y$ with $d_\infty$ are
-$1$-Lipschitz. A bounded linear map $T\colon V\to W$ between normed spaces
-is Lipschitz
-with $\operatorname{Lip}(T)=\norm T=\sup_{x\ne0}\frac{\norm{Tx}}{\norm x}=
+Isometries between metric spaces, $x\mapsto d(x,a)$ and $x\mapsto\dist(x,A)$
+on a metric space $(X,d)$ ($a\in X$, $A\subset X$ non-empty), norms,
+projections of a finite product of metric spaces with a product metric $\mu_p$
+and evaluations $f\mapsto f(x)$ on the space $\Bnd(S,Y)$ of bounded maps from
+a set $S$ to a metric space $Y$ with $d_\infty$ are $1$-Lipschitz. A bounded
+linear map $T\colon V\to W$ between normed spaces is Lipschitz with
+$\operatorname{Lip}(T)=\norm T=\sup_{x\ne0}\frac{\norm{Tx}}{\norm x}=
 \sup_{\norm x\le1}\norm{Tx}$, the operator norm (if $V\ne\{0\}$).
 \end{essex}
 
 \begin{essthm}[2]{Mean value inequality}{uniform-continuity:thm:mvt}
 A differentiable function $f\colon I\to\R$ on an interval $I\subset\R$ is
-Lipschitz if and
-only if $f'$ is bounded, and then $\operatorname{Lip}(f)=\sup_I\abs{f'}$.
-If $U\subset\R^n$ is open and convex and $f\colon U\to\R^m$ is
-differentiable with $\norm{Df(x)}\le L$ (operator norm for the Euclidean
-norms) on $U$, then $\norm{f(b)-f(a)}_2\le L\norm{b-a}_2$ for all
-$a,b\in U$. Examples:
-$\sin$, $\cos$ are $1$-Lipschitz; $\exp$ is Lipschitz on $(-\infty,a]$, not
-on $\R$; $\sqrt{1-x^2}$ is uniformly continuous on $[0,1]$ but not
-Lipschitz (\bk{uniform-continuity:ex:mvt}).
+Lipschitz if and only if $f'$ is bounded, and then
+$\operatorname{Lip}(f)=\sup_I\abs{f'}$. If $U\subset\R^n$ is open and convex
+and $f\colon U\to\R^m$ is differentiable with $\norm{Df(x)}\le L$ (operator
+norm for the Euclidean norms) on $U$, then $\norm{f(b)-f(a)}_2\le
+L\norm{b-a}_2$ for all $a,b\in U$. Examples: $\sin$, $\cos$ are $1$-Lipschitz;
+$\exp$ is Lipschitz on $(-\infty,a]$, not on $\R$; $\sqrt{1-x^2}$ is uniformly
+continuous on $[0,1]$ but not Lipschitz (\bk{uniform-continuity:ex:mvt}).
 \end{essthm}
 
 \begin{essthm}[2]{Compositions, products, unions}{uniform-continuity:prop:operations}
-All spaces are metric spaces.
-Compositions of uniformly continuous (Lipschitz) maps are uniformly
-continuous (Lipschitz, with $\operatorname{Lip}(g\circ f)\le
-\operatorname{Lip}(g)\operatorname{Lip}(f)$). A map $f=(f_1,\dots,f_k)$
-into a product $Y_1\times\dots\times Y_k$ with a product metric
-$\mu_p$ is uniformly continuous (Lipschitz) if and only if each component
-is, with $\max_i\operatorname{Lip}(f_i)\le\operatorname{Lip}(f)\le\sum_i
+All spaces are metric spaces. Compositions of uniformly continuous (Lipschitz)
+maps are uniformly continuous (Lipschitz, with $\operatorname{Lip}(g\circ
+f)\le \operatorname{Lip}(g)\operatorname{Lip}(f)$). A map $f=(f_1,\dots,f_k)$
+into a product $Y_1\times\dots\times Y_k$ with a product metric $\mu_p$ is
+uniformly continuous (Lipschitz) if and only if each component is, with
+$\max_i\operatorname{Lip}(f_i)\le\operatorname{Lip}(f)\le\sum_i
 \operatorname{Lip}(f_i)$. If $X=A_1\cup\dots\cup A_k$ with $\dist(A_i,A_j)>0$
-for $i\ne j$, a map $X\to Y$ uniformly continuous on each $A_i$ is
-uniformly continuous on $X$
-(\bk{uniform-continuity:prop:unions}).
+for $i\ne j$, a map $X\to Y$ uniformly continuous on each $A_i$ is uniformly
+continuous on $X$ (\bk{uniform-continuity:prop:unions}).
 \end{essthm}
 
 \begin{essdef}[3]{Contraction, fixed point}{uniform-continuity:def:contraction}
-Let $(X,d)$ be a metric space. A map
-$f\colon X\to X$ is a contraction if it is $k$-Lipschitz for some $k<1$. A
-fixed point of $f$ is a point $x^*$ with $f(x^*)=x^*$.
+Let $(X,d)$ be a metric space. A map $f\colon X\to X$ is a contraction if it
+is $k$-Lipschitz for some $k<1$. A fixed point of $f$ is a point $x^*$ with
+$f(x^*)=x^*$.
 \end{essdef}
 
 \begin{essthm}[3]{Iterating a contraction}{uniform-continuity:thm:iterates}
-Let $(X,d)$ be a metric space,
-$f\colon X\to X$ a contraction with constant $k<1$ and $f^n$ its $n$-th
-iterate. Then $d(f^n(x),f^n(y))\le
-k^nd(x,y)$ for all $x,y\in X$; for every $x$, $x_n=f^n(x)$ is Cauchy, with
+Let $(X,d)$ be a metric space, $f\colon X\to X$ a contraction with constant
+$k<1$ and $f^n$ its $n$-th iterate. Then $d(f^n(x),f^n(y))\le k^nd(x,y)$ for
+all $x,y\in X$; for every $x$, $x_n=f^n(x)$ is Cauchy, with
 $d(x_n,x_{n+p})\le\frac{k^n}{1-k}d(x,f(x))$; and $f$ has at most one fixed
 point. (Existence needs completeness: Chapter~\bk{ch:fixed-points-baire}.)
 \end{essthm}
@@ -152,11 +139,10 @@ Let $f\colon X\to Y$ be a map between metric spaces $(X,d)$ and $(Y,e)$.
   \item Uniform continuity depends on the metrics, not only on the
         topologies: $\frac1n\mapsto n$ on $\{\frac1n:n\in\N\}\subset\R$.
   \item Gluing fails with pieces at distance $0$: in $\R^2$, the function
-        equal to
-        $1$ on the hyperbola $xy=1$ and $0$ on the axis $y=0$ is uniformly
-        continuous on each, not on the union ($(n,\frac1n)$ and $(n,0)$
-        are $\frac1n$ apart); or with infinitely many pieces ($x^2$ on the
-        intervals $[2n,2n+1]$) (\bk{uniform-continuity:ex:unions}).
+        equal to $1$ on the hyperbola $xy=1$ and $0$ on the axis $y=0$ is
+        uniformly continuous on each, not on the union ($(n,\frac1n)$ and
+        $(n,0)$ are $\frac1n$ apart); or with infinitely many pieces ($x^2$ on
+        the intervals $[2n,2n+1]$) (\bk{uniform-continuity:ex:unions}).
   \item Shrinking distances is not enough: for a map $f$ of a metric space
         $(X,d)$ into itself, $d(f(x),f(y))<d(x,y)$ for $x\ne
         y$ does not make $f$ a contraction; $\frac{x^2}2$ on $(0,1)$ has

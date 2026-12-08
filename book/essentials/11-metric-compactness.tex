@@ -1,30 +1,25 @@
 % Essentials of Chapter 11: Compact Metric Spaces
 \esschapter{ch:metric-compactness}{Compactness in Metric Spaces}{In a metric
-space,
-compactness by open covers, sequential compactness, and ``complete and
-totally bounded'' are the same property. Continuous images of compact sets
-are compact, so continuous real functions on them attain their bounds; and
-a normed space has a compact unit ball exactly when it is
-finite-dimensional.}
-
-Throughout, $X$ and $Y$ are metric spaces.
+space, compactness by open covers, sequential compactness, and ``complete and
+totally bounded'' are the same property. Continuous images of compact sets are
+compact, so continuous real functions on them attain their bounds; and a
+normed space has a compact unit ball exactly when it is finite-dimensional.}
 
 \esssection{Characterizations}
 
 \begin{essdef}[3]{Compact, sequentially compact}{metric-compactness:def:compact}
-Let $X$ be a metric space.
-An open cover of $X$ is a family of open sets whose union is $X$; a
-subcover is a subfamily that still covers $X$. $X$ is compact if every open
-cover has a finite subcover, and sequentially compact if every sequence in
-$X$ has a subsequence converging in $X$. A subset $K\subset X$ is compact
-if and only if every family of open sets of $X$ covering $K$ has a finite
-subfamily covering $K$ (\bk{metric-compactness:lem:ambient}).
+Let $X$ be a metric space. An open cover of $X$ is a family of open sets whose
+union is $X$; a subcover is a subfamily that still covers $X$. $X$ is compact
+if every open cover has a finite subcover, and sequentially compact if every
+sequence in $X$ has a subsequence converging in $X$. A subset $K\subset X$ is
+compact if and only if every family of open sets of $X$ covering $K$ has a
+finite subfamily covering $K$ (\bk{metric-compactness:lem:ambient}).
 \end{essdef}
 
 \begin{essthm}[2]{Lebesgue number}{metric-compactness:lem:lebesgue}
 If a metric space $X$ is sequentially compact and $\mathcal U$ is an open
-cover of $X$, there is
-$r>0$ such that every ball $\ball xr$ lies in some member of $\mathcal U$.
+cover of $X$, there is $r>0$ such that every ball $\ball xr$ lies in some
+member of $\mathcal U$.
 \end{essthm}
 
 \begin{essthm}[3]{Characterizations of compactness}{metric-compactness:thm:equivalent}
@@ -46,25 +41,21 @@ By (i), compactness is a topological property.}
 Let $X$ be a metric space; (i) compact, (ii) finite intersection property,
 (iii) sequentially compact, (iv) complete and totally bounded.
 \emph{(i)$\Rightarrow$(ii).} Complements of closed sets with empty
-intersection form an open cover.
-\emph{(ii)$\Rightarrow$(iii).} The closures $\cl{T_m}$ of the tails
-$T_m=\{x_n:n\ge m\}$ of a sequence are
-decreasing and non-empty; a point of $\bigcap_m\cl{T_m}$ is a cluster
-point.
-\emph{(iii)$\Rightarrow$(iv).} Every sequence has a Cauchy subsequence, so
-$X$ is totally bounded; a Cauchy sequence with a convergent subsequence
-converges.
+intersection form an open cover. \emph{(ii)$\Rightarrow$(iii).} The closures
+$\cl{T_m}$ of the tails $T_m=\{x_n:n\ge m\}$ of a sequence are decreasing and
+non-empty; a point of $\bigcap_m\cl{T_m}$ is a cluster point.
+\emph{(iii)$\Rightarrow$(iv).} Every sequence has a Cauchy subsequence, so $X$
+is totally bounded; a Cauchy sequence with a convergent subsequence converges.
 \emph{(iv)$\Rightarrow$(iii).} A Cauchy subsequence converges.
 \emph{(iii)$\Rightarrow$(i).} With a Lebesgue number $r$, cover $X$ by
 finitely many balls $\ball{y_j}r$, each inside a member of the cover.
 \end{essproof}
 
 \begin{essex}[3]{Compact and not compact}{metric-compactness:ex:compact}
-Finite metric spaces, a convergent sequence with its limit in a metric
-space, and $[a,b]\subset\R$ are
-compact. $\R$ (not totally bounded), $(0,1]$ (not complete; the cover by
-$(\frac1n,1]$ has no finite subcover) and an infinite discrete space
-(bounded, not totally bounded) are not.
+Finite metric spaces, a convergent sequence with its limit in a metric space,
+and $[a,b]\subset\R$ are compact. $\R$ (not totally bounded), $(0,1]$ (not
+complete; the cover by $(\frac1n,1]$ has no finite subcover) and an infinite
+discrete space (bounded, not totally bounded) are not.
 \end{essex}
 
 \begin{essthm}[3]{Compact subsets}{metric-compactness:prop:subsets}
@@ -83,31 +74,27 @@ and bounded.
 \esssection{Continuous maps on compact spaces}
 
 \begin{essthm}[3]{Continuous images}{metric-compactness:thm:image}
-Let $X$ and $Y$ be metric spaces.
-If $X$ is compact and $f\colon X\to Y$ is continuous, then $f(X)$ is
-compact.
+Let $X$ and $Y$ be metric spaces. If $X$ is compact and $f\colon X\to Y$ is
+continuous, then $f(X)$ is compact.
 \end{essthm}
 
 \begin{essproof}[3]{By open covers}{metric-compactness:thm:image}
 Let $f\colon X\to Y$ be a continuous map between metric spaces, with $X$
-compact.
-If open sets $V$ of $Y$ cover $f(X)$, the sets $f^{-1}(V)$ form an open
-cover of $X$; a finite subcover $f^{-1}(V_1),\dots,f^{-1}(V_k)$ gives
+compact. If open sets $V$ of $Y$ cover $f(X)$, the sets $f^{-1}(V)$ form an
+open cover of $X$; a finite subcover $f^{-1}(V_1),\dots,f^{-1}(V_k)$ gives
 $f(X)\subset V_1\cup\dots\cup V_k$, so $f(X)$ is compact.
 \end{essproof}
 
 \begin{essthm}[3]{Extreme values}{metric-compactness:cor:extreme}
 A continuous $f\colon X\to\R$ on a non-empty compact metric space $X$ is
-bounded and
-attains its maximum and minimum.
+bounded and attains its maximum and minimum.
 \end{essthm}
 
 \begin{essthm}[3]{More consequences}{metric-compactness:cor:consequences}
 Let $X$ be a compact metric space and $Y$ a metric space.
 \begin{tight}
   \item Every continuous map from $X$ to a metric space is uniformly
-        continuous
-        (\bk{uniform-continuity:thm:heine-cantor}).
+        continuous (\bk{uniform-continuity:thm:heine-cantor}).
   \item A continuous bijection $f\colon X\to Y$ is a homeomorphism.
   \item In a metric space $Y$, a compact $K$ and a closed $F$ disjoint from
         it have $\dist(K,F)>0$; if $K\ne\varnothing$, $\dist(y,K)$ is
@@ -118,28 +105,25 @@ Let $X$ be a compact metric space and $Y$ a metric space.
 \end{essthm}
 
 \begin{essdef}[2]{Proper and locally compact spaces}{metric-compactness:def:proper}
-A metric space
-$X$ is proper if its closed balls are compact; equivalently, closed bounded
-subsets are compact, or bounded sequences have convergent subsequences, or
-$X$ is complete and its bounded subsets are totally bounded
+A metric space $X$ is proper if its closed balls are compact; equivalently,
+closed bounded subsets are compact, or bounded sequences have convergent
+subsequences, or $X$ is complete and its bounded subsets are totally bounded
 (\bk{metric-compactness:prop:proper}). $\R^n$ and its closed subsets are
 proper. $X$ is locally compact if every point has a compact closed ball
 $\cball xr$, $r>0$ (\bk{metric-compactness:def:local}).
 \end{essdef}
 
 \begin{essthm}[2]{Nearest points}{metric-compactness:thm:nearest}
-In a proper metric space $(X,d)$ (closed balls are compact), every point
-$x$ has a nearest point in each non-empty closed
-set $A$: some $a\in A$ has $d(x,a)=\dist(x,A)$. In particular in closed
-subsets of $\R^n$.
+In a proper metric space $(X,d)$ (closed balls are compact), every point $x$
+has a nearest point in each non-empty closed set $A$: some $a\in A$ has
+$d(x,a)=\dist(x,A)$. In particular in closed subsets of $\R^n$.
 \end{essthm}
 
 \esssection{Finite-dimensional normed spaces}
 
 \begin{essdef}[3]{Equivalent norms}{metric-compactness:def:equivalent-norms}
-Two norms $\norm\cdot$ and $\norm\cdot'$ on a vector space $V$ are
-equivalent if there are $c,C>0$ with
-$c\norm x\le\norm x'\le C\norm x$ for all $x\in V$.
+Two norms $\norm\cdot$ and $\norm\cdot'$ on a vector space $V$ are equivalent
+if there are $c,C>0$ with $c\norm x\le\norm x'\le C\norm x$ for all $x\in V$.
 \end{essdef}
 
 \begin{essthm}[3]{All norms on a finite-dimensional space are equivalent}{metric-compactness:thm:norms}
@@ -182,17 +166,15 @@ The set is a subset of a metric space.
 
 \begin{esspitfall}
 \begin{tight}
-  \item In a metric space, closed and bounded is not compact in general:
-        the closed unit ball
-        of $\ell^\infty$ contains the unit vectors $(e^{(m)})$, with no
-        convergent
-        subsequence; an infinite discrete space is closed and bounded.
+  \item In a metric space, closed and bounded is not compact in general: the
+        closed unit ball of $\ell^\infty$ contains the unit vectors
+        $(e^{(m)})$, with no convergent subsequence; an infinite discrete
+        space is closed and bounded.
   \item In infinite-dimensional function spaces bounded sets are never
         automatically compact; compactness of sets of functions needs
         uniform control of oscillations (Arzelà--Ascoli,
         Chapter~\bk{ch:function-spaces}).
-  \item A continuous bijection from a non-compact metric space need not
-        be a
+  \item A continuous bijection from a non-compact metric space need not be a
         homeomorphism: $t\mapsto(\cos t,\sin t)$ from $[0,2\pi)$ onto the
         circle.
 \end{tight}

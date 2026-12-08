@@ -4,8 +4,6 @@ of open sets are open, equivalently when it preserves limits of sequences;
 continuity depends only on the topologies, and homeomorphisms are the maps
 that preserve them.}
 
-Throughout, $(X,d)$ and $(Y,e)$ are metric spaces and $f\colon X\to Y$.
-
 \esssection{Continuity at a point, limits}
 
 \begin{essdef}[3]{Continuity at a point}{continuity:def:local}
@@ -27,11 +25,10 @@ All maps are between metric spaces.
 \begin{tight}
   \item Every map is continuous at an isolated point of its domain; every
         map from a discrete space is continuous.
-  \item Maps that do not increase distances are continuous: on a metric
-        space $(X,d)$, $x\mapsto
-        d(x,a)$ for $a\in X$ and $x\mapsto\dist(x,A)$ for non-empty
-        $A\subset X$; a norm; a projection of a finite product
-        with a product metric $\mu_p$.
+  \item Maps that do not increase distances are continuous: on a metric space
+        $(X,d)$, $x\mapsto d(x,a)$ for $a\in X$ and $x\mapsto\dist(x,A)$ for
+        non-empty $A\subset X$; a norm; a projection of a finite product with
+        a product metric $\mu_p$.
   \item The indicator function of $\Q$ is continuous nowhere on $\R$.
   \item On $\R^2$, $f(x,y)=\frac{xy}{x^2+y^2}$, $f(0,0)=\alpha$, equals
         $\frac m{1+m^2}$ on the line $y=mx$: it is discontinuous at $0$ for
@@ -41,13 +38,12 @@ All maps are between metric spaces.
 \end{essex}
 
 \begin{essdef}[2]{Limit of a function}{continuity:def:limit}
-Let $(X,d)$ and $(Y,e)$ be metric spaces,
-$A\subset X$, $f\colon A\to Y$, $z$ an accumulation point of $A$ and
-$y\in Y$. We write
-$f(x)\to y$ as $x\to z$ if for every $\eps>0$ there is $\delta>0$
-with $e(f(x),y)<\eps$ for all $x\in A$ with $0<d(x,z)<\delta$. Such a $y$
-is unique (\bk{continuity:lem:limit-unique}); the condition that $z$ is an
-accumulation point is what makes it unique.
+Let $(X,d)$ and $(Y,e)$ be metric spaces, $A\subset X$, $f\colon A\to Y$, $z$
+an accumulation point of $A$ and $y\in Y$. We write $f(x)\to y$ as $x\to z$ if
+for every $\eps>0$ there is $\delta>0$ with $e(f(x),y)<\eps$ for all $x\in A$
+with $0<d(x,z)<\delta$. Such a $y$ is unique
+(\bk{continuity:lem:limit-unique}); the condition that $z$ is an accumulation
+point is what makes it unique.
 \end{essdef}
 
 \esssection{Continuous maps}
@@ -68,10 +64,9 @@ the same topology give the same continuous maps.}
 \end{essthm}
 
 \begin{essex}[3]{Sets defined by inequalities}{continuity:ex:inequalities}
-Let $X$ be a metric space and $c\in\R$.
-If $g\colon X\to\R$ is continuous, $\{g<c\}$ and $\{g>c\}$ are open, and
-$\{g\le c\}$, $\{g\ge c\}$ and $\{g=c\}$ are closed, as preimages of open or
-closed subsets of $\R$.
+Let $X$ be a metric space and $c\in\R$. If $g\colon X\to\R$ is continuous,
+$\{g<c\}$ and $\{g>c\}$ are open, and $\{g\le c\}$, $\{g\ge c\}$ and $\{g=c\}$
+are closed, as preimages of open or closed subsets of $\R$.
 \end{essex}
 
 \begin{essthm}[3]{Building continuous maps}{continuity:prop:algebra}
@@ -84,13 +79,11 @@ All spaces are metric spaces.
         metric $\mu_p$ is continuous if and only if each component is
         (\bk{continuity:prop:product}).
   \item In a normed space $V$ over $\K$ ($\R$ or $\C$), addition, scalar
-        multiplication and
-        the norm are continuous; sums and scalar multiples of continuous
-        maps into $V$ are continuous; for continuous $\K$-valued maps $f$,
-        $g$ so are $fg$, $\abs f$,
-        $\frac fg$ on $\{g\ne0\}$, and, for real ones, $\max\{f,g\}$,
-        $\min\{f,g\}$; polynomials and rational functions (where defined)
-        are continuous on $\K^n$.
+        multiplication and the norm are continuous; sums and scalar multiples
+        of continuous maps into $V$ are continuous; for continuous $\K$-valued
+        maps $f$, $g$ so are $fg$, $\abs f$, $\frac fg$ on $\{g\ne0\}$, and,
+        for real ones, $\max\{f,g\}$, $\min\{f,g\}$; polynomials and rational
+        functions (where defined) are continuous on $\K^n$.
 \end{tight}
 \end{essthm}
 
@@ -110,8 +103,7 @@ that is, $\norm{Tx}\le C\norm x$ for some $C\ge0$ and all $x\in V$.
 \end{essthm}
 
 \begin{essproof}[3]{Continuous at $0$ $\Rightarrow$ bounded}{continuity:thm:linear}
-Let $T\colon V\to W$ be a linear map between normed spaces, continuous at
-$0$.
+Let $T\colon V\to W$ be a linear map between normed spaces, continuous at $0$.
 Take $\delta>0$ with $\norm{Tx}<1$ for $\norm x<\delta$. For $x\ne0$, $y=
 \frac{\delta}{2\norm x}x$ has $\norm y<\delta$, so $\norm{Tx}=\frac{2\norm
 x}\delta\norm{Ty}\le\frac2\delta\norm x$. Conversely, a bounded $T$ has
@@ -120,22 +112,21 @@ $\norm{Tx-Ty}\le C\norm{x-y}$.
 
 \begin{essex}[3]{Linear maps}{continuity:ex:linear}
 Every linear map from $\K^n$ to a normed space $W$ is continuous, for any
-$d_p$ on $\K^n$. On polynomials
-on $[0,1]$ with the supremum norm, differentiation is not continuous:
-$\norm{t^n}_\infty=1$, $\norm{nt^{n-1}}_\infty=n$. On $\Cont[0,1]$,
-$f\mapsto\int_0^1f$ is continuous for $\norm\cdot_\infty$ and
-$\norm\cdot_1$; $f\mapsto f(0)$ only for $\norm\cdot_\infty$.
+$d_p$ on $\K^n$. On polynomials on $[0,1]$ with the supremum norm,
+differentiation is not continuous: $\norm{t^n}_\infty=1$,
+$\norm{nt^{n-1}}_\infty=n$. On $\Cont[0,1]$, $f\mapsto\int_0^1f$ is continuous
+for $\norm\cdot_\infty$ and $\norm\cdot_1$; $f\mapsto f(0)$ only for
+$\norm\cdot_\infty$.
 \end{essex}
 
 \esssection{Homeomorphisms, uniform limits, separation}
 
 \begin{essdef}[3]{Open map, closed map, homeomorphism}{continuity:def:homeomorphism}
-Let $X$ and $Y$ be metric spaces. A map $f\colon X\to Y$
-is open if images of open sets are open, closed if images of closed
-sets are closed. A homeomorphism is a bijection $f\colon X\to Y$ with $f$
-and $f^{-1}$
-continuous. A property of metric spaces is topological if it passes to
-every homeomorphic space (\bk{continuity:def:topological-property}).
+Let $X$ and $Y$ be metric spaces. A map $f\colon X\to Y$ is open if images of
+open sets are open, closed if images of closed sets are closed. A
+homeomorphism is a bijection $f\colon X\to Y$ with $f$ and $f^{-1}$
+continuous. A property of metric spaces is topological if it passes to every
+homeomorphic space (\bk{continuity:def:topological-property}).
 \end{essdef}
 
 \begin{essex}[3]{Homeomorphisms and non-homeomorphisms}{continuity:ex:homeo}
@@ -151,27 +142,25 @@ every homeomorphic space (\bk{continuity:def:topological-property}).
 \end{essex}
 
 \begin{essthm}[3]{Uniform limits of continuous maps}{continuity:thm:uniform-limit}
-Let $(X,d)$ and $(Y,e)$ be metric spaces.
-If continuous maps $f_n\colon X\to Y$ converge uniformly to $f$, then $f$ is
-continuous. Hence the space $\Cont_b(X,Y)$ of bounded continuous maps is
-closed in $(\Bnd(X,Y),d_\infty)$ (\bk{continuity:cor:cb-closed}).
+Let $(X,d)$ and $(Y,e)$ be metric spaces. If continuous maps $f_n\colon X\to
+Y$ converge uniformly to $f$, then $f$ is continuous. Hence the space
+$\Cont_b(X,Y)$ of bounded continuous maps is closed in $(\Bnd(X,Y),d_\infty)$
+(\bk{continuity:cor:cb-closed}).
 \end{essthm}
 
 \begin{essproof}[3]{$\eps/3$ argument}{continuity:thm:uniform-limit}
 Let continuous maps $f_n\colon X\to Y$ between metric spaces $(X,d)$ and
-$(Y,e)$ converge uniformly to $f$.
-Let $z\in X$, $\eps>0$. Choose $n$ with $e(f_n(x),f(x))<\frac\eps3$ for
-all $x$, then $\delta>0$ with $e(f_n(x),f_n(z))<\frac\eps3$ when
-$d(x,z)<\delta$. For such $x$, $e(f(x),f(z))\le e(f(x),f_n(x))+
-e(f_n(x),f_n(z))+e(f_n(z),f(z))<\eps$.
+$(Y,e)$ converge uniformly to $f$. Let $z\in X$, $\eps>0$. Choose $n$ with
+$e(f_n(x),f(x))<\frac\eps3$ for all $x$, then $\delta>0$ with
+$e(f_n(x),f_n(z))<\frac\eps3$ when $d(x,z)<\delta$. For such $x$,
+$e(f(x),f(z))\le e(f(x),f_n(x))+ e(f_n(x),f_n(z))+e(f_n(z),f(z))<\eps$.
 \end{essproof}
 
 \begin{essthm}[2]{Separating closed sets}{continuity:prop:urysohn}
-Let $(X,d)$ be a metric space.
-For disjoint non-empty closed $A,B\subset X$, $u(x)=\frac{\dist(x,A)}
-{\dist(x,A)+\dist(x,B)}$ is continuous with values in $[0,1]$,
-$u^{-1}(0)=A$ and $u^{-1}(1)=B$; so $A$ and $B$ lie in the disjoint open
-sets $\{u<\frac12\}$ and $\{u>\frac12\}$.
+Let $(X,d)$ be a metric space. For disjoint non-empty closed $A,B\subset X$,
+$u(x)=\frac{\dist(x,A)} {\dist(x,A)+\dist(x,B)}$ is continuous with values in
+$[0,1]$, $u^{-1}(0)=A$ and $u^{-1}(1)=B$; so $A$ and $B$ lie in the disjoint
+open sets $\{u<\frac12\}$ and $\{u>\frac12\}$.
 \end{essthm}
 
 \begin{essmethod}[3]{prove that a map is continuous, or is not}
@@ -189,16 +178,13 @@ Let $f\colon X\to Y$ be a map between metric spaces $(X,d)$ and $(Y,e)$.
 
 \begin{esspitfall}
 \begin{tight}
-  \item Images are not preimages: a constant map $\R\to\R$ sends the open
-        set $\R$
-        to a non-open point, and $e^x$ sends the closed set $\R$ to
+  \item Images are not preimages: a constant map $\R\to\R$ sends the open set
+        $\R$ to a non-open point, and $e^x$ sends the closed set $\R$ to
         $(0,\infty)$, not closed.
   \item A continuous bijection between metric spaces need not be a
-        homeomorphism
-        (\bk{continuity:ex:homeo}).
-  \item For a function on $\R^2$, continuity in each variable separately
-        is weaker than continuity
-        (\bk{continuity:ex:local}).
+        homeomorphism (\bk{continuity:ex:homeo}).
+  \item For a function on $\R^2$, continuity in each variable separately is
+        weaker than continuity (\bk{continuity:ex:local}).
 \end{tight}
 \end{esspitfall}
 
@@ -208,9 +194,9 @@ Let $f\colon X\to Y$ be a map between metric spaces $(X,d)$ and $(Y,e)$.
         exactly at the irrationals (\stars{2}).
   \item \exr{continuity:exr:graph}: the set where two continuous maps
         between metric spaces agree is closed (\stars{3}).
-  \item \exr{continuity:exr:evaluation}: on $\Cont[0,1]$, $f\mapsto f(0)$
-        is continuous for
-        $\norm\cdot_\infty$, not for $\norm\cdot_1$ (\stars{2}).
+  \item \exr{continuity:exr:evaluation}: on $\Cont[0,1]$, $f\mapsto f(0)$ is
+        continuous for $\norm\cdot_\infty$, not for $\norm\cdot_1$
+        (\stars{2}).
   \item \exr{continuity:exr:zero-sets}: every closed set of a metric space
         $X$ is the zero set of a continuous function $X\to[0,\infty)$.
   \item \exr{continuity:exr:projection}: the projections of a finite

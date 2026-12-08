@@ -5,53 +5,47 @@ out of a quotient are continuous when their composite with the projection
 is; and a continuous surjection from a compact metric space identifies the
 quotient with its image.}
 
-Throughout, $X$, $Y$, $Z$ are topological spaces.
-
 \esssection{Quotient topology and quotient maps}
 
 \begin{essdef}[3]{Quotient topology, quotient map}{quotients:def:quotient}
-For a surjection $q\colon X\to Y$ from a topological space $X$ onto a set
-$Y$, the quotient topology on
-$Y$ consists of the $V\subset Y$ with $q^{-1}(V)$ open in $X$. It is the
-finest topology making $q$ continuous, and $F\subset Y$ is closed if and
-only if
-$q^{-1}(F)$ is closed (\bk{quotients:prop:quotient-topology}). A surjection
-between spaces is a quotient map if the topology of $Y$ is the quotient
-topology. For an equivalence relation $\sim$ on $X$, $X/{\sim}$ carries the
-quotient topology of $x\mapsto[x]$.
+For a surjection $q\colon X\to Y$ from a topological space $X$ onto a set $Y$,
+the quotient topology on $Y$ consists of the $V\subset Y$ with $q^{-1}(V)$
+open in $X$. It is the finest topology making $q$ continuous, and $F\subset Y$
+is closed if and only if $q^{-1}(F)$ is closed
+(\bk{quotients:prop:quotient-topology}). A surjection between spaces is a
+quotient map if the topology of $Y$ is the quotient topology. For an
+equivalence relation $\sim$ on $X$, $X/{\sim}$ carries the quotient topology
+of $x\mapsto[x]$.
 \end{essdef}
 
 \begin{essthm}[3]{Universal property}{quotients:thm:universal}
-Let $X$, $Y$, $Z$ be topological spaces.
-If $q\colon X\to Y$ is a quotient map, a map $g\colon Y\to Z$ is
-continuous if and only if $g\circ q$ is continuous.
+Let $X$, $Y$, $Z$ be topological spaces. If $q\colon X\to Y$ is a quotient
+map, a map $g\colon Y\to Z$ is continuous if and only if $g\circ q$ is
+continuous.
 \end{essthm}
 
 \begin{essproof}[2]{Universal property}{quotients:thm:universal}
 Let $q\colon X\to Y$ be a quotient map and $g\colon Y\to Z$ a map between
-topological spaces.
-For $W$ open in $Z$, $(g\circ q)^{-1}(W)=q^{-1}(g^{-1}(W))$; it is open in
-$X$ if and only if $g^{-1}(W)$ is open in $Y$, by definition of the
-quotient topology.
+topological spaces. For $W$ open in $Z$, $(g\circ
+q)^{-1}(W)=q^{-1}(g^{-1}(W))$; it is open in $X$ if and only if $g^{-1}(W)$ is
+open in $Y$, by definition of the quotient topology.
 \end{essproof}
 
 \begin{essthm}[3]{Recognizing quotient maps}{quotients:prop:recognize}
-A continuous surjection between topological spaces that is open, or
-closed, is a quotient map;
-compositions of quotient maps are quotient maps. A continuous surjection
-from a compact metric space onto a metric space is closed, hence a quotient
-map (\bk{quotients:prop:compact}).
+A continuous surjection between topological spaces that is open, or closed, is
+a quotient map; compositions of quotient maps are quotient maps. A continuous
+surjection from a compact metric space onto a metric space is closed, hence a
+quotient map (\bk{quotients:prop:compact}).
 \end{essthm}
 
 \begin{essthm}[3]{Induced maps}{quotients:thm:induced}
-Let $f\colon X\to Y$ be a continuous surjection between topological spaces
-and let $\sim_f$ identify
-points of $X$ with the same image. Then $\bar f([x])=f(x)$ is a continuous
-bijection $X/{\sim_f}\to Y$, a homeomorphism if and only if $f$ is a
-quotient map. In particular, if $X$ is a compact metric space and $Y$ a
-metric space, $X/{\sim_f}\cong Y$.
-\inwords{to identify a gluing, find a continuous surjection onto a known
-space that identifies exactly the glued points.}
+Let $f\colon X\to Y$ be a continuous surjection between topological spaces and
+let $\sim_f$ identify points of $X$ with the same image. Then $\bar
+f([x])=f(x)$ is a continuous bijection $X/{\sim_f}\to Y$, a homeomorphism if
+and only if $f$ is a quotient map. In particular, if $X$ is a compact metric
+space and $Y$ a metric space, $X/{\sim_f}\cong Y$. \inwords{to identify a
+gluing, find a continuous surjection onto a known space that identifies
+exactly the glued points.}
 \end{essthm}
 
 \esssection{Examples}
@@ -71,12 +65,11 @@ Each quotient space is homeomorphic to the image of the given map.
 \end{essex}
 
 \begin{essex}[3]{Quotients by groups}{quotients:ex:groups}
-If a group $G$ acts on a topological space $X$ by homeomorphisms,
-$x\sim gx$ defines the orbit
-space $X/G$. $\R/\Z\cong S^1$ and $\R^n/\Z^n\cong(S^1)^n$: $t\mapsto
-e^{2\pi it}$ is a continuous open surjection identifying exactly the points
-differing by an integer. Here the domain is not compact; openness replaces
-compactness.
+If a group $G$ acts on a topological space $X$ by homeomorphisms, $x\sim gx$
+defines the orbit space $X/G$. $\R/\Z\cong S^1$ and $\R^n/\Z^n\cong(S^1)^n$:
+$t\mapsto e^{2\pi it}$ is a continuous open surjection identifying exactly the
+points differing by an integer. Here the domain is not compact; openness
+replaces compactness.
 \end{essex}
 
 \begin{essex}[2]{Non-Hausdorff quotients}{quotients:ex:non-hausdorff}

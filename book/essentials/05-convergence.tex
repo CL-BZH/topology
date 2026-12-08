@@ -1,29 +1,25 @@
 % Essentials of Chapter 5: Convergence
 \esschapter{ch:convergence}{Convergence and Cauchy Sequences}{Convergent
-sequences describe
-closures, closed sets and density; Cauchy sequences are those whose terms
-get close to each other, and in $\R$ and $\R^n$ they converge.}
-
-Throughout, $(X,d)$ is a metric space; the tail $T_m$ of $(x_n)$ is
-$\{x_n:n\ge m\}$.
+sequences describe closures, closed sets and density; Cauchy sequences are
+those whose terms get close to each other, and in $\R$ and $\R^n$ they
+converge.}
 
 \esssection{Convergent sequences}
 
 \begin{essdef}[3]{Convergence}{convergence:def:convergence}
-A sequence $(x_n)$ in a metric space $(X,d)$
-converges to $x\in X$, written $x_n\to x$, if for every $\eps>0$
-there is $N$ such that $d(x_n,x)<\eps$ for all $n\ge N$.
+A sequence $(x_n)$ in a metric space $(X,d)$ converges to $x\in X$, written
+$x_n\to x$, if for every $\eps>0$ there is $N$ such that $d(x_n,x)<\eps$ for
+all $n\ge N$.
 \end{essdef}
 
 \begin{essthm}[3]{Criteria for convergence}{convergence:prop:criteria}
-Let $(x_n)$ be a sequence in a metric space $(X,d)$ and $x\in X$; a tail
-of $(x_n)$ is a set $T_m=\{x_n:n\ge m\}$.
-The following are equivalent: $x_n\to x$; the real sequence $d(x_n,x)$
-tends to $0$; every open ball about $x$ contains a tail of $(x_n)$; every
-open set containing $x$ contains a tail of $(x_n)$. Consequently, limits
-are unique (\bk{convergence:thm:unique}), and two metrics on $X$ with the
-same open sets have the same convergent sequences and limits
-(\bk{convergence:cor:same-topology}).
+Let $(x_n)$ be a sequence in a metric space $(X,d)$ and $x\in X$; a tail of
+$(x_n)$ is a set $T_m=\{x_n:n\ge m\}$. The following are equivalent: $x_n\to
+x$; the real sequence $d(x_n,x)$ tends to $0$; every open ball about $x$
+contains a tail of $(x_n)$; every open set containing $x$ contains a tail of
+$(x_n)$. Consequently, limits are unique (\bk{convergence:thm:unique}), and
+two metrics on $X$ with the same open sets have the same convergent sequences
+and limits (\bk{convergence:cor:same-topology}).
 \end{essthm}
 
 \begin{essex}[2]{Convergence in some spaces}{convergence:ex:spaces}
@@ -33,13 +29,11 @@ sequence converges if and only if each coordinate does.
 \end{essex}
 
 \begin{essthm}[3]{The metric is continuous}{convergence:prop:metric-continuous}
-Let $(X,d)$ be a metric space.
-If $x_n\to x$ and $y_n\to y$ in $X$, then $d(x_n,y_n)\to d(x,y)$; if
-$x_n\to x$, then $\dist(x_n,A)\to\dist(x,A)$ for every non-empty
-$A\subset X$. In a normed
-space over $\K$ ($\R$ or $\C$), if $x_n\to x$, $y_n\to y$ and
-$\lambda_n\to\lambda$ in $\K$, then $x_n+y_n\to x+y$,
-$\lambda_nx_n\to\lambda x$ and $\norm{x_n}\to\norm x$
+Let $(X,d)$ be a metric space. If $x_n\to x$ and $y_n\to y$ in $X$, then
+$d(x_n,y_n)\to d(x,y)$; if $x_n\to x$, then $\dist(x_n,A)\to\dist(x,A)$ for
+every non-empty $A\subset X$. In a normed space over $\K$ ($\R$ or $\C$), if
+$x_n\to x$, $y_n\to y$ and $\lambda_n\to\lambda$ in $\K$, then $x_n+y_n\to
+x+y$, $\lambda_nx_n\to\lambda x$ and $\norm{x_n}\to\norm x$
 (\bk{convergence:prop:algebra}).
 \end{essthm}
 
@@ -50,13 +44,13 @@ limit is $0$.
 \end{essthm}
 
 \begin{essthm}[2]{Monotone sequences; limsup and liminf}{convergence:prop:monotone}
-A non-decreasing real sequence bounded above converges to the supremum of
-its terms (dually for non-increasing). For a real sequence $(x_n)$, with
-$s_m=\sup_{n\ge m}x_n$ and
-$i_m=\inf_{n\ge m}x_n$, $\limsup x_n=\inf_ms_m$ and $\liminf x_n=\sup_m
-i_m$ (\bk{convergence:def:limsup}); a real sequence converges to $L\in\R$ if
-and only if $\liminf x_n=\limsup x_n=L$ (\bk{convergence:thm:limsup}).
-Example: $(-1)^n(1+\frac1n)$ has $\limsup=1$, $\liminf=-1$.
+A non-decreasing real sequence bounded above converges to the supremum of its
+terms (dually for non-increasing). For a real sequence $(x_n)$, with
+$s_m=\sup_{n\ge m}x_n$ and $i_m=\inf_{n\ge m}x_n$, $\limsup x_n=\inf_ms_m$ and
+$\liminf x_n=\sup_m i_m$ (\bk{convergence:def:limsup}); a real sequence
+converges to $L\in\R$ if and only if $\liminf x_n=\limsup x_n=L$
+(\bk{convergence:thm:limsup}). Example: $(-1)^n(1+\frac1n)$ has $\limsup=1$,
+$\liminf=-1$.
 \end{essthm}
 
 \esssection{Sequences and the topology}
@@ -79,40 +73,34 @@ tends to $x$.}
 \end{essthm}
 
 \begin{essproof}[3]{(i)}{convergence:thm:closure}
-Let $A$ be a subset of a metric space $(X,d)$ and $x\in X$; the claim is
-that $x\in\cl A$ if and only if some sequence of points of $A$ converges
-to $x$.
-If $\dist(x,A)=0$, choose $a_n\in A$ with $d(x,a_n)<\frac1n$ (approximation
+Let $A$ be a subset of a metric space $(X,d)$ and $x\in X$; the claim is that
+$x\in\cl A$ if and only if some sequence of points of $A$ converges to $x$. If
+$\dist(x,A)=0$, choose $a_n\in A$ with $d(x,a_n)<\frac1n$ (approximation
 property of the infimum); then $a_n\to x$. Conversely, if $a_n\to x$ with
 $a_n\in A$, then $\dist(x,A)\le d(x,a_n)\to0$.
 \end{essproof}
 
 \begin{essex}[2]{A closed set by sequences}{convergence:ex:closed-sequences}
-In $\R^2$ with the Euclidean metric,
-$F=\{(x,y)\in\R^2:x\ge0,\ xy\ge1\}$ is closed: if $(x_k,y_k)\in F$ tends to
-$(x,y)$, the coordinates converge, and the weak inequalities $x_k\ge0$,
-$x_ky_k\ge1$ pass to the limit.
+In $\R^2$ with the Euclidean metric, $F=\{(x,y)\in\R^2:x\ge0,\ xy\ge1\}$ is
+closed: if $(x_k,y_k)\in F$ tends to $(x,y)$, the coordinates converge, and
+the weak inequalities $x_k\ge0$, $x_ky_k\ge1$ pass to the limit.
 \end{essex}
 
 \begin{essthm}[3]{Subspaces and products}{convergence:thm:product}
-A sequence in a subspace $Z$ of a metric space $(X,d)$ converges in $Z$ if
-and only if it converges
-in $X$ to a point of $Z$ (\bk{convergence:thm:subspace}). In a product
-$X_1\times\dots\times X_k$ of metric spaces with any of the product
-metrics $\mu_p$ (\bk{metric-spaces:thm:product}), a sequence converges if
-and
-only if each coordinate sequence converges, to the coordinates of the
+A sequence in a subspace $Z$ of a metric space $(X,d)$ converges in $Z$ if and
+only if it converges in $X$ to a point of $Z$ (\bk{convergence:thm:subspace}).
+In a product $X_1\times\dots\times X_k$ of metric spaces with any of the
+product metrics $\mu_p$ (\bk{metric-spaces:thm:product}), a sequence converges
+if and only if each coordinate sequence converges, to the coordinates of the
 limit.
 \end{essthm}
 
 \begin{essdef}[3]{Subsequence, cluster point}{convergence:def:subsequence}
-Let $(x_n)$ be a sequence in a metric space $(X,d)$.
-A subsequence of $(x_n)$ is $(x_{n_k})_k$ with $n_1<n_2<\cdots$; a point
-$z\in X$ is a
-cluster point of $(x_n)$ if some subsequence converges to $z$. Equivalently,
-every ball $\ball zr$ contains $x_n$ for infinitely many indices $n$, or
-$z\in\cl{T_m}$ for every tail $T_m=\{x_n:n\ge m\}$; the set of cluster
-points $\bigcap_m
+Let $(x_n)$ be a sequence in a metric space $(X,d)$. A subsequence of $(x_n)$
+is $(x_{n_k})_k$ with $n_1<n_2<\cdots$; a point $z\in X$ is a cluster point of
+$(x_n)$ if some subsequence converges to $z$. Equivalently, every ball $\ball
+zr$ contains $x_n$ for infinitely many indices $n$, or $z\in\cl{T_m}$ for
+every tail $T_m=\{x_n:n\ge m\}$; the set of cluster points $\bigcap_m
 \cl{T_m}$ is closed (\bk{convergence:thm:cluster}).
 \end{essdef}
 
@@ -126,20 +114,18 @@ any of the metrics $d_p$, has a convergent subsequence.
 \esssection{Cauchy sequences}
 
 \begin{essdef}[3]{Cauchy sequence}{convergence:def:cauchy}
-A sequence $(x_n)$ in a metric space $(X,d)$
-is Cauchy if for every $\eps>0$ there is $N$ with $d(x_m,x_n)<
-\eps$ for all $m,n\ge N$; equivalently, the tails $T_N=\{x_n:n\ge N\}$
-have $\diam T_N\to0$
+A sequence $(x_n)$ in a metric space $(X,d)$ is Cauchy if for every $\eps>0$
+there is $N$ with $d(x_m,x_n)< \eps$ for all $m,n\ge N$; equivalently, the
+tails $T_N=\{x_n:n\ge N\}$ have $\diam T_N\to0$
 (\bk{convergence:lem:cauchy-tails}).
 \end{essdef}
 
 \begin{essthm}[3]{First properties}{convergence:prop:cauchy}
-In a metric space $(X,d)$,
-every convergent sequence is Cauchy; every Cauchy sequence is bounded; a
-Cauchy sequence with a convergent subsequence converges, to the same limit.
-A sequence in a subspace is Cauchy there if and only if it is Cauchy in
-$X$; in a finite product of metric spaces with a product metric $\mu_p$,
-if and only if each coordinate is Cauchy
+In a metric space $(X,d)$, every convergent sequence is Cauchy; every Cauchy
+sequence is bounded; a Cauchy sequence with a convergent subsequence
+converges, to the same limit. A sequence in a subspace is Cauchy there if and
+only if it is Cauchy in $X$; in a finite product of metric spaces with a
+product metric $\mu_p$, if and only if each coordinate is Cauchy
 (\bk{convergence:prop:cauchy-sub-prod}).
 \end{essthm}
 
@@ -185,10 +171,9 @@ Let $(X,d)$ be a metric space, $(x_n)$ a sequence in $X$ and $A\subset X$.
 
 \begin{esspitfall}
 \begin{tight}
-  \item Indices, not values: in a metric space, the constant sequence
-        $x_n=z$ has one value,
-        yet $z$ is a cluster point; a cluster point need not be an
-        accumulation point of the set of values.
+  \item Indices, not values: in a metric space, the constant sequence $x_n=z$
+        has one value, yet $z$ is a cluster point; a cluster point need not be
+        an accumulation point of the set of values.
   \item Small steps are not enough: the partial sums $x_n$ of the harmonic
         series have steps $\frac1{n+1}\to0$, but $x_{2n}-x_n\ge\frac12$ and
         $x_n\to\infty$. Summable steps suffice.
@@ -200,11 +185,10 @@ Let $(X,d)$ be a metric space, $(x_n)$ a sequence in $X$ and $A\subset X$.
 \begin{essexercises}
 \begin{tight}
   \item \exr{convergence:exr:subsub}: in a metric space, $x_n\to x$ if and
-        only if every
-        subsequence has a further subsequence tending to $x$ (\stars{2}).
+        only if every subsequence has a further subsequence tending to $x$
+        (\stars{2}).
   \item \exr{convergence:exr:cesaro}: Cesàro means of a convergent real
-        sequence
-        converge to the same limit; the converse fails (\stars{2}).
+        sequence converge to the same limit; the converse fails (\stars{2}).
   \item \exr{convergence:exr:rationals}: a sequence enumerating
         $\Q\cap[0,1]$ has every point of $[0,1]$ as a cluster point.
   \item \exr{convergence:exr:other-limit}: a metric on $\R$ for which

@@ -1,11 +1,8 @@
 % Essentials of Chapter 12: Equivalent Metrics
-\esschapter{ch:equivalent-metrics}{Equivalent Metrics and Norms}{Two metrics on
-the
-same set can be compared at three levels: topologically (same open sets),
-uniformly (same Cauchy sequences too) and Lipschitz (same bounded sets
+\esschapter{ch:equivalent-metrics}{Equivalent Metrics and Norms}{Two metrics
+on the same set can be compared at three levels: topologically (same open
+sets), uniformly (same Cauchy sequences too) and Lipschitz (same bounded sets
 too). For norms the three levels coincide.}
-
-Throughout, $d$ and $e$ are metrics on a set $X$.
 
 \esssection{Three levels of comparison}
 
@@ -26,13 +23,11 @@ the same open sets.
 \end{essthm}
 
 \begin{essdef}[2]{Uniform and Lipschitz equivalence}{equivalent-metrics:def:uniform}
-Let $d$, $e$ be metrics on the same set $X$. The metric
-$d$ is uniformly stronger than $e$ if
-$\id\colon(X,d)\to(X,e)$ is uniformly
-continuous, and Lipschitz stronger if $e\le Cd$ for some $C$. The metrics
-are uniformly (Lipschitz) equivalent if each is uniformly (Lipschitz)
-stronger than the other; Lipschitz equivalence means $c\,d\le e\le C\,d$
-with $0<c\le C$.
+Let $d$, $e$ be metrics on the same set $X$. The metric $d$ is uniformly
+stronger than $e$ if $\id\colon(X,d)\to(X,e)$ is uniformly continuous, and
+Lipschitz stronger if $e\le Cd$ for some $C$. The metrics are uniformly
+(Lipschitz) equivalent if each is uniformly (Lipschitz) stronger than the
+other; Lipschitz equivalence means $c\,d\le e\le C\,d$ with $0<c\le C$.
 \end{essdef}
 
 \begin{essthm}[3]{What each equivalence preserves}{equivalent-metrics:thm:preserve}
@@ -52,10 +47,10 @@ Let $d$ and $e$ be metrics on the same set $X$.
 
 \begin{essthm}[2]{Pull-back metrics}{equivalent-metrics:prop:pullback}
 Let $(X,d)$ and $(Y,m)$ be metric spaces, $f\colon X\to Y$ injective, and
-$e(a,b)=m(f(a),f(b))$, a metric on $X$. Then $e$ is topologically,
-uniformly or Lipschitz weaker
-than $d$ if and only if $f$ is continuous, uniformly continuous or
-Lipschitz; and stronger if and only if $f^{-1}\colon f(X)\to X$ is.
+$e(a,b)=m(f(a),f(b))$, a metric on $X$. Then $e$ is topologically, uniformly
+or Lipschitz weaker than $d$ if and only if $f$ is continuous, uniformly
+continuous or Lipschitz; and stronger if and only if $f^{-1}\colon f(X)\to X$
+is.
 \end{essthm}
 
 \begin{essex}[2]{The inclusions are strict}{equivalent-metrics:ex:strict}
@@ -77,13 +72,11 @@ Pairs of metrics on the same set, equivalent at one level and not the next.
 \end{essex}
 
 \begin{essthm}[3]{Norms}{equivalent-metrics:thm:norms}
-On a vector space, one norm is topologically stronger than another (for
-the metrics of the norms) if and only if it is
-Lipschitz stronger; so two norms $\norm\cdot$, $\norm\cdot'$ are
-topologically equivalent if and only
-if they are equivalent ($c\norm x\le\norm x'\le C\norm x$ for all $x$,
-with constants $c,C>0$). On a
-finite-dimensional space all norms are Lipschitz equivalent; on
+On a vector space, one norm is topologically stronger than another (for the
+metrics of the norms) if and only if it is Lipschitz stronger; so two norms
+$\norm\cdot$, $\norm\cdot'$ are topologically equivalent if and only if they
+are equivalent ($c\norm x\le\norm x'\le C\norm x$ for all $x$, with constants
+$c,C>0$). On a finite-dimensional space all norms are Lipschitz equivalent; on
 $\Cont[0,1]$, $\norm\cdot_\infty$ and $\norm\cdot_1$ are not
 (\bk{equivalent-metrics:cor:norms}).
 \end{essthm}
@@ -97,28 +90,27 @@ continuous linear map, hence bounded: $\norm x'\le C\norm x$.
 \esssection{Equivalences of spaces}
 
 \begin{essdef}[2]{Homeomorphism, uniform homeomorphism, bi-Lipschitz map}{equivalent-metrics:def:spaces}
-A bijection $f\colon X\to Y$ between metric spaces $(X,d)$ and $(Y,e)$ is
-a homeomorphism if $f$ and $f^{-1}$ are
-continuous, a uniform homeomorphism if both are uniformly continuous, and
-bi-Lipschitz if both are Lipschitz, that is, $c\,d(x,y)\le e(f(x),f(y))\le
-C\,d(x,y)$ for all $x,y\in X$, with constants $0<c\le C$.
+A bijection $f\colon X\to Y$ between metric spaces $(X,d)$ and $(Y,e)$ is a
+homeomorphism if $f$ and $f^{-1}$ are continuous, a uniform homeomorphism if
+both are uniformly continuous, and bi-Lipschitz if both are Lipschitz, that
+is, $c\,d(x,y)\le e(f(x),f(y))\le C\,d(x,y)$ for all $x,y\in X$, with
+constants $0<c\le C$.
 \end{essdef}
 
 \begin{essex}[2]{Intervals}{equivalent-metrics:ex:spaces}
-Intervals of $\R$ carry the usual metric.
-$(-1,1)$ and $\R$ are homeomorphic, not uniformly equivalent ($(-1,1)$ is
-totally bounded). $[0,1]$ is not homeomorphic to $\R$ or $(0,1)$ (it is
-compact). Any two open intervals are homeomorphic; any two bounded open
-intervals are bi-Lipschitz equivalent, by an affine map.
+Intervals of $\R$ carry the usual metric. $(-1,1)$ and $\R$ are homeomorphic,
+not uniformly equivalent ($(-1,1)$ is totally bounded). $[0,1]$ is not
+homeomorphic to $\R$ or $(0,1)$ (it is compact). Any two open intervals are
+homeomorphic; any two bounded open intervals are bi-Lipschitz equivalent, by
+an affine map.
 \end{essex}
 
 \begin{essthm}[2]{Open subsets of complete spaces}{equivalent-metrics:prop:open-complete}
 A metric space is completely metrizable if it is homeomorphic to a complete
-metric space (\bk{equivalent-metrics:def:complete-metrizable}). An open
-subset $U$ of a complete metric space $(X,d)$ is completely metrizable: for
-$U\ne X$, with $g(x)=1/\dist(x,X\setminus U)$, the metric
-$d(x,y)+\abs{g(x)-g(y)}$ on $U$
-is complete and has the same open sets as $d$.
+metric space (\bk{equivalent-metrics:def:complete-metrizable}). An open subset
+$U$ of a complete metric space $(X,d)$ is completely metrizable: for $U\ne X$,
+with $g(x)=1/\dist(x,X\setminus U)$, the metric $d(x,y)+\abs{g(x)-g(y)}$ on
+$U$ is complete and has the same open sets as $d$.
 \end{essthm}
 
 \begin{essmethod}[3]{compare two metrics}
@@ -135,16 +127,14 @@ Let $d$ and $e$ be metrics on the same set $X$.
 
 \begin{esspitfall}
 \begin{tight}
-  \item Boundedness and properness (closed balls compact) are fragile:
-        $\N$ with the Euclidean
-        metric is proper, $\N$ with the uniformly equivalent metric
-        $\min\{\abs{m-n},1\}$ is bounded and not proper.
-  \item Completeness is not topological: on $\R$,
-        $\abs{\arctan a-\arctan b}$ has the same open sets as the Euclidean
-        metric, but $(n)$ is Cauchy for it and has no limit.
-  \item Isometric spaces need not have topologically equivalent metrics on
-        the same set: on $X=\{0\}\cup\{\frac1n:n\in\N\}\cup\{2\}$, the
-        Euclidean
+  \item Boundedness and properness (closed balls compact) are fragile: $\N$
+        with the Euclidean metric is proper, $\N$ with the uniformly
+        equivalent metric $\min\{\abs{m-n},1\}$ is bounded and not proper.
+  \item Completeness is not topological: on $\R$, $\abs{\arctan a-\arctan b}$
+        has the same open sets as the Euclidean metric, but $(n)$ is Cauchy
+        for it and has no limit.
+  \item Isometric spaces need not have topologically equivalent metrics on the
+        same set: on $X=\{0\}\cup\{\frac1n:n\in\N\}\cup\{2\}$, the Euclidean
         metric and its pull-back by the map swapping $0$ and $2$
         (\exr{equivalent-metrics:exr:swap}).
 \end{tight}

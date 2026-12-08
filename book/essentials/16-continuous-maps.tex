@@ -4,8 +4,6 @@ between topological spaces can be tested on a subbase or with nets;
 homeomorphisms identify spaces, and topological invariants tell them apart.
 The initial topology is the coarsest one making given maps continuous.}
 
-Throughout, $X$, $Y$, $Z$ are topological spaces and $f\colon X\to Y$.
-
 \esssection{Continuous maps}
 
 \begin{essthm}[3]{Criteria for continuity}{continuous-maps:thm:criteria}
@@ -73,22 +71,19 @@ onto the sphere and its interior onto the open ball.
 \end{essthm}
 
 \begin{essthm}[2]{Stereographic projection}{continuous-maps:prop:stereographic}
-With $S^n=\{x\in\R^{n+1}:\norm x=1\}$ (Euclidean norm) and
-$N=(0,\dots,0,1)$,
+With $S^n=\{x\in\R^{n+1}:\norm x=1\}$ (Euclidean norm) and $N=(0,\dots,0,1)$,
 $\sigma(x)=\frac1{1-x_{n+1}}(x_1,\dots,x_n)$ is a homeomorphism of
-$S^n\setminus\{N\}$ onto $\R^n$, with inverse $\sigma^{-1}(y)=
-\frac1{\norm y^2+1}(2y,\norm y^2-1)$.
+$S^n\setminus\{N\}$ onto $\R^n$, with inverse $\sigma^{-1}(y)= \frac1{\norm
+y^2+1}(2y,\norm y^2-1)$.
 \end{essthm}
 
 \begin{essdef}[3]{Embedding}{continuous-maps:def:embedding}
-An embedding is a continuous injection $f\colon X\to Y$ between
-topological spaces that is a
-homeomorphism of $X$ onto the subspace $f(X)$. The inclusion of a subspace
-and $x\mapsto(x,0)$ from $\R^n$ into $\R^{n+m}$ are embeddings;
+An embedding is a continuous injection $f\colon X\to Y$ between topological
+spaces that is a homeomorphism of $X$ onto the subspace $f(X)$. The inclusion
+of a subspace and $x\mapsto(x,0)$ from $\R^n$ into $\R^{n+m}$ are embeddings;
 $t\mapsto(\cos t,\sin t)$ on $[0,2\pi)$ and the figure eight $t\mapsto
 (\sin2t,\sin t)$ on $(-\pi,\pi)$ are continuous injections into $\R^2$ that
-are not
-(\bk{continuous-maps:ex:embeddings}).
+are not (\bk{continuous-maps:ex:embeddings}).
 \end{essdef}
 
 \esssection{Initial topologies}
@@ -109,19 +104,14 @@ is continuous if and only if every $f_i\circ g$ is continuous.
 
 \begin{essex}[2]{Initial topologies}{continuous-maps:ex:initial}
 The subspace topology on a subset $A$ of a topological space $X$ is the
-initial topology of the inclusion $A\to X$. For an
-injective map $f$ from a set into a metric space $(Y,d)$, the initial
-topology is that of the
-pull-back metric $d(f(x),f(y))$. The product topology is the initial
-topology of the
+initial topology of the inclusion $A\to X$. For an injective map $f$ from a
+set into a metric space $(Y,d)$, the initial topology is that of the pull-back
+metric $d(f(x),f(y))$. The product topology is the initial topology of the
 projections (Chapter~\bk{ch:products}), and the topology of pointwise
 convergence on functions $S\to\R$ on a set $S$ that of the evaluations
-$f\mapsto f(s)$. The weak
-topology of a normed space $V$ over $\K$ is the initial topology of the
-continuous
-linear functionals $V\to\K$; it is coarser than the norm topology, strictly
-so in
-infinite dimension.
+$f\mapsto f(s)$. The weak topology of a normed space $V$ over $\K$ is the
+initial topology of the continuous linear functionals $V\to\K$; it is coarser
+than the norm topology, strictly so in infinite dimension.
 \end{essex}
 
 \begin{essmethod}[3]{prove two spaces are, or are not, homeomorphic}
@@ -139,8 +129,7 @@ infinite dimension.
 \begin{esspitfall}
 \begin{tight}
   \item A continuous bijection between topological spaces need not be a
-        homeomorphism: the identity
-        from discrete $\R$ to usual $\R$.
+        homeomorphism: the identity from discrete $\R$ to usual $\R$.
   \item A continuous injection need not be an embedding: the figure eight
         $t\mapsto(\sin2t,\sin t)$ from $(-\pi,\pi)$ into $\R^2$.
   \item Metric properties (boundedness, completeness) are not topological
@@ -156,9 +145,8 @@ infinite dimension.
         to a cylinder (\stars{2}).
   \item \exr{continuous-maps:exr:open-closed}: continuous maps $\R\to\R$
         that are closed but not open, or neither.
-  \item \exr{continuous-maps:exr:lsc}: a supremum of continuous real
-        functions on a topological space
-        is lower semicontinuous where it is finite.
+  \item \exr{continuous-maps:exr:lsc}: a supremum of continuous real functions
+        on a topological space is lower semicontinuous where it is finite.
   \item \exr{continuous-maps:exr:invariants}: no two of $\R$, $\R$
         cofinite, the Sorgenfrey line, $\R$ discrete and $[0,1]$ are
         homeomorphic (\stars{2}).

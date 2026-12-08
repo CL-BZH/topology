@@ -5,31 +5,26 @@ of $\R$ are the intervals; continuous images of connected spaces are
 connected, which gives the intermediate value theorem. Path-connected spaces
 are connected, and for open sets of $\R^n$ the two notions agree.}
 
-Throughout, $X$ and $Y$ are topological spaces.
-
 \esssection{Connected spaces}
 
 \begin{essdef}[3]{Connected space}{connectedness:def:connected}
-A topological space
-$X$ is disconnected if $X=U\cup V$ with $U$, $V$ open, disjoint and
-non-empty (a separation), and connected otherwise. A subset is connected
-if it is connected as a subspace; this does not depend on the ambient
-space (\bk{connectedness:lem:subsets}).
+A topological space $X$ is disconnected if $X=U\cup V$ with $U$, $V$ open,
+disjoint and non-empty (a separation), and connected otherwise. A subset is
+connected if it is connected as a subspace; this does not depend on the
+ambient space (\bk{connectedness:lem:subsets}).
 \end{essdef}
 
 \begin{essthm}[3]{Criteria}{connectedness:prop:criteria}
-For a topological space $X$,
-the following are equivalent: $X$ is connected; the only subsets of $X$
-that are open and closed are $\varnothing$ and $X$; every proper non-empty
-subset has non-empty boundary; every continuous map from $X$ to the
-discrete space $\{0,1\}$ is constant.
+For a topological space $X$, the following are equivalent: $X$ is connected;
+the only subsets of $X$ that are open and closed are $\varnothing$ and $X$;
+every proper non-empty subset has non-empty boundary; every continuous map
+from $X$ to the discrete space $\{0,1\}$ is constant.
 \end{essthm}
 
 \begin{essex}[2]{Connected and disconnected spaces}{connectedness:ex:connected}
 Discrete topological spaces with two or more points are disconnected;
-indiscrete and
-infinite cofinite spaces are connected. $\Q\subset\R$ is disconnected by
-$(-\infty,\sqrt2)\cap\Q$ and $(\sqrt2,\infty)\cap\Q$; so is
+indiscrete and infinite cofinite spaces are connected. $\Q\subset\R$ is
+disconnected by $(-\infty,\sqrt2)\cap\Q$ and $(\sqrt2,\infty)\cap\Q$; so is
 $\R\setminus\{0\}$. A countable metric space with two or more points is
 disconnected.
 \end{essex}
@@ -40,24 +35,22 @@ is an interval.
 \end{essthm}
 
 \begin{essproof}[3]{Intervals are connected}{connectedness:thm:intervals}
-If $I\subset\R$ is not an interval, some $c\notin I$ lies between two
-points of
-$I$, and $(-\infty,c)$, $(c,\infty)$ separate $I$. Conversely, suppose open
-sets $U$, $V$ of $\R$ split an interval $I$ ($I\subset U\cup V$,
-$I\cap U\cap V=\varnothing$), with $a\in I\cap U$, $b\in I\cap V$, $a<b$.
-Let $s=\sup([a,b]\cap U)\in I$. If $s\in U$, then $s<b$ and $U$ contains
+If $I\subset\R$ is not an interval, some $c\notin I$ lies between two points
+of $I$, and $(-\infty,c)$, $(c,\infty)$ separate $I$. Conversely, suppose open
+sets $U$, $V$ of $\R$ split an interval $I$ ($I\subset U\cup V$, $I\cap U\cap
+V=\varnothing$), with $a\in I\cap U$, $b\in I\cap V$, $a<b$. Let
+$s=\sup([a,b]\cap U)\in I$. If $s\in U$, then $s<b$ and $U$ contains
 $[s,s+\eps)$; if $s\in V$, then $s>a$ and $V$ contains $(s-\eps,s]$, which
 then misses $U$. Both contradict the definition of $s$.
 \end{essproof}
 
 \begin{essthm}[3]{Continuous images; intermediate value theorem}{connectedness:thm:image}
-A continuous image of a connected topological space is connected. Hence,
-if $X$ is a
-connected space and $f\colon X\to\R$ is continuous, $f(X)$ is an interval:
-$f$
-takes every value between two of its values (\bk{connectedness:cor:ivt}).
-On a non-empty connected compact metric space, in particular on $[a,b]$,
-the image is $[\min f,\max f]$ (\bk{connectedness:cor:compact-intervals}).
+A continuous image of a connected topological space is connected. Hence, if
+$X$ is a connected space and $f\colon X\to\R$ is continuous, $f(X)$ is an
+interval: $f$ takes every value between two of its values
+(\bk{connectedness:cor:ivt}). On a non-empty connected compact metric space,
+in particular on $[a,b]$, the image is $[\min f,\max f]$
+(\bk{connectedness:cor:compact-intervals}).
 \end{essthm}
 
 \begin{essthm}[2]{Fixed points in dimension one}{connectedness:cor:fixed}
@@ -67,51 +60,45 @@ at $1$.
 \end{essthm}
 
 \begin{essthm}[3]{Unions, closures, products}{connectedness:prop:unions}
-In a topological space $X$,
-a union of connected sets with a common point is connected; more
-generally, so is a union of connected sets any two of which are joined by
-a finite chain of members, consecutive members meeting. If $A$ is
-connected and $A\subset B\subset\cl A$, then $B$ is connected; in
+In a topological space $X$, a union of connected sets with a common point is
+connected; more generally, so is a union of connected sets any two of which
+are joined by a finite chain of members, consecutive members meeting. If $A$
+is connected and $A\subset B\subset\cl A$, then $B$ is connected; in
 particular $\cl A$ is. A product of non-empty topological spaces, with the
-product topology, is connected if and
-only if every factor is (\bk{connectedness:thm:products}).
+product topology, is connected if and only if every factor is
+(\bk{connectedness:thm:products}).
 \end{essthm}
 
 \esssection{Components and paths}
 
 \begin{essdef}[3]{Component, totally disconnected}{connectedness:def:component}
-Let $X$ be a topological space.
-The component $C_x$ of $x\in X$ is the union of all connected sets
-containing
-$x$; it is the largest connected set containing $x$. The components
-partition $X$ and are closed; if there are finitely many, they are also
-open (\bk{connectedness:prop:components}). $X$ is totally disconnected if
-every component is a point.
+Let $X$ be a topological space. The component $C_x$ of $x\in X$ is the union
+of all connected sets containing $x$; it is the largest connected set
+containing $x$. The components partition $X$ and are closed; if there are
+finitely many, they are also open (\bk{connectedness:prop:components}). $X$ is
+totally disconnected if every component is a point.
 \end{essdef}
 
 \begin{essex}[2]{Components}{connectedness:ex:components}
 $\Q$, the irrationals and the Cantor set are totally disconnected, without
 being discrete. In $\{0\}\cup\{\frac1n:n\in\N\}\subset\R$ the component
-$\{0\}$ is not
-open. The components of an open subset of $\R$ are open intervals. The
-invertible $n\times n$ real matrices form a disconnected open set of
-$\R^{n\times n}$ ($\det$ takes both signs and never $0$).
+$\{0\}$ is not open. The components of an open subset of $\R$ are open
+intervals. The invertible $n\times n$ real matrices form a disconnected open
+set of $\R^{n\times n}$ ($\det$ takes both signs and never $0$).
 \end{essex}
 
 \begin{essdef}[3]{Path, path-connected}{connectedness:def:path}
-Let $X$ be a topological space.
-A path from $a$ to $b$ in $X$ is a continuous $\gamma\colon[0,1]\to X$ with
-$\gamma(0)=a$, $\gamma(1)=b$. $X$ is path-connected if any two points are
-joined by a path. Path-connected spaces are connected, and continuous
-images of path-connected spaces are path-connected
-(\bk{connectedness:thm:path-connected}).
+Let $X$ be a topological space. A path from $a$ to $b$ in $X$ is a continuous
+$\gamma\colon[0,1]\to X$ with $\gamma(0)=a$, $\gamma(1)=b$. $X$ is
+path-connected if any two points are joined by a path. Path-connected spaces
+are connected, and continuous images of path-connected spaces are
+path-connected (\bk{connectedness:thm:path-connected}).
 \end{essdef}
 
 \begin{essex}[3]{The topologist's sine curve}{connectedness:ex:sine}
-In $\R^2$,
-$S=\Gamma\cup J$ with $\Gamma=\{(x,\sin\frac1x):0<x\le1\}$ and $J=\{0\}
-\times[-1,1]$ is the closure of the path-connected set $\Gamma$, so it is
-connected; but no path joins $(0,0)$ to $(1,\sin1)$: connected does not
+In $\R^2$, $S=\Gamma\cup J$ with $\Gamma=\{(x,\sin\frac1x):0<x\le1\}$ and
+$J=\{0\} \times[-1,1]$ is the closure of the path-connected set $\Gamma$, so
+it is connected; but no path joins $(0,0)$ to $(1,\sin1)$: connected does not
 imply path-connected.
 \end{essex}
 
@@ -156,10 +143,9 @@ The set is a subset of a topological space, with the subspace topology.
   \item Components need not be open: $\{0\}$ in
         $\{0\}\cup\{\frac1n:n\in\N\}\subset\R$.
   \item Totally disconnected does not mean discrete: $\Q$, the Cantor set.
-  \item The interior of a connected set need not be connected: in $\R^2$,
-        two closed
-        discs of radius $1$ centred at $(\pm1,0)$ touch at the origin, and
-        their interior is two disjoint open discs
+  \item The interior of a connected set need not be connected: in $\R^2$, two
+        closed discs of radius $1$ centred at $(\pm1,0)$ touch at the origin,
+        and their interior is two disjoint open discs
         (\exr{connectedness:exr:interior}).
 \end{tight}
 \end{esspitfall}
