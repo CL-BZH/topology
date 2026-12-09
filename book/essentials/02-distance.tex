@@ -1,8 +1,7 @@
 % Essentials of Chapter 2: Distance to a Set
 \esschapter{ch:distance}{Distance to a Set}{The distance from a point to a
 set is an infimum; it is $1$-Lipschitz in the point, and being at distance
-zero from a set, or from the rest of it, defines adherent, isolated and
-accumulation points.}
+zero from the rest of a set defines isolated and accumulation points.}
 
 \esssection{Infima, diameter, distance}
 
@@ -10,13 +9,16 @@ accumulation points.}
 For subsets $T\subset T'$ of $[-\infty,+\infty]$: $\inf T'\le\inf T$ and $\sup
 T\le\sup T'$ (monotonicity). If $\inf T=m$ is real, then for every $\eps>0$
 some $t\in T$ has $t<m+\eps$ (approximation). If $c\le t$ for every $t\in T$,
-then $c\le\inf T$ (lower bounds). \inwords{every argument about distances to
+then $c\le\inf T$, and if $t\le c$ for every $t\in T$, then $\sup T\le c$
+(bounds). Here $\sup\varnothing=-\infty$ and $\inf\varnothing=+\infty$
+(\bk{distance:def:sup-inf}). \inwords{every argument about distances to
 sets is one of these three.}
 \end{essthm}
 
 \begin{essdef}[3]{Diameter, bounded set}{distance:def:diameter}
 Let $(X,d)$ be a metric space. For $A\subset X$, $\diam A=\sup\{d(a,b):a,b\in
-A\}$, and $A$ is bounded if $\diam A<\infty$. For a non-empty $S\subset\R$,
+A\}$ (so $\diam\varnothing=-\infty$), and $A$ is bounded if
+$\diam A<+\infty$. For a non-empty $S\subset\R$,
 $\diam S=\sup S-\inf S$ (\bk{distance:prop:diam-real}).
 \end{essdef}
 
@@ -118,7 +120,9 @@ Let $(X,d)$ be a metric space, $S\subset X$ non-empty and $z\in X$.
         fails
         ($\dist(\{0\},\{2\})=2>\dist(\{0\},[0,2])+\dist([0,2],\{2\})=0$).
   \item A nearest point of a set to a point of a metric space need not
-        exist, and need not be unique.
+        exist ($(0,1)$ has no point nearest to $2$), and need not be unique
+        ($1$ and $3$ are both nearest to $2$ in $[0,1]\cup[3,4]$)
+        (\bk{distance:ex:nearest}).
 \end{tight}
 \end{esspitfall}
 

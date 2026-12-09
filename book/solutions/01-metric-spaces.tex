@@ -135,18 +135,19 @@ divisible by $p$. So $x+y=p^{k+j}\frac{N'}{sv}$ and
 \]
 where $p^{-k}\ge p^{-l}$ because $k\le l$.
 
-$d_p$ is a metric: $\abs{x-y}_p\ge0$ with equality if and only if $x=y$;
+$\delta_p$ is a metric: $\abs{x-y}_p\ge0$ with equality if and only if $x=y$;
 $\abs{y-x}_p=\abs{-(x-y)}_p=\abs{x-y}_p$ (replace $r$ by $-r$); and with
 $x-y=(x-z)+(z-y)$,
 \[
-  d_p(x,y)\le\max\{d_p(x,z),d_p(z,y)\}\le d_p(x,z)+d_p(z,y).
+  \delta_p(x,y)\le\max\{\delta_p(x,z),\delta_p(z,y)\}
+  \le\delta_p(x,z)+\delta_p(z,y).
 \]
 The first inequality is the ultrametric property.
 
-\emph{(c)} With $p=3$: $9=3^2\cdot\frac11$, so $d_3(0,9)=3^{-2}=\frac19$;
-$\frac19=3^{-2}\cdot\frac11$, so $d_3(0,\frac19)=3^{2}=9$; $10-1=9$, so
-$d_3(1,10)=\frac19$; $2-\frac52=-\frac12=3^0\cdot\frac{-1}{2}$, so
-$d_3(2,\frac52)=3^0=1$. Large powers of $3$ are $3$-adically small.
+\emph{(c)} With $p=3$: $9=3^2\cdot\frac11$, so $\delta_3(0,9)=3^{-2}=\frac19$;
+$\frac19=3^{-2}\cdot\frac11$, so $\delta_3(0,\frac19)=3^{2}=9$; $10-1=9$, so
+$\delta_3(1,10)=\frac19$; $2-\frac52=-\frac12=3^0\cdot\frac{-1}{2}$, so
+$\delta_3(2,\frac52)=3^0=1$. Large powers of $3$ are $3$-adically small.
 
 % ---------------------------------------------------------------------
 \solution{metric-spaces:exr:railway}

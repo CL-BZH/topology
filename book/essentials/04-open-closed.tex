@@ -13,10 +13,11 @@ and the sphere $S(x;r)=\{y\in X:d(x,y)=r\}$.
 \end{essdef}
 
 \begin{essthm}[3]{Closure, interior and boundary with balls}{open-closed:prop:balls-cl-int}
-Let $(X,d)$ be a metric space, $A\subset X$ and $x\in X$. Then $x\in\cl A$ if
-and only if every open ball $\ball xr$ meets $A$; $x\in\interior A$ if and
-only if some open ball $\ball xr$ is contained in $A$; $x\in\bd A$ if and only
-if every open ball $\ball xr$ meets both $A$ and $A^c$.
+Let $(X,d)$ be a metric space, $A\subset X$, $A^c=X\setminus A$ and $x\in X$.
+Then $x\in\cl A$ if and only if every open ball $\ball xr$, $r>0$, meets $A$;
+$x\in\interior A$ if and only if some open ball $\ball xr$, $r>0$, is
+contained in $A$; $x\in\bd A$ if and only if every open ball $\ball xr$,
+$r>0$, meets both $A$ and $A^c$.
 \end{essthm}
 
 \begin{essdef}[3]{Open set, closed set}{open-closed:def:open-closed}

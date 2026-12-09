@@ -207,11 +207,13 @@ $\ball ys\subset\ball xr$; by \cref{open-closed:thm:criteria}~(i), $\ball
 xr$ is open. For the closed ball, let $y\notin\cball xr$, so $d(x,y)>r$, and
 $s=d(x,y)-r>0$. For $z\in\ball ys$, the reverse triangle inequality gives
 $d(x,z)\ge d(x,y)-d(y,z)>r$, so $\ball ys$ lies in the complement of
-$\cball xr$: the complement is open and the closed ball is closed. The
-sphere $S(x;r)$ is the intersection of the closed ball with the complement
-of the open ball, both closed; intersections of closed sets are closed by
-\cref{open-closed:thm:topology} below, whose proof does not use this
-statement.
+$\cball xr$: the complement is open and the closed ball is closed. For
+the sphere $S(x;r)$, let $y\notin S(x;r)$, so $s=\abs{d(x,y)-r}>0$. For
+$z\in\ball ys$, $\abs{d(x,z)-d(x,y)}\le d(y,z)<s$ by the triangle
+inequality, so $d(x,z)\ne r$ (it lies strictly between $d(x,y)-s$ and
+$d(x,y)+s$, an interval that does not contain $r$). So $\ball ys$ lies in
+the complement of the sphere, which is open, and the sphere is
+closed.
 
 (ii) $\interior{(\interior A)}=\interior A$
 (\cref{closure-interior:thm:idempotent}), so $\interior A$ is open. If $U$ is
@@ -684,7 +686,9 @@ $y$ is not an interior point of it.}
 
 \begin{pitfall}[Without a norm, balls can surprise]
 \Cref{open-closed:thm:normed-balls} uses the segments $x+t(y-x)$, which a
-general metric space does not have. In $\Z$, $\ball01=\{0\}$ is its own
+general metric space does not have. In $\Z$, distinct integers are at
+distance at least $1$ (their difference is a non-zero integer), so
+$\ball01=\{0\}$; it is its own
 closure, $\cball01=\{-1,0,1\}$ is its own interior, and $\diam\ball01=0$ instead
 of $2$ (\cref{open-closed:exr:integer-balls}). In a discrete space
 with at least two points, $\diam\ball x2=1<4$.
@@ -813,6 +817,6 @@ closures and interiors, and $\diam\ball0r$ for every $r>0$. Compare with
 In $\R^n$, show that $B_2(x;\eps)\subset B_\infty(x;\eps)\subset
 B_2(x;\sqrt n\,\eps)$, where $B_p$ denotes a ball for $d_p$, and that the
 factor $\sqrt n$ cannot be replaced by a smaller number. For $n=784$ and
-$\eps=0.1$, what is the largest Euclidean length of a perturbation allowed by
-the $d_\infty$-ball?
+$\eps=0.1$, what is the supremum of the Euclidean lengths of the
+perturbations allowed by the open $d_\infty$-ball?
 \end{exercise}

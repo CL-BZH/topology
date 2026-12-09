@@ -111,11 +111,13 @@ in $A$ or in $A^c$, and its distance to the set that contains it is $0$.
   \draw[bookaccent] (1.3,0.9) circle (0.45);
   \draw[->,bookaccent] (1.3,0.9) -- ++(0.45,0) node[midway,above,font=\scriptsize] {$r$};
   % boundary point on the dashed part (not in A)
-  \coordinate (y) at (2.771,1.948);
+  \path (3.3,0.7) .. controls (3.6,2.6) and (0.3,2.8) .. (-0.2,1.2)
+    coordinate[pos=0.3] (y);
   \fill (y) circle (1.3pt) node[above right=5pt] {$y$};
   \draw[bookpitfall] (y) circle (0.3);
   % boundary point on the solid part (in A)
-  \coordinate (w) at (0.551,-0.009);
+  \path (-0.2,1.2) .. controls (-0.3,-0.4) and (2.5,-0.8) .. (3.3,0.7)
+    coordinate[pos=0.35] (w);
   \fill (w) circle (1.3pt) node[below left=5pt] {$w$};
   \draw[bookpitfall] (w) circle (0.3);
   % exterior point
@@ -250,22 +252,28 @@ Start from $I_0=[0,1]$. Remove its open middle third
 $(\frac13,\frac23)$: what remains, $I_1=[0,\frac13]\cup[\frac23,1]$, is
 the union of $2$ closed intervals of length $\frac13$. Remove the open
 middle third of each of them: $I_2$ is the union of $4$ closed intervals of
-length $\frac19$, and so on (\cref{closure-interior:fig:cantor}). The next
-lemma makes the construction precise.
+length $\frac19$, and so on (\cref{closure-interior:fig:cantor}). The
+following definition and lemma make the construction precise.
+
+\begin{definition}[Stages of the Cantor set]
+\label{closure-interior:def:cantor-stages}
+Let $\mathcal J_0=\{[0,1]\}$, and for $n\ge0$ let $\mathcal J_{n+1}$ be the
+family of the intervals $[a,a+\frac{b-a}3]$ and $[b-\frac{b-a}3,b]$ for
+$[a,b]\in\mathcal J_n$. Let $I_n$ be the union of the intervals of
+$\mathcal J_n$, called the intervals of $I_n$.
+\end{definition}
 
 \begin{lemma}[The stages of the construction]
 \label{closure-interior:lem:cantor-stages}
-Let $I_0=[0,1]$. If $I_n$ is the union of $2^n$ pairwise disjoint closed
-intervals of length $3^{-n}$, let $I_{n+1}$ be obtained by replacing each of
-them, $[u,u+3^{-n}]$, by the two intervals $[u,u+3^{-n-1}]$ and
-$[u+2\cdot3^{-n-1},u+3^{-n}]$. Then for every $n$, $I_n$ is the union of
-$2^n$ pairwise disjoint closed intervals of length $3^{-n}$, and
-$I_{n+1}\subset I_n$.
+For every $n$, $\mathcal J_n$ consists of $2^n$ pairwise disjoint closed
+intervals of length $3^{-n}$, and $I_{n+1}\subset I_n$.
 \end{lemma}
 
 \begin{proof}
-By induction on $n$; the case $n=0$ is $I_0=[0,1]$. Suppose the statement
-holds for $I_n$. Each interval $J=[u,u+3^{-n}]$ of $I_n$ is replaced by two
+By induction on $n$; the case $n=0$ is $\mathcal J_0=\{[0,1]\}$. Suppose
+the statement holds for $n$. Each interval $J=[u,u+3^{-n}]$ of
+$\mathcal J_n$ gives the two intervals $[u,u+3^{-n-1}]$ and
+$[u+2\cdot3^{-n-1},u+3^{-n}]$ of $\mathcal J_{n+1}$, two
 closed intervals of length $3^{-n-1}$ contained in $J$, and disjoint from each
 other since the first ends at $u+3^{-n-1}$ and the second starts at
 $u+2\cdot3^{-n-1}$. Two new intervals coming from different intervals of
@@ -278,7 +286,7 @@ interval of $I_n$.
 \begin{definition}[Cantor set]
 \label{closure-interior:def:cantor}
 The \emph{Cantor set} is $K=\bigcap_{n\ge0}I_n$, where the sets $I_n$ are
-those of \cref{closure-interior:lem:cantor-stages}.
+those of \cref{closure-interior:def:cantor-stages}.
 \end{definition}
 
 \begin{figure}[ht]

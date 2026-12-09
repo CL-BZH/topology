@@ -74,8 +74,9 @@ a continuous non-negative function with zero integral vanishes
 A norm on a vector space $V$ over $\K$ ($\R$ or $\C$) is a function
 $\norm\cdot\colon V\to\R$ with $\norm v\ge0$, $\norm v=0$ only for $v=0$,
 $\norm{\lambda v}=\abs\lambda\norm v$ and $\norm{u+v}\le\norm u+\norm v$.
-Then $d(u,v)=\norm{u-v}$ is a metric, translation invariant and
-homogeneous (\bk{metric-spaces:prop:norm-metric}); conversely, a metric
+Then $d(u,v)=\norm{u-v}$ is a metric, translation invariant
+($d(u+w,v+w)=d(u,v)$) and homogeneous ($d(\lambda u,\lambda v)=\abs\lambda
+d(u,v)$) (\bk{metric-spaces:prop:norm-metric}); conversely, a metric
 with these two properties comes from the norm $\norm v=d(v,0)$
 (\bk{metric-spaces:prop:metric-norm}).
 \end{essdef}
@@ -121,10 +122,12 @@ inverse of a bijective isometry, are isometries
 \begin{essthm}[3]{Product metrics}{metric-spaces:thm:product}
 Let $(X_i,d_i)$, $i=1,\dots,n$, be metric spaces and $X=X_1\times\dots \times
 X_n$. For $p\in[1,\infty]$,
-$\mu_p(a,b)=\norm{(d_1(a_1,b_1),\dots,d_n(a_n,b_n))}_p$ is a metric on $X$,
+$\mu_p(a,b)=\norm{(d_1(a_1,b_1),\dots,d_n(a_n,b_n))}_p$, with the $p$-norm
+of $\R^n$, is a metric on $X$,
 and $\mu_\infty\le\mu_p\le\mu_1\le n\,\mu_\infty$. Every metric between
-$\mu_\infty$ and $\mu_1$ (conserving) makes each factor an isometric copy of a
-slice (\bk{metric-spaces:prop:conserving}).
+$\mu_\infty$ and $\mu_1$ (conserving) makes each factor $X_j$ isometric to
+each slice $\{x\in X:x_i=a_i\text{ for }i\ne j\}$
+(\bk{metric-spaces:prop:conserving}).
 \end{essthm}
 
 \begin{essdef}[1]{Pseudometric and metric quotient}{metric-spaces:def:pseudometric}
@@ -157,7 +160,10 @@ classes (\bk{metric-spaces:lem:zero-classes},
         $\norm{(1,1)}_{1/2}=4>\norm{(1,0)}_{1/2}+\norm{(0,1)}_{1/2}=2$.
   \item A map that preserves norms need not preserve distances:
         $x\mapsto\abs x$ on $\R$. For linear maps it does.
-  \item $\min\{d,e\}$ of two metrics on the same set need not be a metric
+  \item $\min\{d,e\}$ of two metrics on the same set need not be a metric:
+        on $\R^2$, with $d$ and $e$ given by the norms $\abs{x_1}+2\abs{x_2}$
+        and $2\abs{x_1}+\abs{x_2}$, the points $a=(0,0)$, $c=(1,0)$,
+        $b=(1,1)$ give $\min\{d,e\}(a,b)=3>1+1$
         (\exr{metric-spaces:exr:sum-max}).
 \end{tight}
 \end{esspitfall}

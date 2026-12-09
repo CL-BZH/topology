@@ -5,7 +5,9 @@
 \solution{open-closed:exr:classify}
 \emph{$K=\{\frac1n:n\in\N\}\cup\{0\}$ in $\R$: closed, not open.} Let
 $x\notin K$. If $x<0$ or $x>1$, then $\dist(x,K)\ge\dist(x,[0,1])>0$.
-Otherwise $\frac1{n+1}<x<\frac1n$ for some $n$, and the points of $K$ closest
+Otherwise $0<x\le1$ and $x\ne\frac1n$ for every $n$; with
+$n=\lfloor\frac1x\rfloor\ge1$, $n\le\frac1x<n+1$ and $\frac1x\ne n$, so
+$\frac1{n+1}<x<\frac1n$, and the points of $K$ closest
 to $x$ on either side are $\frac1{n+1}$ and $\frac1n$; so
 $\dist(x,K)=\min\{x-\frac1{n+1},\frac1n-x\}>0$. Hence $K^c$ is open and $K$
 is closed (Theorem~\ref*{book-open-closed:thm:criteria}). It is not open:
