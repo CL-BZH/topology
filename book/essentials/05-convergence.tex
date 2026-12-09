@@ -137,7 +137,9 @@ $\R^n$ or $\C$, with the Euclidean metric or any $d_p$.
 \begin{essproof}[3]{Completeness of $\R$}{convergence:thm:R-complete}
 A Cauchy sequence in $\R$ is bounded, so by Bolzano--Weierstrass it has a
 convergent subsequence; a Cauchy sequence with a convergent subsequence
-converges. For $\R^n$, apply this to each coordinate.
+converges. For $\R^n$ the argument is the same, with Bolzano--Weierstrass
+in $\R^n$; the $d_p$ have the same bounded sets and the same convergent
+sequences, and $\C$ is $\R^2$.
 \end{essproof}
 
 \begin{essthm}[2]{Summable steps}{convergence:prop:summable}
@@ -177,8 +179,10 @@ Let $(X,d)$ be a metric space, $(x_n)$ a sequence in $X$ and $A\subset X$.
   \item Small steps are not enough: the partial sums $x_n$ of the harmonic
         series have steps $\frac1{n+1}\to0$, but $x_{2n}-x_n\ge\frac12$ and
         $x_n\to\infty$. Summable steps suffice.
-  \item Being Cauchy depends on the metric, not only on the topology
-        (\bk{convergence:ex:cauchy-metric}).
+  \item Being Cauchy depends on the metric, not only on the topology: on
+        $(0,\infty)$, the Euclidean metric and $\abs{\frac1a-\frac1b}$ have
+        the same convergent sequences, but $(n)$ is Cauchy only for the
+        second (\bk{convergence:ex:cauchy-metric}).
 \end{tight}
 \end{esspitfall}
 

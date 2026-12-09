@@ -227,8 +227,9 @@ and $\abs{\lambda_n}\le\abs\lambda+1$ for large $n$, so the right side tends
 to $0$. Finally $\abs{\norm{x_n}-\norm x}\le\norm{x_n-x}$.
 \end{proof}
 
-With $X=\K$ this contains the familiar rules for sums and products of real
-or complex sequences (for products, apply it with $x_n\in\K$ as well).
+With $X=\K$, normed by the absolute value, this gives the familiar rules
+for sums and products of real or complex sequences (for products, apply it
+with $x_n\in\K$ as well); see also \emph{Real Analysis}, Theorem~3.9.
 
 \begin{lemma}[Limits preserve weak inequalities]
 \label{convergence:lem:inequalities}
@@ -521,12 +522,15 @@ particular there is a cluster point, that is, a convergent subsequence.
 
 \emph{Step 4: $\R^n$.} Let $(x^{(k)})$ be bounded for $d_p$. Since
 $\abs{x_i}\le\norm x_p$ (\cref{metric-spaces:prop:norm-comparison}), each
-coordinate sequence is a bounded real sequence. Extract a subsequence along which the
-first coordinates converge, then from it a further subsequence along which
-the second coordinates converge, and so on. After $n$ extractions all
-coordinates converge, and so does the subsequence
-(\cref{convergence:thm:product}): a subsequence of a sequence whose $i$-th
-coordinates converge still has convergent $i$-th coordinates.
+coordinate sequence $(x^{(k)}_i)_k$ is a bounded real sequence. Let
+$N_0=\N$. Given an infinite set $N_{i-1}\subset\N$, the $i$-th coordinates
+$x^{(k)}_i$, $k\in N_{i-1}$ in increasing order, form a bounded real
+sequence, which has a convergent subsequence by Steps~1--3; let
+$N_i\subset N_{i-1}$ be its (infinite) set of indices. Along $N_n$, listed
+in increasing order, the $i$-th coordinates converge for every $i\le n$,
+because $N_n\subset N_i$ and a subsequence of a convergent sequence
+converges to the same limit. So the subsequence $(x^{(k)})_{k\in N_n}$
+converges (\cref{convergence:thm:product}).
 \end{proof}
 
 % =====================================================================
@@ -561,6 +565,7 @@ N$, $x_m,x_n\in T_N$, so $d(x_m,x_n)\le\diam T_N<\eps$.
   \item Every Cauchy sequence is bounded.
   \item A Cauchy sequence with a convergent subsequence converges, to the
         same limit.
+  \item A subsequence of a Cauchy sequence is Cauchy.
 \end{enumerate}
 \end{proposition}
 
@@ -575,6 +580,8 @@ bounded.
 $d(x_m,x_n)<\frac\eps2$ for $m,n\ge N$, and then $k$ with $n_k\ge N$ and
 $d(x_{n_k},x)<\frac\eps2$. For $n\ge N$,
 $d(x_n,x)\le d(x_n,x_{n_k})+d(x_{n_k},x)<\eps$.
+(iv) If $d(x_m,x_n)<\eps$ for $m,n\ge N$, then for $k,l\ge N$ also
+$n_k\ge k\ge N$ and $n_l\ge N$, so $d(x_{n_k},x_{n_l})<\eps$.
 \end{proof}
 
 \begin{theorem}[Completeness of $\R$ and $\R^n$]

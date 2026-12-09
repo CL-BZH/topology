@@ -135,9 +135,12 @@ Let $f_n\colon S\to Y$ be maps from a set $S$ to a metric space $(Y,e)$.
 \begin{esspitfall}
 \begin{tight}
   \item Bounded does not imply totally bounded outside $\R^n$: the unit
-        ball of $\ell^\infty$ is bounded and not totally bounded.
+        ball of $\ell^\infty$ is bounded and not totally bounded, as the
+        unit vectors $e^{(k)}$ are pairwise at distance $1$
+        (\bk{boundedness:ex:not-tb}).
   \item ``Closed and bounded'' depends on the metric, not only on the open
-        sets (\bk{boundedness:ex:metric}).
+        sets: $\R$ is closed and bounded for $\min\{d,1\}$, which has the
+        same open sets as the Euclidean metric $d$ (\bk{boundedness:ex:metric}).
   \item Which limit? A sequence of maps into a metric space can only
         converge uniformly to its pointwise limit.
 \end{tight}
@@ -145,17 +148,19 @@ Let $f_n\colon S\to Y$ be maps from a set $S$ to a metric space $(Y,e)$.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{boundedness:exr:two-limits}: decide whether two sequences of
-        functions converge uniformly (\stars{3}).
+  \item \exr{boundedness:exr:two-limits}: $\frac x{1+nx^2}\to0$ uniformly
+        on $\R$, while $nxe^{-nx}\to0$ pointwise but not uniformly on
+        $[0,\infty)$ (\stars{3}).
   \item \exr{boundedness:exr:products}: products of uniformly convergent
         sequences of real functions on a set converge uniformly when the
         limits are bounded; boundedness cannot be dropped ($f_n(x)=x$,
         $g_n=\frac1n$ on $\R$) (\stars{2}).
   \item \exr{boundedness:exr:intervals}: the Hausdorff distance between two
-        closed intervals.
+        closed intervals is $h([a,b],[c,d])=\max\{\abs{a-c},\abs{b-d}\}$
+        (\stars{2}).
   \item \exr{boundedness:exr:separable}: a totally bounded metric space
         has a countable dense subset (\stars{2}).
   \item \exr{boundedness:exr:hilbert-cube}: $\{x\in\ell^\infty:\abs{x_n}\le
-        \frac1n\}$ is totally bounded.
+        \frac1n\}$ is totally bounded (\stars{1}).
 \end{tight}
 \end{essexercises}

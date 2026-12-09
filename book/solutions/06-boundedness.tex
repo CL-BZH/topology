@@ -47,19 +47,15 @@ and $h(I_k,K)\le3^{-k}\to0$.
 
 % ---------------------------------------------------------------------
 \solution{boundedness:exr:cube}
-\emph{Net.} Each $t\in[0,1]$ lies in one of the intervals
-$[\frac{j-1}m,\frac jm]$, whose midpoint is $\frac{2j-1}{2m}$, so
-$\abs{t-\frac{2j-1}{2m}}\le\frac1{2m}$. Since $m>\frac1{2\eps}$,
-$\frac1{2m}<\eps$. Given $x\in[0,1]^n$, choose such a midpoint for each
-coordinate; the resulting grid point is at $d_\infty$-distance less than
-$\eps$ from $x$.
-
-\emph{Lower bound.} The $m$ numbers $0,2\eps,4\eps,\dots,2(m-1)\eps$ lie in
-$[0,1]$, since $2(m-1)\eps=2\eps\lfloor\frac1{2\eps}\rfloor\le1$. The $m^n$
-points of $[0,1]^n$ with these coordinates are pairwise at $d_\infty$-distance
-at least $2\eps$. Two points of a ball $\ball y\eps$ are at distance less than
-$2\eps$, so each ball of an $\eps$-net contains at most one of these points.
-An $\eps$-net therefore has at least $m^n$ points.
+Each $t\in[0,1]$ lies in one of the intervals $[\frac{j-1}m,\frac jm]$,
+whose midpoint is $\frac{2j-1}{2m}$, so $\abs{t-\frac{2j-1}{2m}}\le
+\frac1{2m}$. Given $x\in[0,1]^2$, choose such a midpoint for each
+coordinate; the grid point $g$ obtained satisfies $d_2(x,g)\le
+\sqrt{2\cdot\frac1{4m^2}}=\frac1{\sqrt2\,m}$, and $\frac1{\sqrt2\,m}<\eps$
+because $m>\frac1{\sqrt2\,\eps}$. For $\eps=0.1$, $\frac1{\sqrt2\,\eps}=
+5\sqrt2\approx7.07$, so $m=8$ and $N\le64$ for $d_2$, against
+$N=6^2=36$ for $d_\infty$: the $d_2$-balls are smaller than the
+$d_\infty$-balls of the same radius.
 
 % ---------------------------------------------------------------------
 \solution{boundedness:exr:hilbert-cube}

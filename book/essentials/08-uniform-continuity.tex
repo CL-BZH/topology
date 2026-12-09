@@ -80,9 +80,16 @@ projections of a finite product of metric spaces with a product metric $\mu_p$
 and evaluations $f\mapsto f(x)$ on the space $\Bnd(S,Y)$ of bounded maps from
 a set $S$ to a metric space $Y$ with $d_\infty$ are $1$-Lipschitz. A bounded
 linear map $T\colon V\to W$ between normed spaces is Lipschitz with
-$\operatorname{Lip}(T)=\norm T=\sup_{x\ne0}\frac{\norm{Tx}}{\norm x}=
-\sup_{\norm x\le1}\norm{Tx}$, the operator norm (if $V\ne\{0\}$).
+constant its operator norm (\bk{uniform-continuity:def:operator-norm}).
 \end{essex}
+
+\begin{essthm}[3]{Operator norm}{uniform-continuity:prop:operator-norm}
+For a linear map $T\colon V\to W$ between normed spaces with $V\ne\{0\}$,
+$\norm T=\sup_{x\ne0}\frac{\norm{Tx}}{\norm x}\in[0,\infty]$ (and $\norm
+T=0$ if $V=\{0\}$). It is finite iff $T$ is bounded, and then
+$\norm{Tx}\le\norm T\norm x$; for $V\ne\{0\}$, $\norm T=\sup_{\norm
+x\le1}\norm{Tx}=\sup_{\norm x=1}\norm{Tx}=\operatorname{Lip}(T)$.
+\end{essthm}
 
 \begin{essthm}[2]{Mean value inequality}{uniform-continuity:thm:mvt}
 A differentiable function $f\colon I\to\R$ on an interval $I\subset\R$ is
@@ -160,11 +167,13 @@ Let $f\colon X\to Y$ be a map between metric spaces $(X,d)$ and $(Y,e)$.
         function on $\R$ is uniformly continuous (\stars{2}).
   \item \exr{uniform-continuity:exr:uniform-limit}: uniform limits of
         uniformly continuous maps between metric spaces are uniformly
-        continuous.
+        continuous, and pointwise limits of $L$-Lipschitz maps are
+        $L$-Lipschitz (\stars{2}).
   \item \exr{uniform-continuity:exr:mcshane}: a real-valued $L$-Lipschitz
         function on a non-empty subset $A$ of a metric space $X$ extends
         to an $L$-Lipschitz function on $X$ (\stars{2}).
-  \item \exr{uniform-continuity:exr:network}: a Lipschitz constant for a
-        neural network.
+  \item \exr{uniform-continuity:exr:network}: a neural network with
+        $1$-Lipschitz activations has $\operatorname{Lip}(F)\le\norm{W_k}
+        \cdots\norm{W_1}$ (\stars{2}).
 \end{tight}
 \end{essexercises}

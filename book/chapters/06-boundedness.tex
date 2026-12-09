@@ -101,6 +101,7 @@ means different things for metrics with the same topology.
 Let $S$ be a non-empty set and $(Y,e)$ a metric space. A map $f\colon S\to
 Y$ is \emph{bounded} if $f(S)$ is bounded. The set of bounded maps is
 $\Bnd(S,Y)$, with the \emph{supremum metric}
+(\cref{boundedness:prop:sup-metric})
 \[
   d_\infty(f,g)=\sup_{x\in S}e\bigl(f(x),g(x)\bigr).
 \]
@@ -111,7 +112,8 @@ sequence space $\ell^\infty$.
 
 \begin{proposition}
 \label{boundedness:prop:sup-metric}
-$d_\infty$ is a metric on $\Bnd(S,Y)$.
+For $f,g\in\Bnd(S,Y)$, $d_\infty(f,g)$ is finite, and $d_\infty$ is a
+metric on $\Bnd(S,Y)$.
 \end{proposition}
 
 \begin{proof}
@@ -136,7 +138,8 @@ so it lies in the closed set $f(S)$; likewise the infimum.
 
 The converse fails: $f(x)=x$ on $S=\{0\}\cup(\frac14,\frac34)\cup\{1\}$
 attains its bounds $0$ and $1$, but its range $S$ is not closed.
-\Cref{ch:metric-compactness} gives the usual sufficient condition: continuity on a compact set.
+\Cref{ch:metric-compactness} gives the usual sufficient condition: continuity on
+a compact set.
 
 % =====================================================================
 \section{Uniform and pointwise convergence}
@@ -202,10 +205,14 @@ $f(S)\subset\ball w{r+1}$. (iii) is the definition.
   axis lines=left,xtick={0,0.2,0.5,1},xticklabels={$0$,$\frac15$,$\frac12$,$1$},
   ytick={1},tick label style={font=\small},
   legend style={font=\scriptsize,draw=none,at={(0.98,0.95)},anchor=north east}]
-  \addplot[thick,bookaccent,domain=0:1,samples=400] {max(0,1-abs(2*x-1))}; \addlegendentry{$n=2$}
-  \addplot[thick,bookdef,domain=0:1,samples=400] {max(0,1-abs(3*x-1))}; \addlegendentry{$n=3$}
-  \addplot[thick,bookexample,domain=0:1,samples=400] {max(0,1-abs(5*x-1))}; \addlegendentry{$n=5$}
-  \addplot[thick,bookpitfall,domain=0:1,samples=400] {max(0,1-abs(10*x-1))}; \addlegendentry{$n=10$}
+  \addplot[thick,bookaccent,domain=0:1,samples=400] {max(0,1-abs(2*x-1))};
+  \addlegendentry{$n=2$}
+  \addplot[thick,bookdef,domain=0:1,samples=400] {max(0,1-abs(3*x-1))};
+  \addlegendentry{$n=3$}
+  \addplot[thick,bookexample,domain=0:1,samples=400] {max(0,1-abs(5*x-1))};
+  \addlegendentry{$n=5$}
+  \addplot[thick,bookpitfall,domain=0:1,samples=400] {max(0,1-abs(10*x-1))};
+  \addlegendentry{$n=10$}
 \end{axis}
 \end{tikzpicture}
 \caption{The moving bumps $f_n(x)=\max\{0,1-\abs{nx-1}\}$ of
@@ -310,7 +317,8 @@ $r$-neighbourhood of the other.
     \draw[thick,bookdef] (0,0) circle (1);
     \node[bookaccent] at (-1.35,1.05) {$A$};
     \node[bookdef] at (0,0.35) {$B$};
-    \draw[<->,bookpitfall,thick] (30:1) -- (30:2) node[midway,above left=-1pt,font=\small] {$1$};
+    \draw[<->,bookpitfall,thick] (30:1) -- (30:2) node[midway,above
+    left=-1pt,font=\small] {$1$};
     \node[font=\small,align=center] at (0,-2.55) {$h(A,B)=1$, $\dist(A,B)=0$};
   \end{scope}
   \begin{scope}[xshift=3.2cm,yshift=0.6cm,x=6cm]
@@ -322,9 +330,11 @@ $r$-neighbourhood of the other.
   \fill[bookpitfall] (0.7500,-0.35) circle (2pt);
   \fill[bookpitfall] (1.0000,-0.35) circle (2pt);
     \node[bookpitfall,left,font=\small] at (-0.02,-0.35) {$F_4$};
-    \draw[dashed] (0.25,-0.35) -- (0.25,0); \draw[dashed] (0.375,-0.2) -- (0.375,0.2);
+    \draw[dashed] (0.25,-0.35) -- (0.25,0); \draw[dashed] (0.375,-0.2) --
+    (0.375,0.2);
     \fill (0.375,0) circle (1.6pt);
-    \draw[<->,bookdef] (0.25,0.3) -- (0.375,0.3) node[midway,above,font=\small] {$\frac18$};
+    \draw[<->,bookdef] (0.25,0.3) -- (0.375,0.3) node[midway,above,font=\small]
+    {$\frac18$};
     \foreach \k/\l in {0/0,1/1} {\node[below,font=\small] at (\k,-0.45) {$\l$};}
     \node[font=\small,align=center] at (0.5,-1.35) {$h(F_4,[0,1])=\frac18$};
   \end{scope}
@@ -472,7 +482,13 @@ For the cube $[0,1]^n$ with $d_\infty$, let $m=\lfloor\frac1{2\eps}\rfloor+1$,
 so that $\frac1{2m}<\eps$. Every point of $[0,1]$ is within $\frac1{2m}$ of
 one of the numbers $\frac{2j-1}{2m}$, $j=1,\dots,m$, so the $m^n$ points with
 these coordinates form an $\eps$-net, and $N([0,1]^n,\eps)\le m^n$. In fact
-$N([0,1]^n,\eps)=m^n$ (\cref{boundedness:exr:cube}). For $\eps=0.1$ and $n=100$ this is $6^{100}$,
+$N([0,1]^n,\eps)=m^n$. The $m$ numbers $0,2\eps,\dots,2(m-1)\eps$ lie in
+$[0,1]$, since $2(m-1)\eps=2\eps\lfloor\frac1{2\eps}\rfloor\le1$, and the
+$m^n$ points with these coordinates are pairwise at $d_\infty$-distance at
+least $2\eps$. Two points of a ball $\ball y\eps$ are at distance less than
+$2\eps$, so each ball of an $\eps$-net contains at most one of them: an
+$\eps$-net has at least $m^n$ points. For $\eps=0.1$ and $n=100$ this is
+$6^{100}$,
 about $6.5\times10^{77}$.
 \end{example}
 
@@ -480,22 +496,38 @@ about $6.5\times10^{77}$.
 \centering
 \begin{tikzpicture}[scale=4.2]
   \draw[very thick,bookaccent] (0,0) rectangle (1,1);
-  \draw[bookdef,fill=bookdef,fill opacity=0.07] (-0.0250,-0.0250) rectangle (0.2750,0.2750);
-  \draw[bookdef,fill=bookdef,fill opacity=0.07] (-0.0250,0.2250) rectangle (0.2750,0.5250);
-  \draw[bookdef,fill=bookdef,fill opacity=0.07] (-0.0250,0.4750) rectangle (0.2750,0.7750);
-  \draw[bookdef,fill=bookdef,fill opacity=0.07] (-0.0250,0.7250) rectangle (0.2750,1.0250);
-  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.2250,-0.0250) rectangle (0.5250,0.2750);
-  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.2250,0.2250) rectangle (0.5250,0.5250);
-  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.2250,0.4750) rectangle (0.5250,0.7750);
-  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.2250,0.7250) rectangle (0.5250,1.0250);
-  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.4750,-0.0250) rectangle (0.7750,0.2750);
-  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.4750,0.2250) rectangle (0.7750,0.5250);
-  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.4750,0.4750) rectangle (0.7750,0.7750);
-  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.4750,0.7250) rectangle (0.7750,1.0250);
-  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.7250,-0.0250) rectangle (1.0250,0.2750);
-  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.7250,0.2250) rectangle (1.0250,0.5250);
-  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.7250,0.4750) rectangle (1.0250,0.7750);
-  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.7250,0.7250) rectangle (1.0250,1.0250);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (-0.0250,-0.0250) rectangle
+  (0.2750,0.2750);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (-0.0250,0.2250) rectangle
+  (0.2750,0.5250);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (-0.0250,0.4750) rectangle
+  (0.2750,0.7750);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (-0.0250,0.7250) rectangle
+  (0.2750,1.0250);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.2250,-0.0250) rectangle
+  (0.5250,0.2750);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.2250,0.2250) rectangle
+  (0.5250,0.5250);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.2250,0.4750) rectangle
+  (0.5250,0.7750);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.2250,0.7250) rectangle
+  (0.5250,1.0250);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.4750,-0.0250) rectangle
+  (0.7750,0.2750);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.4750,0.2250) rectangle
+  (0.7750,0.5250);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.4750,0.4750) rectangle
+  (0.7750,0.7750);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.4750,0.7250) rectangle
+  (0.7750,1.0250);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.7250,-0.0250) rectangle
+  (1.0250,0.2750);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.7250,0.2250) rectangle
+  (1.0250,0.5250);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.7250,0.4750) rectangle
+  (1.0250,0.7750);
+  \draw[bookdef,fill=bookdef,fill opacity=0.07] (0.7250,0.7250) rectangle
+  (1.0250,1.0250);
   \fill[bookpitfall] (0.1250,0.1250) circle (0.012);
   \fill[bookpitfall] (0.1250,0.3750) circle (0.012);
   \fill[bookpitfall] (0.1250,0.6250) circle (0.012);
@@ -514,7 +546,8 @@ about $6.5\times10^{77}$.
   \fill[bookpitfall] (0.8750,0.8750) circle (0.012);
   \foreach \t/\l in {0/0,1/1} {\node[below,font=\small] at (\t,-0.02) {$\l$};
     \node[left,font=\small] at (-0.02,\t) {$\l$};}
-  \draw[<->] (0.875,1.08) -- (1.025,1.08) node[midway,above,font=\small] {$\eps$};
+  \draw[<->] (0.875,1.08) -- (1.025,1.08) node[midway,above,font=\small]
+  {$\eps$};
 \end{tikzpicture}
 \caption{An $\eps$-net for the square $([0,1]^2,d_\infty)$ with $\eps=0.15$
 (\cref{boundedness:ex:cube}): here $m=\lfloor\frac1{0.3}\rfloor+1=4$, and the
@@ -610,13 +643,13 @@ length $3^{-k}$. Show that $h(I_k,K)\le3^{-k}$, so $I_k\to K$ in
 $\mathcal F(\R)$.
 \end{exercise}
 
-\begin{exercise}[The covering number of the cube]
+\begin{exercise}[The square with the Euclidean metric]
 \label{boundedness:exr:cube}
-Let $m=\lfloor\frac1{2\eps}\rfloor+1$. Show that the $m^n$ points of
-$[0,1]^n$ whose coordinates are of the form $\frac{2j-1}{2m}$,
-$j=1,\dots,m$, form an $\eps$-net for $([0,1]^n,d_\infty)$. Show that no
-$\eps$-net has fewer points, by finding $m^n$ points of the cube pairwise at
-$d_\infty$-distance at least $2\eps$.
+Let $m=\lfloor\frac1{\sqrt2\,\eps}\rfloor+1$. Show that the $m^2$ points of
+$[0,1]^2$ whose coordinates are of the form $\frac{2j-1}{2m}$,
+$j=1,\dots,m$, form an $\eps$-net for $([0,1]^2,d_2)$, so that
+$N([0,1]^2,\eps)\le m^2$ for $d_2$. Compare with
+\cref{boundedness:ex:cube} for $\eps=0.1$.
 \end{exercise}
 
 \begin{exercise}[A compact-looking subset of $\ell^\infty$]

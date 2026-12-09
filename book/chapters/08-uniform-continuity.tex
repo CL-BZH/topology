@@ -75,7 +75,9 @@ $d(x_n,y_n)<\frac1n$ and $e(f(x_n),f(y_n))\ge\eps$.
         every bounded interval $[-a,a]$ it is:
         $\abs{x^2-y^2}=\abs{x+y}\abs{x-y}\le2a\abs{x-y}$.
   \item $x\mapsto\frac1x$ on $(0,1]$ is not: $x_n=\frac1n$,
-        $y_n=\frac1{n+1}$. On $[a,1]$ with $a>0$ it is.
+        $y_n=\frac1{n+1}$, $\frac1{y_n}-\frac1{x_n}=1$. On $[a,1]$ with $a>0$
+        it is: $\abs{\frac1x-\frac1y}=\frac{\abs{x-y}}{xy}\le
+        \frac{\abs{x-y}}{a^2}$.
   \item $x\mapsto\sqrt x$ on $[0,\infty)$ is uniformly continuous:
         $\abs{\sqrt x-\sqrt y}\le\sqrt{\abs{x-y}}$ (square both sides, using
         $\sqrt x\sqrt y\ge\min\{x,y\}$), so $\delta=\eps^2$ works.
@@ -224,6 +226,41 @@ bound of the quotients $\frac{e(f(x),f(y))}{d(x,y)}$, $x\ne y$, so
 $\operatorname{Lip}(f)$ is the smallest Lipschitz constant when $f$ is
 Lipschitz, and $+\infty$ otherwise.
 
+\begin{definition}[Operator norm]
+\label{uniform-continuity:def:operator-norm}
+Let $T\colon V\to W$ be a linear map between normed spaces. If
+$V\ne\{0\}$, its \emph{operator norm} is $\norm T=\sup_{x\ne0}
+\frac{\norm{Tx}}{\norm x}\in[0,+\infty]$; if $V=\{0\}$, $\norm T=0$.
+\end{definition}
+
+\begin{proposition}[The operator norm]
+\label{uniform-continuity:prop:operator-norm}
+Let $T\colon V\to W$ be linear between normed spaces.
+\begin{enumerate}[label=(\roman*)]
+  \item $\norm T<\infty$ if and only if $T$ is bounded
+        (\cref{continuity:thm:linear}), and then $\norm{Tx}\le\norm T
+        \norm x$ for all $x$.
+  \item If $V\ne\{0\}$, $\norm T=\sup_{\norm x\le1}\norm{Tx}=
+        \sup_{\norm x=1}\norm{Tx}$, and $\operatorname{Lip}(T)=\norm T$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If $\norm{Tx}\le C\norm x$ for all $x$, every quotient is at most $C$,
+so $\norm T\le C$. Conversely, if $\norm T<\infty$, then
+$\norm{Tx}\le\norm T\norm x$ for $x\ne0$ by definition of the supremum,
+and for $x=0$ since $T0=0$ (also when $V=\{0\}$).
+
+(ii) For $z\ne0$, the vector $u=z/\norm z$ has norm $1$ and
+$\frac{\norm{Tz}}{\norm z}=\norm{Tu}$; so $\norm T\le\sup_{\norm x=1}\norm{Tx}\le
+\sup_{\norm x\le1}\norm{Tx}$. Conversely, for $0<\norm x\le1$,
+$\norm{Tx}\le\frac{\norm{Tx}}{\norm x}\le\norm T$, and $T0=0$; so
+$\sup_{\norm x\le1}\norm{Tx}\le\norm T$ (the set contains $x\ne0$ since
+$V\ne\{0\}$). Finally, since $Tx-Ty=T(x-y)$, the quotients
+$\frac{\norm{Tx-Ty}}{\norm{x-y}}$, $x\ne y$, are exactly the
+$\frac{\norm{Tz}}{\norm z}$, $z\ne0$, so $\operatorname{Lip}(T)=\norm T$.
+\end{proof}
+
 An $L$-Lipschitz map with $L>0$ is uniformly continuous, with
 $\delta=\frac\eps L$, and it sends bounded sets to bounded sets:
 $\diam f(S)\le L\diam S$.
@@ -237,19 +274,9 @@ $\diam f(S)\le L\diam S$.
         projections from a product with a metric $\mu_p$, and the
         evaluations $f\mapsto f(x)$ on $\Bnd(S,Y)$.
   \item A bounded linear map $T\colon V\to W$ between normed spaces
-        (\cref{continuity:thm:linear}) is Lipschitz with constant
-        \[
-          \norm T=\sup_{x\ne0}\frac{\norm{Tx}}{\norm x}
-                 =\sup_{\norm x\le1}\norm{Tx},
-        \]
-        the \emph{operator norm}, and $\operatorname{Lip}(T)=\norm T$ (if
-        $V\ne\{0\}$). Indeed, since $Tx-Ty=T(x-y)$, the quotients
-        $\frac{\norm{Tx-Ty}}{\norm{x-y}}$ are exactly the
-        $\frac{\norm{Tz}}{\norm z}$, $z\ne0$, so
-        $\operatorname{Lip}(T)=\norm T$. For the second formula,
-        $\frac{\norm{Tz}}{\norm z}=\norm{T(z/\norm z)}$ with
-        $\norm{z/\norm z}=1$, and conversely $\norm{Tx}\le
-        \frac{\norm{Tx}}{\norm x}$ for $0<\norm x\le1$ (and $T0=0$). For a
+        (\cref{continuity:thm:linear}) is Lipschitz with constant its
+        operator norm $\norm T$, and $\operatorname{Lip}(T)=\norm T$ if
+        $V\ne\{0\}$ (\cref{uniform-continuity:prop:operator-norm}). For a
         matrix $A$ with the Euclidean norms, $\norm A$ is the largest
         singular value of $A$, a fact of linear algebra that we do not use.
   \item $x\mapsto\sqrt x$ on $[0,1]$ is uniformly continuous but not
@@ -298,16 +325,20 @@ are $(\frac1{16},\frac14)$ and $(\frac14,\frac12)$.}
 \end{theorem}
 
 \begin{proof}
-(i) If $\abs{f'}\le L$, the mean value theorem gives
-$\abs{f(b)-f(a)}=\abs{f'(c)}\abs{b-a}\le L\abs{b-a}$. Conversely, if $f$ is
-$L$-Lipschitz, every difference quotient is at most $L$ in absolute value,
-and so is their limit $f'(x)$. Both arguments give
-$\operatorname{Lip}(f)=\sup\abs{f'}$.
+(i) If $\abs{f'}\le L$ on $I$, then for $a<b$ in $I$ the mean value
+theorem (\emph{Real Analysis}, Theorem~7.10) gives $c\in(a,b)$ with
+$\abs{f(b)-f(a)}=\abs{f'(c)}\abs{b-a}\le L\abs{b-a}$; so
+$\operatorname{Lip}(f)\le\sup_I\abs{f'}$. Conversely, if $f$ is
+$L$-Lipschitz, every difference quotient $\frac{f(y)-f(x)}{y-x}$ is at most
+$L$ in absolute value, and so is their limit $f'(x)$
+(\cref{convergence:lem:inequalities}); so $\sup_I\abs{f'}\le
+\operatorname{Lip}(f)$.
 
 (ii) If $f(b)=f(a)$ there is nothing to prove. Otherwise let
 $w=\frac{f(b)-f(a)}{\norm{f(b)-f(a)}_2}$ and
 $\phi(t)=\inner w{f(a+t(b-a))}$ for $t\in[0,1]$, which is defined because $U$
-is convex. By the chain rule, $\phi'(t)=\inner w{Df(a+t(b-a))(b-a)}$, so
+is convex. By the chain rule (\emph{Advanced Calculus for Machine
+Learning}, Theorem~7.1), $\phi'(t)=\inner w{Df(a+t(b-a))(b-a)}$, so
 $\abs{\phi'(t)}\le\norm w_2\,L\norm{b-a}_2=L\norm{b-a}_2$ by the
 Cauchy--Schwarz inequality. By the mean value theorem,
 $\norm{f(b)-f(a)}_2=\inner w{f(b)-f(a)}=\phi(1)-\phi(0)=\phi'(c)\le

@@ -3,17 +3,16 @@
 
 % ---------------------------------------------------------------------
 \solution{completeness:exr:d1}
-For $m>n$, $f_m\ge f_n$ (the ramp of $f_m$ is steeper and starts at the same
-point), and $f_m-f_n$ vanishes outside $[\frac12,\frac12+\frac1n]$, where it
-is at most $1$. So $d_1(f_m,f_n)\le\frac1n$, and $(f_n)$ is Cauchy.
-
-Suppose $d_1(f_n,f)\to0$ for some $f\in\Cont[0,1]$. Since $f_n=0$ on
-$[0,\frac12]$, $\int_0^{1/2}\abs f\le d_1(f_n,f)\to0$, so $\int_0^{1/2}\abs
-f=0$ and $f=0$ on $[0,\frac12]$ ($f$ is continuous). For $\delta>0$ and
-$n>\frac1\delta$, $f_n=1$ on $[\frac12+\delta,1]$, so in the same way $f=1$
-on $[\frac12+\delta,1]$, for every $\delta>0$. Then $f(\frac12)=0$ while
-$f(x)=1$ for all $x>\frac12$, so $f$ is not continuous at $\frac12$: a
-contradiction.
+Let $s_n(x)=\sum_{k\le n}\frac{x^k}{k!}\in P$ and $E(x)=\sum_k\frac{x^k}
+{k!}$, the exponential (\emph{Real Analysis}, Definition~10.1). For
+$x\in[0,1]$, $0\le x^k\le1$, so $\abs{E(x)-s_n(x)}\le\sum_{k>n}\frac1{k!}$,
+which tends to $0$; so $s_n\to E$ uniformly, that is in $\Cont[0,1]$ with
+the supremum metric, and $(s_n)$ is Cauchy there
+(Proposition~\ref*{book-convergence:prop:cauchy}~(i)), hence in $P$. If
+$s_n\to p$ in $P$, then $p=E$ on $[0,1]$ by uniqueness of limits in
+$\Cont[0,1]$. But $E$ is not a polynomial on $[0,1]$: if it were one of
+degree at most $m$, its $(m+1)$-th derivative on $(0,1)$ would be $0$,
+while $E^{(m+1)}=E>0$.
 
 % ---------------------------------------------------------------------
 \solution{completeness:exr:c0}

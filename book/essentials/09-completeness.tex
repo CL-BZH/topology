@@ -15,7 +15,8 @@ in $X$. A subset of $X$ is complete if it is complete as a subspace.
 $\R$, $\C$, $\R^n$ with any $d_p$, and every discrete metric space are
 complete. $\Q$, $(0,1]$ and the subspace $\{\frac1n:n\in\N\}$ of $\R$ are not
 (the last although its topology is discrete). $\Cont[0,1]$ with the integral
-metric $d_1$ is not (\exr{completeness:exr:d1}).
+metric $d_1$ is not: the continuous ramps from $0$ on $[0,\frac12]$ to $1$
+on $[\frac12+\frac1n,1]$ are Cauchy without a continuous limit.
 \end{essex}
 
 \begin{essthm}[3]{Complete subsets}{completeness:thm:subsets}
@@ -74,7 +75,8 @@ $\Bnd(X,Y)$.
 
 \begin{essdef}[3]{Banach space}{completeness:def:banach}
 A Banach space is a normed space that is complete for the metric $\norm{x-y}$.
-Examples: $\K^n$, $\ell^\infty$, $\Cont_b(X)$ for a metric space $X$, and the
+Examples: $\K^n$ ($\K=\R$ or $\C$) with any $p$-norm, $\ell^\infty$,
+$\Cont_b(X)$ for a metric space $X$, and the
 closed subspaces $c$ (convergent sequences) and $c_0$ (sequences tending to
 $0$) of $\ell^\infty$ (\exr{completeness:exr:c0}).
 \end{essdef}
@@ -150,14 +152,18 @@ space that contains it as a subspace.
         the Euclidean metric and not for $\abs{\frac1a-\frac1b}$, which has
         the same open sets.
   \item Shrinking diameters are needed in Cantor's intersection theorem
-        for complete metric spaces (\bk{completeness:thm:cantor}); in $\R$,
+        for complete metric spaces (\bk{completeness:thm:cantor}): in $\R$,
+        the closed sets $[n,\infty)$ decrease and have empty intersection
+        (\bk{completeness:ex:cantor}); in $\R$,
         boundedness suffices (\bk{open-closed:thm:cantor-intersection}).
 \end{tight}
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{completeness:exr:d1}: $\Cont[0,1]$ with $d_1$ is not complete
+  \item \exr{completeness:exr:d1}: the polynomials on $[0,1]$ with the
+        supremum metric are not complete: the partial sums of the
+        exponential series are Cauchy without a polynomial limit
         (\stars{3}).
   \item \exr{completeness:exr:c0}: $c$ and $c_0$ are closed in $\ell^\infty$,
         hence Banach spaces (\stars{2}).
