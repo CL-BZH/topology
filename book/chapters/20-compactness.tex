@@ -83,7 +83,11 @@ of $\mathcal U$, which is not $X$.
         finite.
   \item A cofinite space is compact: one member of a cover leaves out finitely
         many points, and finitely many more members cover them. In fact every
-        subset is compact. In the cocountable topology on $\R$, only finite
+        subset $S$ is compact, by the same argument: given a cover of $S$ by
+        open sets, one of them that meets $S$ (if $S\ne\varnothing$) misses
+        only finitely many points of $X$, hence of $S$, and finitely many
+        more members cover these. In the cocountable topology on $\R$, only
+        finite
         sets are compact (\cref{compactness:exr:cofinite}).
   \item If $x_n\to x$ in any space, $\{x\}\cup\{x_n:n\in\N\}$ is compact: the
         member of a cover containing $x$ contains all but finitely many
@@ -130,10 +134,14 @@ Let $X$ be Hausdorff.
 \end{proposition}
 
 \begin{proof}
-(i) For each $y\in K$, choose disjoint open $U_y\ni x$ and $V_y\ni y$.
-Finitely many $V_{y_1},\dots,V_{y_n}$ cover $K$; take $V=\bigcup_jV_{y_j}$ and
-$U=\bigcap_jU_{y_j}$. So $X\setminus K$ is a neighbourhood of each of its
-points. (ii) For each $x\in K$, (i) gives disjoint open $U_x\ni x$ and
+(i) If $K=\varnothing$, take $U=X$ and $V=\varnothing$. Otherwise, for
+each $y\in K$ choose disjoint open $U_y\ni x$ and $V_y\ni y$. Finitely many
+$V_{y_1},\dots,V_{y_n}$ cover $K$; take $V=\bigcup_jV_{y_j}\supset K$ and
+$U=\bigcap_jU_{y_j}\ni x$, open as a finite intersection. A point of
+$U\cap V$ would lie in some $V_{y_j}$ and in $U_{y_j}$, which are
+disjoint; so $U\cap V=\varnothing$. So $X\setminus K$ is a neighbourhood
+of each of its points. (ii) For each $x\in K$, (i) gives disjoint open $U_x\ni
+x$ and
 $V_x\supset L$. Finitely many $U_{x_j}$ cover $K$; take their union and the
 intersection of the $V_{x_j}$.
 \end{proof}
@@ -155,9 +163,12 @@ intersection of the $V_{x_j}$.
     \draw[bookpitfall] (\c,0) circle (0.85);
     \fill[bookpitfall] (\c,0) circle (1.2pt);
   }
-  \node[bookpitfall,font=\small,anchor=north,fill=bookdef!20,inner sep=0.6pt] at (2.2,-0.07) {$y_1$};
-  \node[bookpitfall,font=\small,anchor=north,fill=bookdef!20,inner sep=0.6pt] at (3,-0.07) {$y_2$};
-  \node[bookpitfall,font=\small,anchor=north,fill=bookdef!20,inner sep=0.6pt] at (3.8,-0.07) {$y_3$};
+  \node[bookpitfall,font=\small,anchor=north,fill=bookdef!20,inner sep=0.6pt] at
+  (2.2,-0.07) {$y_1$};
+  \node[bookpitfall,font=\small,anchor=north,fill=bookdef!20,inner sep=0.6pt] at
+  (3,-0.07) {$y_2$};
+  \node[bookpitfall,font=\small,anchor=north,fill=bookdef!20,inner sep=0.6pt] at
+  (3.8,-0.07) {$y_3$};
   \node[bookpitfall,font=\small] at (3,1.12) {$V_{y_2}$};
   \node[bookpitfall,font=\small] at (4.85,0.55) {$V_{y_3}$};
   \node[bookdef,font=\small] at (3,-0.98) {$K$};
@@ -174,7 +185,8 @@ are finitely many.}
 \end{figure}
 
 The Hausdorff hypothesis is needed: in an infinite cofinite space, every
-subset is compact, but only finite sets and the whole space are closed.
+subset is compact (\cref{compactness:ex:compact}~(b)), but only finite sets
+and the whole space are closed.
 
 \begin{theorem}[Maps from compact to Hausdorff spaces]
 \label{compactness:thm:closed-map}
@@ -214,10 +226,12 @@ only if every net in it has a convergent subnet.
 \emph{Step 1: the last two conditions.} They are equivalent by
 \cref{convergence-nets:thm:cluster}.
 
-\emph{Step 2: compact spaces.} Let $X$ be compact and $(x_\alpha)_{\alpha\in D}$ a net. The closed sets
+\emph{Step 2: compact spaces.} Let $X$ be compact and $(x_\alpha)_{\alpha\in D}$
+a net. The closed sets
 $T_\alpha=\cl{\{x_\beta:\beta\ge\alpha\}}$ have the finite intersection
 property (an upper bound of $\alpha_1,\dots,\alpha_n$ indexes a point in all
-of them), so some $x$ lies in all of them (\cref{compactness:prop:fip}~(ii)). Given $N\in\nbhd(x)$ and
+of them), so some $x$ lies in all of them (\cref{compactness:prop:fip}~(ii)).
+Given $N\in\nbhd(x)$ and
 $\alpha_0$, since $x\in T_{\alpha_0}$, $N$ meets $\{x_\beta:\beta\ge\alpha_0
 \}$: $x$ is a cluster point.
 
@@ -440,7 +454,8 @@ subsequence]
 Let $S$ be the set of all sequences $s=(s_1,s_2,\dots)$ of $0$s and $1$s, and
 $X=\{0,1\}^S$ with the product topology, which is compact by Tychonoff's
 theorem below. Define $x_n\in X$ by $x_n(s)=s_n$. Convergence in $X$ is
-pointwise (\cref{products:sec:product}). Given any subsequence $(x_{n_k})$, let $s$ have
+pointwise (\cref{products:sec:product}). Given any subsequence $(x_{n_k})$, let
+$s$ have
 $s_{n_k}=0$ for even $k$ and $s_{n_k}=1$ for odd $k$; then
 $x_{n_k}(s)=s_{n_k}$ does not converge, so $(x_{n_k})$ does not converge. By
 \cref{compactness:thm:nets}, the sequence $(x_n)$ still has convergent
@@ -468,11 +483,22 @@ disjoint from the union.
 \end{lemma}
 
 \begin{proof}
-(i) Order the filters containing $\mathcal F$ by inclusion. The union of a
-chain of filters is a filter (two members lie in a common filter of the
-chain), so by Zorn's lemma there is a maximal one. (ii) $f_*\mathcal U$ is a
-filter, since $f^{-1}$ preserves intersections and inclusions and
-$f^{-1}(\varnothing)=\varnothing$. For $B\subset Y$, one of $f^{-1}(B)$ and
+(i) Order the set of filters containing $\mathcal F$ by inclusion; it is
+non-empty, as it contains $\mathcal F$. The union $\mathcal G$ of a
+non-empty chain of such filters is a filter containing $\mathcal F$: it is
+non-empty; $\varnothing$ belongs to no member; if $A,B\in\mathcal G$, they
+lie in two members of the chain, one containing the other, so $A\cap B$ is
+in the larger one; and a superset of $A$ lies in the member containing
+$A$. So every chain has an upper bound, and by Zorn's lemma
+(\cref{sets:thm:zorn}) there is a maximal filter $\mathcal U$ containing
+$\mathcal F$. It is an ultrafilter: a filter containing $\mathcal U$
+contains $\mathcal F$, so it equals $\mathcal U$. (ii) $f_*\mathcal U$ is a
+filter: $Y\in f_*\mathcal U$ as $f^{-1}(Y)=X$; $\varnothing\notin
+f_*\mathcal U$ as $f^{-1}(\varnothing)=\varnothing$;
+$f^{-1}(A\cap B)=f^{-1}(A)\cap f^{-1}(B)$; and $A\subset B$ gives
+$f^{-1}(A)\subset f^{-1}(B)$. It is an ultrafilter by
+\cref{convergence-nets:lem:ultrafilter}: For $B\subset Y$, one of $f^{-1}(B)$
+and
 $f^{-1}(Y\setminus B)=X\setminus f^{-1}(B)$ is in $\mathcal U$, so one of $B$,
 $Y\setminus B$ is in $f_*\mathcal U$. If $N$ is a neighbourhood of $f(x)$,
 $f^{-1}(N)$ is a neighbourhood of $x$, hence in $\mathcal U$, so
@@ -491,9 +517,12 @@ $O_x$ cover $X\in\mathcal U$, so one of them is in $\mathcal U$: a
 contradiction.
 
 If $X$ is not compact, let $\mathcal O$ be an open cover with no finite
-subcover. The sets $X\setminus(O_1\cup\dots\cup O_n)$, $O_j\in\mathcal O$, are
-non-empty and closed under finite intersections, so the sets containing one of
-them form a filter, contained in an ultrafilter $\mathcal U$. If
+subcover. The sets $X\setminus(O_1\cup\dots\cup O_n)$, $O_j\in\mathcal O$,
+are non-empty (no finite subcover), and the intersection of two of them is
+again one of them. So the sets containing one of them form a filter: it
+contains $X$, not $\varnothing$, and is closed under supersets and, by the
+previous remark, under intersections. It is contained in an ultrafilter
+$\mathcal U$ (\cref{compactness:lem:ultrafilter}). If
 $\mathcal U\to x$, choose $O\in\mathcal O$ containing $x$: then
 $O\in\mathcal U$ and $X\setminus O\in\mathcal U$, which is impossible.
 \end{proof}
@@ -526,14 +555,18 @@ A product of compact spaces is compact.
 \begin{proof}
 Let $\mathcal U$ be an ultrafilter on $X=\prod_iX_i$. For each $i$,
 $(\pi_i)_*\mathcal U$ is an ultrafilter on the compact space $X_i$, so it
-converges to some $x_i$ (\cref{compactness:lem:ultrafilter,compactness:thm:ultrafilters}); choose one for each $i$. By
+converges to some $x_i$
+(\cref{compactness:lem:ultrafilter,compactness:thm:ultrafilters}); choose one
+for each $i$. By
 \cref{compactness:lem:product-filters}, $\mathcal U\to x=(x_i)_i$. So every
 ultrafilter on $X$ converges, and $X$ is compact.
 \end{proof}
 
 The proof uses the axiom of choice twice (Zorn's lemma, and choosing the
 limits $x_i$), and this cannot be avoided: Tychonoff's theorem implies the
-axiom of choice (a theorem of Kelley, 1950). For finitely many factors there is an elementary proof by the
+axiom of choice (J.~L.~Kelley, ``The Tychonoff product theorem implies the
+axiom of choice'', \emph{Fund.\ Math.}\ 37, 1950). For finitely many factors
+there is an elementary proof by the
 ``tube lemma'' (\cref{compactness:exr:tube}). The converse holds: if the
 product is non-empty and compact, so are the factors, as continuous images.
 
@@ -542,7 +575,9 @@ product is non-empty and compact, so are the factors, as continuous images.
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item The Hilbert cube $[0,1]^\N$, the Cantor space $\{0,1\}^\N$
-        (homeomorphic to the Cantor set, a fact we do not prove) and
+        (homeomorphic to the Cantor set by $x\mapsto\sum_k2x_k3^{-k}$, a fact
+        we do not prove: Garling, \emph{A Course in Mathematical Analysis},
+        Vol.~II, Section~13.3) and
         $[0,1]^I$ for any set $I$ are compact.
   \item The functions $f\colon I\to[-1,1]$ form the product $[-1,1]^I$,
         compact by Tychonoff's theorem; its product topology is the topology
@@ -567,7 +602,8 @@ along a ray, with no minimizer. Adding a penalty $\lambda\norm\theta^2$ makes
 the sublevel sets $\{\mathcal L+\lambda\norm\cdot^2\le c\}$ closed and
 bounded, hence compact, and a minimizer exists
 (\cref{compactness:exr:coercive}). Tychonoff's theorem appears in learning
-theory too: hypothesis classes of functions with values in $[-1,1]$ lie in a set that is
+theory too: hypothesis classes of functions with values in $[-1,1]$ lie in a set
+that is
 compact for pointwise convergence (\cref{compactness:ex:tychonoff}), so a
 sequence of predictors always has a cluster point there, though perhaps no
 convergent subsequence (\cref{compactness:ex:no-subsequence}).
@@ -583,6 +619,10 @@ convergent subsequence (\cref{compactness:ex:no-subsequence}).
 A space is \emph{locally compact} if every point has a compact
 neighbourhood.
 \end{definition}
+
+Some authors ask instead that every point have a neighbourhood base of
+compact sets. For Hausdorff spaces the two definitions agree (Munkres,
+\emph{Topology}, 2nd ed., Theorem~29.2); we do not use this.
 
 $\R^n$ (closed balls are compact), discrete spaces (with $\{x\}$), compact
 spaces (with $X$) and closed subspaces of locally compact spaces are locally
@@ -675,7 +715,8 @@ and $\{\infty\}\cup(X\setminus K)$ are disjoint open sets of $X^*$ containing
 $x$ and $\infty$.
 
 \emph{Step 7: (iii), continuity.} Extend $h$ by $H(\infty)=p$; as $h$ is a
-bijection onto $Y\setminus\{p\}$, $H$ is a bijection $X^*\to Y$. Let $V\subset Y$
+bijection onto $Y\setminus\{p\}$, $H$ is a bijection $X^*\to Y$. Let $V\subset
+Y$
 be open. If $p\notin V$, then $H^{-1}(V)=h^{-1}(V)$ is open in $X$, hence in
 $X^*$. If $p\in V$, then $Y\setminus V$ is closed in the compact space $Y$,
 hence compact, and lies in $Y\setminus\{p\}$. So $K=h^{-1}(Y\setminus V)$ is
@@ -714,8 +755,10 @@ homeomorphism by \cref{compactness:thm:closed-map}.
   \draw[bookpitfall,very thick] (-3.3,0) -- (-2,0);
   \draw[bookpitfall,very thick] (2,0) -- (3.3,0);
   \draw[bookdef,very thick] (-2,0) -- (2,0);
-  \draw[bookdef,very thick] (143.13:1) arc[start angle=143.13,end angle=396.87,radius=1];
-  \draw[bookpitfall,very thick] (36.87:1) arc[start angle=36.87,end angle=143.13,radius=1];
+  \draw[bookdef,very thick] (143.13:1) arc[start angle=143.13,end
+  angle=396.87,radius=1];
+  \draw[bookpitfall,very thick] (36.87:1) arc[start angle=36.87,end
+  angle=143.13,radius=1];
   \draw[dashed,gray] (0,1) -- (2,0);
   \draw[dashed,gray] (0,1) -- (-2,0);
   \fill (0.8000,0.6000) circle (1.3pt);
@@ -744,16 +787,19 @@ homeomorphism by \cref{compactness:thm:closed-map}.
     \node[below,font=\scriptsize] at (0.5000,0) {$\frac1{2}$};
     \node[below,font=\scriptsize] at (0.3333,0) {$\frac1{3}$};
     \node[below,font=\scriptsize] at (0.2500,0) {$\frac1{4}$};
-    \fill[bookpitfall] (0,0) circle (1.6pt) node[below=2pt,font=\small] {$0\leftrightarrow\infty$};
+    \fill[bookpitfall] (0,0) circle (1.6pt) node[below=2pt,font=\small]
+    {$0\leftrightarrow\infty$};
     \draw[bookpitfall,thick] (-0.01,0.42) -- (0.2857,0.42);
     \draw[bookpitfall] (-0.01,0.36) -- (-0.01,0.48);
     \draw[bookpitfall] (0.2857,0.36) -- (0.2857,0.48);
-    \node[bookpitfall,font=\small,anchor=south] at (0.14,0.48) {$\{\infty\}\cup\{n>3\}$};
+    \node[bookpitfall,font=\small,anchor=south] at (0.14,0.48)
+    {$\{\infty\}\cup\{n>3\}$};
     \node[font=\small] at (0.5,-1.65) {(b) $\N^*\cong\{0\}\cup\{\frac1n\}$};
   \end{scope}
 \end{tikzpicture}
 \caption{One-point compactifications (\cref{compactness:ex:alexandroff}).
-(a)~Stereographic projection from $N$ sends the compact set $K=[-2,2]$ (green)
+(a)~The inverse of the stereographic projection from $N$ sends the compact
+set $K=[-2,2]$ (green)
 onto the closed arc below the points $(\pm0.8,0.6)$, and the complement
 $\{\infty\}\cup(\R\setminus K)$, a typical neighbourhood of $\infty$ (red),
 onto the open arc through $N$. (b)~In $\N^*$, the neighbourhoods of $\infty$

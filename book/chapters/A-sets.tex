@@ -51,11 +51,18 @@ For $f\colon X\to Y$ and families $(A_i)$ in $X$ and $(B_i)$ in $Y$:
 \end{proposition}
 
 \begin{proof}
-Each statement is checked by following one point. For instance, $x\in
-f^{-1}(Y\setminus B)$ iff $f(x)\notin B$ iff $x\notin f^{-1}(B)$. For (ii),
-if $f(a)=f(a')=y$ with $a\ne a'$, then $f(\{a\}\cap\{a'\})=\varnothing\ne
+Each statement is checked by following one point. (i) $x\in
+f^{-1}(\bigcup_iB_i)$ iff $f(x)\in B_i$ for some $i$ iff $x\in
+\bigcup_if^{-1}(B_i)$; $x\in f^{-1}(\bigcap_iB_i)$ iff $f(x)\in B_i$ for
+every $i$ iff $x\in\bigcap_if^{-1}(B_i)$; $x\in f^{-1}(Y\setminus B)$ iff
+$f(x)\notin B$ iff $x\notin f^{-1}(B)$. (ii) $y\in f(\bigcup_iA_i)$ iff
+$y=f(a)$ with $a\in A_i$ for some $i$ iff $y\in\bigcup_if(A_i)$. If
+$y\in f(\bigcap_iA_i)$, $y=f(a)$ with $a$ in every $A_i$, so $y\in f(A_i)$
+for every $i$. If $f(a)=f(a')=y$ with $a\ne a'$, then
+$f(\{a\}\cap\{a'\})=\varnothing\ne
 \{y\}=f(\{a\})\cap f(\{a'\})$; conversely, if $f$ is injective and
-$y=f(a_i)$ with $a_i\in A_i$ for every $i$, all the $a_i$ are equal. (iii)
+$y=f(a_i)$ with $a_i\in A_i$ for every $i$, all the $a_i$ are equal, to some
+$a\in\bigcap_iA_i$, and $y=f(a)$. (iii)
 $y\in f(f^{-1}(B))$ iff $y=f(x)$ for some $x$ with $f(x)\in B$, iff $y\in
 B\cap f(X)$. If $x\in A$, then $f(x)\in f(A)$, so $x\in f^{-1}(f(A))$. If $f$
 is injective, $f(x)\in f(A)$ forces $x\in A$; if $f(a)=f(a')$ with $a\ne a'$,
@@ -103,8 +110,12 @@ otherwise is onto. (ii) A subset of $A$ injects into $\N$ by the restriction
 of an injection; if $s\colon\N\to A$ is onto and $f$ is a map, $f\circ s$
 is onto $f(A)$. (iii) By (i), $A$ is in bijection with an infinite subset $S$
 of $\N$; listing the elements of $S$ in increasing order,
-$s_1<s_2<\cdots$ (each $s_{k+1}$ the least element of $S$ larger than $s_k$),
-gives a bijection $k\mapsto s_k$ from $\N$ onto $S$.
+$s_1<s_2<\cdots$ ($s_1=\min S$, and each $s_{k+1}$ the least element of $S$
+larger than $s_k$, which exists as $S$ is infinite), gives an injective map
+$k\mapsto s_k$. It is onto $S$: if $s\in S$ and $m$ is the number of
+elements of $S$ smaller than $s$ (finitely many, as they lie in
+$\{1,\dots,s-1\}$), these are $s_1,\dots,s_m$ by induction, and then
+$s=s_{m+1}$.
 \end{proof}
 
 \begin{proposition}[Countable sets]
@@ -274,18 +285,21 @@ with $c\in C_n$, and $y=f(c)=h(c)$ since $g$ is injective.
   \node[font=\scriptsize] at (5.3,3.3) {$f(C_1)$};
   \node[font=\scriptsize] at (5.3,2.33) {$f(C_2)$};
   \draw[gray,dashed] (0,4.2) -- (1.6,4.2);
-  \draw[bookaccent,->] (1.7,4.6) -- node[above,font=\scriptsize] {$f$} (4.4,4.5);
+  \draw[bookaccent,->] (1.7,4.6) -- node[above,font=\scriptsize] {$f$}
+  (4.4,4.5);
   \draw[bookaccent,->] (1.7,3.3) -- (4.4,3.3);
   \draw[bookaccent,->] (1.7,2.3) -- (4.4,2.33);
   \draw[bookpitfall,->] (4.4,4.35) -- (1.7,3.45);
   \draw[bookpitfall,->] (4.4,3.2) -- (1.7,2.4);
-  \draw[bookpitfall,->] (4.4,0.8) -- node[above,font=\scriptsize] {$g$} (1.7,0.8);
+  \draw[bookpitfall,->] (4.4,0.8) -- node[above,font=\scriptsize] {$g$}
+  (1.7,0.8);
   \node[font=\scriptsize] at (0.8,0.8) {$X\setminus C$};
   \node[font=\scriptsize] at (5.3,0.8) {$Y\setminus f(C)$};
 \end{tikzpicture}
 \caption{The proof of \cref{sets:thm:schroder}. The set $C_0$ of points of $X$
 outside $g(Y)$ is sent by $f$ (blue) into $Y$, then back by $g$ (red) to
-$C_1$, and so on; $h$ is $f$ on the union $C$ of the $C_n$ (shaded), and $g^{-1}$ on the
+$C_1$, and so on; $h$ is $f$ on the union $C$ of the $C_n$ (shaded), and
+$g^{-1}$ on the
 rest of $X$, which $g$ maps onto from $Y\setminus f(C)$.}
 \label{sets:fig:schroder}
 \end{figure}
@@ -301,7 +315,8 @@ have the same cardinality. In particular $\R$ is uncountable.
 
 \begin{proof}
 $\Pow(\N)$ and $\{0,1\}^\N$ correspond by indicator functions, and $\Pow(D)$
-corresponds to $\Pow(\N)$ through a bijection $D\to\N$ (\cref{sets:lem:countable}~(iii)). The map
+corresponds to $\Pow(\N)$ through a bijection $D\to\N$
+(\cref{sets:lem:countable}~(iii)). The map
 $A\mapsto\sum_{n\in A}2\cdot3^{-n}$ from $\Pow(\N)$ to $\R$ is injective: if
 $A\ne B$ and $n$ is the least element of the symmetric difference, say $n\in
 A$, the sums differ by at least $2\cdot3^{-n}-\sum_{k>n}2\cdot3^{-k}=3^{-n}>0$.
@@ -320,7 +335,8 @@ The \emph{axiom of choice} says that a product $\prod_iX_i$ of non-empty
 sets is non-empty: one can choose a point $x_i\in X_i$ for every $i$
 simultaneously. For finitely many sets this needs no axiom; for a sequence of
 choices (as when we pick $x_n\in\ball x{\frac1n}\cap A$ to build a sequence)
-the weaker axioms of countable or dependent choice suffice, and the book uses it without
+the weaker axioms of countable or dependent choice suffice, and the book uses it
+without
 comment. The full axiom is used in an equivalent form:
 
 \begin{theorem}[Zorn's lemma]
@@ -330,7 +346,9 @@ set has a maximal element.
 \end{theorem}
 
 Zorn's lemma is equivalent to the axiom of choice, a classical theorem of set
-theory that we do not prove; we take Zorn's lemma as an axiom.
+theory that we do not prove (Halmos, \emph{Naive Set Theory}, Section~16,
+derives Zorn's lemma from the axiom of choice); we take Zorn's lemma as an
+axiom.
 The book uses it for ultrafilters (\cref{compactness:lem:ultrafilter}), hence
 for Tychonoff's theorem, which is itself equivalent to the axiom of choice. A
 typical application:
@@ -347,9 +365,9 @@ basis $(e_n)$ would make the space the union of the finite-dimensional
 subspaces spanned by $e_1,\dots,e_n$, which are closed
 (\cref{metric-compactness:thm:norms}) with empty interior (a proper subspace
 contains no ball), contradicting Baire's theorem
-(\cref{fixed-points-baire:thm:baire}) and is not the useful notion of
-basis; Hilbert bases are the subject of the companion book on functional
-analysis.
+(\cref{fixed-points-baire:thm:baire}). So in Banach spaces this algebraic
+notion of basis is not the useful one; Hilbert bases are the subject of the
+companion book on functional analysis.
 \end{example}
 
 % =====================================================================

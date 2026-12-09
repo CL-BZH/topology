@@ -318,7 +318,10 @@ def _():
 def _():
     taus = np.linspace(-math.pi, math.pi, 8)
     tt = np.linspace(-math.pi, math.pi, 301)
-    return list(taus) + list(np.cos(taus)) + list(tt) + list(np.cos(tt)) + [math.pi, -math.pi]
+    fine = np.linspace(-math.pi, math.pi, 200001)
+    err = float(np.max(np.abs(np.interp(fine, taus, np.cos(taus)) - np.cos(fine))))
+    return (list(taus) + list(np.cos(taus)) + list(tt) + list(np.cos(tt))
+            + [math.pi, -math.pi, err])
 
 
 # ------------------------------------------------------------------ check

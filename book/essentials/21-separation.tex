@@ -21,6 +21,16 @@ A topological space $X$ is
 \end{tight}
 \end{essdef}
 
+\begin{essthm}[3]{The chain of axioms}{separation:sec:axioms}
+For topological spaces: metrizable $\Rightarrow$ normal $\Rightarrow$
+completely regular $\Rightarrow$ regular $\Rightarrow$ Hausdorff
+$\Rightarrow T_1$ (the second arrow is Urysohn's lemma,
+\bk{separation:thm:urysohn}). No arrow reverses: an infinite cofinite space,
+the $K$-topology, the Sorgenfrey plane and the Sorgenfrey line are
+counterexamples (\bk{separation:ex:k-topology},
+\bk{separation:thm:sorgenfrey-plane}).
+\end{essthm}
+
 \begin{essthm}[3]{Reformulations}{separation:prop:closed-nbhds}
 Let $X$ be a $T_1$ topological space (one-point sets are closed). Then
 $X$ is regular if and only if for every open $W$ and
@@ -119,8 +129,9 @@ $x\mapsto(f_n(x))_n$ into $[0,1]^\N$ is an embedding.
         bounded with no continuous extension to $[0,1]$.
   \item A Hausdorff topological space need not be regular: on $\R$, the sets
         $U\setminus C$, with $U$ open and $C\subset\{\frac1n:n\in\N\}$, form a
-        Hausdorff topology that is not regular
-        (\exr{separation:exr:k-topology}).
+        Hausdorff topology that is not regular: $0$ and the closed set
+        $\{\frac1n\}$ have no disjoint neighbourhoods
+        (\bk{separation:ex:k-topology}).
   \item Products of normal spaces need not be normal: the Sorgenfrey plane.
 \end{tight}
 \end{esspitfall}
@@ -130,8 +141,8 @@ $x\mapsto(f_n(x))_n$ into $[0,1]^\N$ is an embedding.
   \item \exr{separation:exr:t1}: a topological space $X$ is $T_1$ if and only
         if, for distinct $x$, $y$, some open set contains $x$ and not $y$; the
         cofinite topology is the coarsest $T_1$ topology on a set.
-  \item \exr{separation:exr:k-topology}: a Hausdorff space that is not
-        regular (\stars{2}).
+  \item \exr{separation:exr:k-topology}: $[0,1]$ is not compact in the
+        $K$-topology (\stars{2}).
   \item \exr{separation:exr:regular}: subspaces and products of regular
         spaces are regular.
   \item \exr{separation:exr:mcshane}: McShane's extension of a real
