@@ -58,7 +58,8 @@ $d(x_n,x_{n+p})\le\frac{k^n}{1-k}d(x_0,x_1)$, and $f$ has at most one fixed
 point. Since $X$ is complete, $x_n\to x^*$ for some $x^*$, and since $f$ is
 continuous, $x^*=\lim x_{n+1}=\lim f(x_n)=f(x^*)$. Letting $p\to\infty$ in the
 inequality gives the a priori bound, since $d(x_n,x_{n+p})\to d(x_n,x^*)$
-(\cref{convergence:prop:metric-continuous,convergence:lem:inequalities}). For the a posteriori bound, apply the a
+(\cref{convergence:prop:metric-continuous,convergence:lem:inequalities}). For
+the a posteriori bound, apply the a
 priori bound to the iteration started at $x_{n-1}$: after one step,
 $d(x_n,x^*)\le\frac k{1-k}d(x_{n-1},x_n)$.
 \end{proof}
@@ -67,7 +68,8 @@ $d(x_n,x^*)\le\frac k{1-k}d(x_{n-1},x_n)$.
 Three hypotheses, three roles. The \emph{contraction constant $k<1$} makes the
 iterates Cauchy with a geometric rate; \emph{completeness} provides the
 limit; \emph{continuity} (automatic for a contraction) makes the limit a
-fixed point. Remove completeness or the bound $k<1$ and the theorem fails: $x\mapsto\frac x2$ on
+fixed point. Remove completeness or the bound $k<1$ and the theorem fails:
+$x\mapsto\frac x2$ on
 $(0,1]$ (no completeness), $x\mapsto\sqrt{x^2+1}$ on $\R$
 (\cref{uniform-continuity:exr:no-fixed}: distances shrink, but not by a
 fixed factor).
@@ -75,7 +77,8 @@ fixed factor).
 
 \begin{corollary}[Iterates of a contraction]
 \label{fixed-points-baire:cor:power}
-If $X$ is complete and non-empty and some iterate $f^m$ is a contraction, then $f$ has a
+If $X$ is complete and non-empty and some iterate $f^m$ is a contraction, then
+$f$ has a
 unique fixed point, and $f^n(x)$ converges to it for every $x$.
 \end{corollary}
 
@@ -98,8 +101,10 @@ with $g(x)=x-Ax+c$. If $\norm{I-A}<1$ for the operator norm of one of the
 $p$-norms, $g$ is a contraction of the complete space $(\R^n,\norm\cdot_p)$
 (\cref{convergence:thm:R-complete}) and the iteration
 $x_{k+1}=x_k-Ax_k+c$ converges to the unique solution. For the
-$\infty$-norm, the condition is that every row of $I-A$ has absolute sum
-less than $1$ (\cref{uniform-continuity:exr:matrix}); see
+$\infty$-norm it suffices that every row of $B=I-A$ has absolute sum at most
+$q<1$: then $\abs{(Bx)_i}\le\sum_j\abs{B_{ij}}\abs{x_j}\le q\norm x_\infty$
+for every $i$, so $\norm B\le q$ (in fact $\norm B$ is the largest absolute
+row sum, \cref{uniform-continuity:exr:matrix}); see
 \cref{fixed-points-baire:exr:linear}.
 
 \begin{theorem}[Newton's method converges locally]
@@ -121,9 +126,11 @@ and by the quotient rule it is continuously differentiable with
 in particular $N'(x^*)=0$ because $f(x^*)=0$.
 
 \emph{Step 2: an interval sent into itself.} By continuity of $N'$ at $x^*$,
-choose $r>0$ with $I=[x^*-r,x^*+r]\subset J$ and $\abs{N'}\le\frac12$ on $I$. For
+choose $r>0$ with $I=[x^*-r,x^*+r]\subset J$ and $\abs{N'}\le\frac12$ on $I$.
+For
 $x,y\in I$, the mean value theorem gives
-$\abs{N(x)-N(y)}\le\frac12\abs{x-y}$. Taking $y=x^*$, for which $N(x^*)=x^*$, gives
+$\abs{N(x)-N(y)}\le\frac12\abs{x-y}$. Taking $y=x^*$, for which $N(x^*)=x^*$,
+gives
 $\abs{N(x)-x^*}\le\frac12\abs{x-x^*}\le\frac r2$, so $N(I)\subset I$.
 
 \emph{Step 3: Banach's theorem.} $N$ is a contraction with constant $\frac12$
@@ -153,14 +160,17 @@ point of $N$ in $I$, which is $x^*$.
 \caption{Newton's method (\cref{fixed-points-baire:thm:newton}) for
 $f(x)=x^2-2$, from $x_0=2.5$: the tangent at $(x_n,f(x_n))$ meets the axis at
 $x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}$. The iterates are $2.5$, $1.65$,
-$1.4311$, $1.41431$, while $\sqrt2=1.41421\ldots$: the error is roughly squared at
+$1.4311$, $1.41431$, while $\sqrt2=1.41421\ldots$: the error is roughly squared
+at
 each step.}
 \label{fixed-points-baire:fig:newton}
 \end{figure}
 
 (The convergence is in fact much faster than $2^{-n}$: since $N'(x^*)=0$, the
-contraction constant on smaller intervals tends to $0$, and the error is
-roughly squared at each step.)
+contraction constant on smaller intervals tends to $0$. For $f(x)=x^2-2$,
+$x_{n+1}=x_n-\frac{x_n^2-2}{2x_n}=\frac{x_n^2+2}{2x_n}$, so
+$x_{n+1}-\sqrt2=\frac{x_n^2-2\sqrt2x_n+2}{2x_n}=\frac{(x_n-\sqrt2)^2}{2x_n}$:
+for $x_n\ge1$ the error is at most half its square.)
 
 \begin{theorem}[The Bellman equation]
 \label{fixed-points-baire:thm:bellman}
@@ -187,7 +197,8 @@ So for each $s$,
   \abs{(TV)(s)-(TW)(s)}\le\max_a\gamma\sum_{s'}P(s'\mid s,a)
   \abs{V(s')-W(s')}\le\gamma\norm{V-W}_\infty .
 \]
-$\R^S$ with $\norm\cdot_\infty$ is complete; apply
+$\R^S$ with $\norm\cdot_\infty$ is complete, as $\R^n$ with $d_\infty$ for
+$n$ the number of states (\cref{convergence:thm:R-complete}); apply
 \cref{fixed-points-baire:thm:banach}, and note
 $\norm{V_k-V^*}=\norm{TV_{k-1}-TV^*}\le\gamma\norm{V_{k-1}-V^*}$.
 \end{proof}
@@ -219,27 +230,33 @@ solution $y\in\Cont^1([0,T],\R^n)$.
 
 \begin{proof}
 \emph{Step 1: an integral equation.} A continuous $y$ solves the problem if and
-only if $y(t)=y_0+\int_0^tF(s,y(s))\,ds$ for all $t$. Indeed, if $y$ is a $\Cont^1$
+only if $y(t)=y_0+\int_0^tF(s,y(s))\,ds$ for all $t$. Indeed, if $y$ is a
+$\Cont^1$
 solution, integrating $y'(s)=F(s,y(s))$ from $0$ to $t$ gives the equation
 (fundamental theorem of calculus, coordinatewise). Conversely, if $y$ is
 continuous and satisfies the equation, the integrand $s\mapsto F(s,y(s))$ is
 continuous, so the right-hand side is $\Cont^1$ with derivative $F(t,y(t))$,
 and its value at $0$ is $y_0$.
 
-\emph{Step 2: the space.} Let $E=\Cont([0,T],\R^n)$ and $\Phi(y)(t)=y_0+\int_0^tF(s,y(s))\,ds$;
-by Step~1, $\Phi(y)$ is continuous, so $\Phi\colon E\to E$, and the solutions are the
+\emph{Step 2: the space.} Let $E=\Cont([0,T],\R^n)$ and
+$\Phi(y)(t)=y_0+\int_0^tF(s,y(s))\,ds$;
+by Step~1, $\Phi(y)$ is continuous, so $\Phi\colon E\to E$, and the solutions
+are the
 fixed points of $\Phi$. The functions in $E$ are bounded
 (\cref{uniform-continuity:prop:bounded}), and on $E$ we use the norm
 $\norm y_\lambda=\sup_te^{-\lambda t}\norm{y(t)}$ (a norm, as the supremum
-norm is, since the weight $e^{-\lambda t}$ is positive) with $\lambda=2L$ (any $\lambda>0$ if
+norm is, since the weight $e^{-\lambda t}$ is positive) with $\lambda=2L$ (any
+$\lambda>0$ if
 $L=0$). Since $e^{-\lambda T}\le e^{-\lambda t}\le1$ on $[0,T]$,
-$e^{-\lambda T}\norm y_\infty\le\norm y_\lambda\le\norm y_\infty$; so this norm has the
+$e^{-\lambda T}\norm y_\infty\le\norm y_\lambda\le\norm y_\infty$; so this norm
+has the
 same Cauchy and convergent sequences as the supremum norm, and $E$ is complete
 for it (\cref{completeness:thm:functions}, with $\R^n$ complete by
 \cref{convergence:thm:R-complete}).
 
 \emph{Step 3: $\Phi$ is a contraction.} For $y,z\in E$ and $s\in[0,T]$,
-$\norm{y(s)-z(s)}\le e^{\lambda s}\norm{y-z}_\lambda$ by definition of $\norm\cdot_\lambda$. So
+$\norm{y(s)-z(s)}\le e^{\lambda s}\norm{y-z}_\lambda$ by definition of
+$\norm\cdot_\lambda$. So
 using $\norm{\int_0^tv}\le\int_0^t\norm v$ for continuous $v$ (the norm of a
 Riemann sum is at most the Riemann sum of the norms; pass to the limit),
 \[
@@ -247,14 +264,17 @@ Riemann sum is at most the Riemann sum of the norms; pass to the limit),
   \le L\norm{y-z}_\lambda\int_0^te^{\lambda s}\,ds
   \le\frac L\lambda e^{\lambda t}\norm{y-z}_\lambda ,
 \]
-using $\int_0^te^{\lambda s}\,ds=\frac{e^{\lambda t}-1}\lambda\le\frac{e^{\lambda t}}\lambda$.
+using $\int_0^te^{\lambda s}\,ds=\frac{e^{\lambda
+t}-1}\lambda\le\frac{e^{\lambda t}}\lambda$.
 Multiplying by $e^{-\lambda t}$ and taking the supremum over $t$,
 \[
-  \norm{\Phi y-\Phi z}_\lambda\le\frac L\lambda\norm{y-z}_\lambda\le\frac12\norm{y-z}_\lambda
+  \norm{\Phi y-\Phi z}_\lambda\le\frac
+  L\lambda\norm{y-z}_\lambda\le\frac12\norm{y-z}_\lambda
 \]
 ($\frac L\lambda$ is $\frac12$ if $L>0$ and $0$ if $L=0$).
 
-\emph{Step 4: conclusion.} By Banach's theorem, $\Phi$ has exactly one fixed point
+\emph{Step 4: conclusion.} By Banach's theorem, $\Phi$ has exactly one fixed
+point
 in $E$, which by Step~1 is the unique solution.
 \end{proof}
 
@@ -269,7 +289,8 @@ in $E$, which by Step~1 is the unique solution.
   \addplot[thick,bookdef,domain=0:1] {1+x}; \addlegendentry{$y_1=1+t$}
   \addplot[thick,bookpitfall,domain=0:1] {1+x+x^2/2}; \addlegendentry{$y_2$}
   \addplot[thick,bookkey,domain=0:1] {1+x+x^2/2+x^3/6}; \addlegendentry{$y_3$}
-  \addplot[very thick,bookaccent,dashed,domain=0:1,samples=60] {exp(x)}; \addlegendentry{$e^t$}
+  \addplot[very thick,bookaccent,dashed,domain=0:1,samples=60] {exp(x)};
+  \addlegendentry{$e^t$}
 \end{axis}
 \end{tikzpicture}
 \caption{Picard's successive approximations for $y'=y$, $y(0)=1$ on $[0,1]$
@@ -304,7 +325,8 @@ $K=\cl{f_1(K)\cup\dots\cup f_m(K)}$, and $H^j(A)\to K$ for every $A$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: $H$ maps $\mathcal F(\R^n)$ to itself.} $H(A)$ is non-empty because
+\emph{Step 1: $H$ maps $\mathcal F(\R^n)$ to itself.} $H(A)$ is non-empty
+because
 $A$ is, and closed because it is a closure. It is bounded: each $f_i(A)$ is
 bounded, since $\diam f_i(A)\le k_i\diam A$, and a finite union of bounded sets
 and its closure are bounded.
@@ -316,8 +338,10 @@ $\frac1k\dist(f_i(a),f_i(B))$ is a lower bound of $\{d(a,b):b\in B\}$ (if
 $k>0$; if $k=0$ the inequality below is clear), and
 $\dist(f_i(a),f_i(B))\le k\dist(a,B)\le k\,h(A,B)$.
 
-\emph{Step 3: the union.} Write $A'=\bigcup_if_i(A)$ and $B'=\bigcup_jf_j(B)$. Since
-$f_i(B)\subset B'$, Step~2 gives $\dist(f_i(a),B')\le\dist(f_i(a),f_i(B))\le k\,h(A,B)$:
+\emph{Step 3: the union.} Write $A'=\bigcup_if_i(A)$ and $B'=\bigcup_jf_j(B)$.
+Since
+$f_i(B)\subset B'$, Step~2 gives $\dist(f_i(a),B')\le\dist(f_i(a),f_i(B))\le
+k\,h(A,B)$:
 every point of $A'$ is within $k\,h(A,B)$ of $B'$. Exchanging $A$ and $B$,
 every point of $B'$ is within $k\,h(A,B)$ of $A'$.
 
@@ -335,9 +359,16 @@ by induction $H(I_j)=I_{j+1}$ (stages of
 $\frac13$, so it maps an interval $[u,u+3^{-j}]$ onto an interval of length
 $3^{-j-1}$, and the two intervals that replace $[u,u+3^{-j}]$ onto the two
 that replace its image. So the iterates of $[0,1]$ are the stages of the
-Cantor set construction, and these converge to the Cantor set $K$ for $h$
-(\cref{boundedness:exr:hausdorff-limit}); so $K$ is the fixed point of
-$H$. Starting instead from $\{0\}$, the iterates are
+Cantor set construction. The Cantor set $K=\bigcap_jI_j$ is the fixed
+point of $H$: it is non-empty, closed and bounded
+(\cref{closure-interior:prop:cantor}), and $H(K)=K$. Indeed $K\subset I_j$
+gives $H(K)\subset H(I_j)=I_{j+1}$ for every $j$, so $H(K)\subset K$.
+Conversely, let $x\in K$, say $x\le\frac13$ (the case $x\ge\frac23$ is
+symmetric, with $f_2$). For each $j$, $x\in I_{j+1}=f_1(I_j)\cup f_2(I_j)$,
+and $f_2(I_j)\subset[\frac23,1]$, so $x\in f_1(I_j)$, that is $3x\in I_j$.
+So $3x\in K$ and $x=f_1(3x)\in H(K)$. By the theorem, the stages $I_j$
+converge to $K$ for $h$ (see also \cref{boundedness:exr:hausdorff-limit}).
+Starting instead from $\{0\}$, the iterates are
 finite sets converging to the same $K$. The three maps $x\mapsto\frac12(x+c)$
 with $c$ the vertices of a triangle give the Sierpiński triangle
 (\cref{fixed-points-baire:exr:sierpinski}).
@@ -345,263 +376,520 @@ with $c$ the vertices of a triangle give the Sierpiński triangle
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
-  \fill[bookaccent] (0.0000,0.0000) -- (2.6000,0.0000) -- (1.3000,2.2517) -- cycle;
-  \fill[bookaccent] (3.2000,0.0000) -- (4.5000,0.0000) -- (3.8500,1.1258) -- cycle;
-  \fill[bookaccent] (4.5000,0.0000) -- (5.8000,0.0000) -- (5.1500,1.1258) -- cycle;
-  \fill[bookaccent] (3.8500,1.1258) -- (5.1500,1.1258) -- (4.5000,2.2517) -- cycle;
-  \fill[bookaccent] (6.4000,0.0000) -- (7.0500,0.0000) -- (6.7250,0.5629) -- cycle;
-  \fill[bookaccent] (7.0500,0.0000) -- (7.7000,0.0000) -- (7.3750,0.5629) -- cycle;
-  \fill[bookaccent] (6.7250,0.5629) -- (7.3750,0.5629) -- (7.0500,1.1258) -- cycle;
-  \fill[bookaccent] (7.7000,0.0000) -- (8.3500,0.0000) -- (8.0250,0.5629) -- cycle;
-  \fill[bookaccent] (8.3500,0.0000) -- (9.0000,0.0000) -- (8.6750,0.5629) -- cycle;
-  \fill[bookaccent] (8.0250,0.5629) -- (8.6750,0.5629) -- (8.3500,1.1258) -- cycle;
-  \fill[bookaccent] (7.0500,1.1258) -- (7.7000,1.1258) -- (7.3750,1.6887) -- cycle;
-  \fill[bookaccent] (7.7000,1.1258) -- (8.3500,1.1258) -- (8.0250,1.6887) -- cycle;
-  \fill[bookaccent] (7.3750,1.6887) -- (8.0250,1.6887) -- (7.7000,2.2517) -- cycle;
-  \fill[bookaccent] (9.6000,0.0000) -- (9.6813,0.0000) -- (9.6406,0.0704) -- cycle;
-  \fill[bookaccent] (9.6813,0.0000) -- (9.7625,0.0000) -- (9.7219,0.0704) -- cycle;
-  \fill[bookaccent] (9.6406,0.0704) -- (9.7219,0.0704) -- (9.6813,0.1407) -- cycle;
-  \fill[bookaccent] (9.7625,0.0000) -- (9.8438,0.0000) -- (9.8031,0.0704) -- cycle;
-  \fill[bookaccent] (9.8438,0.0000) -- (9.9250,0.0000) -- (9.8844,0.0704) -- cycle;
-  \fill[bookaccent] (9.8031,0.0704) -- (9.8844,0.0704) -- (9.8438,0.1407) -- cycle;
-  \fill[bookaccent] (9.6813,0.1407) -- (9.7625,0.1407) -- (9.7219,0.2111) -- cycle;
-  \fill[bookaccent] (9.7625,0.1407) -- (9.8438,0.1407) -- (9.8031,0.2111) -- cycle;
-  \fill[bookaccent] (9.7219,0.2111) -- (9.8031,0.2111) -- (9.7625,0.2815) -- cycle;
-  \fill[bookaccent] (9.9250,0.0000) -- (10.0062,0.0000) -- (9.9656,0.0704) -- cycle;
-  \fill[bookaccent] (10.0062,0.0000) -- (10.0875,0.0000) -- (10.0469,0.0704) -- cycle;
-  \fill[bookaccent] (9.9656,0.0704) -- (10.0469,0.0704) -- (10.0062,0.1407) -- cycle;
-  \fill[bookaccent] (10.0875,0.0000) -- (10.1687,0.0000) -- (10.1281,0.0704) -- cycle;
-  \fill[bookaccent] (10.1687,0.0000) -- (10.2500,0.0000) -- (10.2094,0.0704) -- cycle;
-  \fill[bookaccent] (10.1281,0.0704) -- (10.2094,0.0704) -- (10.1687,0.1407) -- cycle;
-  \fill[bookaccent] (10.0062,0.1407) -- (10.0875,0.1407) -- (10.0469,0.2111) -- cycle;
-  \fill[bookaccent] (10.0875,0.1407) -- (10.1687,0.1407) -- (10.1281,0.2111) -- cycle;
-  \fill[bookaccent] (10.0469,0.2111) -- (10.1281,0.2111) -- (10.0875,0.2815) -- cycle;
-  \fill[bookaccent] (9.7625,0.2815) -- (9.8438,0.2815) -- (9.8031,0.3518) -- cycle;
-  \fill[bookaccent] (9.8438,0.2815) -- (9.9250,0.2815) -- (9.8844,0.3518) -- cycle;
-  \fill[bookaccent] (9.8031,0.3518) -- (9.8844,0.3518) -- (9.8438,0.4222) -- cycle;
-  \fill[bookaccent] (9.9250,0.2815) -- (10.0062,0.2815) -- (9.9656,0.3518) -- cycle;
-  \fill[bookaccent] (10.0062,0.2815) -- (10.0875,0.2815) -- (10.0469,0.3518) -- cycle;
-  \fill[bookaccent] (9.9656,0.3518) -- (10.0469,0.3518) -- (10.0062,0.4222) -- cycle;
-  \fill[bookaccent] (9.8438,0.4222) -- (9.9250,0.4222) -- (9.8844,0.4926) -- cycle;
-  \fill[bookaccent] (9.9250,0.4222) -- (10.0062,0.4222) -- (9.9656,0.4926) -- cycle;
-  \fill[bookaccent] (9.8844,0.4926) -- (9.9656,0.4926) -- (9.9250,0.5629) -- cycle;
-  \fill[bookaccent] (10.2500,0.0000) -- (10.3312,0.0000) -- (10.2906,0.0704) -- cycle;
-  \fill[bookaccent] (10.3312,0.0000) -- (10.4125,0.0000) -- (10.3719,0.0704) -- cycle;
-  \fill[bookaccent] (10.2906,0.0704) -- (10.3719,0.0704) -- (10.3312,0.1407) -- cycle;
-  \fill[bookaccent] (10.4125,0.0000) -- (10.4938,0.0000) -- (10.4531,0.0704) -- cycle;
-  \fill[bookaccent] (10.4938,0.0000) -- (10.5750,0.0000) -- (10.5344,0.0704) -- cycle;
-  \fill[bookaccent] (10.4531,0.0704) -- (10.5344,0.0704) -- (10.4938,0.1407) -- cycle;
-  \fill[bookaccent] (10.3312,0.1407) -- (10.4125,0.1407) -- (10.3719,0.2111) -- cycle;
-  \fill[bookaccent] (10.4125,0.1407) -- (10.4938,0.1407) -- (10.4531,0.2111) -- cycle;
-  \fill[bookaccent] (10.3719,0.2111) -- (10.4531,0.2111) -- (10.4125,0.2815) -- cycle;
-  \fill[bookaccent] (10.5750,0.0000) -- (10.6562,0.0000) -- (10.6156,0.0704) -- cycle;
-  \fill[bookaccent] (10.6562,0.0000) -- (10.7375,0.0000) -- (10.6969,0.0704) -- cycle;
-  \fill[bookaccent] (10.6156,0.0704) -- (10.6969,0.0704) -- (10.6562,0.1407) -- cycle;
-  \fill[bookaccent] (10.7375,0.0000) -- (10.8187,0.0000) -- (10.7781,0.0704) -- cycle;
-  \fill[bookaccent] (10.8187,0.0000) -- (10.9000,0.0000) -- (10.8594,0.0704) -- cycle;
-  \fill[bookaccent] (10.7781,0.0704) -- (10.8594,0.0704) -- (10.8187,0.1407) -- cycle;
-  \fill[bookaccent] (10.6562,0.1407) -- (10.7375,0.1407) -- (10.6969,0.2111) -- cycle;
-  \fill[bookaccent] (10.7375,0.1407) -- (10.8187,0.1407) -- (10.7781,0.2111) -- cycle;
-  \fill[bookaccent] (10.6969,0.2111) -- (10.7781,0.2111) -- (10.7375,0.2815) -- cycle;
-  \fill[bookaccent] (10.4125,0.2815) -- (10.4938,0.2815) -- (10.4531,0.3518) -- cycle;
-  \fill[bookaccent] (10.4938,0.2815) -- (10.5750,0.2815) -- (10.5344,0.3518) -- cycle;
-  \fill[bookaccent] (10.4531,0.3518) -- (10.5344,0.3518) -- (10.4938,0.4222) -- cycle;
-  \fill[bookaccent] (10.5750,0.2815) -- (10.6562,0.2815) -- (10.6156,0.3518) -- cycle;
-  \fill[bookaccent] (10.6562,0.2815) -- (10.7375,0.2815) -- (10.6969,0.3518) -- cycle;
-  \fill[bookaccent] (10.6156,0.3518) -- (10.6969,0.3518) -- (10.6562,0.4222) -- cycle;
-  \fill[bookaccent] (10.4938,0.4222) -- (10.5750,0.4222) -- (10.5344,0.4926) -- cycle;
-  \fill[bookaccent] (10.5750,0.4222) -- (10.6562,0.4222) -- (10.6156,0.4926) -- cycle;
-  \fill[bookaccent] (10.5344,0.4926) -- (10.6156,0.4926) -- (10.5750,0.5629) -- cycle;
-  \fill[bookaccent] (9.9250,0.5629) -- (10.0062,0.5629) -- (9.9656,0.6333) -- cycle;
-  \fill[bookaccent] (10.0062,0.5629) -- (10.0875,0.5629) -- (10.0469,0.6333) -- cycle;
-  \fill[bookaccent] (9.9656,0.6333) -- (10.0469,0.6333) -- (10.0062,0.7036) -- cycle;
-  \fill[bookaccent] (10.0875,0.5629) -- (10.1687,0.5629) -- (10.1281,0.6333) -- cycle;
-  \fill[bookaccent] (10.1687,0.5629) -- (10.2500,0.5629) -- (10.2094,0.6333) -- cycle;
-  \fill[bookaccent] (10.1281,0.6333) -- (10.2094,0.6333) -- (10.1687,0.7036) -- cycle;
-  \fill[bookaccent] (10.0062,0.7036) -- (10.0875,0.7036) -- (10.0469,0.7740) -- cycle;
-  \fill[bookaccent] (10.0875,0.7036) -- (10.1687,0.7036) -- (10.1281,0.7740) -- cycle;
-  \fill[bookaccent] (10.0469,0.7740) -- (10.1281,0.7740) -- (10.0875,0.8444) -- cycle;
-  \fill[bookaccent] (10.2500,0.5629) -- (10.3312,0.5629) -- (10.2906,0.6333) -- cycle;
-  \fill[bookaccent] (10.3312,0.5629) -- (10.4125,0.5629) -- (10.3719,0.6333) -- cycle;
-  \fill[bookaccent] (10.2906,0.6333) -- (10.3719,0.6333) -- (10.3312,0.7036) -- cycle;
-  \fill[bookaccent] (10.4125,0.5629) -- (10.4938,0.5629) -- (10.4531,0.6333) -- cycle;
-  \fill[bookaccent] (10.4938,0.5629) -- (10.5750,0.5629) -- (10.5344,0.6333) -- cycle;
-  \fill[bookaccent] (10.4531,0.6333) -- (10.5344,0.6333) -- (10.4938,0.7036) -- cycle;
-  \fill[bookaccent] (10.3312,0.7036) -- (10.4125,0.7036) -- (10.3719,0.7740) -- cycle;
-  \fill[bookaccent] (10.4125,0.7036) -- (10.4938,0.7036) -- (10.4531,0.7740) -- cycle;
-  \fill[bookaccent] (10.3719,0.7740) -- (10.4531,0.7740) -- (10.4125,0.8444) -- cycle;
-  \fill[bookaccent] (10.0875,0.8444) -- (10.1687,0.8444) -- (10.1281,0.9147) -- cycle;
-  \fill[bookaccent] (10.1687,0.8444) -- (10.2500,0.8444) -- (10.2094,0.9147) -- cycle;
-  \fill[bookaccent] (10.1281,0.9147) -- (10.2094,0.9147) -- (10.1687,0.9851) -- cycle;
-  \fill[bookaccent] (10.2500,0.8444) -- (10.3312,0.8444) -- (10.2906,0.9147) -- cycle;
-  \fill[bookaccent] (10.3312,0.8444) -- (10.4125,0.8444) -- (10.3719,0.9147) -- cycle;
-  \fill[bookaccent] (10.2906,0.9147) -- (10.3719,0.9147) -- (10.3312,0.9851) -- cycle;
-  \fill[bookaccent] (10.1687,0.9851) -- (10.2500,0.9851) -- (10.2094,1.0555) -- cycle;
-  \fill[bookaccent] (10.2500,0.9851) -- (10.3312,0.9851) -- (10.2906,1.0555) -- cycle;
-  \fill[bookaccent] (10.2094,1.0555) -- (10.2906,1.0555) -- (10.2500,1.1258) -- cycle;
-  \fill[bookaccent] (10.9000,0.0000) -- (10.9812,0.0000) -- (10.9406,0.0704) -- cycle;
-  \fill[bookaccent] (10.9812,0.0000) -- (11.0625,0.0000) -- (11.0219,0.0704) -- cycle;
-  \fill[bookaccent] (10.9406,0.0704) -- (11.0219,0.0704) -- (10.9812,0.1407) -- cycle;
-  \fill[bookaccent] (11.0625,0.0000) -- (11.1437,0.0000) -- (11.1031,0.0704) -- cycle;
-  \fill[bookaccent] (11.1437,0.0000) -- (11.2250,0.0000) -- (11.1844,0.0704) -- cycle;
-  \fill[bookaccent] (11.1031,0.0704) -- (11.1844,0.0704) -- (11.1437,0.1407) -- cycle;
-  \fill[bookaccent] (10.9812,0.1407) -- (11.0625,0.1407) -- (11.0219,0.2111) -- cycle;
-  \fill[bookaccent] (11.0625,0.1407) -- (11.1437,0.1407) -- (11.1031,0.2111) -- cycle;
-  \fill[bookaccent] (11.0219,0.2111) -- (11.1031,0.2111) -- (11.0625,0.2815) -- cycle;
-  \fill[bookaccent] (11.2250,0.0000) -- (11.3063,0.0000) -- (11.2656,0.0704) -- cycle;
-  \fill[bookaccent] (11.3063,0.0000) -- (11.3875,0.0000) -- (11.3469,0.0704) -- cycle;
-  \fill[bookaccent] (11.2656,0.0704) -- (11.3469,0.0704) -- (11.3063,0.1407) -- cycle;
-  \fill[bookaccent] (11.3875,0.0000) -- (11.4688,0.0000) -- (11.4281,0.0704) -- cycle;
-  \fill[bookaccent] (11.4688,0.0000) -- (11.5500,0.0000) -- (11.5094,0.0704) -- cycle;
-  \fill[bookaccent] (11.4281,0.0704) -- (11.5094,0.0704) -- (11.4688,0.1407) -- cycle;
-  \fill[bookaccent] (11.3063,0.1407) -- (11.3875,0.1407) -- (11.3469,0.2111) -- cycle;
-  \fill[bookaccent] (11.3875,0.1407) -- (11.4688,0.1407) -- (11.4281,0.2111) -- cycle;
-  \fill[bookaccent] (11.3469,0.2111) -- (11.4281,0.2111) -- (11.3875,0.2815) -- cycle;
-  \fill[bookaccent] (11.0625,0.2815) -- (11.1437,0.2815) -- (11.1031,0.3518) -- cycle;
-  \fill[bookaccent] (11.1437,0.2815) -- (11.2250,0.2815) -- (11.1844,0.3518) -- cycle;
-  \fill[bookaccent] (11.1031,0.3518) -- (11.1844,0.3518) -- (11.1437,0.4222) -- cycle;
-  \fill[bookaccent] (11.2250,0.2815) -- (11.3063,0.2815) -- (11.2656,0.3518) -- cycle;
-  \fill[bookaccent] (11.3063,0.2815) -- (11.3875,0.2815) -- (11.3469,0.3518) -- cycle;
-  \fill[bookaccent] (11.2656,0.3518) -- (11.3469,0.3518) -- (11.3063,0.4222) -- cycle;
-  \fill[bookaccent] (11.1437,0.4222) -- (11.2250,0.4222) -- (11.1844,0.4926) -- cycle;
-  \fill[bookaccent] (11.2250,0.4222) -- (11.3063,0.4222) -- (11.2656,0.4926) -- cycle;
-  \fill[bookaccent] (11.1844,0.4926) -- (11.2656,0.4926) -- (11.2250,0.5629) -- cycle;
-  \fill[bookaccent] (11.5500,0.0000) -- (11.6312,0.0000) -- (11.5906,0.0704) -- cycle;
-  \fill[bookaccent] (11.6312,0.0000) -- (11.7125,0.0000) -- (11.6719,0.0704) -- cycle;
-  \fill[bookaccent] (11.5906,0.0704) -- (11.6719,0.0704) -- (11.6312,0.1407) -- cycle;
-  \fill[bookaccent] (11.7125,0.0000) -- (11.7937,0.0000) -- (11.7531,0.0704) -- cycle;
-  \fill[bookaccent] (11.7937,0.0000) -- (11.8750,0.0000) -- (11.8344,0.0704) -- cycle;
-  \fill[bookaccent] (11.7531,0.0704) -- (11.8344,0.0704) -- (11.7937,0.1407) -- cycle;
-  \fill[bookaccent] (11.6312,0.1407) -- (11.7125,0.1407) -- (11.6719,0.2111) -- cycle;
-  \fill[bookaccent] (11.7125,0.1407) -- (11.7937,0.1407) -- (11.7531,0.2111) -- cycle;
-  \fill[bookaccent] (11.6719,0.2111) -- (11.7531,0.2111) -- (11.7125,0.2815) -- cycle;
-  \fill[bookaccent] (11.8750,0.0000) -- (11.9563,0.0000) -- (11.9156,0.0704) -- cycle;
-  \fill[bookaccent] (11.9563,0.0000) -- (12.0375,0.0000) -- (11.9969,0.0704) -- cycle;
-  \fill[bookaccent] (11.9156,0.0704) -- (11.9969,0.0704) -- (11.9563,0.1407) -- cycle;
-  \fill[bookaccent] (12.0375,0.0000) -- (12.1188,0.0000) -- (12.0781,0.0704) -- cycle;
-  \fill[bookaccent] (12.1188,0.0000) -- (12.2000,0.0000) -- (12.1594,0.0704) -- cycle;
-  \fill[bookaccent] (12.0781,0.0704) -- (12.1594,0.0704) -- (12.1188,0.1407) -- cycle;
-  \fill[bookaccent] (11.9563,0.1407) -- (12.0375,0.1407) -- (11.9969,0.2111) -- cycle;
-  \fill[bookaccent] (12.0375,0.1407) -- (12.1188,0.1407) -- (12.0781,0.2111) -- cycle;
-  \fill[bookaccent] (11.9969,0.2111) -- (12.0781,0.2111) -- (12.0375,0.2815) -- cycle;
-  \fill[bookaccent] (11.7125,0.2815) -- (11.7937,0.2815) -- (11.7531,0.3518) -- cycle;
-  \fill[bookaccent] (11.7937,0.2815) -- (11.8750,0.2815) -- (11.8344,0.3518) -- cycle;
-  \fill[bookaccent] (11.7531,0.3518) -- (11.8344,0.3518) -- (11.7937,0.4222) -- cycle;
-  \fill[bookaccent] (11.8750,0.2815) -- (11.9563,0.2815) -- (11.9156,0.3518) -- cycle;
-  \fill[bookaccent] (11.9563,0.2815) -- (12.0375,0.2815) -- (11.9969,0.3518) -- cycle;
-  \fill[bookaccent] (11.9156,0.3518) -- (11.9969,0.3518) -- (11.9563,0.4222) -- cycle;
-  \fill[bookaccent] (11.7937,0.4222) -- (11.8750,0.4222) -- (11.8344,0.4926) -- cycle;
-  \fill[bookaccent] (11.8750,0.4222) -- (11.9563,0.4222) -- (11.9156,0.4926) -- cycle;
-  \fill[bookaccent] (11.8344,0.4926) -- (11.9156,0.4926) -- (11.8750,0.5629) -- cycle;
-  \fill[bookaccent] (11.2250,0.5629) -- (11.3063,0.5629) -- (11.2656,0.6333) -- cycle;
-  \fill[bookaccent] (11.3063,0.5629) -- (11.3875,0.5629) -- (11.3469,0.6333) -- cycle;
-  \fill[bookaccent] (11.2656,0.6333) -- (11.3469,0.6333) -- (11.3063,0.7036) -- cycle;
-  \fill[bookaccent] (11.3875,0.5629) -- (11.4688,0.5629) -- (11.4281,0.6333) -- cycle;
-  \fill[bookaccent] (11.4688,0.5629) -- (11.5500,0.5629) -- (11.5094,0.6333) -- cycle;
-  \fill[bookaccent] (11.4281,0.6333) -- (11.5094,0.6333) -- (11.4688,0.7036) -- cycle;
-  \fill[bookaccent] (11.3063,0.7036) -- (11.3875,0.7036) -- (11.3469,0.7740) -- cycle;
-  \fill[bookaccent] (11.3875,0.7036) -- (11.4688,0.7036) -- (11.4281,0.7740) -- cycle;
-  \fill[bookaccent] (11.3469,0.7740) -- (11.4281,0.7740) -- (11.3875,0.8444) -- cycle;
-  \fill[bookaccent] (11.5500,0.5629) -- (11.6312,0.5629) -- (11.5906,0.6333) -- cycle;
-  \fill[bookaccent] (11.6312,0.5629) -- (11.7125,0.5629) -- (11.6719,0.6333) -- cycle;
-  \fill[bookaccent] (11.5906,0.6333) -- (11.6719,0.6333) -- (11.6312,0.7036) -- cycle;
-  \fill[bookaccent] (11.7125,0.5629) -- (11.7937,0.5629) -- (11.7531,0.6333) -- cycle;
-  \fill[bookaccent] (11.7937,0.5629) -- (11.8750,0.5629) -- (11.8344,0.6333) -- cycle;
-  \fill[bookaccent] (11.7531,0.6333) -- (11.8344,0.6333) -- (11.7937,0.7036) -- cycle;
-  \fill[bookaccent] (11.6312,0.7036) -- (11.7125,0.7036) -- (11.6719,0.7740) -- cycle;
-  \fill[bookaccent] (11.7125,0.7036) -- (11.7937,0.7036) -- (11.7531,0.7740) -- cycle;
-  \fill[bookaccent] (11.6719,0.7740) -- (11.7531,0.7740) -- (11.7125,0.8444) -- cycle;
-  \fill[bookaccent] (11.3875,0.8444) -- (11.4688,0.8444) -- (11.4281,0.9147) -- cycle;
-  \fill[bookaccent] (11.4688,0.8444) -- (11.5500,0.8444) -- (11.5094,0.9147) -- cycle;
-  \fill[bookaccent] (11.4281,0.9147) -- (11.5094,0.9147) -- (11.4688,0.9851) -- cycle;
-  \fill[bookaccent] (11.5500,0.8444) -- (11.6312,0.8444) -- (11.5906,0.9147) -- cycle;
-  \fill[bookaccent] (11.6312,0.8444) -- (11.7125,0.8444) -- (11.6719,0.9147) -- cycle;
-  \fill[bookaccent] (11.5906,0.9147) -- (11.6719,0.9147) -- (11.6312,0.9851) -- cycle;
-  \fill[bookaccent] (11.4688,0.9851) -- (11.5500,0.9851) -- (11.5094,1.0555) -- cycle;
-  \fill[bookaccent] (11.5500,0.9851) -- (11.6312,0.9851) -- (11.5906,1.0555) -- cycle;
-  \fill[bookaccent] (11.5094,1.0555) -- (11.5906,1.0555) -- (11.5500,1.1258) -- cycle;
-  \fill[bookaccent] (10.2500,1.1258) -- (10.3312,1.1258) -- (10.2906,1.1962) -- cycle;
-  \fill[bookaccent] (10.3312,1.1258) -- (10.4125,1.1258) -- (10.3719,1.1962) -- cycle;
-  \fill[bookaccent] (10.2906,1.1962) -- (10.3719,1.1962) -- (10.3312,1.2666) -- cycle;
-  \fill[bookaccent] (10.4125,1.1258) -- (10.4938,1.1258) -- (10.4531,1.1962) -- cycle;
-  \fill[bookaccent] (10.4938,1.1258) -- (10.5750,1.1258) -- (10.5344,1.1962) -- cycle;
-  \fill[bookaccent] (10.4531,1.1962) -- (10.5344,1.1962) -- (10.4938,1.2666) -- cycle;
-  \fill[bookaccent] (10.3312,1.2666) -- (10.4125,1.2666) -- (10.3719,1.3369) -- cycle;
-  \fill[bookaccent] (10.4125,1.2666) -- (10.4938,1.2666) -- (10.4531,1.3369) -- cycle;
-  \fill[bookaccent] (10.3719,1.3369) -- (10.4531,1.3369) -- (10.4125,1.4073) -- cycle;
-  \fill[bookaccent] (10.5750,1.1258) -- (10.6562,1.1258) -- (10.6156,1.1962) -- cycle;
-  \fill[bookaccent] (10.6562,1.1258) -- (10.7375,1.1258) -- (10.6969,1.1962) -- cycle;
-  \fill[bookaccent] (10.6156,1.1962) -- (10.6969,1.1962) -- (10.6562,1.2666) -- cycle;
-  \fill[bookaccent] (10.7375,1.1258) -- (10.8187,1.1258) -- (10.7781,1.1962) -- cycle;
-  \fill[bookaccent] (10.8187,1.1258) -- (10.9000,1.1258) -- (10.8594,1.1962) -- cycle;
-  \fill[bookaccent] (10.7781,1.1962) -- (10.8594,1.1962) -- (10.8187,1.2666) -- cycle;
-  \fill[bookaccent] (10.6562,1.2666) -- (10.7375,1.2666) -- (10.6969,1.3369) -- cycle;
-  \fill[bookaccent] (10.7375,1.2666) -- (10.8187,1.2666) -- (10.7781,1.3369) -- cycle;
-  \fill[bookaccent] (10.6969,1.3369) -- (10.7781,1.3369) -- (10.7375,1.4073) -- cycle;
-  \fill[bookaccent] (10.4125,1.4073) -- (10.4938,1.4073) -- (10.4531,1.4777) -- cycle;
-  \fill[bookaccent] (10.4938,1.4073) -- (10.5750,1.4073) -- (10.5344,1.4777) -- cycle;
-  \fill[bookaccent] (10.4531,1.4777) -- (10.5344,1.4777) -- (10.4938,1.5480) -- cycle;
-  \fill[bookaccent] (10.5750,1.4073) -- (10.6562,1.4073) -- (10.6156,1.4777) -- cycle;
-  \fill[bookaccent] (10.6562,1.4073) -- (10.7375,1.4073) -- (10.6969,1.4777) -- cycle;
-  \fill[bookaccent] (10.6156,1.4777) -- (10.6969,1.4777) -- (10.6562,1.5480) -- cycle;
-  \fill[bookaccent] (10.4938,1.5480) -- (10.5750,1.5480) -- (10.5344,1.6184) -- cycle;
-  \fill[bookaccent] (10.5750,1.5480) -- (10.6562,1.5480) -- (10.6156,1.6184) -- cycle;
-  \fill[bookaccent] (10.5344,1.6184) -- (10.6156,1.6184) -- (10.5750,1.6887) -- cycle;
-  \fill[bookaccent] (10.9000,1.1258) -- (10.9812,1.1258) -- (10.9406,1.1962) -- cycle;
-  \fill[bookaccent] (10.9812,1.1258) -- (11.0625,1.1258) -- (11.0219,1.1962) -- cycle;
-  \fill[bookaccent] (10.9406,1.1962) -- (11.0219,1.1962) -- (10.9812,1.2666) -- cycle;
-  \fill[bookaccent] (11.0625,1.1258) -- (11.1437,1.1258) -- (11.1031,1.1962) -- cycle;
-  \fill[bookaccent] (11.1437,1.1258) -- (11.2250,1.1258) -- (11.1844,1.1962) -- cycle;
-  \fill[bookaccent] (11.1031,1.1962) -- (11.1844,1.1962) -- (11.1437,1.2666) -- cycle;
-  \fill[bookaccent] (10.9812,1.2666) -- (11.0625,1.2666) -- (11.0219,1.3369) -- cycle;
-  \fill[bookaccent] (11.0625,1.2666) -- (11.1437,1.2666) -- (11.1031,1.3369) -- cycle;
-  \fill[bookaccent] (11.0219,1.3369) -- (11.1031,1.3369) -- (11.0625,1.4073) -- cycle;
-  \fill[bookaccent] (11.2250,1.1258) -- (11.3063,1.1258) -- (11.2656,1.1962) -- cycle;
-  \fill[bookaccent] (11.3063,1.1258) -- (11.3875,1.1258) -- (11.3469,1.1962) -- cycle;
-  \fill[bookaccent] (11.2656,1.1962) -- (11.3469,1.1962) -- (11.3063,1.2666) -- cycle;
-  \fill[bookaccent] (11.3875,1.1258) -- (11.4688,1.1258) -- (11.4281,1.1962) -- cycle;
-  \fill[bookaccent] (11.4688,1.1258) -- (11.5500,1.1258) -- (11.5094,1.1962) -- cycle;
-  \fill[bookaccent] (11.4281,1.1962) -- (11.5094,1.1962) -- (11.4688,1.2666) -- cycle;
-  \fill[bookaccent] (11.3063,1.2666) -- (11.3875,1.2666) -- (11.3469,1.3369) -- cycle;
-  \fill[bookaccent] (11.3875,1.2666) -- (11.4688,1.2666) -- (11.4281,1.3369) -- cycle;
-  \fill[bookaccent] (11.3469,1.3369) -- (11.4281,1.3369) -- (11.3875,1.4073) -- cycle;
-  \fill[bookaccent] (11.0625,1.4073) -- (11.1437,1.4073) -- (11.1031,1.4777) -- cycle;
-  \fill[bookaccent] (11.1437,1.4073) -- (11.2250,1.4073) -- (11.1844,1.4777) -- cycle;
-  \fill[bookaccent] (11.1031,1.4777) -- (11.1844,1.4777) -- (11.1437,1.5480) -- cycle;
-  \fill[bookaccent] (11.2250,1.4073) -- (11.3063,1.4073) -- (11.2656,1.4777) -- cycle;
-  \fill[bookaccent] (11.3063,1.4073) -- (11.3875,1.4073) -- (11.3469,1.4777) -- cycle;
-  \fill[bookaccent] (11.2656,1.4777) -- (11.3469,1.4777) -- (11.3063,1.5480) -- cycle;
-  \fill[bookaccent] (11.1437,1.5480) -- (11.2250,1.5480) -- (11.1844,1.6184) -- cycle;
-  \fill[bookaccent] (11.2250,1.5480) -- (11.3063,1.5480) -- (11.2656,1.6184) -- cycle;
-  \fill[bookaccent] (11.1844,1.6184) -- (11.2656,1.6184) -- (11.2250,1.6887) -- cycle;
-  \fill[bookaccent] (10.5750,1.6887) -- (10.6562,1.6887) -- (10.6156,1.7591) -- cycle;
-  \fill[bookaccent] (10.6562,1.6887) -- (10.7375,1.6887) -- (10.6969,1.7591) -- cycle;
-  \fill[bookaccent] (10.6156,1.7591) -- (10.6969,1.7591) -- (10.6562,1.8295) -- cycle;
-  \fill[bookaccent] (10.7375,1.6887) -- (10.8187,1.6887) -- (10.7781,1.7591) -- cycle;
-  \fill[bookaccent] (10.8187,1.6887) -- (10.9000,1.6887) -- (10.8594,1.7591) -- cycle;
-  \fill[bookaccent] (10.7781,1.7591) -- (10.8594,1.7591) -- (10.8187,1.8295) -- cycle;
-  \fill[bookaccent] (10.6562,1.8295) -- (10.7375,1.8295) -- (10.6969,1.8998) -- cycle;
-  \fill[bookaccent] (10.7375,1.8295) -- (10.8187,1.8295) -- (10.7781,1.8998) -- cycle;
-  \fill[bookaccent] (10.6969,1.8998) -- (10.7781,1.8998) -- (10.7375,1.9702) -- cycle;
-  \fill[bookaccent] (10.9000,1.6887) -- (10.9812,1.6887) -- (10.9406,1.7591) -- cycle;
-  \fill[bookaccent] (10.9812,1.6887) -- (11.0625,1.6887) -- (11.0219,1.7591) -- cycle;
-  \fill[bookaccent] (10.9406,1.7591) -- (11.0219,1.7591) -- (10.9812,1.8295) -- cycle;
-  \fill[bookaccent] (11.0625,1.6887) -- (11.1437,1.6887) -- (11.1031,1.7591) -- cycle;
-  \fill[bookaccent] (11.1437,1.6887) -- (11.2250,1.6887) -- (11.1844,1.7591) -- cycle;
-  \fill[bookaccent] (11.1031,1.7591) -- (11.1844,1.7591) -- (11.1437,1.8295) -- cycle;
-  \fill[bookaccent] (10.9812,1.8295) -- (11.0625,1.8295) -- (11.0219,1.8998) -- cycle;
-  \fill[bookaccent] (11.0625,1.8295) -- (11.1437,1.8295) -- (11.1031,1.8998) -- cycle;
-  \fill[bookaccent] (11.0219,1.8998) -- (11.1031,1.8998) -- (11.0625,1.9702) -- cycle;
-  \fill[bookaccent] (10.7375,1.9702) -- (10.8187,1.9702) -- (10.7781,2.0406) -- cycle;
-  \fill[bookaccent] (10.8187,1.9702) -- (10.9000,1.9702) -- (10.8594,2.0406) -- cycle;
-  \fill[bookaccent] (10.7781,2.0406) -- (10.8594,2.0406) -- (10.8187,2.1109) -- cycle;
-  \fill[bookaccent] (10.9000,1.9702) -- (10.9812,1.9702) -- (10.9406,2.0406) -- cycle;
-  \fill[bookaccent] (10.9812,1.9702) -- (11.0625,1.9702) -- (11.0219,2.0406) -- cycle;
-  \fill[bookaccent] (10.9406,2.0406) -- (11.0219,2.0406) -- (10.9812,2.1109) -- cycle;
-  \fill[bookaccent] (10.8187,2.1109) -- (10.9000,2.1109) -- (10.8594,2.1813) -- cycle;
-  \fill[bookaccent] (10.9000,2.1109) -- (10.9812,2.1109) -- (10.9406,2.1813) -- cycle;
-  \fill[bookaccent] (10.8594,2.1813) -- (10.9406,2.1813) -- (10.9000,2.2517) -- cycle;
-  \foreach \j/\x in {0/1.3,1/4.5,2/7.7,5/10.9} {\node[below,font=\small] at (\x,-0.1) {$H^{\j}(A)$};}
+  \fill[bookaccent] (0.0000,0.0000) -- (2.6000,0.0000) -- (1.3000,2.2517) --
+  cycle;
+  \fill[bookaccent] (3.2000,0.0000) -- (4.5000,0.0000) -- (3.8500,1.1258) --
+  cycle;
+  \fill[bookaccent] (4.5000,0.0000) -- (5.8000,0.0000) -- (5.1500,1.1258) --
+  cycle;
+  \fill[bookaccent] (3.8500,1.1258) -- (5.1500,1.1258) -- (4.5000,2.2517) --
+  cycle;
+  \fill[bookaccent] (6.4000,0.0000) -- (7.0500,0.0000) -- (6.7250,0.5629) --
+  cycle;
+  \fill[bookaccent] (7.0500,0.0000) -- (7.7000,0.0000) -- (7.3750,0.5629) --
+  cycle;
+  \fill[bookaccent] (6.7250,0.5629) -- (7.3750,0.5629) -- (7.0500,1.1258) --
+  cycle;
+  \fill[bookaccent] (7.7000,0.0000) -- (8.3500,0.0000) -- (8.0250,0.5629) --
+  cycle;
+  \fill[bookaccent] (8.3500,0.0000) -- (9.0000,0.0000) -- (8.6750,0.5629) --
+  cycle;
+  \fill[bookaccent] (8.0250,0.5629) -- (8.6750,0.5629) -- (8.3500,1.1258) --
+  cycle;
+  \fill[bookaccent] (7.0500,1.1258) -- (7.7000,1.1258) -- (7.3750,1.6887) --
+  cycle;
+  \fill[bookaccent] (7.7000,1.1258) -- (8.3500,1.1258) -- (8.0250,1.6887) --
+  cycle;
+  \fill[bookaccent] (7.3750,1.6887) -- (8.0250,1.6887) -- (7.7000,2.2517) --
+  cycle;
+  \fill[bookaccent] (9.6000,0.0000) -- (9.6813,0.0000) -- (9.6406,0.0704) --
+  cycle;
+  \fill[bookaccent] (9.6813,0.0000) -- (9.7625,0.0000) -- (9.7219,0.0704) --
+  cycle;
+  \fill[bookaccent] (9.6406,0.0704) -- (9.7219,0.0704) -- (9.6813,0.1407) --
+  cycle;
+  \fill[bookaccent] (9.7625,0.0000) -- (9.8438,0.0000) -- (9.8031,0.0704) --
+  cycle;
+  \fill[bookaccent] (9.8438,0.0000) -- (9.9250,0.0000) -- (9.8844,0.0704) --
+  cycle;
+  \fill[bookaccent] (9.8031,0.0704) -- (9.8844,0.0704) -- (9.8438,0.1407) --
+  cycle;
+  \fill[bookaccent] (9.6813,0.1407) -- (9.7625,0.1407) -- (9.7219,0.2111) --
+  cycle;
+  \fill[bookaccent] (9.7625,0.1407) -- (9.8438,0.1407) -- (9.8031,0.2111) --
+  cycle;
+  \fill[bookaccent] (9.7219,0.2111) -- (9.8031,0.2111) -- (9.7625,0.2815) --
+  cycle;
+  \fill[bookaccent] (9.9250,0.0000) -- (10.0062,0.0000) -- (9.9656,0.0704) --
+  cycle;
+  \fill[bookaccent] (10.0062,0.0000) -- (10.0875,0.0000) -- (10.0469,0.0704) --
+  cycle;
+  \fill[bookaccent] (9.9656,0.0704) -- (10.0469,0.0704) -- (10.0062,0.1407) --
+  cycle;
+  \fill[bookaccent] (10.0875,0.0000) -- (10.1687,0.0000) -- (10.1281,0.0704) --
+  cycle;
+  \fill[bookaccent] (10.1687,0.0000) -- (10.2500,0.0000) -- (10.2094,0.0704) --
+  cycle;
+  \fill[bookaccent] (10.1281,0.0704) -- (10.2094,0.0704) -- (10.1687,0.1407) --
+  cycle;
+  \fill[bookaccent] (10.0062,0.1407) -- (10.0875,0.1407) -- (10.0469,0.2111) --
+  cycle;
+  \fill[bookaccent] (10.0875,0.1407) -- (10.1687,0.1407) -- (10.1281,0.2111) --
+  cycle;
+  \fill[bookaccent] (10.0469,0.2111) -- (10.1281,0.2111) -- (10.0875,0.2815) --
+  cycle;
+  \fill[bookaccent] (9.7625,0.2815) -- (9.8438,0.2815) -- (9.8031,0.3518) --
+  cycle;
+  \fill[bookaccent] (9.8438,0.2815) -- (9.9250,0.2815) -- (9.8844,0.3518) --
+  cycle;
+  \fill[bookaccent] (9.8031,0.3518) -- (9.8844,0.3518) -- (9.8438,0.4222) --
+  cycle;
+  \fill[bookaccent] (9.9250,0.2815) -- (10.0062,0.2815) -- (9.9656,0.3518) --
+  cycle;
+  \fill[bookaccent] (10.0062,0.2815) -- (10.0875,0.2815) -- (10.0469,0.3518) --
+  cycle;
+  \fill[bookaccent] (9.9656,0.3518) -- (10.0469,0.3518) -- (10.0062,0.4222) --
+  cycle;
+  \fill[bookaccent] (9.8438,0.4222) -- (9.9250,0.4222) -- (9.8844,0.4926) --
+  cycle;
+  \fill[bookaccent] (9.9250,0.4222) -- (10.0062,0.4222) -- (9.9656,0.4926) --
+  cycle;
+  \fill[bookaccent] (9.8844,0.4926) -- (9.9656,0.4926) -- (9.9250,0.5629) --
+  cycle;
+  \fill[bookaccent] (10.2500,0.0000) -- (10.3312,0.0000) -- (10.2906,0.0704) --
+  cycle;
+  \fill[bookaccent] (10.3312,0.0000) -- (10.4125,0.0000) -- (10.3719,0.0704) --
+  cycle;
+  \fill[bookaccent] (10.2906,0.0704) -- (10.3719,0.0704) -- (10.3312,0.1407) --
+  cycle;
+  \fill[bookaccent] (10.4125,0.0000) -- (10.4938,0.0000) -- (10.4531,0.0704) --
+  cycle;
+  \fill[bookaccent] (10.4938,0.0000) -- (10.5750,0.0000) -- (10.5344,0.0704) --
+  cycle;
+  \fill[bookaccent] (10.4531,0.0704) -- (10.5344,0.0704) -- (10.4938,0.1407) --
+  cycle;
+  \fill[bookaccent] (10.3312,0.1407) -- (10.4125,0.1407) -- (10.3719,0.2111) --
+  cycle;
+  \fill[bookaccent] (10.4125,0.1407) -- (10.4938,0.1407) -- (10.4531,0.2111) --
+  cycle;
+  \fill[bookaccent] (10.3719,0.2111) -- (10.4531,0.2111) -- (10.4125,0.2815) --
+  cycle;
+  \fill[bookaccent] (10.5750,0.0000) -- (10.6562,0.0000) -- (10.6156,0.0704) --
+  cycle;
+  \fill[bookaccent] (10.6562,0.0000) -- (10.7375,0.0000) -- (10.6969,0.0704) --
+  cycle;
+  \fill[bookaccent] (10.6156,0.0704) -- (10.6969,0.0704) -- (10.6562,0.1407) --
+  cycle;
+  \fill[bookaccent] (10.7375,0.0000) -- (10.8187,0.0000) -- (10.7781,0.0704) --
+  cycle;
+  \fill[bookaccent] (10.8187,0.0000) -- (10.9000,0.0000) -- (10.8594,0.0704) --
+  cycle;
+  \fill[bookaccent] (10.7781,0.0704) -- (10.8594,0.0704) -- (10.8187,0.1407) --
+  cycle;
+  \fill[bookaccent] (10.6562,0.1407) -- (10.7375,0.1407) -- (10.6969,0.2111) --
+  cycle;
+  \fill[bookaccent] (10.7375,0.1407) -- (10.8187,0.1407) -- (10.7781,0.2111) --
+  cycle;
+  \fill[bookaccent] (10.6969,0.2111) -- (10.7781,0.2111) -- (10.7375,0.2815) --
+  cycle;
+  \fill[bookaccent] (10.4125,0.2815) -- (10.4938,0.2815) -- (10.4531,0.3518) --
+  cycle;
+  \fill[bookaccent] (10.4938,0.2815) -- (10.5750,0.2815) -- (10.5344,0.3518) --
+  cycle;
+  \fill[bookaccent] (10.4531,0.3518) -- (10.5344,0.3518) -- (10.4938,0.4222) --
+  cycle;
+  \fill[bookaccent] (10.5750,0.2815) -- (10.6562,0.2815) -- (10.6156,0.3518) --
+  cycle;
+  \fill[bookaccent] (10.6562,0.2815) -- (10.7375,0.2815) -- (10.6969,0.3518) --
+  cycle;
+  \fill[bookaccent] (10.6156,0.3518) -- (10.6969,0.3518) -- (10.6562,0.4222) --
+  cycle;
+  \fill[bookaccent] (10.4938,0.4222) -- (10.5750,0.4222) -- (10.5344,0.4926) --
+  cycle;
+  \fill[bookaccent] (10.5750,0.4222) -- (10.6562,0.4222) -- (10.6156,0.4926) --
+  cycle;
+  \fill[bookaccent] (10.5344,0.4926) -- (10.6156,0.4926) -- (10.5750,0.5629) --
+  cycle;
+  \fill[bookaccent] (9.9250,0.5629) -- (10.0062,0.5629) -- (9.9656,0.6333) --
+  cycle;
+  \fill[bookaccent] (10.0062,0.5629) -- (10.0875,0.5629) -- (10.0469,0.6333) --
+  cycle;
+  \fill[bookaccent] (9.9656,0.6333) -- (10.0469,0.6333) -- (10.0062,0.7036) --
+  cycle;
+  \fill[bookaccent] (10.0875,0.5629) -- (10.1687,0.5629) -- (10.1281,0.6333) --
+  cycle;
+  \fill[bookaccent] (10.1687,0.5629) -- (10.2500,0.5629) -- (10.2094,0.6333) --
+  cycle;
+  \fill[bookaccent] (10.1281,0.6333) -- (10.2094,0.6333) -- (10.1687,0.7036) --
+  cycle;
+  \fill[bookaccent] (10.0062,0.7036) -- (10.0875,0.7036) -- (10.0469,0.7740) --
+  cycle;
+  \fill[bookaccent] (10.0875,0.7036) -- (10.1687,0.7036) -- (10.1281,0.7740) --
+  cycle;
+  \fill[bookaccent] (10.0469,0.7740) -- (10.1281,0.7740) -- (10.0875,0.8444) --
+  cycle;
+  \fill[bookaccent] (10.2500,0.5629) -- (10.3312,0.5629) -- (10.2906,0.6333) --
+  cycle;
+  \fill[bookaccent] (10.3312,0.5629) -- (10.4125,0.5629) -- (10.3719,0.6333) --
+  cycle;
+  \fill[bookaccent] (10.2906,0.6333) -- (10.3719,0.6333) -- (10.3312,0.7036) --
+  cycle;
+  \fill[bookaccent] (10.4125,0.5629) -- (10.4938,0.5629) -- (10.4531,0.6333) --
+  cycle;
+  \fill[bookaccent] (10.4938,0.5629) -- (10.5750,0.5629) -- (10.5344,0.6333) --
+  cycle;
+  \fill[bookaccent] (10.4531,0.6333) -- (10.5344,0.6333) -- (10.4938,0.7036) --
+  cycle;
+  \fill[bookaccent] (10.3312,0.7036) -- (10.4125,0.7036) -- (10.3719,0.7740) --
+  cycle;
+  \fill[bookaccent] (10.4125,0.7036) -- (10.4938,0.7036) -- (10.4531,0.7740) --
+  cycle;
+  \fill[bookaccent] (10.3719,0.7740) -- (10.4531,0.7740) -- (10.4125,0.8444) --
+  cycle;
+  \fill[bookaccent] (10.0875,0.8444) -- (10.1687,0.8444) -- (10.1281,0.9147) --
+  cycle;
+  \fill[bookaccent] (10.1687,0.8444) -- (10.2500,0.8444) -- (10.2094,0.9147) --
+  cycle;
+  \fill[bookaccent] (10.1281,0.9147) -- (10.2094,0.9147) -- (10.1687,0.9851) --
+  cycle;
+  \fill[bookaccent] (10.2500,0.8444) -- (10.3312,0.8444) -- (10.2906,0.9147) --
+  cycle;
+  \fill[bookaccent] (10.3312,0.8444) -- (10.4125,0.8444) -- (10.3719,0.9147) --
+  cycle;
+  \fill[bookaccent] (10.2906,0.9147) -- (10.3719,0.9147) -- (10.3312,0.9851) --
+  cycle;
+  \fill[bookaccent] (10.1687,0.9851) -- (10.2500,0.9851) -- (10.2094,1.0555) --
+  cycle;
+  \fill[bookaccent] (10.2500,0.9851) -- (10.3312,0.9851) -- (10.2906,1.0555) --
+  cycle;
+  \fill[bookaccent] (10.2094,1.0555) -- (10.2906,1.0555) -- (10.2500,1.1258) --
+  cycle;
+  \fill[bookaccent] (10.9000,0.0000) -- (10.9812,0.0000) -- (10.9406,0.0704) --
+  cycle;
+  \fill[bookaccent] (10.9812,0.0000) -- (11.0625,0.0000) -- (11.0219,0.0704) --
+  cycle;
+  \fill[bookaccent] (10.9406,0.0704) -- (11.0219,0.0704) -- (10.9812,0.1407) --
+  cycle;
+  \fill[bookaccent] (11.0625,0.0000) -- (11.1437,0.0000) -- (11.1031,0.0704) --
+  cycle;
+  \fill[bookaccent] (11.1437,0.0000) -- (11.2250,0.0000) -- (11.1844,0.0704) --
+  cycle;
+  \fill[bookaccent] (11.1031,0.0704) -- (11.1844,0.0704) -- (11.1437,0.1407) --
+  cycle;
+  \fill[bookaccent] (10.9812,0.1407) -- (11.0625,0.1407) -- (11.0219,0.2111) --
+  cycle;
+  \fill[bookaccent] (11.0625,0.1407) -- (11.1437,0.1407) -- (11.1031,0.2111) --
+  cycle;
+  \fill[bookaccent] (11.0219,0.2111) -- (11.1031,0.2111) -- (11.0625,0.2815) --
+  cycle;
+  \fill[bookaccent] (11.2250,0.0000) -- (11.3063,0.0000) -- (11.2656,0.0704) --
+  cycle;
+  \fill[bookaccent] (11.3063,0.0000) -- (11.3875,0.0000) -- (11.3469,0.0704) --
+  cycle;
+  \fill[bookaccent] (11.2656,0.0704) -- (11.3469,0.0704) -- (11.3063,0.1407) --
+  cycle;
+  \fill[bookaccent] (11.3875,0.0000) -- (11.4688,0.0000) -- (11.4281,0.0704) --
+  cycle;
+  \fill[bookaccent] (11.4688,0.0000) -- (11.5500,0.0000) -- (11.5094,0.0704) --
+  cycle;
+  \fill[bookaccent] (11.4281,0.0704) -- (11.5094,0.0704) -- (11.4688,0.1407) --
+  cycle;
+  \fill[bookaccent] (11.3063,0.1407) -- (11.3875,0.1407) -- (11.3469,0.2111) --
+  cycle;
+  \fill[bookaccent] (11.3875,0.1407) -- (11.4688,0.1407) -- (11.4281,0.2111) --
+  cycle;
+  \fill[bookaccent] (11.3469,0.2111) -- (11.4281,0.2111) -- (11.3875,0.2815) --
+  cycle;
+  \fill[bookaccent] (11.0625,0.2815) -- (11.1437,0.2815) -- (11.1031,0.3518) --
+  cycle;
+  \fill[bookaccent] (11.1437,0.2815) -- (11.2250,0.2815) -- (11.1844,0.3518) --
+  cycle;
+  \fill[bookaccent] (11.1031,0.3518) -- (11.1844,0.3518) -- (11.1437,0.4222) --
+  cycle;
+  \fill[bookaccent] (11.2250,0.2815) -- (11.3063,0.2815) -- (11.2656,0.3518) --
+  cycle;
+  \fill[bookaccent] (11.3063,0.2815) -- (11.3875,0.2815) -- (11.3469,0.3518) --
+  cycle;
+  \fill[bookaccent] (11.2656,0.3518) -- (11.3469,0.3518) -- (11.3063,0.4222) --
+  cycle;
+  \fill[bookaccent] (11.1437,0.4222) -- (11.2250,0.4222) -- (11.1844,0.4926) --
+  cycle;
+  \fill[bookaccent] (11.2250,0.4222) -- (11.3063,0.4222) -- (11.2656,0.4926) --
+  cycle;
+  \fill[bookaccent] (11.1844,0.4926) -- (11.2656,0.4926) -- (11.2250,0.5629) --
+  cycle;
+  \fill[bookaccent] (11.5500,0.0000) -- (11.6312,0.0000) -- (11.5906,0.0704) --
+  cycle;
+  \fill[bookaccent] (11.6312,0.0000) -- (11.7125,0.0000) -- (11.6719,0.0704) --
+  cycle;
+  \fill[bookaccent] (11.5906,0.0704) -- (11.6719,0.0704) -- (11.6312,0.1407) --
+  cycle;
+  \fill[bookaccent] (11.7125,0.0000) -- (11.7937,0.0000) -- (11.7531,0.0704) --
+  cycle;
+  \fill[bookaccent] (11.7937,0.0000) -- (11.8750,0.0000) -- (11.8344,0.0704) --
+  cycle;
+  \fill[bookaccent] (11.7531,0.0704) -- (11.8344,0.0704) -- (11.7937,0.1407) --
+  cycle;
+  \fill[bookaccent] (11.6312,0.1407) -- (11.7125,0.1407) -- (11.6719,0.2111) --
+  cycle;
+  \fill[bookaccent] (11.7125,0.1407) -- (11.7937,0.1407) -- (11.7531,0.2111) --
+  cycle;
+  \fill[bookaccent] (11.6719,0.2111) -- (11.7531,0.2111) -- (11.7125,0.2815) --
+  cycle;
+  \fill[bookaccent] (11.8750,0.0000) -- (11.9563,0.0000) -- (11.9156,0.0704) --
+  cycle;
+  \fill[bookaccent] (11.9563,0.0000) -- (12.0375,0.0000) -- (11.9969,0.0704) --
+  cycle;
+  \fill[bookaccent] (11.9156,0.0704) -- (11.9969,0.0704) -- (11.9563,0.1407) --
+  cycle;
+  \fill[bookaccent] (12.0375,0.0000) -- (12.1188,0.0000) -- (12.0781,0.0704) --
+  cycle;
+  \fill[bookaccent] (12.1188,0.0000) -- (12.2000,0.0000) -- (12.1594,0.0704) --
+  cycle;
+  \fill[bookaccent] (12.0781,0.0704) -- (12.1594,0.0704) -- (12.1188,0.1407) --
+  cycle;
+  \fill[bookaccent] (11.9563,0.1407) -- (12.0375,0.1407) -- (11.9969,0.2111) --
+  cycle;
+  \fill[bookaccent] (12.0375,0.1407) -- (12.1188,0.1407) -- (12.0781,0.2111) --
+  cycle;
+  \fill[bookaccent] (11.9969,0.2111) -- (12.0781,0.2111) -- (12.0375,0.2815) --
+  cycle;
+  \fill[bookaccent] (11.7125,0.2815) -- (11.7937,0.2815) -- (11.7531,0.3518) --
+  cycle;
+  \fill[bookaccent] (11.7937,0.2815) -- (11.8750,0.2815) -- (11.8344,0.3518) --
+  cycle;
+  \fill[bookaccent] (11.7531,0.3518) -- (11.8344,0.3518) -- (11.7937,0.4222) --
+  cycle;
+  \fill[bookaccent] (11.8750,0.2815) -- (11.9563,0.2815) -- (11.9156,0.3518) --
+  cycle;
+  \fill[bookaccent] (11.9563,0.2815) -- (12.0375,0.2815) -- (11.9969,0.3518) --
+  cycle;
+  \fill[bookaccent] (11.9156,0.3518) -- (11.9969,0.3518) -- (11.9563,0.4222) --
+  cycle;
+  \fill[bookaccent] (11.7937,0.4222) -- (11.8750,0.4222) -- (11.8344,0.4926) --
+  cycle;
+  \fill[bookaccent] (11.8750,0.4222) -- (11.9563,0.4222) -- (11.9156,0.4926) --
+  cycle;
+  \fill[bookaccent] (11.8344,0.4926) -- (11.9156,0.4926) -- (11.8750,0.5629) --
+  cycle;
+  \fill[bookaccent] (11.2250,0.5629) -- (11.3063,0.5629) -- (11.2656,0.6333) --
+  cycle;
+  \fill[bookaccent] (11.3063,0.5629) -- (11.3875,0.5629) -- (11.3469,0.6333) --
+  cycle;
+  \fill[bookaccent] (11.2656,0.6333) -- (11.3469,0.6333) -- (11.3063,0.7036) --
+  cycle;
+  \fill[bookaccent] (11.3875,0.5629) -- (11.4688,0.5629) -- (11.4281,0.6333) --
+  cycle;
+  \fill[bookaccent] (11.4688,0.5629) -- (11.5500,0.5629) -- (11.5094,0.6333) --
+  cycle;
+  \fill[bookaccent] (11.4281,0.6333) -- (11.5094,0.6333) -- (11.4688,0.7036) --
+  cycle;
+  \fill[bookaccent] (11.3063,0.7036) -- (11.3875,0.7036) -- (11.3469,0.7740) --
+  cycle;
+  \fill[bookaccent] (11.3875,0.7036) -- (11.4688,0.7036) -- (11.4281,0.7740) --
+  cycle;
+  \fill[bookaccent] (11.3469,0.7740) -- (11.4281,0.7740) -- (11.3875,0.8444) --
+  cycle;
+  \fill[bookaccent] (11.5500,0.5629) -- (11.6312,0.5629) -- (11.5906,0.6333) --
+  cycle;
+  \fill[bookaccent] (11.6312,0.5629) -- (11.7125,0.5629) -- (11.6719,0.6333) --
+  cycle;
+  \fill[bookaccent] (11.5906,0.6333) -- (11.6719,0.6333) -- (11.6312,0.7036) --
+  cycle;
+  \fill[bookaccent] (11.7125,0.5629) -- (11.7937,0.5629) -- (11.7531,0.6333) --
+  cycle;
+  \fill[bookaccent] (11.7937,0.5629) -- (11.8750,0.5629) -- (11.8344,0.6333) --
+  cycle;
+  \fill[bookaccent] (11.7531,0.6333) -- (11.8344,0.6333) -- (11.7937,0.7036) --
+  cycle;
+  \fill[bookaccent] (11.6312,0.7036) -- (11.7125,0.7036) -- (11.6719,0.7740) --
+  cycle;
+  \fill[bookaccent] (11.7125,0.7036) -- (11.7937,0.7036) -- (11.7531,0.7740) --
+  cycle;
+  \fill[bookaccent] (11.6719,0.7740) -- (11.7531,0.7740) -- (11.7125,0.8444) --
+  cycle;
+  \fill[bookaccent] (11.3875,0.8444) -- (11.4688,0.8444) -- (11.4281,0.9147) --
+  cycle;
+  \fill[bookaccent] (11.4688,0.8444) -- (11.5500,0.8444) -- (11.5094,0.9147) --
+  cycle;
+  \fill[bookaccent] (11.4281,0.9147) -- (11.5094,0.9147) -- (11.4688,0.9851) --
+  cycle;
+  \fill[bookaccent] (11.5500,0.8444) -- (11.6312,0.8444) -- (11.5906,0.9147) --
+  cycle;
+  \fill[bookaccent] (11.6312,0.8444) -- (11.7125,0.8444) -- (11.6719,0.9147) --
+  cycle;
+  \fill[bookaccent] (11.5906,0.9147) -- (11.6719,0.9147) -- (11.6312,0.9851) --
+  cycle;
+  \fill[bookaccent] (11.4688,0.9851) -- (11.5500,0.9851) -- (11.5094,1.0555) --
+  cycle;
+  \fill[bookaccent] (11.5500,0.9851) -- (11.6312,0.9851) -- (11.5906,1.0555) --
+  cycle;
+  \fill[bookaccent] (11.5094,1.0555) -- (11.5906,1.0555) -- (11.5500,1.1258) --
+  cycle;
+  \fill[bookaccent] (10.2500,1.1258) -- (10.3312,1.1258) -- (10.2906,1.1962) --
+  cycle;
+  \fill[bookaccent] (10.3312,1.1258) -- (10.4125,1.1258) -- (10.3719,1.1962) --
+  cycle;
+  \fill[bookaccent] (10.2906,1.1962) -- (10.3719,1.1962) -- (10.3312,1.2666) --
+  cycle;
+  \fill[bookaccent] (10.4125,1.1258) -- (10.4938,1.1258) -- (10.4531,1.1962) --
+  cycle;
+  \fill[bookaccent] (10.4938,1.1258) -- (10.5750,1.1258) -- (10.5344,1.1962) --
+  cycle;
+  \fill[bookaccent] (10.4531,1.1962) -- (10.5344,1.1962) -- (10.4938,1.2666) --
+  cycle;
+  \fill[bookaccent] (10.3312,1.2666) -- (10.4125,1.2666) -- (10.3719,1.3369) --
+  cycle;
+  \fill[bookaccent] (10.4125,1.2666) -- (10.4938,1.2666) -- (10.4531,1.3369) --
+  cycle;
+  \fill[bookaccent] (10.3719,1.3369) -- (10.4531,1.3369) -- (10.4125,1.4073) --
+  cycle;
+  \fill[bookaccent] (10.5750,1.1258) -- (10.6562,1.1258) -- (10.6156,1.1962) --
+  cycle;
+  \fill[bookaccent] (10.6562,1.1258) -- (10.7375,1.1258) -- (10.6969,1.1962) --
+  cycle;
+  \fill[bookaccent] (10.6156,1.1962) -- (10.6969,1.1962) -- (10.6562,1.2666) --
+  cycle;
+  \fill[bookaccent] (10.7375,1.1258) -- (10.8187,1.1258) -- (10.7781,1.1962) --
+  cycle;
+  \fill[bookaccent] (10.8187,1.1258) -- (10.9000,1.1258) -- (10.8594,1.1962) --
+  cycle;
+  \fill[bookaccent] (10.7781,1.1962) -- (10.8594,1.1962) -- (10.8187,1.2666) --
+  cycle;
+  \fill[bookaccent] (10.6562,1.2666) -- (10.7375,1.2666) -- (10.6969,1.3369) --
+  cycle;
+  \fill[bookaccent] (10.7375,1.2666) -- (10.8187,1.2666) -- (10.7781,1.3369) --
+  cycle;
+  \fill[bookaccent] (10.6969,1.3369) -- (10.7781,1.3369) -- (10.7375,1.4073) --
+  cycle;
+  \fill[bookaccent] (10.4125,1.4073) -- (10.4938,1.4073) -- (10.4531,1.4777) --
+  cycle;
+  \fill[bookaccent] (10.4938,1.4073) -- (10.5750,1.4073) -- (10.5344,1.4777) --
+  cycle;
+  \fill[bookaccent] (10.4531,1.4777) -- (10.5344,1.4777) -- (10.4938,1.5480) --
+  cycle;
+  \fill[bookaccent] (10.5750,1.4073) -- (10.6562,1.4073) -- (10.6156,1.4777) --
+  cycle;
+  \fill[bookaccent] (10.6562,1.4073) -- (10.7375,1.4073) -- (10.6969,1.4777) --
+  cycle;
+  \fill[bookaccent] (10.6156,1.4777) -- (10.6969,1.4777) -- (10.6562,1.5480) --
+  cycle;
+  \fill[bookaccent] (10.4938,1.5480) -- (10.5750,1.5480) -- (10.5344,1.6184) --
+  cycle;
+  \fill[bookaccent] (10.5750,1.5480) -- (10.6562,1.5480) -- (10.6156,1.6184) --
+  cycle;
+  \fill[bookaccent] (10.5344,1.6184) -- (10.6156,1.6184) -- (10.5750,1.6887) --
+  cycle;
+  \fill[bookaccent] (10.9000,1.1258) -- (10.9812,1.1258) -- (10.9406,1.1962) --
+  cycle;
+  \fill[bookaccent] (10.9812,1.1258) -- (11.0625,1.1258) -- (11.0219,1.1962) --
+  cycle;
+  \fill[bookaccent] (10.9406,1.1962) -- (11.0219,1.1962) -- (10.9812,1.2666) --
+  cycle;
+  \fill[bookaccent] (11.0625,1.1258) -- (11.1437,1.1258) -- (11.1031,1.1962) --
+  cycle;
+  \fill[bookaccent] (11.1437,1.1258) -- (11.2250,1.1258) -- (11.1844,1.1962) --
+  cycle;
+  \fill[bookaccent] (11.1031,1.1962) -- (11.1844,1.1962) -- (11.1437,1.2666) --
+  cycle;
+  \fill[bookaccent] (10.9812,1.2666) -- (11.0625,1.2666) -- (11.0219,1.3369) --
+  cycle;
+  \fill[bookaccent] (11.0625,1.2666) -- (11.1437,1.2666) -- (11.1031,1.3369) --
+  cycle;
+  \fill[bookaccent] (11.0219,1.3369) -- (11.1031,1.3369) -- (11.0625,1.4073) --
+  cycle;
+  \fill[bookaccent] (11.2250,1.1258) -- (11.3063,1.1258) -- (11.2656,1.1962) --
+  cycle;
+  \fill[bookaccent] (11.3063,1.1258) -- (11.3875,1.1258) -- (11.3469,1.1962) --
+  cycle;
+  \fill[bookaccent] (11.2656,1.1962) -- (11.3469,1.1962) -- (11.3063,1.2666) --
+  cycle;
+  \fill[bookaccent] (11.3875,1.1258) -- (11.4688,1.1258) -- (11.4281,1.1962) --
+  cycle;
+  \fill[bookaccent] (11.4688,1.1258) -- (11.5500,1.1258) -- (11.5094,1.1962) --
+  cycle;
+  \fill[bookaccent] (11.4281,1.1962) -- (11.5094,1.1962) -- (11.4688,1.2666) --
+  cycle;
+  \fill[bookaccent] (11.3063,1.2666) -- (11.3875,1.2666) -- (11.3469,1.3369) --
+  cycle;
+  \fill[bookaccent] (11.3875,1.2666) -- (11.4688,1.2666) -- (11.4281,1.3369) --
+  cycle;
+  \fill[bookaccent] (11.3469,1.3369) -- (11.4281,1.3369) -- (11.3875,1.4073) --
+  cycle;
+  \fill[bookaccent] (11.0625,1.4073) -- (11.1437,1.4073) -- (11.1031,1.4777) --
+  cycle;
+  \fill[bookaccent] (11.1437,1.4073) -- (11.2250,1.4073) -- (11.1844,1.4777) --
+  cycle;
+  \fill[bookaccent] (11.1031,1.4777) -- (11.1844,1.4777) -- (11.1437,1.5480) --
+  cycle;
+  \fill[bookaccent] (11.2250,1.4073) -- (11.3063,1.4073) -- (11.2656,1.4777) --
+  cycle;
+  \fill[bookaccent] (11.3063,1.4073) -- (11.3875,1.4073) -- (11.3469,1.4777) --
+  cycle;
+  \fill[bookaccent] (11.2656,1.4777) -- (11.3469,1.4777) -- (11.3063,1.5480) --
+  cycle;
+  \fill[bookaccent] (11.1437,1.5480) -- (11.2250,1.5480) -- (11.1844,1.6184) --
+  cycle;
+  \fill[bookaccent] (11.2250,1.5480) -- (11.3063,1.5480) -- (11.2656,1.6184) --
+  cycle;
+  \fill[bookaccent] (11.1844,1.6184) -- (11.2656,1.6184) -- (11.2250,1.6887) --
+  cycle;
+  \fill[bookaccent] (10.5750,1.6887) -- (10.6562,1.6887) -- (10.6156,1.7591) --
+  cycle;
+  \fill[bookaccent] (10.6562,1.6887) -- (10.7375,1.6887) -- (10.6969,1.7591) --
+  cycle;
+  \fill[bookaccent] (10.6156,1.7591) -- (10.6969,1.7591) -- (10.6562,1.8295) --
+  cycle;
+  \fill[bookaccent] (10.7375,1.6887) -- (10.8187,1.6887) -- (10.7781,1.7591) --
+  cycle;
+  \fill[bookaccent] (10.8187,1.6887) -- (10.9000,1.6887) -- (10.8594,1.7591) --
+  cycle;
+  \fill[bookaccent] (10.7781,1.7591) -- (10.8594,1.7591) -- (10.8187,1.8295) --
+  cycle;
+  \fill[bookaccent] (10.6562,1.8295) -- (10.7375,1.8295) -- (10.6969,1.8998) --
+  cycle;
+  \fill[bookaccent] (10.7375,1.8295) -- (10.8187,1.8295) -- (10.7781,1.8998) --
+  cycle;
+  \fill[bookaccent] (10.6969,1.8998) -- (10.7781,1.8998) -- (10.7375,1.9702) --
+  cycle;
+  \fill[bookaccent] (10.9000,1.6887) -- (10.9812,1.6887) -- (10.9406,1.7591) --
+  cycle;
+  \fill[bookaccent] (10.9812,1.6887) -- (11.0625,1.6887) -- (11.0219,1.7591) --
+  cycle;
+  \fill[bookaccent] (10.9406,1.7591) -- (11.0219,1.7591) -- (10.9812,1.8295) --
+  cycle;
+  \fill[bookaccent] (11.0625,1.6887) -- (11.1437,1.6887) -- (11.1031,1.7591) --
+  cycle;
+  \fill[bookaccent] (11.1437,1.6887) -- (11.2250,1.6887) -- (11.1844,1.7591) --
+  cycle;
+  \fill[bookaccent] (11.1031,1.7591) -- (11.1844,1.7591) -- (11.1437,1.8295) --
+  cycle;
+  \fill[bookaccent] (10.9812,1.8295) -- (11.0625,1.8295) -- (11.0219,1.8998) --
+  cycle;
+  \fill[bookaccent] (11.0625,1.8295) -- (11.1437,1.8295) -- (11.1031,1.8998) --
+  cycle;
+  \fill[bookaccent] (11.0219,1.8998) -- (11.1031,1.8998) -- (11.0625,1.9702) --
+  cycle;
+  \fill[bookaccent] (10.7375,1.9702) -- (10.8187,1.9702) -- (10.7781,2.0406) --
+  cycle;
+  \fill[bookaccent] (10.8187,1.9702) -- (10.9000,1.9702) -- (10.8594,2.0406) --
+  cycle;
+  \fill[bookaccent] (10.7781,2.0406) -- (10.8594,2.0406) -- (10.8187,2.1109) --
+  cycle;
+  \fill[bookaccent] (10.9000,1.9702) -- (10.9812,1.9702) -- (10.9406,2.0406) --
+  cycle;
+  \fill[bookaccent] (10.9812,1.9702) -- (11.0625,1.9702) -- (11.0219,2.0406) --
+  cycle;
+  \fill[bookaccent] (10.9406,2.0406) -- (11.0219,2.0406) -- (10.9812,2.1109) --
+  cycle;
+  \fill[bookaccent] (10.8187,2.1109) -- (10.9000,2.1109) -- (10.8594,2.1813) --
+  cycle;
+  \fill[bookaccent] (10.9000,2.1109) -- (10.9812,2.1109) -- (10.9406,2.1813) --
+  cycle;
+  \fill[bookaccent] (10.8594,2.1813) -- (10.9406,2.1813) -- (10.9000,2.2517) --
+  cycle;
+  \foreach \j/\x in {0/1.3,1/4.5,2/7.7,5/10.9} {\node[below,font=\small] at
+  (\x,-0.1) {$H^{\j}(A)$};}
 \end{tikzpicture}
 \caption{Hutchinson's theorem for the three maps $x\mapsto\frac12(x+c)$, $c$ a
 vertex of the triangle (\cref{fixed-points-baire:exr:sierpinski}), starting from
@@ -623,10 +911,17 @@ and \emph{meagre} (or of the first category) if it is a countable union of
 nowhere dense sets.
 \end{definition}
 
-A closed set is nowhere dense if and only if its complement is open and
-dense. In $\R$, finite sets, $\Z$, the Cantor set and $\{\frac1n\}$ are
-nowhere dense, $\Q$ is meagre but dense. In $\R^2$, every line is nowhere
-dense.
+A subset of a nowhere dense set is nowhere dense, since closures are
+monotone; so a subset of a meagre set is meagre (intersect it with each of
+the nowhere dense pieces). A closed set $F$ is nowhere dense if and only if
+its complement is open and dense, since $X\setminus\interior F=
+\cl{(X\setminus F)}$ (\cref{closure-interior:thm:basic}~(v)). In $\R$,
+finite sets and $\Z$ are closed and contain no interval, the Cantor set is
+closed with empty interior (\cref{closure-interior:prop:cantor}), and
+$\{\frac1n\}$ has closure $\{\frac1n\}\cup\{0\}$, which contains no
+interval: all are nowhere dense. $\Q$ is meagre, a countable union of
+points, but dense. In $\R^2$, every line is closed and contains no disc,
+so it is nowhere dense.
 
 \begin{theorem}[Baire]
 \label{fixed-points-baire:thm:baire}
@@ -663,8 +958,10 @@ $X\setminus\bigcup_nF_n=\varnothing$, would be dense; impossible if
 $X\ne\varnothing$.
 
 (iii) If $A\subset\bigcup_nA_n$ with $A_n$ nowhere dense, the sets
-$U_n=X\setminus\cl{A_n}$ are open and dense, so
-$\bigcap_nU_n\subset X\setminus A$ is dense, and $A$ has empty interior.
+$U_n=X\setminus\cl{A_n}$ are open, and dense since their complements
+$\cl{A_n}$ have empty interior (as above). By (i), $\bigcap_nU_n$ is dense,
+and it lies in $X\setminus A$. So $A$ has empty interior: a non-empty open
+$W\subset A$ would miss the dense set $X\setminus A$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -674,23 +971,31 @@ $\bigcap_nU_n\subset X\setminus A$ is dense, and $A$ has empty interior.
   \node[bookaccent,font=\small,anchor=north east] at (4.9,1.6) {$W$};
   % nested closed balls
   \fill[bookdef!12] (0.2,0) circle (1.0);   \draw[bookdef] (0.2,0) circle (1.0);
-  \fill[bookdef!28] (0.55,-0.1) circle (0.48); \draw[bookdef] (0.55,-0.1) circle (0.48);
-  \fill[bookdef!50] (0.68,-0.16) circle (0.2); \draw[bookdef] (0.68,-0.16) circle (0.2);
+  \fill[bookdef!28] (0.55,-0.1) circle (0.48); \draw[bookdef] (0.55,-0.1) circle
+  (0.48);
+  \fill[bookdef!50] (0.68,-0.16) circle (0.2); \draw[bookdef] (0.68,-0.16)
+  circle (0.2);
   \fill[bookdef!75] (0.72,-0.18) circle (0.08);
   \fill[bookpitfall] (0.73,-0.18) circle (1.2pt);
   % closed nowhere dense sets (dashed), drawn over the balls
-  \draw[thick,gray,dashed] (-2.2,0.0) .. controls (-1.5,0.9) and (-1.0,1.3) .. (-0.6,1.6);
-  \draw[thick,gray,dashed] (-0.45,-1.2) .. controls (-0.1,-0.4) and (-0.1,0.6) .. (-0.75,1.6);
+  \draw[thick,gray,dashed] (-2.2,0.0) .. controls (-1.5,0.9) and (-1.0,1.3) ..
+  (-0.6,1.6);
+  \draw[thick,gray,dashed] (-0.45,-1.2) .. controls (-0.1,-0.4) and (-0.1,0.6)
+  .. (-0.75,1.6);
   \node[gray,font=\small,anchor=east] at (-1.7,0.75) {$\cl{A_1}$};
   \node[gray,font=\small,anchor=south west] at (-0.22,-1.18) {$\cl{A_2}$};
-  \draw[bookdef] (0.85,0.75) -- (1.55,1.25) node[right,font=\small] {$\cball{x_1}{r_1}$, misses $\cl{A_1}$};
-  \draw[bookdef] (0.85,0.25) -- (1.55,0.55) node[right,font=\small] {$\cball{x_2}{r_2}$, misses $\cl{A_2}$};
+  \draw[bookdef] (0.85,0.75) -- (1.55,1.25) node[right,font=\small]
+  {$\cball{x_1}{r_1}$, misses $\cl{A_1}$};
+  \draw[bookdef] (0.85,0.25) -- (1.55,0.55) node[right,font=\small]
+  {$\cball{x_2}{r_2}$, misses $\cl{A_2}$};
   \draw[bookpitfall] (0.73,-0.18) -- (1.55,-0.75) node[right,font=\small] {$x$};
 \end{tikzpicture}
 \caption{The proof of Baire's theorem (\cref{fixed-points-baire:thm:baire}~(i)),
 with $U_n$ the complement of a closed nowhere dense set $\cl{A_n}$ (dashed).
-Inside $W$ a closed ball is chosen that misses $\cl{A_1}$, inside it a smaller one
-that misses $\cl{A_2}$, and so on, with radii tending to $0$; by completeness the
+Inside $W$ a closed ball is chosen that misses $\cl{A_1}$, inside it a smaller
+one
+that misses $\cl{A_2}$, and so on, with radii tending to $0$; by completeness
+the
 balls have a common point $x$, which lies in $W$ and in every $U_n$.}
 \label{fixed-points-baire:fig:baire}
 \end{figure}
@@ -776,7 +1081,8 @@ irrationals; the proposition shows that the roles cannot be exchanged.
 \begin{theorem}[Nowhere-differentiable functions are generic]
 \label{fixed-points-baire:thm:nowhere}
 In $\Cont[0,1]$ with the supremum norm (complete by
-\cref{completeness:thm:functions,uniform-continuity:prop:bounded}), the functions that are not
+\cref{completeness:thm:functions,uniform-continuity:prop:bounded}), the
+functions that are not
 differentiable at any point of $[0,1]$ (one-sided at the end points) form a
 dense set whose complement is meagre.
 \end{theorem}
@@ -813,13 +1119,19 @@ $[x-h_0,x]$ lies in $[0,1]$ and contains no break point of $p$ or $s$ other
 than possibly $x$. On it, $g$ is linear with slope of absolute value at least
 $L-M>n$, so $\abs{g(y)-g(x)}>n\abs{y-x}$ for $y\ne x$ there: $g\notin E_n$.
 
-So $\bigcup_nE_n$ is meagre, and by Baire's theorem its complement, which
-consists of nowhere-differentiable functions, is dense.
+So $\bigcup_nE_n$ is meagre, and so is its subset, the set of functions
+differentiable at some point. The complement of $\bigcup_nE_n$ is
+$\bigcap_n(\Cont[0,1]\setminus E_n)$, an intersection of open dense sets
+($E_n$ is closed with empty interior), so it is dense by Baire's theorem
+(i); its elements are nowhere differentiable, so the nowhere-differentiable
+functions form a dense set.
 \end{proof}
 
 The proof shows existence without exhibiting an example; Weierstrass's
 function $\sum_k2^{-k}\cos(3^kx)$ (\cref{completeness:exr:mtest}) is an
-explicit one, with a harder proof. Generic continuous functions are as rough
+explicit one, with a harder proof (G.~H.~Hardy, ``Weierstrass's
+non-differentiable function'', \emph{Trans.\ Amer.\ Math.\ Soc.}\ 17,
+1916). Generic continuous functions are as rough
 as possible; smoothness is the exception.
 
 \begin{theorem}[Uniform boundedness principle]

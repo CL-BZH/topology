@@ -172,10 +172,17 @@ largest open set contained in $A$; in a metric space they agree with the
 definitions of \cref{ch:closure-interior}
 (\cref{open-closed:thm:balls-open}).
 
-A \emph{neighbourhood} of a point $x$ is a set $N$ that contains an open
-set $U$ with $x\in U$. A set is open if and only if it is a neighbourhood of
-each of its points: if so, it is the union of the open sets $U_x$ chosen for
-its points.
+\begin{definition}[Neighbourhood]
+\label{topological-spaces:def:neighbourhood}
+A \emph{neighbourhood} of a point $x$ of a topological space $X$ is a set
+$N\subset X$ that contains an open set $U$ with $x\in U$. We write
+$\nbhd(x)$ for the set of neighbourhoods of $x$.
+\end{definition}
+
+A set $A$ is open if and only if it is a neighbourhood of each of its
+points. If $A$ is open, it is a neighbourhood of each of its points, with
+$U=A$. Conversely, if for each $x\in A$ an open $U_x$ with $x\in U_x\subset
+A$ is chosen, then $A=\bigcup_{x\in A}U_x$, a union of open sets.
 
 \begin{proposition}[Closure and interior by neighbourhoods]
 \label{topological-spaces:prop:closure}

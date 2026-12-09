@@ -129,7 +129,8 @@ def _():
     x0 = 2.5
     x1 = x0 - f(x0) / (2 * x0)
     x2 = x1 - f(x1) / (2 * x1)
-    return [math.sqrt(2), x1, f(x1), 2 * x1, x2, x2, 1.41421, 1.41431]
+    x3 = x2 - f(x2) / (2 * x2)
+    return [math.sqrt(2), x1, f(x1), 2 * x1, x2, x2, x3]
 
 
 @fig('fixed-points-baire:fig:sierpinski')

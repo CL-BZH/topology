@@ -71,12 +71,16 @@ then $\ball{x_k}{\frac1k}\subset\ball x\eps\subset U$, a contradiction.
   \fill[gray!8] (0,0) rectangle (4,2.5);
   \draw[thick] (0,0) rectangle (4,2.5);
   \node[font=\small,anchor=north east] at (4,2.5) {$X$};
-  \draw[bookaccent,thick,fill=bookaccent,fill opacity=0.08] (0.6,0.6) circle (1.15);
+  \draw[bookaccent,thick,fill=bookaccent,fill opacity=0.08] (0.6,0.6) circle
+  (1.15);
   \draw[bookdef,thick,fill=bookdef,fill opacity=0.08] (1.9,1.7) circle (1.15);
-  \draw[bookexample,thick,fill=bookexample,fill opacity=0.08] (3.3,0.8) circle (1.2);
+  \draw[bookexample,thick,fill=bookexample,fill opacity=0.08] (3.3,0.8) circle
+  (1.2);
   \draw[bookkey,thick,fill=bookkey,fill opacity=0.08] (0.7,2.2) circle (0.95);
-  \draw[bookpitfall,thick,fill=bookpitfall,fill opacity=0.08] (3.4,2.3) circle (0.8);
-  \draw[bookaccent!60!black,thick,fill=bookaccent!40,fill opacity=0.08] (1.9,0.2) circle (0.9);
+  \draw[bookpitfall,thick,fill=bookpitfall,fill opacity=0.08] (3.4,2.3) circle
+  (0.8);
+  \draw[bookaccent!60!black,thick,fill=bookaccent!40,fill opacity=0.08]
+  (1.9,0.2) circle (0.9);
   \foreach \c in {(1.25,1.05),(2.6,0.45),(3.55,1.9),(0.35,1.7)} {
     \fill[black] \c circle (0.9pt); \draw[very thick] \c circle (0.28);}
   \draw[<->] (1.25,1.05) -- ++(0.28,0) node[right,font=\scriptsize] {$r$};
@@ -386,7 +390,8 @@ $r+1$ from $x$, so $\dist(x,A)=\dist(x,K)$, which is attained on $K$
     \clip (x) circle (2.7218);
     \fill[bookexample,opacity=0.35] (3.0,0.4) ellipse (1.3 and 1.6);
   \end{scope}
-  \fill[bookpitfall] (a) circle (1.5pt) node[above right=-1pt,font=\small] {$a$};
+  \fill[bookpitfall] (a) circle (1.5pt) node[above right=-1pt,font=\small]
+  {$a$};
   \draw[bookpitfall] (x) -- (a) node[midway,above,font=\small] {$r$};
   \node[bookaccent,font=\small] at (-1.6,2.25) {$\cball x{r+1}$};
   \node[bookexample!80!black,font=\small] at (2.25,-0.6) {$K$};
@@ -405,7 +410,8 @@ by projected gradient descent, $\theta_{k+1}=P_A(\theta_k-\eta
 \nabla\mathcal L(\theta_k))$, to keep iterates in a constraint set $A$.
 In spaces that are not proper, nearest points may fail to exist: in the
 subspace $\R^2\setminus\{0\}$, the closed set $\{(t,0):t\neq0\}$ has no
-point nearest to $(0,1)$.
+point nearest to $(0,1)$, since $d((0,1),(t,0))=\sqrt{1+t^2}$ has
+infimum $1$ over $t\ne0$, approached as $t\to0$ but not attained.
 
 % =====================================================================
 \section{Local compactness}
@@ -464,22 +470,29 @@ from a finite-dimensional normed space is continuous.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: reduction.} Choosing a basis $e_1,\dots,e_n$ identifies the space
+\emph{Step 1: reduction.} If the space is $\{0\}$, it has only one norm
+and there is nothing to prove; let its dimension be $n\ge1$. Choosing a basis
+$e_1,\dots,e_n$ identifies the space
 with $\K^n$, by a linear bijection that carries any norm to a norm. Equivalence
 of norms is an equivalence relation, so it suffices to show that every norm
 $\norm\cdot$ on $\K^n$ is equivalent to $\norm\cdot_\infty$.
 
 \emph{Step 2: the upper bound.} With $M=\sum_i\norm{e_i}$, the triangle
 inequality gives $\norm x=\norm{\sum_ix_ie_i}\le\sum_i\abs{x_i}\norm{e_i}\le
-M\norm x_\infty$. In particular $\abs{\norm x-\norm y}\le\norm{x-y}\le M\norm{x-y}_\infty$:
-the function $\norm\cdot$ is $M$-Lipschitz for $\norm\cdot_\infty$, hence continuous.
+M\norm x_\infty$. In particular $\abs{\norm x-\norm y}\le\norm{x-y}\le
+M\norm{x-y}_\infty$:
+the function $\norm\cdot$ is $M$-Lipschitz for $\norm\cdot_\infty$, hence
+continuous.
 
-\emph{Step 3: the lower bound.} The unit sphere $S=\{x:\norm x_\infty=1\}$ is closed
+\emph{Step 3: the lower bound.} The unit sphere $S=\{x:\norm x_\infty=1\}$ is
+closed
 and bounded in $(\K^n,\norm\cdot_\infty)$, hence compact (Heine--Borel; for
 $\K=\C$, view $\C^n$ as a product of $n$ Euclidean planes and use
 \cref{metric-compactness:prop:subsets}). So the continuous function $\norm\cdot$
-attains a minimum $m$ on $S$, at some $x_0\in S$; and $m=\norm{x_0}>0$ since $x_0\ne0$.
-For $x\ne0$, $\frac x{\norm x_\infty}\in S$, so $\norm{\frac x{\norm x_\infty}}\ge m$, that is,
+attains a minimum $m$ on $S$, at some $x_0\in S$; and $m=\norm{x_0}>0$ since
+$x_0\ne0$.
+For $x\ne0$, $\frac x{\norm x_\infty}\in S$, so $\norm{\frac x{\norm
+x_\infty}}\ge m$, that is,
 $\norm x\ge m\norm x_\infty$; this also holds for $x=0$.
 
 \emph{Step 4: consequences.} $(\K^n,\norm\cdot_\infty)$ is complete
@@ -491,7 +504,8 @@ properties pass to equivalent norms, which have the same Cauchy sequences,
 convergent sequences and bounded sets. A finite-dimensional subspace of a
 normed space is complete for the restricted norm, hence closed
 (\cref{completeness:thm:subsets}). A linear map $T$ from $\K^n$ is continuous
-for $\norm\cdot_\infty$ (\cref{continuity:ex:linear}), hence for every equivalent
+for $\norm\cdot_\infty$ (\cref{continuity:ex:linear}), hence for every
+equivalent
 norm.
 \end{proof}
 
@@ -520,17 +534,21 @@ For $u\in W$, $w+\norm{z-w}u\in W$, so
   \fill (1.2,1.1) circle (1.3pt) node[above right] {$z$};
   \fill (1.2,0) circle (1.3pt) node[below,font=\small] {$p$};
   \draw[dashed] (1.2,1.1) -- (1.2,0) node[midway,right,font=\small] {$\delta$};
-  \fill (0.5,0) circle (1.3pt) node[below,font=\small] {$w$};
-  \draw (1.2,1.1) -- (0.5,0);
-  \draw[->,thick,bookpitfall] (0,0) -- ({0.7/sqrt(0.49+1.21)},{1.1/sqrt(0.49+1.21)})
+  \fill (1.75,0) circle (1.3pt) node[below,font=\small] {$w$};
+  \draw (1.2,1.1) -- (1.75,0);
+  % x = (z-w)/|z-w| with z-w = (-0.55,1.1), |z-w|^2 = 0.3025+1.21
+  \draw[->,thick,bookpitfall] (0,0) -- ({-0.55/sqrt(1.5125)},{1.1/sqrt(1.5125)})
     node[above left,font=\small] {$x=\frac{z-w}{\norm{z-w}}$};
   \draw[gray] (0,0) circle (1);
-  \draw[dashed,bookpitfall] ({0.7/sqrt(1.7)},{1.1/sqrt(1.7)}) -- ({0.7/sqrt(1.7)},0);
+  \draw[dashed,bookpitfall] ({-0.55/sqrt(1.5125)},{1.1/sqrt(1.5125)}) --
+    ({-0.55/sqrt(1.5125)},0);
 \end{tikzpicture}
 \caption{Riesz's lemma (\cref{metric-compactness:lem:riesz}) in $\R^2$, with $W$
 a line. For $z\notin W$ at distance $\delta$ from $W$, any $w\in W$ with
-$\norm{z-w}\le\frac\delta\theta$ gives a unit vector $x$ (the direction of $z-w$) whose
-distance to $W$ (dashed) is $\frac\delta{\norm{z-w}}\ge\theta$. Here $p$ is the nearest point
+$\norm{z-w}\le\frac\delta\theta$ gives a unit vector $x$ (the direction of
+$z-w$) whose
+distance to $W$ (dashed) is $\frac\delta{\norm{z-w}}\ge\theta$. Here $p$ is the
+nearest point
 of $W$ to $z$; in infinite dimensions a nearest point may not exist, which is
 why the proof only asks $w$ to come close.}
 \label{metric-compactness:fig:riesz}
@@ -548,10 +566,12 @@ ball is compact.
 (\cref{metric-compactness:thm:norms}), and proper implies locally compact,
 since every closed ball is compact. If $V$ is locally compact, some closed ball
 $\cball xr$ is compact; the map $y\mapsto\frac{y-x}r$ is continuous and sends it
-onto $\cball01$, which is therefore compact (\cref{metric-compactness:thm:image}).
+onto $\cball01$, which is therefore compact
+(\cref{metric-compactness:thm:image}).
 
 \emph{Compact unit ball implies finite dimension.} Suppose $V$ is
-infinite-dimensional; we show that $\cball01$ is not compact. Choose $x_1$ with $\norm{x_1}=1$ and, recursively, a
+infinite-dimensional; we show that $\cball01$ is not compact. Choose $x_1$ with
+$\norm{x_1}=1$ and, recursively, a
 unit vector $x_{n+1}$ at distance at least $\frac12$ from the subspace spanned
 by $x_1,\dots,x_n$, which is closed (\cref{metric-compactness:thm:norms})
 and different from $V$, since $V$ is infinite-dimensional (Riesz's lemma). Then

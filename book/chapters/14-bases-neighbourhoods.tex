@@ -65,9 +65,11 @@ subfamily, $X$ is the union of all of $\mathcal B$ by (B1), and a union of
 unions of members of $\mathcal B$ is again a union of members of $\mathcal B$.
 
 \emph{Step 2: (T3).} Let $U=\bigcup_iB_i$ and $V=\bigcup_jB'_j$ with all
-$B_i,B'_j\in\mathcal B$. Then $U\cap V=\bigcup_{i,j}(B_i\cap B'_j)$. For each $i,j$
+$B_i,B'_j\in\mathcal B$. Then $U\cap V=\bigcup_{i,j}(B_i\cap B'_j)$. For each
+$i,j$
 and each $x\in B_i\cap B'_j$, (B2) gives $B_x\in\mathcal B$ with
-$x\in B_x\subset B_i\cap B'_j$; so $B_i\cap B'_j=\bigcup_xB_x$ is a union of members of
+$x\in B_x\subset B_i\cap B'_j$; so $B_i\cap B'_j=\bigcup_xB_x$ is a union of
+members of
 $\mathcal B$, and so is $U\cap V$. By induction, finite intersections are
 covered too. So $\topo_{\mathcal B}$ is a topology, and $\mathcal B$ is a base
 of it by definition.
@@ -83,7 +85,8 @@ which contains $x$: that is (B2) (\cref{bases-neighbourhoods:fig:base}).
 \begin{tikzpicture}[scale=1.3]
   \draw[thick,bookaccent,fill=bookaccent,fill opacity=0.08] (0,0) circle (1.1);
   \draw[thick,bookdef,fill=bookdef,fill opacity=0.08] (1.3,0.2) circle (1.0);
-  \draw[thick,bookpitfall,fill=bookpitfall,fill opacity=0.18] (0.62,0.12) circle (0.28);
+  \draw[thick,bookpitfall,fill=bookpitfall,fill opacity=0.18] (0.62,0.12) circle
+  (0.28);
   \fill (0.62,0.12) circle (1.2pt) node[below=1pt,font=\small] {$x$};
   \node[bookaccent,font=\small] at (-0.6,0.75) {$B_1$};
   \node[bookdef,font=\small] at (2.0,0.85) {$B_2$};
@@ -127,7 +130,10 @@ a union of discs.}
         $x$ lies in $(\leftarrow,b)$ (if $x<b$) or in $(a,\to)$. (B2): the
         intersection of two members is empty or again a member; for
         instance $(a,b)\cap(c,\to)=(\max\{a,c\},b)$ and
-        $(a,\to)\cap(\leftarrow,d)=(a,d)$. On $\R$ it is the usual topology; on $\N$ the discrete one.
+        $(a,\to)\cap(\leftarrow,d)=(a,d)$. On $\R$ it is the usual
+        topology: open intervals and rays are open for the usual topology,
+        and every open ball is an open interval. On $\N$ it is the discrete
+        topology: $\{1\}=(\leftarrow,2)$ and $\{n\}=(n-1,n+1)$ for $n\ge2$.
 \end{enumerate}
 \end{example}
 
@@ -188,8 +194,8 @@ topologies by requiring that given maps be continuous: the product topology
 \label{bases-neighbourhoods:sec:neighbourhoods}
 % =====================================================================
 
-Recall that $N$ is a neighbourhood of $x$ if $x\in U\subset N$ for some open
-$U$. Write $\nbhd(x)$ for the set of neighbourhoods of $x$.
+Recall that $\nbhd(x)$ is the set of neighbourhoods of $x$
+(\cref{topological-spaces:def:neighbourhood}).
 
 \begin{definition}[Neighbourhood base]
 \label{bases-neighbourhoods:def:nbhd-base}
@@ -198,9 +204,15 @@ if every neighbourhood of $x$ contains a member of $\mathcal B_x$.
 \end{definition}
 
 In a metric space, $\{\ball x{\frac1n}:n\in\N\}$ is a neighbourhood base at
-$x$, and so is $\{\cball x{\frac1n}\}$. In the Sorgenfrey line,
-$\{[x,x+\frac1n)\}$ is one. If $\mathcal B$ is a base, the members of
-$\mathcal B$ containing $x$ form a neighbourhood base at $x$. All the
+$x$, and so is $\{\cball x{\frac1n}\}$: a neighbourhood $N$ of $x$ contains
+an open set containing $x$, hence a ball $\ball xr$, which contains
+$\cball x{\frac1n}\supset\ball x{\frac1n}$ for $\frac1n<r$. In the
+Sorgenfrey line, $\{[x,x+\frac1n)\}$ is one: a neighbourhood of $x$ contains
+an open $U\ni x$, a union of intervals $[a,b)$, one of which contains $x$;
+and $[x,x+\frac1n)\subset[a,b)$ for $\frac1n<b-x$. If $\mathcal B$ is a
+base, the members of $\mathcal B$ containing $x$ form a neighbourhood base
+at $x$: an open $U\ni x$ inside a neighbourhood is a union of members of
+$\mathcal B$, one of which contains $x$. All the
 descriptions of \cref{ch:topological-spaces} can be tested on a
 neighbourhood base: $x\in\cl A$ if and only if every member of a
 neighbourhood base at $x$ meets $A$.
@@ -242,7 +254,8 @@ $U\cap V\in\nbhd(x)$ by (N3). So $\topo$ is a topology.
 \emph{Step 3: its neighbourhoods are the $\nbhd(x)$.} If $N$ is a
 $\topo$-neighbourhood of $x$, there is $U\in\topo$ with $x\in U\subset N$; then
 $U\in\nbhd(x)$, and $N\in\nbhd(x)$ by (N2). Conversely, let $N\in\nbhd(x)$ and
-$U=\{y\in X:N\in\nbhd(y)\}$. Then $x\in U$, and $U\subset N$ because every member
+$U=\{y\in X:N\in\nbhd(y)\}$. Then $x\in U$, and $U\subset N$ because every
+member
 of $\nbhd(y)$ contains $y$ (N1). For $y\in U$, (N4) gives $M\in\nbhd(y)$ with
 $N\in\nbhd(z)$ for all $z\in M$, that is, $M\subset U$; by (N2),
 $U\in\nbhd(y)$. So $U\in\topo$, and $N$, which contains $U\ni x$, is a
@@ -316,11 +329,14 @@ separable, and we conclude by the first case.
   \item $\R^n$ is second countable (\cref{bases-neighbourhoods:ex:bases}~(b));
         so is every subspace of $\R^n$ (traces of a countable base form a
         base) and every compact metric space, which is Lindelöf since every
-        open cover has a finite subcover (\cref{bases-neighbourhoods:thm:metric}).
+        open cover has a finite subcover
+        (\cref{bases-neighbourhoods:thm:metric}).
   \item An uncountable discrete space is metrizable and first countable, but
         not separable: every subset is closed, so the only dense subset is
-        the whole space. $\ell^\infty$ is not separable (Ó Searcóid's Q\,7.18; his
-        Q\,4.28 treats its closed unit ball); $\Cont[0,1]$ with the supremum norm is (by the
+        the whole space. $\ell^\infty$ is not separable (Ó Searcóid's Q\,7.18;
+        his
+        Q\,4.28 treats its closed unit ball); $\Cont[0,1]$ with the supremum
+        norm is (by the
         Weierstrass approximation theorem, \cref{ch:function-spaces}).
   \item An uncountable set with the cofinite topology is separable (every
         infinite set is dense) but not first countable
@@ -359,7 +375,8 @@ second countable. Hence it is not metrizable.
 \begin{proof}
 \emph{Hausdorff}: its topology is finer than the usual one, which is
 Hausdorff. \emph{First countable}: $\{[x,x+\frac1n)\}$ is a neighbourhood
-base at $x$. \emph{Separable}: every $[a,b)$ with $a<b$ contains a rational,
+base at $x$ (shown after \cref{bases-neighbourhoods:def:nbhd-base}).
+\emph{Separable}: every $[a,b)$ with $a<b$ contains a rational,
 so $\Q$ meets every non-empty open set.
 
 \emph{Not second countable.} Let $\mathcal B$ be a base. For each $x\in\R$
@@ -367,29 +384,39 @@ there is $B_x\in\mathcal B$ with $x\in B_x\subset[x,x+1)$. Then $x=\min B_x$,
 so $x\ne y$ implies $B_x\ne B_y$: $\mathcal B$ is uncountable.
 
 \emph{Lindelöf, step 1: basic covers suffice.} Let $\mathcal U$ be an open
-cover, and let $\mathcal C$ be the family of basic sets $[a,b)$ contained in some
-member of $\mathcal U$. It covers $\R$, since every point of a member $U$ lies in
+cover, and let $\mathcal C$ be the family of basic sets $[a,b)$ contained in
+some
+member of $\mathcal U$. It covers $\R$, since every point of a member $U$ lies
+in
 a basic set inside $U$. If countably many members of $\mathcal C$ cover $\R$,
 choosing for each of them a member of $\mathcal U$ containing it gives a
 countable subcover of $\mathcal U$. So we may assume that the members of the
 cover are basic, $C=[a_C,b_C)$.
 
 \emph{Step 2: the open intervals.} Let $V$ be the union of the open intervals
-$(a_C,b_C)$, an open set of $\R$ in the usual topology. Since $V$ is open in $\R$,
-the open sets of the subspace $V$ are the open sets of $\R$ contained in $V$, and
+$(a_C,b_C)$, an open set of $\R$ in the usual topology. Since $V$ is open in
+$\R$,
+the open sets of the subspace $V$ are the open sets of $\R$ contained in $V$,
+and
 each is a union of open intervals with rational end points contained in $V$
 (\cref{bases-neighbourhoods:ex:bases}~(b)). These countably many intervals
-form a base of $V$, so $V$ is Lindelöf (\cref{bases-neighbourhoods:prop:second}),
+form a base of $V$, so $V$ is Lindelöf
+(\cref{bases-neighbourhoods:prop:second}),
 and countably many of the $(a_C,b_C)$ cover $V$; so do the corresponding
 $[a_C,b_C)$.
 
 \emph{Step 3: the left end points.} It remains to cover $\R\setminus V$. A point
-$x\notin V$ lies in some $[a_C,b_C)$ but in no $(a_{C'},b_{C'})$, so $x=a_C$ for a
-member $C_x$ of the cover, and $(x,b_{C_x})\subset V$. If $x<y$ are two points of
-$\R\setminus V$, then $y\ge b_{C_x}$: otherwise $y\in(x,b_{C_x})\subset V$. So the open
-intervals $(x,b_{C_x})$, $x\in\R\setminus V$, are pairwise disjoint (\cref{bases-neighbourhoods:fig:sorgenfrey}). Each contains a
+$x\notin V$ lies in some $[a_C,b_C)$ but in no $(a_{C'},b_{C'})$, so $x=a_C$ for
+a
+member $C_x$ of the cover, and $(x,b_{C_x})\subset V$. If $x<y$ are two points
+of
+$\R\setminus V$, then $y\ge b_{C_x}$: otherwise $y\in(x,b_{C_x})\subset V$. So
+the open
+intervals $(x,b_{C_x})$, $x\in\R\setminus V$, are pairwise disjoint
+(\cref{bases-neighbourhoods:fig:sorgenfrey}). Each contains a
 rational, and distinct intervals contain distinct rationals, so
-$\R\setminus V$ is countable. The members $C_x$, one for each $x\in\R\setminus V$,
+$\R\setminus V$ is countable. The members $C_x$, one for each $x\in\R\setminus
+V$,
 together with Step~2 give a countable subcover.
 
 \emph{Not metrizable}: a separable metrizable space is second countable
@@ -400,7 +427,8 @@ together with Step~2 give a countable subcover.
 \centering
 \begin{tikzpicture}[x=1.6cm,y=0.6cm]
   \draw[thick] (-0.3,0) -- (7.3,0) node[right,font=\small] {$\R$};
-  \draw[thick,bookaccent] (-0.3,1) -- (1.2,1); \draw[bookaccent,fill=white] (1.2,1) circle (2pt);
+  \draw[thick,bookaccent] (-0.3,1) -- (1.2,1); \draw[bookaccent,fill=white]
+  (1.2,1) circle (2pt);
   \foreach \a/\b/\h/\c in {0.8/2.3/2/bookdef,2.3/3.1/1/bookexample,
       2.7/4.4/2/bookaccent,4.4/5.0/1/bookdef,4.7/6.3/2/bookexample,6.0/7.1/3/bookaccent} {
     \draw[thick,\c] (\a,\h) -- (\b,\h);
