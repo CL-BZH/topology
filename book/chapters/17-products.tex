@@ -41,18 +41,18 @@ $\prod_iX_i$ is the set of families $x=(x_i)_{i\in I}$ with $x_i\in X_i$, and
 $\pi_j\colon\prod_iX_i\to X_j$, $x\mapsto x_j$, is the $j$-th projection. When
 all $X_i$ equal $X$, the product is the set $X^I$ of maps $I\to X$.
 
+The products $\prod_iU_i$ of open sets $U_i\subset X_i$ form a base of a
+topology (\cref{bases-neighbourhoods:thm:base}): the whole product is one of
+them, which is (B1), and $\prod_iU_i\cap\prod_iV_i=\prod_i(U_i\cap V_i)$ is
+another, which gives (B2).
+
 \begin{definition}[Product and box topologies]
 \label{products:def:product}
 The \emph{product topology} on $\prod_iX_i$ is the initial topology of the
 projections: it has as subbase the sets $\pi_j^{-1}(U)$, $U$ open in $X_j$.
-The \emph{box topology} has as base all products $\prod_iU_i$ of open sets
-$U_i\subset X_i$.
+The \emph{box topology} is the topology with base the products
+$\prod_iU_i$ of open sets $U_i\subset X_i$.
 \end{definition}
-
-The products of open sets do form a base of a topology
-(\cref{bases-neighbourhoods:thm:base}): the whole product is one of them,
-which is (B1), and $\prod_iU_i\cap\prod_iV_i=\prod_i(U_i\cap V_i)$ is
-another, which gives (B2).
 
 \begin{proposition}[A base of the product topology]
 \label{products:prop:base}

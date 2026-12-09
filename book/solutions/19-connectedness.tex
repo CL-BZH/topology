@@ -11,16 +11,13 @@ disjoint closed intervals).
 
 % ---------------------------------------------------------------------
 \solution{connectedness:exr:interior}
-Let $A$ be the union of the closed discs of radius $1$ centred at $(-1,0)$ and
-$(1,0)$. They are connected and meet at the origin, so $A$ is connected
-(Proposition~\ref*{book-connectedness:prop:unions}). Its interior is the union
-of the two open discs: these are open and contained in $A$, and a point of a
-boundary circle is not interior, since points just outside that circle and
-away from the other disc are not in $A$ (for the origin, the points
-$(0,\eps)$, at distance $\sqrt{1+\eps^2}>1$ from both centres). The two open
-discs are disjoint, non-empty and open: a separation.
-For the second part, $[0,1)$ and $[1,2]$ are disjoint and connected, and their
-union $[0,2]$ is connected.
+$[0,1)$ and $[1,2]$ are disjoint and connected (intervals,
+Theorem~\ref*{book-connectedness:thm:intervals}), and their union $[0,2]$
+is connected. For the second part, take the open half-planes
+$A=\{(x,y):x<0\}$ and $B=\{(x,y):x>0\}$, each connected (convex). Their closures
+meet along
+the line $x=0$, but $A\cup B=\R^2\setminus\{x=0\}$ is not connected: $A$
+and $B$ are disjoint, non-empty and open.
 
 % ---------------------------------------------------------------------
 \solution{connectedness:exr:cofinite}
@@ -63,6 +60,7 @@ connected. With $M=\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}
 carries $G^+$ onto $G^-$, so $G^-$ is connected too. Finally, $G^+$ and $G^-$
 are disjoint open subsets of $\mathrm{GL}_2(\R)$ (preimages of
 $(0,\infty)$ and $(-\infty,0)$ under $\det$) covering it, so a connected
-subset lies in one of them: they are the components. For $n\times n$ matrices the same argument
+subset lies in one of them: they are the components. For $n\times n$ matrices
+the same argument
 works once one knows that the rotation group $\mathrm{SO}(n)$ is
 path-connected.

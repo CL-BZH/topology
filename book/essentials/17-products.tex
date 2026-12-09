@@ -46,7 +46,8 @@ $\prod_iX_i$ their product with the product topology. For $A_i\subset X_i$,
 $\cl{\prod_iA_i}=\prod_i\cl{A_i}$, so products of closed sets are closed;
 $\prod_iX_i$ is Hausdorff if and only if every $X_i$ is; each $X_j$ is
 homeomorphic to a subspace (a slice). For finitely many metric spaces, each
-$\mu_p$ induces the product topology; the product of $n$ copies of $\R$ is
+product metric $\mu_p$ (\bk{metric-spaces:thm:product}) induces the product
+topology; the product of $n$ copies of $\R$ is
 $\R^n$ (\bk{products:prop:metric}).
 \end{essthm}
 
@@ -93,7 +94,10 @@ The product $\prod_iX_i$ of topological spaces has the product topology.
 \begin{esspitfall}
 \begin{tight}
   \item The box topology is not the product topology for infinitely many
-        factors, and it breaks the universal property.
+        factors, and it breaks the universal property: on $\R^\N$ with the box
+        topology, the diagonal map $t\mapsto(t,t,\dots)$ has continuous
+        components but is not continuous, as the preimage of
+        $\prod_n(-\frac1n,\frac1n)$ is $\{0\}$ (\bk{products:ex:box}).
   \item In an infinite product of non-empty topological spaces $X_i$, a set
         $\prod_iA_i$ has empty interior unless $A_i=X_i$ for all but finitely
         many $i$ (\exr{products:exr:interior}).

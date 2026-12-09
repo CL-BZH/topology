@@ -128,12 +128,17 @@ containing a tail $\{x_\alpha:\alpha\ge\alpha_0\}$) does
         property: in an indiscrete space every sequence converges to every
         point.
   \item For a map between topological spaces, preserving convergent
-        sequences does not imply continuity outside
-        first countable spaces (\bk{convergence-nets:ex:fail}).
+        sequences does not imply continuity outside first countable spaces:
+        the identity from $\R$ with the cocountable topology to $\R$ with the
+        discrete topology preserves convergent sequences (in both, the
+        eventually constant ones) but is not continuous
+        (\bk{convergence-nets:ex:fail}).
   \item Subnets are not subsequences: the index set can be larger than $\N$
         and the map $h$ of indices need not be injective. In every compact
         topological space every net has a convergent subnet, while some
-        compact spaces have sequences with no convergent subsequence.
+        compact spaces have sequences with no convergent subsequence: in
+        $\{0,1\}^S$, $S$ the set of $0$-$1$ sequences, the sequence
+        $x_n(s)=s_n$ (\bk{compactness:ex:no-subsequence}).
 \end{tight}
 \end{esspitfall}
 

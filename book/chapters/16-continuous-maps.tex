@@ -103,9 +103,12 @@ In first countable spaces, nets can be replaced by sequences
 \end{proposition}
 
 \begin{proof}
-As in \cref{continuity:prop:composition,continuity:thm:gluing}; only open and
-closed sets were used. For (ii), the open sets of $B$ are the traces $V\cap
-B$, and $f^{-1}(V\cap B)=f^{-1}(V)$ when $f(X)\subset B$.
+(i) and (iii) as in \cref{continuity:prop:composition,continuity:thm:gluing};
+only open and closed sets were used. (ii) For $A\subset X$ and $V$ open in
+$Y$, $(f|_A)^{-1}(V)=A\cap f^{-1}(V)$, open in $A$ by the definition of the
+subspace topology. For $f\colon X\to B\subset Y$, the open sets of $B$ are
+the traces $V\cap B$, $V$ open in $Y$, and $f^{-1}(V\cap B)=f^{-1}(V)$
+because $f(X)\subset B$; so $f$ is continuous into $B$ iff into $Y$.
 \end{proof}
 
 \begin{lemma}[Uniform limits]
@@ -140,14 +143,32 @@ $Y$ whenever it holds for a space homeomorphic to $Y$.
 For metric spaces this is the topological property of
 \cref{continuity:def:topological-property}; the two names mean the same thing.
 
+\begin{definition}[Open and closed maps]
+\label{continuous-maps:def:open-map}
 As for metric spaces (\cref{continuity:def:homeomorphism}), a map $f\colon
 X\to Y$ between topological spaces is \emph{open} if $f(U)$ is open for every
 open $U\subset X$, and \emph{closed} if $f(F)$ is closed for every closed
-$F\subset X$. For a bijection $f$, $(f^{-1})^{-1}(U)=f(U)$, so $f^{-1}$ is
-continuous iff $f$ is open; and $f(X\setminus U)=Y\setminus f(U)$, so $f$ is
-open iff it is closed. Hence a bijection is a homeomorphism iff $f(U)$ is open
-exactly when $U$ is open: it carries the topology of $X$ onto that of $Y$; and
+$F\subset X$.
+\end{definition}
+
+\begin{proposition}[Open bijections]
+\label{continuous-maps:prop:open-bijection}
+Let $f\colon X\to Y$ be a bijection between topological spaces. Then
+$f^{-1}$ is continuous iff $f$ is open, and $f$ is open iff it is closed.
+So $f$ is a homeomorphism iff $f(U)$ is open exactly when $U$ is open, and
 a continuous bijection is a homeomorphism iff it is open, iff it is closed.
+\end{proposition}
+
+\begin{proof}
+For $U\subset X$, $(f^{-1})^{-1}(U)=f(U)$, so $f^{-1}$ is continuous iff
+$f(U)$ is open for every open $U$, that is iff $f$ is open. As $f$ is a
+bijection, $f(X\setminus U)=Y\setminus f(U)$; so $f$ maps open sets to open
+sets iff it maps closed sets to closed sets. The rest follows: $f$ is a
+homeomorphism iff $f$ and $f^{-1}$ are continuous, that is iff
+$f^{-1}(V)$ is open for open $V$ and $f(U)$ is open for open $U$; as
+$V=f(f^{-1}(V))$, this says that $f(U)$ is open exactly when $U$ is.
+\end{proof}
+
 Being homeomorphic is an equivalence relation: identities, inverses and
 composites of homeomorphisms are homeomorphisms.
 
@@ -155,9 +176,12 @@ composites of homeomorphisms are homeomorphisms.
 \label{continuous-maps:ex:homeomorphisms}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item Any two open intervals of $\R$ are homeomorphic (affine maps, and
-        $x\mapsto\frac x{1-\abs x}$ from $(-1,1)$ onto $\R$); so are any two
-        closed bounded intervals with more than one point.
+  \item Any two non-empty open intervals of $\R$ are homeomorphic: affine
+        maps between bounded ones, $x\mapsto\frac x{1-\abs x}$ from $(-1,1)$
+        onto $\R$, and its restriction $x\mapsto\frac x{1-x}$ from $(0,1)$
+        onto $(0,\infty)$ (composed with affine maps and $x\mapsto-x$ for
+        other half-lines). So are any two closed bounded intervals with more
+        than one point, by affine maps.
   \item The open unit ball of $\R^n$ and $\R^n$, by
         $x\mapsto\frac x{1-\norm x}$ with inverse $y\mapsto\frac y{1+\norm
         y}$ (any norm).
@@ -473,15 +497,21 @@ g)^{-1}(V)$ is open; apply \cref{continuous-maps:thm:criteria}~(v).
   \item The subspace topology on $A\subset X$ is the initial topology of the
         inclusion $A\to X$.
   \item For an injective $f\colon X\to(Y,d)$, the initial topology is
-        induced by the pull-back metric $d(f(x),f(y))$.
+        induced by the pull-back metric $e(x,y)=d(f(x),f(y))$: its balls are
+        $B_e(x;r)=f^{-1}(B_d(f(x);r))$, open in the initial topology; and
+        for $V$ open in $Y$ and $x\in f^{-1}(V)$, a ball $B_d(f(x);r)\subset
+        V$ gives $B_e(x;r)\subset f^{-1}(V)$, so $f^{-1}(V)$ is $e$-open.
   \item The \emph{product topology} on $\prod_iX_i$ is the initial topology
         of the projections (\cref{ch:products}); the topology of pointwise
         convergence on functions $S\to\R$ is the initial topology of the
         evaluations $f\mapsto f(s)$
         (\cref{convergence-nets:exr:pointwise}).
   \item The \emph{weak topology} of a normed space $V$ is the initial
-        topology of all continuous linear functionals $V\to\K$; it is coarser
-        than the norm topology, and strictly so in infinite dimension.
+        topology of all continuous linear functionals $V\to\K$. It is
+        coarser than the norm topology, since these functionals are
+        continuous for the norm and the initial topology is the coarsest
+        making them continuous; and strictly so in infinite dimension
+        (\emph{Functional Analysis}, Proposition~5.5).
 \end{enumerate}
 \end{example}
 

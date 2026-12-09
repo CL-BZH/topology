@@ -149,7 +149,10 @@ Every continuous map $f\colon[0,1]\to[0,1]$ has a fixed point.
 \end{corollary}
 
 \begin{proof}
-$g(x)=f(x)-x$ satisfies $g(0)\ge0\ge g(1)$, so it vanishes somewhere.
+$g(x)=f(x)-x$ is continuous and satisfies $g(0)=f(0)\ge0$ and
+$g(1)=f(1)-1\le0$. By \cref{connectedness:cor:ivt}, applied on the
+connected space $[0,1]$ (\cref{connectedness:thm:intervals}), $g([0,1])$ is
+an interval containing $g(0)$ and $g(1)$, hence $0$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -223,6 +226,19 @@ it contains $\cl A\cap B=B$, the closure of $A$ in $B$
 (\cref{topological-spaces:prop:subspace}~(ii)).
 \end{proof}
 
+\begin{example}[The interior of a connected set]
+\label{connectedness:ex:interior}
+The interior of a connected set need not be connected. In $\R^2$, let $A$
+be the union of the closed discs of radius $1$ centred at $(-1,0)$ and
+$(1,0)$. They are connected (convex) and meet at the origin, so $A$ is
+connected by (i). Its interior is the union of the two open discs: these
+are open and contained in $A$, and a point $p$ of one of the boundary
+circles is not interior, since there are points arbitrarily close to $p$
+outside both discs (for the origin, the points $(0,\eps)$, at distance
+$\sqrt{1+\eps^2}>1$ from both centres). The two open discs are disjoint,
+non-empty and open: they separate the interior.
+\end{example}
+
 \begin{theorem}[Products]
 \label{connectedness:thm:products}
 A product of non-empty spaces is connected if and only if every factor is.
@@ -237,8 +253,11 @@ $X$ (slices, \cref{products:prop:properties}~(iii)), both connected, which meet
 at $(x,b)$. The sets $T_x$ all contain
 $X\times\{b\}$, and their union is $X\times Y$, which is therefore connected.
 By induction, finite products are connected, since
-$X_1\times\dots\times X_n$ is homeomorphic to $(X_1\times\dots\times X_{n-1})\times
-X_n$ (both carry the product topology of the same coordinates).
+$X_1\times\dots\times X_n$ is homeomorphic to $(X_1\times\dots\times
+X_{n-1})\times X_n$ by $(x_1,\dots,x_n)\mapsto((x_1,\dots,x_{n-1}),x_n)$:
+this bijection and its inverse are continuous by the universal property of
+products (\cref{products:thm:universal}), since their composites with the
+projections are projections or composites of projections.
 
 \emph{Arbitrary products.} Fix $a\in X=\prod_iX_i$. For a finite set
 $F\subset I$, let $X_F$ be the set of points that agree with $a$ outside $F$.
@@ -297,7 +316,12 @@ the others, which is closed.
         has an isolated point (every point of $\Q$ or of $\R\setminus\Q$ is a
         limit of other points of the same set, by density, and for the Cantor
         set see \cref{closure-interior:prop:cantor}).
-  \item In $\{0\}\cup\{\frac1n:n\in\N\}$, the component $\{0\}$ is not open.
+  \item In $X=\{0\}\cup\{\frac1n:n\in\N\}$, the component of $0$ is
+        $\{0\}$, which is not open. Each $\frac1n$ is isolated, so
+        $\{\frac1n\}$ is open, and closed as a point of a metric space; a
+        connected set containing $0$ and $\frac1n$ would be split by this
+        clopen set. And $\{0\}$ is not open, since every ball about $0$
+        contains points $\frac1n$.
   \item The components of an open set $U\subset\R$ are open intervals. A
         component $C_x$ is connected, hence an interval
         (\cref{connectedness:thm:intervals}). If an end point $c$ of $C_x$
@@ -309,7 +333,8 @@ the others, which is closed.
         subset of $\R^{n\times n}$: $\det$ is continuous and takes both signs
         but never $0$. (For $n=2$ it has exactly two components,
         \cref{connectedness:exr:gl}; this holds for every $n$, which we do not
-        prove.)
+        prove: see M. R. Adhikari and A. Adhikari, \emph{Basic Topology 2},
+        Proposition~2.8.17.)
 \end{enumerate}
 \end{example}
 
@@ -505,9 +530,11 @@ path-connected set is connected (\cref{connectedness:thm:path-connected}).
   \node[above right,font=\small] at (x) {$x$};
 \end{tikzpicture}
 \caption{\Cref{connectedness:thm:open}: in an open connected set $U$ of the
-plane, a point $x$ is reached from $a$ by a polygonal path. Each segment stays
-inside a ball contained in $U$ (dashed), where segments are available because
-balls are convex.}
+plane, a point $x$ is reached from $a$ by a polygonal path. The proof builds
+such paths one segment at a time: about each point of $U$ there is a ball
+contained in $U$ (dashed, about the vertices), and every point of the ball is
+joined to its centre by a segment inside the ball, because balls are
+convex.}
 \label{connectedness:fig:polygonal}
 \end{figure}
 
@@ -517,8 +544,10 @@ and path components coincide and are open. A path component $P$ is open: a
 point of $P$ has a path-connected neighbourhood, which lies in $P$. So each
 path component is also closed, as the complement of the union of the others.
 A component $C$ is connected and is the union of the path components that
-meet it (each is connected, so lies in $C$); these form a separation of $C$
-unless there is only one. So $C$ is a path component.
+meet it (each is connected, so lies in $C$). If there were two of them,
+one of them, $P$, and the union of the others would be two disjoint
+non-empty open subsets of $C$ with union $C$, a separation of the
+connected set $C$. So $C$ is a single path component.
 
 % =====================================================================
 \begin{sources}
@@ -567,10 +596,11 @@ Show that the sublevel sets $\{f\le c\}$ of a convex function $f\colon\R^n\to
 sublevel set.
 \end{exercise}
 
-\begin{exercise}[Interiors and connectedness]
+\begin{exercise}[Unions of connected sets]
 \label{connectedness:exr:interior}
-Show that the interior of a connected subset of $\R^2$ need not be connected,
-and that the union of two connected sets that do not meet can be connected.
+Show that the union of two connected sets that do not meet can be
+connected, and that the union of two connected subsets of $\R^2$ whose
+closures meet need not be connected.
 \end{exercise}
 
 \begin{exercise}[Cofinite and cocountable spaces]

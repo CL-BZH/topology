@@ -271,9 +271,15 @@ f^{-1}(M)$ for $N\in\nbhd(x)$. Then $x_N\to x$ and $f(x_N)\notin M$.
 \cref{convergence-nets:prop:hausdorff-unique} applies: if $x\ne y$ and the
 net is eventually in each of two disjoint open sets $U\ni x$ and $V\ni y$,
 then for an upper bound $\gamma$ of the two thresholds, $x_\gamma\in U\cap
-V$. Conversely, suppose $x\ne y$ have no disjoint neighbourhoods. Direct
-$D=\nbhd(x)\times\nbhd(y)$ by $(N,M)\le(N',M')$ iff $N'\subset N$ and
-$M'\subset M$, and choose $z_{(N,M)}\in N\cap M$. Then $z\to x$ and $z\to y$.
+V$. Conversely, suppose $x\ne y$ have no disjoint neighbourhoods. Let
+$D=\nbhd(x)\times\nbhd(y)$, with $(N,M)\le(N',M')$ iff $N'\subset N$ and
+$M'\subset M$. This is a direction: it is reflexive and transitive, and
+$(N\cap N',M\cap M')$, a pair of neighbourhoods, is above both $(N,M)$ and
+$(N',M')$. For each $(N,M)\in D$, $N\cap M\ne\varnothing$ by hypothesis;
+choose $z_{(N,M)}\in N\cap M$. Then $z\to x$: given $N_0\in\nbhd(x)$, for
+$(N,M)\ge(N_0,X)$ we have $z_{(N,M)}\in N\subset N_0$. Likewise $z\to y$,
+with the threshold $(X,M_0)$. So $(z_{(N,M)})$ converges to two distinct
+points.
 \end{proof}
 
 \begin{definition}[Subnet, cluster point]
@@ -401,8 +407,9 @@ $\mathcal G=\mathcal F$.
 \end{proof}
 
 Filters avoid choosing points, which makes some proofs
-shorter: for example, a space is compact iff every ultrafilter converges, the
-key to a short proof of Tychonoff's theorem.
+shorter: for example, a space is compact iff every ultrafilter converges
+(\cref{compactness:thm:ultrafilters}), the key to a short proof of
+Tychonoff's theorem.
 
 % =====================================================================
 \begin{sources}

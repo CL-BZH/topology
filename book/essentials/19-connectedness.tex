@@ -131,8 +131,11 @@ The set is a subset of a topological space, with the subspace topology.
   \item Not connected: exhibit a separation, a non-trivial clopen set, or a
         continuous non-constant map to $\{0,1\}$ (for instance a continuous
         real function taking two signs and never $0$).
-  \item To distinguish spaces up to homeomorphism, count the components
-        after removing a point.
+  \item To distinguish spaces up to homeomorphism, remove a point: a
+        homeomorphism $f\colon X\to Y$ restricts to a homeomorphism from
+        $X\setminus\{x\}$ onto $Y\setminus\{f(x)\}$, so the numbers of
+        components must match (removing a point disconnects $\R$, not
+        $\R^2$).
 \end{steps}
 \end{essmethod}
 
@@ -146,7 +149,7 @@ The set is a subset of a topological space, with the subspace topology.
   \item The interior of a connected set need not be connected: in $\R^2$, two
         closed discs of radius $1$ centred at $(\pm1,0)$ touch at the origin,
         and their interior is two disjoint open discs
-        (\exr{connectedness:exr:interior}).
+        (\bk{connectedness:ex:interior}).
 \end{tight}
 \end{esspitfall}
 
@@ -157,9 +160,10 @@ The set is a subset of a topological space, with the subspace topology.
   \item \exr{connectedness:exr:sublevel}: the sublevel sets $\{f\le c\}$
         of a convex function $f\colon\R^n\to\R$ are path-connected
         (\stars{2}).
-  \item \exr{connectedness:exr:interior}: the interior of a connected
-        subset of $\R^2$ need not be connected; two disjoint connected sets
-        can have a connected union.
+  \item \exr{connectedness:exr:interior}: two disjoint connected sets can
+        have a connected union ($[0,1)\cup[1,2]$), and two connected sets
+        whose closures meet can have a disconnected union (two open
+        half-planes) (\stars{2}).
   \item \exr{connectedness:exr:cofinite}: an infinite cofinite space,
         and $\R$ with the cocountable topology, are connected.
   \item \exr{connectedness:exr:gl}: the invertible $2\times2$ matrices with

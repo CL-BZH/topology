@@ -48,6 +48,18 @@ and $Y$ are then homeomorphic, $X\cong Y$. A property is a topological
 invariant if it passes from a space to every space homeomorphic to it.
 \end{essdef}
 
+\begin{essdef}[2]{Open and closed maps}{continuous-maps:def:open-map}
+A map $f\colon X\to Y$ between topological spaces is open if $f(U)$ is open
+for every open $U\subset X$, and closed if $f(F)$ is closed for every closed
+$F\subset X$.
+\end{essdef}
+
+\begin{essthm}[3]{Open bijections}{continuous-maps:prop:open-bijection}
+For a bijection $f\colon X\to Y$ between topological spaces, $f^{-1}$ is
+continuous iff $f$ is open, and $f$ is open iff it is closed. A continuous
+bijection is a homeomorphism iff it is open, iff it is closed.
+\end{essthm}
+
 \begin{essex}[3]{Homeomorphisms}{continuous-maps:ex:homeomorphisms}
 Any two open intervals are homeomorphic, and so are any two closed bounded
 intervals with more than one point. The open unit ball of $\R^n$ is

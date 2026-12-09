@@ -40,7 +40,9 @@ compactness argument.}
 \label{quotients:def:quotient}
 Let $X$ be a space and $q\colon X\to Y$ a surjection onto a set $Y$. The
 \emph{quotient topology} on $Y$ consists of the sets $V\subset Y$ with
-$q^{-1}(V)$ open in $X$. A surjection $q\colon X\to Y$ between spaces is a
+$q^{-1}(V)$ open in $X$ (a topology, by
+\cref{quotients:prop:quotient-topology}). A surjection $q\colon X\to Y$ between
+spaces is a
 \emph{quotient map} if the topology of $Y$ is the quotient topology: $V$ is
 open in $Y$ iff $q^{-1}(V)$ is open in $X$.
 \end{definition}
@@ -199,7 +201,8 @@ $2+\cos2\pi y\ge1$, which with $\sin2\pi y$ determines $y$ modulo $1$.)
         $(x\cdot y)x=y$, and $\norm y=1$ forces $x\cdot y=\pm1$. Its image is
         the set of rank-one orthogonal projections ($xx^\top$ is the
         orthogonal projection onto $\R x$, and a rank-one orthogonal
-        projection onto $\R x$, $\norm x=1$, is $xx^\top$). So $\R P^n$ is homeomorphic to the set of
+        projection onto $\R x$, $\norm x=1$, is $xx^\top$). So $\R P^n$ is
+        homeomorphic to the set of
         rank-one orthogonal projections in $\R^{(n+1)\times(n+1)}$, a compact
         subset of a Euclidean space; in particular it is metrizable.
 \end{enumerate}
@@ -269,9 +272,13 @@ so the Möbius band of the gluing diagram is homeomorphic to this surface.}
 
 \begin{example}[Quotients by groups]
 \label{quotients:ex:groups}
-If a group $G$ acts on $X$ by homeomorphisms, $x\sim gx$ defines the orbit
-space $X/G$. For instance $\R/\Z\cong S^1$ and $\R^n/\Z^n\cong(S^1)^n$, the
-$n$-torus. The map $p(t)=e^{2\pi it}$ is continuous, surjective, and
+If a group $G$ acts on $X$ by homeomorphisms, the relation $x\sim y$ iff
+$y=gx$ for some $g\in G$ is an equivalence relation (by the identity,
+inverses and products in $G$), whose classes are the orbits; the quotient is
+the orbit space $X/G$. For instance, with $\Z$ acting on $\R$ by the
+translations $t\mapsto t+n$, and $\Z^n$ on $\R^n$ likewise,
+$\R/\Z\cong S^1$ and $\R^n/\Z^n\cong(S^1)^n$, the $n$-torus. The map
+$p(t)=e^{2\pi it}$ is continuous, surjective, and
 identifies exactly the points differing by an integer. It is open: every
 open subset of $\R$ is a union of intervals $(a,b)$ with $b-a<1$, and $p$
 maps such an interval onto $S^1$ minus the closed arc
@@ -297,7 +304,8 @@ openness replaces the compactness argument.
     \addplot3[only marks,mark=*,mark size=1.6pt,bookpitfall] coordinates
       {({cos(deg(2*pi*\t))},{sin(deg(2*pi*\t))},{\t})};
     \addplot3[dashed,gray] coordinates
-      {({cos(deg(2*pi*\t))},{sin(deg(2*pi*\t))},{\t}) ({cos(deg(2*pi*\t))},{sin(deg(2*pi*\t))},{-0.9})};}
+      {({cos(deg(2*pi*\t))},{sin(deg(2*pi*\t))},{\t})
+      ({cos(deg(2*pi*\t))},{sin(deg(2*pi*\t))},{-0.9})};}
   \addplot3[only marks,mark=*,mark size=2pt,bookpitfall] coordinates
     {({cos(deg(2*pi*0.15))},{sin(deg(2*pi*0.15))},{-0.9})};
   \node[bookaccent,font=\small] at (axis cs:1.2,0,2.4) {$\R$};
