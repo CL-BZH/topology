@@ -81,7 +81,7 @@ def _():
 
 @fig('continuity:fig:xy')
 def _():
-    out = [0.0]
+    out = [0.0, 1.95, 0.02]  # drawing constants: position of the label 0
     for m in (0, 0.25, 0.5, 1, 2, -0.5, -1, -2):
         th = math.atan(m)
         for R in (1.9, 2.0):
