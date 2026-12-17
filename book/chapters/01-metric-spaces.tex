@@ -102,36 +102,31 @@ is a metric space; so is a set with one point, whose only distance is $0$.
 \end{intuition}
 
 The condition $d(a,b)\ge0$ in \ref{metric-spaces:ax:positive} is in fact
-a consequence of symmetry \ref{metric-spaces:ax:symmetric} and the
-triangle inequality \ref{metric-spaces:ax:triangle} alone: not even
-$d(a,a)=0$ is needed. We prove this, because the argument is the simplest
-use of the triangle inequality, and because it shows which part of
-\ref{metric-spaces:ax:positive} carries information: the condition
-``$d(a,b)=0$ if and only if $a=b$''.
+redundant: \ref{metric-spaces:ax:positive} can be replaced by
+``$d(a,b)=0$ if and only if $a=b$'', because non-negativity follows from
+$d(a,a)=0$ (the ``if'' half of that condition), symmetry
+\ref{metric-spaces:ax:symmetric} and the triangle inequality
+\ref{metric-spaces:ax:triangle}. We prove this, because the argument is
+the simplest use of the triangle inequality, and because it shows which
+part of \ref{metric-spaces:ax:positive} carries information.
 
 \begin{proposition}[Non-negativity is automatic]
 \label{metric-spaces:prop:nonneg}
-Let $d\colon X\times X\to\R$ be a function that satisfies
-\ref{metric-spaces:ax:symmetric} and \ref{metric-spaces:ax:triangle}.
-Then $d(a,a)\ge0$ and $d(a,b)\ge\frac12\,d(a,a)\ge0$ for all $a,b\in X$.
+Let $d\colon X\times X\to\R$ be a function such that $d(a,a)=0$ for every
+$a\in X$, and that satisfies \ref{metric-spaces:ax:symmetric} and
+\ref{metric-spaces:ax:triangle}. Then $d(a,b)\ge0$ for all $a,b\in X$.
 \end{proposition}
 
 \begin{proof}
-Let $a,b\in X$.
-\begin{enumerate}
-  \item The triangle inequality \ref{metric-spaces:ax:triangle}, applied
-        to the points $a,a$ with $a$ itself as the intermediate point,
-        gives $d(a,a)\le d(a,a)+d(a,a)$. Subtracting $d(a,a)$ from both
-        sides gives $0\le d(a,a)$.
-  \item The triangle inequality applied to the points $a,a$ with $b$ as
-        the intermediate point gives $d(a,a)\le d(a,b)+d(b,a)$. By
-        symmetry \ref{metric-spaces:ax:symmetric}, $d(b,a)=d(a,b)$, so
-        $d(a,a)\le 2\,d(a,b)$, that is,
-        $d(a,b)\ge\frac12\,d(a,a)$, which is $\ge0$ by step~1.\qedhere
-\end{enumerate}
+Let $a,b\in X$. The triangle inequality
+\ref{metric-spaces:ax:triangle}, applied to the points $a,a$ with $b$ as
+the intermediate point, gives $d(a,a)\le d(a,b)+d(b,a)$. The left-hand
+side is $0$ by hypothesis, and $d(b,a)=d(a,b)$ by symmetry, so
+$0\le 2\,d(a,b)$, that is, $d(a,b)\ge0$.
 \end{proof}
 
-Neither hypothesis can be dropped. Let $X=\{a,b\}$ with $a\ne b$.
+Neither symmetry nor the triangle inequality can be dropped. Let
+$X=\{a,b\}$ with $a\ne b$.
 \begin{itemize}
   \item \emph{Without symmetry.} Put $d(a,a)=d(b,b)=0$, $d(a,b)=-1$ and
         $d(b,a)=1$. The triangle inequality $d(x,y)\le d(x,z)+d(z,y)$
