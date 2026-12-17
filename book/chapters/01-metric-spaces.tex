@@ -202,13 +202,16 @@ point $b$ gives $d(a,c)\le d(a,b)+d(b,c)$, that is,
 \[
   d(a,c)-d(b,c)\le d(a,b).
 \]
-The triangle inequality for $b,c$ with intermediate point $a$ gives
-$d(b,c)\le d(b,a)+d(a,c)$; since $d(b,a)=d(a,b)$ by symmetry, this is
+Exchanging the roles of $a$ and $b$ (the triangle inequality for $b,c$
+with intermediate point $a$) gives $d(b,c)\le d(b,a)+d(a,c)$, that is,
+$d(b,c)-d(a,c)\le d(b,a)$. Since $d(b,a)=d(a,b)$ by symmetry, this is
 \[
-  d(b,c)-d(a,c)\le d(a,b).
+  d(b,c)-d(a,c)\le d(a,b),
+  \qquad\text{that is,}\qquad
+  -\bigl(d(a,c)-d(b,c)\bigr)\le d(a,b).
 \]
 The number $d(a,c)-d(b,c)$ and its opposite are both at most $d(a,b)$, so
-its absolute value is at most $d(a,b)$.
+its absolute value, which is one of the two, is at most $d(a,b)$.
 
 \ref{metric-spaces:it:quadrilateral} Write the difference in two steps,
 changing one argument at a time:
@@ -261,7 +264,7 @@ shorter than the direct distance between its ends.
 
 \begin{figure}[H]
 \noindent
-\begin{tikzpicture}[scale=0.66,>=Stealth,baseline=0pt]
+\begin{tikzpicture}[scale=0.6,>=Stealth,baseline=0pt]
   % left panel: turning the side cb about c onto the side ca
   \coordinate (c) at (0,0);
   \coordinate (a) at (3.6,0);
@@ -273,12 +276,12 @@ shorter than the direct distance between its ends.
   \draw[dashed,->] (b) arc[start angle=55,end angle=3,radius=1.8];
   \draw[decorate,decoration={brace,mirror,amplitude=4pt}]
     (1.8,-0.12) -- node[below=3pt,font=\small]{$d(a,c)-d(b,c)$} (3.6,-0.12);
-  \fill (bp) circle (1.4pt) node[above right=-1pt]{$b'$};
+  \fill (bp) circle (1.4pt) node[above left=-1pt]{$b'$};
   \foreach \p/\pos in {a/right,b/above,c/left}
     \fill (\p) circle (1.6pt) node[\pos]{$\p$};
 \end{tikzpicture}
 \hfill
-\begin{tikzpicture}[scale=0.66,>=Stealth,baseline=0pt]
+\begin{tikzpicture}[scale=0.6,>=Stealth,baseline=0pt]
   % middle panel: b within r of a stays in the ring around c
   \coordinate (c) at (0,0);
   \coordinate (a) at (3,0);
@@ -302,7 +305,7 @@ shorter than the direct distance between its ends.
     \fill (\p) circle (1.6pt) node[\pos]{$\p$};
 \end{tikzpicture}
 \hfill
-\begin{tikzpicture}[scale=0.66,>=Stealth,baseline=0pt]
+\begin{tikzpicture}[scale=0.6,>=Stealth,baseline=0pt]
   % right panel: r > d(a,c), the disc around a contains c
   \coordinate (c) at (0,0);
   \coordinate (a) at (0.8,0);
