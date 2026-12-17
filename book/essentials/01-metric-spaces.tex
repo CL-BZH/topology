@@ -29,28 +29,46 @@ For all points $a,b,c,a',b'$ and $a_0,\dots,a_n$ ($n\ge1$) of $X$:
   \item polygon inequality: $d(a_0,a_n)\le\sum_{k=1}^nd(a_{k-1},a_k)$.
 \end{tight}
 \inwords{in a triangle a side is at most the sum of the other two and at
-least their difference. So a distance changes by at most the distance its
-end points move: a point moving by at most $r$ from $a$ stays between the
-circles of radii $d(a,c)\mp r$ centred at $c$ (Fig.~\bkp{metric-spaces:fig:reverse}).}
-\begin{center}
-\begin{tikzpicture}[scale=0.7,>=Stealth]
+least their difference. So the distance to a fixed $c$ changes by at most
+the length of a move: for $b$ at distance $r$ from $a$, the circle about
+$c$ through $b$ (dashed) meets the ray from $c$ through $a$ at $b'$, with
+$d(a,b')=\abs{d(a,c)-d(b,c)}\le r$, whether $b$ is closer to $c$ than $a$
+(left) or farther (right) (Fig.~\bkp{metric-spaces:fig:reverse}).}
+\par\smallskip\noindent\hspace*{1.5cm}\begin{tikzpicture}[scale=0.7,>=Stealth,baseline=0pt]
   \coordinate (c) at (0,0);
-  \coordinate (a) at (3,0);
-  \coordinate (b) at ({3+0.9*cos(70)},{0.9*sin(70)});
-  \fill[bookaccent!15] (a) circle (0.9);
+  \coordinate (a) at (2.4,0);
+  \coordinate (b) at ({2.4+0.9*cos(125)},{0.9*sin(125)});
+  \path let \p1=(b), \n1={veclen(\x1,\y1)} in coordinate (bp) at (\n1,0);
+  \fill[bookaccent!10] (a) circle (0.9);
   \draw[bookaccent] (a) circle (0.9);
-  \draw[dashed] (2.1,0) arc[start angle=0,end angle=30,radius=2.1];
-  \draw[dashed] (2.1,0) arc[start angle=0,end angle=-20,radius=2.1];
-  \draw[dashed] (3.9,0) arc[start angle=0,end angle=26,radius=3.9];
-  \draw[dashed] (3.9,0) arc[start angle=0,end angle=-16,radius=3.9];
-  \draw[thick] (c) -- (a);
+  \draw[thick] (c) -- (3.7,0);
   \draw[thick,gray] (c) -- (b);
-  \draw[very thick,bookaccent,->,shorten >=2pt] (a) -- (b);
-  \draw[<->] (3,-0.15) -- node[below]{$r$} (3.9,-0.15);
-  \foreach \p/\pos in {a/below left,b/above,c/left}
-    \fill (\p) circle (1.6pt) node[\pos]{$\p$};
+  \draw[line width=2pt,red!70!black] (bp) -- (a);
+  \draw[very thick,bookaccent] (a) -- node[above right=-1pt]{$r$} (b);
+  \path let \p1=(b), \n1={veclen(\x1,\y1)}, \n2={atan2(\y1,\x1)} in
+    [draw,dashed] (b) arc[start angle=\n2,end angle=0,radius=\n1];
+  \fill (bp) circle (1.5pt) node[below]{$b'$};
+  \foreach \p/\pos in {a/below right,b/above,c/left}
+    \fill (\p) circle (1.5pt) node[\pos]{$\p$};
 \end{tikzpicture}
-\end{center}
+\hfill
+\begin{tikzpicture}[scale=0.7,>=Stealth,baseline=0pt]
+  \coordinate (c) at (0,0);
+  \coordinate (a) at (2.4,0);
+  \coordinate (b) at ({2.4+0.9*cos(60)},{0.9*sin(60)});
+  \path let \p1=(b), \n1={veclen(\x1,\y1)} in coordinate (bp) at (\n1,0);
+  \fill[bookaccent!10] (a) circle (0.9);
+  \draw[bookaccent] (a) circle (0.9);
+  \draw[thick] (c) -- (3.7,0);
+  \draw[thick,gray] (c) -- (b);
+  \draw[line width=2pt,red!70!black] (bp) -- (a);
+  \draw[very thick,bookaccent] (a) -- node[left=-1pt]{$r$} (b);
+  \path let \p1=(b), \n1={veclen(\x1,\y1)}, \n2={atan2(\y1,\x1)} in
+    [draw,dashed] (b) arc[start angle=\n2,end angle=0,radius=\n1];
+  \fill (bp) circle (1.5pt) node[below]{$b'$};
+  \foreach \p/\pos in {a/below left,b/above,c/left}
+    \fill (\p) circle (1.5pt) node[\pos]{$\p$};
+\end{tikzpicture}\hspace*{1.5cm}\par
 \end{essthm}
 
 \begin{essex}[2]{Standard examples}{metric-spaces:ex:discrete}
