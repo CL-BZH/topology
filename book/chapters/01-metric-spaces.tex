@@ -256,7 +256,8 @@ A small move gives a small change: the distance to a fixed point cannot
 jump.
 
 The quadrilateral inequality says the same when both ends move: the
-distance between them changes by at most the sum of the two moves. The
+distance between them changes by at most the sum of the two moves
+(\cref{metric-spaces:fig:quad}). The
 polygon inequality says that a path through several points is never
 shorter than the direct distance between its ends.
 \end{intuition}
@@ -328,6 +329,67 @@ distance $r$ from $a$, closer to $c$ than $a$ (middle) or farther (right);
 the circle about $c$ through $b$ (dashed) meets the ray from $c$ through
 $a$ at $b'$, within $r$ of $a$.}
 \label{metric-spaces:fig:reverse}
+\end{figure}
+
+The quadrilateral inequality has the same ball-radius form. Let $a'$ be
+within $r$ of $a$ and $b'$ within $s$ of $b$. Moving $a$ to $a'$ changes
+the distance to $b$ by at most $r$ (the reverse triangle inequality with
+$c=b$), so $d(a,b)-r\le d(a',b)\le d(a,b)+r$. Moving then $b$ to $b'$
+changes the distance to $a'$ by at most $s$ (the reverse triangle
+inequality with $c=a'$), so $d(a',b)-s\le d(a',b')\le d(a',b)+s$
+(\cref{metric-spaces:fig:quad}, left). Chaining the two:
+\[
+  d(a,a')\le r \ \text{and}\ d(b,b')\le s
+  \quad\Longrightarrow\quad
+  d(a,b)-r-s\;\le\; d(a',b')\;\le\; d(a,b)+r+s .
+\]
+In the plane both bounds are reached, with $a'$ and $b'$ on the line
+$(ab)$: pushed apart for the upper one, pushed towards each other for the
+lower one when $r+s\le d(a,b)$ (\cref{metric-spaces:fig:quad}, right).
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[scale=0.9,>=Stealth,baseline=0pt]
+  % left panel: a moves to a' (within r), then b moves to b' (within s)
+  \coordinate (a) at (0,0);
+  \coordinate (b) at (4,0);
+  \coordinate (ap) at ($(a)+(105:0.9)$);
+  \coordinate (bp) at ($(b)+(-65:0.7)$);
+  \fill[bookaccent!10] (a) circle (0.9) (b) circle (0.7);
+  \draw[bookaccent] (a) circle (0.9) (b) circle (0.7);
+  \draw[thick] (a) -- (b);
+  \draw[thick,gray] (ap) -- (b);
+  \draw[very thick,bookaccent] (ap) -- (bp);
+  \draw[->,thick,red!70!black,shorten >=1.5pt] (a) -- node[right=-1pt]{$r$} (ap);
+  \draw[->,thick,red!70!black,shorten >=1.5pt] (b) -- node[right=-1pt]{$s$} (bp);
+  \foreach \p/\l/\pos in {a/a/below,b/b/above,ap/a'/above left,bp/b'/below right}
+    \fill (\p) circle (1.5pt) node[\pos]{$\l$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.9,>=Stealth,baseline=0pt]
+  % right panel: extreme positions of a' and b' on the line (ab)
+  \coordinate (a) at (0,0);
+  \coordinate (b) at (3,0);
+  \fill[bookaccent!10] (a) circle (0.8) (b) circle (0.6);
+  \draw[bookaccent] (a) circle (0.8) (b) circle (0.6);
+  \draw[thick] (-1.2,0) -- (4,0);
+  \draw[thin] (a) -- node[left=-1pt]{$r$} ($(a)+(120:0.8)$);
+  \draw[thin] (b) -- node[right=-1pt]{$s$} ($(b)+(70:0.6)$);
+  \draw[decorate,decoration={brace,amplitude=4pt}]
+    (-0.8,0.95) -- node[above=4pt,font=\small]{$d(a,b)+r+s$} (3.6,0.95);
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}]
+    (0.8,-0.95) -- node[below=4pt,font=\small]{$d(a,b)-r-s$} (2.4,-0.95);
+  \foreach \x in {-0.8,0.8,2.4,3.6}
+    \draw[fill=white] (\x,0) circle (1.8pt);
+  \foreach \p in {a,b}
+    \fill (\p) circle (1.5pt) node[below]{$\p$};
+\end{tikzpicture}
+\caption{The quadrilateral inequality, with $a'$ within $r$ of $a$ and
+$b'$ within $s$ of $b$. Left: $a$ moves to $a'$, then $b$ moves to $b'$;
+the gray segment $a'b$ is the intermediate step. Right: on the line
+$(ab)$, the farthest and nearest positions of $a'$ and $b'$ (open dots)
+give $d(a',b')=d(a,b)+r+s$ and $d(a',b')=d(a,b)-r-s$.}
+\label{metric-spaces:fig:quad}
 \end{figure}
 
 % =====================================================================

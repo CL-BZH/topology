@@ -35,7 +35,10 @@ $c$ through $b$ (dashed) meets the ray from $c$ through $a$ at $b'$, with
 $d(a,b')=\abs{d(a,c)-d(b,c)}\le r$, whether $b$ is closer to $c$ than $a$
 (left) or farther (right) (Fig.~\bkp{metric-spaces:fig:reverse}). The
 form used later, with $r$ the radius of a ball: $d(a,b)\le r\implies
-d(a,c)-r\le d(b,c)\le d(a,c)+r$.}
+d(a,c)-r\le d(b,c)\le d(a,c)+r$. When both ends move (quadrilateral
+inequality, Fig.~\bkp{metric-spaces:fig:quad}): $d(a,a')\le r$ and
+$d(b,b')\le s\implies d(a,b)-r-s\le d(a',b')\le d(a,b)+r+s$, the two
+bounds being the far and near ends of the discs on the line $(ab)$.}
 \par\smallskip\noindent\hspace*{1.5cm}\begin{tikzpicture}[scale=0.7,>=Stealth,baseline=0pt]
   \coordinate (c) at (0,0);
   \coordinate (a) at (2.4,0);
@@ -71,6 +74,23 @@ d(a,c)-r\le d(b,c)\le d(a,c)+r$.}
   \foreach \p/\pos in {a/below left,b/above,c/left}
     \fill (\p) circle (1.5pt) node[\pos]{$\p$};
 \end{tikzpicture}\hspace*{1.5cm}\par
+\par\smallskip\noindent\hfil\begin{tikzpicture}[scale=0.7,>=Stealth]
+  \coordinate (a) at (0,0);
+  \coordinate (b) at (3,0);
+  \fill[bookaccent!10] (a) circle (0.8) (b) circle (0.6);
+  \draw[bookaccent] (a) circle (0.8) (b) circle (0.6);
+  \draw[thick] (-1.2,0) -- (4,0);
+  \draw[thin] (a) -- node[left=-1pt]{$r$} ($(a)+(120:0.8)$);
+  \draw[thin] (b) -- node[right=-1pt]{$s$} ($(b)+(70:0.6)$);
+  \draw[decorate,decoration={brace,amplitude=4pt}]
+    (-0.8,0.95) -- node[above=4pt,font=\small]{$d(a,b)+r+s$} (3.6,0.95);
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}]
+    (0.8,-0.95) -- node[below=4pt,font=\small]{$d(a,b)-r-s$} (2.4,-0.95);
+  \foreach \x in {-0.8,0.8,2.4,3.6}
+    \draw[fill=white] (\x,0) circle (1.8pt);
+  \foreach \p in {a,b}
+    \fill (\p) circle (1.5pt) node[below]{$\p$};
+\end{tikzpicture}\hfil\par
 \end{essthm}
 
 \begin{essex}[2]{Standard examples}{metric-spaces:ex:discrete}
