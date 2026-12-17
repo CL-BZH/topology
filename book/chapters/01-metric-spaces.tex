@@ -392,6 +392,68 @@ give $d(a',b')=d(a,b)+r+s$ and $d(a',b')=d(a,b)-r-s$.}
 \label{metric-spaces:fig:quad}
 \end{figure}
 
+We return to the axioms. By \cref{metric-spaces:prop:nonneg}, \ref{metric-spaces:ax:positive} can be
+replaced by ``$d(a,b)=0$ if and only if $a=b$''. Neither half of this
+condition can be dropped. Without the ``only if'' half, distinct points may be at distance
+$0$, as for the pseudometric of \cref{metric-spaces:ex:non-metrics}~(c). Without the ``if'' half, that is, keeping only ``$d(a,b)=0$
+implies $a=b$'', the value $d(a,a)=0$ is lost. On a non-empty set $X$,
+put $d(a,b)=1$ for all $a,b\in X$, including $a=b$. Since $d$ never
+vanishes, ``$d(a,b)=0$ implies $a=b$'' holds trivially; $d$ is symmetric
+because it is constant; and the triangle inequality reads $1\le1+1$. Yet
+$d(a,a)=1\ne0$, so $d$ is not a metric.
+
+Symmetry need not be assumed either, provided the triangle inequality is
+written with the two distances measured \emph{to} the intermediate point.
+
+\begin{proposition}[Two axioms suffice]
+\label{metric-spaces:prop:two-axioms}
+A function $d\colon X\times X\to\R$ is a metric on $X$ if and only if, for
+all $a,b,c\in X$,
+\begin{enumerate}[label=(\roman*)]
+  \item \label{metric-spaces:two-axioms:zero}
+        $d(a,b)=0$ if and only if $a=b$, and
+  \item \label{metric-spaces:two-axioms:tri}
+        $d(a,b)\le d(a,c)+d(b,c)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Suppose first that $d$ is a metric. Then \ref{metric-spaces:two-axioms:zero}
+is part of \ref{metric-spaces:ax:positive}, and
+\ref{metric-spaces:two-axioms:tri} follows from the triangle inequality and
+symmetry: $d(a,b)\le d(a,c)+d(c,b)=d(a,c)+d(b,c)$.
+
+Conversely, suppose that \ref{metric-spaces:two-axioms:zero} and
+\ref{metric-spaces:two-axioms:tri} hold, and let $a,b,c\in X$.
+
+\emph{Symmetry.} Condition \ref{metric-spaces:two-axioms:tri} with $c=a$
+gives $d(a,b)\le d(a,a)+d(b,a)$. Since $d(a,a)=0$ by
+\ref{metric-spaces:two-axioms:zero}, this is $d(a,b)\le d(b,a)$. The same
+argument with the roles of $a$ and $b$ exchanged gives $d(b,a)\le d(a,b)$.
+Hence $d(a,b)=d(b,a)$, which is \ref{metric-spaces:ax:symmetric}.
+
+\emph{Triangle inequality.} By \ref{metric-spaces:two-axioms:tri} and
+symmetry, $d(a,b)\le d(a,c)+d(b,c)=d(a,c)+d(c,b)$, which is
+\ref{metric-spaces:ax:triangle}.
+
+\emph{Positivity.} The function $d$ satisfies $d(a,a)=0$ for every $a$,
+\ref{metric-spaces:ax:symmetric} and \ref{metric-spaces:ax:triangle}, so
+$d(a,b)\ge0$ by \cref{metric-spaces:prop:nonneg}. Together with
+\ref{metric-spaces:two-axioms:zero}, this is
+\ref{metric-spaces:ax:positive}.
+\end{proof}
+
+The order of the arguments in \ref{metric-spaces:two-axioms:tri} matters.
+Written as $d(a,b)\le d(a,c)+d(c,b)$, it is \ref{metric-spaces:ax:triangle},
+which does not imply symmetry. On $X=\{a,b\}$ with $a\ne b$, put
+$d(a,a)=d(b,b)=0$, $d(a,b)=1$ and $d(b,a)=2$. Then
+$d(x,y)=0$ only for $x=y$, and $d(x,y)\le d(x,z)+d(z,y)$ for all
+$x,y,z\in X$: if $z=x$ or $z=y$ the right-hand side is $d(x,y)$, and the
+only other case, $x=y\ne z$, reads $0\le d(a,b)+d(b,a)=3$. Yet
+$d(a,b)\ne d(b,a)$. Condition \ref{metric-spaces:two-axioms:tri} rules this
+function out: for the points $b,a$ with $c=b$ it requires
+$d(b,a)\le d(b,b)+d(a,b)=0+1=1$, which fails since $d(b,a)=2$.
+
 % =====================================================================
 \section{First examples}
 \label{metric-spaces:sec:examples}

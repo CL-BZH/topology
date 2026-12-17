@@ -16,7 +16,12 @@ such that, for all $a,b,c\in X$:
 \end{tight}
 The pair $(X,d)$ is a metric space. Non-negativity is redundant: it
 follows from $d(a,a)=0$, symmetry and the triangle inequality
-(\bk{metric-spaces:prop:nonneg}).
+(\bk{metric-spaces:prop:nonneg}), so positivity can be replaced by
+``$d(a,b)=0$ if and only if $a=b$''. Neither half can be dropped: $d=1$
+everywhere, even on the diagonal, is symmetric, satisfies the triangle
+inequality and never vanishes, yet $d(a,a)\ne0$. Two axioms suffice:
+$d(a,b)=0\iff a=b$ and $d(a,b)\le d(a,c)+d(b,c)$, distances measured
+\emph{to} $c$ (\bk{metric-spaces:prop:two-axioms}).
 \end{essdef}
 
 \begin{essthm}[3]{Consequences of the triangle inequality}
