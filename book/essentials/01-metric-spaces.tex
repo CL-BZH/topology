@@ -27,7 +27,29 @@ For all points $a,b,c,a',b'$ and $a_0,\dots,a_n$ ($n\ge1$) of $X$:
         d(b,b')$;
   \item polygon inequality: $d(a_0,a_n)\le\sum_{k=1}^nd(a_{k-1},a_k)$.
 \end{tight}
-\inwords{a distance changes by at most the distance its end points move.}
+\inwords{in a triangle a side is at most the sum of the other two and at
+least their difference. So a distance changes by at most the distance its
+end points move: a point moving by at most $r$ from $a$ stays between the
+circles of radii $d(a,c)\mp r$ centred at $c$ (Fig.~\bkp{metric-spaces:fig:reverse}).}
+\begin{center}
+\begin{tikzpicture}[scale=0.7,>=Stealth]
+  \coordinate (c) at (0,0);
+  \coordinate (a) at (3,0);
+  \coordinate (b) at ({3+0.9*cos(70)},{0.9*sin(70)});
+  \fill[bookaccent!15] (a) circle (0.9);
+  \draw[bookaccent] (a) circle (0.9);
+  \draw[dashed] (2.1,0) arc[start angle=0,end angle=30,radius=2.1];
+  \draw[dashed] (2.1,0) arc[start angle=0,end angle=-20,radius=2.1];
+  \draw[dashed] (3.9,0) arc[start angle=0,end angle=26,radius=3.9];
+  \draw[dashed] (3.9,0) arc[start angle=0,end angle=-16,radius=3.9];
+  \draw[thick] (c) -- (a);
+  \draw[thick,gray] (c) -- (b);
+  \draw[very thick,bookaccent,->,shorten >=2pt] (a) -- (b);
+  \draw[<->] (3,-0.15) -- node[below]{$r$} (3.9,-0.15);
+  \foreach \p/\pos in {a/below left,b/above,c/left}
+    \fill (\p) circle (1.6pt) node[\pos]{$\p$};
+\end{tikzpicture}
+\end{center}
 \end{essthm}
 
 \begin{essex}[2]{Standard examples}{metric-spaces:ex:discrete}

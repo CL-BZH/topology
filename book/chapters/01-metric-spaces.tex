@@ -240,12 +240,71 @@ point $x_n$, followed by the induction hypothesis, gives
 \end{proof}
 
 \begin{intuition}
-The reverse triangle inequality says that moving one point from $a$ to $b$
-changes its distance to any fixed point $c$ by at most $d(a,b)$: distances
-to a fixed point cannot jump. The quadrilateral inequality says the same
-when both ends move. The polygon inequality says that a path through
-several points is never shorter than the direct distance between its ends.
+In a triangle $a,b,c$, the triangle inequality says that a side is at
+\emph{most} the sum of the other two; the reverse triangle inequality says
+that it is at \emph{least} their difference:
+\[
+  \abs{d(a,c)-d(b,c)}\;\le\; d(a,b)\;\le\; d(a,c)+d(b,c)
+\]
+(\cref{metric-spaces:fig:reverse}, left). Now read the left inequality
+with $c$ fixed, as a statement about a moving point. A point that moves
+from $a$ to $b$ travels the distance $d(a,b)$, and its distance to $c$
+changes from $d(a,c)$ to $d(b,c)$. The inequality says that this change
+is at most the length of the move: a point that moves by at most $r$
+stays at a distance from $c$ between $d(a,c)-r$ and $d(a,c)+r$
+(\cref{metric-spaces:fig:reverse}, right). In particular, a small move
+gives a small change: the distance to a fixed point cannot jump.
+
+The quadrilateral inequality says the same when both ends move: the
+distance between them changes by at most the sum of the two moves. The
+polygon inequality says that a path through several points is never
+shorter than the direct distance between its ends.
 \end{intuition}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.85,>=Stealth]
+  % left panel: one side between the difference and the sum of the others
+  \begin{scope}
+    \coordinate (c) at (0,0);
+    \coordinate (a) at (3.2,0.4);
+    \coordinate (b) at (1.5,1.9);
+    \draw[thick] (c) -- node[below]{$d(a,c)$} (a);
+    \draw[thick] (c) -- node[above left]{$d(b,c)$} (b);
+    \draw[very thick,bookaccent] (a) -- node[above right]{$d(a,b)$} (b);
+    \foreach \p/\pos in {a/right,b/above,c/left}
+      \fill (\p) circle (1.6pt) node[\pos]{$\p$};
+  \end{scope}
+  % right panel: b within r of a stays in the ring around c
+  \begin{scope}[xshift=5.6cm]
+    \coordinate (c) at (0,0);
+    \coordinate (a) at (3,0);
+    \coordinate (b) at ({3+0.9*cos(70)},{0.9*sin(70)});
+    \fill[bookaccent!15] (a) circle (0.9);
+    \draw[bookaccent] (a) circle (0.9);
+    \draw[dashed] (2.1,0) arc[start angle=0,end angle=30,radius=2.1];
+    \draw[dashed] (2.1,0) arc[start angle=0,end angle=-20,radius=2.1];
+    \draw[dashed] (3.9,0) arc[start angle=0,end angle=26,radius=3.9];
+    \draw[dashed] (3.9,0) arc[start angle=0,end angle=-16,radius=3.9];
+    \draw[thick] (c) -- (a);
+    \draw[thick,gray] (c) -- (b);
+    \draw[very thick,bookaccent,->,shorten >=2pt] (a) -- (b);
+    \draw[<->] (3,-0.15) -- node[below]{$r$} (3.9,-0.15);
+    \node[below] at (1.0,0) {$d(a,c)$};
+    \node[font=\small,anchor=east] at (1.1,1.45) {$d(a,c)-r$};
+    \node[font=\small,anchor=west] at (3.45,1.75) {$d(a,c)+r$};
+    \draw[gray] (1.1,1.45) -- ({2.1*cos(32)},{2.1*sin(32)});
+    \draw[gray] (3.45,1.75) -- ({3.9*cos(26)},{3.9*sin(26)});
+    \foreach \p/\pos in {a/below left,b/above,c/left}
+      \fill (\p) circle (1.6pt) node[\pos]{$\p$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The reverse triangle inequality. Left: the side $d(a,b)$ lies
+between $\abs{d(a,c)-d(b,c)}$ and $d(a,c)+d(b,c)$. Right: a point moving
+from $a$ to any $b$ of the shaded disc of radius $r$ stays between the
+dashed circles centred at $c$, of radii $d(a,c)-r$ and $d(a,c)+r$.}
+\label{metric-spaces:fig:reverse}
+\end{figure}
 
 % =====================================================================
 \section{First examples}
