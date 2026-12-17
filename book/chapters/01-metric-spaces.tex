@@ -244,18 +244,16 @@ that it is at \emph{least} their difference:
 \[
   \abs{d(a,c)-d(b,c)}\;\le\; d(a,b)\;\le\; d(a,c)+d(b,c)
 \]
-(\cref{metric-spaces:fig:reverse}, left). Now fix $c$ and read the left inequality
-as a statement about a moving point: a point that moves from $a$ to $b$
-travels the distance $d(a,b)$, and its distance to $c$ changes by
-$\abs{d(a,c)-d(b,c)}$, which is at most $d(a,b)$. To picture it, let $b$
-be at distance $r$ from $a$, and let the circle centred at $c$ through $b$
-meet the ray from $c$ through $a$ at $b'$. Then
-$d(a,b')=\abs{d(a,c)-d(b,c)}\le r$: $b'$ stays within $r$ of $a$, whether
-$b$ is closer to $c$ than $a$ is (\cref{metric-spaces:fig:reverse},
-middle) or farther (\cref{metric-spaces:fig:reverse}, right). So a point
-that moves by at most $r$ stays at a distance from $c$ between $d(a,c)-r$
-and $d(a,c)+r$: a small move gives a small change, and the distance to a
-fixed point cannot jump.
+(\cref{metric-spaces:fig:reverse}, left). Now fix $c$ and let $b$ be at distance $r$
+from $a$: the circle centred at $c$ through $b$ meets the ray from $c$
+through $a$ at $b'$, and $d(a,b')=\abs{d(a,c)-d(b,c)}\le r$, whether $b$
+is closer to $c$ than $a$ is (\cref{metric-spaces:fig:reverse}, middle)
+or farther (\cref{metric-spaces:fig:reverse}, right). Moving a point by
+at most $r$ thus changes its distance to $c$ by at most $r$. This is the form
+used later, with $r$ the radius of a ball:
+\[ d(a,b)\le r \quad\Longrightarrow\quad d(a,c)-r\;\le\; d(b,c)\;\le\; d(a,c)+r . \]
+A small move gives a small change: the distance to a fixed point cannot
+jump.
 
 The quadrilateral inequality says the same when both ends move: the
 distance between them changes by at most the sum of the two moves. The
