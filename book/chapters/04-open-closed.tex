@@ -432,12 +432,39 @@ is the same with closed sets.
 \end{proof}
 
 \begin{example}
+\label{open-closed:ex:subspace-Q}
+In the subspace $\Q$ of $\R$, let $S=\{q\in\Q:q^2<2\}$. Since $\pm\sqrt2$
+are not rational, $S=(-\sqrt2,\sqrt2)\cap\Q$ and also
+$S=[-\sqrt2,\sqrt2]\cap\Q$; therefore, by \cref{open-closed:thm:subspace},
+$S$ is both open and closed in $\Q$. In $\R$, $S$ is neither.
+\begin{itemize}
+  \item \emph{Not open in $\R$.} For $q\in S$ and $r>0$, the ball
+        $\ball qr=(q-r,q+r)$ of $\R$ contains irrational numbers, which are
+        not in $S$. So no ball of $\R$ centred at $q$ lies in $S$; hence, by
+        \cref{open-closed:thm:criteria}~(i), $S$ is not open in $\R$.
+  \item \emph{Not closed in $\R$.} Let $0<\eps\le\sqrt2$. The interval
+        $(\sqrt2-\eps,\sqrt2)$ contains a rational number $q$. Then
+        $0\le\sqrt2-\eps<q<\sqrt2$, so $q^2<2$ and $q\in S$, and
+        $\abs{\sqrt2-q}<\eps$. So $\dist(\sqrt2,S)<\eps$ for every such
+        $\eps$, that is, $\dist(\sqrt2,S)=0$: the point $\sqrt2$ is in the
+        closure of $S$ in $\R$, but $\sqrt2\notin S$. Thus, by
+        \cref{open-closed:thm:criteria}~(ii), $S$ is not closed in $\R$.
+\end{itemize}
+The set $S$ is open and closed in $\Q$, and it is neither empty ($0\in S$)
+nor all of $\Q$ ($2\notin S$). So $S$ and $\Q\setminus S$ split $\Q$ into
+two non-empty disjoint open sets: in the language of
+\cref{ch:connectedness}, $\Q$ is disconnected.
+\Cref{connectedness:ex:connected}~(b) cuts $\Q$ in the same way at the
+single point $\sqrt2$, into $(-\infty,\sqrt2)\cap\Q$ and
+$(\sqrt2,\infty)\cap\Q$.
+\end{example}
+
+\begin{example}
 \label{open-closed:ex:subspace}
 In the subspace $Z=[0,1]$ of $\R$, the set $[0,\frac12)$ is open: it is
-$(-1,\frac12)\cap Z$. It is not open in $\R$. In the subspace $\Q$ of $\R$,
-the set $\{q\in\Q:q^2<2\}$ is both open and closed: it equals
-$(-\sqrt2,\sqrt2)\cap\Q$ and $[-\sqrt2,\sqrt2]\cap\Q$, because $\pm\sqrt2$ are
-not rational.
+$(-1,\frac12)\cap Z$. It is not open in $\R$: every ball
+$\ball0r=(-r,r)$ of $\R$ centred at $0$ contains negative numbers, which are
+not in $[0,\frac12)$.
 \end{example}
 
 \begin{figure}[ht]
@@ -466,6 +493,7 @@ $B_Z(0;\frac12)=[0,\frac12)$ around it; in $\R$ it has no ball inside
 $[0,\frac12)$.}
 \label{open-closed:fig:subspace}
 \end{figure}
+
 
 \begin{pitfall}[Open in what?]
 Whether a set is open or closed depends on the ambient space. The interval
