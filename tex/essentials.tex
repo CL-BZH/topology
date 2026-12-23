@@ -35,12 +35,16 @@
 % \bk{label}: the number of a result of the book (prefix book- added).
 \newcommand{\bk}[1]{\ref*{book-#1}}
 % \bkp{label}: number and page, for the corner of a box. A box that
-% summarises a section of the book (label prefix:sec:name) shows
+% summarises a section of the book (label prefix:sec:name), or points to
+% an unnumbered paragraph or pitfall (prefix:par:name, prefix:pit:name,
+% whose \ref is the number of the section they sit in), shows
 % "Section 7.1, p. 86", so that the section number is not read as the
 % number of a result.
 \makeatletter
-\newcommand{\bkp}[1]{\ifblank{#1}{}{\in@{:sec:}{#1}\ifin@ Section~\fi
-  \ref*{book-#1}, p.~\pageref*{book-#1}}}
+\newcommand{\bkp}[1]{\ifblank{#1}{}{%
+  \in@{:sec:}{#1}\ifin@\else\in@{:par:}{#1}\ifin@\else
+  \in@{:pit:}{#1}\fi\fi
+  \ifin@ Section~\fi\ref*{book-#1}, p.~\pageref*{book-#1}}}
 \makeatother
 % \exr{label}: an exercise of the book.
 \newcommand{\exr}[1]{Ex.~\ref*{book-#1}}
