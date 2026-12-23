@@ -3,17 +3,29 @@
 
 % ---------------------------------------------------------------------
 \solution{compactness:exr:cofinite}
-Let $K$ be a non-empty subset of a cofinite space and $\mathcal O$ a family of
-open sets covering $K$. A member $O_0$ containing a point of $K$ is non-empty,
-so it misses only finitely many points of $X$, among them finitely many
-points of $K$, each in some member of $\mathcal O$. These finitely many
-members and $O_0$ cover $K$.
+The empty set is compact. Let $K$ be a non-empty subset of a cofinite
+space $X$ and $\mathcal O$ a family of open sets whose union contains $K$.
+Choose a member $O_0$ containing a point of $K$. As $O_0$ is open and
+non-empty, $X\setminus O_0$ is finite; so $K\setminus O_0$ is finite, say
+$K\setminus O_0=\{s_1,\dots,s_m\}$. Choose $O_j\in\mathcal O$ containing
+$s_j$. Then $K\subset O_0\cup O_1\cup\dots\cup O_m$, and $K$ is compact
+by Proposition~\ref*{book-compactness:prop:fip}~(i).
 
-In the cocountable topology, finite sets are compact. Let $K$ be infinite and
-choose distinct $a_1,a_2,\ldots\in K$; let $C=\{a_n:n\in\N\}$. The sets
-$O_n=(\R\setminus C)\cup\{a_n\}$ are open (their complements are countable)
-and cover $K$. Any finitely many of them, $O_1,\dots,O_N$ say (after enlarging
-the list), miss $a_{N+1}$. So $K$ is not compact.
+In the cocountable topology on $\R$, the open sets are $\varnothing$ and
+the sets with a countable complement. Finite sets are compact in every
+space (Example~\ref*{book-compactness:ex:compact}~(a)). Let $K$ be infinite
+and choose pairwise distinct points $a_1,a_2,\ldots\in K$; let
+$C=\{a_n:n\in\N\}$ and
+\[
+  O_n=(\R\setminus C)\cup\{a_n\}\qquad(n\in\N).
+\]
+Each $O_n$ is open, because $\R\setminus O_n=C\setminus\{a_n\}$ is
+countable. The sets $O_n$ cover $K$: a point of $K\setminus C$ is in every
+$O_n$, and $a_n\in O_n$. Now take finitely many of them,
+$O_{n_1},\dots,O_{n_k}$, and let $N=\max(n_1,\dots,n_k)$. The point
+$a_{N+1}\in K$ belongs to $C$, and the only point of $C$ in $O_{n_j}$ is
+$a_{n_j}\ne a_{N+1}$; so $a_{N+1}\notin O_{n_1}\cup\dots\cup O_{n_k}$. No
+finite subfamily covers $K$, so $K$ is not compact.
 
 % ---------------------------------------------------------------------
 \solution{compactness:exr:intersections}
@@ -29,8 +41,10 @@ $q\bigl(([-1,1]\setminus\{0\})\times\{0\}\bigr)$, which lies in the open set
 $U_0=q(\R\times\{0\})$; by the solution of
 Exercise~\ref*{book-quotients:exr:two-origins}, $q$ restricts to a homeomorphism
 from $\R\times\{0\}$ onto $U_0$. So $A\cap B$ is homeomorphic to
-$[-1,1]\setminus\{0\}$, which is not compact (the open sets $\{t:\abs t>\frac1n
-\}$ cover it with no finite subcover).
+$[-1,1]\setminus\{0\}$, which is not compact: the sets
+$O_n=\{t:\frac1n<\abs t\le1\}$, $n\in\N$, are open in
+$[-1,1]\setminus\{0\}$ and cover it, and finitely many of them have union
+$O_N$ ($N$ the largest index), which misses the point $\frac1N$.
 
 % ---------------------------------------------------------------------
 \solution{compactness:exr:sorgenfrey}
@@ -111,9 +125,15 @@ $S^1\setminus\{p\}$. As $S^1$ is compact Hausdorff, $(0,1)^*\cong S^1$.
 
 % ---------------------------------------------------------------------
 \solution{compactness:exr:coercive}
-Fix $x_0$. There is $R$ with $f(x)>f(x_0)$ for $\norm x>R$. The closed ball
-$\cball0R$ is compact and contains $x_0$, so $f$ attains a minimum on it at
+Fix $x_0\in\R^n$. As $f(x)\to\infty$ when $\norm x\to\infty$, there is
+$R>\norm{x_0}$ with $f(x)>f(x_0)$ for $\norm x>R$. The closed ball
+$\cball0R$ is compact (closed and bounded) and contains $x_0$, so $f$ attains
+a minimum on it at
 some $x^*$ (Proposition~\ref*{book-compactness:prop:basic}), with
 $f(x^*)\le f(x_0)<f(x)$ for $\norm x>R$. So $f(x^*)$ is the global minimum.
-For $f(\theta)=\mathcal L(\theta)+\lambda\norm\theta^2$, continuity is clear
-and $f(\theta)\ge\lambda\norm\theta^2\to\infty$.
+The function $f(\theta)=\mathcal L(\theta)+\lambda\norm\theta^2$ is
+continuous, as the sum of the continuous function $\mathcal L$ and of
+$\theta\mapsto\lambda\norm\theta^2$ (the norm is continuous). As
+$\mathcal L\ge0$, $f(\theta)\ge\lambda\norm\theta^2$, and
+$\lambda\norm\theta^2\to\infty$ as $\norm\theta\to\infty$ because
+$\lambda>0$; so $f(\theta)\to\infty$, and the first part applies.
