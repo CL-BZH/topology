@@ -17,8 +17,8 @@ $Y$ is; $\Cont(K)$ with $\norm f_\infty=\max\abs f$ is a Banach space.
 \begin{essdef}[3]{Equicontinuity}{function-spaces:def:equicontinuous}
 Let $(X,d)$ and $(Y,e)$ be metric spaces. A family $\mathcal F$ of maps $X\to
 Y$ is equicontinuous at $x\in X$ if for every $\eps>0$ there is $\delta>0$
-such that $d(x,x')<\delta$ implies $e(f(x),f(x'))<\eps$ for all $f\in\mathcal
-F$; equicontinuous if it is so at every point; uniformly equicontinuous if
+such that $d(x,z)<\delta$ implies $e(f(x),f(z))<\eps$ for all $f\in\mathcal
+F$ (and all $z\in X$); equicontinuous if it is so at every point; uniformly equicontinuous if
 $\delta$ does not depend on $x$. On a compact metric space, equicontinuous
 families are uniformly equicontinuous (\bk{function-spaces:lem:uniform-equi}).
 \end{essdef}
@@ -41,8 +41,8 @@ $D=\{d_1,d_2,\dots\}$ be dense. Given $(f_n)$ in $\mathcal F$, extract
 successively subsequences converging at $d_1$, $d_2$, \dots{} (the values lie
 in compact sets); the diagonal subsequence converges at every point of $D$.
 \emph{Step 2: uniformly Cauchy.} With $\delta$ from uniform equicontinuity,
-finitely many balls $\ball{d_i'}\delta$, $d_i'\in D$, cover $K$; once the
-$f_n(d_i')$ are $\eps$-close, $e(f_n(x),f_m(x))<3\eps$ for every $x$.
+finitely many balls $\ball{q_i}\delta$, $q_i\in D$, cover $K$; once the
+$f_n(q_i)$ are $\eps$-close, $e(f_n(x),f_m(x))<3\eps$ for every $x$.
 \emph{Step 3: the limit.} The pointwise limit exists (values in compact, hence
 complete, sets) and is a uniform, hence continuous, limit.
 \end{essproof}

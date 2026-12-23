@@ -294,6 +294,7 @@ def _():
     return out + [-0.8, 0.6, 0.9 * math.sin(2.2 * -0.8 + 0.4)]
 
 
+@fig('function-spaces:fig:not-equi')
 @fig('function-spaces:fig:arzela-ascoli')
 def _():
     xs = np.linspace(0, 1, 201)
@@ -335,6 +336,28 @@ def _():
     err = float(np.max(np.abs(np.interp(fine, taus, np.cos(taus)) - np.cos(fine))))
     return (list(taus) + list(np.cos(taus)) + list(tt) + list(np.cos(tt))
             + [math.pi, -math.pi, err])
+
+
+@fig('function-spaces:fig:sw')
+def _():
+    # g(t) = 1/2 + 0.3 sin(2 pi t), eps = 0.1, x_1 = 1/4, x_2 = 0.95.
+    # phi_{x_1}(t) = 0.8 - 1.2 |t - 1/4| (affine interpolants through the
+    # points of the graph above 0 and 1/2); phi_{x_2} is the affine function
+    # through the points of the graph above 0.95 and 0.7.
+    g = lambda t: 0.5 + 0.3 * np.sin(2 * np.pi * t)
+    g95, g7 = float(g(0.95)), float(g(0.7))
+    slope = (g95 - g7) / 0.25
+    tt = np.linspace(0, 1, 200001)
+    phi1 = 0.8 - 1.2 * np.abs(tt - 0.25)
+    phi2 = g95 + slope * (tt - 0.95)
+    # both stay below g + eps
+    assert np.max(phi1 - g(tt)) < 0.1 and np.max(phi2 - g(tt)) < 0.1
+    # phi_{x_1} > g - eps on [0, 0.81...), phi_{x_2} > g - eps on (0.64..., 1]
+    a = float(tt[np.argmax(phi1 <= g(tt) - 0.1)])
+    b = float(tt[len(tt) - 1 - np.argmax((phi2 <= g(tt) - 0.1)[::-1])])
+    assert b < a
+    err = float(np.max(np.abs(np.maximum(phi1, phi2) - g(tt))))
+    return [g95, g7, slope, a, b, err]
 
 
 # ------------------------------------------------------------------ check
