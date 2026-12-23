@@ -88,7 +88,8 @@ def _():
 def _():
     # end points 1/(n+1), 1/n and midpoints of the tents g_1, ..., g_4
     e = [1 / n for n in range(1, 6)]
-    return e + [(e[i] + e[i + 1]) / 2 for i in range(4)]
+    # 0.012: half-length of the tick at height 1 (drawing constant)
+    return e + [(e[i] + e[i + 1]) / 2 for i in range(4)] + [0.012, -0.012]
 
 
 @fig('continuity:fig:xy')
