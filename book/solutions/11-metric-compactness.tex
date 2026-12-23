@@ -4,19 +4,27 @@
 % ---------------------------------------------------------------------
 \solution{metric-compactness:exr:sequence}
 Let $K=\{x\}\cup\{x_n:n\in\N\}$ and $\mathcal U$ a cover of $K$ by open
-sets. Some $U_0\in\mathcal U$ contains $x$; being open, it contains a tail
-$\{x_n:n\ge N\}$. Each of $x_1,\dots,x_{N-1}$ lies in some
-$U_i\in\mathcal U$. Then $U_0,U_1,\dots,U_{N-1}$ cover $K$.
+sets of the ambient space
+(Lemma~\ref*{book-metric-compactness:lem:ambient}). Some $U_0\in\mathcal U$
+contains $x$. Since $U_0$ is open, there is $\eps>0$ with
+$\ball x\eps\subset U_0$, and since $x_n\to x$, there is $N$ with
+$x_n\in\ball x\eps\subset U_0$ for all $n\ge N$. Each of the finitely many
+remaining points $x_1,\dots,x_{N-1}$ lies in some member of $\mathcal U$,
+say $x_i\in U_i$. Then $U_0,U_1,\dots,U_{N-1}$ cover $K$: a finite
+subfamily of $\mathcal U$ covers $K$, so $K$ is compact.
 
 % ---------------------------------------------------------------------
 \solution{metric-compactness:exr:which}
 By Heine--Borel we check closedness and boundedness.
 \emph{Ellipse}: compact; it is $\{g=1\}$ for the continuous
 $g(x,y)=2x^2+y^2$, hence closed, and it lies in $\cball01$.
-\emph{$\{xy\le1\}$}: closed but unbounded (it contains the axis $y=0$); not
-compact.
-\emph{$\{e^x=\cos y\}$}: closed, but it contains $(0,2\pi k)$ for every
-$k\in\Z$, so it is unbounded; not compact.
+\emph{$\{xy\le1\}$}: closed (the preimage of $(-\infty,1]$ under the
+continuous function $(x,y)\mapsto xy$) but unbounded (it contains the axis
+$y=0$); not compact.
+\emph{$\{e^x=\cos y\}$}: closed (the preimage of $\{0\}$ under the
+continuous function $(x,y)\mapsto e^x-\cos y$), but it contains
+$(0,2\pi k)$ for every $k\in\Z$, since $e^0=1=\cos(2\pi k)$, so it is
+unbounded; not compact.
 \emph{The graph of $\sin\frac1x$ with the segment}: this is the closure of
 the graph over $(0,\infty)$ (Proposition~\ref*{book-closure-interior:prop:sine})
 intersected with $[0,1]\times[-1,1]$, so it is closed,
@@ -56,14 +64,18 @@ $K_n\setminus U$ is empty, that is, $K_n\subset U$.
 
 % ---------------------------------------------------------------------
 \solution{metric-compactness:exr:isometry}
-$f$ is continuous, so $f(X)$ is compact, hence closed. Suppose that
-$x\notin f(X)$, and let $\eps=\dist(x,f(X))$, which is positive. Put
+$f$ is $1$-Lipschitz, hence continuous, so $f(X)$ is compact
+(Theorem~\ref*{book-metric-compactness:thm:image}), hence closed. Suppose
+that $x\notin f(X)$, and let $\eps=\dist(x,f(X))$, which is positive
+because $f(X)$ is closed and does not contain $x$. Put
 $x_0=x$ and $x_n=f^n(x)$. For $m<n$, since $f^m$ preserves distances,
 \[
   d(x_m,x_n)=d\bigl(x,f^{n-m}(x)\bigr)\ge\eps ,
 \]
-because $f^{n-m}(x)\in f(X)$. So $(x_n)$ has no Cauchy subsequence,
-contradicting compactness. Hence $f(X)=X$.
+because $n-m\ge1$, so $f^{n-m}(x)\in f(X)$. So the terms of $(x_n)$ are
+pairwise at distance at least $\eps$: $(x_n)$ has no Cauchy subsequence,
+hence no convergent subsequence, contradicting the compactness of $X$
+(Theorem~\ref*{book-metric-compactness:thm:equivalent}). Hence $f(X)=X$.
 
 % ---------------------------------------------------------------------
 \solution{metric-compactness:exr:sphere}
