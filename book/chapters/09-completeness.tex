@@ -43,8 +43,14 @@ converges. A subset $S$ of a metric space is complete if the subspace $S$
 is.
 \end{definition}
 
-By \cref{convergence:prop:cauchy}, it suffices that every Cauchy sequence
-have a convergent subsequence.
+Every convergent sequence is Cauchy (\cref{convergence:prop:cauchy}~(i));
+completeness is the converse, and the converse is a property of the space,
+not of the sequence: the same Cauchy sequence $(\frac1n)$ converges in
+$[0,1]$ and does not converge in $(0,1]$, where its limit $0$ is missing. To
+prove that a space is complete, it suffices to show that every Cauchy
+sequence has a convergent \emph{subsequence}: by
+\cref{convergence:prop:cauchy}~(iii), the whole sequence then converges, to
+the same limit.
 
 \begin{example}[Complete and incomplete spaces]
 \label{completeness:ex:complete}
@@ -52,33 +58,40 @@ have a convergent subsequence.
 \begin{enumerate}[label=(\alph*)]
   \item $\R$, $\C$ and $\R^n$ with any $d_p$ are complete
         (\cref{convergence:thm:R-complete}).
-  \item A space with the discrete metric is complete: a Cauchy sequence is
-        eventually constant (take $\eps=1$).
-  \item $\Q$ and $(0,1]$ are not complete: decimal approximations of
-        $\sqrt2$, and the sequence $(\frac1n)$, are Cauchy without limit
-        in these spaces. The subspace $\{\frac1n:n\in\N\}$ of $\R$ is not
-        complete either, although its topology is discrete.
+  \item A space $X$ with the discrete metric $d$ ($d(x,y)=1$ for $x\ne y$)
+        is complete. Let $(x_n)$ be Cauchy and take $\eps=1$: there is $N$
+        with $d(x_m,x_n)<1$ for all $m,n\ge N$. A discrete distance that is
+        less than $1$ is $0$, so $x_n=x_N$ for all $n\ge N$: the sequence is
+        constant from the index $N$ on; therefore $(x_n)$ converges, to
+        $x_N$.
+  \item $\Q$ is not complete. The decimal approximations
+        $1,\ 1.4,\ 1.41,\ 1.414,\dots$ of $\sqrt2$ are rational and converge
+        to $\sqrt2$ in $\R$; so they form a Cauchy sequence of $\R$
+        (\cref{convergence:prop:cauchy}~(i)), hence of $\Q$
+        (\cref{convergence:prop:cauchy-sub-prod}~(i)). If this sequence
+        converged in $\Q$ to some $q\in\Q$, it would converge to $q$ in
+        $\R$ as well (\cref{convergence:thm:subspace}), and uniqueness of
+        limits in $\R$ (\cref{convergence:thm:unique}) would give
+        $q=\sqrt2$, which is not rational. In the same way $(0,1]$ is not
+        complete: $(\frac1n)$ converges in $\R$ to $0\notin(0,1]$, so
+        $(\frac1n)$ is Cauchy in $(0,1]$ and has no limit in $(0,1]$.
+  \item The subspace $D=\{\frac1n:n\in\N\}$ of $\R$ is not complete either,
+        for the same sequence $(\frac1n)$. Yet every subset of $D$ is open
+        in $D$, exactly as for the discrete metric of~(b): the nearest
+        other point of $D$ to $\frac1n$ is $\frac1{n+1}$, at distance
+        $\frac1n-\frac1{n+1}=\frac1{n(n+1)}$, so the ball of $D$ of centre
+        $\frac1n$ and radius $\frac1{n(n+1)}$ is $\{\frac1n\}$. The
+        difference with~(b) is in the distances, not in the open sets: in
+        $D$ the points $\frac1n$ and $\frac1{n+1}$ get arbitrarily close as
+        $n$ grows, so a Cauchy sequence of $D$ need not be eventually
+        constant.
   \item $\Cont[0,1]$ with the integral metric $d_1(f,g)=\int_0^1\abs{f-g}$
-        is not complete. Let $f_n$ be $0$ on $[0,\frac12]$, $1$ on
-        $[\frac12+\frac1n,1]$ and linear in between
-        (\cref{completeness:fig:ramps}). For $m>n$, $f_m\ge f_n$, and
-        $f_m-f_n$ vanishes outside $[\frac12,\frac12+\frac1n]$, where it is
-        at most $1$; so $d_1(f_m,f_n)\le\frac1n$ and $(f_n)$ is Cauchy.
-        Suppose $d_1(f_n,f)\to0$ with $f$ continuous. A continuous $g\ge0$
-        on an interval $J$ with $\int_Jg=0$ vanishes on $J$: if
-        $g(x_0)=c>0$, then $g\ge\frac c2$ on a subinterval of length
-        $\ell>0$, and $\int_Jg\ge\frac c2\ell$ (\emph{Real Analysis},
-        Theorem~8.10). Since $f_n=0$ on $[0,\frac12]$,
-        $\int_0^{1/2}\abs f\le d_1(f_n,f)\to0$, so $f=0$ on $[0,\frac12]$.
-        For $\delta>0$ and $n>\frac1\delta$, $f_n=1$ on $[\frac12+\delta,1]$,
-        so in the same way $f=1$ there. Then $f(\frac12)=0$ while $f(x)=1$
-        for all $x>\frac12$: $f$ is not continuous at $\frac12$, a
-        contradiction.
-\end{enumerate}
-\end{example}
+        is not complete. For $n\ge2$ let $f_n$ be the continuous function
+        that is $0$ on $[0,\frac12]$, equal to $n(x-\frac12)$ on
+        $[\frac12,\frac12+\frac1n]$, and $1$ on $[\frac12+\frac1n,1]$
+        (\cref{completeness:fig:ramps}).
 
-\begin{figure}[ht]
-\centering
+\begin{center}
 \begin{tikzpicture}
 \begin{axis}[width=8.5cm,height=5cm,xmin=0,xmax=1.02,ymin=-0.05,ymax=1.15,
   axis lines=left,xtick={0,0.5,0.75,1},xticklabels={$0$,$\frac12$,$\frac34$,$1$},
@@ -93,24 +106,75 @@ have a convergent subsequence.
   \addplot[very thick,bookpitfall,dashed] coordinates {(0.5,0) (0.5,1)};
 \end{axis}
 \end{tikzpicture}
-\caption{The continuous ramps $f_n$ of \cref{completeness:ex:complete}~(d): $0$
-up to
-$\frac12$, $1$ from $\frac12+\frac1n$ on. The area between two of them is
-small, so they form a Cauchy sequence for $d_1$, but they approach the step
-function with its jump at $\frac12$ (dashed), which is not continuous:
-$(\Cont[0,1],d_1)$ is not complete.}
+\captionof{figure}{The continuous ramps $f_n$ of \cref{completeness:ex:complete}~(e),
+for $n=4,8,32$: $0$ up to $\frac12$, $1$ from $\frac12+\frac1n$ on. Two of
+them differ only between $\frac12$ and $\frac12+\frac1n$, so the area between
+them is at most $\frac1n$ and they form a Cauchy sequence for $d_1$; but they
+approach the step function with its jump at $\frac12$ (dashed), which is not
+continuous: $(\Cont[0,1],d_1)$ is not complete.}
 \label{completeness:fig:ramps}
-\end{figure}
+\end{center}
+
+        \emph{The sequence is Cauchy.} Let $m>n\ge2$. Outside the interval
+        $I_n=[\frac12,\frac12+\frac1n]$, $f_m=f_n$ (both are $0$ to the
+        left of $\frac12$, and both are $1$ to the right of
+        $\frac12+\frac1n$, because $\frac12+\frac1m<\frac12+\frac1n$). On
+        $I_n$, both functions take values in $[0,1]$, so
+        $\abs{f_m-f_n}\le1$. Hence
+        \[
+          d_1(f_m,f_n)=\int_{I_n}\abs{f_m-f_n}\le1\cdot\frac1n=\frac1n .
+        \]
+        Given $\eps>0$, choose $N>\frac1\eps$; then $d_1(f_m,f_n)<\eps$ for
+        $m>n\ge N$.
+
+        \emph{The sequence has no limit in $\Cont[0,1]$.} Suppose
+        $d_1(f_n,f)\to0$ for some continuous $f$. Since $f_n=0$ on
+        $[0,\frac12]$,
+        \[
+          \int_0^{1/2}\abs f=\int_0^{1/2}\abs{f_n-f}
+          \le\int_0^1\abs{f_n-f}=d_1(f_n,f)\quad\text{for every }n .
+        \]
+        The left side does not depend on $n$ and the right side tends to
+        $0$, so $\int_0^{1/2}\abs f=0$; therefore, by
+        \cref{metric-spaces:lem:zero-integral} applied to the continuous
+        function $\abs f\ge0$ on $[0,\frac12]$, $f=0$ on $[0,\frac12]$.
+        Now fix $\delta\in(0,\frac12)$. For $n>\frac1\delta$ we have
+        $\frac12+\frac1n<\frac12+\delta$, so $f_n=1$ on
+        $[\frac12+\delta,1]$, and
+        \[
+          \int_{1/2+\delta}^1\abs{1-f}=\int_{1/2+\delta}^1\abs{f_n-f}
+          \le d_1(f_n,f)\to0 ;
+        \]
+        thus, by the same lemma applied to $\abs{1-f}$, $f=1$ on
+        $[\frac12+\delta,1]$. As $\delta\in(0,\frac12)$ is arbitrary, $f(x)=1$
+        for every $x\in(\frac12,1]$. So $f(\frac12+\frac1k)=1$ for every
+        $k\ge2$ while $f(\frac12)=0$: the sequence $\frac12+\frac1k\to\frac12$
+        has images that do not tend to $f(\frac12)$, and $f$ is not
+        continuous at $\frac12$ (\cref{continuity:thm:local}~(iv)), a
+        contradiction.
+\end{enumerate}
+\end{example}
 
 \begin{pitfall}[Completeness is not topological]
-The map $x\mapsto\frac x{1-\abs x}$ is a homeomorphism from $(-1,1)$, which
-is not complete, onto $\R$, which is
-(\cref{continuity:ex:homeo}~(a)). On $(0,\infty)$, the Euclidean metric
-and $\abs{\frac1a-\frac1b}$ have the same open sets and different Cauchy
-sequences (\cref{convergence:ex:cauchy-metric}); neither is complete, but
-$[1,\infty)$ is complete for the first and not for the second ($(n)$ is
-Cauchy for $\abs{\frac1a-\frac1b}$). Homeomorphisms need not preserve
-completeness; \cref{completeness:prop:transfer} says which maps do.
+The map $\phi(x)=\frac x{1-\abs x}$ is a homeomorphism from $(-1,1)$ onto
+$\R$ (\cref{continuity:ex:homeo}~(a)). The space $\R$ is complete; the space
+$(-1,1)$ is not, since $(1-\frac1n)$ is Cauchy in $(-1,1)$ and its limit $1$
+in $\R$ is not in $(-1,1)$. So a homeomorphism need not preserve
+completeness: $\phi$ sends the Cauchy sequence $(1-\frac1n)$ to the sequence
+$\phi(1-\frac1n)=\frac{1-1/n}{1/n}=n-1$, which is not Cauchy.
+
+The same happens with two metrics on one set. On $(0,\infty)$, the Euclidean
+metric and $e(a,b)=\abs{\frac1a-\frac1b}$ have the same open sets and the same
+convergent sequences, but different Cauchy sequences
+(\cref{convergence:ex:cauchy-metric}). The subset $[1,\infty)$ is complete
+for the Euclidean metric, because $[1,\infty)$ is closed in the complete
+space $\R$ (\cref{completeness:thm:subsets}~(ii) below). The subset
+$[1,\infty)$ is not complete for $e$: the sequence $(n)$ is $e$-Cauchy,
+since $e(m,n)=\abs{\frac1m-\frac1n}\le\frac1{\min\{m,n\}}$, and $(n)$ does
+not converge for $e$, because a sequence that converges for $e$ converges
+for the Euclidean metric, and $(n)$ is unbounded.
+
+\Cref{completeness:prop:transfer} says which maps do preserve completeness.
 \end{pitfall}
 
 \begin{proposition}[Transfer of completeness]
@@ -121,10 +185,30 @@ particular, isometric spaces are complete together.
 \end{proposition}
 
 \begin{proof}
-If $(y_n)$ is Cauchy in $Y$, then $(f^{-1}(y_n))$ is Cauchy in $X$
-(\cref{uniform-continuity:thm:preserve}), so it converges to some $x$, and
-$y_n=f(f^{-1}(y_n))\to f(x)$.
+Let $(y_n)$ be a Cauchy sequence in $Y$, and put $x_n=f^{-1}(y_n)$. Since
+$f^{-1}$ is uniformly continuous, $(x_n)$ is Cauchy in $X$
+(\cref{uniform-continuity:thm:preserve}~(i)). Since $X$ is complete, $(x_n)$
+converges to some $x\in X$. Since $f$ is continuous at $x$,
+$f(x_n)\to f(x)$ (\cref{continuity:thm:local}~(iv)); and $f(x_n)=y_n$. So
+$(y_n)$ converges, to $f(x)$: $Y$ is complete.
+
+For the last statement, let $f\colon X\to Y$ be a bijective isometry. Then
+$f^{-1}$ is an isometry too (\cref{metric-spaces:prop:isometries}~(iii)).
+An isometry is $1$-Lipschitz, hence uniformly continuous (take
+$\delta=\eps$). So the first statement applies to $f$ (if $X$ is complete,
+so is $Y$) and to $f^{-1}$ (if $Y$ is complete, so is $X$).
 \end{proof}
+
+The two hypotheses play different roles: uniform continuity of $f^{-1}$
+brings Cauchy sequences of $Y$ back to Cauchy sequences of $X$, and
+continuity of $f$ carries the limit found in $X$ to $Y$. They cannot be
+exchanged. The inverse $\psi(y)=\frac y{1+\abs y}$ of the homeomorphism
+$\phi$ of the pitfall is a continuous bijection from the complete space $\R$
+onto the incomplete space $(-1,1)$; $\psi$ is even $1$-Lipschitz
+(\cref{completeness:exr:images} gives another such map). What fails is the
+uniform continuity of $\psi^{-1}=\phi$: the points $1-\frac1n$ and
+$1-\frac1{2n}$ are at distance $\frac1{2n}\to0$, and their images $n-1$ and
+$2n-1$ are at distance $n$.
 
 % =====================================================================
 \section{Complete subsets}
@@ -142,15 +226,35 @@ So the complete subsets of a complete space are its closed subsets.
 \end{theorem}
 
 \begin{proof}
-(i) Let $x\in\cl S$ and $s_n\in S$ with $s_n\to x$. Then $(s_n)$ is Cauchy
-(in $X$, hence in $S$), so it converges to some $s\in S$; by uniqueness of
-limits in $X$, $x=s\in S$.
-(ii) A Cauchy sequence in $S$ is Cauchy in $X$, so it converges in $X$; its
-limit is in $S$ because $S$ is closed.
+(i) Let $x\in\cl S$; we show $x\in S$. There is a sequence $(s_n)$ in $S$
+with $s_n\to x$ in $X$ (\cref{convergence:thm:closure}~(i)). A convergent
+sequence is Cauchy, so $(s_n)$ is Cauchy in $X$, hence in the subspace $S$
+(\cref{convergence:prop:cauchy-sub-prod}~(i)). Since $S$ is complete,
+$(s_n)$ converges in $S$ to some $s\in S$, and then $s_n\to s$ in $X$ too
+(\cref{convergence:thm:subspace}). By uniqueness of limits in $X$
+(\cref{convergence:thm:unique}), $x=s$; thus $x\in S$. So $\cl S\subset S$,
+and $S$ is closed.
+
+(ii) Let $(s_n)$ be a Cauchy sequence in $S$. Then $(s_n)$ is Cauchy in $X$
+(\cref{convergence:prop:cauchy-sub-prod}~(i)), and $X$ is complete, so
+$s_n\to x$ for some $x\in X$. Since $S$ is closed, $x\in S$
+(\cref{convergence:thm:closure}~(iii)); therefore, by
+\cref{convergence:thm:subspace}, $(s_n)$ converges in $S$.
 \end{proof}
 
 For instance, closed intervals, the Cantor set, closed subsets of $\R^n$ and
-the unit sphere of $\R^n$ are complete.
+the unit sphere of $\R^n$ are complete, as closed subsets of the complete
+spaces $\R$ and $\R^n$.
+
+\begin{intuition}
+``Closed'' is a statement about a set \emph{inside a space}; ``complete'' is
+a statement about the set alone, with its distances. The set $S=(0,1]$ shows
+the difference. $S$ is not closed in $\R$, and $S$ is closed in $(0,\infty)$
+(the complement $(1,\infty)$ is open). $S$ is not complete, whatever the
+ambient space, because the Cauchy sequence $(\frac1n)$ of $S$ has no limit
+in $S$. There is no contradiction with~(ii): the ambient space $(0,\infty)$
+is not complete. In a \emph{complete} ambient space the two words agree.
+\end{intuition}
 
 Statement (i) says that a complete space is closed in \emph{every} metric
 space that contains it. The converse holds: a space that is closed in every
@@ -202,8 +306,10 @@ complete (\cref{completeness:thm:subsets}), and $X_i$, isometric to it, is
 complete (\cref{completeness:prop:transfer}).
 \end{proof}
 
-Infinite unions need not be complete: $\{\frac1n:n\in\N\}$ is a countable
-union of one-point sets.
+Infinite unions need not be complete: the incomplete space
+$\{\frac1n:n\in\N\}$ of \cref{completeness:ex:complete}~(d) is the union of
+the countably many one-point sets $\{\frac1n\}$, each of which is complete
+(a Cauchy sequence in a one-point set is constant).
 
 % =====================================================================
 \section{Cantor's intersection theorem}
@@ -218,21 +324,7 @@ $\diam F_n\to0$ has non-empty intersection. The intersection is then a
 single point.
 \end{theorem}
 
-\begin{proof}
-Suppose $X$ is complete. Choose $x_n\in F_n$. For $m,n\ge N$, both $x_m$
-and $x_n$ lie in $F_N$, so $d(x_m,x_n)\le\diam F_N\to0$: the sequence is
-Cauchy, and converges to some $x$. For each $N$, the tail $(x_n)_{n\ge N}$
-lies in the closed set $F_N$, so $x\in F_N$. The intersection has at most
-one point because its diameter is at most $\diam F_n$ for every $n$.
-
-Conversely, let $(x_n)$ be Cauchy and $F_N=\cl{T_N}$, the closure of the
-$N$-th tail. These sets are non-empty, closed and decreasing, and
-$\diam F_N=\diam T_N\to0$
-(\cref{closure-interior:prop:dist-closure}). A point $x$ of their
-intersection satisfies $d(x_n,x)\le\diam F_N$ for $n\ge N$, so $x_n\to x$.
-\end{proof}
-
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.15]
   \foreach \r/\c/\x/\y in
@@ -259,14 +351,71 @@ $F_n$.}
 \label{completeness:fig:cantor}
 \end{figure}
 
+\begin{proof}
+\emph{A complete space has the intersection property.} Suppose $X$ is
+complete, and let $(F_n)$ be as in the statement. For each $n$ choose
+$x_n\in F_n$ (possible because $F_n\ne\varnothing$). If $m,n\ge N$, then
+$x_m\in F_m\subset F_N$ and $x_n\in F_n\subset F_N$, so
+\[
+  d(x_m,x_n)\le\diam F_N .
+\]
+Given $\eps>0$, choose $N$ with $\diam F_N<\eps$; then $d(x_m,x_n)<\eps$ for
+$m,n\ge N$. So $(x_n)$ is Cauchy, and since $X$ is complete, $x_n\to x$ for
+some $x\in X$. Fix $N$. The sequence $(x_n)_{n\ge N}$ lies in $F_N$ and
+converges to $x$, and $F_N$ is closed; therefore $x\in F_N$
+(\cref{convergence:thm:closure}~(iii)). As $N$ is arbitrary,
+$x\in\bigcap_NF_N$.
+
+\emph{The intersection is a single point.} If $x$ and $y$ both lie in
+$\bigcap_nF_n$, then $x,y\in F_n$ for every $n$, so $d(x,y)\le\diam F_n$ for
+every $n$; letting $n\to\infty$ gives $d(x,y)=0$, that is, $x=y$.
+
+\emph{A space with the intersection property is complete.} Let $(x_n)$ be a
+Cauchy sequence in $X$. Let $T_N=\{x_n:n\ge N\}$ be the set of terms of
+index at least $N$ (the $N$-th \emph{tail}), and $F_N=\cl{T_N}$. The sets
+$F_N$ are non-empty and closed, and they decrease, because
+$T_{N+1}\subset T_N$. Given $\eps>0$, choose $N_0$ with $d(x_m,x_n)<\eps$
+for $m,n\ge N_0$; then for $N\ge N_0$,
+\[
+  \diam F_N=\diam T_N=\sup_{m,n\ge N}d(x_m,x_n)\le\eps ,
+\]
+the first equality by \cref{closure-interior:prop:dist-closure}. So
+$\diam F_N\to0$, and by hypothesis there is a point
+$x\in\bigcap_NF_N$. For $n\ge N$, both $x_n$ and $x$ lie in $F_N$, so
+$d(x_n,x)\le\diam F_N$; as $\diam F_N\to0$, this says $x_n\to x$.
+\end{proof}
+
 \begin{example}[The hypotheses matter]
 \label{completeness:ex:cantor}
-In $\R$, the closed sets $[n,\infty)$ decrease and have empty intersection;
-their diameters are infinite. In $\ell^\infty$, the sets
-$F_n=\{e^{(k)}:k\ge n\}$ are closed, bounded, decreasing, of diameter $1$,
-with empty intersection (\cref{completeness:exr:cantor-diam}). In
-$\R$ alone, boundedness suffices (\cref{open-closed:thm:cantor-intersection});
-that is a compactness phenomenon (\cref{ch:metric-compactness}).
+Each hypothesis of the theorem can be dropped in turn, and each time the
+intersection can be empty.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Diameters not tending to $0$.} In the complete space $\R$,
+        the closed sets $[n,\infty)$ decrease and have empty intersection
+        (no real number is $\ge n$ for every $n$); their diameters are
+        infinite. Bounded sets can fail too: in the complete space
+        $\ell^\infty$, let $e^{(k)}$ be the sequence whose $k$-th term is
+        $1$ and whose other terms are $0$. The sets
+        $F_n=\{e^{(k)}:k\ge n\}$ are closed, bounded, decreasing, of
+        diameter $1$, with empty intersection
+        (\cref{completeness:exr:cantor-diam}).
+  \item \emph{Sets not closed.} In $\R$, the intervals $(0,\frac1n]$ are
+        non-empty and decreasing, with $\diam(0,\frac1n]=\frac1n\to0$. Their
+        intersection is empty: a point $x$ of the intersection would
+        satisfy $0<x\le\frac1n$ for every $n$.
+  \item \emph{Space not complete.} In $\Q$, the sets
+        $F_n=\{q\in\Q:\abs{q-\sqrt2}\le\frac1n\}$ are non-empty (every
+        interval of $\R$ contains a rational), decreasing, of diameter at
+        most $\frac2n$, and closed in $\Q$, since
+        $F_n=\Q\cap[\sqrt2-\frac1n,\sqrt2+\frac1n]$ is the trace on $\Q$ of
+        a closed set of $\R$. A point of $\bigcap_nF_n$ would be a rational
+        $q$ with $\abs{q-\sqrt2}\le\frac1n$ for every $n$, that is,
+        $q=\sqrt2$; so the intersection is empty.
+\end{enumerate}
+In $\R$, and in $\R$ alone among these examples, boundedness suffices
+without any condition on the diameters
+(\cref{open-closed:thm:cantor-intersection}); that is a compactness
+phenomenon, studied in \cref{ch:metric-compactness}.
 \end{example}
 
 % =====================================================================
@@ -276,10 +425,11 @@ that is a compactness phenomenon (\cref{ch:metric-compactness}).
 
 \begin{theorem}[Bounded and continuous functions]
 \label{completeness:thm:functions}
-Let $S$ be a non-empty set and $Y$ a metric space.
+Let $S$ be a non-empty set and $(Y,e)$ a metric space.
 \begin{enumerate}[label=(\roman*)]
-  \item $\Bnd(S,Y)$ with the supremum metric is complete if and only if $Y$
-        is complete.
+  \item $\Bnd(S,Y)$ with the supremum metric
+        $d_\infty(f,g)=\sup_{x\in S}e(f(x),g(x))$ is complete if and only if
+        $Y$ is complete.
   \item If $X$ is a metric space and $Y$ is complete, $\Cont_b(X,Y)$ is
         complete.
 \end{enumerate}
@@ -305,17 +455,37 @@ $\sup_xe(f_n(x),f(x))\le\eps$ for $n\ge N$: $f_n\to f$ uniformly.
 bounded (\cref{boundedness:prop:uniform}), so $f\in\Bnd(S,Y)$, and Step~2 says
 $d_\infty(f_n,f)\le\eps$ for $n\ge N$: $f_n\to f$ in $\Bnd(S,Y)$.
 
-\emph{Step 4: necessity.} Conversely, the constant maps form an isometric
-copy of $Y$ in $\Bnd(S,Y)$ ($d_\infty$ between the constants $a$ and $b$ is
-$e(a,b)$). It is closed: if constant maps $c_n$ converge uniformly to $f$,
-then for all $x,y\in S$, $f(x)$ and $f(y)$ are both limits of $(c_n)$ in
-$Y$, hence equal (\cref{convergence:thm:unique}). So if $\Bnd(S,Y)$ is
-complete, so is this closed copy (\cref{completeness:thm:subsets}~(ii)),
-and so is $Y$, isometric to it (\cref{completeness:prop:transfer}).
+\emph{Step 4: necessity.} Conversely, suppose $\Bnd(S,Y)$ is complete. For
+$a\in Y$ let $\kappa_a\colon S\to Y$ be the constant map with value $a$; it
+is bounded, and
+$d_\infty(\kappa_a,\kappa_b)=\sup_{x\in S}e(a,b)=e(a,b)$ ($S$ is non-empty).
+So $a\mapsto\kappa_a$ is an isometry of $Y$ onto the set $K$ of constant
+maps. The set $K$ is closed in $\Bnd(S,Y)$: if $\kappa_{a_n}\to f$ in
+$\Bnd(S,Y)$, then for every $x\in S$,
+$e(a_n,f(x))\le d_\infty(\kappa_{a_n},f)\to0$, so $a_n\to f(x)$ in $Y$; for
+$x,y\in S$, the points $f(x)$ and $f(y)$ are both limits of the same
+sequence $(a_n)$, hence equal (\cref{convergence:thm:unique}), so $f$ is
+constant: $f\in K$. Therefore, by \cref{completeness:thm:subsets}~(ii), $K$
+is complete, and thus $Y$, isometric to $K$, is complete
+(\cref{completeness:prop:transfer}).
 
-(ii) $\Cont_b(X,Y)$ is closed in $\Bnd(X,Y)$
-(\cref{continuity:cor:cb-closed}).
+(ii) By (i), $\Bnd(X,Y)$ is complete. The set $\Cont_b(X,Y)$ is closed in
+$\Bnd(X,Y)$ (\cref{continuity:cor:cb-closed}); hence, by
+\cref{completeness:thm:subsets}~(ii), $\Cont_b(X,Y)$ is complete.
+
+The last statement is the case $Y=\R$, which is complete: $\ell^\infty$ is
+$\Bnd(\N,\R)$, $\Bnd(S)$ is $\Bnd(S,\R)$ and $\Cont_b(X)$ is
+$\Cont_b(X,\R)$.
 \end{proof}
+
+Compare with \cref{completeness:ex:complete}~(e). The same set $\Cont[0,1]$
+($=\Cont_b([0,1])$, by \cref{uniform-continuity:prop:bounded}) is complete
+for the supremum metric $d_\infty$ and incomplete for the integral metric
+$d_1$. The ramps $f_n$ of \cref{completeness:fig:ramps} are not a
+counterexample for $d_\infty$, because they are not Cauchy for $d_\infty$:
+at the point $x=\frac12+\frac1{2n}$ we have $f_n(x)=n\cdot\frac1{2n}=\frac12$
+and $f_{2n}(x)=1$, so $d_\infty(f_n,f_{2n})\ge\frac12$ for every $n$. A small
+area between two graphs does not make the graphs uniformly close.
 
 \begin{definition}[Banach space]
 \label{completeness:def:banach}
@@ -323,16 +493,29 @@ A \emph{Banach space} is a normed space that is complete for the metric
 $\norm{x-y}$.
 \end{definition}
 
-$\K^n$ with any $p$-norm, $\ell^\infty$, $\Cont_b(X)$ and $\Cont[a,b]$ with
-the supremum norm are Banach spaces (\cref{convergence:thm:R-complete,%
-completeness:thm:functions}, and \cref{completeness:prop:operations}~(ii)
-for $\C^n$, a product of copies of $\C$; recall that $\Cont[a,b]=\Cont_b([a,b])$
-by
-\cref{uniform-continuity:prop:bounded}); $\Cont[0,1]$ with $\norm f_1$ is a
-normed
-space that is not. A series $\sum_kx_k$ in a normed space \emph{converges}
-if its partial sums do, and \emph{converges absolutely} if
-$\sum_k\norm{x_k}<\infty$.
+The following normed spaces are Banach spaces:
+\begin{itemize}
+  \item $\R^n$ with any $p$-norm (\cref{convergence:thm:R-complete}), and
+        $\C^n$ with any $p$-norm: $\C$ is complete by the same theorem, and
+        the metric of the $p$-norm on $\C^n$ is the product metric $\mu_p$
+        of $n$ copies of $\C$, so \cref{completeness:prop:operations}~(ii)
+        applies;
+  \item $\ell^\infty$ and $\Cont_b(X)$ with the supremum norm
+        (\cref{completeness:thm:functions}), and in particular $\Cont[a,b]$
+        with the supremum norm, because $\Cont[a,b]=\Cont_b([a,b])$
+        (\cref{uniform-continuity:prop:bounded}).
+\end{itemize}
+The space $\Cont[0,1]$ with the norm $\norm f_1=\int_0^1\abs f$ is a normed
+space that is not a Banach space (\cref{completeness:ex:complete}~(e)); so
+is the space of polynomial functions on $[0,1]$ with the supremum norm
+(\cref{completeness:exr:d1}).
+
+A series $\sum_kx_k$ in a normed space \emph{converges} if the sequence of
+its partial sums $s_n=x_1+\dots+x_n$ converges; the limit is the \emph{sum}
+of the series. The series \emph{converges absolutely} if the series of real
+numbers $\sum_k\norm{x_k}$ converges, written $\sum_k\norm{x_k}<\infty$. In
+$\R$, an absolutely convergent series converges; the next theorem says that
+this familiar fact is exactly completeness.
 
 \begin{theorem}[Absolutely convergent series]
 \label{completeness:thm:series}
@@ -341,15 +524,40 @@ in it converges.
 \end{theorem}
 
 \begin{proof}
-If $V$ is complete and $\sum\norm{x_k}<\infty$, the partial sums
-$s_n=x_1+\dots+x_n$ have $\norm{s_{n+1}-s_n}=\norm{x_{n+1}}$ summable, so
-they form a Cauchy sequence (\cref{convergence:prop:summable}) and converge.
+Let $V$ be the normed space.
 
-Conversely, let $(y_n)$ be Cauchy. Choose $n_1<n_2<\cdots$ with
-$\norm{y_m-y_n}<2^{-k}$ for $m,n\ge n_k$. The series
-$y_{n_1}+\sum_k(y_{n_{k+1}}-y_{n_k})$ converges absolutely, so by hypothesis
-it converges; its partial sums are $y_{n_k}$. So $(y_n)$ has a convergent
-subsequence, and converges (\cref{convergence:prop:cauchy}).
+\emph{Complete implies the series test.} Suppose $V$ is complete and
+$\sum_k\norm{x_k}<\infty$. The partial sums $s_n=x_1+\dots+x_n$ satisfy
+$s_{n+1}-s_n=x_{n+1}$, so
+\[
+  \sum_{n\ge1}d(s_n,s_{n+1})=\sum_{n\ge1}\norm{x_{n+1}}
+  \le\sum_{k\ge1}\norm{x_k}<\infty .
+\]
+Therefore, by \cref{convergence:prop:summable}, $(s_n)$ is a Cauchy
+sequence; as $V$ is complete, $(s_n)$ converges, that is, the series
+converges.
+
+\emph{The series test implies complete.} Suppose every absolutely
+convergent series of $V$ converges, and let $(y_n)$ be a Cauchy sequence in
+$V$. For each $k\ge1$ there is an index $n_k$ such that
+$\norm{y_m-y_n}<2^{-k}$ for all $m,n\ge n_k$; replacing $n_k$ by a larger
+index if necessary, we may take $n_1<n_2<\cdots$. Define
+\[
+  x_1=y_{n_1},\qquad x_{k+1}=y_{n_{k+1}}-y_{n_k}\quad(k\ge1).
+\]
+Since $n_{k+1}$ and $n_k$ are both $\ge n_k$, $\norm{x_{k+1}}<2^{-k}$, so
+\[
+  \sum_{k\ge1}\norm{x_k}\le\norm{y_{n_1}}+\sum_{k\ge1}2^{-k}
+  =\norm{y_{n_1}}+1<\infty :
+\]
+the series $\sum_kx_k$ converges absolutely, hence, by hypothesis, it
+converges. Its partial sums telescope:
+\[
+  x_1+x_2+\dots+x_K
+  =y_{n_1}+(y_{n_2}-y_{n_1})+\dots+(y_{n_K}-y_{n_{K-1}})=y_{n_K}.
+\]
+So the subsequence $(y_{n_K})_K$ of $(y_n)$ converges; therefore, by
+\cref{convergence:prop:cauchy}~(iii), the Cauchy sequence $(y_n)$ converges.
 \end{proof}
 
 \begin{corollary}[Weierstrass M-test]
@@ -367,22 +575,34 @@ $\sum_k\norm{f_k}_\infty\le\sum_kM_k<\infty$. By
 that is, uniformly, to an element of $\Cont_b(X)$.
 \end{proof}
 
-For example, $\sum_k\frac{\sin(kx)}{k^2}$ is a continuous function on $\R$.
-Here $\norm{\sin(k\,\cdot)/k^2}_\infty=\frac1{k^2}$ and
-$\sum_k\frac1{k^2}<\infty$; the
-partial sums $S_N(x)=\sum_{k\le N}\frac{\sin(kx)}{k^2}$ differ from the sum by
-at
-most $\sum_{k>N}\frac1{k^2}$ at every $x$ at once
-(\cref{convergence:prop:summable} in $\Cont_b(\R)$, with
-$\norm{S_{k}-S_{k-1}}_\infty\le\frac1{k^2}$), and this is less than
-$\frac1N$: $\frac1{k^2}<\frac1{k(k-1)}=\frac1{k-1}-\frac1k$ for $k\ge2$,
-and the sum of the right sides over $k>N$ telescopes to $\frac1N$.
+For example, $f(x)=\sum_{k\ge1}\frac{\sin(kx)}{k^2}$ is a continuous function
+on $\R$. The terms $f_k(x)=\frac{\sin(kx)}{k^2}$ are continuous, and
+$\norm{f_k}_\infty=\frac1{k^2}$ because $\abs{\sin}\le1$, with equality at
+$x=\frac\pi{2k}$. Take $M_k=\frac1{k^2}$. For $k\ge2$,
+\[
+  \frac1{k^2}<\frac1{k(k-1)}=\frac1{k-1}-\frac1k,
+  \qquad\text{so}\qquad
+  \sum_{k=N+1}^{K}\frac1{k^2}<\sum_{k=N+1}^{K}\Bigl(\frac1{k-1}-\frac1k\Bigr)
+  =\frac1N-\frac1K<\frac1N
+\]
+for all $K>N\ge1$: the sum in the middle telescopes. With $N=1$ this gives
+$\sum_{k=1}^K\frac1{k^2}<1+1=2$ for every $K$, so $\sum_kM_k<\infty$ and the
+M-test applies. The same bound measures the error of the partial sums
+$S_N(x)=\sum_{k\le N}\frac{\sin(kx)}{k^2}$: since $\norm{S_k-S_{k-1}}_\infty
+=\norm{f_k}_\infty=\frac1{k^2}$, \cref{convergence:prop:summable}, applied
+to the sequence $(S_N)$ of $\Cont_b(\R)$ and its limit $f$, gives
+\[
+  \norm{f-S_N}_\infty\le\sum_{k>N}\frac1{k^2}\le\frac1N .
+\]
+So $S_N$ is within $\frac1N$ of $f$ at every $x$ at once
+(\cref{completeness:fig:mtest}); for instance $S_{20}$ is within $0.05$ of
+$f$ on the whole of $\R$.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=10cm,height=5.5cm,xmin=0,xmax=6.2832,ymin=-1.15,ymax=1.3,
-  axis lines=middle,xtick={3.1416,6.2832},xticklabels={$\pi$,$2\pi$},
+  axis lines=middle,xtick={3.1416,6.2832},xticklabels={,},clip=false,
   ytick={-1,1},tick label style={font=\small},
   legend style={font=\scriptsize,draw=none,at={(0.99,0.99)},anchor=north east}]
   \addplot[thick,bookexample] coordinates {(0.0000,0.0000) (0.0262,0.0262)
@@ -629,13 +849,16 @@ and the sum of the right sides over $k>N$ telescopes to $\frac1N$.
   (6.0214,-0.6102) (6.0476,-0.5784) (6.0737,-0.5441) (6.0999,-0.5051)
   (6.1261,-0.4594) (6.1523,-0.4051) (6.1785,-0.3409) (6.2046,-0.2667)
   (6.2308,-0.1835) (6.2570,-0.0936) (6.2832,-0.0000)}; \addlegendentry{$N=20$}
+  \node[anchor=north east,font=\small,inner sep=2pt] at (axis cs:3.1416,0)
+    {$\pi$};
+  \node[anchor=north west,font=\small,inner sep=2pt] at (axis cs:6.2832,0)
+    {$2\pi$};
 \end{axis}
 \end{tikzpicture}
 \caption{The partial sums $S_N$ of $\sum_k\frac{\sin(kx)}{k^2}$ on $[0,2\pi]$,
-for
-$N=1,2,3,20$. Each is within $\frac1N$ of the sum at every point
-(\cref{completeness:cor:mtest}); already for $N=3$ the curve is close to its
-final shape, and the uniform limit is continuous.}
+for $N=1,2,3,20$. Each is within $\frac1N$ of the sum at every point (the
+computation after \cref{completeness:cor:mtest}); already for $N=3$ the curve
+is close to its final shape, and the uniform limit is continuous.}
 \label{completeness:fig:mtest}
 \end{figure}
 
@@ -656,6 +879,24 @@ approximation of a discontinuous target may simply not exist.
 \label{completeness:sec:hausdorff}
 % =====================================================================
 
+Recall from \cref{boundedness:sec:hausdorff} the space $\mathcal F(X)$ of
+non-empty closed bounded subsets of a metric space $X$ and its Hausdorff
+metric $h$ (\cref{boundedness:def:hausdorff}). We use $h$ through the
+following form of its definition: for $A,B\in\mathcal F(X)$ and $r\ge0$,
+\begin{equation}
+\label{completeness:eq:hausdorff}
+  h(A,B)\le r\iff\dist(a,B)\le r\text{ for every }a\in A
+  \text{ and }\dist(b,A)\le r\text{ for every }b\in B .
+\end{equation}
+A sequence of sets can converge for $h$ to a set that is much larger than
+each of them: the finite grids $F_n=\{\frac kn:k=0,\dots,n\}$ converge to
+the interval $[0,1]$, since $h(F_n,[0,1])=\frac1{2n}$
+(\cref{boundedness:ex:hausdorff}~(b)). So the limit of a Cauchy sequence
+$(A_n)$ of sets cannot be looked for among the points that belong to the
+sets $A_n$ themselves; it consists of the points that are \emph{approached}
+by points of sets $A_k$ of arbitrarily large index $k$. This is what the
+formula for $A$ in the next proof says.
+
 \begin{theorem}[Completeness of the Hausdorff metric]
 \label{completeness:thm:hausdorff}
 $X$ is complete if and only if the space $\mathcal F(X)$ of non-empty closed
@@ -665,34 +906,112 @@ bounded subsets, with the Hausdorff metric, is complete.
 \begin{proof}
 Suppose $X$ is complete and $(A_n)$ is Cauchy in $\mathcal F(X)$. Let
 \[
-  A=\bigcap_{n\ge1}\cl{\textstyle\bigcup_{k\ge n}A_k},
+  A=\bigcap_{p\ge1}\cl{U_p},\qquad\text{where }U_p=\bigcup_{k\ge p}A_k .
 \]
-a closed set. Let $\eps>0$ and choose $N_0<N_1<N_2<\cdots$ such that
-$h(A_m,A_k)<\eps2^{-j}$ for $m,k\ge N_j$.
+The set $A$ is closed, as an intersection of closed sets. We show that
+$A\in\mathcal F(X)$ and that $A_n\to A$. Let $\eps>0$. Since $(A_n)$ is
+Cauchy, for each $j\ge0$ there is an index $N_j$ such that
+$h(A_m,A_k)<\eps2^{-j}$ for all $m,k\ge N_j$; replacing $N_j$ by a larger
+index if necessary, we may take $N_0<N_1<N_2<\cdots$.
 
-\emph{Points of $A_n$ are close to $A$.} Let $n\ge N_0$ and $a\in A_n$. Let
-$m_j=\max\{N_j,n\}$, so $m_0=n$. Put $x_0=a$ and, recursively, choose
-$x_{j+1}\in A_{m_{j+1}}$ with $d(x_j,x_{j+1})<\eps2^{-j}$, possible because
-$h(A_{m_j},A_{m_{j+1}})<\eps2^{-j}$. The sequence $(x_j)$ has summable steps,
-so it is Cauchy (\cref{convergence:prop:summable}) and converges to some
-$x$, with $d(a,x)\le\sum_jd(x_j,x_{j+1})<\sum_j\eps2^{-j}=2\eps$. Since
-$m_j\to\infty$, for each $p$ the points $x_j$ lie in
-$\bigcup_{k\ge p}A_k$ for large $j$, so $x$ lies in its closure: $x\in A$.
-Hence $A\ne\varnothing$ and $\dist(a,A)<2\eps$.
+\emph{Step 1: points of $A_n$ are close to $A$.} Let $n\ge N_0$ and
+$a\in A_n$. We construct a point $x\in A$ with $d(a,x)<2\eps$
+(\cref{completeness:fig:hausdorff}). Let $m_j=\max\{N_j,n\}$ for $j\ge0$;
+so $m_0=n$, $m_j\ge N_j$, and $m_j\to\infty$. Put $x_0=a\in A_{m_0}$.
+Suppose $x_j\in A_{m_j}$ has been chosen. The indices $m_j$ and $m_{j+1}$
+are both $\ge N_j$, so by~\eqref{completeness:eq:hausdorff},
+\[
+  \dist(x_j,A_{m_{j+1}})\le h(A_{m_j},A_{m_{j+1}})<\eps2^{-j},
+\]
+and, the distance to a set being an infimum, there is
+$x_{j+1}\in A_{m_{j+1}}$ with $d(x_j,x_{j+1})<\eps2^{-j}$. This defines a
+sequence $(x_j)_{j\ge0}$ with
+\[
+  \sum_{j\ge0}d(x_j,x_{j+1})<\sum_{j\ge0}\eps2^{-j}=2\eps .
+\]
+Therefore, by \cref{convergence:prop:summable}, $(x_j)$ is Cauchy; as $X$
+is complete, $x_j\to x$ for some $x\in X$, and the same proposition gives
+$d(a,x)=d(x_0,x)\le\sum_{j\ge0}d(x_j,x_{j+1})<2\eps$. It remains to see that
+$x\in A$. Fix $p\ge1$. Since $m_j\to\infty$, there is $J$ with $m_j\ge p$
+for $j\ge J$; then $x_j\in A_{m_j}\subset U_p$ for $j\ge J$, and $x$, the
+limit of these points, lies in $\cl{U_p}$
+(\cref{convergence:thm:closure}~(i)). As $p$ is arbitrary, $x\in A$. Hence
+$A\ne\varnothing$, and $\dist(a,A)\le d(a,x)<2\eps$.
 
-\emph{Points of $A$ are close to $A_n$.} Let $n\ge N_0$ and $x\in A$. Then
-$x$ is in the closure of $\bigcup_{k\ge n}A_k$, so some $y\in A_k$, $k\ge
-n$, has $d(x,y)<\eps$, and $\dist(y,A_n)\le h(A_k,A_n)<\eps$. So
-$\dist(x,A_n)<2\eps$.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  % the sets A_{m_0}, A_{m_1}, A_{m_2} and the limit A, drawn as arcs
+  \draw[thick,bookexample] (-4.6,0.25) .. controls (-2.6,1.75) and (1.6,-0.65)
+    .. (4.6,0.95);
+  \draw[thick,bookdef] (-4.6,-0.65) .. controls (-2.4,0.35) and (1.6,-1.15)
+    .. (4.6,-0.15);
+  \draw[thick,bookintuition] (-4.6,-1.15) .. controls (-2.4,-0.55) and
+    (1.6,-1.6) .. (4.6,-0.8);
+  \draw[very thick,bookpitfall] (-4.6,-1.6) .. controls (-2.4,-1.3) and
+    (1.6,-1.95) .. (4.6,-1.35);
+  \node[bookexample,right,font=\small] at (4.65,0.95) {$A_{m_0}=A_n$};
+  \node[bookdef,right,font=\small] at (4.65,-0.15) {$A_{m_1}$};
+  \node[bookintuition,right,font=\small] at (4.65,-0.8) {$A_{m_2}$};
+  \node[bookpitfall,right,font=\small] at (4.65,-1.35) {$A$};
+  % the points x_0, x_1, x_2 and the limit x
+  \coordinate (x0) at (-1.6,0.78);
+  \coordinate (x1) at (-1.15,-0.3);
+  \coordinate (x2) at (-0.95,-0.98);
+  \coordinate (x) at (-0.8,-1.55);
+  \draw[->,shorten >=2pt,shorten <=2pt] (x0) -- (x1)
+    node[midway,right,font=\small] {$<\eps$};
+  \draw[->,shorten >=2pt,shorten <=2pt] (x1) -- (x2)
+    node[midway,right,font=\small] {$<\frac\eps2$};
+  \draw[densely dotted,shorten >=2pt,shorten <=2pt] (x2) -- (x);
+  \fill (x0) circle (1.6pt) node[above,font=\small] {$x_0=a$};
+  \fill (x1) circle (1.6pt) node[below left=-1pt and 1pt,font=\small] {$x_1$};
+  \fill (x2) circle (1.6pt) node[below left=-1pt and 1pt,font=\small] {$x_2$};
+  \fill[bookpitfall] (x) circle (1.8pt) node[below,font=\small] {$x$};
+\end{tikzpicture}
+\caption{Step~1 of the proof of \cref{completeness:thm:hausdorff}. The sets
+$A_{m_0}=A_n$ (orange), $A_{m_1}$ (green), $A_{m_2}$ (blue) of the Cauchy
+sequence are drawn as curves. Starting from $x_0=a\in A_n$, each $x_{j+1}$ is
+chosen in the next set $A_{m_{j+1}}$ at distance less than $\eps2^{-j}$ from
+$x_j$. The steps are summable, so the points $x_j$ converge, to a point $x$
+of the limit set $A$ (red) with $d(a,x)<\eps+\frac\eps2+\frac\eps4+\dots
+=2\eps$.}
+\label{completeness:fig:hausdorff}
+\end{figure}
 
-The second step shows that $A$ lies in the $2\eps$-neighbourhood of the
-bounded set $A_{N_0}$, so $A$ is bounded; thus $A\in\mathcal F(X)$, and both
-steps give $h(A_n,A)\le2\eps$ for $n\ge N_0$. So $A_n\to A$.
+\emph{Step 2: points of $A$ are close to $A_n$.} Let $n\ge N_0$ and
+$x\in A$. Then $x\in\cl{U_n}$, so there is $y\in U_n$ with $d(x,y)<\eps$;
+say $y\in A_k$ with $k\ge n$. As $k,n\ge N_0$,
+$\dist(y,A_n)\le h(A_k,A_n)<\eps$ by~\eqref{completeness:eq:hausdorff}.
+The distance to a set is $1$-Lipschitz (\cref{distance:thm:lipschitz}), so
+\[
+  \dist(x,A_n)\le d(x,y)+\dist(y,A_n)<\eps+\eps=2\eps .
+\]
 
-Conversely, $x\mapsto\{x\}$ is an isometry of $X$ into $\mathcal F(X)$
-(\cref{boundedness:thm:hausdorff}) whose image is closed: if
-$h(F,\{x_n\})\to0$, then $\diam F\le2h(F,\{x_n\})\to0$, so $F$ is a single
-point. A closed subset of a complete space is complete, so $X$ is complete.
+\emph{Step 3: conclusion.} By Step~2 with $n=N_0$, every point of $A$ is at
+distance less than $2\eps$ from the bounded set $A_{N_0}$; so, by the second
+inequality of \cref{distance:thm:lipschitz}, any two points $x,x'$ of $A$
+satisfy $d(x,x')\le2\eps+\diam A_{N_0}+2\eps$, and $A$ is bounded. Thus $A$
+is non-empty, closed and bounded: $A\in\mathcal F(X)$. For $n\ge N_0$,
+Steps~1 and~2 are the two conditions of~\eqref{completeness:eq:hausdorff}
+with $r=2\eps$, so $h(A_n,A)\le2\eps$. As $\eps>0$ is arbitrary, $A_n\to A$
+in $\mathcal F(X)$.
+
+\emph{Conversely}, suppose $\mathcal F(X)$ is complete. The map
+$\sigma\colon x\mapsto\{x\}$ is an isometry of $X$ into $\mathcal F(X)$,
+since $h(\{x\},\{y\})=d(x,y)$ (\cref{boundedness:thm:hausdorff}). Its image
+$\sigma(X)$, the set of one-point subsets, is closed in $\mathcal F(X)$.
+Indeed, let $\{x_n\}\to F$ in $\mathcal F(X)$, and let $a,b\in F$.
+By~\eqref{completeness:eq:hausdorff},
+$d(a,x_n)=\dist(a,\{x_n\})\le h(F,\{x_n\})$, and the same for $b$, so
+\[
+  d(a,b)\le d(a,x_n)+d(x_n,b)\le2h(F,\{x_n\})\to0 .
+\]
+Hence $a=b$: the non-empty set $F$ has exactly one point, that is,
+$F\in\sigma(X)$; so $\sigma(X)$ is closed
+(\cref{convergence:thm:closure}~(iii)). Therefore, by
+\cref{completeness:thm:subsets}~(ii), $\sigma(X)$ is complete, and $X$,
+isometric to $\sigma(X)$, is complete (\cref{completeness:prop:transfer}).
 \end{proof}
 
 This theorem is used in \cref{ch:fixed-points-baire} to construct fractals,
@@ -704,59 +1023,133 @@ $\mathcal F(\R^n)$.
 \label{completeness:sec:extension}
 % =====================================================================
 
+A continuous map on a dense subset $S$ of $X$ is determined by very little
+information about $X$, and the question is whether it can be defined on the
+missing points. The only possible value at a point $x\in X$ is the limit of
+$f(s_n)$ along a sequence $s_n\to x$ of $S$; the problem is that this limit
+must exist. Uniform continuity of $f$ makes $(f(s_n))$ Cauchy, and
+completeness of $Y$ makes a Cauchy sequence converge: these are the two
+hypotheses of the theorem.
+
 \begin{theorem}[Extension from a dense subset]
 \label{completeness:thm:extension}
-Let $S$ be dense in $X$, $Y$ complete, and $f\colon S\to Y$ uniformly
-continuous. Then $f$ has a unique continuous extension $F\colon X\to Y$, and
-$F$ is uniformly continuous. If $f$ is an isometry, so is $F$.
+Let $(X,d)$ and $(Y,e)$ be metric spaces. Let $S$ be dense in $X$, $Y$
+complete, and $f\colon S\to Y$ uniformly continuous. Then $f$ has a unique
+continuous extension $F\colon X\to Y$, and $F$ is uniformly continuous. If
+$f$ is $L$-Lipschitz, so is $F$; if $f$ is an isometry, so is $F$.
 \end{theorem}
 
 \begin{proof}
-\emph{Definition.} For $x\in X$, choose $s_n\in S$ with $s_n\to x$. Then
-$(s_n)$ is Cauchy, so $(f(s_n))$ is Cauchy
-(\cref{uniform-continuity:thm:preserve}) and converges in $Y$. The limit does
-not depend on the sequence: if also $t_n\to x$, the interleaved sequence
-$s_1,t_1,s_2,t_2,\dots$ converges to $x$, so its image converges, and the two
-subsequences $(f(s_n))$ and $(f(t_n))$ have the same limit. Let $F(x)$ be this
-limit. For $x\in S$, the constant sequence gives $F(x)=f(x)$.
+\emph{Definition of $F$.} Let $x\in X$. Since $S$ is dense, there is a
+sequence $(s_n)$ in $S$ with $s_n\to x$ (\cref{convergence:thm:closure}~(iv)).
+The convergent sequence $(s_n)$ is Cauchy in $X$, hence in $S$; since $f$ is
+uniformly continuous on $S$, $(f(s_n))$ is Cauchy in $Y$
+(\cref{uniform-continuity:thm:preserve}~(i)), and since $Y$ is complete,
+$(f(s_n))$ converges in $Y$.
 
-\emph{Uniform continuity.} Given $\eps>0$, choose $\delta$ for $f$ and
-$\frac\eps2$. Let $x,y\in X$ with $d(x,y)<\delta$, and $s_n\to x$, $t_n\to y$ in
-$S$. For large $n$, $d(s_n,t_n)<\delta$
-(\cref{convergence:prop:metric-continuous}), so
-$e(f(s_n),f(t_n))<\frac\eps2$, and in the limit
-$e(F(x),F(y))\le\frac\eps2<\eps$ (\cref{convergence:prop:metric-continuous,%
-convergence:lem:inequalities}).
+The limit does not depend on the choice of the sequence. Let $(t_n)$ be
+another sequence in $S$ with $t_n\to x$. The interleaved sequence
+$s_1,t_1,s_2,t_2,\dots$ is a sequence in $S$ that converges to $x$, so, by
+what we have just shown, its image
+$f(s_1),f(t_1),f(s_2),f(t_2),\dots$ converges in $Y$, to some $y$. The
+sequences $(f(s_n))$ and $(f(t_n))$ are subsequences of this convergent
+sequence, so both converge to $y$. We may therefore define
+\[
+  F(x)=\lim_{n\to\infty}f(s_n)\qquad\text{for any sequence }(s_n)
+  \text{ in }S\text{ with }s_n\to x .
+\]
+If $x\in S$, the constant sequence $s_n=x$ gives $F(x)=f(x)$: $F$ extends
+$f$.
 
-\emph{Uniqueness.} If $G$ is another continuous extension and $x\in X$, take
-$s_n\in S$ with $s_n\to x$; then $G(x)=\lim G(s_n)=\lim f(s_n)=F(x)$. If $f$ is
-an isometry,
-$e(F(x),F(y))=\lim e(f(s_n),f(t_n))=\lim d(s_n,t_n)=d(x,y)$.
+\emph{Uniform continuity of $F$.} Let $\eps>0$. By the uniform continuity
+of $f$, there is $\delta>0$ such that $e(f(s),f(t))<\frac\eps2$ for all
+$s,t\in S$ with $d(s,t)<\delta$. Let $x,y\in X$ with $d(x,y)<\delta$, and
+choose sequences $s_n\to x$ and $t_n\to y$ in $S$. Then
+$d(s_n,t_n)\to d(x,y)<\delta$ (\cref{convergence:prop:metric-continuous}), so
+there is $N$ with $d(s_n,t_n)<\delta$, and hence
+$e(f(s_n),f(t_n))<\frac\eps2$, for all $n\ge N$. As $f(s_n)\to F(x)$ and
+$f(t_n)\to F(y)$, the same proposition gives
+$e(f(s_n),f(t_n))\to e(F(x),F(y))$, and limits preserve weak inequalities
+(\cref{convergence:lem:inequalities}); thus
+$e(F(x),F(y))\le\frac\eps2<\eps$. So $F$ is uniformly continuous, with the
+same $\delta$ for $\eps$ as $f$ has for $\frac\eps2$; in particular $F$ is
+continuous.
+
+\emph{Lipschitz maps and isometries.} With $x,y$, $(s_n)$ and $(t_n)$ as
+above, $e(F(x),F(y))=\lim e(f(s_n),f(t_n))$ and $d(x,y)=\lim d(s_n,t_n)$.
+If $e(f(s_n),f(t_n))\le L\,d(s_n,t_n)$ for every $n$, then
+$e(F(x),F(y))\le L\,d(x,y)$ by \cref{convergence:lem:inequalities}. If
+$e(f(s_n),f(t_n))=d(s_n,t_n)$ for every $n$, then the two limits are equal:
+$e(F(x),F(y))=d(x,y)$.
+
+\emph{Uniqueness.} Let $G\colon X\to Y$ be a continuous extension of $f$,
+and $x\in X$. Take $s_n\in S$ with $s_n\to x$. Since $G$ is continuous at
+$x$, $G(s_n)\to G(x)$ (\cref{continuity:thm:local}~(iv)); since $G=f$ on
+$S$, $G(s_n)=f(s_n)\to F(x)$. By uniqueness of limits, $G(x)=F(x)$.
 \end{proof}
 
-\begin{example}
+The uniqueness part needs neither uniform continuity nor completeness: two
+continuous maps $X\to Y$ that agree on a dense subset are equal. The
+existence part needs both.
+
+\begin{example}[Both hypotheses are needed]
 \label{completeness:ex:extension}
-Uniform continuity cannot be weakened to continuity: $\sin\frac1x$ on the
-dense subset $(0,1]$ of $[0,1]$ is continuous and has no continuous
-extension, since $\sin\frac1x$ has no limit at $0$. Completeness of $Y$ is
-needed: the identity of $\Q$, viewed as a map into $\Q$, has no continuous
-extension $F\colon\R\to\Q$. Such an $F$, viewed as a map into $\R$, would be
-a continuous extension of the identity of $\Q$, and so would the identity of
-$\R$; by the uniqueness part of the theorem ($\R$ is complete) $F$ would be
-the identity, but $F(\sqrt2)=\sqrt2\notin\Q$.
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Uniform continuity cannot be weakened to continuity.} The
+        function $f(x)=\sin\frac1x$ is continuous on the dense subset
+        $(0,1]$ of $[0,1]$, with values in the complete space $\R$, and
+        has no continuous extension to $[0,1]$. Indeed, the sequences
+        $s_n=\frac1{n\pi}$ and $t_n=\frac1{\pi/2+2n\pi}$ both tend to $0$,
+        and $f(s_n)=\sin(n\pi)=0$ while
+        $f(t_n)=\sin(\frac\pi2+2n\pi)=1$; a continuous extension $F$ would
+        satisfy both $F(0)=\lim f(s_n)=0$ and $F(0)=\lim f(t_n)=1$. (Here
+        $f$ is not uniformly continuous, by the sequential test of
+        \cref{uniform-continuity:prop:sequential}: $\abs{s_n-t_n}\to0$
+        while $\abs{f(s_n)-f(t_n)}=1$ for every $n$.)
+  \item \emph{Completeness of $Y$ is needed.} The identity
+        $f\colon\Q\to\Q$ is an isometry, defined on the dense subset $\Q$
+        of $\R$, with values in the incomplete space $Y=\Q$. This map has
+        no continuous extension $F\colon\R\to\Q$. Suppose $F$ is one.
+        Viewed as a map into $\R$, $F$ is a continuous map $\R\to\R$ that
+        is the identity on $\Q$. The identity of $\R$ is another such map,
+        and two continuous maps that agree on the dense subset $\Q$ are
+        equal (the uniqueness part of the theorem). So $F(x)=x$ for every
+        real $x$, and $F(\sqrt2)=\sqrt2\notin\Q$, contradicting
+        $F(\R)\subset\Q$.
+\end{enumerate}
 \end{example}
+
+The theorem is used to define a map on a complete space by defining it
+first on a dense subset, where a formula is available. The first
+application comes in the next section: the uniqueness of the completion of
+a metric space.
 
 % =====================================================================
 \section{The completion of a metric space}
 \label{completeness:sec:completion}
 % =====================================================================
 
+The space $\Q$ is not complete, and $\R$ repairs it: $\R$ is complete,
+contains $\Q$ with the same distances, and adds nothing superfluous, since
+every real number is a limit of rationals. A completion does the same for an
+arbitrary metric space.
+
 \begin{definition}[Completion]
 \label{completeness:def:completion}
 A \emph{completion} of a metric space $X$ is a complete metric space
-$\hat X$ together with an isometry $\iota\colon X\to\hat X$ whose image is
-dense.
+$\hat X$ together with an isometry $\iota\colon X\to\hat X$ whose image
+$\iota(X)$ is dense in $\hat X$.
 \end{definition}
+
+An isometry need not be onto (\cref{metric-spaces:def:isometry}): $\iota$
+identifies $X$ with the subspace $\iota(X)$ of $\hat X$. The three
+conditions say that $\hat X$ is complete, that $\hat X$ contains a copy of
+$X$ with the same distances, and that every point of $\hat X$ is a limit of
+points of this copy. Density is what excludes superfluous points: $\R^2$,
+with $\iota(q)=(q,0)$, is a complete space containing an isometric copy of
+$\Q$, but $\iota(\Q)$ is not dense in $\R^2$, and $\R^2$ is not a completion
+of $\Q$.
 
 \begin{theorem}[Existence and uniqueness of completions]
 \label{completeness:thm:completion}
@@ -765,33 +1158,158 @@ $(\tilde X,\jmath)$ are completions of $X$, there is a unique isometry
 $\Phi$ of $\hat X$ onto $\tilde X$ with $\Phi\circ\iota=\jmath$.
 \end{theorem}
 
+The idea of the existence proof is to find a space that is already known to
+be complete and that contains an isometric copy of $X$; the closure of the
+copy is then a completion. The complete space is $\Cont_b(X)$, and a point
+$x$ is represented by the function ``distance to $x$'', corrected by the
+distance to a fixed point $x_0$ so as to be bounded.
+
 \begin{proof}
-\emph{Existence.} We may assume $X\ne\varnothing$; fix $x_0\in X$. For
-$x\in X$, let $\phi_x(y)=d(x,y)-d(x_0,y)$. By the triangle inequality,
-$\abs{\phi_x(y)}\le d(x,x_0)$, so $\phi_x$ is bounded; it is continuous. And
+\emph{Existence.} If $X=\varnothing$, the empty space with the empty map is
+a completion. Let $X\ne\varnothing$, with metric $d$, and fix $x_0\in X$.
+For $x\in X$, define $\phi_x\colon X\to\R$ by
+\[
+  \phi_x(y)=d(x,y)-d(x_0,y).
+\]
+\emph{$\phi_x$ is bounded and continuous.} By the reverse triangle
+inequality (\cref{metric-spaces:prop:triangle-consequences}),
+$\abs{\phi_x(y)}=\abs{d(x,y)-d(x_0,y)}\le d(x,x_0)$ for every $y$, so
+$\phi_x$ is bounded. The functions $y\mapsto d(x,y)$ and $y\mapsto d(x_0,y)$
+are $1$-Lipschitz, again by the reverse triangle inequality, hence
+continuous, and so is their difference $\phi_x$
+(\cref{continuity:prop:algebra}). Thus $\phi_x\in\Cont_b(X)$.
+
+\emph{$x\mapsto\phi_x$ is an isometry.} Let $x,x'\in X$. For every $y$, the
+terms $d(x_0,y)$ cancel:
 \[
   \abs{\phi_x(y)-\phi_{x'}(y)}=\abs{d(x,y)-d(x',y)}\le d(x,x'),
 \]
-with equality at $y=x'$. So $d_\infty(\phi_x,\phi_{x'})=d(x,x')$: the map
-$\iota(x)=\phi_x$ is an isometry of $X$ into the complete space $\Cont_b(X)$
-(\cref{completeness:thm:functions}). Let $\hat X$ be the closure of
-$\iota(X)$; it is complete (\cref{completeness:thm:subsets}) and $\iota(X)$
-is dense in it.
+once more by the reverse triangle inequality; and at $y=x'$ the left side
+is $\abs{d(x,x')-0}=d(x,x')$. So the supremum over $y$ is attained and
+$d_\infty(\phi_x,\phi_{x'})=d(x,x')$: the map $\iota\colon x\mapsto\phi_x$
+is an isometry of $X$ into $\Cont_b(X)$.
 
-\emph{Uniqueness.} The map $\jmath\circ\iota^{-1}$ is an isometry from the
-dense subset $\iota(X)$ of $\hat X$ into the complete space $\tilde X$. By
-\cref{completeness:thm:extension} it extends uniquely to an isometry
-$\Phi\colon\hat X\to\tilde X$. Its image is complete, hence closed in
-$\tilde X$, and contains the dense set $\jmath(X)$; so $\Phi$ is onto.
+\emph{The completion.} Let $\hat X=\cl{\iota(X)}$, the closure of $\iota(X)$
+in $\Cont_b(X)$, with the metric $d_\infty$. The space $\Cont_b(X)$ is
+complete (\cref{completeness:thm:functions}) and $\hat X$ is closed in
+$\Cont_b(X)$; therefore, by \cref{completeness:thm:subsets}~(ii), $\hat X$
+is complete. And $\iota(X)$ is dense in its closure $\hat X$. So
+$(\hat X,\iota)$ is a completion of $X$.
+
+\emph{Uniqueness.} Let $(\hat X,\iota)$ and $(\tilde X,\jmath)$ be two
+completions of $X$. The isometry $\iota$ is a bijection of $X$ onto
+$\iota(X)$, and the map
+\[
+  \varphi=\jmath\circ\iota^{-1}\colon\iota(X)\to\tilde X,
+  \qquad\varphi(\iota(x))=\jmath(x),
+\]
+is an isometry, as a composition of isometries
+(\cref{metric-spaces:prop:isometries}). It is defined on the dense subset
+$\iota(X)$ of $\hat X$ and takes values in the complete space $\tilde X$.
+Therefore, by \cref{completeness:thm:extension}, $\varphi$ has a unique
+continuous extension $\Phi\colon\hat X\to\tilde X$, and $\Phi$ is an
+isometry. By construction $\Phi(\iota(x))=\varphi(\iota(x))=\jmath(x)$,
+that is, $\Phi\circ\iota=\jmath$.
+
+\emph{$\Phi$ is onto.} The space $\hat X$ is complete and $\Phi$ is an
+isometry of $\hat X$ onto $\Phi(\hat X)$, so $\Phi(\hat X)$ is complete
+(\cref{completeness:prop:transfer}), hence closed in $\tilde X$
+(\cref{completeness:thm:subsets}~(i)). The closed set $\Phi(\hat X)$
+contains $\Phi(\iota(X))=\jmath(X)$, which is dense in $\tilde X$; so
+$\Phi(\hat X)\supset\cl{\jmath(X)}=\tilde X$.
+
+\emph{$\Phi$ is unique.} If $\Psi\colon\hat X\to\tilde X$ is an isometry
+with $\Psi\circ\iota=\jmath$, then $\Psi$ is continuous and equals $\varphi$
+on $\iota(X)$; so $\Psi=\Phi$ by the uniqueness of the continuous extension.
 \end{proof}
+
+The next example carries out this construction for $X=(0,1)$, where the
+completion can be seen (\cref{completeness:fig:embedding}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm,height=5.6cm,xmin=0,xmax=1.3,ymin=-0.62,ymax=0.62,
+  axis lines=middle,xtick={0.2,0.5,0.8,1},
+  xticklabels={,$\frac12$,,$1$},
+  ytick={-0.5,0.5},yticklabels={$-\frac12$,$\frac12$},
+  tick label style={font=\small},clip=false]
+  \addplot[thick,bookexample] coordinates {(0,-0.3) (0.2,-0.3) (0.5,0.3)
+    (1,0.3)};
+  \addplot[thick,bookdef] coordinates {(0,0.3) (0.5,0.3) (0.8,-0.3)
+    (1,-0.3)};
+  \addplot[very thick,bookpitfall,dashed] coordinates {(0,0.5) (0.5,0.5)
+    (1,-0.5)};
+  \addplot[very thick,bookaccent,dashed] coordinates {(0,-0.5) (0.5,0.5)
+    (1,0.5)};
+  \node[bookaccent,right,font=\small] at (axis cs:1.01,0.5)
+    {$\alpha$ (point $0$)};
+  \node[bookexample,right,font=\small] at (axis cs:1.01,0.3) {$\phi_{0.2}$};
+  \node[bookdef,right,font=\small] at (axis cs:1.01,-0.3) {$\phi_{0.8}$};
+  \node[bookpitfall,right,font=\small] at (axis cs:1.01,-0.5)
+    {$\omega$ (point $1$)};
+  \node[anchor=south east,font=\small,inner sep=2pt] at (axis cs:0.215,0)
+    {$0.2$};
+  \node[anchor=south west,font=\small,inner sep=2pt] at (axis cs:0.785,0)
+    {$0.8$};
+\end{axis}
+\end{tikzpicture}
+\caption{The embedding of $X=(0,1)$ in $\Cont_b(X)$ of
+\cref{completeness:ex:embedding}, with $x_0=\frac12$. Solid: the functions
+$\phi_{0.2}$ (orange) and $\phi_{0.8}$ (green), which represent the points
+$0.2$ and $0.8$; each has its corners at $y=x$ and at $y=\frac12$. Dashed:
+the functions $\alpha$ (blue) and $\omega$ (red), uniform limits of
+$\phi_x$ as $x\to0$ and as $x\to1$. They are bounded continuous functions on
+$(0,1)$ that are not of the form $\phi_x$ with $x\in(0,1)$: they are the two
+points that the completion adds.}
+\label{completeness:fig:embedding}
+\end{figure}
+
+\begin{example}[The completion of $(0,1)$ inside $\Cont_b((0,1))$]
+\label{completeness:ex:embedding}
+Let $X=(0,1)$ with the Euclidean metric, and $x_0=\frac12$. The construction
+of the proof represents $x\in(0,1)$ by the function
+\[
+  \phi_x(y)=\abs{x-y}-\abs{\tfrac12-y},\qquad y\in(0,1),
+\]
+drawn in \cref{completeness:fig:embedding} for $x=0.2$ and $x=0.8$: for
+instance $\phi_{0.8}(0.3)=0.5-0.2=0.3$.
+
+The sequence $x_n=1-\frac1n$ is
+Cauchy in $X$ and has no limit in $X$. Its image is Cauchy in $\Cont_b(X)$,
+since $d_\infty(\phi_{x_m},\phi_{x_n})=\abs{x_m-x_n}$, and there it has a
+limit: with
+\[
+  \omega(y)=(1-y)-\abs{\tfrac12-y},\qquad y\in(0,1),
+\]
+we get $\abs{\phi_{x_n}(y)-\omega(y)}=\bigl|\abs{x_n-y}-\abs{1-y}\bigr|
+\le\abs{x_n-1}=\frac1n$ for every $y$, so $d_\infty(\phi_{x_n},\omega)\le
+\frac1n\to0$. The function $\omega$ is the function that the missing point
+$1$ would give; $\omega$ belongs to $\hat X=\cl{\iota(X)}$ and not to
+$\iota(X)$, since $d_\infty(\phi_x,\omega)=\lim_nd_\infty(\phi_x,\phi_{x_n})
+=\lim_n\abs{x-x_n}=1-x>0$ for every $x\in(0,1)$. In the same way the missing
+point $0$ gives the function $\alpha(y)=y-\abs{\frac12-y}$, the uniform
+limit of $\phi_{1/n}$. So the completion $\hat X$ contains the two new
+points $\alpha$ and $\omega$, which play the roles of $0$ and $1$;
+\cref{completeness:ex:completion}~(a) below shows that $\hat X$ is an
+isometric copy of $[0,1]$, so that there are no others.
+\end{example}
+
+By the uniqueness part of the theorem we speak of \emph{the} completion of
+$X$: any two completions are isometric, by an isometry that respects the
+copies of $X$.
 
 \begin{example}
 \label{completeness:ex:completion}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item The completion of a dense subset of a complete space is that space,
-        with the inclusion: $(0,1)$ has completion $[0,1]$, $\Q^n$ has
-        completion $\R^n$.
+  \item If $X$ is a dense subset of a complete space $Y$, then $Y$, with
+        the inclusion $X\to Y$, is a completion of $X$: the three
+        conditions of \cref{completeness:def:completion} hold
+        (\cref{completeness:exr:completions}). So $(0,1)$ has completion
+        $[0,1]$, in agreement with \cref{completeness:ex:embedding}, and
+        $\Q^n$ has completion $\R^n$. A complete space is its own
+        completion.
   \item The completion of $\Cont[0,1]$ with $d_1$ is the Lebesgue space
         $L^1[0,1]$; the companion book on measure theory obtains $L^1$ in
         the same way, as the completion of the step functions
@@ -810,20 +1328,39 @@ space that contains it as a subspace.
 \end{theorem}
 
 \begin{proof}
-A complete subspace is closed (\cref{completeness:thm:subsets}). Conversely,
-suppose $X$ is not complete, and let $(x_n)$ be a Cauchy sequence that does
-not converge in $X$. Let $(\hat X,\iota)$ be a completion
-(\cref{completeness:thm:completion}). Rename the points of $\hat X$ by
-$\iota(x)\mapsto x$ on $\iota(X)$ (and keep the others, renamed if needed so
-that they are not in $X$): this gives a set $Y\supset X$ and a bijection
-$j\colon Y\to\hat X$ equal to $\iota$ on $X$, and
-$\rho(y,y')=\hat d(j(y),j(y'))$ is a metric on $Y$ for which $j$ is an
-isometry. As $\iota$ is an isometry, $X$ is a subspace of $Y$, and $Y$ is
-complete. The sequence $(x_n)$ is Cauchy in $Y$, so it converges to some
-$y\in Y$; if $y$ were in $X$, $(x_n)$ would converge in $X$
-(\cref{convergence:thm:subspace}). So $y\in\cl X\setminus X$, and $X$ is not
-closed in $Y$.
+If $X$ is complete and $X$ is a subspace of a metric space $Y$, then $X$ is
+closed in $Y$ (\cref{completeness:thm:subsets}~(i)).
+
+Conversely, suppose $X$ is not complete; we construct a metric space $Y$
+that contains $X$ as a subspace and in which $X$ is not closed. Let $(x_n)$
+be a Cauchy sequence that does not converge in $X$, and let
+$(\hat X,\iota)$ be a completion of $X$, with metric $\hat d$
+(\cref{completeness:thm:completion}).
+
+The space $\hat X$ contains the copy $\iota(X)$ of $X$, not $X$ itself, so
+we first rename points. Let $Y$ be the set obtained from $\hat X$ by
+replacing each point $\iota(x)$ of $\iota(X)$ by the point $x$ itself, and
+keeping the points of $\hat X\setminus\iota(X)$ (renamed, if necessary, so
+that none of them is an element of $X$). This gives a set $Y\supset X$ and a
+bijection $j\colon Y\to\hat X$ with $j(x)=\iota(x)$ for $x\in X$. Define
+$\rho(y,y')=\hat d(j(y),j(y'))$ for $y,y'\in Y$. Then $\rho$ is a metric on
+$Y$ (\cref{metric-spaces:prop:pullback}), and $j$ is by construction a
+bijective isometry of $(Y,\rho)$ onto $\hat X$; therefore, by
+\cref{completeness:prop:transfer}, $(Y,\rho)$ is complete. For $x,x'\in X$,
+$\rho(x,x')=\hat d(\iota(x),\iota(x'))=d(x,x')$ because $\iota$ is an
+isometry: so $X$, with its own metric $d$, is a subspace of $(Y,\rho)$.
+
+The sequence $(x_n)$ is Cauchy in $X$, hence in $Y$, and $Y$ is complete;
+so $x_n\to y$ in $Y$ for some $y\in Y$, and $y\in\cl X$
+(\cref{convergence:thm:closure}~(i)). If $y$ were in $X$, then $(x_n)$
+would converge in $X$ (\cref{convergence:thm:subspace}), which we have
+excluded. So $y\in\cl X\setminus X$: $X$ is not closed in $Y$.
 \end{proof}
+
+For example, $(0,1]$ is closed in $(0,\infty)$ and not closed in $\R$: the
+theorem says that such a pair of ambient spaces exists exactly for the
+incomplete spaces, and that a complete space such as $[0,1]$ is closed
+wherever it is placed.
 
 % =====================================================================
 \begin{sources}

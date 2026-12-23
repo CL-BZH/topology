@@ -34,25 +34,59 @@ so they are Banach spaces (Theorem~\ref*{book-completeness:thm:subsets}).
 
 % ---------------------------------------------------------------------
 \solution{completeness:exr:cantor-diam}
-Distinct points of $F_n$ are at distance $1$, so $\diam F_n=1$. A sequence
-in $F_n$ converging in $\ell^\infty$ is Cauchy, so its terms are eventually
-equal (distinct terms are $1$ apart); its limit is that term, which lies in
-$F_n$. So $F_n$ is closed. Clearly $F_{n+1}\subset F_n$, and
-$e^{(k)}\notin F_{k+1}$, so no point lies in every $F_n$.
+Here $e^{(k)}$ is the sequence whose $k$-th term is $1$ and whose other
+terms are $0$. For $j\ne k$, the sequence $e^{(j)}-e^{(k)}$ has the term $1$
+at the index $j$, the term $-1$ at the index $k$ and $0$ elsewhere, so
+$d_\infty(e^{(j)},e^{(k)})=1$. Each $F_n$ contains at least two points, and
+any two distinct points of $F_n$ are at distance $1$; so $\diam F_n=1$.
+
+\emph{Closed.} Let $(x_m)$ be a sequence in $F_n$ converging in
+$\ell^\infty$ to some $x$. A convergent sequence is Cauchy, so there is $M$
+with $d_\infty(x_m,x_{m'})<1$ for $m,m'\ge M$; as distinct points of $F_n$
+are at distance $1$, $x_m=x_M$ for all $m\ge M$. The sequence is constant
+from the index $M$ on, so its limit is $x=x_M\in F_n$. Hence $F_n$ contains
+the limits of its convergent sequences, and $F_n$ is closed
+(Theorem~\ref*{book-convergence:thm:closure}~(iii)).
+
+\emph{Decreasing, with empty intersection.} If $k\ge n+1$ then $k\ge n$, so
+$F_{n+1}\subset F_n$. A point of $\bigcap_nF_n$ would be in $F_1$, hence
+equal to $e^{(k)}$ for some $k$; but $e^{(k)}\notin F_{k+1}$, because
+$e^{(k)}\ne e^{(j)}$ for every $j\ge k+1$. So the intersection is empty.
+The space $\ell^\infty$ is complete
+(Theorem~\ref*{book-completeness:thm:functions}), and this does not
+contradict Cantor's intersection theorem
+(Theorem~\ref*{book-completeness:thm:cantor}): the diameters do not tend
+to $0$.
 
 % ---------------------------------------------------------------------
 \solution{completeness:exr:images}
-$\arctan$ is $1$-Lipschitz on $\R$ and its image $(-\frac\pi2,\frac\pi2)$ is
-not complete.
+\emph{A Lipschitz map with incomplete image.} The function $\arctan$ has
+derivative $\frac1{1+x^2}\le1$, so it is $1$-Lipschitz on $\R$
+(Theorem~\ref*{book-uniform-continuity:thm:mvt}). Its image is the open
+interval $(-\frac\pi2,\frac\pi2)$, which is not closed in $\R$, hence not
+complete (Theorem~\ref*{book-completeness:thm:subsets}~(i)).
 
-If $f$ is continuous and $e(f(x),f(y))\ge c\,d(x,y)$, then $f$ is a bijection
-of $X$ onto $f(X)$ with $\frac1c$-Lipschitz inverse; by
+\emph{The positive result.} Let $X$ be complete and $f\colon X\to Y$
+continuous with $e(f(x),f(y))\ge c\,d(x,y)$ for all $x,y\in X$. If
+$f(x)=f(y)$, then $c\,d(x,y)\le0$, so $x=y$: $f$ is injective, hence a
+bijection of $X$ onto the subspace $f(X)$ of $Y$. Let $g\colon f(X)\to X$ be
+its inverse. For $u=f(x)$ and $v=f(y)$ in $f(X)$,
+\[
+  d(g(u),g(v))=d(x,y)\le\tfrac1c\,e(f(x),f(y))=\tfrac1c\,e(u,v),
+\]
+so $g$ is $\frac1c$-Lipschitz, hence uniformly continuous. Thus
+$f\colon X\to f(X)$ is a continuous bijection with uniformly continuous
+inverse, and $X$ is complete; therefore, by
 Proposition~\ref*{book-completeness:prop:transfer}, $f(X)$ is complete.
 
-Without continuity: on $X=[0,1]$, let $f(x)=x$ for $x<\frac12$ and
-$f(x)=x+1$ for $x\ge\frac12$. Then $\abs{f(x)-f(y)}\ge\abs{x-y}$, but
-$f(X)=[0,\frac12)\cup[\frac32,2]$ is not complete: $\frac12-\frac1n$ is
-Cauchy in it without limit there.
+\emph{Continuity cannot be dropped.} On the complete space $X=[0,1]$, let
+$f(x)=x$ for $x<\frac12$ and $f(x)=x+1$ for $x\ge\frac12$. If $x$ and $y$
+are on the same side of $\frac12$, then $\abs{f(x)-f(y)}=\abs{x-y}$; if
+$x<\frac12\le y$, then $f(y)-f(x)=y-x+1\ge y-x$. So
+$\abs{f(x)-f(y)}\ge\abs{x-y}$ in all cases ($c=1$). But
+$f(X)=[0,\frac12)\cup[\frac32,2]$ is not complete: the sequence
+$(\frac12-\frac1n)_{n\ge2}$ lies in $f(X)$ and converges in $\R$ to
+$\frac12\notin f(X)$, so it is Cauchy in $f(X)$ without a limit in $f(X)$.
 
 % ---------------------------------------------------------------------
 \solution{completeness:exr:mtest}
@@ -63,8 +97,20 @@ to a bounded continuous function on $\R$.
 
 % ---------------------------------------------------------------------
 \solution{completeness:exr:completions}
-The inclusion $X\to Y$ is an isometry with dense image, and $Y$ is complete:
-this is the definition. The closure of $\{\frac1n\}$ in $\R$ is
-$K=\{0\}\cup\{\frac1n\}$, which is closed, hence complete, and contains
-$\{\frac1n\}$ as a dense subset; so $K$ is the completion. The irrational
-numbers are dense in $\R$, so their completion is $\R$.
+The inclusion $\iota\colon X\to Y$, $\iota(x)=x$, is an isometry because
+$X$ carries the metric of $Y$; its image $X$ is dense in $Y$; and $Y$ is
+complete. These are the three conditions of
+Definition~\ref*{book-completeness:def:completion}.
+
+Let $D=\{\frac1n:n\in\N\}$. Its closure in $\R$ is $K=D\cup\{0\}$: the
+point $0$ is the limit of $(\frac1n)$, and a point $x\notin K$ is not in the
+closure, because $x<0$, or $x>1$, or $\frac1{n+1}<x<\frac1n$ for some $n$,
+and in each case an open interval around $x$ misses $D$. The set $K$ is
+closed in the complete space $\R$, hence complete
+(Theorem~\ref*{book-completeness:thm:subsets}~(ii)), and $D$ is dense in
+$K$. By the first part, the completion of $D$ is $K=D\cup\{0\}$: one point
+is added.
+
+The irrational numbers are dense in the complete space $\R$ (every open
+interval contains an irrational number), so their completion is $\R$:
+the points that the completion adds are the rational numbers.
