@@ -38,13 +38,15 @@
 % summarises a section of the book (label prefix:sec:name), or points to
 % an unnumbered paragraph or pitfall (prefix:par:name, prefix:pit:name,
 % whose \ref is the number of the section they sit in), shows
-% "Section 7.1, p. 86", so that the section number is not read as the
+% "Section 7.1, p. 86", and a label prefix:eq:name shows "Eq. (2.3)", so that the section number is not read as the
 % number of a result.
 \makeatletter
 \newcommand{\bkp}[1]{\ifblank{#1}{}{%
   \in@{:sec:}{#1}\ifin@\else\in@{:par:}{#1}\ifin@\else
   \in@{:pit:}{#1}\fi\fi
-  \ifin@ Section~\fi\ref*{book-#1}, p.~\pageref*{book-#1}}}
+  \ifin@ Section~\ref*{book-#1}\else
+    \in@{:eq:}{#1}\ifin@ Eq.~(\ref*{book-#1})\else\ref*{book-#1}\fi
+  \fi, p.~\pageref*{book-#1}}}
 \makeatother
 % \exr{label}: an exercise of the book.
 \newcommand{\exr}[1]{Ex.~\ref*{book-#1}}
@@ -82,13 +84,22 @@
 \newcommand{\esssection}[1]{\par\goodbreak\medskip
   {\color{bookaccent}\large\bfseries#1}\par\nobreak\smallskip}
 
+% \essword{label} sets \essunit to "Chapter", or to "Appendix" when the
+% number of the label in the book is a letter (1A is read as 1, 12 as 12).
+\newcommand{\essunit}{Chapter}
+\newcommand{\essword}[1]{%
+  \ifnum9<1\getrefnumber{book-#1}\relax
+    \renewcommand{\essunit}{Chapter}%
+  \else\renewcommand{\essunit}{Appendix}\fi}
+
 % \esschapter{chapter label}{title}{what to retain, in one sentence}
 \newcommand{\esschapter}[3]{%
   \clearpage
   \phantomsection
   \addcontentsline{toc}{chapter}{\ref*{book-#1}\enspace #2}%
-  \markboth{Chapter~\ref*{book-#1}. #2}{Chapter~\ref*{book-#1}. #2}%
-  \noindent{\color{bookaccent}\scshape Chapter~\ref*{book-#1}}
+  \essword{#1}%
+  \markboth{\essunit~\ref*{book-#1}. #2}{\essunit~\ref*{book-#1}. #2}%
+  \noindent{\color{bookaccent}\scshape \essunit~\ref*{book-#1}}
   \hfill{\footnotesize book p.~\pageref*{book-#1}}\par
   \noindent{\LARGE\bfseries #2}\par\smallskip
   \noindent{\color{bookaccent}\rule{\linewidth}{0.8pt}}\par
