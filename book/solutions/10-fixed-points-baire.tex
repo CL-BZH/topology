@@ -7,21 +7,31 @@ $\cos$ decreases on $[0,1]$, so $\cos([0,1])=[\cos1,1]\subset[0,1]$ (as
 $\cos1\approx0.540$). On $[0,1]$, $\abs{\cos'}=\abs{\sin}\le\sin1=k\approx
 0.841<1$, so $\cos$ is a contraction of the complete space $[0,1]$ with
 constant $k$ (Theorem~\ref*{book-uniform-continuity:thm:mvt}). From $x_0=0$,
-$x_1=1$, so the a priori bound is $\frac{k^n}{1-k}$. With
-$1-k\approx0.1585$, the condition $\frac{k^n}{1-k}<10^{-6}$ holds for
-$n\ge91$ (and fails for $n=90$). The fixed point is $0.7390851\dots$; in
+$x_1=\cos0=1$, so $d(x_0,x_1)=1$ and the a priori bound of
+Theorem~\ref*{book-fixed-points-baire:thm:banach} is
+$\abs{x_n-x^*}\le\frac{k^n}{1-k}$. With $1-k\approx0.1585$, the condition
+$\frac{k^n}{1-k}<10^{-6}$ reads $k^n<1.585\cdot10^{-7}$, that is,
+\[
+  n>\frac{\ln(1.585\cdot10^{-7})}{\ln k}
+  \approx\frac{-15.66}{-0.1726}\approx90.7 .
+\]
+So $n=91$ iterations are enough ($\frac{k^{91}}{1-k}\approx9.5\cdot10^{-7}$,
+while $\frac{k^{90}}{1-k}\approx1.13\cdot10^{-6}$). The fixed point is $0.7390851\dots$; in
 practice far fewer iterations are needed, because the a priori bound is
 pessimistic, and near the fixed point the local constant is
 $\sin(0.739)\approx0.674$.
 
 % ---------------------------------------------------------------------
 \solution{fixed-points-baire:exr:linear}
-$Ax=c$ is equivalent to $Dx=c-Rx$, that is, to $x=g(x)$ with
-$g(x)=D^{-1}(c-Rx)$. For $x,y\in\R^n$, $g(x)-g(y)=-D^{-1}R(x-y)$, and the
+Strict diagonal dominance gives $\abs{a_{ii}}>0$ for every $i$, so the
+diagonal matrix $D$ is invertible. Then $Ax=c$ is equivalent to $Dx=c-Rx$,
+that is, to $x=g(x)$ with $g(x)=D^{-1}(c-Rx)$. For $x,y\in\R^n$, $g(x)-g(y)=-D^{-1}R(x-y)$, and the
 matrix $D^{-1}R$ has entries $\frac{a_{ij}}{a_{ii}}$ off the diagonal and $0$
 on it. By Exercise~\ref*{book-uniform-continuity:exr:matrix}, its operator
-norm for $\norm\cdot_\infty$ is
-$\max_i\sum_{j\ne i}\frac{\abs{a_{ij}}}{\abs{a_{ii}}}<1$. So $g$ is a
+norm for $\norm\cdot_\infty$ is the largest absolute row sum,
+$q=\max_i\sum_{j\ne i}\frac{\abs{a_{ij}}}{\abs{a_{ii}}}$, and $q<1$ because
+each of the finitely many row sums is less than $1$ by hypothesis. Hence
+$\norm{g(x)-g(y)}_\infty\le q\norm{x-y}_\infty$. So $g$ is a
 contraction of the complete space $(\R^n,\norm\cdot_\infty)$, and the
 iteration converges to its unique fixed point, the unique solution of
 $Ax=c$ (in particular, $A$ is invertible).

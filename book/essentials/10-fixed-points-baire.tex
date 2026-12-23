@@ -15,6 +15,8 @@ $x^*$, with
   d(x_n,x^*)\le\frac{k^n}{1-k}\,d(x_0,x_1)\ \text{(a priori)},\qquad
   d(x_n,x^*)\le\frac k{1-k}\,d(x_{n-1},x_n)\ \text{(a posteriori)}.
 \]
+Each iteration multiplies the error by at most $k$:
+$d(x_n,x^*)\le k\,d(x_{n-1},x^*)$, so $d(x_n,x^*)\le k^nd(x_0,x^*)$.
 \end{essthm}
 
 \begin{essproof}[3]{Banach's fixed-point theorem}{fixed-points-baire:thm:banach}
@@ -151,10 +153,13 @@ for every $x\in V$. Then $\sup_{T\in\mathcal T}\norm T<\infty$.
   \item Each hypothesis of Banach's fixed-point theorem
         (\bk{fixed-points-baire:thm:banach}) matters: $\frac x2$ on $(0,1]$
         (not complete) has no fixed point, nor has $\sqrt{x^2+1}$ on $\R$
-        (distances shrink, but not by a fixed factor $k<1$).
+        (distances shrink, but not by a fixed factor $k<1$), nor has the
+        translation $x+1$ of $\R$ (constant $k=1$).
   \item Baire's theorem (\bk{fixed-points-baire:thm:baire}) needs
         completeness: $\Q$ is the countable union of its
-        points, each closed with empty interior in $\Q$.
+        points, each closed with empty interior in $\Q$. Statement (i)
+        needs open sets: $\Q$ and $\R\setminus\Q$ are dense in $\R$ with
+        empty intersection.
   \item Meagre and small in measure are different notions: $\R$ is the
         union of a meagre set and a set of Lebesgue measure zero. With
         $q_1,q_2,\dots$ the rationals, $G_n=\bigcup_k(q_k-2^{-k-n},
