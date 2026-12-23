@@ -3,68 +3,178 @@
 
 % ---------------------------------------------------------------------
 \solution{products:exr:interior}
-\emph{Finite products.} $\prod_i\interior{A_i}$ is open and contained in
-$\prod_iA_i$, so it lies in the interior. Conversely, if $x$ is interior, a
-basic set $U_1\times\dots\times U_n$ with $x\in U_1\times\dots\times
-U_n\subset\prod A_i$ exists; since each $U_j$ contains $x_j$ and so is
-non-empty, projecting onto the $i$-th factor gives $U_i\subset A_i$, so
-$x_i\in\interior{A_i}$.
+We use the following remark twice. Let $\prod_iU_i$ be a \emph{non-empty}
+product contained in $\prod_iA_i$. Then $U_j\subset A_j$ for every $j$:
+choose a point $b\in\prod_iU_i$; for $t\in U_j$, the point obtained from $b$
+by replacing its $j$-th coordinate by $t$ is in $\prod_iU_i$, hence in
+$\prod_iA_i$, so its $j$-th coordinate $t$ is in $A_j$.
 
-\emph{Infinite products.} If $\prod_iA_i$ has an interior point, it contains
-a basic set $\prod_iU_i$ with $U_i=X_i$ for all $i$ outside a finite set $F$;
-projecting, $A_i\supset U_i=X_i$ for $i\notin F$.
+\emph{Finite products.} Let $A_i\subset X_i$ for $i=1,\dots,n$. The set
+$\interior{A_1}\times\dots\times\interior{A_n}$ is a product of open sets,
+so it is open (Proposition~\ref*{book-products:prop:base}), and it is
+contained in $A_1\times\dots\times A_n$; the interior is the largest open
+set contained in $A_1\times\dots\times A_n$, so
+\[
+  \interior{A_1}\times\dots\times\interior{A_n}\subset
+  \interior{(A_1\times\dots\times A_n)} .
+\]
+Conversely, let $x$ be an interior point of $A_1\times\dots\times A_n$.
+There is a basic set $U_1\times\dots\times U_n$, with each $U_i$ open in
+$X_i$, such that $x\in U_1\times\dots\times U_n\subset A_1\times\dots\times
+A_n$. This basic set is non-empty (it contains $x$), so by the remark
+$U_i\subset A_i$ for every $i$. Thus $x_i\in U_i\subset A_i$ with $U_i$
+open; hence $x_i\in\interior{A_i}$ for every $i$, that is,
+$x\in\interior{A_1}\times\dots\times\interior{A_n}$.
+
+\emph{Infinite products.} Assume that $\prod_iA_i$ has an interior point
+$x$. Then there is a basic set $\prod_iU_i$ with
+$x\in\prod_iU_i\subset\prod_iA_i$, where $U_i=X_i$ for all $i$ outside a
+finite set $F$. This basic set is non-empty, so by the remark $U_i\subset
+A_i$ for every $i$; for $i\notin F$ this reads $X_i\subset A_i$, that is,
+$A_i=X_i$. So if $A_i\ne X_i$ for infinitely many $i$, the product
+$\prod_iA_i$ has empty interior. For instance, $\prod_n(-1,1)$ has empty
+interior in $\R^\N$, although each factor $(-1,1)$ is open in $\R$.
 
 % ---------------------------------------------------------------------
 \solution{products:exr:diagonal}
-For $x\ne y$, a basic neighbourhood $U\times V$ of $(x,y)$ misses the diagonal
-iff $U\cap V=\varnothing$. So the complement of the diagonal is open iff any
-two distinct points have disjoint neighbourhoods. If $f\colon X\to Y$ is
-continuous and $Y$ Hausdorff, the graph is the preimage of the diagonal of
-$Y\times Y$ under the continuous map $(x,y)\mapsto(f(x),y)$, hence closed.
+Let $\Delta=\{(x,x):x\in X\}$ be the diagonal. A point $(x,y)$ of $X\times
+X$ is outside $\Delta$ if and only if $x\ne y$. For sets $U,V\subset X$,
+\[
+  (U\times V)\cap\Delta=\{(z,z):z\in U\cap V\},
+\]
+so $U\times V$ misses $\Delta$ if and only if $U\cap V=\varnothing$.
+
+\emph{If $X$ is Hausdorff, $\Delta$ is closed.} Let $(x,y)\notin\Delta$,
+that is, $x\ne y$. Choose disjoint open sets $U\ni x$ and $V\ni y$. Then
+$U\times V$ is an open set of $X\times X$ containing $(x,y)$, and it misses
+$\Delta$ because $U\cap V=\varnothing$. So the complement of $\Delta$ is a
+neighbourhood of each of its points; hence it is open, and $\Delta$ is
+closed.
+
+\emph{If $\Delta$ is closed, $X$ is Hausdorff.} Let $x\ne y$. The point
+$(x,y)$ belongs to the open set $(X\times X)\setminus\Delta$, so there is a
+basic set $U\times V$, with $U,V$ open in $X$, such that $(x,y)\in U\times
+V\subset(X\times X)\setminus\Delta$
+(Proposition~\ref*{book-products:prop:base}). Then $x\in U$, $y\in V$, and
+$U\cap V=\varnothing$ because $U\times V$ misses $\Delta$.
+
+\emph{Graphs.} Let $f\colon X\to Y$ be continuous, with $Y$ Hausdorff, and
+let $\Gamma=\{(x,f(x)):x\in X\}\subset X\times Y$ be its graph. Define
+$g\colon X\times Y\to Y\times Y$ by $g(x,y)=(f(x),y)$. Its components are
+$f\circ\pi_1$ and $\pi_2$, which are continuous; so $g$ is continuous
+(Theorem~\ref*{book-products:thm:universal}). A point $(x,y)$ is in
+$\Gamma$ if and only if $y=f(x)$, that is, if and only if $g(x,y)$ is in
+the diagonal $\Delta_Y$ of $Y\times Y$. So $\Gamma=g^{-1}(\Delta_Y)$, the
+preimage of a closed set under a continuous map; hence $\Gamma$ is closed.
 
 % ---------------------------------------------------------------------
 \solution{products:exr:complete}
-Let $(x^{(k)})$ be $d$-Cauchy. Fix $n$ and $0<\eps<1$. If
-$d(x^{(k)},x^{(m)})<2^{-n}\eps$, then
+Here $d(x,y)=\sum_{n\ge1}2^{-n}\min\{\abs{x_n-y_n},1\}$. Each term of a
+series of non-negative terms is at most the sum, so for every $n$
 \[
-  \min\bigl\{\abs{x^{(k)}_n-x^{(m)}_n},1\bigr\}<\eps,
+  2^{-n}\min\{\abs{x_n-y_n},1\}\le d(x,y).
 \]
-so $\abs{x^{(k)}_n-x^{(m)}_n}<\eps$. Each coordinate sequence is Cauchy in
-$\R$, hence converges, to $x_n$ say. Then $x^{(k)}\to x$ coordinatewise, that
-is, in the product topology, which is the topology of $d$
-(Theorem~\ref*{book-products:thm:countable-metric}). So $d(x^{(k)},x)\to0$.
+Let $(x^{(k)})_{k\ge1}$ be a $d$-Cauchy sequence in $\R^\N$.
+
+\emph{Each coordinate sequence is Cauchy.} Fix $n$ and $0<\eps<1$. There
+is $K$ with $d(x^{(k)},x^{(m)})<2^{-n}\eps$ for all $k,m\ge K$. For such
+$k,m$,
+\[
+  2^{-n}\min\bigl\{\abs{x^{(k)}_n-x^{(m)}_n},1\bigr\}
+  \le d(x^{(k)},x^{(m)})<2^{-n}\eps,
+  \qquad\text{so}\qquad
+  \min\bigl\{\abs{x^{(k)}_n-x^{(m)}_n},1\bigr\}<\eps<1 .
+\]
+A minimum of two numbers that is less than $1$ is not the number $1$, so
+$\abs{x^{(k)}_n-x^{(m)}_n}<\eps$. Thus $(x^{(k)}_n)_{k\ge1}$ is a Cauchy
+sequence in $\R$; since $\R$ is complete, it converges, to a number $x_n$.
+
+\emph{The sequence converges for $d$.} Let $x=(x_n)_{n\ge1}\in\R^\N$. By
+construction, $x^{(k)}_n\to x_n$ for every $n$; so $x^{(k)}\to x$ in the
+product topology (Theorem~\ref*{book-products:thm:universal}). The product
+topology is the topology of the metric $d$
+(Theorem~\ref*{book-products:thm:countable-metric}); hence $x^{(k)}\to x$
+in $(\R^\N,d)$, that is, $d(x^{(k)},x)\to0$. Every Cauchy sequence
+converges: $d$ is complete.
 
 % ---------------------------------------------------------------------
 \solution{products:exr:second-countable}
-Let $\mathcal B_n$ be a countable base of $X_n$. The sets $\prod_nU_n$ with
-$U_n\in\mathcal B_n$ for $n\le N$ and $U_n=X_n$ for $n>N$, for all $N$, form a
-countable family. It is a base: a basic open set of the product restricts
-finitely many coordinates to open sets $V_n$, and around a point $x$ we may
-shrink each $V_n$ to a member of $\mathcal B_n$ containing $x_n$.
+Let $X=\prod_{n\ge1}X_n$.
 
-For separability, let $D_n$ be countable and dense in $X_n$, and fix
-$a\in\prod X_n$. The set $D$ of points $x$ with $x_n\in D_n$ for $n\le N$ and
-$x_n=a_n$ for $n>N$, for some $N$, is countable. A non-empty basic open set
-restricts finitely many coordinates, say those $\le N$, to non-empty open
-sets $V_n$; choosing $x_n\in D_n\cap V_n$ for $n\le N$ gives a point of $D$ in
-it.
+\emph{Second countability.} Let $\mathcal B_n$ be a countable base of
+$X_n$. For $N\ge1$, let $\mathcal C_N$ be the family of the sets
+$\prod_nU_n$ with $U_n\in\mathcal B_n$ for $n\le N$ and $U_n=X_n$ for $n>N$.
+A member of $\mathcal C_N$ is determined by the choice of
+$(U_1,\dots,U_N)\in\mathcal B_1\times\dots\times\mathcal B_N$, a finite
+product of countable sets; so $\mathcal C_N$ is countable, and
+$\mathcal C=\bigcup_N\mathcal C_N$ is countable, as a countable union of
+countable sets. The members of $\mathcal C$ are open in $X$.
+
+$\mathcal C$ is a base: let $G$ be open in $X$ and $x\in G$. There is a
+basic set $\prod_nV_n$ with $x\in\prod_nV_n\subset G$; choose $N$ with
+$V_n=X_n$ for $n>N$. For $n\le N$, the set $V_n$ is open and contains
+$x_n$, so there is $U_n\in\mathcal B_n$ with $x_n\in U_n\subset V_n$. With
+$U_n=X_n$ for $n>N$, the set $\prod_nU_n$ is in $\mathcal C_N$ and
+$x\in\prod_nU_n\subset\prod_nV_n\subset G$.
+
+\emph{Separability.} If some $X_n$ is empty, $X$ is empty and separable.
+Otherwise let $D_n$ be countable and dense in $X_n$, and fix a point
+$a\in X$. For $N\ge1$, let $E_N$ be the set of points $x$ with $x_n\in D_n$
+for $n\le N$ and $x_n=a_n$ for $n>N$. The set $E_N$ is in bijection with
+$D_1\times\dots\times D_N$, so it is countable, and $D=\bigcup_NE_N$ is
+countable. $D$ is dense: let $G$ be a non-empty open set of $X$. It
+contains a non-empty basic set $\prod_nV_n$; choose $N$ with $V_n=X_n$ for
+$n>N$. For $n\le N$, the set $V_n$ is open and non-empty, so it contains a
+point $x_n\in D_n$. With $x_n=a_n$ for $n>N$, the point $x=(x_n)$ is in
+$E_N\subset D$ and in $\prod_nV_n\subset G$. So $D$ meets every non-empty
+open set.
 
 % ---------------------------------------------------------------------
 \solution{products:exr:swap}
-$(x,y)\mapsto(y,x)$ is continuous, its components being the projections, and
-it is its own inverse (with the roles exchanged). Similarly
-$((x,y),z)\mapsto(x,(y,z))$ has continuous components, and so does its
-inverse. If $f\colon X\to X'$ and $g\colon Y\to Y'$ are homeomorphisms,
-$f\times g\colon(x,y)\mapsto(f(x),g(y))$ has continuous components
-$f\circ\pi_1$, $g\circ\pi_2$, and its inverse is $f^{-1}\times g^{-1}$.
+In each case we use that a map into a product is continuous when its
+components are (Theorem~\ref*{book-products:thm:universal}), and that the
+projections are continuous.
+
+\emph{$X\times Y\cong Y\times X$.} The map $\sigma\colon X\times Y\to
+Y\times X$, $\sigma(x,y)=(y,x)$, has the components $\pi_2$ and $\pi_1$
+(the projections of $X\times Y$), so it is continuous. The map
+$\tau\colon Y\times X\to X\times Y$, $\tau(y,x)=(x,y)$, is continuous for
+the same reason, and $\tau\circ\sigma$ and $\sigma\circ\tau$ are the
+identities. So $\sigma$ is a homeomorphism.
+
+\emph{$(X\times Y)\times Z\cong X\times(Y\times Z)$.} Let
+$\varphi((x,y),z)=(x,(y,z))$. Write $p_1\colon(X\times Y)\times Z\to X\times
+Y$ and $p_2\colon(X\times Y)\times Z\to Z$ for the projections, and
+$q_1,q_2$ for the projections of $X\times Y$ onto $X$ and $Y$. The first
+component of $\varphi$ is $q_1\circ p_1$, continuous as a composition. The
+second component is the map $((x,y),z)\mapsto(y,z)$ into $Y\times Z$, whose
+components are $q_2\circ p_1$ and $p_2$; so it is continuous. Hence
+$\varphi$ is continuous. The inverse $(x,(y,z))\mapsto((x,y),z)$ is
+continuous by the same argument with the roles of the two sides exchanged.
+
+\emph{Products of homeomorphisms.} Let $f\colon X\to X'$ and $g\colon Y\to
+Y'$ be homeomorphisms. The map $f\times g\colon X\times Y\to X'\times Y'$,
+$(x,y)\mapsto(f(x),g(y))$, has the components $f\circ\pi_1$ and
+$g\circ\pi_2$, so it is continuous. In the same way $f^{-1}\times g^{-1}$ is
+continuous, and it is the inverse of $f\times g$.
 
 % ---------------------------------------------------------------------
 \solution{products:exr:box-first}
-Let $N_1,N_2,\dots$ be neighbourhoods of $0$ in the box topology. Each
-contains a box $\prod_nU^{(k)}_n$ around $0$, and $U^{(k)}_k$ contains an
-interval $(-r_k,r_k)$. Let $V=\prod_n(-\frac{r_n}2,\frac{r_n}2)$, a box
-neighbourhood of $0$. For each $k$, the point with $k$-th coordinate
-$\frac34r_k$ and all other coordinates $0$ lies in $\prod_nU^{(k)}_n\subset
-N_k$ but not in $V$. So no $N_k$ is contained in $V$, and the $N_k$ do not
-form a neighbourhood base. The box topology is not first countable, hence not
-metrizable.
+We show that no countable family of neighbourhoods of $0=(0,0,\dots)$ is a
+neighbourhood base at $0$. Let $N_1,N_2,\dots$ be neighbourhoods of $0$ in
+the box topology. For each $k$, the set $N_k$ contains a box
+$\prod_nU^{(k)}_n$ with $0\in U^{(k)}_n$ and $U^{(k)}_n$ open in $\R$ for
+every $n$. In particular the $k$-th factor $U^{(k)}_k$ of the $k$-th box is
+an open set containing $0$, so there is $r_k>0$ with
+$(-r_k,r_k)\subset U^{(k)}_k$. Let
+\[
+  V=\prod_{n\ge1}\bigl(-\tfrac{r_n}2,\tfrac{r_n}2\bigr),
+\]
+an open set of the box topology containing $0$. For each $k$, let $z^{(k)}$
+be the point with $k$-th coordinate $\frac34r_k$ and all other coordinates
+$0$. Then $z^{(k)}\in\prod_nU^{(k)}_n\subset N_k$, because
+$\frac34r_k\in(-r_k,r_k)\subset U^{(k)}_k$ and $0\in U^{(k)}_n$ for $n\ne
+k$; and $z^{(k)}\notin V$, because $\frac34r_k\ge\frac{r_k}2$. So no $N_k$
+is contained in $V$: the family $(N_k)$ is not a neighbourhood base at $0$.
+Hence $\R^\N$ with the box topology is not first countable, and therefore
+not metrizable (Theorem~\ref*{book-bases-neighbourhoods:thm:metric}).
