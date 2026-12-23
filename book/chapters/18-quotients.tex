@@ -36,6 +36,14 @@ compactness argument.}
 \label{quotients:sec:quotient}
 % =====================================================================
 
+Take the interval $[0,1]$ and glue its end $0$ to its end $1$: the result is
+a loop. As a set, the loop is $[0,1]$ in which $0$ and $1$ have become one
+point, and there is a surjection $q$ from $[0,1]$ onto the loop that is
+injective except for $q(0)=q(1)$. Which subsets of the loop should be open?
+The gluing map $q$ must be continuous, so a set $V$ can be open only if
+$q^{-1}(V)$ is open in $[0,1]$. The quotient topology declares open
+\emph{all} the sets that pass this test.
+
 \begin{definition}[Quotient topology, quotient map]
 \label{quotients:def:quotient}
 Let $X$ be a space and $q\colon X\to Y$ a surjection onto a set $Y$. The
@@ -59,15 +67,63 @@ Let $q\colon X\to Y$ be a surjection from a space $X$ onto a set $Y$.
 \end{proposition}
 
 \begin{proof}
-(i) $q^{-1}(\varnothing)=\varnothing$ and $q^{-1}(Y)=X$ are open, and
-preimages commute with unions and intersections
-(\cref{sets:prop:preimages}), so unions and finite intersections of sets of
-the quotient topology are in it. (ii) $q$ is continuous for it by
-definition; if $q$ is continuous for a topology $\topo$ on $Y$, every
-$V\in\topo$ has $q^{-1}(V)$ open, so $V$ is in the quotient topology.
-(iii) $q^{-1}(Y\setminus F)=X\setminus q^{-1}(F)$, so $Y\setminus F$ is open
-iff $q^{-1}(F)$ is closed.
+Let $\topo_q=\{V\subset Y:q^{-1}(V)\text{ is open in }X\}$.
+
+(i) The sets $q^{-1}(\varnothing)=\varnothing$ and $q^{-1}(Y)=X$ are open in
+$X$, so $\varnothing,Y\in\topo_q$. Let $(V_i)_{i\in I}$ be a family of
+members of $\topo_q$. By \cref{sets:prop:preimages}~(i),
+\[
+  q^{-1}\Bigl(\bigcup_iV_i\Bigr)=\bigcup_iq^{-1}(V_i),
+\]
+a union of open sets of $X$; hence $\bigcup_iV_i\in\topo_q$. For
+$V,V'\in\topo_q$, the same proposition gives $q^{-1}(V\cap
+V')=q^{-1}(V)\cap q^{-1}(V')$, an intersection of two open sets of $X$;
+hence $V\cap V'\in\topo_q$.
+
+(ii) The map $q$ is continuous for $\topo_q$: the preimage of a member of
+$\topo_q$ is open by the definition of $\topo_q$. Now let $\topo$ be any
+topology on $Y$ for which $q$ is continuous. Every $V\in\topo$ has
+$q^{-1}(V)$ open in $X$, that is, $V\in\topo_q$. Thus
+$\topo\subset\topo_q$: the topology $\topo_q$ is finer than every topology
+that makes $q$ continuous.
+
+(iii) By \cref{sets:prop:preimages}~(i), $q^{-1}(Y\setminus F)=X\setminus
+q^{-1}(F)$. So $F$ is closed in $Y$ if and only if $Y\setminus F\in\topo_q$,
+if and only if $X\setminus q^{-1}(F)$ is open in $X$, if and only if
+$q^{-1}(F)$ is closed in $X$.
 \end{proof}
+
+\begin{intuition}
+The product topology is the \emph{coarsest} topology making the maps
+\emph{out of} the new space (the projections) continuous. The quotient
+topology is the \emph{finest} topology making the map \emph{into} the new
+space (the gluing map $q$) continuous. A quotient map is more than a
+continuous surjection: continuity says that $q^{-1}(V)$ is open when $V$
+is open, and a quotient map also satisfies the converse.
+\end{intuition}
+
+\begin{example*}[A quotient topology computed by hand]
+Let $q\colon\R\to Y=\{-1,0,1\}$ be the sign map: $q(x)=-1$ for $x<0$,
+$q(0)=0$ and $q(x)=1$ for $x>0$. The set $Y$ has eight subsets; we compute
+the preimage of each one and keep the subsets whose preimage is open in
+$\R$.
+\begin{center}
+\begin{tabular}{l|cccccccc}
+$V$ & $\varnothing$ & $\{-1\}$ & $\{1\}$ & $\{-1,1\}$ & $Y$ & $\{0\}$ &
+$\{-1,0\}$ & $\{0,1\}$\\\hline
+$q^{-1}(V)$ & $\varnothing$ & $(-\infty,0)$ & $(0,\infty)$ &
+$\R\setminus\{0\}$ & $\R$ & $\{0\}$ & $(-\infty,0]$ & $[0,\infty)$\\
+open in $\R$? & yes & yes & yes & yes & yes & no & no & no
+\end{tabular}
+\end{center}
+So the quotient topology is
+$\{\varnothing,\{-1\},\{1\},\{-1,1\},Y\}$. The only open set containing the
+point $0$ is $Y$, which also contains the point $1$; hence the points $0$
+and $1$ have no disjoint neighbourhoods: this quotient of the metric space
+$\R$ is not Hausdorff, and therefore not metrizable. The set $\{0\}$ is
+closed in $Y$, in agreement with \cref{quotients:prop:quotient-topology}~(iii):
+its preimage $\{0\}$ is closed in $\R$.
+\end{example*}
 
 \begin{theorem}[Universal property]
 \label{quotients:thm:universal}
@@ -76,9 +132,57 @@ if and only if $g\circ q$ is continuous.
 \end{theorem}
 
 \begin{proof}
-$(g\circ q)^{-1}(W)=q^{-1}(g^{-1}(W))$, which is open iff $g^{-1}(W)$ is
-open.
+Let $Z$ be a space and $g\colon Y\to Z$ a map. A quotient map is
+continuous (\cref{quotients:prop:quotient-topology}~(ii)). So if $g$ is
+continuous, then $g\circ q$ is continuous, as a composition of continuous
+maps.
+
+Conversely, assume that $g\circ q$ is continuous, and let $W$ be open in
+$Z$. Then
+\[
+  q^{-1}\bigl(g^{-1}(W)\bigr)=(g\circ q)^{-1}(W)
+\]
+is open in $X$. Since $q$ is a quotient map, a subset of $Y$ whose preimage
+under $q$ is open in $X$ is open in $Y$; hence $g^{-1}(W)$ is open in $Y$.
+Therefore $g$ is continuous.
 \end{proof}
+
+\begin{figure}[H]
+\begin{minipage}[c]{0.34\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \node (X) at (0,1.7) {$X$};
+  \node (Y) at (0,0) {$Y$};
+  \node (Z) at (2.3,0) {$Z$};
+  \draw[->] (X) -- node[left,font=\small] {$q$} (Y);
+  \draw[->] (Y) -- node[below,font=\small] {$g$} (Z);
+  \draw[->] (X) -- node[above right,font=\small] {$h=g\circ q$} (Z);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.62\linewidth}
+\caption{The universal property of a quotient map $q\colon X\to Y$
+(\cref{quotients:thm:universal}): a map $g$ out of $Y$ is continuous exactly
+when the map $h=g\circ q$ out of $X$ is continuous. A map $h$ out of $X$ is
+of the form $g\circ q$ exactly when $h$ is constant on the fibres of $q$.}
+\label{quotients:fig:triangle}
+\end{minipage}
+\end{figure}
+
+\paragraph{Maps out of a quotient.} The theorem is mostly used in the
+following form. Let $q\colon X\to Y$ be a quotient map and $h\colon X\to Z$
+a continuous map that is \emph{constant on the fibres of $q$}:
+\[
+  q(x)=q(x')\quad\Longrightarrow\quad h(x)=h(x') .
+\]
+Then there is exactly one map $g\colon Y\to Z$ with $g\circ q=h$, and $g$
+is continuous. To define $g$ at a point $y\in Y$, choose $x\in X$ with
+$q(x)=y$ ($q$ is surjective) and put $g(y)=h(x)$; the value does not depend
+on the choice of $x$, because $h$ is constant on the fibre $q^{-1}(\{y\})$.
+By construction $g(q(x))=h(x)$ for every $x$, and no other map has this
+property, since every point of $Y$ is some $q(x)$. Finally $g\circ q=h$ is
+continuous; therefore, by \cref{quotients:thm:universal}, $g$ is continuous.
+So \emph{a continuous map on $Y$ is the same thing as a continuous map on
+$X$ that is constant on the fibres of $q$}.
 
 \begin{proposition}[Recognizing quotient maps]
 \label{quotients:prop:recognize}
@@ -87,13 +191,30 @@ Compositions of quotient maps are quotient maps.
 \end{proposition}
 
 \begin{proof}
-If $V$ is open, $q^{-1}(V)$ is open by continuity. Conversely, let
-$q^{-1}(V)$ be open. If $q$ is open, then $V=q(q^{-1}(V))$ (surjectivity) is
-open. If $q$ is closed, then $q^{-1}(Y\setminus V)=X\setminus q^{-1}(V)$ is
-closed, so $Y\setminus V=q(q^{-1}(Y\setminus V))$ is closed, and $V$ is
-open. If $q_1,q_2$ are
-quotient maps, $(q_2\circ q_1)^{-1}(V)$ is open iff $q_2^{-1}(V)$ is open iff
-$V$ is open.
+Let $q\colon X\to Y$ be a continuous surjection, and $V\subset Y$. If $V$
+is open, then $q^{-1}(V)$ is open by continuity. We must show the converse:
+if $q^{-1}(V)$ is open in $X$, then $V$ is open in $Y$. Since $q$ is
+surjective,
+\[
+  q\bigl(q^{-1}(B)\bigr)=B\qquad\text{for every }B\subset Y
+\]
+(\cref{sets:prop:preimages}~(iii)). Assume that $q^{-1}(V)$ is open.
+
+\emph{If $q$ is open}, then $V=q(q^{-1}(V))$ is the image of an open set;
+hence $V$ is open.
+
+\emph{If $q$ is closed}, consider the complement. The set
+$q^{-1}(Y\setminus V)=X\setminus q^{-1}(V)$ is closed in $X$, so its image
+$q(q^{-1}(Y\setminus V))=Y\setminus V$ is closed in $Y$; hence $V$ is open.
+
+\emph{Compositions.} Let $q_1\colon X\to Y$ and $q_2\colon Y\to Z$ be
+quotient maps. The map $q_2\circ q_1$ is surjective, and for $V\subset Z$,
+\[
+  (q_2\circ q_1)^{-1}(V)=q_1^{-1}\bigl(q_2^{-1}(V)\bigr).
+\]
+This set is open in $X$ if and only if $q_2^{-1}(V)$ is open in $Y$
+(because $q_1$ is a quotient map), if and only if $V$ is open in $Z$
+(because $q_2$ is a quotient map).
 \end{proof}
 
 \begin{proposition}[Compact domains]
@@ -103,21 +224,167 @@ closed map, hence a quotient map.
 \end{proposition}
 
 \begin{proof}
-A closed subset $F$ of the compact space $X$ is compact, so $q(F)$ is compact
-(\cref{metric-compactness:thm:image}), hence closed in the metric space $Y$.
+Let $q\colon X\to Y$ be such a map and $F\subset X$ a closed set. A closed
+subset of a compact space is compact
+(\cref{metric-compactness:prop:subsets}~(ii)), so $F$ is compact. The image
+of a compact space under a continuous map is compact
+(\cref{metric-compactness:thm:image}, applied to $q|_F$), so $q(F)$ is
+compact. A compact subset of a metric space is closed
+(\cref{metric-compactness:prop:subsets}~(i)); therefore $q(F)$ is closed
+in $Y$. So $q$ is a closed map, and a quotient map by
+\cref{quotients:prop:recognize}.
 \end{proof}
 
 \Cref{ch:compactness} extends this to compact spaces and Hausdorff targets.
 
-An equivalence relation $\sim$ on $X$ defines the set $X/{\sim}$ of
-equivalence classes and the surjection $q(x)=[x]$; with the quotient topology,
-$X/{\sim}$ is the \emph{quotient space}. A subset of $X$ is \emph{saturated} if
-it is a union of classes, that is, of the form $q^{-1}(B)$; so the open sets of
-$X/{\sim}$ correspond to the saturated open sets of $X$. Conversely, every
-surjection $f\colon X\to Y$ defines the relation $x\sim_fx'$ iff
-$f(x)=f(x')$, whose classes are the fibres of $f$. For $A\subset X$, the
-space $X/A$ is obtained by collapsing $A$ to a point: the classes are $A$ and
-the singletons outside $A$.
+\begin{pitfall}[Continuous surjections that are not quotient maps;
+quotient maps that are not open]
+\emph{(a)} The map $f\colon[0,2\pi)\to S^1$, $f(t)=(\cos t,\sin t)$, is a
+continuous bijection (\cref{continuity:ex:homeo}~(c)), and it is not a
+quotient map. The set $A=[0,\pi)$ is open in $[0,2\pi)$, and
+$A=f^{-1}(f(A))$ because $f$ is injective. But $f(A)$ is not open in $S^1$:
+it contains the point $f(0)=(1,0)$, and the points
+$f(2\pi-\frac1n)$, which converge to $(1,0)$, are not in $f(A)$, because
+$2\pi-\frac1n\notin A$ and $f$ is injective. So $V=f(A)$ has an open
+preimage without being open. \Cref{quotients:prop:compact} does not apply:
+$[0,2\pi)$ is not compact.
+
+\emph{(b)} The map $q\colon[0,1]\to S^1$, $q(t)=(\cos2\pi t,\sin2\pi t)$, is
+a quotient map by \cref{quotients:prop:compact}; it is closed, and it is
+not open. The set $[0,\frac12)$ is open in $[0,1]$. Its image contains
+$q(0)=(1,0)$ and does not contain the points $q(1-\frac1n)$, $n\ge3$, which
+converge to $q(1)=(1,0)$: the only point $t\in[0,1]$ with
+$q(t)=q(1-\frac1n)$ is $t=1-\frac1n$ itself, and $1-\frac1n\ge\frac23$ is
+not in $[0,\frac12)$. So $q([0,\frac12))$ is not open in $S^1$.
+\end{pitfall}
+
+\paragraph{Quotients by equivalence relations.} An equivalence relation $\sim$ on a space $X$ defines the set $X/{\sim}$ of
+equivalence classes $[x]=\{x'\in X:x'\sim x\}$ and the surjection
+$q\colon X\to X/{\sim}$, $q(x)=[x]$, called the \emph{canonical
+projection}. With the quotient topology of $q$, the set $X/{\sim}$ is the
+\emph{quotient space}; the map $q$ is then a quotient map by definition.
+Conversely, every surjection $f\colon X\to Y$ defines the equivalence
+relation
+\[
+  x\sim_fx'\quad\Longleftrightarrow\quad f(x)=f(x'),
+\]
+whose classes are the fibres $f^{-1}(\{y\})$, $y\in Y$.
+
+A gluing is usually described by a few identifications only, such as
+``$0\sim1$ on $[0,1]$''. This means the smallest equivalence relation
+containing them: here the classes are $\{0,1\}$ and the one-point sets
+$\{t\}$, $0<t<1$. For a non-empty subset $A\subset X$, the space $X/A$ is
+obtained by \emph{collapsing $A$ to a point}: the classes are $A$ and the
+one-point sets $\{x\}$, $x\notin A$.
+
+\paragraph{Saturated sets.} For $A\subset X$, the set
+\[
+  q^{-1}(q(A))=\{x\in X:x\sim a\text{ for some }a\in A\}
+\]
+is the union of the classes that meet $A$; it contains $A$. The set $A$ is
+\emph{saturated} if $A=q^{-1}(q(A))$, that is, if $A$ contains the whole
+class of each of its points. Every preimage $q^{-1}(B)$, $B\subset
+X/{\sim}$, is saturated: a point equivalent to a point of $q^{-1}(B)$ has
+the same image under $q$, so it is in $q^{-1}(B)$.
+
+The open sets of the quotient correspond to the saturated open sets of
+$X$:
+\begin{equation}
+\label{quotients:eq:saturated}
+  \text{for } U\subset X \text{ saturated:}\qquad
+  q(U)\text{ is open in }X/{\sim}
+  \iff U\text{ is open in }X,
+\end{equation}
+and every open set $V$ of $X/{\sim}$ is of the form $q(U)$ with $U$
+saturated and open, namely $U=q^{-1}(V)$. For the equivalence in
+\eqref{quotients:eq:saturated}: by the definition of the quotient topology,
+$q(U)$ is open if and only if $q^{-1}(q(U))$ is open in $X$, and
+$q^{-1}(q(U))=U$ because $U$ is saturated. For the second statement,
+$q^{-1}(V)$ is open and saturated, and $q(q^{-1}(V))=V$ because $q$ is
+surjective.
+
+For an open set $U$ that is \emph{not} saturated, $q(U)$ is open if and
+only if the larger set $q^{-1}(q(U))$ is open, which can fail.
+
+\begin{example*}[Open sets of the glued interval]
+Let $X=[0,1]$ with $0\sim1$, and $q\colon X\to X/{\sim}$ the canonical
+projection (\cref{quotients:fig:saturated}).
+\begin{enumerate}[label=(\alph*)]
+  \item The set $U_1=[0,\frac14)$ is open in $[0,1]$, and not saturated: it
+        contains $0$ without containing the equivalent point $1$. The union
+        of the classes meeting $U_1$ is
+        $q^{-1}(q(U_1))=[0,\frac14)\cup\{1\}$, which is not open in $[0,1]$:
+        no interval $(1-\eps,1]$ is contained in it. Hence $q(U_1)$ is
+        \emph{not} open in the quotient.
+  \item The set $U_2=[0,\frac14)\cup(\frac34,1]$ is open in $[0,1]$ and
+        saturated: it contains both $0$ and $1$, and the other classes are
+        one-point sets. Hence, by \eqref{quotients:eq:saturated}, $q(U_2)$
+        is an open set of the quotient containing the glued point
+        $[0]=[1]$.
+\end{enumerate}
+A neighbourhood of the glued point must contain points on both sides of
+it. That is what makes the glued interval a loop: the points
+$q(1-\frac1n)$ converge to $q(1)=q(0)$, because $q$ is continuous, although
+$1-\frac1n$ is far from $0$ in $[0,1]$.
+\end{example*}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  % ----- left: U_1 -----
+  \begin{scope}
+    \draw[thick] (0,0) -- (4,0);
+    \draw[line width=3pt,bookpitfall] (0,0) -- (1,0);
+    \fill[bookpitfall] (0,0) circle (2.2pt);
+    \draw[bookpitfall,fill=white,thick] (1,0) circle (2pt);
+    \fill (4,0) circle (1.6pt);
+    \node[below,font=\small] at (0,-0.1) {$0$};
+    \node[below,font=\small] at (1,-0.1) {$\frac14$};
+    \node[below,font=\small] at (4,-0.1) {$1$};
+    \node[bookpitfall,above,font=\small] at (0.5,0.1) {$U_1$};
+    \draw[->,gray] (2,-0.75) -- node[right,font=\small,black] {$q$} (2,-1.45);
+    \draw[thick] (2,-2.7) circle (1);
+    \draw[line width=3pt,bookpitfall] (3,-2.7) arc (0:90:1);
+    \fill[bookpitfall] (3,-2.7) circle (2.2pt);
+    \draw[bookpitfall,fill=white,thick] (2,-1.7) circle (2pt);
+    \node[right,font=\small] at (3.1,-2.7) {$[0]=[1]$};
+    \node[bookpitfall,font=\small] at (3.25,-1.75) {$q(U_1)$};
+    \node[font=\small] at (2,-4.05) {not saturated: $q(U_1)$ is not open};
+  \end{scope}
+  % ----- right: U_2 -----
+  \begin{scope}[xshift=7.6cm]
+    \draw[thick] (0,0) -- (4,0);
+    \draw[line width=3pt,bookdef] (0,0) -- (1,0);
+    \draw[line width=3pt,bookdef] (3,0) -- (4,0);
+    \fill[bookdef] (0,0) circle (2.2pt);
+    \fill[bookdef] (4,0) circle (2.2pt);
+    \draw[bookdef,fill=white,thick] (1,0) circle (2pt);
+    \draw[bookdef,fill=white,thick] (3,0) circle (2pt);
+    \node[below,font=\small] at (0,-0.1) {$0$};
+    \node[below,font=\small] at (1,-0.1) {$\frac14$};
+    \node[below,font=\small] at (3,-0.1) {$\frac34$};
+    \node[below,font=\small] at (4,-0.1) {$1$};
+    \node[bookdef,above,font=\small] at (2,0.1) {$U_2$ (two pieces)};
+    \draw[->,gray] (2,-0.75) -- node[right,font=\small,black] {$q$} (2,-1.45);
+    \draw[thick] (2,-2.7) circle (1);
+    \draw[line width=3pt,bookdef] (2,-3.7) arc (-90:90:1);
+    \fill[bookdef] (3,-2.7) circle (2.2pt);
+    \draw[bookdef,fill=white,thick] (2,-1.7) circle (2pt);
+    \draw[bookdef,fill=white,thick] (2,-3.7) circle (2pt);
+    \node[right,font=\small] at (3.1,-2.7) {$[0]=[1]$};
+    \node[bookdef,font=\small] at (3.25,-1.75) {$q(U_2)$};
+    \node[font=\small] at (2,-4.05) {saturated and open: $q(U_2)$ is open};
+  \end{scope}
+\end{tikzpicture}
+\caption{The interval $[0,1]$ with $0\sim1$, and its quotient drawn as a
+circle; $t$ increases anticlockwise from the glued point $[0]=[1]$. Left:
+the open set $U_1=[0,\frac14)$ (red) contains $0$ and not $1$; its image is
+an arc that contains the glued point and nothing on the other side of it,
+so the image is not open. Right: the open set
+$U_2=[0,\frac14)\cup(\frac34,1]$ (green) is saturated; its image is an open
+arc around the glued point. Hollow dots are excluded end points.}
+\label{quotients:fig:saturated}
+\end{figure}
 
 % =====================================================================
 \section{Homeomorphisms from quotients}
@@ -134,14 +401,82 @@ $Y$ a metric space, $X/{\sim_f}\cong Y$.
 \end{theorem}
 
 \begin{proof}
-$\bar f$ is well defined and bijective by the definition of $\sim_f$, and
-continuous because $\bar f\circ q=f$ (\cref{quotients:thm:universal}). For
-$V\subset Y$, $q^{-1}(\bar f^{-1}(V))=f^{-1}(V)$. So $\bar f^{-1}(V)$ is open
-in the quotient iff $f^{-1}(V)$ is open in $X$. Hence $\bar f$ is open
-(equivalently $\bar f^{-1}$ is continuous) iff every $V$ with $f^{-1}(V)$ open
-is open, that is, iff $f$ is a quotient map. The last statement follows from
-\cref{quotients:prop:compact}.
+Let $q\colon X\to X/{\sim_f}$ be the canonical projection
+(\cref{quotients:fig:induced}).
+
+\emph{$\bar f$ is a well-defined bijection.} If $[x]=[x']$, then
+$x\sim_fx'$, that is, $f(x)=f(x')$; so the value $f(x)$ depends only on
+the class $[x]$, and $\bar f$ is well defined. If $\bar f([x])=\bar
+f([x'])$, then $f(x)=f(x')$, that is, $x\sim_fx'$, so $[x]=[x']$: $\bar f$
+is injective. Every $y\in Y$ is $f(x)=\bar f([x])$ for some $x$, because $f$
+is surjective: $\bar f$ is surjective.
+
+\emph{$\bar f$ is continuous.} By construction $\bar f\circ q=f$, which is
+continuous, and $q$ is a quotient map; therefore, by
+\cref{quotients:thm:universal}, $\bar f$ is continuous.
+
+\emph{The homeomorphism criterion.} For $V\subset Y$,
+\[
+  q^{-1}\bigl(\bar f^{-1}(V)\bigr)=(\bar f\circ q)^{-1}(V)=f^{-1}(V).
+\]
+By the definition of the quotient topology, a subset of $X/{\sim_f}$ is open
+if and only if its preimage under $q$ is open in $X$. Hence
+\begin{equation}
+\label{quotients:eq:induced}
+  \bar f^{-1}(V)\text{ is open in }X/{\sim_f}
+  \iff f^{-1}(V)\text{ is open in }X .
+\end{equation}
+The continuous bijection $\bar f$ is a homeomorphism if and only if it is
+an open map (\cref{continuous-maps:prop:open-bijection}). Since $\bar f$ is
+a bijection, the subsets of $X/{\sim_f}$ are exactly the sets
+$O=\bar f^{-1}(V)$ with $V\subset Y$, and then $\bar f(O)=V$. So $\bar f$ is
+open if and only if
+\[
+  \text{for every }V\subset Y:\qquad
+  \bar f^{-1}(V)\text{ open in }X/{\sim_f}\ \Longrightarrow\ V\text{ open in
+  }Y .
+\]
+By \eqref{quotients:eq:induced} this condition reads: if $f^{-1}(V)$ is
+open in $X$, then $V$ is open in $Y$. Together with the continuity of $f$
+(if $V$ is open, then $f^{-1}(V)$ is open), this is the definition of a
+quotient map. Hence $\bar f$ is a homeomorphism if and only if $f$ is a
+quotient map.
+
+\emph{The compact case.} If $X$ is a compact metric space and $Y$ a metric
+space, then $f$ is a quotient map by \cref{quotients:prop:compact}.
 \end{proof}
+
+\begin{figure}[H]
+\begin{minipage}[c]{0.34\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \node (X) at (0,1.7) {$X$};
+  \node (Q) at (0,0) {$X/{\sim_f}$};
+  \node (Y) at (2.6,0) {$Y$};
+  \draw[->] (X) -- node[left,font=\small] {$q$} (Q);
+  \draw[->] (Q) -- node[below,font=\small] {$\bar f$} (Y);
+  \draw[->] (X) -- node[above right,font=\small] {$f$} (Y);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.62\linewidth}
+\caption{The induced map of \cref{quotients:thm:induced}: $f=\bar f\circ
+q$. The projection $q$ glues the points that $f$ sends to the same point,
+and nothing else; so $\bar f$ is a bijection. The map $\bar f$ is a
+homeomorphism exactly when $f$ is a quotient map.}
+\label{quotients:fig:induced}
+\end{minipage}
+\end{figure}
+
+\begin{pitfall}[A continuous bijection is not enough]
+The induced map $\bar f$ is always a continuous bijection, but it is a
+homeomorphism only when $f$ is a quotient map. The map
+$f\colon[0,2\pi)\to S^1$, $f(t)=(\cos t,\sin t)$, is injective; so
+$\sim_f$ is equality, every class is a one-point set, $q$ is a
+homeomorphism of $[0,2\pi)$ onto $[0,2\pi)/{\sim_f}$, and $\bar f$ is $f$
+up to this renaming. The quotient is a half-open interval, not a circle:
+$f$ is not a quotient map (the pitfall of \cref{quotients:sec:quotient}),
+and $\bar f$ is a continuous bijection that is not a homeomorphism.
+\end{pitfall}
 
 \begin{keyidea}
 To identify a gluing, find a continuous surjection from the original space
@@ -150,67 +485,31 @@ original space is compact and the target metric (or Hausdorff), the gluing
 \emph{is} the known space.
 \end{keyidea}
 
-\begin{example}[Classical identifications]
-\label{quotients:ex:identifications}
-Each map below is a continuous surjection from a compact subset of a
-Euclidean space onto a subset of a Euclidean space, identifying exactly the
-indicated points; by \cref{quotients:thm:induced} the quotient is homeomorphic
-to the image. In (a)--(c), $(\cos2\pi t,\sin2\pi t)$ determines $t$ modulo
-$1$, so two points of $[0,1]$ have the same image iff they are equal or are
-$0$ and $1$; in (c) the four corners are therefore identified with each
-other, as the two rules generate. (For the torus of revolution, the first
-two coordinates determine $2\pi x$ modulo $2\pi$ and the radius
-$2+\cos2\pi y\ge1$, which with $\sin2\pi y$ determines $y$ modulo $1$.)
-\begin{enumerate}[label=(\alph*)]
-  \item \emph{Circle.} $[0,1]$ with $0\sim1$: $t\mapsto(\cos2\pi t,\sin2\pi
-        t)$ onto $S^1$.
-  \item \emph{Cylinder.} $[0,1]^2$ with $(0,y)\sim(1,y)$:
-        $(x,y)\mapsto(\cos2\pi x,\sin2\pi x,y)$ onto $S^1\times[0,1]$.
-  \item \emph{Torus.} $[0,1]^2$ with $(0,y)\sim(1,y)$ and $(x,0)\sim(x,1)$:
-        $(x,y)\mapsto\bigl((2+\cos2\pi y)\cos2\pi x,(2+\cos2\pi
-        y)\sin2\pi x,\sin2\pi y\bigr)$, onto a torus of revolution in $\R^3$;
-        also $(x,y)\mapsto(e^{2\pi ix},e^{2\pi iy})$ onto $S^1\times S^1$.
-  \item \emph{Möbius band.} $[0,1]^2$ with $(0,y)\sim(1,1-y)$: the map
-        \[
-          (x,y)\mapsto\bigl((1+s\cos\pi x)\cos2\pi x,\ (1+s\cos\pi x)
-          \sin2\pi x,\ s\sin\pi x\bigr),\quad s=y-\tfrac12 ,
-        \]
-        a segment of length $1$ turning half a turn while its centre goes
-        once around the unit circle. Since $\abs s\le\frac12$, the factor
-        $1+s\cos\pi x\ge\frac12$ is positive, so the first two coordinates
-        determine $2\pi x$ modulo $2\pi$. For $x\in(0,1)$, the pair
-        $(s\cos\pi x,s\sin\pi x)$ then determines $s$. The points with $x=0$
-        go to $(1+s,0,0)$ and those with $x=1$ to $(1-s,0,0)$, which agree
-        exactly when $s'=-s$, that is, $y'=1-y$.
-  \item \emph{Sphere.} The closed disc $D^n$ with its boundary $S^{n-1}$
-        collapsed to a point is homeomorphic to $S^n$: send $x\in D^n$ to the
-        point of $S^n$ at angle $\pi\norm x$ from the north pole in the
-        direction of $x$, that is,
-        $x\mapsto\bigl(\sin(\pi\norm x)\frac x{\norm x},\cos(\pi\norm x)\bigr)$
-        for $x\ne0$ and $0\mapsto(0,\dots,0,1)$. The angle $\pi\norm x$ and the
-        direction $\frac x{\norm x}$ determine the image when $\norm x<1$, and
-        the image is the south pole exactly when $\norm x=1$. The map is
-        continuous (at $0$ because $\sin(\pi\norm x)\to0$ and
-        $\cos(\pi\norm x)\to1$) and onto: a point $(\sin\theta\,v,\cos\theta)$
-        with $\theta\in(0,\pi)$ and $\norm v=1$ is the image of
-        $\frac\theta\pi v$.
-  \item \emph{Projective spaces.} $\R P^n=S^n/(x\sim-x)$, the space of lines
-        through $0$ in $\R^{n+1}$. The map $x\mapsto xx^\top$ from $S^n$ to
-        symmetric matrices identifies exactly $x$ and $-x$: if
-        $xx^\top=yy^\top$, applying both sides to $y$ gives
-        $(x\cdot y)x=y$, and $\norm y=1$ forces $x\cdot y=\pm1$. Its image is
-        the set of rank-one orthogonal projections ($xx^\top$ is the
-        orthogonal projection onto $\R x$, and a rank-one orthogonal
-        projection onto $\R x$, $\norm x=1$, is $xx^\top$). So $\R P^n$ is
-        homeomorphic to the set of
-        rank-one orthogonal projections in $\R^{(n+1)\times(n+1)}$, a compact
-        subset of a Euclidean space; in particular it is metrizable.
-\end{enumerate}
-\end{example}
+In the examples below, each map $f$ is continuous because its coordinates
+are sums and products of continuous functions of the coordinates, and its
+domain $X$ is a closed and bounded subset of a Euclidean space, hence a
+compact metric space (\cref{metric-compactness:thm:heine-borel}). By
+\cref{quotients:thm:induced}, the quotient $X/{\sim_f}$ is then
+homeomorphic to the image $f(X)$. What must be checked each time is that
+$\sim_f$ is the announced gluing: \emph{which pairs of distinct points have
+the same image?} We use one fact about the circle
+$S^1=\{(u,v)\in\R^2:u^2+v^2=1\}$:
+\begin{equation}
+\label{quotients:eq:circle}
+  (\cos2\pi t,\sin2\pi t)=(\cos2\pi t',\sin2\pi t')
+  \iff t-t'\in\Z ,
+\end{equation}
+and every point of $S^1$ is $(\cos2\pi t,\sin2\pi t)$ for some
+$t\in[0,1]$. For $t,t'\in[0,1]$ we have $\abs{t-t'}\le1$, so $t-t'\in\Z$
+means: $t=t'$, or $\{t,t'\}=\{0,1\}$. We write $e^{2\pi it}$ for the point
+$(\cos2\pi t,\sin2\pi t)$ of $S^1\subset\R^2=\C$.
 
-\begin{figure}[ht]
+The gluings of the square treated in (b)--(d) are drawn in
+\cref{quotients:fig:gluing}.
+
+\begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=1.25,>=Stealth]
+\begin{tikzpicture}[scale=1.05,>=Stealth]
   \begin{scope}[xshift=0cm]
     \fill[bookaccent!10] (0,0) rectangle (2,2);
     \draw[thick] (0,0) rectangle (2,2);
@@ -251,10 +550,78 @@ opposite directions: $(0,y)\sim(1,1-y)$, a half twist.}
 \label{quotients:fig:gluing}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{example}[Classical identifications]
+\label{quotients:ex:identifications}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Circle.} $[0,1]$ with $0\sim1$. Let $f\colon[0,1]\to S^1$,
+        $f(t)=(\cos2\pi t,\sin2\pi t)$. By \eqref{quotients:eq:circle},
+        $f$ is onto $S^1$, and $f(t)=f(t')$ if and only if $t=t'$ or
+        $\{t,t'\}=\{0,1\}$. So $\sim_f$ is the relation $0\sim1$, and
+        $[0,1]/(0\sim1)\cong S^1$.
+  \item \emph{Cylinder.} $[0,1]^2$ with $(0,y)\sim(1,y)$ for every $y$. Let
+        $f(x,y)=(\cos2\pi x,\sin2\pi x,y)$, onto $S^1\times[0,1]\subset\R^3$.
+        Two points $(x,y)$, $(x',y')$ have the same image if and only if
+        $y=y'$ and ($x=x'$ or $\{x,x'\}=\{0,1\}$). So the quotient is
+        homeomorphic to the cylinder $S^1\times[0,1]$.
+  \item \emph{Torus.} $[0,1]^2$ with $(0,y)\sim(1,y)$ and
+        $(x,0)\sim(x,1)$. Let $g(x,y)=(e^{2\pi ix},e^{2\pi iy})$, onto
+        $S^1\times S^1\subset\R^4$. By \eqref{quotients:eq:circle},
+        $g(x,y)=g(x',y')$ if and only if
+        \[
+          (x=x'\text{ or }\{x,x'\}=\{0,1\})\quad\text{and}\quad
+          (y=y'\text{ or }\{y,y'\}=\{0,1\}).
+        \]
+        This is the equivalence relation generated by the two rules. Its
+        classes are: the pairs $\{(0,y),(1,y)\}$ and $\{(x,0),(x,1)\}$ for
+        $0<x,y<1$; the set of the four corners, which all have the image
+        $(1,1)\in\C^2$ (the two rules give
+        $(0,0)\sim(1,0)\sim(1,1)\sim(0,1)$); and the one-point sets inside
+        the square. So the quotient is homeomorphic to $S^1\times S^1$.
+
+        \tcbbreak % keeps this paragraph on the page of the figure of the torus
+        The quotient is also homeomorphic to a torus of revolution in
+        $\R^3$ (\cref{quotients:fig:torus}), the image of
+        \[
+          T(x,y)=\bigl((2+\cos2\pi y)\cos2\pi x,\ (2+\cos2\pi
+          y)\sin2\pi x,\ \sin2\pi y\bigr).
+        \]
+        We check that $T$ identifies the same points as $g$. The first two
+        coordinates of $T(x,y)$ form the point of $\R^2$ with polar radius
+        $\rho=2+\cos2\pi y\ge1$ and direction $e^{2\pi ix}$. Since
+        $\rho>0$, they determine $\rho$ and $e^{2\pi ix}$; then
+        $\cos2\pi y=\rho-2$ and the third coordinate $\sin2\pi y$
+        determine $e^{2\pi iy}$. So $T(x,y)$ determines $g(x,y)$, and
+        conversely $T(x,y)$ is computed from $g(x,y)$. Hence
+        $T(x,y)=T(x',y')$ if and only if $g(x,y)=g(x',y')$.
+\end{enumerate}
+\end{example}
+
+\begin{figure}[H]
+\begin{minipage}[t]{0.47\linewidth}
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=9cm,height=6.5cm,view={50}{40},axis lines=none,
+\begin{axis}[width=16cm,view={30}{55},axis lines=none,
+  unit vector ratio*=1 1 1,
+  colormap={books}{color=(bookaccent!30) color=(bookaccent!80)}]
+  \addplot3[surf,shader=faceted interp,faceted color=bookaccent!60,
+    domain=0:1,y domain=0:1,samples=37,samples y=19,z buffer=sort]
+    ({(2+cos(deg(2*pi*y)))*cos(deg(2*pi*x))},
+     {(2+cos(deg(2*pi*y)))*sin(deg(2*pi*x))},
+     {sin(deg(2*pi*y))});
+\end{axis}
+\end{tikzpicture}
+\caption{The torus of revolution of \cref{quotients:ex:identifications}~(c),
+the image of the map $T$: a circle of radius $1$ (parameter $y$) whose
+centre goes once around the circle of radius $2$ in the horizontal plane
+(parameter $x$). Gluing the two vertical sides of the square closes the
+ring; gluing the two horizontal sides closes the tube.}
+\label{quotients:fig:torus}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm,height=5.0cm,view={50}{40},axis lines=none,
   colormap={books}{color=(bookaccent!30) color=(bookaccent!80)}]
   \addplot3[surf,shader=faceted interp,faceted color=bookaccent!60,
     domain=0:1,y domain=-0.5:0.5,samples=60,samples y=8,z buffer=sort]
@@ -263,38 +630,158 @@ opposite directions: $(0,y)\sim(1,1-y)$, a half twist.}
      {y*sin(deg(pi*x))});
 \end{axis}
 \end{tikzpicture}
-\caption{The image of the map of \cref{quotients:ex:identifications}~(d): a
-segment of length $1$ whose centre goes once around the unit circle while it
-turns half a turn. The map identifies $(0,y)$ with $(1,1-y)$ and nothing else,
-so the Möbius band of the gluing diagram is homeomorphic to this surface.}
+\caption{The image of the map $M$ of
+\cref{quotients:ex:identifications}~(d): a segment of length $1$ whose
+centre goes once around the unit circle while the segment makes half a
+turn. The map identifies $(0,y)$ with $(1,1-y)$ and nothing else, so the
+Möbius band of the gluing diagram is homeomorphic to this surface.}
 \label{quotients:fig:mobius}
+\end{minipage}
 \end{figure}
+
+\begin{example*}[Classical identifications, continued: the Möbius band]
+\begin{enumerate}[label=(\alph*),start=4]
+  \item \emph{Möbius band.} $[0,1]^2$ with $(0,y)\sim(1,1-y)$. Write
+        $s=y-\frac12\in[-\frac12,\frac12]$ and let
+        \[
+          M(x,y)=\bigl((1+s\cos\pi x)\cos2\pi x,\ (1+s\cos\pi x)
+          \sin2\pi x,\ s\sin\pi x\bigr).
+        \]
+        The image is swept by a segment of length $1$ (parameter $s$)
+        that makes half a turn while its centre ($s=0$) goes once around
+        the unit circle (\cref{quotients:fig:mobius}). We check the
+        identifications. Since $\abs s\le\frac12$, the factor
+        $\rho=1+s\cos\pi x$ satisfies $\rho\ge\frac12>0$; so the first
+        two coordinates determine $\rho$ and $e^{2\pi ix}$. By
+        \eqref{quotients:eq:circle}, $e^{2\pi ix}$ determines $x$ when
+        $0<x<1$, and tells whether $x\in\{0,1\}$.
+
+        \emph{Case $0<x<1$.} The image determines $x$, then the numbers
+        $s\cos\pi x=\rho-1$ and $s\sin\pi x$ (the third coordinate), hence
+        \[
+          s=(s\cos\pi x)\cos\pi x+(s\sin\pi x)\sin\pi x .
+        \]
+        So $M$ is injective on the points with $0<x<1$, and no such point
+        has the image of a point with $x\in\{0,1\}$.
+
+        \emph{Case $x\in\{0,1\}$.} Here $\cos2\pi x=1$ and
+        $\sin2\pi x=\sin\pi x=0$, with $\cos0=1$ and $\cos\pi=-1$:
+        \[
+          M(0,y)=(1+s,0,0),\qquad M(1,y')=(1-s',0,0),
+          \qquad s=y-\tfrac12,\ s'=y'-\tfrac12 .
+        \]
+        Two points on the same vertical side have the same image only if
+        they are equal. And $M(0,y)=M(1,y')$ if and only if $s'=-s$, that
+        is, $y'-\frac12=\frac12-y$, that is, $y'=1-y$.
+
+        So $M$ identifies exactly $(0,y)$ with $(1,1-y)$: the quotient is
+        homeomorphic to the surface $M([0,1]^2)\subset\R^3$.
+\end{enumerate}
+\end{example*}
+
+\begin{example*}[Classical identifications, continued: spheres and
+projective spaces]
+Let $D^n=\{x\in\R^n:\norm x\le1\}$ be the closed unit ball and
+$S^n=\{x\in\R^{n+1}:\norm x=1\}$ the unit sphere, for the Euclidean norm.
+\begin{enumerate}[label=(\alph*),start=5]
+  \item \emph{Sphere.} The ball $D^n$ with its boundary $S^{n-1}$
+        collapsed to a point is homeomorphic to $S^n$. Send $x\in D^n$ to
+        the point of $S^n$ at angle $\pi\norm x$ from the north pole
+        $(0,\dots,0,1)$, in the direction of $x$:
+        \[
+          \phi(x)=\Bigl(\sin(\pi\norm x)\frac x{\norm x},\
+          \cos(\pi\norm x)\Bigr)\in\R^n\times\R
+          \quad(x\ne0),\qquad\phi(0)=(0,\dots,0,1).
+        \]
+        The point $\phi(x)$ is on $S^n$, because
+        $\sin^2(\pi\norm x)+\cos^2(\pi\norm x)=1$. The map $\phi$ is
+        continuous at $0$, because
+        $\norm{\sin(\pi\norm x)\frac x{\norm x}}=\abs{\sin(\pi\norm x)}\to0$
+        and $\cos(\pi\norm x)\to1$ as $x\to0$. It is onto: a point of $S^n$
+        is $(\sin\theta\,v,\cos\theta)$ with $\theta\in[0,\pi]$ and
+        $\norm v=1$, and it is the image of $\frac\theta\pi v$. If
+        $\norm x<1$, the last coordinate $\cos(\pi\norm x)$ determines
+        $\norm x$ ($\cos$ is injective on $[0,\pi]$), and then, for
+        $x\ne0$, the first $n$ coordinates determine $\frac x{\norm x}$;
+        so $\phi$ is injective on the open ball. And $\phi(x)$ is the
+        south pole $(0,\dots,0,-1)$ exactly when $\cos(\pi\norm x)=-1$,
+        that is, when $\norm x=1$. So $\phi$ identifies exactly the points
+        of $S^{n-1}$ with each other: $D^n/S^{n-1}\cong S^n$.
+  \item \emph{Projective spaces.} $\R P^n=S^n/(x\sim-x)$ is the space of
+        lines through $0$ in $\R^{n+1}$: each line meets $S^n$ in two
+        opposite points. The map $P(x)=xx^\top$ from $S^n$ to the symmetric
+        $(n+1)\times(n+1)$ matrices is continuous (its entries are the
+        products $x_ix_j$), and $P(-x)=P(x)$. Conversely, if
+        $xx^\top=yy^\top$ with $\norm x=\norm y=1$, apply both matrices to
+        the vector $y$:
+        \[
+          x\,(x\cdot y)=xx^\top y=yy^\top y=y\,(y\cdot y)=y .
+        \]
+        So $y=(x\cdot y)\,x$; taking norms, $1=\abs{x\cdot y}$, hence
+        $y=x$ or $y=-x$. Thus $P$ identifies exactly $x$ and $-x$. The
+        matrix $xx^\top$ is the orthogonal projection onto the line $\R x$
+        (it sends $v$ to $(x\cdot v)\,x$), and every orthogonal projection
+        of rank one is the projection onto a line $\R x$ with $\norm x=1$.
+        So $\R P^n$ is homeomorphic to the set of orthogonal projections
+        of rank one in $\R^{(n+1)\times(n+1)}$, a compact subset of a
+        Euclidean space; in particular $\R P^n$ is metrizable.
+\end{enumerate}
+\end{example*}
 
 \begin{example}[Quotients by groups]
 \label{quotients:ex:groups}
-If a group $G$ acts on $X$ by homeomorphisms, the relation $x\sim y$ iff
-$y=gx$ for some $g\in G$ is an equivalence relation (by the identity,
-inverses and products in $G$), whose classes are the orbits; the quotient is
-the orbit space $X/G$. For instance, with $\Z$ acting on $\R$ by the
-translations $t\mapsto t+n$, and $\Z^n$ on $\R^n$ likewise,
-$\R/\Z\cong S^1$ and $\R^n/\Z^n\cong(S^1)^n$, the $n$-torus. The map
-$p(t)=e^{2\pi it}$ is continuous, surjective, and
-identifies exactly the points differing by an integer. It is open: every
-open subset of $\R$ is a union of intervals $(a,b)$ with $b-a<1$, and $p$
-maps such an interval onto $S^1$ minus the closed arc
-$\{e^{2\pi it}:b\le t\le a+1\}$, the image of a compact set, hence compact
-and closed. So $p$ is a quotient map (\cref{quotients:prop:recognize}), and
-$\R/\Z\cong S^1$ by \cref{quotients:thm:induced}. For $\R^n$, the map
-$(t_i)\mapsto(p(t_i))$ is open as well, since it maps a box $\prod_i(a_i,b_i)$
-onto the product of the open sets $p((a_i,b_i))$, and every open set of
-$\R^n$ is a union of boxes. Here the domain is not compact, and
-openness replaces the compactness argument.
+A group $G$ \emph{acts on $X$ by homeomorphisms} if each $g\in G$ gives a
+homeomorphism $x\mapsto gx$ of $X$, with $ex=x$ for the identity $e$ of $G$
+and $(gh)x=g(hx)$. The relation ``$x\sim y$ iff $y=gx$ for some $g\in G$''
+is then an equivalence relation: it is reflexive by $x=ex$, symmetric
+because $y=gx$ gives $x=g^{-1}y$, and transitive because $y=gx$ and $z=hy$
+give $z=(hg)x$. Its classes are the \emph{orbits} $\{gx:g\in G\}$, and the
+quotient is the \emph{orbit space} $X/G$.
+
+\emph{The circle as $\R/\Z$.} The group $\Z$ acts on $\R$ by the
+translations $t\mapsto t+n$; two real numbers are in the same orbit if and
+only if they differ by an integer. Let $p\colon\R\to S^1$, $p(t)=e^{2\pi
+it}$. The map $p$ is continuous and surjective, and by
+\eqref{quotients:eq:circle}, $p(t)=p(t')$ if and only if $t-t'\in\Z$: the
+relation $\sim_p$ is the orbit relation. The domain $\R$ is not compact, so
+\cref{quotients:prop:compact} does not apply; we show instead that $p$ is
+open.
+
+Let $a<b$ with $b-a<1$. We claim that
+\[
+  p\bigl((a,b)\bigr)=S^1\setminus p\bigl([b,a+1]\bigr).
+\]
+Every point of $S^1$ is $p(t)$ for some $t\in[a,a+1)$ (subtract a suitable
+integer), and $[a,a+1)=\{a\}\cup(a,b)\cup[b,a+1)$ with $p(a)=p(a+1)$; so
+$S^1=p((a,b))\cup p([b,a+1])$. The two sets are disjoint: if $t\in(a,b)$
+and $t'\in[b,a+1]$, then $-1<t-t'<0$, so $t-t'\notin\Z$ and $p(t)\ne
+p(t')$. This proves the claim. The interval $[b,a+1]$ is compact, so its
+image $p([b,a+1])$ is compact (\cref{metric-compactness:thm:image}), hence
+closed in $S^1$; therefore $p((a,b))$ is open in $S^1$. Every open subset
+of $\R$ is a union of intervals $(a,b)$ with $b-a<1$, and the image of a
+union is the union of the images; hence $p$ is open. So $p$ is a quotient
+map (\cref{quotients:prop:recognize}), and by \cref{quotients:thm:induced}
+\[
+  \R/\Z\cong S^1 .
+\]
+
+\emph{The $n$-torus as $\R^n/\Z^n$.} The group $\Z^n$ acts on $\R^n$ by
+translations. Let $p^n\colon\R^n\to(S^1)^n$,
+$p^n(t_1,\dots,t_n)=(p(t_1),\dots,p(t_n))$. It is continuous, because its
+components are (\cref{products:thm:universal}), surjective, and
+$p^n(t)=p^n(t')$ if and only if $t-t'\in\Z^n$. It is open: the boxes
+$\prod_i(a_i,b_i)$ with $b_i-a_i<1$ form a base of $\R^n$, and $p^n$ maps
+such a box onto $\prod_ip((a_i,b_i))$, a product of open sets of $S^1$,
+which is open in $(S^1)^n$. Hence $p^n$ is a quotient map and
+$\R^n/\Z^n\cong(S^1)^n$, the \emph{$n$-torus}. Here the domain is not
+compact, and openness replaces the compactness argument.
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
+\begin{minipage}[c]{0.46\linewidth}
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=7cm,height=7.5cm,view={25}{20},axis lines=none,
+\begin{axis}[width=6.4cm,height=6.9cm,view={25}{20},axis lines=none,
   xmin=-1.3,xmax=1.3,ymin=-1.3,ymax=1.3,zmin=-0.9,zmax=2.6,clip=false]
   \addplot3[thick,bookaccent,domain=0:2.5,samples=200,samples y=0]
     ({cos(deg(2*pi*x))},{sin(deg(2*pi*x))},{x});
@@ -312,12 +799,16 @@ openness replaces the compactness argument.
   \node[bookdef,font=\small] at (axis cs:1.35,0,-1.05) {$S^1$};
 \end{axis}
 \end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\linewidth}
 \caption{The quotient map $t\mapsto e^{2\pi it}$ of \cref{quotients:ex:groups},
-with the real line drawn as a helix above the circle so that the map is the
+with the real line (blue) drawn as a helix above the circle (green) so that
+the map is the
 vertical projection. The points $0.15$, $1.15$ and $2.15$ (red), which differ by
 integers, lie above one another and are sent to the same point of $S^1$ (the
 lowest red point): the circle is $\R/\Z$.}
 \label{quotients:fig:helix}
+\end{minipage}
 \end{figure}
 
 \begin{mlthread}[Symmetries and invariant models]
@@ -338,25 +829,86 @@ discontinuous on the circle.
 \label{quotients:sec:pathologies}
 % =====================================================================
 
+The quotients of \cref{quotients:sec:homeomorphisms} are homeomorphic to
+subsets of Euclidean spaces, so they are metrizable. In general a quotient
+of a metric space need not even be Hausdorff; the sign map of
+\cref{quotients:sec:quotient} was a first example. In each example below,
+$q$ is the canonical projection, and we use \eqref{quotients:eq:saturated}:
+the preimage under $q$ of an open set of the quotient is a saturated open
+set.
+
 \begin{example}[Non-Hausdorff quotients]
 \label{quotients:ex:non-hausdorff}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item $\R/\Q$: identify $x\sim y$ when $x-y\in\Q$. Every non-empty open
-        set of the quotient has a saturated open preimage, which contains an
-        interval $I$ and all its rational translates, hence $I+\Q=\R$; so
-        the quotient topology is indiscrete
-        (\cref{quotients:exr:rationals}).
-  \item $\R/(0,1)$, collapsing an open interval: the point $[\frac12]$ and
-        the point $[0]$ cannot be separated, since every saturated open set
-        containing $0$ meets $(0,1)$, hence contains $(0,1)$, a class: every
-        open set containing $[0]$ contains $[\frac12]$.
+  \item $\R/\Q$: identify $x\sim y$ when $x-y\in\Q$. Let $V$ be a non-empty
+        open set of the quotient. Its preimage $q^{-1}(V)$ is a non-empty
+        saturated open set of $\R$; so it contains an interval $(a,b)$,
+        $a<b$, and with each of its points $x$ the whole class $x+\Q$. Let
+        $z\in\R$. There is a rational $r$ with $z-b<r<z-a$; then
+        $z-r\in(a,b)\subset q^{-1}(V)$, and $z=(z-r)+r\sim z-r$, so $z\in
+        q^{-1}(V)$. Thus $q^{-1}(V)=\R$ and $V$ is the whole quotient. The
+        only open sets are $\varnothing$ and $\R/\Q$: the quotient topology
+        is indiscrete (\cref{quotients:exr:rationals}), although $\R/\Q$ is
+        an uncountable set.
+  \item $\R/(0,1)$, collapsing the open interval $(0,1)$ to a point: the
+        points $[0]=\{0\}$ and $[\frac12]=(0,1)$ are distinct and cannot be
+        separated. Let $V$ be an open set of the quotient containing $[0]$.
+        Its preimage $q^{-1}(V)$ is an open set of $\R$ containing $0$, so
+        it contains some $(-\eps,\eps)$, which meets $(0,1)$. Since
+        $q^{-1}(V)$ is saturated and meets the class $(0,1)$, it contains
+        $(0,1)$; hence $[\frac12]\in V$. Every open set containing $[0]$
+        contains $[\frac12]$.
   \item \emph{The line with two origins}: two copies of $\R$ glued along
-        $\R\setminus\{0\}$. Every point has a neighbourhood homeomorphic to
-        $\R$, but the two origins cannot be separated
+        $\R\setminus\{0\}$, that is, $(\R\times\{0,1\})/{\sim}$ with
+        $(x,0)\sim(x,1)$ for $x\ne0$ (\cref{quotients:fig:two-origins}).
+        Every point has an open neighbourhood homeomorphic to
+        $\R$, but the two origins $[(0,0)]$ and $[(0,1)]$ cannot be
+        separated: every neighbourhood of one origin contains the points
+        $[(x,0)]=[(x,1)]$ with $0<\abs x<\eps$ for some $\eps>0$, and so
+        does every neighbourhood of the other
         (\cref{quotients:exr:two-origins}).
 \end{enumerate}
 \end{example}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[thick] (-5,0) -- (-0.07,0);
+  \draw[thick] (0.07,0) -- (5,0);
+  \node[font=\small,right] at (5,0) {$x$};
+  % neighbourhood of o_0
+  \draw[bookaccent,very thick] (-2.6,0.2) -- (-0.3,0.2) -- (0,0.6)
+     -- (0.3,0.2) -- (2.6,0.2);
+  \node[bookaccent] at (-2.64,0.2) {$($};
+  \node[bookaccent] at (2.64,0.2) {$)$};
+  \fill[bookaccent] (0,0.6) circle (2.2pt);
+  \node[bookaccent,font=\small,above] at (0,0.66) {$o_0$};
+  \node[bookaccent,font=\small,above] at (1.5,0.26) {$V_0$};
+  \node[font=\small,above] at (-2.64,0.36) {$-\eps$};
+  \node[font=\small,above] at (2.64,0.36) {$\eps$};
+  % neighbourhood of o_1
+  \draw[bookdef,very thick] (-1.5,-0.2) -- (-0.3,-0.2) -- (0,-0.6)
+     -- (0.3,-0.2) -- (1.5,-0.2);
+  \node[bookdef] at (-1.54,-0.2) {$($};
+  \node[bookdef] at (1.54,-0.2) {$)$};
+  \fill[bookdef] (0,-0.6) circle (2.2pt);
+  \node[bookdef,font=\small,below] at (0,-0.66) {$o_1$};
+  \node[bookdef,font=\small,below] at (0.9,-0.26) {$V_1$};
+  \node[font=\small,below] at (-1.54,-0.36) {$-\delta$};
+  \node[font=\small,below] at (1.54,-0.36) {$\delta$};
+\end{tikzpicture}
+\caption{The line with two origins of
+\cref{quotients:ex:non-hausdorff}~(c): one point $[(x,0)]=[(x,1)]$ for each
+$x\ne0$ (black line), and two origins $o_0=[(0,0)]$ (blue dot) and
+$o_1=[(0,1)]$ (green dot). The neighbourhood $V_0$ of $o_0$ (blue, drawn
+just above the line) consists of $o_0$ and the points with
+$0<\abs x<\eps$; the neighbourhood $V_1$ of $o_1$ (green, drawn just below
+the line) consists of $o_1$ and the points with $0<\abs x<\delta$. The two
+neighbourhoods share the points with $0<\abs x<\min\{\eps,\delta\}$,
+here $\delta<\eps$.}
+\label{quotients:fig:two-origins}
+\end{figure}
 
 \begin{proposition}
 \label{quotients:prop:hausdorff}
@@ -368,11 +920,37 @@ Hausdorff.
 \end{proposition}
 
 \begin{proof}
-Points of a Hausdorff space are closed, and classes are their preimages. For
-the second statement, $\bar f$ is a continuous injection into a Hausdorff
-space: disjoint open sets separating $\bar f(a)$ and $\bar f(b)$ pull back to
-disjoint open sets separating $a$ and $b$.
+Let $q\colon X\to X/{\sim}$ be the canonical projection.
+
+\emph{Classes are closed.} Assume that $X/{\sim}$ is Hausdorff, and let
+$c=[x]$ be a point of $X/{\sim}$. The one-point set $\{c\}$ is closed: each
+other point $c'$ has an open neighbourhood that does not contain $c$, by the
+Hausdorff property, and the union of these neighbourhoods is the complement
+of $\{c\}$. The class of $x$, as a subset of $X$, is $q^{-1}(\{c\})$, the
+preimage of a closed set under the continuous map $q$; hence the class is
+closed in $X$.
+
+\emph{The induced map.} The map $\bar f$ is well defined and continuous by
+the paragraph ``Maps out of a quotient'' of \cref{quotients:sec:quotient}:
+$f$ is continuous and constant on the fibres of $q$, which are the classes.
+Assume that $\bar f$ is injective, and let $a\ne b$ in $X/{\sim}$. Then
+$\bar f(a)\ne\bar f(b)$, and since $Y$ is Hausdorff there are disjoint open
+sets $U\ni\bar f(a)$ and $V\ni\bar f(b)$ in $Y$. The sets $\bar f^{-1}(U)$
+and $\bar f^{-1}(V)$ are open in $X/{\sim}$ because $\bar f$ is continuous,
+they contain $a$ and $b$ respectively, and
+\[
+  \bar f^{-1}(U)\cap\bar f^{-1}(V)=\bar f^{-1}(U\cap V)=\varnothing .
+\]
+So $X/{\sim}$ is Hausdorff.
 \end{proof}
+
+The first statement explains \cref{quotients:ex:non-hausdorff}~(a) and (b)
+at once: the class $\Q$ of $0$ is not closed in $\R$, and neither is the
+class $(0,1)$. The condition is not sufficient: in the line with two
+origins every class has one or two points, so every class is closed, and
+the quotient is not Hausdorff. The second statement is the practical test:
+to prove that a quotient is Hausdorff, find a continuous map into a
+Hausdorff space that takes different values on different classes.
 
 % =====================================================================
 \begin{sources}

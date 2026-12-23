@@ -3,61 +3,176 @@
 
 % ---------------------------------------------------------------------
 \solution{quotients:exr:collapse}
-Define $\phi\colon D^n\to S^n\subset\R^n\times\R$ by
-$\phi(x)=\bigl(\sin(\pi\norm x)\frac x{\norm x},\ \cos(\pi\norm x)\bigr)$ for
-$x\ne0$ and $\phi(0)=(0,1)$. It is continuous on $D^n\setminus\{0\}$, and at
-$0$ because $\norm{\sin(\pi\norm x)\frac x{\norm x}}\le\pi\norm x$ and
-$\cos(\pi\norm x)\to1$. Every point of $S^n$ is $(\sin\theta\,u,\cos\theta)$
-with $\theta\in[0,\pi]$ and $u\in S^{n-1}$, which is $\phi(\frac\theta\pi u)$:
-$\phi$ is onto. Points with $\norm x=1$ all go to $(0,-1)$; for $\norm x<1$,
-$\phi(x)$ determines $\theta=\pi\norm x\in[0,\pi)$ and, if $\theta>0$, the
-direction $u$, hence $x$. So $\phi$ identifies exactly the points of
-$S^{n-1}$. $D^n$ is a compact metric space and $S^n$ a metric space, so by
+This is Example~\ref*{book-quotients:ex:identifications}~(e); we give the
+details. Write the points of $\R^{n+1}$ as $(w,z)$ with $w\in\R^n$ and
+$z\in\R$, and define $\phi\colon D^n\to\R^{n+1}$ by
+\[
+  \phi(x)=\Bigl(\sin(\pi\norm x)\frac x{\norm x},\ \cos(\pi\norm x)\Bigr)
+  \quad(x\ne0),\qquad\phi(0)=(0,1).
+\]
+
+\emph{$\phi$ maps into $S^n$.} For $x\ne0$, the vector $\frac x{\norm x}$
+has norm $1$, so
+$\norm{\phi(x)}^2=\sin^2(\pi\norm x)+\cos^2(\pi\norm x)=1$; and
+$\norm{\phi(0)}=1$.
+
+\emph{$\phi$ is continuous.} On $D^n\setminus\{0\}$ it is built from
+continuous functions, with the non-vanishing denominator $\norm x$. At $0$:
+for $x\ne0$,
+\[
+  \Bigl\|\sin(\pi\norm x)\frac x{\norm x}\Bigr\|=\abs{\sin(\pi\norm x)}
+  \le\pi\norm x\to0
+  \qquad\text{and}\qquad\cos(\pi\norm x)\to\cos0=1
+\]
+as $x\to0$; so $\phi(x)\to(0,1)=\phi(0)$.
+
+\emph{$\phi$ is onto.} Let $(w,z)\in S^n$. Since $-1\le z\le1$, there is a
+unique $\theta\in[0,\pi]$ with $z=\cos\theta$, and then
+$\norm w=\sqrt{1-z^2}=\sin\theta$. If $\theta=0$, then $(w,z)=(0,1)=\phi(0)$.
+If $\theta=\pi$, then $(w,z)=(0,-1)=\phi(x)$ for any $x$ with $\norm x=1$.
+If $0<\theta<\pi$, then $w\ne0$; with $u=\frac w{\norm w}$ and
+$x=\frac\theta\pi u$ we get $\norm x=\frac\theta\pi$ and
+$\phi(x)=(\sin\theta\,u,\cos\theta)=(w,z)$.
+
+\emph{Which points are identified.} If $\norm x=1$, then
+$\phi(x)=(0,-1)$. If $\norm x<1$, the last coordinate
+$\cos(\pi\norm x)$ of $\phi(x)$ is $>-1$ and determines
+$\pi\norm x\in[0,\pi)$, because $\cos$ is injective on $[0,\pi]$; if
+moreover $x\ne0$, then $\sin(\pi\norm x)>0$ and the first $n$ coordinates
+determine the direction $\frac x{\norm x}$, hence $x$. So $\phi(x)=\phi(x')$
+with $x\ne x'$ if and only if $\norm x=\norm{x'}=1$: the relation
+$\sim_\phi$ is the collapsing of $S^{n-1}$ to a point.
+
+\emph{Conclusion.} $D^n$ is closed and bounded in $\R^n$, hence a compact
+metric space, and $S^n$ is a metric space. By
 Theorem~\ref*{book-quotients:thm:induced}, $D^n/S^{n-1}\cong S^n$.
 
 % ---------------------------------------------------------------------
 \solution{quotients:exr:rationals}
-Let $V$ be a non-empty open set of $\R/\Q$. Then $q^{-1}(V)$ is a non-empty
-open saturated subset of $\R$: it contains an interval $I$, and with each $x$
-all of $x+\Q$. So it contains $I+\Q=\R$. Hence $V$ is the whole space, and the
-only open sets are $\varnothing$ and $\R/\Q$.
+Let $q\colon\R\to\R/\Q$ be the canonical projection, and let $V$ be a
+non-empty open set of $\R/\Q$. Then $W=q^{-1}(V)$ is a non-empty open
+subset of $\R$, and it is saturated: if $x\in W$ and $r\in\Q$, then
+$q(x+r)=q(x)\in V$, so $x+r\in W$.
+
+Since $W$ is open and non-empty, it contains an interval $(a,b)$ with
+$a<b$. Let $z\in\R$. The interval $(z-b,z-a)$ contains a rational $r$.
+Then $a<z-r<b$, so $z-r\in W$, and $z=(z-r)+r\in W$ by saturation. Hence
+$W=\R$, and $V=q(q^{-1}(V))=q(\R)=\R/\Q$.
+
+So the only open sets of $\R/\Q$ are $\varnothing$ and $\R/\Q$: the
+quotient topology is indiscrete.
 
 % ---------------------------------------------------------------------
 \solution{quotients:exr:two-origins}
-Let $q$ be the quotient map and $U_j=q(\R\times\{j\})$. Its preimage is
-$\R\times\{j\}\cup(\R\setminus\{0\})\times\{1-j\}$, which is open, so $U_j$ is
-open. The restriction of $q$ to $\R\times\{j\}$ is a continuous injection onto
-$U_j$, and it is open: for $W$ open in $\R\times\{j\}$, $q^{-1}(q(W))$ is $W$
-together with the copy of $W\setminus\{(0,j)\}$ in the other line, which is
-open. So $U_j\cong\R$, and every point lies in $U_0$ or $U_1$.
+Let $q\colon X\to X/{\sim}$ be the canonical projection. The classes are
+the pairs $\{(x,0),(x,1)\}$ for $x\ne0$ and the two one-point sets
+$\{(0,0)\}$, $\{(0,1)\}$. The space $X=\R\times\{0,1\}$ is the union of the
+two lines $L_j=\R\times\{j\}$, $j=0,1$; each $L_j$ is open in $X$ (it is
+the product of $\R$ with the open subset $\{j\}$ of the discrete space
+$\{0,1\}$) and homeomorphic to $\R$ by $x\mapsto(x,j)$.
 
-Let $o_j=q(0,j)$. An open set containing $o_0$ has a preimage containing an
-interval $(-\eps,\eps)\times\{0\}$, hence (saturation) the points
-$(x,1)$ with $0<\abs x<\eps$; similarly for $o_1$ with some $\delta$. The two
-open sets then share the points $q(x,0)$, $0<\abs x<\min\{\eps,\delta\}$. So
-$o_0$ and $o_1$ cannot be separated.
+\emph{Neighbourhoods homeomorphic to $\R$.} Let $U_j=q(L_j)$. The union of
+the classes meeting $L_j$ is
+\[
+  q^{-1}(U_j)=L_j\cup\bigl((\R\setminus\{0\})\times\{1-j\}\bigr),
+\]
+which is open in $X$; hence $U_j$ is open in the quotient. The restriction
+$q_j=q|_{L_j}\colon L_j\to U_j$ is continuous and surjective, and it is
+injective, because two distinct points of the same line are never
+equivalent. It is an open map: for $W$ open in $L_j$,
+\[
+  q^{-1}(q_j(W))=W\cup\{(x,1-j):(x,j)\in W,\ x\ne0\},
+\]
+the union of $W$ and of the copy of $W\setminus\{(0,j)\}$ in the other
+line; both are open in $X$, so $q_j(W)$ is open in the quotient, hence in
+$U_j$. Thus $q_j$ is a continuous open bijection, that is, a homeomorphism
+(Proposition~\ref*{book-continuous-maps:prop:open-bijection}), and
+$U_j\cong L_j\cong\R$. Every point of $X/{\sim}$ is in $U_0$ or in $U_1$,
+because $X=L_0\cup L_1$.
+
+\emph{Not Hausdorff.} Let $o_j=q(0,j)$; then $o_0\ne o_1$, because
+$(0,0)\not\sim(0,1)$. Let $V_0$ and $V_1$ be open sets of the quotient with
+$o_0\in V_0$ and $o_1\in V_1$. The set $q^{-1}(V_0)$ is open in $X$ and
+contains $(0,0)$, so it contains $(-\eps,\eps)\times\{0\}$ for some
+$\eps>0$; similarly $q^{-1}(V_1)$ contains $(-\delta,\delta)\times\{1\}$
+for some $\delta>0$. Choose $x$ with $0<\abs x<\min\{\eps,\delta\}$. Then
+$q(x,0)\in V_0$ and $q(x,1)\in V_1$, and $q(x,0)=q(x,1)$ because $x\ne0$.
+So $V_0\cap V_1\ne\varnothing$: the points $o_0$ and $o_1$ have no disjoint
+neighbourhoods.
 
 % ---------------------------------------------------------------------
 \solution{quotients:exr:saturated}
-$q|_U$ is continuous and surjective onto $q(U)$. Let $V\subset q(U)$ with
-$(q|_U)^{-1}(V)=q^{-1}(V)\cap U$ open in $U$. Since $U$ is saturated and
-$V\subset q(U)$, $q^{-1}(V)\subset U$, so $q^{-1}(V)$ is open in $U$, hence in
-$X$ ($U$ is open). Then $V$ is open in $Y$, hence in $q(U)$.
+Here $q(U)$ carries the subspace topology of $Y$. Since $U$ is saturated,
+$q^{-1}(q(U))=U$, which is open in $X$; so $q(U)$ is open in $Y$, because
+$q$ is a quotient map.
+
+The map $q|_U\colon U\to q(U)$ is surjective, and continuous as the
+restriction of a continuous map, regarded as a map into the subspace
+$q(U)$ (Proposition~\ref*{book-continuous-maps:prop:building}~(ii)). Let
+$V\subset q(U)$ be such that $(q|_U)^{-1}(V)=q^{-1}(V)\cap U$ is open in
+$U$; we must show that $V$ is open in $q(U)$. From $V\subset q(U)$ we get
+\[
+  q^{-1}(V)\subset q^{-1}(q(U))=U,
+  \qquad\text{so}\qquad q^{-1}(V)\cap U=q^{-1}(V).
+\]
+Thus $q^{-1}(V)$ is open in $U$, and $U$ is open in $X$; hence $q^{-1}(V)$
+is open in $X$
+(Proposition~\ref*{book-topological-spaces:prop:subspace}~(iii)). Since $q$
+is a quotient map, $V$ is open in $Y$, and therefore $V=V\cap q(U)$ is
+open in $q(U)$. So $q|_U$ is a quotient map.
+
+The hypothesis ``saturated'' cannot be dropped: for the quotient map
+$q\colon[0,1]\to S^1$, $q(t)=(\cos2\pi t,\sin2\pi t)$, the restriction of
+$q$ to $[0,1)$ is a continuous bijection onto $S^1$ that is not a quotient
+map (pitfall after Proposition~\ref*{book-quotients:prop:compact}, with
+$2\pi t$ in place of $t$).
 
 % ---------------------------------------------------------------------
 \solution{quotients:exr:cone}
-The map $(u,t)\mapsto(1-t)u$ from $S^{n-1}\times[0,1]$ onto $D^n$ is
-continuous and surjective. It sends all of $S^{n-1}\times\{1\}$ to $0$ and is
-injective elsewhere: for $t<1$, $(1-t)u$ determines $1-t=\norm{(1-t)u}$ and
-$u$. The domain is compact metric and $D^n$ is metric, so
-$CS^{n-1}\cong D^n$ by Theorem~\ref*{book-quotients:thm:induced}.
+Let $h\colon S^{n-1}\times[0,1]\to D^n$, $h(u,t)=(1-t)u$. It is continuous,
+and it maps into $D^n$ because $\norm{h(u,t)}=1-t\le1$.
+
+\emph{$h$ is onto.} $0=h(u,1)$ for any $u$; and for $y\in D^n$, $y\ne0$,
+we have $y=h\bigl(\frac y{\norm y},1-\norm y\bigr)$.
+
+\emph{Which points are identified.} All the points $(u,1)$ have the image
+$0$, and a point $(u,t)$ with $t<1$ has an image of norm $1-t>0$, different
+from $0$. If $t,t'<1$ and $h(u,t)=h(u',t')$, taking norms gives $1-t=1-t'$,
+so $t=t'$, and then $u=u'$ after division by $1-t>0$. So $h$ identifies
+exactly the points of $S^{n-1}\times\{1\}$ with each other: the relation
+$\sim_h$ is the one that defines the cone.
+
+\emph{Conclusion.} $S^{n-1}\times[0,1]$ is closed and bounded in
+$\R^{n+1}$, hence a compact metric space, and $D^n$ is a metric space. By
+Theorem~\ref*{book-quotients:thm:induced}, $CS^{n-1}\cong D^n$.
 
 % ---------------------------------------------------------------------
 \solution{quotients:exr:two-discs}
-The two copies form the compact metric space $D^2\times\{0,1\}$. Map
-$(x,0)\mapsto(x,\sqrt{1-\norm x^2})$ and $(x,1)\mapsto(x,-\sqrt{1-\norm
-x^2})$, onto the upper and lower closed hemispheres of $S^2$. The map is
-continuous (it is continuous on each of the two open and closed pieces),
-surjective, and identifies exactly $(x,0)$ with $(x,1)$ for $\norm x=1$, both
-going to $(x,0)$. By Theorem~\ref*{book-quotients:thm:induced}, the glued space is
-homeomorphic to $S^2$.
+The two copies of the disc form the space $X=D^2\times\{0,1\}$, a closed
+and bounded subset of $\R^3$, hence a compact metric space; the gluing is
+$(x,0)\sim(x,1)$ for $\norm x=1$. Define $f\colon X\to S^2\subset\R^2\times\R$
+by
+\[
+  f(x,0)=\bigl(x,\sqrt{1-\norm x^2}\bigr),\qquad
+  f(x,1)=\bigl(x,-\sqrt{1-\norm x^2}\bigr).
+\]
+The image of a point is on $S^2$, because
+$\norm x^2+(1-\norm x^2)=1$.
+
+\emph{$f$ is continuous.} The two pieces $D^2\times\{0\}$ and
+$D^2\times\{1\}$ are closed in $X$ and cover $X$, and $f$ is continuous on
+each of them; so $f$ is continuous by gluing
+(Proposition~\ref*{book-continuous-maps:prop:building}~(iii)).
+
+\emph{$f$ is onto.} Let $(x,z)\in S^2$, so $z^2=1-\norm x^2$. If $z\ge0$,
+then $z=\sqrt{1-\norm x^2}$ and $(x,z)=f(x,0)$; if $z\le0$, then
+$(x,z)=f(x,1)$.
+
+\emph{Which points are identified.} On each piece $f$ is injective, since
+the first component of $f(x,j)$ is $x$. And $f(x,0)=f(x',1)$ if and only if
+$x=x'$ and $\sqrt{1-\norm x^2}=-\sqrt{1-\norm x^2}$, that is, $x=x'$ and
+$\norm x=1$. So $\sim_f$ is exactly the gluing.
+
+\emph{Conclusion.} By Theorem~\ref*{book-quotients:thm:induced}, the glued
+space $X/{\sim}$ is homeomorphic to $S^2$: the two discs become the two
+closed hemispheres, glued along the equator.
