@@ -49,8 +49,22 @@ restriction to $S$ is.
 \end{definition}
 
 Compared with continuity, the quantifier ``for all $x$'' has moved past
-``there is $\delta$''. Uniform continuity is a property of the map on a
-set, not at a point.
+``there is $\delta$''. Continuity at every point
+(\cref{continuity:def:local}) says:
+\[
+  \text{for every }z\in X\text{ and every }\eps>0\text{ there is }\delta>0
+  \text{ with }e(f(x),f(z))<\eps\text{ whenever }d(x,z)<\delta,
+\]
+where $\delta$ may depend on $\eps$ \emph{and on $z$}. Uniform continuity
+says:
+\[
+  \text{for every }\eps>0\text{ there is }\delta>0
+  \text{ with }e(f(x),f(y))<\eps\text{ whenever }d(x,y)<\delta,
+\]
+where $\delta$ depends on $\eps$ only. So a uniformly continuous map is
+continuous (use the same $\delta$ at every point $z$); the examples below
+show that the converse fails. Uniform continuity is a property of the map
+on a set, not at a point.
 
 \begin{proposition}[A sequential test]
 \label{uniform-continuity:prop:sequential}
@@ -60,40 +74,43 @@ $e(f(x_n),f(y_n))\ge\eps$ for all $n$.
 \end{proposition}
 
 \begin{proof}
-If the sequences exist, no $\delta$ works for this $\eps$, since
-$d(x_n,y_n)<\delta$ for large $n$. Conversely, if for some $\eps$ no
-$\delta$ works, then for $\delta=\frac1n$ there are $x_n,y_n$ with
-$d(x_n,y_n)<\frac1n$ and $e(f(x_n),f(y_n))\ge\eps$.
+Negating \cref{uniform-continuity:def:uniform}, $f$ is not uniformly
+continuous exactly when
+\[
+  \text{there is }\eps>0\text{ such that for every }\delta>0\text{ some }
+  x,y\in X\text{ have }d(x,y)<\delta\text{ and }e(f(x),f(y))\ge\eps .
+\]
+Suppose the sequences of the statement exist, for some $\eps>0$, and let
+$\delta>0$. Since $d(x_n,y_n)\to0$, some $n$ has $d(x_n,y_n)<\delta$, and
+$e(f(x_n),f(y_n))\ge\eps$: the points $x=x_n$, $y=y_n$ show that this
+$\delta$ does not work. So $f$ is not uniformly continuous.
+
+Conversely, suppose $f$ is not uniformly continuous, and take $\eps$ as in
+the negation. For each $n\in\N$, applying the negation with
+$\delta=\frac1n$ gives points $x_n,y_n$ with $d(x_n,y_n)<\frac1n$ and
+$e(f(x_n),f(y_n))\ge\eps$. Then $d(x_n,y_n)\to0$.
 \end{proof}
 
 \begin{example}
 \label{uniform-continuity:ex:uniform}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item $x\mapsto x^2$ on $\R$ is not uniformly continuous: with
-        $x_n=n+\frac1n$ and $y_n=n$, $x_n^2-y_n^2=2+\frac1{n^2}\ge2$. On
-        every bounded interval $[-a,a]$ it is:
-        $\abs{x^2-y^2}=\abs{x+y}\abs{x-y}\le2a\abs{x-y}$.
-  \item $x\mapsto\frac1x$ on $(0,1]$ is not: $x_n=\frac1n$,
-        $y_n=\frac1{n+1}$, $\frac1{y_n}-\frac1{x_n}=1$. On $[a,1]$ with $a>0$
-        it is: $\abs{\frac1x-\frac1y}=\frac{\abs{x-y}}{xy}\le
-        \frac{\abs{x-y}}{a^2}$.
-  \item $x\mapsto\sqrt x$ on $[0,\infty)$ is uniformly continuous:
-        $\abs{\sqrt x-\sqrt y}\le\sqrt{\abs{x-y}}$ (square both sides, using
-        $\sqrt x\sqrt y\ge\min\{x,y\}$), so $\delta=\eps^2$ works.
-  \item Every map from a space with the discrete metric is uniformly
-        continuous ($\delta=1$). But $\frac1n\mapsto n$ on the subspace
-        $\{\frac1n:n\in\N\}$ of $\R$, whose topology is also discrete, is
-        not.
-\end{enumerate}
-\end{example}
-
-\begin{figure}[ht]
+  \item $x\mapsto x^2$ on $\R$ is not uniformly continuous
+        (\cref{uniform-continuity:fig:square}). Take $x_n=n+\frac1n$ and
+        $y_n=n$: then $\abs{x_n-y_n}=\frac1n\to0$, while
+        $x_n^2-y_n^2=(n+\frac1n)^2-n^2=2+\frac1{n^2}\ge2$; the test applies
+        with $\eps=2$. On every bounded interval $[-a,a]$ the function is
+        uniformly continuous: for $x,y\in[-a,a]$,
+        $\abs{x^2-y^2}=\abs{x+y}\abs{x-y}\le2a\abs{x-y}$, so
+        $\delta=\frac\eps{2a}$ works.
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=8cm,height=6.5cm,xmin=0,xmax=3.3,ymin=0,ymax=10,
+\begin{axis}[width=8cm,height=4.8cm,xmin=0,xmax=3.3,ymin=0,ymax=10,
   axis lines=left,xtick={0.5,1,2.5,3},ytick={0.25,1,6.25,9},
-  yticklabels={$0.25$,$1$,$6.25$,$9$},tick label style={font=\small}]
+  yticklabels={,,$6.25$,$9$},tick label style={font=\small},clip=false]
+  \node[font=\small,anchor=south east] at (axis cs:-0.06,0.9) {$1$};
+  \node[font=\small,anchor=north east] at (axis cs:-0.06,0.5) {$0.25$};
   \addplot[thick,bookaccent,domain=0:3.2,samples=80] {x^2};
   \fill[bookdef!25] (axis cs:0.5,0) rectangle (axis cs:1,10);
   \fill[bookpitfall!20] (axis cs:2.5,0) rectangle (axis cs:3,10);
@@ -106,16 +123,45 @@ $d(x_n,y_n)<\frac1n$ and $e(f(x_n),f(y_n))\ge\eps$.
   \draw[dashed,bookpitfall] (axis cs:3,9) -- (axis cs:0,9);
 \end{axis}
 \end{tikzpicture}
-\caption{Why $x\mapsto x^2$ is not uniformly continuous on $\R$
-(\cref{uniform-continuity:ex:uniform}~(a)). The two intervals $[0.5,1]$ and
+\caption{The function $x\mapsto x^2$ of (a). The intervals $[0.5,1]$ and
 $[2.5,3]$ have the same length $\frac12$, but their images $[0.25,1]$ and
-$[6.25,9]$ have lengths $0.75$ and $2.75$: the further right, the steeper the
-graph, so no single $\delta$ keeps all output changes below a given $\eps$.}
+$[6.25,9]$ have lengths $0.75$ and $2.75$: the further right, the steeper
+the graph, so no single $\delta$ keeps all output changes below a given
+$\eps$.}
 \label{uniform-continuity:fig:square}
 \end{figure}
+  \item $x\mapsto\frac1x$ on $(0,1]$ is not uniformly continuous: for
+        $x_n=\frac1n$ and $y_n=\frac1{n+1}$,
+        $\abs{x_n-y_n}=\frac1{n(n+1)}\to0$, while
+        $\frac1{y_n}-\frac1{x_n}=(n+1)-n=1$; the test applies with
+        $\eps=1$. On $[a,1]$ with $0<a<1$ it is uniformly continuous:
+        $\abs{\frac1x-\frac1y}=\frac{\abs{x-y}}{xy}\le
+        \frac{\abs{x-y}}{a^2}$, so $\delta=a^2\eps$ works. This $\delta$
+        shrinks to $0$ with $a$: that is the failure on $(0,1]$.
+  \item $x\mapsto\sqrt x$ on $[0,\infty)$ is uniformly continuous, although
+        its graph is vertical at $0$. For $x\ge y\ge0$,
+        $\sqrt{xy}\ge\sqrt{y\cdot y}=y$, so
+        \[
+          (\sqrt x-\sqrt y)^2=x-2\sqrt{xy}+y\le x-2y+y=x-y ;
+        \]
+        hence $\abs{\sqrt x-\sqrt y}\le\sqrt{\abs{x-y}}$ for all
+        $x,y\ge0$, and $\delta=\eps^2$ works.
+  \item Every map from a space with the discrete metric is uniformly
+        continuous: with $\delta=1$, $d(x,y)<1$ forces $x=y$, and then
+        $e(f(x),f(y))=0<\eps$. But on the subspace
+        $D=\{\frac1n:n\in\N\}$ of $\R$, in which every point is isolated
+        as well, the map $f(\frac1n)=n$ is continuous
+        (\cref{continuity:ex:local}~(a)) and not uniformly continuous:
+        $\abs{\frac1n-\frac1{n+1}}\to0$ while
+        $\abs{f(\frac1n)-f(\frac1{n+1})}=1$.
+\end{enumerate}
+\end{example}
 
 The last example shows that uniform continuity, unlike continuity, is not
-a topological property: it depends on the metrics.
+a topological property: it depends on the metrics. The set $D$ with the
+discrete metric and $D$ with the Euclidean metric have the same open sets
+(all subsets), hence the same continuous maps; yet $f(\frac1n)=n$ is
+uniformly continuous for the first metric and not for the second.
 
 \begin{theorem}[Continuity on closed bounded subsets of $\R^n$]
 \label{uniform-continuity:thm:heine-cantor}
@@ -126,18 +172,36 @@ subsets of $\R^n$ are uniformly continuous.
 \end{theorem}
 
 \begin{proof}
-Suppose not. By \cref{uniform-continuity:prop:sequential} there are
-$\eps>0$ and $x_n,y_n\in S$ with $d(x_n,y_n)\to0$ and
-$e(f(x_n),f(y_n))\ge\eps$. Pass to a subsequence along which
-$x_{n_k}\to z\in S$; then $y_{n_k}\to z$ too, since
-$d(y_{n_k},z)\le d(y_{n_k},x_{n_k})+d(x_{n_k},z)$. By continuity,
-$f(x_{n_k})\to f(z)$ and $f(y_{n_k})\to f(z)$, so
-$e(f(x_{n_k}),f(y_{n_k}))\to0$, a contradiction.
+Suppose $f$ is continuous and not uniformly continuous. By
+\cref{uniform-continuity:prop:sequential} there are $\eps>0$ and points
+$x_n,y_n\in S$ with $d(x_n,y_n)\to0$ and $e(f(x_n),f(y_n))\ge\eps$ for all
+$n$. By the hypothesis on $S$, the sequence $(x_n)$ has a subsequence
+$(x_{n_k})$ converging to a point $z\in S$. The points $y_{n_k}$ converge
+to the same $z$:
+\[
+  d(y_{n_k},z)\le d(y_{n_k},x_{n_k})+d(x_{n_k},z)\to0 .
+\]
+Since $f$ is continuous at $z$, $f(x_{n_k})\to f(z)$ and
+$f(y_{n_k})\to f(z)$ (\cref{continuity:thm:local}~(iv)); so
+\[
+  e\bigl(f(x_{n_k}),f(y_{n_k})\bigr)\le e\bigl(f(x_{n_k}),f(z)\bigr)
+  +e\bigl(f(z),f(y_{n_k})\bigr)\to0,
+\]
+which contradicts $e(f(x_{n_k}),f(y_{n_k}))\ge\eps$ for all $k$.
 
-For a closed bounded $S\subset\R^n$: a sequence in $S$ is bounded, so it has
-a convergent subsequence (\cref{convergence:thm:bolzano}), whose limit lies
-in $S$ because $S$ is closed.
+Let now $S$ be a closed bounded subset of $\R^n$. A sequence in $S$ is
+bounded, so it has a subsequence that converges in $\R^n$
+(\cref{convergence:thm:bolzano}); the limit of that subsequence lies in
+$S$ because $S$ is closed (\cref{convergence:thm:closure}~(iii)). So $S$
+satisfies the hypothesis.
 \end{proof}
+
+Both words are needed in ``closed bounded'': $(0,1]$ is bounded and not
+closed, and $\frac1x$ is continuous and not uniformly continuous there;
+$\R$ is closed and not bounded, and $x^2$ is continuous and not uniformly
+continuous there (\cref{uniform-continuity:ex:uniform}). In $(0,1]$ the
+sequence $(\frac1n)$ has no subsequence converging to a point of $(0,1]$;
+in $\R$ the sequence $(n)$ has no convergent subsequence at all.
 
 The same subsequence argument shows that such maps are bounded.
 
@@ -182,10 +246,14 @@ Let $f\colon X\to Y$ be uniformly continuous.
 (i) Let $(x_n)$ be Cauchy and $\eps>0$; choose $\delta$ for $\eps$, and $N$
 with $d(x_m,x_n)<\delta$ for $m,n\ge N$. Then $e(f(x_m),f(x_n))<\eps$ for
 $m,n\ge N$.
-(ii) Let $S$ be totally bounded and $(y_n)$ a sequence in $f(S)$, say
-$y_n=f(x_n)$ with $x_n\in S$. By \cref{boundedness:thm:cauchy}, $(x_n)$ has
-a Cauchy subsequence, whose image is a Cauchy subsequence of $(y_n)$ by (i).
-So $f(S)$ is totally bounded, by the same theorem.
+So $(f(x_n))$ is Cauchy.
+
+(ii) Let $S\subset X$ be totally bounded and $(y_n)$ a sequence in $f(S)$,
+say $y_n=f(x_n)$ with $x_n\in S$. By \cref{boundedness:thm:cauchy}, $(x_n)$
+has a Cauchy subsequence $(x_{n_k})$. By (i), $(f(x_{n_k}))=(y_{n_k})$ is
+Cauchy: it is a Cauchy subsequence of $(y_n)$. So every sequence in $f(S)$
+has a Cauchy subsequence; therefore, by \cref{boundedness:thm:cauchy}
+again, $f(S)$ is totally bounded.
 \end{proof}
 
 \begin{example}[What fails]
@@ -193,11 +261,18 @@ So $f(S)$ is totally bounded, by the same theorem.
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item Continuous maps need not preserve either property: $x\mapsto\frac1x$
-        sends the Cauchy sequence $(\frac1n)$ in $(0,1]$ to $(n)$, and the
-        totally bounded set $(0,1]$ to the unbounded $[1,\infty)$.
+        is continuous on $(0,1]$; it sends the Cauchy sequence
+        $(\frac1n)$ to $(n)$, which is not Cauchy, and the totally bounded
+        set $(0,1]$ (a bounded subset of $\R$,
+        \cref{boundedness:prop:tb-operations}) to $[1,\infty)$, which is
+        not even bounded.
   \item Uniformly continuous maps need not preserve boundedness: the
         identity from $\N$ with the discrete metric to $\N$ with the
-        Euclidean metric is uniformly continuous, and its domain is bounded.
+        Euclidean metric is uniformly continuous
+        (\cref{uniform-continuity:ex:uniform}~(d)); its domain is bounded,
+        of diameter $1$, and its image is not. This does not contradict
+        the theorem: $\N$ with the discrete metric is bounded but not
+        totally bounded (\cref{boundedness:ex:not-tb}~(a)).
   \item On $(0,\infty)$, the identity from the Euclidean metric to the
         metric $\abs{\frac1a-\frac1b}$ is a homeomorphism
         (\cref{convergence:ex:cauchy-metric}) but not uniformly continuous,
@@ -261,30 +336,87 @@ $\frac{\norm{Tx-Ty}}{\norm{x-y}}$, $x\ne y$, are exactly the
 $\frac{\norm{Tz}}{\norm z}$, $z\ne0$, so $\operatorname{Lip}(T)=\norm T$.
 \end{proof}
 
-An $L$-Lipschitz map with $L>0$ is uniformly continuous, with
-$\delta=\frac\eps L$, and it sends bounded sets to bounded sets:
-$\diam f(S)\le L\diam S$.
+An $L$-Lipschitz map with $L>0$ is uniformly continuous: given $\eps>0$,
+$\delta=\frac\eps L$ works, since $d(x,y)<\frac\eps L$ implies
+$e(f(x),f(y))\le L\,d(x,y)<\eps$ (a $0$-Lipschitz map is constant). It
+sends bounded sets to bounded sets: for $x,y\in S$,
+$e(f(x),f(y))\le L\,d(x,y)\le L\diam S$, so $\diam f(S)\le L\diam S$. So
+\[
+  \text{Lipschitz}\implies\text{uniformly continuous}\implies
+  \text{continuous},
+\]
+and neither implication can be reversed: $\sqrt x$ on $[0,1]$ is uniformly
+continuous and not Lipschitz (\cref{uniform-continuity:ex:lipschitz}~(c)),
+and $x^2$ on $\R$ is continuous and not uniformly continuous
+(\cref{uniform-continuity:ex:uniform}~(a)).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9.5cm,height=5cm,xmin=0,xmax=6.3,ymin=-1.6,ymax=2.4,
+  axis lines=left,xtick={2.5},xticklabels={$x_0$},ytick=\empty,
+  tick label style={font=\small},clip=true]
+  \fill[bookdef!14] (axis cs:2.5,0.6) -- (axis cs:0,3.1) -- (axis cs:0,-1.9)
+    -- cycle;
+  \fill[bookdef!14] (axis cs:2.5,0.6) -- (axis cs:6.3,4.4)
+    -- (axis cs:6.3,-3.2) -- cycle;
+  \addplot[bookdef,dashed,domain=0:6.3,samples=2] {0.6+(x-2.5)};
+  \addplot[bookdef,dashed,domain=0:6.3,samples=2] {0.6-(x-2.5)};
+  \addplot[very thick,bookaccent,domain=0:6.3,samples=120]
+    {0.02+0.8*sin(deg(x-1.7))};
+  \fill[bookpitfall] (axis cs:2.5,0.59) circle (2pt);
+  \node[bookaccent,font=\small] at (axis cs:5.9,-0.35) {$f$};
+  \node[bookdef,font=\small,anchor=east] at (axis cs:3.75,2.1) {slope $L$};
+  \node[bookdef,font=\small,anchor=east] at (axis cs:4.1,-1.3) {slope $-L$};
+\end{axis}
+\end{tikzpicture}
+\caption{An $L$-Lipschitz function $f$ (blue curve), here with $L=1$. The
+dashed lines of slopes $L$ and $-L$ through the point of the graph above
+$x_0$ (red dot) bound the shaded region $\abs{y-f(x_0)}\le L\abs{x-x_0}$,
+and the whole graph lies in that region. The same holds at every other
+point $x_0$.}
+\label{uniform-continuity:fig:cone}
+\end{figure}
+
+\begin{intuition}
+For a real function on an interval, $\abs{f(x)-f(x_0)}\le L\abs{x-x_0}$
+says that the graph stays between the two lines of slopes $L$ and $-L$
+through the point $(x_0,f(x_0))$, and this for every point $x_0$ of the
+graph (\cref{uniform-continuity:fig:cone}). All the chords of the graph
+have slope between $-L$ and $L$.
+\end{intuition}
 
 \begin{example}[Lipschitz maps]
 \label{uniform-continuity:ex:lipschitz}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item Isometries are $1$-Lipschitz; so are $x\mapsto d(x,a)$,
-        $x\mapsto\dist(x,A)$, norms (by the reverse triangle inequality),
-        projections from a product with a metric $\mu_p$, and the
-        evaluations $f\mapsto f(x)$ on $\Bnd(S,Y)$.
+  \item Isometries are $1$-Lipschitz; so are the maps of
+        \cref{continuity:ex:local}~(b), which do not increase distances:
+        $x\mapsto d(x,a)$, $x\mapsto\dist(x,A)$, norms, and projections
+        from a product with a metric $\mu_p$. So are the evaluations
+        $f\mapsto f(x)$ on $\Bnd(S,Y)$, for each fixed $x\in S$:
+        $e(f(x),g(x))\le\sup_{s\in S}e(f(s),g(s))=d_\infty(f,g)$.
   \item A bounded linear map $T\colon V\to W$ between normed spaces
         (\cref{continuity:thm:linear}) is Lipschitz with constant its
         operator norm $\norm T$, and $\operatorname{Lip}(T)=\norm T$ if
-        $V\ne\{0\}$ (\cref{uniform-continuity:prop:operator-norm}). For a
-        matrix $A$ with the Euclidean norms, $\norm A$ is the largest
-        singular value of $A$, a fact of linear algebra that we do not use.
-  \item $x\mapsto\sqrt x$ on $[0,1]$ is uniformly continuous but not
-        Lipschitz: $\frac{\sqrt x-0}{x-0}=\frac1{\sqrt x}$ is unbounded.
+        $V\ne\{0\}$ (\cref{uniform-continuity:prop:operator-norm}). For
+        instance, let $T(x_1,x_2)=(2x_1,x_2)$ on $\R^2$ with the Euclidean
+        norm. Then
+        $\norm{Tx}_2^2=4x_1^2+x_2^2\le4(x_1^2+x_2^2)=4\norm x_2^2$, so
+        $\norm{Tx}_2\le2\norm x_2$, with equality for $x=(1,0)$:
+        $\norm T=2$. For a general matrix $A$ with the Euclidean norms,
+        $\norm A$ is the largest singular value of $A$, a fact of linear
+        algebra that we do not use.
+  \item $x\mapsto\sqrt x$ on $[0,1]$ is uniformly continuous
+        (\cref{uniform-continuity:ex:uniform}~(c)) but not Lipschitz
+        (\cref{uniform-continuity:fig:sqrt}): the quotients
+        $\frac{\sqrt x-\sqrt0}{x-0}=\frac1{\sqrt x}$, $0<x\le1$, are not
+        bounded above (the quotient is $n$ for $x=\frac1{n^2}$), so
+        $\operatorname{Lip}=+\infty$.
 \end{enumerate}
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=7.5cm,height=6cm,xmin=0,xmax=1.05,ymin=0,ymax=1.1,
@@ -325,33 +457,84 @@ are $(\frac1{16},\frac14)$ and $(\frac14,\frac12)$.}
 \end{theorem}
 
 \begin{proof}
-(i) If $\abs{f'}\le L$ on $I$, then for $a<b$ in $I$ the mean value
-theorem (\emph{Real Analysis}, Theorem~7.11) gives $c\in(a,b)$ with
-$\abs{f(b)-f(a)}=\abs{f'(c)}\abs{b-a}\le L\abs{b-a}$; so
-$\operatorname{Lip}(f)\le\sup_I\abs{f'}$. Conversely, if $f$ is
-$L$-Lipschitz, every difference quotient $\frac{f(y)-f(x)}{y-x}$ is at most
-$L$ in absolute value, and so is their limit $f'(x)$
-(\cref{convergence:lem:inequalities}); so $\sup_I\abs{f'}\le
-\operatorname{Lip}(f)$.
+(i) \emph{If $f'$ is bounded, $f$ is Lipschitz.} Let
+$L=\sup_I\abs{f'}<\infty$. For $a<b$ in $I$ the mean value theorem
+(\emph{Real Analysis}, Theorem~7.11) gives $c\in(a,b)$ with
+$f(b)-f(a)=f'(c)(b-a)$, so
+\[
+  \abs{f(b)-f(a)}=\abs{f'(c)}\,\abs{b-a}\le L\abs{b-a} .
+\]
+So $f$ is $L$-Lipschitz, and $\operatorname{Lip}(f)\le\sup_I\abs{f'}$.
 
-(ii) If $f(b)=f(a)$ there is nothing to prove. Otherwise let
-$w=\frac{f(b)-f(a)}{\norm{f(b)-f(a)}_2}$ and
-$\phi(t)=\inner w{f(a+t(b-a))}$ for $t\in[0,1]$, which is defined because $U$
-is convex. By the chain rule (\emph{Advanced Calculus for Machine
-Learning}, Theorem~7.1), $\phi'(t)=\inner w{Df(a+t(b-a))(b-a)}$, so
-$\abs{\phi'(t)}\le\norm w_2\,L\norm{b-a}_2=L\norm{b-a}_2$ by the
-Cauchy--Schwarz inequality. By the mean value theorem,
-$\norm{f(b)-f(a)}_2=\inner w{f(b)-f(a)}=\phi(1)-\phi(0)=\phi'(c)\le
-L\norm{b-a}_2$.
+\emph{If $f$ is Lipschitz, $f'$ is bounded.} Let $f$ be $L$-Lipschitz and
+$x\in I$. For every $y\in I$, $y\ne x$,
+$\bigl|\frac{f(y)-f(x)}{y-x}\bigr|\le L$, that is,
+$-L\le\frac{f(y)-f(x)}{y-x}\le L$. Taking $y=y_n\to x$, these quotients
+converge to $f'(x)$, and weak inequalities pass to the limit
+(\cref{convergence:lem:inequalities}): $-L\le f'(x)\le L$. So
+$\sup_I\abs{f'}\le L$ for every Lipschitz constant $L$, in particular
+$\sup_I\abs{f'}\le\operatorname{Lip}(f)$. With the first part,
+$\operatorname{Lip}(f)=\sup_I\abs{f'}$.
+
+(ii) Recall that $U$ is convex when, for all $a,b\in U$, the segment
+$\{a+t(b-a):0\le t\le1\}$ lies in $U$. Let $a,b\in U$. If $f(b)=f(a)$
+there is nothing to prove. Otherwise let
+\[
+  w=\frac{f(b)-f(a)}{\norm{f(b)-f(a)}_2},\qquad
+  \phi(t)=\inner w{f(a+t(b-a))}\quad(0\le t\le1),
+\]
+so that $\norm w_2=1$; the function $\phi$ is defined because $U$ is
+convex. By the chain rule (\emph{Advanced Calculus for Machine Learning},
+Theorem~7.1), $\phi$ is differentiable with
+\[
+  \phi'(t)=\inner w{Df(a+t(b-a))(b-a)} .
+\]
+By the Cauchy--Schwarz inequality
+(\cref{metric-spaces:thm:cauchy-schwarz}) and the definition of the
+operator norm,
+\[
+  \abs{\phi'(t)}\le\norm w_2\,\norm{Df(a+t(b-a))(b-a)}_2
+  \le1\cdot L\,\norm{b-a}_2 .
+\]
+On the other hand, by the choice of $w$,
+\[
+  \phi(1)-\phi(0)=\inner w{f(b)-f(a)}
+  =\frac{\norm{f(b)-f(a)}_2^2}{\norm{f(b)-f(a)}_2}=\norm{f(b)-f(a)}_2 .
+\]
+The mean value theorem gives $c\in(0,1)$ with
+$\phi(1)-\phi(0)=\phi'(c)$; hence
+$\norm{f(b)-f(a)}_2=\phi'(c)\le L\norm{b-a}_2$.
 \end{proof}
+
+Convexity is used to stay in $U$ along the segment from $a$ to $b$. On a
+non-convex open set a bounded derivative does not suffice: on
+$U=\R\setminus\{0\}$ (not an interval), the function equal to $0$ on
+$(-\infty,0)$ and to $1$ on $(0,\infty)$ has derivative $0$ everywhere on
+$U$, and is not Lipschitz, nor even uniformly continuous: the points
+$-\frac1n$ and $\frac1n$ are $\frac2n$ apart and their images are $1$
+apart.
 
 \begin{example}
 \label{uniform-continuity:ex:mvt}
-$\sin$ and $\cos$ are $1$-Lipschitz on $\R$; $\exp$ is Lipschitz on
-$(-\infty,a]$ with constant $e^a$, and not on $\R$. The function
-$\sqrt{1-x^2}$ is Lipschitz on $[0,\alpha]$ for each $\alpha<1$, but not on
-$[0,1]$, where it is still uniformly continuous by
-\cref{uniform-continuity:thm:heine-cantor}.
+By \cref{uniform-continuity:thm:mvt}~(i), computing a Lipschitz constant
+is computing $\sup\abs{f'}$.
+\begin{enumerate}[label=(\alph*)]
+  \item $\sin$ and $\cos$ are $1$-Lipschitz on $\R$:
+        $\abs{\sin'}=\abs{\cos}\le1$ and $\abs{\cos'}=\abs{\sin}\le1$, and
+        the value $1$ is reached.
+  \item $\exp$ is Lipschitz on $(-\infty,a]$ with
+        $\operatorname{Lip}=\sup_{x\le a}e^x=e^a$, and not on $\R$, where
+        $\exp'=\exp$ is unbounded.
+  \item $g(x)=\sqrt{1-x^2}$ has $g'(x)=\frac{-x}{\sqrt{1-x^2}}$ on
+        $[0,1)$. On $[0,\alpha]$ with $\alpha<1$,
+        $\abs{g'(x)}\le\frac\alpha{\sqrt{1-\alpha^2}}$, so $g$ is
+        Lipschitz there; for $\alpha=0.6$ the constant is
+        $\frac{0.6}{0.8}=0.75$. On $[0,1)$, $\abs{g'(x)}\to\infty$ as
+        $x\to1$, so $g$ is not Lipschitz on $[0,1)$, nor on $[0,1]$. Yet
+        $g$ is continuous on the closed bounded interval $[0,1]$, hence
+        uniformly continuous there by
+        \cref{uniform-continuity:thm:heine-cantor}.
+\end{enumerate}
 \end{example}
 
 \begin{mlthread}[Lipschitz constants in machine learning]
@@ -393,14 +576,36 @@ networks, whose Wasserstein variant optimizes over $1$-Lipschitz functions.
 \end{proposition}
 
 \begin{proof}
-(i) Given $\eps$, choose $\gamma$ for $g$ and then $\delta$ for $f$ with
-$\eps$ replaced by $\gamma$. For Lipschitz maps,
-$m(g(f(x)),g(f(y)))\le\operatorname{Lip}(g)\,e(f(x),f(y))\le
-\operatorname{Lip}(g)\operatorname{Lip}(f)\,d(x,y)$.
-(ii) From $e_i(f_i(x),f_i(y))\le\mu_p(f(x),f(y))\le\sum_je_j(f_j(x),f_j(y))$:
-the first inequality gives the forward implications; for the converse, choose
-$\delta$ for each $f_i$ with $\eps$ replaced by $\frac\eps k$ and take the
-smallest.
+(i) Let $\eps>0$. Since $g$ is uniformly continuous, there is $\gamma>0$
+with $m(g(u),g(v))<\eps$ whenever $e(u,v)<\gamma$. Since $f$ is uniformly
+continuous, there is $\delta>0$ with $e(f(x),f(y))<\gamma$ whenever
+$d(x,y)<\delta$. So $d(x,y)<\delta$ implies
+$m(g(f(x)),g(f(y)))<\eps$. For Lipschitz maps, for all $x,y\in X$,
+\[
+  m\bigl(g(f(x)),g(f(y))\bigr)\le\operatorname{Lip}(g)\,e(f(x),f(y))
+  \le\operatorname{Lip}(g)\operatorname{Lip}(f)\,d(x,y) ,
+\]
+so $\operatorname{Lip}(g)\operatorname{Lip}(f)$ is a Lipschitz constant of
+$g\circ f$.
+
+(ii) Let $e_i$ be the metric of $Y_i$. As in
+\cref{convergence:thm:product}, for all $x,y\in X$ and each $i$,
+\[
+  e_i\bigl(f_i(x),f_i(y)\bigr)\le\mu_p\bigl(f(x),f(y)\bigr)
+  \le\sum_{j=1}^ke_j\bigl(f_j(x),f_j(y)\bigr) .
+\]
+\emph{From $f$ to the $f_i$.} By the left inequality, a $\delta$ that
+works for $f$ and $\eps$ works for each $f_i$ and $\eps$; and if $f$ is
+$L$-Lipschitz, $e_i(f_i(x),f_i(y))\le L\,d(x,y)$, so each $f_i$ is
+$L$-Lipschitz: $\max_i\operatorname{Lip}(f_i)\le\operatorname{Lip}(f)$.
+
+\emph{From the $f_i$ to $f$.} Let $\eps>0$ and, for each $j$, let
+$\delta_j>0$ be such that $e_j(f_j(x),f_j(y))<\frac\eps k$ whenever
+$d(x,y)<\delta_j$. With $\delta=\min\{\delta_1,\dots,\delta_k\}$, the
+right inequality gives $\mu_p(f(x),f(y))<k\cdot\frac\eps k=\eps$ whenever
+$d(x,y)<\delta$. If each $f_j$ is Lipschitz, the right inequality gives
+$\mu_p(f(x),f(y))\le\sum_j\operatorname{Lip}(f_j)\,d(x,y)$, so
+$\operatorname{Lip}(f)\le\sum_j\operatorname{Lip}(f_j)$.
 \end{proof}
 
 \begin{proposition}[Unions]
@@ -410,19 +615,32 @@ is uniformly continuous on each $A_i$, it is uniformly continuous on $X$.
 \end{proposition}
 
 \begin{proof}
-Given $\eps$, let $\delta_i$ work for $f|_{A_i}$ and let $\delta$ be the
-smallest of the $\delta_i$ and of the distances $\dist(A_i,A_j)$, $i\ne j$.
-Two points at distance less than $\delta$ lie in the same $A_i$.
+Let $\eps>0$. For each $i$ let $\delta_i>0$ work for $f|_{A_i}$ and
+$\eps$, and let $\delta>0$ be the smallest of the finitely many numbers
+$\delta_i$ and $\dist(A_i,A_j)$, $i\ne j$. Let $x,y\in X$ with
+$d(x,y)<\delta$, say $x\in A_i$ and $y\in A_j$. If $i\ne j$, then
+$d(x,y)\ge\dist(A_i,A_j)\ge\delta$, which is excluded; so $i=j$: both
+points lie in $A_i$, and $d(x,y)<\delta\le\delta_i$ gives
+$e(f(x),f(y))<\eps$.
 \end{proof}
+
+Compare with the gluing theorem for continuity
+(\cref{continuity:thm:gluing}): there, finitely many closed pieces were
+enough; here the pieces must be \emph{at positive distance} from each
+other, which is more than being disjoint and closed.
 
 \begin{example}[The hypotheses matter]
 \label{uniform-continuity:ex:unions}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item In $\R^2$, the hyperbola $A=\{xy=1\}$ and the axis $B=\{y=0\}$ are
-        disjoint closed sets at distance $0$. The function equal to $1$ on
-        $A$ and $0$ on $B$ is uniformly continuous on each and not on the
-        union: $(n,\frac1n)$ and $(n,0)$ are $\frac1n$ apart.
+        disjoint closed sets at distance $0$
+        (\cref{distance:ex:hyperbola}). The function $f$ equal to $1$ on
+        $A$ and $0$ on $B$ is constant, hence uniformly continuous, on
+        each of them; and $f$ is continuous on $A\cup B$ by gluing
+        (\cref{continuity:thm:gluing}). But $f$ is not uniformly continuous
+        on $A\cup B$: the points $(n,\frac1n)\in A$ and $(n,0)\in B$ are
+        $\frac1n$ apart, and their images are $1$ apart.
   \item Infinitely many pieces: $x^2$ is uniformly continuous on each
         interval $[2n,2n+1]$, and these are at distance $1$ from each other,
         but it is not uniformly continuous on their union: $x_n=2n+\frac1n$
@@ -479,11 +697,30 @@ because $0\le k<1$; so $(x_n)$ is Cauchy.
 \end{proof}
 
 Whether the Cauchy sequence $f^n(x)$ converges, and hence whether $f$ has a
-fixed point, depends on the space: $x\mapsto\frac x2$ is a contraction of
-$(0,1]$ with no fixed point there. In a complete space it always has one;
-this is Banach's theorem (\cref{ch:fixed-points-baire}).
+fixed point, depends on the space: $f(x)=\frac x2$ is a contraction of
+$(0,1]$, with $k=\frac12$, and it has no fixed point there, since
+$\frac x2=x$ only for $x=0$. Its iterates $f^n(x)=\frac x{2^n}$ form a
+Cauchy sequence whose limit in $\R$, the point $0$, is missing from
+$(0,1]$. In a complete space a contraction always has a fixed point; this
+is Banach's theorem (\cref{ch:fixed-points-baire}).
 
-\begin{figure}[ht]
+For instance, $f=\cos$ maps $[0,1]$ into $[\cos1,1]\subset[0,1]$, and
+$\abs{\cos'(x)}=\sin x\le\sin1$ on $[0,1]$; so by
+\cref{uniform-continuity:thm:mvt}~(i), $\cos$ is a contraction of $[0,1]$
+with constant $k=\sin1\approx0.8415$
+(\cref{uniform-continuity:fig:cobweb}). Starting from $x_0=0.2$,
+$x_1=\cos0.2\approx0.9801$ and $d(x_0,x_1)\approx0.7801$, so (ii) gives
+\[
+  d(x_n,x_{n+p})\le\frac{k^n}{1-k}\,d(x_0,x_1)
+  \approx\frac{0.7801}{0.1585}\,k^n\approx4.92\times0.8415^n
+  \qquad\text{for all }n,p ;
+\]
+for $n=20$ this bound is about $0.156$. The bound is a guarantee, not an
+estimate: the computed iterates are much closer together
+($x_{20}\approx0.73895$, within $0.0002$ of the fixed point
+$x^*\approx0.73909$).
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=7.5cm,height=7.5cm,xmin=0,xmax=1.05,ymin=0,ymax=1.05,
