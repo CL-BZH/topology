@@ -95,9 +95,9 @@ The fourth combination, both distances positive, never happens: $x$ lies
 in $A$ or in $A^c$, and its distance to the set that contains it is $0$.
 \end{intuition}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=1.65,>=Stealth]
+\begin{tikzpicture}[scale=1.4,>=Stealth]
   % the set A: a blob whose lower boundary belongs to A (solid), upper not (dashed)
   \fill[bookdef!15] (-0.2,1.2) .. controls (-0.3,-0.4) and (2.5,-0.8)
     .. (3.3,0.7) .. controls (3.6,2.6) and (0.3,2.8) .. (-0.2,1.2);
@@ -113,12 +113,12 @@ in $A$ or in $A^c$, and its distance to the set that contains it is $0$.
   % boundary point on the dashed part (not in A)
   \path (3.3,0.7) .. controls (3.6,2.6) and (0.3,2.8) .. (-0.2,1.2)
     coordinate[pos=0.3] (y);
-  \fill (y) circle (1.3pt) node[above right=5pt] {$y$};
+  \fill (y) circle (1.3pt) node[above right=8pt] {$y$};
   \draw[bookpitfall] (y) circle (0.3);
   % boundary point on the solid part (in A)
   \path (-0.2,1.2) .. controls (-0.3,-0.4) and (2.5,-0.8) .. (3.3,0.7)
     coordinate[pos=0.35] (w);
-  \fill (w) circle (1.3pt) node[below left=5pt] {$w$};
+  \fill (w) circle (1.3pt) node[below left=8pt] {$w$};
   \draw[bookpitfall] (w) circle (0.3);
   % exterior point
   \fill (4.3,0.4) circle (1.3pt) node[right] {$z$};
@@ -193,18 +193,50 @@ $\interior A=(\cl{A^c})^c=(A^c\cup\operatorname{acc}(A^c))^c
 
 \begin{example}[Intervals]
 \label{closure-interior:ex:intervals}
-Let $a<b$ and let $I$ be one of $(a,b)$, $[a,b)$, $(a,b]$, $[a,b]$. For
-$x\in(a,b)$, the points of $\R\setminus I$ are at distance at least
-$\min\{x-a,b-x\}>0$ from $x$, so $(a,b)\subset\interior I$. For $x<a$, every
-point of $I$ is at distance at least $a-x>0$, so $x$ is exterior; likewise for
-$x>b$. The end point $a$ has $\dist(a,I)=0$ (\cref{distance:prop:dist-sup}
-with $\inf I=a$) and $\dist(a,\R\setminus I)=0$ (the points $a-\frac1n$ are
-not in $I$); the same holds for $b$. So
-\[
-  \interior I=(a,b),\qquad\bd I=\{a,b\},\qquad\cl I=[a,b]
-\]
-for all four intervals, whether or not they contain their end points.
+Let $a<b$ and let $I$ be one of $(a,b)$, $[a,b)$, $(a,b]$, $[a,b]$, so
+that $(a,b)\subset I\subset[a,b]$ (\cref{closure-interior:fig:intervals}).
+Let $a<x<b$ and $r=\min\{x-a,b-x\}>0$. A point $y\notin I$ satisfies
+$y\le a$ or $y\ge b$, so $\abs{x-y}\ge x-a\ge r$ or $\abs{x-y}\ge b-x\ge r$;
+hence $\dist(x,\R\setminus I)\ge r>0$, and $x\in\interior I$. Let $x<a$.
+Every $y\in I$ satisfies $y\ge a$, so $\abs{x-y}\ge a-x$; hence
+$\dist(x,I)\ge a-x>0$, and $x$ is exterior; likewise for $x>b$. The end
+point $a$ has $\dist(a,I)=0$ (\cref{distance:prop:dist-sup} with
+$\inf I=a$) and $\dist(a,\R\setminus I)=0$ (the points $a-\frac1n$ are not
+in $I$, at distance $\frac1n$ from $a$), so $a\in\bd I$; in the same way,
+with $\sup I=b$ and the points $b+\frac1n$, $b\in\bd I$. So
+$\interior I=(a,b)$, $\bd I=\{a,b\}$ and $\cl I=[a,b]$ in all four cases.
 \end{example}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.3cm,y=1cm,>=Stealth]
+  \draw[thick] (-0.6,0) -- (9.4,0) node[right] {$\R$};
+  \draw[line width=2.5pt,bookdef] (2,0) -- (7,0);
+  \fill[bookdef] (2,0) circle (3pt);
+  \draw[bookdef,fill=white,thick] (7,0) circle (3pt);
+  \node[below=4pt] at (2,0) {$a$};
+  \node[below=4pt] at (7,0) {$b$};
+  \node[bookdef,above=3pt] at (5.6,0) {$I=[a,b)$};
+  % interior point
+  \fill (3.4,0) circle (2pt) node[below=4pt] {$x$};
+  \draw[<->,bookaccent,thick] (2,0.45) -- node[above,font=\small]
+    {$r=x-a$} (3.4,0.45);
+  \draw[bookaccent,thin] (2,0.1) -- (2,0.6) (3.4,0.1) -- (3.4,0.6);
+  % exterior point
+  \fill (0.4,0) circle (2pt) node[below=4pt] {$x'$};
+  \draw[<->,bookexample,thick] (0.4,0.45) -- node[above,font=\small]
+    {$a-x'$} (2,0.45);
+  \draw[bookexample,thin] (0.4,0.1) -- (0.4,0.6);
+  % points outside I close to b
+  \foreach \t in {0.9,0.45,0.22,0.11}
+    \fill[bookpitfall] ({7+\t},0) circle (1.5pt);
+  \node[bookpitfall,above=3pt,font=\small] at (7.75,0) {$b+\frac1n$};
+\end{tikzpicture}
+\caption{\Cref{closure-interior:ex:intervals} for $I=[a,b)$ (green): $x$
+is interior (here $r=x-a$), $x'$ is exterior, and $b$ is a boundary point
+(the points $b+\frac1n$, red, are outside $I$).}
+\label{closure-interior:fig:intervals}
+\end{figure}
 
 \begin{example}[The rational numbers]
 \label{closure-interior:ex:rationals}
@@ -226,14 +258,19 @@ closure and the same boundary.
         positive distance from each of the finitely many points of $F$, so
         $\dist(x,F)$, the smallest of these distances, is positive.
   \item Let $S=\{\frac1n:n\in\N\}\subset\R$. Its only accumulation point is
-        $0$: $0$ is one (\cref{distance:ex:isolated}), and a point $x\ne0$
-        has only finitely many points of $S$ within $\frac{\abs x}2$ of it
-        (if $\abs{\frac1n-x}<\frac{\abs x}2$, then $x>0$ and
-        $\frac1n>\frac x2$, that is, $n<\frac2x$), so it is not an
-        accumulation point (\cref{distance:prop:infinitely-many}). So
-        $\cl S=S\cup\{0\}$ by \cref{closure-interior:thm:basic}~(vi). Its
-        interior is empty: between $\frac1n$ and any nearby point there are
-        irrational numbers, which are not in $S$.
+        $0$. First, $0$ is one (\cref{distance:ex:isolated}). Next, let
+        $x\ne0$; we show that only finitely many points of $S$ lie within
+        $\frac{\abs x}2$ of $x$. If $x<0$, there is none, since
+        $\abs{\frac1n-x}=\frac1n+\abs x>\frac{\abs x}2$ for every $n$. If
+        $x>0$ and $\abs{\frac1n-x}<\frac x2$, then
+        $\frac1n>x-\frac x2=\frac x2$, that is, $n<\frac2x$: finitely many
+        $n$. So $x$ is not an accumulation point of $S$
+        (\cref{distance:prop:infinitely-many}). Therefore, by
+        \cref{closure-interior:thm:basic}~(vi),
+        $\cl S=S\cup\operatorname{acc}(S)=S\cup\{0\}$. The interior of $S$
+        is empty: for every $n$ and every $r>0$, the interval
+        $(\frac1n,\frac1n+r)$ contains an irrational number, which is not
+        in $S$; so $\dist(\frac1n,S^c)=0$.
   \item In a discrete metric space, $\dist(x,A)$ is $0$ if $x\in A$ and at
         least $1$ otherwise. So $\cl A=A$ and, applied to $A^c$,
         $\interior A=A$: every set is its own closure and its own interior,
@@ -480,8 +517,10 @@ $\interior{(\interior A)}=\bigl(\cl{(\interior A)^c}\bigr)^c
 (iii) $\bd A\subset\cl A$ by \cref{closure-interior:thm:basic}~(iii). Since
 $\bd A=\cl A\cap\cl{A^c}$ is contained in $\cl A$ and in $\cl{A^c}$,
 monotonicity and (i) give $\cl{\bd A}\subset\cl{\cl A}=\cl A$ and likewise
-$\cl{\bd A}\subset\cl{A^c}$; so $\cl{\bd A}\subset\bd A$, and the reverse
-inclusion is always true.
+$\cl{\bd A}\subset\cl{\cl{A^c}}=\cl{A^c}$; so
+$\cl{\bd A}\subset\cl A\cap\cl{A^c}=\bd A$. The reverse inclusion
+$\bd A\subset\cl{\bd A}$ is \cref{closure-interior:thm:basic}~(i) for the
+set $\bd A$.
 
 (ii) $\bd(\cl A)=\cl{\cl A}\cap\cl{(\cl A)^c}=\cl A\cap\cl{\interior{(A^c)}}
 \subset\cl A\cap\cl{A^c}=\bd A$, using $\interior{(A^c)}\subset A^c$ and
@@ -583,28 +622,35 @@ same $i$, that is, in $\bd A_i$. For the intersection, $\bd(\bigcap_iA_i)
 \end{enumerate}
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
-\begin{tikzpicture}[x=9cm,y=0.42cm]
-  \foreach \n in {1,...,8} {
-    \draw[line width=2.2pt,bookaccent] ({1/\n},-\n) -- (1,-\n);
-    \fill[bookaccent] ({1/\n},-\n) circle (2.4pt);
-    \node[left,font=\small] at (-0.03,-\n) {$n=\n$};}
-  \node[left,font=\small] at (-0.03,-9.4) {$\vdots$};
-  \draw[line width=2.2pt,bookdef] (0,-11) -- (1,-11);
-  \draw[bookdef,fill=white,thick] (0,-11) circle (2.6pt);
-  \fill[bookdef] (1,-11) circle (2.4pt);
-  \node[left,font=\small,bookdef] at (-0.03,-11) {union $(0,1]$};
-  \draw[dashed,bookpitfall] (0,0.4) -- (0,-12.2) node[below,font=\small] {$0$};
-  \draw[dashed] (1,0.4) -- (1,-12.2) node[below,font=\small] {$1$};
+\begin{tikzpicture}[x=9cm,y=0.27cm]
+  \foreach \n in {1,...,5} {
+    \draw[line width=1.8pt,bookaccent] ({1/\n},-\n) -- (1,-\n);
+    \fill[bookaccent] ({1/\n},-\n) circle (2.2pt);
+    \node[left,font=\footnotesize] at (-0.03,-\n) {$n=\n$};}
+  \node[left,font=\footnotesize] at (-0.03,-5.9) {$\cdots$};
+  \draw[line width=1.8pt,bookdef] (0,-7.2) -- (1,-7.2);
+  \draw[bookdef,fill=white,thick] (0,-7.2) circle (2.4pt);
+  \fill[bookdef] (1,-7.2) circle (2.2pt);
+  \node[left,font=\footnotesize,bookdef] at (-0.03,-7.2) {union $(0,1]$};
+  \draw[dashed,bookpitfall] (0,0) -- (0,-8) node[below,font=\small] {$0$};
+  \draw[dashed] (1,0) -- (1,-8) node[below,font=\small] {$1$};
 \end{tikzpicture}
 \caption{The closed intervals $[\frac1n,1]$ of
-\cref{closure-interior:ex:unions}~(a), for $n=1,\dots,8$, and their union
-$(0,1]$. Each interval is its own closure and none of them comes close to
-$0$; but the union does, so $0$ lies in the closure of the union without
-lying in the closure of any of the sets.}
+\cref{closure-interior:ex:unions}~(a), for $n=1,\dots,5$ (blue), and their
+union $(0,1]$ (green). No interval comes close to $0$, but the union does:
+$0$ is in the closure of the union and in the closure of none of the sets.}
 \label{closure-interior:fig:unions}
 \end{figure}
+
+Part (v) of \cref{closure-interior:thm:unions} also fails for infinite
+collections. The one-point sets $\{q\}$, $q\in\Q$, have boundary
+$\bd\{q\}=\{q\}$ in $\R$ (a finite set is its own closure, and the points
+$q+\frac1n$ are outside $\{q\}$), so the union of their boundaries is $\Q$.
+But their union is $\Q$, whose boundary is $\R$
+(\cref{closure-interior:ex:rationals}): the irrational numbers are boundary
+points of the union and of none of the sets.
 
 % =====================================================================
 \section{The role of the ambient space and of the metric}
@@ -654,9 +700,9 @@ $\bd_ZS\subset\bd_XS$.
 \end{enumerate}
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
-\begin{tikzpicture}[x=0.47cm,y=0.47cm]
+\begin{tikzpicture}[x=0.47cm,y=0.44cm]
   % left panel: (7,17] in R
   \begin{scope}
     \draw[thick] (5,0) -- (19,0);
@@ -687,10 +733,9 @@ $\bd_ZS\subset\bd_XS$.
 \end{tikzpicture}
 \caption{The interval $(7,17]$ of \cref{closure-interior:ex:relative}~(a)
 in two ambient spaces. In $\R$ (left), the interval of radius $1.5$ about
-$x=12$ stays inside $(7,17]$. In $\R^2$ (right), every disc about $x$
-contains points off the horizontal axis (such as the point drawn above $x$),
-which are not in the set: $x$ is a boundary point, and the interior is
-empty.}
+$x=12$ (green marks) stays inside $(7,17]$: $x$ is interior. In $\R^2$
+(right), every disc about $x$ contains points off the horizontal axis (red
+dot), which are not in the set: $x$ is a boundary point.}
 \label{closure-interior:fig:relative}
 \end{figure}
 
@@ -714,7 +759,16 @@ $\dist(x,A)=0$ for every $x\in X$.
 \end{definition}
 
 So $A$ is dense when every point of $X$ can be approximated as closely as
-we like by points of $A$. $\Q$ and $\R\setminus\Q$ are dense in $\R$; a
+we like by points of $A$. Taking complements in
+\cref{closure-interior:thm:basic}~(v), $(\cl A)^c=\interior{(A^c)}$; hence
+\[
+  A\text{ is dense in }X
+  \iff(\cl A)^c=\varnothing
+  \iff\interior{(A^c)}=\varnothing .
+\]
+A set is dense exactly when its complement has empty interior: no point
+$x$ has a radius $r>0$ such that all the points within $r$ of $x$ avoid
+$A$. $\Q$ and $\R\setminus\Q$ are dense in $\R$; a
 discrete metric space has no dense subset other than itself
 (\cref{closure-interior:ex:finite}).
 
