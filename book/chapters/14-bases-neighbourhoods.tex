@@ -41,10 +41,33 @@ A \emph{base} of a topology $\topo$ is a family $\mathcal B\subset\topo$ such
 that every open set is a union of members of $\mathcal B$.
 \end{definition}
 
-Equivalently: for every open $U$ and $x\in U$ there is $B\in\mathcal B$ with
-$x\in B\subset U$. (If $\mathcal B$ is a base, $U$ is a union of members of
-$\mathcal B$, one of which contains $x$; conversely, if the condition holds,
-$U$ is the union of the $B$ chosen for its points.)
+The members of a base are called \emph{basic open sets}. The empty set is
+the union of the empty subfamily of $\mathcal B$ (a union of no sets at
+all), so $\varnothing$ never has to belong to a base. In practice one uses
+the following pointwise form.
+
+\begin{intuition}[Base, pointwise form]
+A family $\mathcal B$ of open sets of $(X,\topo)$ is a base of $\topo$ if and
+only if
+\[
+  \text{for every open set }U\text{ and every }x\in U\text{ there is }
+  B\in\mathcal B\text{ with }x\in B\subset U .
+\]
+\end{intuition}
+
+Suppose $\mathcal B$ is a base, and let $U$ be open and $x\in U$. Then
+$U=\bigcup_{i\in I}B_i$ with $B_i\in\mathcal B$; the point $x$ lies in some
+$B_{i_0}$, and $B_{i_0}\subset U$. Conversely, suppose the condition holds
+and let $U$ be open. For each $x\in U$ choose $B_x\in\mathcal B$ with
+$x\in B_x\subset U$. Then $U\subset\bigcup_{x\in U}B_x$ because each $x$ is
+in $B_x$, and $\bigcup_{x\in U}B_x\subset U$ because each $B_x$ is; hence
+$U=\bigcup_{x\in U}B_x$ is a union of members of $\mathcal B$.
+
+A topology has many bases: $\topo$ itself is one, and any family of open
+sets containing a base is a base. The interest is in small ones. The next
+theorem answers the opposite question: given a family $\mathcal B$ of
+subsets of a set $X$, with no topology yet, when are the unions of its
+members the open sets of a topology?
 
 \begin{theorem}[When a family is a base]
 \label{bases-neighbourhoods:thm:base}
@@ -59,45 +82,76 @@ B}$, of which $\mathcal B$ is a base. Conversely, a base of any topology
 satisfies (B1) and (B2).
 \end{theorem}
 
-\begin{proof}
-\emph{Step 1: (T1) and (T2).} $\varnothing$ is the union of the empty
-subfamily, $X$ is the union of all of $\mathcal B$ by (B1), and a union of
-unions of members of $\mathcal B$ is again a union of members of $\mathcal B$.
-
-\emph{Step 2: (T3).} Let $U=\bigcup_iB_i$ and $V=\bigcup_jB'_j$ with all
-$B_i,B'_j\in\mathcal B$. Then $U\cap V=\bigcup_{i,j}(B_i\cap B'_j)$. For each
-$i,j$
-and each $x\in B_i\cap B'_j$, (B2) gives $B_x\in\mathcal B$ with
-$x\in B_x\subset B_i\cap B'_j$; so $B_i\cap B'_j=\bigcup_xB_x$ is a union of
-members of
-$\mathcal B$, and so is $U\cap V$. By induction, finite intersections are
-covered too. So $\topo_{\mathcal B}$ is a topology, and $\mathcal B$ is a base
-of it by definition.
-
-\emph{Step 3: the converse.} If $\mathcal B$ is a base of a topology, then
-$X$, being open, is a union of members of $\mathcal B$, which is (B1); and
-$B_1\cap B_2$, being open, is a union of members of $\mathcal B$, one of
-which contains $x$: that is (B2) (\cref{bases-neighbourhoods:fig:base}).
-\end{proof}
-
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.3]
   \draw[thick,bookaccent,fill=bookaccent,fill opacity=0.08] (0,0) circle (1.1);
   \draw[thick,bookdef,fill=bookdef,fill opacity=0.08] (1.3,0.2) circle (1.0);
-  \draw[thick,bookpitfall,fill=bookpitfall,fill opacity=0.18] (0.62,0.12) circle
-  (0.28);
-  \fill (0.62,0.12) circle (1.2pt) node[below=1pt,font=\small] {$x$};
-  \node[bookaccent,font=\small] at (-0.6,0.75) {$B_1$};
-  \node[bookdef,font=\small] at (2.0,0.85) {$B_2$};
-  \draw[bookpitfall] (0.75,0.35) -- (0.95,1.35) node[above,font=\small] {$B_3$};
+  \draw[thick,bookpitfall,fill=bookpitfall,fill opacity=0.18] (0.7,0.1) circle
+  (0.36);
+  \fill (0.7,0.1) circle (1.2pt) node[below=0pt,font=\small] {$x$};
+  \node[bookaccent,font=\small] at (-1.05,0.95) {$B_1$};
+  \node[bookdef,font=\small] at (2.35,1.1) {$B_2$};
+  \draw[bookpitfall] (0.78,0.45) -- (0.95,1.45) node[above,font=\small] {$B_3$};
 \end{tikzpicture}
 \caption{Condition (B2) of \cref{bases-neighbourhoods:thm:base}: every point
-$x$ of the intersection of two basic sets lies in a third basic set inside the
-intersection. For open discs in the plane this holds, so the intersection is
-a union of discs.}
+$x$ of the intersection of two basic sets $B_1$ (blue) and $B_2$ (green) lies
+in a third basic set $B_3$ (red) inside the intersection. For open discs in
+the plane this holds, so the intersection is a union of discs.}
 \label{bases-neighbourhoods:fig:base}
 \end{figure}
+
+\begin{proof}
+Let $\topo_{\mathcal B}$ be the family of all unions
+$\bigcup_{i\in I}B_i$ of members of $\mathcal B$ (the index set $I$ may be
+empty).
+
+\emph{Step 1: (T1) and (T2).} $\varnothing$ is the union of the empty
+subfamily, and $X$ is the union of all the members of $\mathcal B$ by (B1).
+Let $(U_j)_{j\in J}$ be members of $\topo_{\mathcal B}$, with
+$U_j=\bigcup_{i\in I_j}B_{j,i}$ and all $B_{j,i}\in\mathcal B$. Then
+$\bigcup_{j\in J}U_j$ is the union of all the sets $B_{j,i}$, $j\in J$,
+$i\in I_j$: again a union of members of $\mathcal B$.
+
+\emph{Step 2: (T3).} Let $U=\bigcup_iB_i$ and $V=\bigcup_jB'_j$ with all
+$B_i,B'_j\in\mathcal B$. A point lies in $U\cap V$ if and only if it lies in
+some $B_i$ and in some $B'_j$; so
+\[
+  U\cap V=\bigcup_{i,j}(B_i\cap B'_j).
+\]
+Fix $i,j$. For each $x\in B_i\cap B'_j$, (B2) gives $B_x\in\mathcal B$ with
+$x\in B_x\subset B_i\cap B'_j$; so $B_i\cap B'_j=\bigcup_{x\in B_i\cap
+B'_j}B_x$ is a union of members of $\mathcal B$. By Step~1, the union
+$U\cap V$ of these sets is in $\topo_{\mathcal B}$. So the intersection of
+two members of $\topo_{\mathcal B}$ is a member, which is enough for (T3)
+(see the remark after \cref{topological-spaces:def:topology}). Thus
+$\topo_{\mathcal B}$ is a topology; $\mathcal B\subset\topo_{\mathcal B}$,
+and every member of $\topo_{\mathcal B}$ is a union of members of
+$\mathcal B$, so $\mathcal B$ is a base of $\topo_{\mathcal B}$.
+
+\emph{Step 3: the converse.} Let $\mathcal B$ be a base of a topology
+$\topo$. The set $X$ is open, so it is a union of members of $\mathcal B$:
+this is (B1). If $x\in B_1\cap B_2$ with $B_1,B_2\in\mathcal B$, then
+$B_1\cap B_2$ is open by (T3), so by the pointwise form there is
+$B_3\in\mathcal B$ with $x\in B_3\subset B_1\cap B_2$: this is (B2).
+\end{proof}
+
+The topology $\topo_{\mathcal B}$ is called the topology \emph{generated} by
+the base $\mathcal B$. It is the only topology of which $\mathcal B$ is a
+base, since the open sets of such a topology are, by definition, the unions
+of members of $\mathcal B$.
+
+\begin{pitfall}[A cover that is not a base]
+Condition (B2) can fail. The closed intervals $[a,b]$, $a<b$, cover $\R$,
+but $[0,1]\cap[1,2]=\{1\}$ contains no interval $[a,b]$ with $a<b$; so the
+unions of such intervals are not the open sets of a topology (the
+intersection $\{1\}$ of two of them is not such a union). Likewise, on
+$X=\{a,b,c\}$ the family $\{\{a,b\},\{b,c\}\}$ covers $X$ and fails (B2) at
+the point $b$; its unions $\varnothing$, $\{a,b\}$, $\{b,c\}$, $X$ are the
+bottom right family of \cref{topological-spaces:fig:families}, which is not
+a topology. A family that fails (B2) still generates a topology, as a
+\emph{subbase} (\cref{bases-neighbourhoods:sec:subbases}).
+\end{pitfall}
 
 \begin{example}[Bases]
 \label{bases-neighbourhoods:ex:bases}
@@ -105,35 +159,69 @@ a union of discs.}
 \begin{enumerate}[label=(\alph*)]
   \item In a metric space, the open balls form a base
         (\cref{open-closed:prop:union-balls}), and so do the balls
-        $\ball x{\frac1n}$, $x\in X$, $n\in\N$: an open $U\ni x$ contains
-        some $\ball xr$, hence $\ball x{\frac1n}$ for $\frac1n<r$.
+        $\ball x{\frac1n}$, $x\in X$, $n\in\N$: if $U$ is open and $x\in U$,
+        there is $r>0$ with $\ball xr\subset U$, and for $n>\frac1r$ we get
+        $x\in\ball x{\frac1n}\subset\ball xr\subset U$.
   \item In $\R$, the open intervals with rational end points form a
-        \emph{countable} base: an open $U\ni x$ contains some $(x-r,x+r)$,
-        and density of $\Q$ gives rationals $p,q$ with $x-r<p<x<q<x+r$. In
-        $\R^n$, the products of such intervals form a countable base: $U\ni
-        x$ contains a cube $\prod_i(x_i-r,x_i+r)$ (a ball for $d_\infty$), and
-        rationals $p_i<x_i<q_i$ in $(x_i-r,x_i+r)$ give a product inside it.
-        So do the balls with rational centres and radii: for $x\in\ball
-        xr\subset U$, choose a rational $s\in(0,\frac r2)$ and $q\in\Q^n$
-        with $d(x,q)<s$ (\cref{closure-interior:prop:Qn-dense}); then
-        $x\in\ball qs\subset\ball x{2s}\subset U$. These families are
-        countable, as $\Q^{2n}$ and $\Q^{n+1}$ are (\cref{sets:prop:countable}).
-  \item In a discrete space, the one-point sets form a base, and every base
-        contains them.
-  \item The half-open intervals $[a,b)$ satisfy (B1) and (B2) (an
-        intersection of two of them is empty or of the same form). The
-        topology they generate on $\R$ is the \emph{Sorgenfrey topology}
+        \emph{countable} base. If $U$ is open and $x\in U$, there is $r>0$
+        with $(x-r,x+r)\subset U$, and density of $\Q$ gives rationals $p,q$
+        with $x-r<p<x<q<x+r$; then $x\in(p,q)\subset U$. The family is
+        countable because it is indexed by pairs $(p,q)\in\Q^2$.
+
+        In $\R^n$, the products $\prod_{i=1}^n(p_i,q_i)$ of such intervals
+        form a countable base. If $U$ is open and $x\in U$, then $U$
+        contains a cube $\prod_i(x_i-r,x_i+r)$ (a ball for $d_\infty$, which
+        has the same open sets as the Euclidean metric); rationals
+        $p_i,q_i$ with $x_i-r<p_i<x_i<q_i<x_i+r$ give
+        $x\in\prod_i(p_i,q_i)\subset U$.
+
+        So do the Euclidean balls $\ball qs$ with $q\in\Q^n$ and
+        $s\in\Q$, $s>0$. Let $U$ be open and $\ball xr\subset U$. Choose a
+        rational $s$ with $0<s<\frac r2$, and $q\in\Q^n$ with $d(x,q)<s$
+        (\cref{closure-interior:prop:Qn-dense}). Then $x\in\ball qs$, and
+        for $y\in\ball qs$,
+        \[
+          d(x,y)\le d(x,q)+d(q,y)<s+s<r,
+        \]
+        so $\ball qs\subset\ball xr\subset U$. These families are indexed
+        by $\Q^{2n}$ and $\Q^{n+1}$, which are countable
+        (\cref{sets:prop:countable}).
+  \item In a discrete space, the one-point sets form a base: every set is
+        the union of its one-point subsets. Every base $\mathcal B$ contains
+        them: the open set $\{x\}$ is a union of members of $\mathcal B$,
+        and the only non-empty subset of $\{x\}$ is $\{x\}$, so
+        $\{x\}\in\mathcal B$.
+  \item The half-open intervals $[a,b)$, $a<b$ in $\R$, satisfy (B1), since
+        $x\in[x,x+1)$, and (B2), since
+        \[
+          [a,b)\cap[c,d)=[\max\{a,c\},\min\{b,d\})
+        \]
+        is empty or again a half-open interval. The topology they generate
+        on $\R$ is the \emph{Sorgenfrey topology}
         (\cref{bases-neighbourhoods:sec:sorgenfrey}).
-  \item On a totally ordered set $X$ with at least two points, the open
-        intervals $(a,b)$ and the rays $(a,\to)$ and $(\leftarrow,b)$ form a
-        base of the \emph{order topology}. (B1): with two points $a<b$, every
-        $x$ lies in $(\leftarrow,b)$ (if $x<b$) or in $(a,\to)$. (B2): the
-        intersection of two members is empty or again a member; for
-        instance $(a,b)\cap(c,\to)=(\max\{a,c\},b)$ and
-        $(a,\to)\cap(\leftarrow,d)=(a,d)$. On $\R$ it is the usual
-        topology: open intervals and rays are open for the usual topology,
-        and every open ball is an open interval. On $\N$ it is the discrete
-        topology: $\{1\}=(\leftarrow,2)$ and $\{n\}=(n-1,n+1)$ for $n\ge2$.
+  \item Let $(X,<)$ be a totally ordered set with at least two points.
+        Write $(a,b)=\{x:a<x<b\}$, $(a,\to)=\{x:x>a\}$ and
+        $(\leftarrow,b)=\{x:x<b\}$. These open intervals and open rays form
+        a base of the \emph{order topology}. (B1): with two points $a<b$,
+        every $x$ lies in $(\leftarrow,b)$ (if $x<b$) or in $(a,\to)$ (if
+        $x\ge b$, as then $x>a$). (B2): the intersection of two members is
+        again a member, so $B_3=B_1\cap B_2$ works:
+        \begin{gather*}
+          (a,b)\cap(c,d)=(\max\{a,c\},\min\{b,d\}),\qquad
+          (a,b)\cap(c,\to)=(\max\{a,c\},b),\\
+          (a,b)\cap(\leftarrow,d)=(a,\min\{b,d\}),\qquad
+          (a,\to)\cap(\leftarrow,d)=(a,d),\\
+          (a,\to)\cap(c,\to)=(\max\{a,c\},\to),\qquad
+          (\leftarrow,b)\cap(\leftarrow,d)=(\leftarrow,\min\{b,d\}).
+        \end{gather*}
+        On $\R$ the order topology is the usual topology: the open
+        intervals $(a,b)$ are the open balls, and each ray is a union of
+        open intervals, $(a,\infty)=\bigcup_n(a,a+n)$ and
+        $(-\infty,b)=\bigcup_n(b-n,b)$; so the unions of members of this
+        base are the unions of open balls, that is, the usual open sets
+        (\cref{open-closed:prop:union-balls}). On $\N=\{1,2,\dots\}$ the
+        order topology is discrete: $\{1\}=(\leftarrow,2)$ and
+        $\{n\}=(n-1,n+1)$ for $n\ge2$ are basic open sets.
 \end{enumerate}
 \end{example}
 
@@ -145,16 +233,71 @@ and $x\in B$ there is $B'\in\mathcal B'$ with $x\in B'\subset B$.
 \end{proposition}
 
 \begin{proof}
-If $\topo\subset\topo'$, each $B$ is $\topo'$-open, so it is a union of
-members of $\mathcal B'$, one of which contains $x$. Conversely, the
-condition makes each $B$ a $\topo'$-neighbourhood of each of its points,
-hence $\topo'$-open; so every union of members of $\mathcal B$ is
-$\topo'$-open.
+Suppose $\topo\subset\topo'$, and let $B\in\mathcal B$ and $x\in B$. The set
+$B$ is $\topo$-open, hence $\topo'$-open; by the pointwise form of ``base''
+for $\mathcal B'$, there is $B'\in\mathcal B'$ with $x\in B'\subset B$.
+Conversely, suppose the condition holds, and let $B\in\mathcal B$. Choosing
+$B'_x\in\mathcal B'$ with $x\in B'_x\subset B$ for each $x\in B$ gives
+$B=\bigcup_{x\in B}B'_x$, a union of $\topo'$-open sets; so
+$B\in\topo'$. Every $U\in\topo$ is a union of members of $\mathcal B$, hence
+a union of members of $\topo'$; therefore $U\in\topo'$ by (T2), and
+$\topo\subset\topo'$.
 \end{proof}
 
-For example, each $(a,b)$ is a union of intervals $[c,b)$, so the Sorgenfrey
-topology is finer than the usual one; it is strictly finer, since $[0,1)$
-contains no open interval around $0$.
+In words: the topology with the \emph{smaller} basic sets around each point
+is the \emph{finer} one. Two bases generate the same topology when the
+condition holds in both directions. For example
+(\cref{bases-neighbourhoods:fig:compare}), compare the usual topology of
+$\R$, with base the open intervals $(a,b)$, and the Sorgenfrey topology,
+with base the intervals $[c,d)$. Given $x\in(a,b)$, the basic Sorgenfrey set
+$[x,b)$ satisfies $x\in[x,b)\subset(a,b)$; hence, by
+\cref{bases-neighbourhoods:prop:compare}, the Sorgenfrey topology is finer
+than the usual one. It is strictly finer: for $B=[0,1)$ and $x=0$, an open
+interval $(a,b)$ containing $0$ has $a<0$, so it contains the point
+$\frac a2\notin[0,1)$ and is not contained in $[0,1)$. So $[0,1)$ is open
+for the Sorgenfrey topology and not for the usual one.
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[x=1.5cm,y=0.85cm]
+  \draw[gray] (-0.4,0) -- (3.4,0);
+  \draw[very thick,bookaccent] (0.3,0.5) -- (2.8,0.5);
+  \draw[thick,bookaccent,fill=white] (0.3,0.5) circle (2pt);
+  \draw[thick,bookaccent,fill=white] (2.8,0.5) circle (2pt);
+  \node[bookaccent,font=\small,above] at (0.75,0.55) {$(a,b)$};
+  \draw[very thick,bookexample] (1.4,1.1) -- (2.8,1.1);
+  \fill[bookexample] (1.4,1.1) circle (2pt);
+  \draw[thick,bookexample,fill=white] (2.8,1.1) circle (2pt);
+  \node[bookexample,font=\small,above] at (2.1,1.15) {$[x,b)$};
+  \foreach \t/\l in {0.3/$a$,1.4/$x$,2.8/$b$}{
+    \draw[gray] (\t,-0.08) -- (\t,0.08);
+    \node[below,font=\small] at (\t,-0.1) {\l};}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[x=1.5cm,y=0.85cm]
+  \draw[gray] (-1.2,0) -- (2.6,0);
+  \draw[very thick,bookexample] (0,0.5) -- (2,0.5);
+  \fill[bookexample] (0,0.5) circle (2pt);
+  \draw[thick,bookexample,fill=white] (2,0.5) circle (2pt);
+  \node[bookexample,font=\small,above] at (1.3,0.55) {$[0,1)$};
+  \draw[very thick,bookaccent] (-0.7,1.1) -- (0.9,1.1);
+  \draw[thick,bookaccent,fill=white] (-0.7,1.1) circle (2pt);
+  \draw[thick,bookaccent,fill=white] (0.9,1.1) circle (2pt);
+  \node[bookaccent,font=\small,above] at (0.35,1.15) {$(a,b)$};
+  \fill[bookpitfall] (-0.35,0) circle (2pt);
+  \draw[bookpitfall,dashed] (-0.35,0) -- (-0.35,1.1);
+  \foreach \t/\l in {-0.7/$a$,0/$0$,2/$1$}{
+    \draw[gray] (\t,-0.08) -- (\t,0.08);
+    \node[below,font=\small] at (\t,-0.1) {\l};}
+  \node[below,font=\small,bookpitfall] at (-0.35,-0.07) {$\frac a2$};
+\end{tikzpicture}
+\caption{Left: around each point $x$ of an open interval $(a,b)$ (blue), the
+half-open interval $[x,b)$ (orange) lies inside $(a,b)$. Right: an open
+interval $(a,b)$ (blue) containing $0$ contains the point $\frac a2<0$ (red),
+so it does not fit inside $[0,1)$ (orange). Filled dots are end points that
+belong to the interval, hollow dots end points that do not.}
+\label{bases-neighbourhoods:fig:compare}
+\end{figure}
 
 % =====================================================================
 \section{Subbases}
@@ -168,6 +311,10 @@ finite intersections of members of $\mathcal S$ (with $X$ as the empty
 intersection) form a base of $\topo$.
 \end{definition}
 
+A finite intersection of members of $\mathcal S$ is a set $S_1\cap\dots\cap
+S_n$ with $n\ge1$ and $S_1,\dots,S_n\in\mathcal S$; the convention adds the
+set $X$ as the case $n=0$.
+
 \begin{proposition}
 \label{bases-neighbourhoods:prop:subbase}
 For any family $\mathcal S$ of subsets of $X$, the finite intersections of
@@ -176,18 +323,80 @@ topology, which is the coarsest topology containing $\mathcal S$.
 \end{proposition}
 
 \begin{proof}
-The family of finite intersections contains $X$, so it covers $X$, and it is
-closed under finite intersections, so (B2) holds. Any topology containing
-$\mathcal S$ contains these intersections and their unions.
+Let $\mathcal B$ be the family of these finite intersections. (B1) holds
+because $X\in\mathcal B$. (B2) holds because the intersection of two members
+of $\mathcal B$ is a member of $\mathcal B$:
+\[
+  (S_1\cap\dots\cap S_n)\cap(S'_1\cap\dots\cap S'_m)
+  =S_1\cap\dots\cap S_n\cap S'_1\cap\dots\cap S'_m,
+\]
+so $B_3=B_1\cap B_2$ works. By \cref{bases-neighbourhoods:thm:base},
+$\mathcal B$ is a base of a topology $\topo_{\mathcal B}$, and
+$\mathcal S\subset\mathcal B\subset\topo_{\mathcal B}$.
+
+Let $\topo'$ be any topology containing $\mathcal S$. By (T1) and (T3),
+$\topo'$ contains $X$ and every finite intersection of members of
+$\mathcal S$, that is, $\mathcal B\subset\topo'$; by (T2), $\topo'$ contains
+every union of members of $\mathcal B$, that is,
+$\topo_{\mathcal B}\subset\topo'$. Therefore $\topo_{\mathcal B}$ is the
+coarsest topology containing $\mathcal S$.
 \end{proof}
 
 So the topology generated by $\mathcal S$
-(\cref{topological-spaces:prop:intersection}) consists of the unions of
-finite intersections of members of $\mathcal S$. For instance, the rays
-$(-\infty,b)$ and $(a,\infty)$ form a subbase of the usual topology of $\R$:
-$(a,b)=(a,\infty)\cap(-\infty,b)$. Subbases are the natural way to define
-topologies by requiring that given maps be continuous: the product topology
-(\cref{ch:products}) is generated by the sets $\pi_i^{-1}(U)$.
+(\cref{topological-spaces:prop:intersection}) is now explicit: its open sets
+are the unions of finite intersections of members of $\mathcal S$. Every
+family of subsets is a subbase of exactly one topology, with no condition
+to check; this is the difference with bases.
+
+\emph{Three examples.} On $\R^2$, the vertical strips $(a,b)\times\R$ and
+the horizontal strips $\R\times(c,d)$ are open, and the intersection of a
+vertical and a horizontal strip is the open rectangle $(a,b)\times(c,d)$
+(\cref{bases-neighbourhoods:fig:strips}). The open rectangles form a base of
+the usual topology (\cref{bases-neighbourhoods:ex:bases}~(b)), so the
+strips form a subbase of it. The strips are the sets $\pi_1^{-1}((a,b))$
+and $\pi_2^{-1}((c,d))$, where $\pi_1,\pi_2$ are the two coordinate maps.
+Subbases are the natural way to define topologies by requiring that given
+maps be continuous: the product topology (\cref{ch:products}) is generated
+in this way by the sets $\pi_i^{-1}(U)$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.72]
+  \fill[bookaccent!15] (1.2,-0.3) rectangle (2.6,2.7);
+  \fill[bookdef!18] (-0.4,0.9) rectangle (4.4,2.0);
+  \fill[bookexample!55] (1.2,0.9) rectangle (2.6,2.0);
+  \draw[bookaccent,dashed,thick] (1.2,-0.3) -- (1.2,2.7) (2.6,-0.3) -- (2.6,2.7);
+  \draw[bookdef,dashed,thick] (-0.4,0.9) -- (4.4,0.9) (-0.4,2.0) -- (4.4,2.0);
+  \draw[->,gray] (-0.5,0) -- (4.7,0);
+  \draw[->,gray] (0,-0.4) -- (0,2.9);
+  \node[below,font=\small] at (1.2,-0.3) {$a$};
+  \node[below,font=\small] at (2.6,-0.3) {$b$};
+  \node[left,font=\small] at (-0.4,0.9) {$c$};
+  \node[left,font=\small] at (-0.4,2.0) {$d$};
+  \node[bookaccent,font=\small,above] at (1.9,2.7) {$(a,b)\times\R$};
+  \node[bookdef,font=\small,right] at (4.4,1.45) {$\R\times(c,d)$};
+  \draw[bookexample!80!black] (2.3,1.2) -- (3.3,0.45)
+    node[right,font=\small] {$(a,b)\times(c,d)$};
+\end{tikzpicture}
+\caption{Two members of a subbase of the plane and their intersection: the
+vertical strip $(a,b)\times\R$ (blue), the horizontal strip $\R\times(c,d)$
+(green) and the open rectangle $(a,b)\times(c,d)$ (orange) where they cross.
+The dashed lines are not part of the strips.}
+\label{bases-neighbourhoods:fig:strips}
+\end{figure}
+
+On $\R$, the rays $(a,\infty)$ and $(-\infty,b)$, $a,b\in\R$, are open in
+the usual topology, and $(a,b)=(a,\infty)\cap(-\infty,b)$. So the finite
+intersections of rays are open sets that include all the open intervals;
+since the open intervals already form a base, so does this larger family of
+open sets. The rays form a subbase of the usual topology.
+
+On $X=\{a,b,c\}$, let $\mathcal S=\{\{a,b\},\{b,c\}\}$, the family of the
+pitfall of \cref{bases-neighbourhoods:sec:bases}. Its finite intersections
+are $X$, $\{a,b\}$, $\{b,c\}$ and $\{a,b\}\cap\{b,c\}=\{b\}$; their unions
+give the topology $\{\varnothing,\{b\},\{a,b\},\{b,c\},X\}$. The family
+$\mathcal S$ is a subbase of this topology and not a base of it: $\{b\}$ is
+open and is not a union of members of $\mathcal S$.
 
 % =====================================================================
 \section{Neighbourhoods}
@@ -195,7 +404,8 @@ topologies by requiring that given maps be continuous: the product topology
 % =====================================================================
 
 Recall that $\nbhd(x)$ is the set of neighbourhoods of $x$
-(\cref{topological-spaces:def:neighbourhood}).
+(\cref{topological-spaces:def:neighbourhood}): the sets $N$ for which there
+is an open set $U$ with $x\in U\subset N$.
 
 \begin{definition}[Neighbourhood base]
 \label{bases-neighbourhoods:def:nbhd-base}
@@ -203,19 +413,48 @@ A family $\mathcal B_x\subset\nbhd(x)$ is a \emph{neighbourhood base} at $x$
 if every neighbourhood of $x$ contains a member of $\mathcal B_x$.
 \end{definition}
 
-In a metric space, $\{\ball x{\frac1n}:n\in\N\}$ is a neighbourhood base at
-$x$, and so is $\{\cball x{\frac1n}\}$: a neighbourhood $N$ of $x$ contains
-an open set containing $x$, hence a ball $\ball xr$, which contains
-$\cball x{\frac1n}\supset\ball x{\frac1n}$ for $\frac1n<r$. In the
-Sorgenfrey line, $\{[x,x+\frac1n)\}$ is one: a neighbourhood of $x$ contains
-an open $U\ni x$, a union of intervals $[a,b)$, one of which contains $x$;
-and $[x,x+\frac1n)\subset[a,b)$ for $\frac1n<b-x$. If $\mathcal B$ is a
-base, the members of $\mathcal B$ containing $x$ form a neighbourhood base
-at $x$: an open $U\ni x$ inside a neighbourhood is a union of members of
-$\mathcal B$, one of which contains $x$. All the
-descriptions of \cref{ch:topological-spaces} can be tested on a
-neighbourhood base: $x\in\cl A$ if and only if every member of a
-neighbourhood base at $x$ meets $A$.
+A neighbourhood base does at the single point $x$ what a base does
+everywhere. Its members need not be open.
+\begin{itemize}
+  \item \emph{Metric spaces.} $\{\ball x{\frac1n}:n\in\N\}$ is a
+        neighbourhood base at $x$. Each ball is open and contains $x$, so
+        it is a neighbourhood of $x$. If $N\in\nbhd(x)$, there is an open
+        $U$ with $x\in U\subset N$, then $r>0$ with $\ball xr\subset U$, and
+        for $n>\frac1r$, $\ball x{\frac1n}\subset\ball xr\subset N$. The
+        closed balls $\cball x{\frac1n}$ also form a neighbourhood base at
+        $x$, although they are not open: $\cball x{\frac1n}$ contains
+        $\ball x{\frac1n}$, so it is a neighbourhood of $x$; and for
+        $n>\frac1r$, $\cball x{\frac1n}\subset\ball xr\subset N$, because
+        $d(x,y)\le\frac1n<r$ for $y\in\cball x{\frac1n}$.
+  \item \emph{From a base.} If $\mathcal B$ is a base of the topology, the
+        members of $\mathcal B$ containing $x$ form a neighbourhood base at
+        $x$. They are open sets containing $x$, hence neighbourhoods of $x$.
+        If $N\in\nbhd(x)$, with $x\in U\subset N$ and $U$ open, the
+        pointwise form gives $B\in\mathcal B$ with $x\in B\subset U\subset
+        N$.
+  \item \emph{Sorgenfrey line.} $\{[x,x+\frac1n):n\in\N\}$ is a
+        neighbourhood base at $x$. Each $[x,x+\frac1n)$ is a basic open set
+        containing $x$. If $N\in\nbhd(x)$, the previous item gives a basic
+        set $[a,b)$ with $x\in[a,b)\subset N$, that is, $a\le x<b$; for
+        $n>\frac1{b-x}$ we get $x+\frac1n<b$, so
+        $[x,x+\frac1n)\subset[a,b)\subset N$.
+\end{itemize}
+
+All the descriptions of \cref{ch:topological-spaces} can be tested on a
+neighbourhood base. For instance, if $\mathcal B_x$ is a neighbourhood base
+at $x$ and $A\subset X$, then
+\[
+  x\in\cl A\iff\text{every }B\in\mathcal B_x\text{ meets }A .
+\]
+Suppose $x\in\cl A$ and let $B\in\mathcal B_x$. The neighbourhood $B$
+contains an open set $U$ with $x\in U$, and $U$ meets $A$
+(\cref{topological-spaces:prop:closure}~(i)); so $B$ meets $A$. Conversely,
+suppose every member of $\mathcal B_x$ meets $A$, and let $U$ be an open set
+containing $x$. Then $U\in\nbhd(x)$, so $U$ contains some $B\in\mathcal
+B_x$, and $B$ meets $A$; so $U$ meets $A$, and $x\in\cl A$ by
+\cref{topological-spaces:prop:closure}~(i). In a metric space, with
+$\mathcal B_x=\{\ball x{\frac1n}\}$, this is the familiar statement: $x\in\cl
+A$ if and only if every ball $\ball x{\frac1n}$ contains a point of $A$.
 
 \begin{theorem}[Topologies from neighbourhoods]
 \label{bases-neighbourhoods:thm:nbhd}
@@ -233,36 +472,74 @@ neighbourhood systems are the $\nbhd(x)$: a set is open when it belongs to
 $\nbhd(x)$ for each of its points $x$.
 \end{theorem}
 
+\begin{intuition}
+(N1)--(N3) concern one point at a time. (N4) links the points: a
+neighbourhood $N$ of $x$ is also a neighbourhood of every point $y$ close
+enough to $x$, namely of every $y$ in some smaller neighbourhood $M$ of $x$
+(\cref{bases-neighbourhoods:fig:n4}). In $\R$, for $N=[-1,1]$ and $x=0$,
+one can take $M=(-1,1)$; the choice $M=N$ would not do, because $N$ is not a
+neighbourhood of its point $1$.
+\end{intuition}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.3]
+  \draw[thick,bookaccent,fill=bookaccent!10] (-0.3,-0.1) rectangle (4.3,2.5);
+  \node[bookaccent,font=\small] at (0.0,2.25) {$N$};
+  \draw[thick,bookdef,dashed,fill=bookdef!15] (2,1.2) ellipse (1.5 and 0.9);
+  \node[bookdef,font=\small] at (0.58,2.02) {$M$};
+  \fill (2,1.2) circle (1.4pt) node[below=2pt,font=\small] {$x$};
+  \draw[thick,bookexample,dashed] (2.9,1.35) circle (0.42);
+  \fill (2.9,1.4) circle (1.4pt) node[below=0pt,font=\small] {$y$};
+\end{tikzpicture}
+\caption{Axiom (N4). The neighbourhood $N$ of $x$ (blue rectangle) contains a
+neighbourhood $M$ of $x$ (green) such that $N$ is a neighbourhood of every
+point $y$ of $M$: around $y$ there is an open set (orange dashed circle)
+inside $N$.}
+\label{bases-neighbourhoods:fig:n4}
+\end{figure}
+
 \begin{proof}
-\emph{Step 1: the axioms hold.} Let $\nbhd(x)$ be the neighbourhoods of $x$ in a
-topological space. (N1): $X$ is open and contains $x$, so $X\in\nbhd(x)$; and a
-neighbourhood contains an open set containing $x$, so it contains $x$. (N2): if
-$x\in U\subset N\subset N'$ with $U$ open, then $N'$ contains $U$. (N3): if
-$x\in U\subset N$ and $x\in V\subset M$ with $U,V$ open, then $U\cap V$ is open,
-contains $x$ and lies in $N\cap M$. (N4): given $N$, take $M$ open with
-$x\in M\subset N$; $M$ is a neighbourhood of $x$, and $N$, containing the open
-set $M$, is a neighbourhood of every point of $M$.
+\emph{Step 1: the axioms hold.} Let $\nbhd(x)$ be the set of neighbourhoods
+of $x$ in a topological space. (N1): $X$ is open and contains $x$, so
+$X\in\nbhd(x)$; and a neighbourhood of $x$ contains an open set containing
+$x$, so it contains $x$. (N2): if $x\in U\subset N\subset M$ with $U$ open,
+then $U\subset M$, so $M\in\nbhd(x)$. (N3): if $x\in U\subset N$ and $x\in
+V\subset M$ with $U,V$ open, then $U\cap V$ is open, contains $x$ and lies
+in $N\cap M$; so $N\cap M\in\nbhd(x)$. (N4): given $N\in\nbhd(x)$, take $M$
+open with $x\in M\subset N$. The set $M$ is a neighbourhood of $x$; and for
+every $y\in M$, the set $N$ contains the open set $M$, which contains $y$,
+so $N\in\nbhd(y)$.
 
-\emph{Step 2: a topology from the axioms.} Conversely, suppose each $x$ is
-assigned $\nbhd(x)$ satisfying (N1)--(N4), and let $\topo$ be the family of sets
-$U$ with $U\in\nbhd(x)$ for every $x\in U$. Then $\varnothing\in\topo$ (there is
-nothing to check) and $X\in\topo$ by (N1). If every $U_i$ is in $\topo$ and
+\emph{Step 2: a topology from the axioms.} Conversely, suppose each $x\in X$
+is assigned a family $\nbhd(x)$ of subsets of $X$ satisfying (N1)--(N4), and
+let $\topo$ be the family of sets $U\subset X$ with $U\in\nbhd(x)$ for every
+$x\in U$. (T1): $\varnothing\in\topo$ because the condition is empty, and
+$X\in\topo$ by (N1). (T2): if every $U_i$ is in $\topo$ and
 $x\in\bigcup_iU_i$, say $x\in U_{i_0}$, then $U_{i_0}\in\nbhd(x)$ and
-$\bigcup_iU_i\in\nbhd(x)$ by (N2). If $U,V\in\topo$ and $x\in U\cap V$, then
-$U\cap V\in\nbhd(x)$ by (N3). So $\topo$ is a topology.
+$U_{i_0}\subset\bigcup_iU_i$, so $\bigcup_iU_i\in\nbhd(x)$ by (N2). (T3): if
+$U,V\in\topo$ and $x\in U\cap V$, then $U\in\nbhd(x)$ and $V\in\nbhd(x)$, so
+$U\cap V\in\nbhd(x)$ by (N3). Thus $\topo$ is a topology.
 
-\emph{Step 3: its neighbourhoods are the $\nbhd(x)$.} If $N$ is a
-$\topo$-neighbourhood of $x$, there is $U\in\topo$ with $x\in U\subset N$; then
-$U\in\nbhd(x)$, and $N\in\nbhd(x)$ by (N2). Conversely, let $N\in\nbhd(x)$ and
-$U=\{y\in X:N\in\nbhd(y)\}$. Then $x\in U$, and $U\subset N$ because every
-member
-of $\nbhd(y)$ contains $y$ (N1). For $y\in U$, (N4) gives $M\in\nbhd(y)$ with
-$N\in\nbhd(z)$ for all $z\in M$, that is, $M\subset U$; by (N2),
-$U\in\nbhd(y)$. So $U\in\topo$, and $N$, which contains $U\ni x$, is a
+\emph{Step 3: its neighbourhoods are the $\nbhd(x)$.} We must show that a set
+$N$ is a neighbourhood of $x$ for the topology $\topo$ if and only if
+$N\in\nbhd(x)$. If $N$ is a $\topo$-neighbourhood of $x$, there is
+$U\in\topo$ with $x\in U\subset N$; then $U\in\nbhd(x)$ by definition of
+$\topo$, and $N\in\nbhd(x)$ by (N2). Conversely, let $N\in\nbhd(x)$ and
+\[
+  U=\{y\in X:N\in\nbhd(y)\}.
+\]
+Then $x\in U$. Also $U\subset N$: if $y\in U$, then $N\in\nbhd(y)$, and
+every member of $\nbhd(y)$ contains $y$ by (N1). We show $U\in\topo$. Let
+$y\in U$, so that $N\in\nbhd(y)$. By (N4) there is $M\in\nbhd(y)$ with
+$N\in\nbhd(z)$ for all $z\in M$, that is, $M\subset U$. By (N2),
+$U\in\nbhd(y)$. This holds for every $y\in U$, so $U\in\topo$. Hence $N$
+contains the $\topo$-open set $U$, which contains $x$: $N$ is a
 $\topo$-neighbourhood of $x$.
 
-\emph{Step 4: uniqueness.} In any topology, the open sets are exactly the sets
-that are neighbourhoods of each of their points. So two topologies with the
+\emph{Step 4: uniqueness.} In any topology, the open sets are exactly the
+sets that are neighbourhoods of each of their points (shown after
+\cref{topological-spaces:def:neighbourhood}). So two topologies with the
 same neighbourhood systems have the same open sets.
 \end{proof}
 
@@ -283,21 +560,44 @@ A topological space is
 \end{itemize}
 \end{definition}
 
+Here ``countable'' means finite or countably infinite
+(\cref{sets:sec:countable}). An \emph{open cover} of $X$ is a family
+$\mathcal U$ of open sets with $\bigcup\mathcal U=X$, and a \emph{subcover}
+is a subfamily of $\mathcal U$ that still covers $X$, as in
+\cref{metric-compactness:def:compact}. First countability is a local
+property (one point at a time); the other three are global.
+
 \begin{proposition}
 \label{bases-neighbourhoods:prop:second}
 A second countable space is first countable, separable and Lindelöf.
 \end{proposition}
 
 \begin{proof}
-Let $\mathcal B=\{B_1,B_2,\dots\}$ be a countable base. The members containing
-$x$ form a countable neighbourhood base at $x$. Choosing a point $x_n$ in
-each non-empty $B_n$ gives a countable set meeting every non-empty open set,
-hence dense. If $\mathcal U$ is an open cover, let $J$ be the set of $n$ such
-that $B_n$ lies in some member of $\mathcal U$, and choose such a member
-$U_n$ for each $n\in J$. Every $x$ lies in some $U\in\mathcal U$ and then in
-some $B_n\subset U$, so $n\in J$ and $x\in B_n\subset U_n$: the countable
-family $\{U_n:n\in J\}$ covers $X$.
+Let $\mathcal B=\{B_1,B_2,\dots\}$ be a countable base of $X$.
+
+\emph{First countable.} For $x\in X$, the members of $\mathcal B$
+containing $x$ form a neighbourhood base at $x$ (shown after
+\cref{bases-neighbourhoods:def:nbhd-base}), and there are countably many of
+them.
+
+\emph{Separable.} Choose a point $x_n$ in each non-empty $B_n$, and let $D$
+be the set of these points; $D$ is countable. Let $U$ be a non-empty open
+set and $x\in U$. There is $n$ with $x\in B_n\subset U$; then
+$B_n\ne\varnothing$ and $x_n\in B_n\subset U$. So $D$ meets every non-empty
+open set; therefore, by \cref{topological-spaces:prop:closure}~(iv), $D$ is
+dense.
+
+\emph{Lindelöf.} Let $\mathcal U$ be an open cover of $X$. Let $J$ be the
+set of indices $n$ such that $B_n$ is contained in some member of
+$\mathcal U$, and for each $n\in J$ choose one such member $U_n$, so that
+$B_n\subset U_n$. The family $\{U_n:n\in J\}$ is a countable subfamily of
+$\mathcal U$. It covers $X$: a point $x\in X$ lies in some $U\in\mathcal U$,
+then in some $B_n$ with $x\in B_n\subset U$; this $n$ belongs to $J$, and
+$x\in B_n\subset U_n$.
 \end{proof}
+
+In metric spaces, each of the last two properties gives back second
+countability.
 
 \begin{theorem}[Countability in metric spaces]
 \label{bases-neighbourhoods:thm:metric}
@@ -306,41 +606,119 @@ countable, separable and Lindelöf are equivalent.
 \end{theorem}
 
 \begin{proof}
-The balls $\ball x{\frac1n}$ form a countable neighbourhood base at $x$. By
-\cref{bases-neighbourhoods:prop:second} it remains to show that separable and
-Lindelöf metric spaces are second countable.
+Let $d$ be a metric inducing the topology of $X$. The balls $\ball
+x{\frac1n}$, $n\in\N$, form a countable neighbourhood base at $x$ (shown
+after \cref{bases-neighbourhoods:def:nbhd-base}); so $X$ is first countable.
+By \cref{bases-neighbourhoods:prop:second}, second countable implies
+separable and Lindelöf. It remains to show that a separable metric space is
+second countable, and that a Lindelöf metric space is separable.
 
-\emph{Separable.} Let $D$ be countable and dense. The balls $\ball
-q{\frac1n}$, $q\in D$, $n\in\N$, are countably many. Given an open $U$ and
-$x\in U$, choose $n$ with $\ball x{\frac2n}\subset U$ and $q\in D$ with
-$d(q,x)<\frac1n$; then $x\in\ball q{\frac1n}\subset\ball x{\frac2n}\subset
-U$. So these balls form a base.
+\emph{Separable implies second countable.} Let $D$ be countable and dense.
+The family $\mathcal B=\{\ball q{\frac1n}:q\in D,\ n\in\N\}$ is countable,
+being indexed by $D\times\N$ (\cref{sets:prop:countable}). We check the
+pointwise form of ``base'' (\cref{bases-neighbourhoods:fig:separable}). Let
+$U$ be open and $x\in U$. There is $r>0$ with $\ball xr\subset U$; choose
+$n$ with $\frac2n\le r$. Since $D$ is dense, the open ball $\ball
+x{\frac1n}$ contains a point $q\in D$: $d(q,x)<\frac1n$. Then $x\in\ball
+q{\frac1n}$, and for $y\in\ball q{\frac1n}$,
+\[
+  d(x,y)\le d(x,q)+d(q,y)<\frac1n+\frac1n=\frac2n\le r .
+\]
+Hence $x\in\ball q{\frac1n}\subset\ball xr\subset U$, and $\mathcal B$ is a
+countable base.
 
-\emph{Lindelöf.} For each $n$, the balls $\ball x{\frac1n}$, $x\in X$, cover
-$X$; choose a countable subcover, with centres $D_n$. Then $D=\bigcup_nD_n$
-is countable and dense (every $x$ is within $\frac1n$ of $D_n$), so $X$ is
-separable, and we conclude by the first case.
+\emph{Lindelöf implies separable.} For each $n\in\N$, the balls $\ball
+x{\frac1n}$, $x\in X$, form an open cover of $X$. As $X$ is Lindelöf, there
+is a countable set $D_n\subset X$ such that the balls $\ball q{\frac1n}$,
+$q\in D_n$, cover $X$. The set $D=\bigcup_nD_n$ is countable
+(\cref{sets:prop:countable}~(ii)). It is dense: let $U$ be a non-empty open
+set, $x\in U$ and $n$ with $\ball x{\frac1n}\subset U$. The point $x$ lies
+in some $\ball q{\frac1n}$ with $q\in D_n$; then $d(x,q)<\frac1n$, so
+$q\in\ball x{\frac1n}\subset U$. So $D$ meets every non-empty open set, and
+$X$ is separable.
 \end{proof}
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[scale=1.0]
+  \draw[thick,rounded corners=14pt] (-2.3,-2.0) rectangle (2.5,2.1);
+  \node[font=\small] at (-1.95,1.75) {$U$};
+  \draw[thick,bookaccent,dashed] (0,0) circle (1.8);
+  \draw[thick,bookdef,dashed,fill=bookdef!12] (0.5,0.25) circle (0.9);
+  \fill (0,0) circle (1.4pt) node[below=2pt,font=\small] {$x$};
+  \fill[bookdef] (0.5,0.25) circle (1.4pt) node[below left=-1pt,font=\small] {$q$};
+  \draw[bookaccent] (0,0) -- (-1.559,-0.9)
+    node[pos=0.55,above left=-2pt,font=\small] {$\frac2n$};
+  \draw[bookdef] (0.5,0.25) -- ++(55:0.9)
+    node[pos=0.42,below right=-3pt,font=\small] {$\frac1n$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[x=2.6cm,y=1.25cm,every node/.style={font=\small}]
+  \node[draw,rounded corners] (sec) at (0,2) {second countable};
+  \node[draw,rounded corners] (fc) at (-1,0) {first countable};
+  \node[draw,rounded corners] (sep) at (0,0) {separable};
+  \node[draw,rounded corners] (lin) at (1,0) {Lindelöf};
+  \draw[thick,-{Stealth}] (sec) -- (fc);
+  \draw[thick,-{Stealth}] ([xshift=-3pt]sec.south) -- ([xshift=-3pt]sep.north);
+  \draw[thick,-{Stealth}] (sec) -- (lin);
+  \draw[thick,dashed,bookaccent,-{Stealth}] ([xshift=3pt]sep.north) -- ([xshift=3pt]sec.south);
+  \draw[thick,dashed,bookaccent,-{Stealth}] (lin.north) to[bend right=28] (sec.east);
+\end{tikzpicture}
+\caption{Left: the proof that a separable metric space is second countable
+(\cref{bases-neighbourhoods:thm:metric}). The ball $\ball q{\frac1n}$
+(green), with $q\in D$ at distance less than $\frac1n$ from $x$, contains
+$x$ and lies in $\ball x{\frac2n}$ (blue dashed circle), which lies in $U$.
+Right: the countability properties. Black arrows hold in every topological
+space (\cref{bases-neighbourhoods:prop:second}); the dashed blue arrows hold
+in metrizable spaces only.}
+\label{bases-neighbourhoods:fig:separable}
+\label{bases-neighbourhoods:fig:implications}
+\end{figure}
+
+Outside metric spaces, none of the three implications of
+\cref{bases-neighbourhoods:prop:second} can be reversed
+(\cref{bases-neighbourhoods:fig:implications}, right); the counterexamples
+are in \cref{bases-neighbourhoods:ex:countability}~(d) and
+\cref{bases-neighbourhoods:thm:sorgenfrey}.
 
 \begin{example}
 \label{bases-neighbourhoods:ex:countability}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item $\R^n$ is second countable (\cref{bases-neighbourhoods:ex:bases}~(b));
-        so is every subspace of $\R^n$ (traces of a countable base form a
-        base) and every compact metric space, which is Lindelöf since every
-        open cover has a finite subcover
-        (\cref{bases-neighbourhoods:thm:metric}).
-  \item An uncountable discrete space is metrizable and first countable, but
-        not separable: every subset is closed, so the only dense subset is
-        the whole space. $\ell^\infty$ is not separable (Ó Searcóid's Q\,7.18;
-        his
-        Q\,4.28 treats its closed unit ball); $\Cont[0,1]$ with the supremum
-        norm is (by the
-        Weierstrass approximation theorem, \cref{ch:function-spaces}).
+  \item $\R^n$ is second countable (\cref{bases-neighbourhoods:ex:bases}~(b)).
+        So is every subspace $A$ of $\R^n$: the traces $B\cap A$ of the
+        members $B$ of a countable base form a countable base of $A$
+        (\cref{bases-neighbourhoods:exr:hereditary}). So is every compact
+        metric space: every open cover has a finite subcover, which is a
+        countable subcover, so the space is Lindelöf, hence second
+        countable by \cref{bases-neighbourhoods:thm:metric}.
+  \item An uncountable discrete space $X$ is metrizable (by the discrete
+        metric) and first countable ($\{\{x\}\}$ is a neighbourhood base at
+        $x$), but not separable: every subset is closed, so a dense subset
+        $D$ satisfies $D=\cl D=X$, and $X$ is uncountable. By
+        \cref{bases-neighbourhoods:thm:metric}, it is neither second
+        countable nor Lindelöf (directly: the open cover by one-point sets
+        has no proper subcover).
+  \item $\ell^\infty$, the space of bounded real sequences with the supremum
+        metric $d_\infty$, is not separable. For $S\subset\N$ let $e_S$ be
+        the sequence with terms $1$ for the indices in $S$ and $0$ for the
+        others. If $S\ne T$, the sequences $e_S$ and $e_T$ differ by $1$
+        at some index and by at most $1$ at every index, so
+        $d_\infty(e_S,e_T)=1$. The balls $\ball{e_S}{\frac12}$ are
+        therefore pairwise disjoint: a point $z$ in two of them would give
+        $1=d_\infty(e_S,e_T)\le d_\infty(e_S,z)+d_\infty(z,e_T)
+        <\frac12+\frac12$. A dense set $D$ meets each of these non-empty
+        open balls; choosing a point of $D$ in each ball gives an injection
+        from $\Pow(\N)$ into $D$, and $\Pow(\N)$ is uncountable
+        (\cref{sets:prop:continuum}); so $D$ is uncountable. (This is
+        Ó Searcóid's Q\,7.18; his Q\,4.28 treats the closed unit ball.) In
+        contrast, $\Cont[0,1]$ with the supremum norm is separable, by the
+        Weierstrass approximation theorem (\cref{ch:function-spaces}).
   \item An uncountable set with the cofinite topology is separable (every
-        infinite set is dense) but not first countable
-        (\cref{bases-neighbourhoods:exr:cofinite}).
+        infinite set is dense, \cref{topological-spaces:ex:closure}~(a), in
+        particular every countably infinite one) but not first countable
+        (\cref{bases-neighbourhoods:exr:cofinite}). So ``separable'' does
+        not imply ``first countable'', nor ``second countable''.
 \end{enumerate}
 \end{example}
 
@@ -364,7 +742,11 @@ come from.
 % =====================================================================
 
 The \emph{Sorgenfrey line} $\R_\ell$ is $\R$ with the topology generated by
-the intervals $[a,b)$.
+the base of intervals $[a,b)$, $a<b$
+(\cref{bases-neighbourhoods:ex:bases}~(d)). Its open sets are the unions of
+such intervals; we call the intervals $[a,b)$ the \emph{basic sets}. Recall
+that this topology is strictly finer than the usual one
+(\cref{bases-neighbourhoods:fig:compare}).
 
 \begin{theorem}[Properties of the Sorgenfrey line]
 \label{bases-neighbourhoods:thm:sorgenfrey}
@@ -373,57 +755,65 @@ second countable. Hence it is not metrizable.
 \end{theorem}
 
 \begin{proof}
-\emph{Hausdorff}: its topology is finer than the usual one, which is
-Hausdorff. \emph{First countable}: $\{[x,x+\frac1n)\}$ is a neighbourhood
-base at $x$ (shown after \cref{bases-neighbourhoods:def:nbhd-base}).
-\emph{Separable}: every $[a,b)$ with $a<b$ contains a rational,
-so $\Q$ meets every non-empty open set.
+\emph{Hausdorff.} Let $x<y$. The sets $[x,y)$ and $[y,y+1)$ are basic,
+disjoint, and contain $x$ and $y$.
 
-\emph{Not second countable.} Let $\mathcal B$ be a base. For each $x\in\R$
-there is $B_x\in\mathcal B$ with $x\in B_x\subset[x,x+1)$. Then $x=\min B_x$,
-so $x\ne y$ implies $B_x\ne B_y$: $\mathcal B$ is uncountable.
+\emph{First countable.} $\{[x,x+\frac1n):n\in\N\}$ is a neighbourhood
+base at $x$ (shown after \cref{bases-neighbourhoods:def:nbhd-base}).
+
+\emph{Separable.} Let $U$ be a non-empty open set. It contains a basic set
+$[a,b)$ with $a<b$, and there is a rational in $(a,b)$. So $\Q$ meets every
+non-empty open set; therefore, by
+\cref{topological-spaces:prop:closure}~(iv), the countable set $\Q$ is
+dense.
+
+\emph{Not second countable.} Let $\mathcal B$ be any base. For each
+$x\in\R$, the set $[x,x+1)$ is open and contains $x$, so there is
+$B_x\in\mathcal B$ with $x\in B_x\subset[x,x+1)$. Every point of $B_x$ is
+$\ge x$, and $x\in B_x$; so $x=\min B_x$. If $x\ne y$, then $\min
+B_x\ne\min B_y$, so $B_x\ne B_y$. The map $x\mapsto B_x$ from $\R$ to
+$\mathcal B$ is injective, and $\R$ is uncountable; hence $\mathcal B$ is
+uncountable.
 
 \emph{Lindelöf, step 1: basic covers suffice.} Let $\mathcal U$ be an open
-cover, and let $\mathcal C$ be the family of basic sets $[a,b)$ contained in
-some
-member of $\mathcal U$. It covers $\R$, since every point of a member $U$ lies
-in
-a basic set inside $U$. If countably many members of $\mathcal C$ cover $\R$,
-choosing for each of them a member of $\mathcal U$ containing it gives a
-countable subcover of $\mathcal U$. So we may assume that the members of the
-cover are basic, $C=[a_C,b_C)$.
+cover of $\R_\ell$, and let $\mathcal C$ be the family of basic sets $[a,b)$
+contained in some member of $\mathcal U$. The family $\mathcal C$ covers
+$\R$: a point $x$ lies in some $U\in\mathcal U$, and then in a basic set
+$[a,b)\subset U$. Suppose that countably many members $C_1,C_2,\dots$ of
+$\mathcal C$ cover $\R$. Choosing for each $k$ a member $U_k$ of
+$\mathcal U$ with $C_k\subset U_k$ gives a countable subcover
+$\{U_k\}$ of $\mathcal U$. So it is enough to find a countable subcover of
+$\mathcal C$. We write $C=[a_C,b_C)$ for $C\in\mathcal C$.
 
-\emph{Step 2: the open intervals.} Let $V$ be the union of the open intervals
-$(a_C,b_C)$, an open set of $\R$ in the usual topology. Since $V$ is open in
-$\R$,
-the open sets of the subspace $V$ are the open sets of $\R$ contained in $V$,
-and
-each is a union of open intervals with rational end points contained in $V$
+\emph{Step 2: the open intervals.} Let $V=\bigcup_{C\in\mathcal
+C}(a_C,b_C)$, an open set of $\R$ for the usual topology. In this step we
+use the usual topology. Since $V$ is open in $\R$, the open sets of the
+subspace $V$ are the open sets of $\R$ contained in $V$
+(\cref{topological-spaces:prop:subspace}~(iii)), and each of them is a union
+of open intervals with rational end points contained in $V$
 (\cref{bases-neighbourhoods:ex:bases}~(b)). These countably many intervals
-form a base of $V$, so $V$ is Lindelöf
-(\cref{bases-neighbourhoods:prop:second}),
-and countably many of the $(a_C,b_C)$ cover $V$; so do the corresponding
-$[a_C,b_C)$.
+form a base of the subspace $V$; so $V$ is second countable, hence Lindelöf
+(\cref{bases-neighbourhoods:prop:second}). The intervals $(a_C,b_C)$,
+$C\in\mathcal C$, form an open cover of $V$; so there is a countable
+$\mathcal C_1\subset\mathcal C$ with $V=\bigcup_{C\in\mathcal
+C_1}(a_C,b_C)$. As $(a_C,b_C)\subset C$, the members of $\mathcal C_1$
+cover $V$.
 
-\emph{Step 3: the left end points.} It remains to cover $\R\setminus V$. A point
-$x\notin V$ lies in some $[a_C,b_C)$ but in no $(a_{C'},b_{C'})$, so $x=a_C$ for
-a
-member $C_x$ of the cover, and $(x,b_{C_x})\subset V$. If $x<y$ are two points
-of
-$\R\setminus V$, then $y\ge b_{C_x}$: otherwise $y\in(x,b_{C_x})\subset V$. So
-the open
-intervals $(x,b_{C_x})$, $x\in\R\setminus V$, are pairwise disjoint
-(\cref{bases-neighbourhoods:fig:sorgenfrey}). Each contains a
-rational, and distinct intervals contain distinct rationals, so
-$\R\setminus V$ is countable. The members $C_x$, one for each $x\in\R\setminus
-V$,
-together with Step~2 give a countable subcover.
+\emph{Step 3: the left end points.} It remains to cover $E=\R\setminus V$.
+Let $x\in E$. The point $x$ lies in some $C=[a_C,b_C)$ of $\mathcal C$, but
+not in $(a_C,b_C)\subset V$; so $x=a_C$. Choose one such member and call it
+$C_x=[x,b_x)$. Then $(x,b_x)\subset V$. If $x<y$ are two points of $E$,
+then $y\ge b_x$: otherwise $y\in(x,b_x)\subset V$. So for $x<y$ in $E$, the
+intervals $(x,b_x)$ and $(y,b_y)$ are disjoint, the first lying to the left
+of $y$ and the second to the right
+(\cref{bases-neighbourhoods:fig:sorgenfrey}). Choose a rational $q_x$ in
+each $(x,b_x)$, $x\in E$. Disjoint intervals contain different rationals,
+so $x\mapsto q_x$ is an injection from $E$ into $\Q$; hence $E$ is
+countable (\cref{sets:lem:countable}), and $\mathcal C_2=\{C_x:x\in E\}$ is
+a countable subfamily of $\mathcal C$ covering $E$. Then $\mathcal
+C_1\cup\mathcal C_2$ is a countable subcover of $\mathcal C$.
 
-\emph{Not metrizable}: a separable metrizable space is second countable
-(\cref{bases-neighbourhoods:thm:metric}).
-\end{proof}
-
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1.6cm,y=0.6cm]
   \draw[thick] (-0.3,0) -- (7.3,0) node[right,font=\small] {$\R$};
@@ -440,15 +830,19 @@ together with Step~2 give a countable subcover.
   \node[bookpitfall,below,font=\small] at (2.3,-0.1) {$x$};
   \node[bookpitfall,below,font=\small] at (4.4,-0.1) {$y$};
 \end{tikzpicture}
-\caption{A cover of part of the Sorgenfrey line by basic sets $[a,b)$ (closed
-dot: the left end point belongs to the set; open dot: the right one does not),
-as in the proof of \cref{bases-neighbourhoods:thm:sorgenfrey}. The open
-intervals $(a,b)$ cover everything except the points $x$ and $y$ (red), which
-are left end points of members but interior to none. The intervals
-$(x,b)$ starting at such points are disjoint, so there are only countably many
-such points.}
+\caption{A cover of part of the Sorgenfrey line by basic sets $[a,b)$, drawn
+at different heights (filled dot: the left end point belongs to the set;
+hollow dot: the right one does not). The open intervals $(a,b)$ cover
+everything except the points $x$ and $y$ (red), which are left end points of
+members but interior to none. The intervals $(x,b)$ starting at such points
+are disjoint, so there are only countably many such points.}
 \label{bases-neighbourhoods:fig:sorgenfrey}
 \end{figure}
+
+\emph{Not metrizable.} A separable metrizable space is second countable
+(\cref{bases-neighbourhoods:thm:metric}); $\R_\ell$ is separable and not
+second countable.
+\end{proof}
 
 \begin{keyidea}
 The Sorgenfrey line shows that separability and second countability can
@@ -479,9 +873,11 @@ his exercises Q\,4.26--4.30 and Q\,7.18--7.20.
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item A base generates the open sets by unions; a family is a base of some
-        topology iff it covers $X$ and satisfies (B2). Topologies are
-        compared through their bases.
+  \item A base generates the open sets by unions: for every open $U$ and
+        $x\in U$ there is a basic $B$ with $x\in B\subset U$. A family is a
+        base of some topology iff it covers $X$ and satisfies (B2).
+        Topologies are compared through their bases: smaller basic sets
+        around each point give the finer topology.
   \item A subbase generates them by finite intersections and unions; every
         family is a subbase of the topology it generates.
   \item Neighbourhood systems satisfy (N1)--(N4) and determine the topology.
@@ -498,8 +894,9 @@ his exercises Q\,4.26--4.30 and Q\,7.18--7.20.
 
 \begin{exercise}[Half-planes]
 \label{bases-neighbourhoods:exr:half-planes}
-Show that the open half-planes of $\R^2$ form a subbase of the usual
-topology.
+An open half-plane of $\R^2$ is a set $\{y\in\R^2:\inner wy<c\}$ with
+$w\ne0$ in $\R^2$ and $c\in\R$. Show that the open half-planes form a
+subbase of the usual topology.
 \end{exercise}
 
 \begin{exercise}[Clopen sets of the Sorgenfrey line]
@@ -525,8 +922,10 @@ subspaces in general: see \cref{ch:products}.)
 
 \begin{exercise}[Particular point topology]
 \label{bases-neighbourhoods:exr:particular}
-Find a smallest neighbourhood base at each point of a particular point
-space, and decide when it is first countable, second countable, separable.
+Let $X$ carry the particular point topology $\topo_p$
+(\cref{topological-spaces:ex:topologies}~(e)). Find, at each point $x$, a
+neighbourhood base with a single member, and decide when $X$ is first
+countable, second countable, separable.
 \end{exercise}
 
 \begin{exercise}[Countably many disjoint open sets]

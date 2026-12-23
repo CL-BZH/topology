@@ -3,71 +3,196 @@
 
 % ---------------------------------------------------------------------
 \solution{bases-neighbourhoods:exr:half-planes}
-Open half-planes are open, so the topology $\topo$ they generate is coarser
-than the usual one. Conversely, let $U$ be open, $x\in U$ and $\ball xr\subset
-U$. The open equilateral triangle centred at $x$ with circumradius
-$\frac r2$ is the intersection of three open half-planes, contains $x$, and
-lies in $\ball xr$. So every usual open set is a union of finite
-intersections of half-planes, and $\topo$ is the usual topology
-(Proposition~\ref*{book-bases-neighbourhoods:prop:compare}).
+Let $\mathcal B$ be the family of finite intersections of open half-planes
+(with $\R^2$ as the empty intersection). We must show that $\mathcal B$ is a
+base of the usual topology $\topo$ of $\R^2$.
+
+\emph{The members of $\mathcal B$ are open.} An open half-plane is open in
+$\R^2$ (Example~\ref*{book-open-closed:ex:open-closed}~(c)), and a finite
+intersection of open sets is open.
+
+\emph{Pointwise form.} Let $U$ be open and $x=(x_1,x_2)\in U$. There is
+$r>0$ with $\ball xr\subset U$. Put $s=\frac r2$ and
+\[
+  Q=\{y:y_1>x_1-s\}\cap\{y:y_1<x_1+s\}\cap\{y:y_2>x_2-s\}\cap\{y:y_2<x_2+s\},
+\]
+the open square of side $2s$ centred at $x$. Each of the four sets is an
+open half-plane: for instance $\{y:y_1>x_1-s\}=\{y:\inner wy<c\}$ with
+$w=(-1,0)$ and $c=s-x_1$. So $Q\in\mathcal B$, and $x\in Q$. For $y\in Q$,
+$\abs{y_1-x_1}<s$ and $\abs{y_2-x_2}<s$, so
+\[
+  \norm{y-x}=\sqrt{(y_1-x_1)^2+(y_2-x_2)^2}<\sqrt{2s^2}=s\sqrt2
+  =\frac{r}{\sqrt2}<r .
+\]
+Hence $x\in Q\subset\ball xr\subset U$. By the pointwise form of the
+definition of a base (after
+Definition~\ref*{book-bases-neighbourhoods:def:base}), $\mathcal B$ is a base
+of $\topo$; so the open half-planes form a subbase of $\topo$
+(Definition~\ref*{book-bases-neighbourhoods:def:subbase}).
 
 % ---------------------------------------------------------------------
 \solution{bases-neighbourhoods:exr:clopen}
-$[a,b)$ is open by definition. Its complement is
-$\bigcup_{n}[a-n,a)\cup\bigcup_n[b,b+n)$, a union of basic sets, so it is open
-and $[a,b)$ is closed.
+\emph{Open and closed.} Let $a<b$. The set $[a,b)$ is a basic set, so it is
+open. Its complement is
+\[
+  \R\setminus[a,b)=(-\infty,a)\cup[b,\infty)
+  =\bigcup_{n\ge1}[a-n,a)\;\cup\;\bigcup_{n\ge1}[b,b+n),
+\]
+a union of basic sets, so it is open; hence $[a,b)$ is closed.
 
-Since $\{[x,x+\eps):\eps>0\}$ is a neighbourhood base at $x$, $x_n\to x$ in
-$\R_\ell$ iff for every $\eps>0$, eventually $x\le x_n<x+\eps$; that is, iff
-$x_n\to x$ in the usual sense and $x_n\ge x$ for all large $n$. So
-$\frac1n\to0$ in $\R_\ell$, but $-\frac1n\not\to0$.
+\emph{Convergent sequences.} We show: $x_n\to x$ in $\R_\ell$ if and only
+if $x_n\to x$ in the usual sense and $x_n\ge x$ for all large $n$.
+
+Suppose $x_n\to x$ in $\R_\ell$, and let $\eps>0$. The set $[x,x+\eps)$ is
+open and contains $x$, so there is $N$ with $x\le x_n<x+\eps$ for all
+$n\ge N$. In particular $\abs{x_n-x}<\eps$ and $x_n\ge x$ for $n\ge N$. With
+$\eps=1$ this gives $x_n\ge x$ for all large $n$, and with arbitrary $\eps$
+it gives $x_n\to x$ in the usual sense.
+
+Conversely, suppose $x_n\to x$ in the usual sense and $x_n\ge x$ for $n\ge
+N_0$. Let $U$ be open in $\R_\ell$ with $x\in U$. There is a basic set
+$[a,b)$ with $x\in[a,b)\subset U$, so $a\le x<b$. Choose $N\ge N_0$ with
+$\abs{x_n-x}<b-x$ for $n\ge N$. For such $n$, $a\le x\le x_n<b$, so
+$x_n\in[a,b)\subset U$.
+
+For example $\frac1n\to0$ in $\R_\ell$, but $-\frac1n\not\to0$ in $\R_\ell$:
+the open set $[0,1)$ contains $0$ and no term $-\frac1n$.
 
 % ---------------------------------------------------------------------
 \solution{bases-neighbourhoods:exr:cofinite}
-\emph{Separable}: a countably infinite subset is infinite, hence dense
-(Example~\ref*{book-topological-spaces:ex:closure}~(a)).
+Let $X$ be uncountable, with the cofinite topology.
 
-\emph{Not first countable.} Suppose $U_1,U_2,\dots$ form a neighbourhood base
-at $x$; we may take them open, so each has finite complement. Then
-$X\setminus\bigcap_nU_n=\bigcup_n(X\setminus U_n)$ is countable, and since
-$X$ is uncountable there is $y\ne x$ in every $U_n$. The open set
-$X\setminus\{y\}$ contains $x$ but no $U_n$: a contradiction.
+\emph{Separable.} $X$ is infinite, so it has a countably infinite subset
+$D$. An infinite set is dense in the cofinite topology
+(Example~\ref*{book-topological-spaces:ex:closure}~(a)); so $D$ is a
+countable dense subset.
 
-It is therefore not second countable either.
+\emph{Not first countable.} Suppose that a point $x$ has a countable
+neighbourhood base $\{N_1,N_2,\dots\}$. Each $N_k$ contains an open set
+$U_k$ with $x\in U_k$; as $U_k\ne\varnothing$, its complement $X\setminus
+U_k$ is finite. The set
+\[
+  X\setminus\bigcap_kU_k=\bigcup_k(X\setminus U_k)
+\]
+is a countable union of finite sets, hence countable
+(Proposition~\ref*{book-sets:prop:countable}~(ii)). Since $X$ is
+uncountable, $\bigcap_kU_k$ is uncountable, so it contains a point $y\ne x$.
+The set $V=X\setminus\{y\}$ is open (its complement is finite) and contains
+$x$, so it is a neighbourhood of $x$, and it must contain some $N_k$. But
+$y\in U_k\subset N_k$ and $y\notin V$: a contradiction.
+
+\emph{Not second countable.} A second countable space is first countable
+(Proposition~\ref*{book-bases-neighbourhoods:prop:second}); so $X$ is not
+second countable.
 
 % ---------------------------------------------------------------------
 \solution{bases-neighbourhoods:exr:hereditary}
-If $\mathcal B$ is a countable base of $X$ and $A\subset X$, the traces
-$B\cap A$ form a countable base of $A$: an open set of $A$ is $U\cap A$ with
-$U=\bigcup B_i$, so it is $\bigcup(B_i\cap A)$. A separable metric space is
-second countable (Theorem~\ref*{book-bases-neighbourhoods:thm:metric}), so its
-subspaces are second countable, hence separable.
+\emph{Second countability.} Let $\mathcal B$ be a countable base of $X$ and
+$A\subset X$. The family $\mathcal B_A=\{B\cap A:B\in\mathcal B\}$ is
+countable, and its members are open in $A$. Let $V$ be open in $A$; then
+$V=U\cap A$ with $U$ open in $X$, and $U=\bigcup_iB_i$ with
+$B_i\in\mathcal B$. Hence
+\[
+  V=\Bigl(\bigcup_iB_i\Bigr)\cap A=\bigcup_i(B_i\cap A)
+\]
+is a union of members of $\mathcal B_A$. So $\mathcal B_A$ is a countable
+base of $A$.
+
+\emph{Separable metric spaces.} Let $X$ be a separable metric space and
+$A\subset X$. By
+Theorem~\ref*{book-bases-neighbourhoods:thm:metric}, $X$ is second
+countable. By the first part, the subspace $A$ is second countable. By
+Proposition~\ref*{book-bases-neighbourhoods:prop:second}, $A$ is separable.
+(One cannot simply take $D\cap A$ for a countable dense $D\subset X$: for
+$X=\R$, $D=\Q$ and $A=\R\setminus\Q$, the set $D\cap A$ is empty.)
 
 % ---------------------------------------------------------------------
 \solution{bases-neighbourhoods:exr:particular}
-The smallest open set containing $x$ is $\{x,p\}$ (it is open, and every open
-set containing $x$ contains $p$). So $\{\{x,p\}\}$ is a neighbourhood base
-at $x$, and the space is first countable. Every base contains $\{x,p\}$ for
-each $x$, and $\{\{x,p\}:x\in X\}$ is a base; so the space is second countable
-iff $X$ is countable. It is always separable: $\{p\}$ is dense.
+The open sets are $\varnothing$ and the sets containing $p$.
+
+\emph{Neighbourhood bases.} Let $x\in X$ and $W_x=\{x,p\}$ (so
+$W_p=\{p\}$). The set $W_x$ is open, because it contains $p$, and it
+contains $x$. Every open set $U$ containing $x$ is non-empty, so $p\in U$,
+and $W_x\subset U$. So every neighbourhood of $x$, which contains an open
+set containing $x$, contains $W_x$: the family $\{W_x\}$, with one member,
+is a neighbourhood base at $x$. In particular $X$ is always first countable.
+
+\emph{Second countable.} The family $\mathcal B_0=\{W_x:x\in X\}$ is a base:
+if $U$ is open and $x\in U$, then $x\in W_x\subset U$. Conversely, every
+base $\mathcal B$ contains $\mathcal B_0$: the open set $W_x$ is a union of
+members of $\mathcal B$, one of which, say $B$, contains $x$; $B$ is a
+non-empty open set, so $p\in B$; thus $\{x,p\}\subset B\subset W_x$, and
+$B=W_x$. The map $x\mapsto W_x$ is injective ($W_x=W_y$ with $x\ne y$ would
+force $x=p$ and $y=p$). So if $X$ is countable, $\mathcal B_0$ is a
+countable base; and if $X$ is uncountable, every base contains the
+uncountable family $\mathcal B_0$. The space is second countable if and only
+if $X$ is countable.
+
+\emph{Separable.} Always: $\{p\}$ is dense
+(Example~\ref*{book-topological-spaces:ex:closure}~(c)).
+
+For uncountable $X$ this is another space that is separable and first
+countable without being second countable; hence it is not metrizable
+(Theorem~\ref*{book-bases-neighbourhoods:thm:metric}).
 
 % ---------------------------------------------------------------------
 \solution{bases-neighbourhoods:exr:disjoint}
 Let $D$ be countable and dense, and $\mathcal V$ a family of pairwise
-disjoint non-empty open sets. Each $V\in\mathcal V$ meets $D$; choosing a
-point of $D\cap V$ for each $V$ gives a map $\mathcal V\to D$, injective
-because the $V$ are disjoint. So $\mathcal V$ is countable. In an
-uncountable discrete space the one-point sets form an uncountable family of
-disjoint non-empty open sets.
+disjoint non-empty open sets. Each $V\in\mathcal V$ meets $D$
+(Proposition~\ref*{book-topological-spaces:prop:closure}~(iv)); choose a
+point $f(V)\in D\cap V$. If $V\ne V'$, then $V\cap V'=\varnothing$, so
+$f(V)\ne f(V')$: the map $f\colon\mathcal V\to D$ is injective. As $D$ is
+countable, so is $\mathcal V$
+(Lemma~\ref*{book-sets:lem:countable}).
+
+In an uncountable discrete space $X$, the one-point sets $\{x\}$, $x\in X$,
+form an uncountable family of pairwise disjoint non-empty open sets. By the
+first part, $X$ is not separable.
 
 % ---------------------------------------------------------------------
 \solution{bases-neighbourhoods:exr:equivalent}
-Each open square is a union of discs and each disc a union of squares: if $x$
-lies in a square $Q$, a disc about $x$ of radius less than the distance from
-$x$ to the boundary of $Q$ lies in $Q$, and if $x$ lies in a disc $\ball yr$,
-a square about $x$ of side less than $\frac{r-\norm{x-y}}{\sqrt2}$ lies in it.
-By Proposition~\ref*{book-bases-neighbourhoods:prop:compare} they generate the same
-topology. For rational squares: given $x$ and $\delta>0$, choose a rational
-$r<\frac\delta2$ and rationals $a\in(x_1-r,x_1)$, $b\in(x_2-r,x_2)$. Then $x$ lies
-in $(a,a+r)\times(b,b+r)$, whose diameter $r\sqrt2$ is less than $\delta$, so
-it lies in $\ball x\delta$.
+Write $\norm\cdot$ for the Euclidean norm, and let $\mathcal B$ be the
+family of open discs $\ball yr$ and $\mathcal B'$ the family of open squares
+$(a,a+r)\times(b,b+r)$, $r>0$. Both are bases of topologies: $\mathcal B$ is
+a base of the usual topology $\topo$, and $\mathcal B'$ satisfies (B1) and
+(B2) of Theorem~\ref*{book-bases-neighbourhoods:thm:base} (a point
+$x=(x_1,x_2)$ of the intersection of two squares lies in the square of side
+$2s$ centred at $x$, where $s>0$ is the smallest of the distances from
+$x_1$ and $x_2$ to the end points of the four intervals involved, and this
+square lies in both). We apply
+Proposition~\ref*{book-bases-neighbourhoods:prop:compare} in both
+directions.
+
+\emph{A disc inside each square.} Let $x\in Q=(a,a+r)\times(b,b+r)$ and
+\[
+  \rho=\min\{x_1-a,\ a+r-x_1,\ x_2-b,\ b+r-x_2\}>0 .
+\]
+If $\norm{y-x}<\rho$, then $\abs{y_1-x_1}<\rho$ and $\abs{y_2-x_2}<\rho$,
+so $a\le x_1-\rho<y_1<x_1+\rho\le a+r$ and likewise $b<y_2<b+r$. Hence
+$x\in\ball x\rho\subset Q$.
+
+\emph{A square inside each disc.} Let $x\in\ball yr$ and
+$\delta=r-\norm{x-y}>0$. Let $Q$ be the square of side $\delta$ centred at
+$x$, $Q=(x_1-\frac\delta2,x_1+\frac\delta2)\times
+(x_2-\frac\delta2,x_2+\frac\delta2)$. For $z\in Q$,
+\[
+  \norm{z-x}<\sqrt{\tfrac{\delta^2}4+\tfrac{\delta^2}4}
+  =\frac\delta{\sqrt2}<\delta,
+  \qquad\text{so}\qquad
+  \norm{z-y}\le\norm{z-x}+\norm{x-y}<\delta+\norm{x-y}=r .
+\]
+Hence $x\in Q\subset\ball yr$.
+
+By Proposition~\ref*{book-bases-neighbourhoods:prop:compare}, each of the two
+topologies contains the other: the squares generate the usual topology.
+
+\emph{Rational squares.} Let $\mathcal B''$ be the family of squares with
+$a,b,r\in\Q$; its members are open in the usual topology. Let $U$ be open
+and $x\in U$, and choose $\delta>0$ with $\ball x\delta\subset U$. Choose a
+rational $r$ with $0<r<\frac\delta2$ and rationals $a\in(x_1-r,x_1)$,
+$b\in(x_2-r,x_2)$. Then $a<x_1<a+r$ and $b<x_2<b+r$, so $x$ lies in
+$Q=(a,a+r)\times(b,b+r)$. For $z\in Q$, $\abs{z_1-x_1}<r$ and
+$\abs{z_2-x_2}<r$ (both numbers lie in an interval of length $r$), so
+$\norm{z-x}<r\sqrt2<\delta$. Hence $x\in Q\subset\ball x\delta\subset U$,
+and $\mathcal B''$ is a base of the usual topology by the pointwise form of
+the definition.

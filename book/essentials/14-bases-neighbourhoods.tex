@@ -11,7 +11,8 @@ Sorgenfrey line shows they differ in general.}
 \begin{essdef}[3]{Base}{bases-neighbourhoods:def:base}
 Let $(X,\topo)$ be a topological space. A base of $\topo$ is a family
 $\mathcal B\subset\topo$ such that every open set is a union of members of
-$\mathcal B$.
+$\mathcal B$. Equivalently: for every open set $U$ and every $x\in U$ there
+is $B\in\mathcal B$ with $x\in B\subset U$.
 \end{essdef}
 
 \begin{essthm}[3]{When a family is a base}{bases-neighbourhoods:thm:base}
@@ -134,6 +135,10 @@ $\mathcal B$ is uncountable.
 
 \begin{esspitfall}
 \begin{tight}
+  \item A family that covers $X$ need not be a base of a topology: the closed
+        intervals $[a,b]$, $a<b$, cover $\R$, but $[0,1]\cap[1,2]=\{1\}$
+        contains none of them, so (B2) fails. Such a family is still a
+        subbase of a topology.
   \item Separable does not imply second countable outside metric spaces:
         the Sorgenfrey line is separable ($\Q$ meets every $[a,b)$) but not
         second countable (\bk{bases-neighbourhoods:thm:sorgenfrey}).
