@@ -57,14 +57,38 @@ the same open sets.
 \end{theorem}
 
 \begin{proof}
-(ii)$\Rightarrow$(i) is \cref{open-closed:prop:same-topology};
-(i)$\Rightarrow$(ii) because $B_e(x;r)$ is $e$-open, hence $d$-open, hence
-contains a $d$-ball about $x$. (i)$\Leftrightarrow$(iii) is the open-set
-criterion for continuity, and (iii)$\Leftrightarrow$(iv) the sequential one
-(\cref{continuity:thm:global}).
+(i)$\Rightarrow$(ii): The ball $B_e(x;r)$ is $e$-open, hence $d$-open by
+(i). It contains $x$; so, by the definition of a $d$-open set, there is
+$s>0$ with $B_d(x;s)\subset B_e(x;r)$.
+
+(ii)$\Rightarrow$(i): This is \cref{open-closed:prop:same-topology}, with
+the roles of $d$ and $e$ exchanged.
+
+(i)$\Leftrightarrow$(iii): For a subset $U$ of $X$, the preimage of $U$
+under the identity map is $U$ itself. So ``the preimage under
+$\id\colon(X,d)\to(X,e)$ of every $e$-open set is $d$-open'', which is the
+continuity of this map (\cref{continuity:thm:global}~(ii)), is statement
+(i).
+
+(iii)$\Leftrightarrow$(iv): By \cref{continuity:thm:global}~(vi), the
+identity $(X,d)\to(X,e)$ is continuous if and only if $x_n\to x$ for $d$
+implies $\id(x_n)\to\id(x)$ for $e$, that is, $x_n\to x$ for $e$.
 \end{proof}
 
-\begin{figure}[ht]
+\begin{intuition}
+A stronger metric has \emph{more} open sets, \emph{smaller} balls (inside
+every ball of the weaker metric sits one of its own), and \emph{fewer}
+convergent sequences. The extreme case is the discrete metric, which is
+stronger than every metric on the same set: all sets are open for it, and
+only the eventually constant sequences converge. In terms of the
+$\eps$--$\delta$ definition, $d$ is stronger than $e$ when, for every $x$
+and every $\eps>0$, there is $\delta>0$, which may depend on $x$, such that
+\[
+  d(x,y)<\delta\implies e(x,y)<\eps .
+\]
+\end{intuition}
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.6]
   \fill[bookaccent!10] (-1,-1) rectangle (1,1);
@@ -105,15 +129,21 @@ notions that are defined by open sets alone.
         and $\abs{\frac1a-\frac1b}$ on $(0,\infty)$ (with $f(a)=\frac1a$, its
         own inverse) are topologically equivalent to the Euclidean
         metric.
-  \item On $\Cont[0,1]$, the supremum metric is stronger than $d_1$, since
-        $d_1\le d_\infty$, and not equivalent: the tents $f_n(t)=\max\{1-nt,0\}$
-        converge to $0$ for $d_1$, not for $d_\infty$.
-  \item The discrete metric on $\R$ is strictly stronger than the Euclidean
-        metric: every set is open for it.
+  \item On $\Cont[0,1]$, the supremum metric is stronger than $d_1$:
+        $d_1(f,g)=\int_0^1\abs{f-g}\le d_\infty(f,g)$, so a sequence that
+        converges for $d_\infty$ converges for $d_1$ (criterion (iv)). They
+        are not equivalent: the tents $f_n(t)=\max\{1-nt,0\}$
+        (\cref{equivalent-metrics:fig:tents}) have
+        $d_1(f_n,0)=\int_0^{1/n}(1-nt)\,dt=\frac1{2n}\to0$ and
+        $d_\infty(f_n,0)=f_n(0)=1$; they converge to $0$ for $d_1$ and not
+        for $d_\infty$.
+  \item The discrete metric on $\R$ is stronger than the Euclidean metric,
+        since every set is open for it, and strictly stronger: $\{0\}$ is
+        open for the discrete metric and not for the Euclidean one.
 \end{enumerate}
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=8cm,height=5cm,xmin=0,xmax=1.02,ymin=0,ymax=1.1,
@@ -153,9 +183,25 @@ uniformly (Lipschitz) stronger than the other; for Lipschitz equivalence,
 with constants $0<c\le C$.
 \end{definition}
 
-Lipschitz implies uniform implies topological, for comparison and for
-equivalence. Each kind of equivalence is an equivalence relation, because
-identity maps compose.
+Written with $\eps$ and $\delta$, the three comparisons differ only in how
+much $\delta$ may depend on. For ``$d(x,y)<\delta\implies e(x,y)<\eps$'':
+\begin{itemize}
+  \item topologically stronger: $\delta$ may depend on $\eps$ and on the
+        point $x$;
+  \item uniformly stronger: $\delta$ depends on $\eps$ only, the same for
+        all $x,y\in X$;
+  \item Lipschitz stronger: $\delta=\frac\eps C$ works, a linear dependence
+        on $\eps$ (and then $e(x,y)\le C\,d(x,y)$ gives more: a bound at all
+        scales, not only for small distances).
+\end{itemize}
+So Lipschitz stronger implies uniformly stronger, which implies
+topologically stronger, and the same holds for the three equivalences. Each
+kind of equivalence is an equivalence relation: it is reflexive (the
+identity $(X,d)\to(X,d)$ is $1$-Lipschitz), symmetric by definition, and
+transitive because the identity $(X,d)\to(X,d'')$ is the composition of the
+identities $(X,d)\to(X,d')\to(X,d'')$, and compositions of continuous,
+uniformly continuous or Lipschitz maps are of the same kind
+(\cref{continuity:prop:composition,uniform-continuity:prop:operations}).
 
 \begin{proposition}[Pull-back metrics]
 \label{equivalent-metrics:prop:pullback}
@@ -196,15 +242,44 @@ If $d$ and $e$ are
 \end{theorem}
 
 \begin{proof}
-(i) Everything listed is defined from open sets (for compactness,
-\cref{metric-compactness:thm:equivalent}). (ii) Uniformly continuous maps
-preserve Cauchy sequences and total boundedness
-(\cref{uniform-continuity:thm:preserve}); completeness is defined by Cauchy
-and convergent sequences; uniform continuity and Lipschitz conditions are
-preserved under composition with the identity maps
-(\cref{uniform-continuity:prop:operations}). (iii) $\diam_eS\le C\diam_dS$.
-A set is proper when its closed bounded subsets are compact
-(\cref{metric-compactness:prop:proper}), and both notions are preserved.
+Write $\iota$ for the identity $(X,d)\to(X,e)$ and $\iota^{-1}$ for the
+identity $(X,e)\to(X,d)$.
+
+(i) The two metrics have the same open sets
+(\cref{equivalent-metrics:thm:compare}), and each notion listed is defined
+from the open sets alone: a set is closed when its complement is open; it
+is dense when it meets every non-empty open set; it is compact when its
+open covers have finite subcovers
+(\cref{metric-compactness:def:compact,metric-compactness:lem:ambient}); a
+sequence converges to $x$ when every open set containing $x$ contains a
+tail of the sequence; a map is continuous when the preimages of open sets
+are open (\cref{continuity:thm:global}).
+
+(ii) Now $\iota$ and $\iota^{-1}$ are uniformly continuous.
+\emph{Cauchy sequences.} A $d$-Cauchy sequence is sent by $\iota$ to an
+$e$-Cauchy sequence (\cref{uniform-continuity:thm:preserve}~(i)), and it is
+the same sequence; conversely by $\iota^{-1}$. \emph{Complete sets.} Let
+$S\subset X$ be complete for $d$ and $(x_n)$ an $e$-Cauchy sequence in $S$.
+Then $(x_n)$ is $d$-Cauchy, so it converges for $d$ to a point of $S$, and
+hence for $e$ to the same point, by~(i). \emph{Totally bounded sets.} If $S$
+is totally bounded for $d$, then $S=\iota(S)$ is totally bounded for $e$
+(\cref{uniform-continuity:thm:preserve}~(ii)). \emph{Uniformly continuous
+maps.} If $f\colon(X,d)\to Y$ is uniformly continuous, so is
+$f\circ\iota^{-1}\colon(X,e)\to Y$, which is the same map $f$ on the space
+$(X,e)$; if $g\colon Z\to(X,d)$ is uniformly continuous, so is
+$\iota\circ g\colon Z\to(X,e)$ (\cref{uniform-continuity:prop:operations}).
+In each case the converse holds by exchanging $d$ and $e$.
+
+(iii) Now $c\,d\le e\le C\,d$. \emph{Bounded sets.} For $S\subset X$,
+$\diam_eS\le C\diam_dS$ and $\diam_dS\le\frac1c\diam_eS$, so $S$ is bounded
+for one metric if and only if it is for the other. \emph{Proper subsets.}
+A subset $A$ is a proper space when every subset of $A$ that is closed in
+$A$ and bounded is compact (\cref{metric-compactness:prop:proper}); the
+closed subsets of $A$ and the compact sets are the same for $d$ and $e$
+by~(i), and the bounded sets are the same by what precedes.
+\emph{Lipschitz maps.} As in (ii), by composition with $\iota$ and
+$\iota^{-1}$, which are Lipschitz
+(\cref{uniform-continuity:prop:operations}).
 \end{proof}
 
 \begin{example}[The inclusions are strict]
@@ -212,12 +287,32 @@ A set is proper when its closed bounded subsets are compact
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item \emph{Topologically, not uniformly.} On $(0,\infty)$, the Euclidean
-        metric and $\abs{\frac1a-\frac1b}$ (different Cauchy sequences,
-        \cref{convergence:ex:cauchy-metric}). On $\R$, the Euclidean metric
-        and $\abs{e^a-e^b}$: the identity to the second is $x\mapsto e^x$,
-        not uniformly continuous. On $\R$, the Euclidean metric and the
-        pull-back by $x\mapsto x^3$ have the same Cauchy sequences, but the
-        identity is still not uniformly continuous (Ó Searcóid's Q\,10.4).
+        metric and $\abs{\frac1a-\frac1b}$ are topologically equivalent and
+        have different Cauchy sequences
+        (\cref{convergence:ex:cauchy-metric}), so they are not uniformly
+        equivalent. On $\R$, the Euclidean metric and $\abs{e^a-e^b}$ are
+        topologically equivalent
+        (\cref{equivalent-metrics:ex:topological}~(b)); by
+        \cref{equivalent-metrics:prop:pullback}, they are uniformly
+        equivalent only if $\exp$ is uniformly continuous on $\R$, and
+        $\exp$ is not: the points $n+\frac1n$ and $n$ are at distance
+        $\frac1n\to0$, while
+        $e^{n+1/n}-e^n=e^n(e^{1/n}-1)\ge\frac{e^n}n\to\infty$.
+
+        Having the same Cauchy sequences is necessary for uniform
+        equivalence, and it is not sufficient. On $\R$, let
+        $e(a,b)=\abs{a^3-b^3}$, the pull-back of the Euclidean metric by
+        $x\mapsto x^3$. A Euclidean Cauchy sequence $(x_n)$ is bounded, say
+        $\abs{x_n}\le M$, and then
+        $\abs{x_m^3-x_n^3}=\abs{x_m-x_n}\,\abs{x_m^2+x_mx_n+x_n^2}
+        \le3M^2\abs{x_m-x_n}$, so $(x_n)$ is $e$-Cauchy. Conversely, if
+        $(x_n)$ is $e$-Cauchy, then $(x_n^3)$ is a Cauchy sequence of $\R$,
+        so it converges, and $x_n=\sqrt[3]{x_n^3}$ converges by continuity
+        of the cube root; so $(x_n)$ is Euclidean Cauchy. Yet the two
+        metrics are not uniformly equivalent, because $x\mapsto x^3$ is
+        not uniformly continuous on $\R$:
+        $(n+\frac1n)^3-n^3\ge3n^2\cdot\frac1n=3n\to\infty$ (this is
+        Ó Searcóid's Q\,10.4).
   \item \emph{Uniformly, not Lipschitz.} For any metric $d$, the metrics $d$
         and $\min\{d,1\}$ are uniformly equivalent: they coincide on pairs at
         distance less than $1$, so the identity maps are uniformly continuous
@@ -256,10 +351,31 @@ topologically stronger than another if and only if it is Lipschitz stronger.
 \end{theorem}
 
 \begin{proof}
-The identity map is linear. A linear map between normed spaces is continuous
-if and only if it is bounded, $\norm x'\le C\norm x$
-(\cref{continuity:thm:linear}).
+Let $\norm\cdot$ and $\norm\cdot'$ be two norms on $V$, with metrics
+$d(x,y)=\norm{x-y}$ and $d'(x,y)=\norm{x-y}'$. The identity map
+$\id\colon(V,\norm\cdot)\to(V,\norm\cdot')$ is linear. By
+\cref{continuity:thm:linear}, a linear map between normed spaces is
+continuous if and only if it is bounded; for the identity this means that
+there is $C\ge0$ with $\norm x'\le C\norm x$ for all $x\in V$. Applied to
+$x-y$, this inequality is $d'(x,y)\le C\,d(x,y)$. So
+\begin{align*}
+  d\text{ topologically stronger than }d'
+  &\iff\id\colon(V,\norm\cdot)\to(V,\norm\cdot')\text{ continuous}\\
+  &\iff\norm x'\le C\norm x\text{ for all }x,\text{ for some }C\\
+  &\iff d\text{ Lipschitz stronger than }d' .
+\end{align*}
+Applying this in both directions gives the statement about equivalence: the
+two norms are topologically equivalent if and only if
+$\norm\cdot'\le C\norm\cdot$ and $\norm\cdot\le C'\norm\cdot'$ for some
+constants, which is \cref{metric-compactness:def:equivalent-norms} with
+$c=\frac1{C'}$.
 \end{proof}
+
+What makes norms special is homogeneity: an estimate near $0$, which is all
+that continuity at $0$ provides, extends to all scales by multiplying
+vectors by scalars. A general metric has no such scaling, and
+\cref{equivalent-metrics:ex:strict} shows that the three kinds of
+equivalence are then different.
 
 \begin{corollary}
 \label{equivalent-metrics:cor:norms}
@@ -284,7 +400,7 @@ true: a normed space homeomorphic to a complete metric space is complete
 (\emph{Functional Analysis}, Exercise~4.8), a consequence of Baire's
 theorem.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=10cm,height=5.2cm,xmin=-1,xmax=21,ymin=-0.2,ymax=1.85,
@@ -397,28 +513,97 @@ $x\mapsto\dist(x,X\setminus U)$ is continuous. The term $\abs{g(x)-g(y)}$ is
 non-negative, symmetric, and satisfies the triangle inequality (that of $\R$);
 adding it to $d$ gives a metric, since $e(x,y)=0$ forces $d(x,y)=0$.
 
-\emph{Step 2: same open sets.} Since $e\ge d$, $B_e(x;r)\subset B_d(x;r)$,
-so $d$-open sets are $e$-open. Conversely, given $x\in U$ and $\eps>0$,
-continuity of $g$ at $x$ gives $\delta'$ with $\abs{g(y)-g(x)}<\frac\eps2$
-for $d(x,y)<\delta'$; for $\delta=\min\{\delta',\frac\eps2\}$,
-$B_d(x;\delta)\subset B_e(x;\eps)$ (balls in $U$). Apply
-\cref{open-closed:prop:same-topology}.
+\emph{Step 2: same open sets.} All balls are balls of the space $U$. Since
+$e\ge d$, $B_e(x;r)\subset B_d(x;r)$, so every $d$-open set of $U$ is
+$e$-open (\cref{open-closed:prop:same-topology}). Conversely, let $x\in U$
+and $\eps>0$. By continuity of $g$ at $x$ there is $\delta'>0$ with
+$\abs{g(y)-g(x)}<\frac\eps2$ whenever $y\in U$ and $d(x,y)<\delta'$. Let
+$\delta=\min\{\delta',\frac\eps2\}$. For $y\in U$ with $d(x,y)<\delta$,
+\[
+  e(x,y)=d(x,y)+\abs{g(x)-g(y)}<\tfrac\eps2+\tfrac\eps2=\eps ,
+\]
+so $B_d(x;\delta)\subset B_e(x;\eps)$, and every $e$-open set is $d$-open
+by the same proposition.
 
-\emph{Step 3: $(U,e)$ is complete.} Let $(x_n)$ be $e$-Cauchy. It is
-$d$-Cauchy, so $x_n\to z$ in $X$. Also $\abs{g(x_n)-g(x_m)}\le e(x_n,x_m)$,
-so $(g(x_n))$ is Cauchy, hence bounded, say by $M$. Since
-$\dist(x_n,X\setminus U)\to\dist(z,X\setminus U)$
-(\cref{convergence:prop:metric-continuous}) and
-$\dist(x_n,X\setminus U)\ge\frac1M$, this limit is positive
-(\cref{convergence:lem:inequalities}); so $z\in U$. Then $x_n\to z$ in
-$(U,d)$, hence in $(U,e)$ by Step~2.
+\emph{Step 3: $(U,e)$ is complete.} Let $(x_n)$ be an $e$-Cauchy sequence
+in $U$. Since $d\le e$, $(x_n)$ is $d$-Cauchy; $X$ is complete, so
+$x_n\to z$ for $d$, for some $z\in X$. The point is to show that $z\in U$.
+Since $\abs{g(x_n)-g(x_m)}\le e(x_n,x_m)$, the real sequence $(g(x_n))$ is
+Cauchy, hence bounded: there is $M>0$ with $g(x_n)\le M$, that is,
+\[
+  \dist(x_n,X\setminus U)\ge\frac1M\qquad\text{for every }n .
+\]
+As $n\to\infty$, $\dist(x_n,X\setminus U)\to\dist(z,X\setminus U)$
+(\cref{convergence:prop:metric-continuous}); since limits preserve weak
+inequalities (\cref{convergence:lem:inequalities}),
+$\dist(z,X\setminus U)\ge\frac1M>0$. So $z\notin X\setminus U$, that is,
+$z\in U$. Thus $x_n\to z$ in $(U,d)$, and therefore in $(U,e)$, because the
+two metrics have the same convergent sequences by Step~2
+(\cref{equivalent-metrics:thm:compare}).
 \end{proof}
 
-For $U=(0,1)\subset\R$, $\dist(x,\R\setminus U)=\min\{x,1-x\}$. The interval
-$(0,1)$ is also homeomorphic to $\R$. Baire's
-theorem holds in completely metrizable spaces, since its hypothesis and
-conclusion are topological. Hence $\Q$ is not completely metrizable: it is
-the union of countably many closed sets $\{q\}$ with empty interior.
+\begin{example*}[A complete metric on $(0,1)$]
+For $U=(0,1)\subset\R$, the distance to the complement is
+$\dist(x,\R\setminus U)=\min\{x,1-x\}$, so
+$g(x)=\frac1{\min\{x,1-x\}}$ (\cref{equivalent-metrics:fig:blowup}) and
+\[
+  e(x,y)=\abs{x-y}+\Bigl|\frac1{\min\{x,1-x\}}-\frac1{\min\{y,1-y\}}\Bigr| .
+\]
+For instance $e(\frac12,\frac14)=\frac14+\abs{2-4}=2.25$ and
+$e(\frac14,\frac18)=\frac18+\abs{4-8}=4.125$: near the end points, the new
+metric makes points far apart. The sequence $(\frac1n)_{n\ge2}$, which is
+Cauchy for the usual metric and has no limit in $(0,1)$, is no longer
+Cauchy: for $m\ne n$,
+$e(\frac1m,\frac1n)\ge\abs{g(\frac1m)-g(\frac1n)}=\abs{m-n}\ge1$. The metric
+$e$ has the same open sets as the usual one and no ``missing'' limits: the
+end points $0$ and $1$ have been pushed to infinity. This agrees with
+\cref{equivalent-metrics:ex:spaces}~(c): $(0,1)$ is homeomorphic to the
+complete space $\R$.
+\end{example*}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.6cm,xmin=0,xmax=1.04,ymin=0,ymax=17.5,
+  axis lines=left,xtick={0,0.125,0.25,0.5,0.75,1},
+  xticklabels={$0$,$\frac18$,$\frac14$,$\frac12$,$\frac34$,$1$},
+  ytick={2,4,8,16},tick label style={font=\small},clip=false]
+  \addplot[very thick,bookaccent,domain=0.0585:0.5,samples=200] {1/x};
+  \addplot[very thick,bookaccent,domain=0.5:0.9415,samples=200] {1/(1-x)};
+  \draw[dashed,gray] (axis cs:1,0) -- (axis cs:1,17.5);
+  \draw[dashed,bookpitfall] (axis cs:0.5,0) -- (axis cs:0.5,2) --
+    (axis cs:0,2);
+  \draw[dashed,bookpitfall] (axis cs:0.25,0) -- (axis cs:0.25,4) --
+    (axis cs:0,4);
+  \draw[dashed,bookpitfall] (axis cs:0.125,0) -- (axis cs:0.125,8) --
+    (axis cs:0,8);
+  \draw[dashed,bookpitfall] (axis cs:0.0625,16) -- (axis cs:0,16);
+  \fill[bookpitfall] (axis cs:0.5,2) circle (1.6pt);
+  \fill[bookpitfall] (axis cs:0.25,4) circle (1.6pt);
+  \fill[bookpitfall] (axis cs:0.125,8) circle (1.6pt);
+  \fill[bookpitfall] (axis cs:0.0625,16) circle (1.6pt);
+  \node[bookaccent,font=\small] at (axis cs:0.5,12.5)
+    {$g(x)=\dfrac1{\min\{x,1-x\}}$};
+\end{axis}
+\end{tikzpicture}
+\caption{The function $g$ of the example above on $(0,1)$: it tends to
+$+\infty$ at both end points. The points
+$\frac12,\frac14,\frac18,\frac1{16}$ (red) get closer and closer on the
+horizontal axis, but their values $g=2,4,8,16$ move apart on the vertical
+axis; the metric $e(x,y)=\abs{x-y}+\abs{g(x)-g(y)}$ adds the two
+separations, so a sequence that approaches an end point of $(0,1)$ is not
+$e$-Cauchy.}
+\label{equivalent-metrics:fig:blowup}
+\end{figure}
+
+Baire's theorem holds in completely metrizable spaces, since its hypotheses
+(open, dense, closed, empty interior) and its conclusion are stated with
+open sets only, and so do not change when the metric is replaced by a
+topologically equivalent complete one; this gives another solution of
+\cref{fixed-points-baire:exr:open-baire}. Hence $\Q$ is not completely
+metrizable: $\Q$ is the union of countably many closed sets $\{q\}$ with
+empty interior, which Baire's theorem forbids in a non-empty completely
+metrizable space.
 
 \begin{mlthread}[Embeddings with bounded distortion]
 Dimension reduction maps data points $x_1,\dots,x_N\in\R^n$ to points

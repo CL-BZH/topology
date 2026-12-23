@@ -110,8 +110,7 @@ errors themselves: since $x^*=f(x^*)$ and $x_n=f(x_{n-1})$,
 by induction on $n$: each iteration multiplies the error by at most $k$.
 \end{intuition}
 
-\begin{example}[The bounds can be attained]
-\label{fixed-points-baire:ex:sharp}
+\begin{example*}[The bounds can be attained]
 On the complete space $\R$, let $f(x)=\frac x2+1$. Then
 $\abs{f(x)-f(y)}=\frac12\abs{x-y}$: $f$ is a contraction with $k=\frac12$.
 Its fixed point solves $x=\frac x2+1$: $x^*=2$. From $x_0=0$ the iterates
@@ -125,7 +124,7 @@ $\frac k{1-k}=1$, so the bound is again $2^{1-n}$: for this map both bounds
 are equalities. To get an error below
 $10^{-3}$, the a priori bound asks for $2^{1-n}<10^{-3}$, that is,
 $n\ge11$ ($2^{-10}=\frac1{1024}$).
-\end{example}
+\end{example*}
 
 \begin{keyidea}
 Three hypotheses, three roles. The \emph{contraction constant $k<1$} makes the
@@ -225,8 +224,7 @@ so $\norm{Bx}_\infty\le q\norm x_\infty$ and $\norm B\le q$ (in fact
 $\norm B$ is the largest absolute row sum,
 \cref{uniform-continuity:exr:matrix}).
 
-\begin{example}[A $2\times2$ system solved by iteration]
-\label{fixed-points-baire:ex:linear}
+\begin{example*}[A $2\times2$ system solved by iteration]
 Take
 \[
   A=\begin{pmatrix}1&\frac12\\[2pt]\frac14&1\end{pmatrix},\qquad
@@ -253,7 +251,7 @@ $\frac1{16}$ for $k=0,1,2,3$: each is at most half the previous one, as the
 inequality $\norm{x_k-x^*}_\infty\le q\norm{x_{k-1}-x^*}_\infty$ promises.
 \Cref{fixed-points-baire:exr:linear} treats a variant of the iteration that
 applies to more matrices.
-\end{example}
+\end{example*}
 
 \begin{theorem}[Newton's method converges locally]
 \label{fixed-points-baire:thm:newton}
@@ -641,8 +639,7 @@ by \cref{fixed-points-baire:thm:banach}, $H$ has a unique fixed point $K$,
 and $H^j(A)\to K$ for every $A\in\mathcal F(\R^n)$.
 \end{proof}
 
-\begin{example}[The Cantor set is a fixed point]
-\label{fixed-points-baire:ex:cantor}
+\begin{example*}[The Cantor set is a fixed point]
 On $\R$, let $f_1(x)=\frac x3$ and $f_2(x)=\frac{x+2}3$, two contractions
 with constant $\frac13$; so $H(A)=\cl{f_1(A)\cup f_2(A)}$ is a contraction of
 $\mathcal F(\R)$ with constant $\frac13$. Let $I_j$ be the stages of the
@@ -689,7 +686,7 @@ $I_j=H^j([0,1])\to K$ (see also \cref{boundedness:exr:hausdorff-limit}). And
 the starting set does not matter: from $A=\{0\}$, the iterates
 $H(A)=\{0,\frac23\}$, $H^2(A)=\{0,\frac29,\frac23,\frac89\}$, \dots\ are
 finite sets, and they converge to the same $K$.
-\end{example}
+\end{example*}
 
 The three maps $x\mapsto\frac12(x+c)$ of $\R^2$, with $c$ a vertex of a
 triangle, give in the same way the Sierpiński triangle
@@ -1253,8 +1250,7 @@ elementary facts.
         if and only if $\cl{(X\setminus F)}=X$.
 \end{itemize}
 
-\begin{example}[Nowhere dense and meagre sets]
-\label{fixed-points-baire:ex:meagre}
+\begin{example*}[Nowhere dense and meagre sets]
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item In $\R$, finite sets and $\Z$ are closed and contain no interval,
@@ -1274,7 +1270,7 @@ elementary facts.
         every set is open: the interior of $\Z$ in $\Z$ is $\Z$. Likewise a
         line is nowhere dense in $\R^2$ and not in itself.
 \end{enumerate}
-\end{example}
+\end{example*}
 
 \begin{theorem}[Baire]
 \label{fixed-points-baire:thm:baire}

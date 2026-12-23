@@ -73,6 +73,12 @@
 \tcolorboxenvironment{corollary}{bookthm=bookaccent}
 \tcolorboxenvironment{definition}{bookthm=bookdef}
 \tcolorboxenvironment{example}{bookthm=bookexample}
+% unnumbered example: for examples and counterexamples added without
+% renumbering the results that follow
+\ifcsname example*\endcsname\else
+  \theoremstyle{definition}\newtheorem*{example*}{Example}
+  \tcolorboxenvironment{example*}{bookthm=bookexample}
+\fi
 
 % ---------- pedagogical boxes ---------------------------------------------
 \newtcolorbox{intuition}[1][In words]{bookbox=bookintuition, title={#1}}
