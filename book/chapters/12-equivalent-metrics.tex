@@ -86,6 +86,8 @@ and every $\eps>0$, there is $\delta>0$, which may depend on $x$, such that
 \[
   d(x,y)<\delta\implies e(x,y)<\eps .
 \]
+\Cref{equivalent-metrics:fig:compare} shows criterion (ii) of
+\cref{equivalent-metrics:thm:compare} for two metrics of the plane.
 \end{intuition}
 
 \begin{figure}[H]
@@ -543,6 +545,7 @@ two metrics have the same convergent sequences by Step~2
 \end{proof}
 
 \begin{example*}[A complete metric on $(0,1)$]
+\phantomsection\label{equivalent-metrics:ex:complete-interval}%
 For $U=(0,1)\subset\R$, the distance to the complement is
 $\dist(x,\R\setminus U)=\min\{x,1-x\}$, so
 $g(x)=\frac1{\min\{x,1-x\}}$ (\cref{equivalent-metrics:fig:blowup}) and
@@ -586,7 +589,8 @@ complete space $\R$.
     {$g(x)=\dfrac1{\min\{x,1-x\}}$};
 \end{axis}
 \end{tikzpicture}
-\caption{The function $g$ of the example above on $(0,1)$: it tends to
+\caption{The function $g$ of the example ``A complete metric on $(0,1)$''
+(p.~\pageref{equivalent-metrics:ex:complete-interval}): it tends to
 $+\infty$ at both end points. The points
 $\frac12,\frac14,\frac18,\frac1{16}$ (red) get closer and closer on the
 horizontal axis, but their values $g=2,4,8,16$ move apart on the vertical
@@ -617,6 +621,8 @@ the reduced space meaningful: the bi-Lipschitz constants control how much
 neighbourhoods can change.
 \end{mlthread}
 
+The following table summarizes which properties each of the three kinds of
+equivalence preserves.
 \begin{center}
 \small
 \begin{tabular}{@{}lccc@{}}

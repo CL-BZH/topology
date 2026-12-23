@@ -425,27 +425,8 @@ In $\R^2$, let $A$ be the closed disc of radius $1$ centred at $(1,0)$ and
 $B$ the one centred at $(-1,0)$. They meet only at the origin: a common
 point $x$ has $(x_1-1)^2+x_2^2\le1$ and $(x_1+1)^2+x_2^2\le1$, and adding,
 $2x_1^2+2x_2^2+2\le2$, so $x=0$. Hence
-$\dist((0,1),A\cap B)=\norm{(0,1)}_2=1$. But every $x\in A$ satisfies
-$\norm{(0,1)-x}_2\ge\norm{(0,1)-(1,0)}_2-\norm{(1,0)-x}_2\ge\sqrt2-1$ (the
-reverse triangle inequality, then $\norm{(0,1)-(1,0)}_2=\norm{(-1,1)}_2
-=\sqrt2$ and $\norm{(1,0)-x}_2\le1$). The point
-$p=(1-\frac1{\sqrt2},\frac1{\sqrt2})$ belongs to $A$, since
-$\norm{p-(1,0)}_2=\norm{(-\frac1{\sqrt2},\frac1{\sqrt2})}_2=1$, and
-\[
-  (0,1)-p=\Bigl(1-\tfrac1{\sqrt2}\Bigr)(-1,1),\qquad
-  \norm{(0,1)-p}_2=\Bigl(1-\tfrac1{\sqrt2}\Bigr)\sqrt2=\sqrt2-1 .
-\]
-So $\sqrt2-1$ is a lower bound of the distances from $(0,1)$ to the points
-of $A$, and it is attained at $p$. By the symmetry
-$(x_1,x_2)\mapsto(-x_1,x_2)$, an isometry that exchanges $A$ and $B$ and fixes
-$(0,1)$, the same holds for $B$:
-\[
-  \dist((0,1),A)=\dist((0,1),B)=\sqrt2-1\approx0.414<1 .
-\]
-(\Cref{distance:exr:disc} computes the distance to any disc in the same
-way.)
-\end{example}
-
+$\dist((0,1),A\cap B)=\norm{(0,1)}_2=1$. \Cref{distance:fig:kissing-discs}
+shows the two discs and the distances computed in this example.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.1,>=Stealth]
@@ -479,6 +460,27 @@ disc (thick segments, on the dashed lines to the centres), but at distance
 $1$ from $A\cap B=\{(0,0)\}$ (red segment).}
 \label{distance:fig:kissing-discs}
 \end{figure}
+But every $x\in A$ satisfies
+$\norm{(0,1)-x}_2\ge\norm{(0,1)-(1,0)}_2-\norm{(1,0)-x}_2\ge\sqrt2-1$ (the
+reverse triangle inequality, then $\norm{(0,1)-(1,0)}_2=\norm{(-1,1)}_2
+=\sqrt2$ and $\norm{(1,0)-x}_2\le1$). The point
+$p=(1-\frac1{\sqrt2},\frac1{\sqrt2})$ belongs to $A$, since
+$\norm{p-(1,0)}_2=\norm{(-\frac1{\sqrt2},\frac1{\sqrt2})}_2=1$, and
+\[
+  (0,1)-p=\Bigl(1-\tfrac1{\sqrt2}\Bigr)(-1,1),\qquad
+  \norm{(0,1)-p}_2=\Bigl(1-\tfrac1{\sqrt2}\Bigr)\sqrt2=\sqrt2-1 .
+\]
+So $\sqrt2-1$ is a lower bound of the distances from $(0,1)$ to the points
+of $A$, and it is attained at $p$. By the symmetry
+$(x_1,x_2)\mapsto(-x_1,x_2)$, an isometry that exchanges $A$ and $B$ and fixes
+$(0,1)$, the same holds for $B$:
+\[
+  \dist((0,1),A)=\dist((0,1),B)=\sqrt2-1\approx0.414<1 .
+\]
+(\Cref{distance:exr:disc} computes the distance to any disc in the same
+way.)
+\end{example}
+
 
 \subsection{Sets of real numbers}
 
@@ -510,6 +512,7 @@ $\dist(-z,-S)=\dist(z,S)$ since $x\mapsto-x$ is an isometry of $\R$.
 \end{proof}
 
 \begin{pitfall}[A supremum in a subspace]
+\phantomsection\label{distance:pit:sup-subspace}%
 In the subspace $X=(0,1)\cup[4,7)$ of $\R$, the upper bounds of $I=(0,1)$
 \emph{in $X$} are the points of $[4,7)$, and the least of them is $4$. So
 the supremum of $I$ in the ordered set $X$ is $4$, at distance $3$ from
@@ -565,9 +568,10 @@ $x=z^*$.
 For example, in $\R^2$ with $w=(3,4)$, $c=5$ and $z=(1,3)$:
 $\inner wz-c=3+12-5=10$ and $\norm w_2=5$, so $\dist(z,H)=\frac{10}5=2$,
 attained at $z^*=(1,3)-\frac{10}{25}(3,4)=(1-1.2,\,3-1.6)=(-0.2,1.4)$; and
-indeed $3\cdot(-0.2)+4\cdot1.4=-0.6+5.6=5$.
+indeed $3\cdot(-0.2)+4\cdot1.4=-0.6+5.6=5$
+(\cref{distance:fig:hyperplane}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.2,>=Stealth]
   \draw[->] (-1.6,0) -- (2.6,0) node[right] {$x_1$};
@@ -668,14 +672,15 @@ point does by definition.
         =\frac1{n(n+1)}>0$, and every $\frac1n$ is isolated. But
         $\dist(0,S\setminus\{0\})=\inf\{\frac1n:n\in\N\}=0$: the point $0$
         is an accumulation point of $S$, and also of
-        $S\setminus\{0\}$, to which it does not belong.
+        $S\setminus\{0\}$, to which it does not belong
+        (\cref{distance:fig:isolated}).
   \item By \cref{distance:ex:dist-real}~(b), every real number is an
         accumulation point of $\Q$ (and of $\R\setminus\Q$): $\Q$ has no
         isolated points, and $\operatorname{acc}(\Q)=\R$.
 \end{enumerate}
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=11cm,y=1cm,>=Stealth]
   \draw[thick] (-0.03,0) -- (1.04,0);
@@ -858,7 +863,8 @@ sets that ``touch''.
         least $\frac1x$ (the two coordinates of $a-b$); if
         $\abs{x-t}\ge1$, then $d_2(a,b)\ge1$, and if $\abs{x-t}<1$, then
         $0<x<\abs t+1$, so $d_2(a,b)\ge\frac1x>\frac1{\abs t+1}$. The
-        distance $0$ is approached only ``at infinity''.
+        distance $0$ is approached only ``at infinity''
+        (\cref{distance:fig:hyperbola}).
 \end{enumerate}
 \end{example}
 
@@ -932,6 +938,7 @@ uninformative.
         with $\abs t\le1$ is at distance exactly $1$. So $z$ has infinitely
         many nearest points on $L$. For $d_2$, the nearest point is unique,
         $(0,0)$, by \cref{distance:thm:hyperplane}.
+        \Cref{distance:fig:nearest-metric} shows both cases.
 \end{enumerate}
 \end{example}
 

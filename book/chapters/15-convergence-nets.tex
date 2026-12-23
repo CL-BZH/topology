@@ -115,15 +115,18 @@ $f^{-1}(V)$ is open in $X$ for every open $V\subset Y$, and
 $f^{-1}(N)$ is a neighbourhood of $x$.
 \end{definition}
 
-A map is continuous if and only if it is continuous at every point. Suppose
+\phantomsection\label{convergence-nets:par:continuous-pointwise}%
+\emph{Continuous means continuous at every point.} A map is continuous if
+and only if it is continuous at every point. Suppose
 $f$ is continuous, and let $x\in X$ and $N\in\nbhd(f(x))$. There is an open
 $V$ with $f(x)\in V\subset N$; then $f^{-1}(V)$ is open, contains $x$, and
 is contained in $f^{-1}(N)$. So $f^{-1}(N)$ is a neighbourhood of $x$.
 Conversely, suppose $f$ is continuous at every point, and let $V\subset Y$
 be open. For each $x\in f^{-1}(V)$, the open set $V$ is a neighbourhood of
 $f(x)$, so $f^{-1}(V)$ is a neighbourhood of $x$. Thus $f^{-1}(V)$ is a
-neighbourhood of each of its points; therefore $f^{-1}(V)$ is open (shown
-after \cref{topological-spaces:def:neighbourhood}).
+neighbourhood of each of its points; therefore $f^{-1}(V)$ is open (``Open
+sets through neighbourhoods'',
+p.~\pageref{topological-spaces:par:open-nbhd}).
 \Cref{ch:continuous-maps} studies continuous maps in detail.
 
 Two implications hold in every topological space.
@@ -256,10 +259,14 @@ with $x_\alpha\in N$ for all $\alpha\ge\alpha_0$ (``eventually in $N$'').
 \end{definition}
 
 We write $\beta\ge\alpha$ for $\alpha\le\beta$. The relation need not be a
-total order: two indices may be incomparable
-(\cref{convergence-nets:fig:directed}), and $\alpha\le\beta\le\alpha$
+total order: two indices may be incomparable (as the sets $\{1\}$ and
+$\{2\}$ in \cref{convergence-nets:ex:nets}~(c)), and
+$\alpha\le\beta\le\alpha$
 does not force $\alpha=\beta$. What replaces ``$n$ large'' is ``$\alpha$
-beyond some $\alpha_0$'', and the upper bounds make this usable: if one
+beyond some $\alpha_0$'', and the upper bounds make this usable.
+
+\phantomsection\label{convergence-nets:par:upper-bounds}%
+\emph{Common upper bounds.} If one
 property holds beyond $\alpha_1$ and another beyond $\alpha_2$, both hold
 beyond any upper bound $\gamma$ of $\alpha_1,\alpha_2$, because
 $\alpha\ge\gamma$ gives $\alpha\ge\alpha_1$ and $\alpha\ge\alpha_2$ by
@@ -340,6 +347,25 @@ bound of both.}
         (\cref{convergence-nets:exr:unconditional}): the order of
         summation plays no role in the net, and this is unconditional
         convergence.
+  \item \emph{Riemann sums.} Let $f\colon[a,b]\to\R$ be bounded. A tagged
+        partition $P$ consists of points $a=p_0<p_1<\dots<p_k=b$ and tags
+        $t_j\in[p_{j-1},p_j]$; its Riemann sum is
+        $S(f,P)=\sum_{j=1}^kf(t_j)(p_j-p_{j-1})$, and its upper and lower
+        sums $U(f,P)$, $L(f,P)$ are obtained by replacing $f(t_j)$ with the
+        supremum and the infimum of $f$ on $[p_{j-1},p_j]$, so that
+        $L(f,P)\le S(f,P)\le U(f,P)$. Put $P\le P'$ when the points of $P'$
+        include those of $P$ (the tags play no role in the order; so two
+        different tagged partitions with the same points are each $\le$ the
+        other). An upper bound of $P$ and $P'$ is any tagged partition
+        whose points are those of $P$ and $P'$ together. Recall that
+        refining a partition increases $L$ and decreases $U$, and that $f$
+        is integrable (in Darboux's sense) with integral $I$ when for every
+        $\eps>0$ some partition has $U-L<\eps$, the number $I$ being then
+        the only one with $L(f,P)\le I\le U(f,P)$ for all $P$.
+
+        \begin{keeptogether}
+        \Cref{convergence-nets:fig:riemann} shows two terms $P\le P'$ of
+        this net.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
@@ -375,21 +401,7 @@ approach $\int_0^1x^2\,dx=\frac13$. The index set is not totally ordered: two
 partitions need not be comparable, but they always have a common refinement.}
 \label{convergence-nets:fig:riemann}
 \end{figure}
-  \item \emph{Riemann sums.} Let $f\colon[a,b]\to\R$ be bounded. A tagged
-        partition $P$ consists of points $a=p_0<p_1<\dots<p_k=b$ and tags
-        $t_j\in[p_{j-1},p_j]$; its Riemann sum is
-        $S(f,P)=\sum_{j=1}^kf(t_j)(p_j-p_{j-1})$, and its upper and lower
-        sums $U(f,P)$, $L(f,P)$ are obtained by replacing $f(t_j)$ with the
-        supremum and the infimum of $f$ on $[p_{j-1},p_j]$, so that
-        $L(f,P)\le S(f,P)\le U(f,P)$. Put $P\le P'$ when the points of $P'$
-        include those of $P$ (the tags play no role in the order; so two
-        different tagged partitions with the same points are each $\le$ the
-        other). An upper bound of $P$ and $P'$ is any tagged partition
-        whose points are those of $P$ and $P'$ together. Recall that
-        refining a partition increases $L$ and decreases $U$, and that $f$
-        is integrable (in Darboux's sense) with integral $I$ when for every
-        $\eps>0$ some partition has $U-L<\eps$, the number $I$ being then
-        the only one with $L(f,P)\le I\le U(f,P)$ for all $P$.
+        \end{keeptogether}
 
         \emph{Claim: $f$ is integrable with integral $I$ if and only if
         the net $(S(f,P))_P$ converges to $I$.} If $f$ is integrable and
@@ -502,8 +514,8 @@ $\beta$ is far enough in $E$; nothing else is asked of $h$, which need not
 be injective or increasing. ``Frequently in $N$'' is weaker than
 ``eventually in $N$'': a limit of a net is a cluster point (given
 $\alpha_0$, take $\alpha_1$ with $x_\alpha\in N$ for $\alpha\ge\alpha_1$,
-and an upper bound $\alpha$ of $\alpha_0,\alpha_1$), but not conversely
-(\cref{convergence-nets:fig:cluster}).
+and an upper bound $\alpha$ of $\alpha_0,\alpha_1$), but not conversely,
+as the sequence $x_n=(-1)^n(1-\frac1n)$ shows.
 
 \begin{figure}[H]
 \centering
@@ -620,12 +632,16 @@ contained in any larger filter.
 
 A filter always contains $X$ (a superset of any of its members), and any
 two of its members meet, since their intersection is a member and
-$\varnothing$ is not. Three examples on a set $X$:
+$\varnothing$ is not.
+
+\phantomsection\label{convergence-nets:par:three-filters}%
+\emph{Three filters.} On a set $X$:
 \begin{itemize}
   \item for $x\in X$, the family $\mathcal F_x=\{A\subset X:x\in A\}$, the
         \emph{principal filter} at $x$; in a topological space it converges
         to $x$, since every neighbourhood of $x$ contains $x$;
-  \item on an infinite set $X$, the family of sets with finite complement:
+  \item on an infinite set $X$, the family of sets with finite complement
+        (the \emph{cofinite filter}):
         $\varnothing$ is not one of them because $X$ is infinite,
         $X\setminus(A\cap B)=(X\setminus A)\cup(X\setminus B)$ is finite
         when both complements are, and a superset of a set with finite
@@ -686,8 +702,9 @@ $N\in\mathcal F$. So $\nbhd(x)\subset\mathcal F$.
 So the two languages are equivalent: a net gives a filter with the same
 limits, and a filter gives a net with the same limits. For example, the
 tail filter of the sequence $x_n=n$ in $\N$ consists of the sets containing
-some $\{n:n\ge N\}$, which are the sets with finite complement: the second
-example above.
+some $\{n:n\ge N\}$, which are the sets with finite complement: it is the
+cofinite filter of the list ``Three filters''
+(p.~\pageref{convergence-nets:par:three-filters}).
 
 \begin{lemma}[Ultrafilters]
 \label{convergence-nets:lem:ultrafilter}

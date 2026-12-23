@@ -60,6 +60,8 @@ The following are equivalent:
 \end{enumerate}
 \end{theorem}
 
+\Cref{continuity:fig:eps-delta} illustrates criterion (ii).
+
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[>=Stealth]
@@ -563,7 +565,8 @@ continuous (\cref{continuity:thm:global}~(ii)).
 The theorem is used to \emph{define} maps by cases: if $g_i\colon A_i\to Y$
 are continuous and $g_i=g_j$ on $A_i\cap A_j$ for all $i,j$, then
 $f(x)=g_i(x)$ for $x\in A_i$ is a well-defined map on $X$, with
-$f|_{A_i}=g_i$, and the theorem applies.
+$f|_{A_i}=g_i$, and the theorem applies. \Cref{continuity:fig:gluing} shows
+a gluing that the theorem covers and one that fails.
 
 \begin{figure}[H]
 \noindent
@@ -724,8 +727,10 @@ $f$ is \emph{open} if $f(U)$ is open for every open $U\subset X$, and
 continuous; $X$ and $Y$ are then \emph{homeomorphic}.
 \end{definition}
 
-A continuous bijection $f$ is a homeomorphism if and only if $f$ is
-open, if and only if $f$ is closed. To see this, let $g=f^{-1}\colon Y\to X$.
+\phantomsection\label{continuity:par:open-closed-bijection}%
+\emph{Open or closed continuous bijections.} A continuous bijection $f$ is
+a homeomorphism if and only if $f$ is open, if and only if $f$ is closed.
+To see this, let $g=f^{-1}\colon Y\to X$.
 For $U\subset X$, the preimage of $U$ under $g$ is
 $g^{-1}(U)=\{y\in Y:f^{-1}(y)\in U\}=f(U)$. By
 \cref{continuity:thm:global}~(ii), $g$ is continuous if and only if
@@ -755,7 +760,8 @@ only if $f$ is closed. (For maps that are not bijective, ``open'' and
         $\pi_1(H)=\R\setminus\{0\}$ (a point $x$ is the first coordinate
         of a point of $H$ exactly when $x\ne0$, the point being
         $(x,\frac1x)$), which is not closed in $\R$.
-  \item The map $f(t)=(\cos t,\sin t)$ from $[0,2\pi)$ onto the unit
+  \item \begin{keeptogether}
+        The map $f(t)=(\cos t,\sin t)$ from $[0,2\pi)$ onto the unit
         circle is a continuous bijection, but not a homeomorphism
         (\cref{continuity:fig:homeo}, right). Let $t_n=2\pi-\frac1n$. By
         continuity of $\cos$ and $\sin$ on $\R$, the points
@@ -764,9 +770,6 @@ only if $f$ is closed. (For maps that are not bijective, ``open'' and
         $\abs{t_n-0}\ge2\pi-1$ for every $n$. So
         $f^{-1}$ is not continuous at $(1,0)$
         (\cref{continuity:thm:local}~(iv)).
-\end{enumerate}
-\end{example}
-
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
@@ -794,6 +797,10 @@ around the circle; the points $t$ close to $2\pi$ (blue) land next to
 $(1,0)$, the image of $0$ (red), although they are far from $0$.}
 \label{continuity:fig:homeo}
 \end{figure}
+        \end{keeptogether}
+\end{enumerate}
+\end{example}
+
 
 A homeomorphism identifies the open
 sets of $X$ with those of $Y$, so it preserves everything defined from open
@@ -928,6 +935,9 @@ Closedness is needed: for $A=(0,1)$ and $B=\{1\}$ in $\R$, disjoint but
 with $1\in\cl A$, the denominator vanishes at $x=1$, and no continuous
 $u$ can be $0$ on $A$ and $1$ at the point $1$, a limit of points of
 $A$.
+
+\Needspace{12\baselineskip}
+\Cref{continuity:fig:urysohn} draws $u$ for two closed intervals of $\R$.
 
 \begin{figure}[H]
 \centering

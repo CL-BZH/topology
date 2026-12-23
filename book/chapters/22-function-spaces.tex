@@ -1587,8 +1587,7 @@ without the closed unit disc, with the Euclidean distance; closed balls of
 $X$ that reach the circle $\abs z=1$ are not compact. Consider the path
 from $-2$ to $2$ that runs along the tangent segment from $-2$ to the point
 $e^{2\pi i/3}$ of the unit circle, then along the arc to $e^{\pi i/3}$,
-then along the tangent segment to $2$
-(\cref{function-spaces:fig:obstacle}). Its length is
+then along the tangent segment to $2$. Its length is
 $\sqrt3+\frac\pi3+\sqrt3\approx4.51$: each tangent segment has length
 $\sqrt{2^2-1^2}=\sqrt3$ (Pythagoras, the radius being perpendicular to the
 tangent), and the arc spans the angle $\frac{2\pi}3-\frac\pi3=\frac\pi3$
@@ -1597,26 +1596,9 @@ path in $X$. The paths from $-2$ to $2$ in $X$ have lengths greater than
 $2\sqrt3+\frac\pi3$ and arbitrarily close to it, so no path in $X$ has
 minimum length (Ó Searcóid's Example~12.9.4).
 
-\emph{In a normed space, segments are shortest.} The segment
-$\gamma(t)=a+t(b-a)$, $t\in[0,1]$, has length $\norm{b-a}$: for every
-partition, $\sum_i\norm{\gamma(t_i)-\gamma(t_{i-1})}
-=\sum_i(t_i-t_{i-1})\norm{b-a}=\norm{b-a}$. No path from $a$ to $b$ is
-shorter (\cref{function-spaces:lem:length}~(i)).
-
-\emph{Uniqueness depends on the norm.} For the Euclidean norm, a shortest
-path from $a$ to $b$ stays on the segment $[a,b]$: if a path from $a$ to $b$
-passes through a point $c$, its length is at least
-$\norm{c-a}+\norm{b-c}$, by additivity and
-\cref{function-spaces:lem:length}~(i) on each piece; and for $c\notin[a,b]$
-this is $>\norm{b-a}$, because the Euclidean triangle inequality is an
-equality only when $c-a$ and $b-c$ are non-negative multiples of one
-another. For the norm $\norm\cdot_\infty$ on $\R^2$ shortest paths are not
-unique: the path from $(0,0)$ to $(1,0)$ made of the two segments through
-$(\frac12,\frac12)$ has length
-$\norm{(\frac12,\frac12)}_\infty+\norm{(\frac12,-\frac12)}_\infty
-=\frac12+\frac12=1=\norm{(1,0)}_\infty$, the same as the straight segment.
-\end{example*}
-
+\begin{keeptogether}
+\Cref{function-spaces:fig:obstacle} shows this path and a slightly longer
+path that lies in $X$.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.25]
@@ -1651,6 +1633,27 @@ $X$ and is slightly longer; paths in $X$ can approach the red one, but not
 reach its length.}
 \label{function-spaces:fig:obstacle}
 \end{figure}
+\end{keeptogether}
+
+\emph{In a normed space, segments are shortest.} The segment
+$\gamma(t)=a+t(b-a)$, $t\in[0,1]$, has length $\norm{b-a}$: for every
+partition, $\sum_i\norm{\gamma(t_i)-\gamma(t_{i-1})}
+=\sum_i(t_i-t_{i-1})\norm{b-a}=\norm{b-a}$. No path from $a$ to $b$ is
+shorter (\cref{function-spaces:lem:length}~(i)).
+
+\emph{Uniqueness depends on the norm.} For the Euclidean norm, a shortest
+path from $a$ to $b$ stays on the segment $[a,b]$: if a path from $a$ to $b$
+passes through a point $c$, its length is at least
+$\norm{c-a}+\norm{b-c}$, by additivity and
+\cref{function-spaces:lem:length}~(i) on each piece; and for $c\notin[a,b]$
+this is $>\norm{b-a}$, because the Euclidean triangle inequality is an
+equality only when $c-a$ and $b-c$ are non-negative multiples of one
+another. For the norm $\norm\cdot_\infty$ on $\R^2$ shortest paths are not
+unique: the path from $(0,0)$ to $(1,0)$ made of the two segments through
+$(\frac12,\frac12)$ has length
+$\norm{(\frac12,\frac12)}_\infty+\norm{(\frac12,-\frac12)}_\infty
+=\frac12+\frac12=1=\norm{(1,0)}_\infty$, the same as the straight segment.
+\end{example*}
 
 % =====================================================================
 \section{The Stone--Weierstrass theorem}
@@ -2064,6 +2067,10 @@ A}$ with $\norm{g-\psi}_\infty\le\eps$. So $g$ belongs to the closure of
 $\overline{\mathcal A}$, which is $\overline{\mathcal A}$. Hence
 $\overline{\mathcal A}=\Cont(K)$.
 \end{proof}
+
+\Needspace{22\baselineskip}
+\Cref{function-spaces:fig:sw} carries out Step~3 for one function $g$ on
+$[0,1]$ and the algebra of polynomials.
 
 \begin{figure}[H]
 \centering

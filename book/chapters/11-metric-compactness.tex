@@ -98,7 +98,9 @@ Sequential compactness is needed. The cover of $(0,1]$ by the sets
 $(\frac1n,1]$, $n\ge2$, has no Lebesgue number: for every $r\in(0,1)$, the
 ball of $(0,1]$ of centre $\frac r2$ and radius $r$ is $(0,\frac{3r}2)$,
 which contains points smaller than $\frac1n$ for every $n$, so it lies in
-none of the sets $(\frac1n,1]$.
+none of the sets $(\frac1n,1]$. \Cref{metric-compactness:fig:lebesgue}
+shows an open cover of a rectangle of the plane and a radius $r$ that is a
+Lebesgue number of this cover.
 
 \begin{figure}[H]
 \centering
@@ -332,7 +334,9 @@ in $X_i$.
 \end{proof}
 
 Statement (i) has no converse in general
-(see the pitfall below), and in (iii) the union must be finite: $\R$ is the
+(see the pitfall ``Closed and bounded is not compact in general'',
+p.~\pageref{metric-compactness:pit:closed-bounded}), and in (iii) the union
+must be finite: $\R$ is the
 union of the compact sets $[-n,n]$.
 
 \begin{theorem}[Heine--Borel]
@@ -362,6 +366,7 @@ bounded (the columns of an orthogonal matrix have Euclidean norm $1$, so
 every entry lies in $[-1,1]$).
 
 \begin{pitfall}[Closed and bounded is not compact in general]
+\phantomsection\label{metric-compactness:pit:closed-bounded}%
 In $\ell^\infty$ the closed unit ball is closed and bounded, and the
 sequence $(e^{(m)})$ in it, where $e^{(m)}$ has $m$-th term $1$ and all
 other terms $0$, has no convergent subsequence: its terms are pairwise at
@@ -581,8 +586,9 @@ space $A$ satisfies (ii).
 
 In a proper space, ``compact'' and ``closed and bounded'' mean the same,
 as in $\R^n$. The space $\ell^\infty$ is complete and not proper (its closed
-unit ball is not compact, by the pitfall of
-\cref{metric-compactness:sec:subsets}); the open interval $(0,1)$
+unit ball is not compact, by the pitfall ``Closed and bounded is not compact
+in general'', p.~\pageref{metric-compactness:pit:closed-bounded}); the open
+interval $(0,1)$
 is not proper either, because the closed ball $\cball{\frac12}1=(0,1)$ of
 this space is not compact.
 
@@ -919,8 +925,10 @@ not sequentially compact, hence not compact
 (\cref{metric-compactness:thm:equivalent}).
 \end{proof}
 
-For example, in $\ell^\infty$ the vectors $e^{(m)}$ of the pitfall of
-\cref{metric-compactness:sec:subsets} are such a sequence, with mutual
+For example, in $\ell^\infty$ the vectors $e^{(m)}$ of the pitfall ``Closed
+and bounded is not compact in general''
+(p.~\pageref{metric-compactness:pit:closed-bounded}) are such a sequence,
+with mutual
 distances $1$; in $\Cont[0,1]$,
 \cref{metric-compactness:exr:sphere} asks for one.
 

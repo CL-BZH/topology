@@ -156,6 +156,7 @@ continuous: $(\Cont[0,1],d_1)$ is not complete.}
 \end{example}
 
 \begin{pitfall}[Completeness is not topological]
+\phantomsection\label{completeness:pit:not-topological}%
 The map $\phi(x)=\frac x{1-\abs x}$ is a homeomorphism from $(-1,1)$ onto
 $\R$ (\cref{continuity:ex:homeo}~(a)). The space $\R$ is complete; the space
 $(-1,1)$ is not, since $(1-\frac1n)$ is Cauchy in $(-1,1)$ and its limit $1$
@@ -203,7 +204,9 @@ The two hypotheses play different roles: uniform continuity of $f^{-1}$
 brings Cauchy sequences of $Y$ back to Cauchy sequences of $X$, and
 continuity of $f$ carries the limit found in $X$ to $Y$. They cannot be
 exchanged. The inverse $\psi(y)=\frac y{1+\abs y}$ of the homeomorphism
-$\phi$ of the pitfall is a continuous bijection from the complete space $\R$
+$\phi$ of the pitfall ``Completeness is not topological''
+(p.~\pageref{completeness:pit:not-topological}) is a continuous bijection
+from the complete space $\R$
 onto the incomplete space $(-1,1)$; $\psi$ is even $1$-Lipschitz
 (\cref{completeness:exr:images} gives another such map). What fails is the
 uniform continuity of $\psi^{-1}=\phi$: the points $1-\frac1n$ and
@@ -323,6 +326,9 @@ $F_1\supset F_2\supset\cdots$ of non-empty closed sets with
 $\diam F_n\to0$ has non-empty intersection. The intersection is then a
 single point.
 \end{theorem}
+
+\Cref{completeness:fig:cantor} shows the sets $F_n$ and the idea of the
+proof.
 
 \begin{figure}[H]
 \centering
@@ -575,7 +581,9 @@ $\sum_k\norm{f_k}_\infty\le\sum_kM_k<\infty$. By
 that is, uniformly, to an element of $\Cont_b(X)$.
 \end{proof}
 
-For example, $f(x)=\sum_{k\ge1}\frac{\sin(kx)}{k^2}$ is a continuous function
+\phantomsection\label{completeness:par:mtest-series}%
+\emph{A series handled by the M-test.} The function
+$f(x)=\sum_{k\ge1}\frac{\sin(kx)}{k^2}$ is a continuous function
 on $\R$. The terms $f_k(x)=\frac{\sin(kx)}{k^2}$ are continuous, and
 $\norm{f_k}_\infty=\frac1{k^2}$ because $\abs{\sin}\le1$, with equality at
 $x=\frac\pi{2k}$. Take $M_k=\frac1{k^2}$. For $k\ge2$,
@@ -857,7 +865,8 @@ $f$ on the whole of $\R$.
 \end{tikzpicture}
 \caption{The partial sums $S_N$ of $\sum_k\frac{\sin(kx)}{k^2}$ on $[0,2\pi]$,
 for $N=1,2,3,20$. Each is within $\frac1N$ of the sum at every point (the
-computation after \cref{completeness:cor:mtest}); already for $N=3$ the curve
+paragraph ``A series handled by the M-test'',
+p.~\pageref{completeness:par:mtest-series}); already for $N=3$ the curve
 is close to its final shape, and the uniform limit is continuous.}
 \label{completeness:fig:mtest}
 \end{figure}
@@ -1223,6 +1232,7 @@ with $\Psi\circ\iota=\jmath$, then $\Psi$ is continuous and equals $\varphi$
 on $\iota(X)$; so $\Psi=\Phi$ by the uniqueness of the continuous extension.
 \end{proof}
 
+\Needspace{17\baselineskip}
 The next example carries out this construction for $X=(0,1)$, where the
 completion can be seen (\cref{completeness:fig:embedding}).
 
@@ -1255,7 +1265,8 @@ completion can be seen (\cref{completeness:fig:embedding}).
 \end{axis}
 \end{tikzpicture}
 \caption{The embedding of $X=(0,1)$ in $\Cont_b(X)$ constructed in the
-example that follows, with $x_0=\frac12$. Solid: the functions
+example ``The completion of $(0,1)$ inside $\Cont_b((0,1))$''
+(p.~\pageref{completeness:ex:completion-interval}), with $x_0=\frac12$. Solid: the functions
 $\phi_{0.2}$ (orange) and $\phi_{0.8}$ (green), which represent the points
 $0.2$ and $0.8$; each has its corners at $y=x$ and at $y=\frac12$. Dashed:
 the functions $\alpha$ (blue) and $\omega$ (red), uniform limits of
@@ -1266,6 +1277,7 @@ points that the completion adds.}
 \end{figure}
 
 \begin{example*}[The completion of $(0,1)$ inside $\Cont_b((0,1))$]
+\phantomsection\label{completeness:ex:completion-interval}%
 Let $X=(0,1)$ with the Euclidean metric, and $x_0=\frac12$. The construction
 of the proof represents $x\in(0,1)$ by the function
 \[

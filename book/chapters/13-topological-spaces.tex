@@ -59,8 +59,10 @@ $I$ of any size (finite, countable or uncountable): the axiom says
 $\bigcup_{i\in I}U_i\in\topo$. In (T3) the family is finite: for
 $U_1,\dots,U_n\in\topo$, the axiom says $U_1\cap\dots\cap U_n\in\topo$.
 
-Axiom (T3) is equivalent to its case $n=2$: the intersection of two open
-sets is open. The case $n=2$ is part of (T3). Conversely, suppose that the
+\phantomsection\label{topological-spaces:par:two-sets}%
+\emph{Two sets are enough for (T3).} Axiom (T3) is equivalent to its case
+$n=2$: the intersection of two open sets is open. The case $n=2$ is part of
+(T3). Conversely, suppose that the
 intersection of two members of $\topo$ is always in $\topo$, and let
 $U_1,\dots,U_n\in\topo$. For $n=1$ there is nothing to prove. If the
 intersection of any $n-1$ members is in $\topo$, then
@@ -256,7 +258,10 @@ complements.
         G)$ is an intersection of two open sets, so it is open by (T3);
         induction gives finitely many sets.
 \end{enumerate}
-Consequently $\cl A$ is the \emph{smallest closed set containing $A$}. The
+
+\phantomsection\label{topological-spaces:par:smallest-largest}%
+\emph{Smallest closed set, largest open set.} The closure $\cl A$ is the
+\emph{smallest closed set containing $A$}. The
 family of closed sets containing $A$ is not empty, since $X$ belongs to it;
 the intersection $\cl A$ of this family is closed by (C2); $\cl A$ contains
 $A$, because every set of the family does; and if $F$ is closed and
@@ -301,8 +306,10 @@ containing $x$ is a neighbourhood of $x$ (take $U=N$); it is called an
 neighbourhood of $0$ is $X$, while $1$ has the neighbourhoods $\{1\}$ and
 $X$.
 
-A set $A$ is open if and only if it is a neighbourhood of each of its
-points. If $A$ is open, then for each $x\in A$ the open set $U=A$ satisfies
+\phantomsection\label{topological-spaces:par:open-nbhd}%
+\emph{Open sets through neighbourhoods.} A set $A$ is open if and only if
+it is a neighbourhood of each of its points. If $A$ is open, then for each
+$x\in A$ the open set $U=A$ satisfies
 $x\in U\subset A$, so $A\in\nbhd(x)$. Conversely, suppose that for each
 $x\in A$ there is an open set $U_x$ with $x\in U_x\subset A$. Then
 $A\subset\bigcup_{x\in A}U_x$ because each $x$ lies in $U_x$, and
@@ -321,6 +328,9 @@ Let $A\subset X$ and $x\in X$.
         if it meets every non-empty open set.
 \end{enumerate}
 \end{proposition}
+
+\Cref{topological-spaces:fig:closure} illustrates (i), (ii) and (iii) in the
+plane.
 
 \begin{figure}[H]
 \centering
@@ -422,8 +432,9 @@ Let $A,B\subset X$.
 \end{proposition}
 
 \begin{proof}
-(i) That $\cl A$ is closed and contains $A$ was shown after
-\cref{topological-spaces:def:closure}. If $A$ is closed, then $A$ is a
+(i) That $\cl A$ is closed and contains $A$ was shown in the paragraph
+``Smallest closed set, largest open set''
+(p.~\pageref{topological-spaces:par:smallest-largest}). If $A$ is closed, then $A$ is a
 closed set containing $A$, so $\cl A\subset A$; with $A\subset\cl A$ this
 gives $\cl A=A$. Conversely, if $\cl A=A$, then $A$ is closed because
 $\cl A$ is. Finally, the set $\cl A$ is closed; therefore, by the
@@ -439,8 +450,8 @@ $\cl{A\cup B}\subset\cl A\cup\cl B$. For the reverse inclusion, $A\subset
 A\cup B$ and $B\subset A\cup B$ give, by (ii), $\cl A\subset\cl{A\cup B}$
 and $\cl B\subset\cl{A\cup B}$; hence $\cl A\cup\cl B\subset\cl{A\cup B}$.
 
-(iv) That $\interior A$ is open and contained in $A$ was shown after
-\cref{topological-spaces:def:closure}. If $A$ is open, then $A$ is an open
+(iv) That $\interior A$ is open and contained in $A$ was shown in the same
+paragraph (p.~\pageref{topological-spaces:par:smallest-largest}). If $A$ is open, then $A$ is an open
 set contained in $A$, so $A\subset\interior A$; with $\interior A\subset A$
 this gives $\interior A=A$. Conversely, if $\interior A=A$, then $A$ is
 open because $\interior A$ is. The set $\interior A$ is open; thus, by this

@@ -139,6 +139,7 @@ In the lemma, the open sets $U$ and $V$ are not required to be disjoint in
 $X$: only their traces on $S$ must be disjoint.
 
 \begin{keyidea}[A connected set cannot be split]
+\phantomsection\label{connectedness:key:not-split}%
 Let $S\subset X$ be connected, and let $U,V$ be open sets of $X$ with
 $S\subset U\cup V$ and $S\cap U\cap V=\varnothing$. Then
 \[
@@ -408,6 +409,9 @@ by \cref{connectedness:cor:ivt}, $g([0,1])$ is an interval. It contains
 $g(1)\le0$ and $g(0)\ge0$, hence it contains $0$: there is $x\in[0,1]$ with
 $g(x)=0$, that is, $f(x)=x$.
 \end{proof}
+
+\Cref{connectedness:fig:fixed} shows the graph of such a map $f$ meeting the
+diagonal.
 
 \begin{figure}[H]
 \centering
@@ -734,8 +738,11 @@ set, hence every non-empty open set, and $\cl D=X$. By
 \cref{connectedness:prop:unions}~(ii), $X=\cl D$ is connected.
 \end{proof}
 
-So $\R^n$, cubes, $\R^\N$ and $[0,1]^I$ are connected. So are the convex
-subsets of a normed space, such as balls. Let $C$ be convex and $a\in C$.
+So $\R^n$, cubes, $\R^\N$ and $[0,1]^I$ are connected.
+
+\phantomsection\label{connectedness:par:convex}%
+\emph{Convex sets are connected.} The convex subsets of a normed space,
+such as balls, are connected. Let $C$ be convex and $a\in C$.
 For $b\in C$, the segment $[a,b]=\{(1-t)a+tb:0\le t\le1\}$ is contained in
 $C$, and it is connected, as the image of the interval $[0,1]$ under the
 continuous map $t\mapsto(1-t)a+tb$ (\cref{connectedness:thm:image}). The set
@@ -785,7 +792,8 @@ union of closed sets, which is closed; hence $C_1$ is open, and likewise
 for the others.
 \end{proof}
 
-By the key idea of \cref{connectedness:sec:connected}, a separation
+By the key idea ``A connected set cannot be split''
+(p.~\pageref{connectedness:key:not-split}), a separation
 $X=U\cup V$ never cuts a component: each component lies in $U$ or in $V$.
 So if $X=U\cup V$ is a separation and both $U$ and $V$ are connected, then
 $U$ and $V$ are the two components of $X$.
@@ -810,7 +818,8 @@ $U$ and $V$ are the two components of $X$.
         $\{\frac1n\}$ is open in $X$; it is closed, as a one-point set of a
         metric space. A connected set containing $0$ and $\frac1n$ would
         meet both the clopen set $\{\frac1n\}$ and its complement, which
-        contradicts the key idea of \cref{connectedness:sec:connected}. So
+        contradicts the key idea ``A connected set cannot be split''
+        (p.~\pageref{connectedness:key:not-split}). So
         the component of $0$ contains no $\frac1n$. And $\{0\}$ is not
         open in $X$, since every ball about $0$ contains points $\frac1n$.
         Components are always closed; this one is not open, and $X$ has
@@ -840,6 +849,68 @@ $U$ and $V$ are the two components of $X$.
         Proposition~2.8.17.)
 \end{enumerate}
 \end{example}
+
+In (b) a component is not open; in (c) every component is open. The
+difference lies in the small connected sets around each point.
+
+\begin{remark*}[Components of open sets are open in a locally connected
+space]
+\phantomsection\label{connectedness:rem:open-components}%
+A topological space $X$ is \emph{locally connected} if every neighbourhood
+of every point $x\in X$ contains a connected neighbourhood of $x$.
+
+\emph{Statement.} Let $X$ be a locally connected space and $U$ an open
+subset of $X$, with the subspace topology. Then every component of $U$ is
+open in $X$. In particular (take $U=X$) the components of $X$ are open.
+
+\emph{Proof.} Let $C$ be a component of $U$ and let $x\in C$. We show that
+$C$ is a neighbourhood of $x$ in $X$, in three steps.
+\begin{enumerate}[label=\arabic*.]
+  \item The set $U$ is open in $X$ and contains $x$, so $U$ is a
+        neighbourhood of $x$ in $X$. Since $X$ is locally connected, there
+        is a connected neighbourhood $N$ of $x$ in $X$ with $N\subset U$.
+  \item The set $N$ is a connected subset of $U$: whether $N$ is connected
+        does not depend on the space in which $N$ sits
+        (\cref{connectedness:lem:subsets}). It contains $x$. By
+        \cref{connectedness:prop:components}, applied to the space $U$,
+        the component $C$ of $x$ in $U$ is the largest connected subset of
+        $U$ containing $x$; hence $N\subset C$.
+  \item Since $N$ is a neighbourhood of $x$ in $X$, there is an open set
+        $W$ of $X$ with $x\in W\subset N$. Then $x\in W\subset C$, so $C$
+        is a neighbourhood of $x$ in $X$.
+\end{enumerate}
+Thus $C$ is a neighbourhood in $X$ of each of its points; therefore $C$ is
+open in $X$ (``Open sets through neighbourhoods'',
+p.~\pageref{topological-spaces:par:open-nbhd}).
+
+\emph{Open subsets of $\R^n$.} The space $\R^n$, and more generally every
+normed space $E$, is locally connected. Let $x\in E$ and let $M$ be a
+neighbourhood of $x$. There is $r>0$ with $\ball xr\subset M$. The ball
+$\ball xr$ is open and contains $x$, so it is a neighbourhood of $x$; and
+it is convex, hence connected (``Convex sets are connected'',
+p.~\pageref{connectedness:par:convex}). So $M$ contains the connected
+neighbourhood $\ball xr$ of $x$. By the statement, \emph{the components of
+an open subset $U$ of $\R^n$ (or of a normed space) are open}. Hence $U$ is
+the union of its components, which are pairwise disjoint, open and
+connected.
+
+In $\R^n$ there are countably many of them. Each component $C$ of $U$ is a
+non-empty open set, so it contains a ball $\ball xr$ with $r>0$. The set
+$\Q^n$ is dense in $\R^n$ (\cref{closure-interior:prop:Qn-dense}), that is,
+$\dist(x,\Q^n)=0$; so there is a point $q_C\in\Q^n$ with $d(x,q_C)<r$, and
+$q_C\in\ball xr\subset C$. Two different
+components are disjoint, so $q_C\ne q_{C'}$ for $C\ne C'$: the map
+$C\mapsto q_C$ is an injection from the set of components of $U$ into the
+countable set $\Q^n$ (\cref{sets:prop:countable}~(iii)). Therefore the set
+of components of $U$ is countable (\cref{sets:lem:countable}~(i) and~(ii)).
+
+\emph{The hypothesis is needed.} The space
+$X=\{0\}\cup\{\frac1n:n\in\N\}$ of \cref{connectedness:ex:components}~(b) is
+not locally connected: the component $\{0\}$ of $0$ is not open. Directly:
+every neighbourhood of $0$ in $X$ contains a ball about $0$, hence some
+$\frac1n$; so a connected neighbourhood of $0$ would be a connected set
+containing $0$ and some $\frac1n$, and (b) shows that there is none.
+\end{remark*}
 
 \begin{mlthread}[Components and clustering]
 Given data points $x_1,\dots,x_N$ and a scale $\eps>0$, single-linkage
@@ -1221,7 +1292,11 @@ curve $S$ is a connected subset of $\R^2$ that is closed, and not
 path-connected.
 
 The proof uses that $U$ is \emph{locally path-connected}: every point has
-arbitrarily small path-connected neighbourhoods (here, balls). In every
+arbitrarily small path-connected neighbourhoods (here, balls). This is
+stronger than local connectedness (remark ``Components of open sets are open
+in a locally connected space'',
+p.~\pageref{connectedness:rem:open-components}), since path-connected sets
+are connected. In every
 locally path-connected space $X$, the components and the path components
 coincide, and they are open:
 \begin{itemize}

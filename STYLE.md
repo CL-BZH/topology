@@ -84,7 +84,9 @@ McCluskey & McMaster, whose sections are not numbered.
 | `theorem`, `proposition`, `lemma`, `corollary` | results that are proved | blue left bar |
 | `definition` | definitions | green left bar |
 | `example` | worked examples with numbers | orange left bar |
+| `example*` (with a title) | an example or counterexample added without renumbering what follows | orange left bar, unnumbered |
 | `remark` | side comments | unboxed |
+| `remark*` (with a title) | a side comment, or a statement with its proof, added without renumbering | unboxed, unnumbered |
 | `intuition` | what a definition or result says, in words | blue box "In words" |
 | `keyidea` | the one thing to remember from a section | purple box |
 | `pitfall` | common mistakes; misprints in a textbook | red box |
@@ -92,6 +94,46 @@ McCluskey & McMaster, whose sections are not numbered.
 | `sources` | matching sections of the three books | brown box |
 | `chapterintro`, `chaptersummary`, `chapterplan` | chapter frame | shaded / grey |
 | `exercise` (+ `\hint`) | exercises of the book, numbered per chapter | plain |
+
+## Unnumbered items and how to cite them
+
+New counterexamples, contrasts and warnings go in unnumbered boxes
+(`pitfall`, `example*`, `remark*`, a titled `intuition` or `keyidea`), so
+that existing results keep their numbers. An unnumbered item that is cited
+gets a title and a label, and is cited by title and page, never by position
+("the pitfall below", "the remark after Theorem 3"):
+
+```latex
+\begin{pitfall}[A cover that is not a base]
+\phantomsection\label{bases-neighbourhoods:pit:cover}%
+...
+the pitfall ``A cover that is not a base''
+(p.~\pageref{bases-neighbourhoods:pit:cover})
+```
+
+A paragraph of running text that is cited gets a run-in title in italics,
+`\phantomsection\label{slug:par:name}%` and `\emph{Title.}`. Label kinds:
+`pit` (pitfall), `ex` (example), `rem` (remark), `box` (In words), `key`
+(key idea), `par` (titled paragraph or list item). The solutions and the
+guides cite them with `p.~\pageref*{book-...} of the book`.
+
+## Figures on the page of their text
+
+Every figure is cited (`\cref`) in the text and is a `figure[H]`, placed
+right after the sentence that cites it; a figure that belongs to an example
+or a proof goes inside it. Two shared mechanisms keep the citing sentence
+and the figure on one page; no chapter defines layout macros of its own.
+
+- Outside boxes: `\Needspace{n\baselineskip}` (package `needspace`) before
+  the citing paragraph, with `n` the height of the paragraph plus the
+  figure in lines; a new page is started unless `n` lines are left.
+- Inside a box (`example`, `pitfall`, ...) or a list item, where
+  `\Needspace` has no effect: the environment `keeptogether` around the
+  citing sentences and the figure; it is never split between two pages.
+  It must not start right after the run-in head of an example or theorem
+  (begin a new paragraph first).
+
+After a change, check that no page is left more than about a third blank.
 
 ## Notation
 

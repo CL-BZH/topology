@@ -56,7 +56,7 @@ A metric is a function with these three properties and nothing else. In
 particular, a metric knows nothing of segments, angles, addition or
 coordinates.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.1,>=Stealth]
   \coordinate (a) at (0,0);
@@ -532,7 +532,9 @@ positive half-line and shrinks the negative one: for instance
   d_{\exp}(1,2)&=e^2-e^1\approx7.389-2.718=4.671,\\
   d_{\exp}(-2,-1)&=e^{-1}-e^{-2}\approx0.368-0.135=0.233,
 \end{align*}
-although both pairs are at Euclidean distance $1$. Similarly, $\arctan$ is
+although both pairs are at Euclidean distance $1$
+(\cref{metric-spaces:fig:exp-metric} shows the two intervals and their
+images under the exponential). Similarly, $\arctan$ is
 strictly increasing, hence injective, so
 $d_{\arctan}(a,b)=\abs{\arctan a-\arctan b}$ is a metric on $\R$, and since
 $\arctan$ takes its values in $(-\frac\pi2,\frac\pi2)$, no two real numbers
@@ -542,7 +544,7 @@ are at distance $\pi$ or more for it. A metric can therefore make $\R$
 (\cref{ch:equivalent-metrics}).
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=8cm,height=7cm,xmin=-2.6,xmax=2.4,ymin=-0.3,ymax=8.2,
@@ -1009,8 +1011,12 @@ For $x=(x_1,\dots,x_n)\in\K^n$ and a real number $p\ge1$, let
 \]
 For $x=(3,-4)$, for instance, $\norm x_1=3+4=7$,
 $\norm x_2=\sqrt{9+16}=5$ and $\norm x_\infty=4$. The number $\norm x_2$ is
-the Euclidean length. That $\norm\cdot_1$ and $\norm\cdot_\infty$ are norms
-follows directly from the triangle inequality in $\K$
+the Euclidean length.
+
+\phantomsection\label{metric-spaces:par:norms-1-infty}%
+\emph{The cases $p=1$ and $p=\infty$.} That $\norm\cdot_1$ and
+$\norm\cdot_\infty$ are norms follows directly from the triangle inequality
+in $\K$
 (\cref{metric-spaces:ex:real-line}): for each $i$,
 $\abs{x_i+y_i}\le\abs{x_i}+\abs{y_i}$; summing over $i$ gives
 $\norm{x+y}_1\le\norm x_1+\norm y_1$, and bounding the right-hand side by
@@ -1138,7 +1144,7 @@ from the origin of $\R^2$ for several values of $p$. Only for $p=2$ are they
 a circle; for $p=1$ they form a square standing on a corner, and for
 $p=\infty$ a square with horizontal sides.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
@@ -1175,11 +1181,13 @@ $x_1=\pm\abs{\cos t}^{2/p}$, $x_2=\pm\abs{\sin t}^{2/p}$ (signs of $\cos t$
 and $\sin t$), for which $\abs{x_1}^p+\abs{x_2}^p=\cos^2t+\sin^2t=1$. As $p$
 grows, the curve moves outwards towards the square of $p=\infty$. The dashed
 curve, for $p=\frac12$, bends inwards: this is the failure of the triangle
-inequality described in the pitfall below.}
+inequality described in the pitfall ``Exponents below $1$''
+(p.~\pageref{metric-spaces:pit:exponents}).}
 \label{metric-spaces:fig:unit-spheres}
 \end{figure}
 
 \begin{pitfall}[Exponents below $1$]
+\phantomsection\label{metric-spaces:pit:exponents}%
 The formula $\norm x_p=(\sum_i\abs{x_i}^p)^{1/p}$ makes sense for
 $0<p<1$, but it is not a norm. With $p=\frac12$, $u=(1,0)$ and $v=(0,1)$,
 \[
@@ -1424,6 +1432,7 @@ indistinguishable, and we say that $\varphi$ \emph{embeds} $X$ in $Y$.
 \end{example}
 
 \begin{pitfall}[Preserving lengths is not preserving distances]
+\phantomsection\label{metric-spaces:pit:lengths}%
 In a normed space, a map $\varphi$ with $\norm{\varphi(v)}=\norm v$ for
 all $v$ need not be an isometry. On $\R$, $\varphi(x)=\abs x$ preserves the
 absolute value, but $\abs{\varphi(1)-\varphi(-1)}=0\ne2=\abs{1-(-1)}$. For
@@ -1498,9 +1507,11 @@ $\Delta(a,b)=(3,1)$, so
   \mu_2(a,b)=\sqrt{3^2+1^2}=\sqrt{10}\approx3.162,\quad
   \mu_\infty(a,b)=\max\{3,1\}=3 .
 \]
+\Cref{metric-spaces:fig:mixed-product} draws the two points and the vector
+$\Delta(a,b)$.
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1.4cm,y=1.8cm,>=Stealth]
   \draw[thick,bookpitfall] (-1.3,0) -- (4.3,0) node[right,black]{red};
@@ -1622,7 +1633,7 @@ and only if $a\sim b$, that is, $[a]=[b]$.
 \end{proof}
 
 % keep the example and its figure together on one page
-\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<6\baselineskip\newpage\fi
+\Needspace{6\baselineskip}
 \begin{example}
 \label{metric-spaces:ex:square-quotient}
 For $d(a,b)=\abs{a^2-b^2}$ on $\R$, $a\sim b$ means $a^2=b^2$, so the
@@ -1630,10 +1641,10 @@ classes are the pairs $\{a,-a\}$ (and $\{0\}$). The map $[a]\mapsto a^2$ is
 well defined (it takes the same value on $a$ and $-a$), bijective from
 $\R/{\sim}$ onto $[0,\infty)$, and an isometry for the Euclidean metric of
 $[0,\infty)$: $\abs{a^2-b^2}=\hat d([a],[b])$. The metric quotient is
-``$[0,\infty)$ in disguise''.
+``$[0,\infty)$ in disguise'' (\cref{metric-spaces:fig:square-quotient}).
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1.5cm,y=1.2cm,>=Stealth]
   \draw[thick] (-2.4,0) -- (2.4,0) node[right]{$\R$};

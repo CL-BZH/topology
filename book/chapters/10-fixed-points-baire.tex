@@ -291,7 +291,7 @@ the iterates from any $x_0\in I$ stay in $I$ and converge to the unique fixed
 point of $N$ in $I$, which is $x^*$.
 \end{proof}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=9cm,height=6.5cm,xmin=0.9,xmax=2.7,ymin=-1.2,ymax=4.6,
@@ -693,7 +693,7 @@ triangle, give in the same way the Sierpiński triangle
 (\cref{fixed-points-baire:exr:sierpinski} and
 \cref{fixed-points-baire:fig:sierpinski}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
   \fill[bookaccent] (0.0000,0.0000) -- (2.6000,0.0000) -- (1.3000,2.2517) --
@@ -1297,6 +1297,7 @@ $\ball xr\subset W$ contains a point of $D$ because $\dist(x,D)=0$;
 conversely, if $D$ meets every ball $\ball xr$, then $\dist(x,D)=0$ for
 every $x$ (\cref{closure-interior:def:dense}).
 
+\Needspace{16\baselineskip}
 (i) Let $W$ be a non-empty open set; we must find a point of $W$ that lies
 in every $U_n$ (\cref{fixed-points-baire:fig:baire}).
 
@@ -1602,6 +1603,10 @@ $0\le s\le L\cdot\frac\eps{2L}=\frac\eps2$. Let $g=p+s$. Then
   \norm{f-g}_\infty\le\norm{f-p}_\infty+\norm s_\infty<\tfrac\eps2+\tfrac\eps2
   =\eps .
 \]
+
+\Needspace{21\baselineskip}
+\Cref{fixed-points-baire:fig:sawtooth} shows $f$, $p$ and $g=p+s$ in an
+example.
 
 \begin{figure}[H]
 \centering

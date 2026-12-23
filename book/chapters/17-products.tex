@@ -51,10 +51,11 @@ $f\mapsto f(s)$.
 Two kinds of subsets of the product are used all the time. For sets
 $A_i\subset X_i$, the product $\prod_iA_i$ is the set of points $x$ with
 $x_i\in A_i$ for every $i$. For one index $j$ and a set $U\subset X_j$,
-\[
+\begin{equation}
+\label{products:eq:subbasic}
   \pi_j^{-1}(U)=\{x:x_j\in U\}=\prod_iU_i
   \qquad\text{with } U_j=U \text{ and } U_i=X_i \text{ for } i\ne j:
-\]
+\end{equation}
 the preimage $\pi_j^{-1}(U)$ restricts the coordinate $j$ and leaves all
 the other coordinates free.
 
@@ -82,8 +83,10 @@ $\prod_iU_i$ of open sets $U_i\subset X_i$.
 The product topology is a topology by
 \cref{bases-neighbourhoods:prop:subbase}, and it is the coarsest topology
 for which every projection is continuous (\cref{continuous-maps:def:initial}
-and the paragraph after it). Each subbasic set $\pi_j^{-1}(U)$ is a product
-of open sets (the display above), so it is open in the box topology. Thus
+and the paragraph ``The coarsest topology making the $f_i$ continuous'',
+p.~\pageref{continuous-maps:par:coarsest}). Each subbasic set
+$\pi_j^{-1}(U)$ is a product of open sets, by \eqref{products:eq:subbasic};
+so $\pi_j^{-1}(U)$ is open in the box topology. Thus
 the box topology is a topology containing the subbase of the product
 topology; therefore, by \cref{bases-neighbourhoods:prop:subbase},
 \[
@@ -181,9 +184,11 @@ equal.
 From now on, a \emph{basic set} of the product topology is a member of this
 base, and a \emph{basic neighbourhood} of a point $x$ is a basic set
 containing $x$. The basic neighbourhoods of $x$ form a neighbourhood base at
-$x$ (see the text after \cref{bases-neighbourhoods:def:nbhd-base}).
+$x$ (item ``From a base'',
+p.~\pageref{bases-neighbourhoods:par:nbhd-from-base}).
 
 \begin{pitfall}[A product of open sets need not be open]
+\phantomsection\label{products:pit:open-product}%
 With infinitely many factors, the box topology is in general strictly finer
 than the product topology. In $\R^\N$, the set
 \[
@@ -553,7 +558,8 @@ The hypothesis that the $X_i$ are non-empty is used in (iii), and through
 (iii) in the converse of (ii): if one factor is empty, the product is
 empty, which is a Hausdorff space, whatever the other factors are. Part (i)
 has no analogue for interiors when there are infinitely many factors: the
-set $C=\prod_n(-1,1)$ of the pitfall of \cref{products:sec:product} is a
+set $C=\prod_n(-1,1)$ of the pitfall ``A product of open sets need not be
+open'' (p.~\pageref{products:pit:open-product}) is a
 product of open sets, and its interior in $\R^\N$ is empty
 (\cref{products:exr:interior}).
 
@@ -779,8 +785,8 @@ $[x,b)\subset U$ and $[y,d)\subset V$. Then
 \[
   (x,y)\in[x,b)\times[y,d)\subset U\times V\subset G ,
 \]
-which is the pointwise form of a base, stated after
-\cref{bases-neighbourhoods:def:base}.
+which is the pointwise form of a base (box ``Base, pointwise form'',
+p.~\pageref{bases-neighbourhoods:box:pointwise}).
 
 \begin{theorem}
 \label{products:thm:sorgenfrey-plane}

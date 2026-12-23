@@ -93,6 +93,7 @@ $>0$ & $=0$ & an exterior point of $A$ \\
 \end{center}
 The fourth combination, both distances positive, never happens: $x$ lies
 in $A$ or in $A^c$, and its distance to the set that contains it is $0$.
+\Cref{closure-interior:fig:int-bd-ext} shows points of the three kinds.
 \end{intuition}
 
 \begin{figure}[H]
@@ -159,7 +160,8 @@ if $x\in A$ then $\alpha\le d(x,x)=0$, and if $x\in A^c$ then $\beta=0$.
 (i) If $x\in\interior A$, then $\beta>0$, so $x\notin A^c$, that is,
 $x\in A$. If $x\in A$, then $\alpha=0$ and $x\in\cl A$.
 
-(ii) By the remark above, each $x$ falls in exactly one of the three cases
+(ii) At least one of $\alpha$, $\beta$ is $0$ (first paragraph of this
+proof); so each $x$ falls in exactly one of the three cases
 $(\alpha=0,\beta>0)$, $(\alpha=0,\beta=0)$, $(\alpha>0,\beta=0)$, which
 define the interior, the boundary and the exterior.
 
@@ -195,18 +197,6 @@ $\interior A=(\cl{A^c})^c=(A^c\cup\operatorname{acc}(A^c))^c
 \label{closure-interior:ex:intervals}
 Let $a<b$ and let $I$ be one of $(a,b)$, $[a,b)$, $(a,b]$, $[a,b]$, so
 that $(a,b)\subset I\subset[a,b]$ (\cref{closure-interior:fig:intervals}).
-Let $a<x<b$ and $r=\min\{x-a,b-x\}>0$. A point $y\notin I$ satisfies
-$y\le a$ or $y\ge b$, so $\abs{x-y}\ge x-a\ge r$ or $\abs{x-y}\ge b-x\ge r$;
-hence $\dist(x,\R\setminus I)\ge r>0$, and $x\in\interior I$. Let $x<a$.
-Every $y\in I$ satisfies $y\ge a$, so $\abs{x-y}\ge a-x$; hence
-$\dist(x,I)\ge a-x>0$, and $x$ is exterior; likewise for $x>b$. The end
-point $a$ has $\dist(a,I)=0$ (\cref{distance:prop:dist-sup} with
-$\inf I=a$) and $\dist(a,\R\setminus I)=0$ (the points $a-\frac1n$ are not
-in $I$, at distance $\frac1n$ from $a$), so $a\in\bd I$; in the same way,
-with $\sup I=b$ and the points $b+\frac1n$, $b\in\bd I$. So
-$\interior I=(a,b)$, $\bd I=\{a,b\}$ and $\cl I=[a,b]$ in all four cases.
-\end{example}
-
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1.3cm,y=1cm,>=Stealth]
@@ -237,6 +227,17 @@ is interior (here $r=x-a$), $x'$ is exterior, and $b$ is a boundary point
 (the points $b+\frac1n$, red, are outside $I$).}
 \label{closure-interior:fig:intervals}
 \end{figure}
+Let $a<x<b$ and $r=\min\{x-a,b-x\}>0$. A point $y\notin I$ satisfies
+$y\le a$ or $y\ge b$, so $\abs{x-y}\ge x-a\ge r$ or $\abs{x-y}\ge b-x\ge r$;
+hence $\dist(x,\R\setminus I)\ge r>0$, and $x\in\interior I$. Let $x<a$.
+Every $y\in I$ satisfies $y\ge a$, so $\abs{x-y}\ge a-x$; hence
+$\dist(x,I)\ge a-x>0$, and $x$ is exterior; likewise for $x>b$. The end
+point $a$ has $\dist(a,I)=0$ (\cref{distance:prop:dist-sup} with
+$\inf I=a$) and $\dist(a,\R\setminus I)=0$ (the points $a-\frac1n$ are not
+in $I$, at distance $\frac1n$ from $a$), so $a\in\bd I$; in the same way,
+with $\sup I=b$ and the points $b+\frac1n$, $b\in\bd I$. So
+$\interior I=(a,b)$, $\bd I=\{a,b\}$ and $\cl I=[a,b]$ in all four cases.
+\end{example}
 
 \begin{example}[The rational numbers]
 \label{closure-interior:ex:rationals}
@@ -289,7 +290,7 @@ Start from $I_0=[0,1]$. Remove its open middle third
 $(\frac13,\frac23)$: what remains, $I_1=[0,\frac13]\cup[\frac23,1]$, is
 the union of $2$ closed intervals of length $\frac13$. Remove the open
 middle third of each of them: $I_2$ is the union of $4$ closed intervals of
-length $\frac19$, and so on (\cref{closure-interior:fig:cantor}). The
+length $\frac19$, and so on. The
 following definition and lemma make the construction precise.
 
 \begin{definition}[Stages of the Cantor set]
@@ -305,6 +306,21 @@ $\mathcal J_n$, called the intervals of $I_n$.
 For every $n$, $\mathcal J_n$ consists of $2^n$ pairwise disjoint closed
 intervals of length $3^{-n}$, and $I_{n+1}\subset I_n$.
 \end{lemma}
+
+\Needspace{15\baselineskip}
+\Cref{closure-interior:fig:cantor} shows the sets $I_0,\dots,I_4$.
+\begin{figure}[H]
+\centering
+\input{figures/cantor-stages}
+\caption{The first five stages $I_0,\dots,I_4$ of the construction of the
+Cantor set. Each stage removes the open middle third of every interval of
+the previous one. The end points of the intervals drawn are never removed
+later, so they belong to the Cantor set $K$. The dashed lines mark
+$\frac14$ and $\frac34$, which lie in every stage without ever being end
+points (see the remark ``Points of $K$ that are not end points'',
+p.~\pageref{closure-interior:rem:not-end-points}).}
+\label{closure-interior:fig:cantor}
+\end{figure}
 
 \begin{proof}
 By induction on $n$; the case $n=0$ is $\mathcal J_0=\{[0,1]\}$. Suppose
@@ -325,18 +341,6 @@ interval of $I_n$.
 The \emph{Cantor set} is $K=\bigcap_{n\ge0}I_n$, where the sets $I_n$ are
 those of \cref{closure-interior:def:cantor-stages}.
 \end{definition}
-
-\begin{figure}[ht]
-\centering
-\input{figures/cantor-stages}
-\caption{The first five stages $I_0,\dots,I_4$ of the construction of the
-Cantor set. Each stage removes the open middle third of every interval of
-the previous one. The end points of the intervals drawn are never removed
-later, so they belong to the Cantor set $K$. The dashed lines mark
-$\frac14$ and $\frac34$, which lie in every stage without ever being end
-points (see the remark after \cref{closure-interior:prop:cantor}).}
-\label{closure-interior:fig:cantor}
-\end{figure}
 
 \begin{proposition}[The Cantor set is its own boundary]
 \label{closure-interior:prop:cantor}
@@ -380,6 +384,7 @@ $n$, that is, $\dist(x,K\setminus\{x\})=0$.
 \end{proof}
 
 \begin{remark*}[Points of $K$ that are not end points]
+\phantomsection\label{closure-interior:rem:not-end-points}%
 The end points of the intervals of the stages are not all of $K$. For
 instance, $\frac14$ and $\frac34$ lie in $K$, but neither is an end point of
 an interval of any $I_n$ (\cref{closure-interior:fig:cantor}, dashed lines).
@@ -439,6 +444,28 @@ Then $\cl G=G\cup\bigl(\{0\}\times[-1,1]\bigr)$ and $\interior G=\varnothing$,
 so $\bd G=\cl G$.
 \end{proposition}
 
+\Needspace{10\baselineskip}
+\Cref{closure-interior:fig:sine} shows $G$ and the segment added by its
+closure.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm, height=3.8cm, xmin=-0.05, xmax=0.65,
+  ymin=-1.3, ymax=1.3, axis lines=middle, xtick={0.2,0.4,0.6},
+  ytick={-1,1}, tick label style={font=\small}]
+  \addplot[bookaccent, thin, samples=2500, domain=0.004:0.65]
+    {sin(deg(1/x))};
+  \addplot[bookpitfall, line width=2pt] coordinates {(0,-1) (0,1)};
+\end{axis}
+\end{tikzpicture}
+\caption{The graph $G$ of $x\mapsto\sin\frac1x$ for $0<x\le0.65$ (thin
+curve; it is plotted from $x=0.004$, closer to $0$ the oscillations are too
+fast to draw). Its closure adds the segment $\{0\}\times[-1,1]$ (thick),
+every point of which is approached by $G$
+(\cref{closure-interior:prop:sine}).}
+\label{closure-interior:fig:sine}
+\end{figure}
 \begin{proof}
 We use that $d_2(p,q)$ is at least the absolute difference of the first
 coordinates of $p$ and $q$, and at least that of the second coordinates.
@@ -467,25 +494,6 @@ $(x,\sin\frac1x+t)$ is not in $G$ (it lies above or below the only point of
 $G$ with first coordinate $x$) and is at distance $\abs t$. So every point of
 $G$ is at distance $0$ from $G^c$.
 \end{proof}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=11cm, height=5cm, xmin=-0.05, xmax=0.65,
-  ymin=-1.3, ymax=1.3, axis lines=middle, xtick={0.2,0.4,0.6},
-  ytick={-1,1}, tick label style={font=\small}]
-  \addplot[bookaccent, thin, samples=2500, domain=0.004:0.65]
-    {sin(deg(1/x))};
-  \addplot[bookpitfall, line width=2pt] coordinates {(0,-1) (0,1)};
-\end{axis}
-\end{tikzpicture}
-\caption{The graph $G$ of $x\mapsto\sin\frac1x$ for $0<x\le0.65$ (thin
-curve; it is plotted from $x=0.004$, closer to $0$ the oscillations are too
-fast to draw). Its closure adds the segment $\{0\}\times[-1,1]$ (thick),
-every point of which is approached by $G$
-(\cref{closure-interior:prop:sine}).}
-\label{closure-interior:fig:sine}
-\end{figure}
 
 % =====================================================================
 \section{How the operations behave}
@@ -664,7 +672,8 @@ same $i$, that is, in $\bd A_i$. For the intersection, $\bd(\bigcap_iA_i)
 \begin{enumerate}[label=(\alph*)]
   \item The intervals $[\frac1n,1]$, $n\in\N$, are their own closures, and
         their union $(0,1]$ has closure $[0,1]$: the point $0$ is in the
-        closure of the union but in the closure of none of the sets.
+        closure of the union but in the closure of none of the sets
+        (\cref{closure-interior:fig:unions}).
   \item The intervals $(-\frac1n,\frac1n)$ all contain $0$ in their
         interior, but their intersection $\{0\}$ has empty interior.
   \item For $I=(0,1)$ and $J=(1,2)$, $I\cap J=\varnothing$ but
@@ -742,7 +751,8 @@ $\bd_ZS\subset\bd_XS$.
   \item The interval $(7,17]$ has boundary $\{7,17\}$ in $\R$, but in
         $\R^2$, where $\R$ is the horizontal axis, every point of $[7,17]$
         is a boundary point: points above the axis are arbitrarily close.
-        Its interior in $\R^2$ is empty.
+        Its interior in $\R^2$ is empty
+        (\cref{closure-interior:fig:relative}).
   \item In the subspace $X=[0,1]\cup[7,8]$ of $\R$, the set $[0,1]$ has
         empty boundary: its points are at distance at least $6$ from its
         complement $[7,8]$, and conversely. A space in which some set other

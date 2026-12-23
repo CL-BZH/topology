@@ -89,6 +89,8 @@ ball contains a tail.
 Each ball about $x$, however small, is eventually entered by the sequence
 and never left again. Finitely many terms may be anywhere; only the tails
 matter. Criterion (iv) does not mention the metric, only open sets.
+\Cref{convergence:fig:convergence} shows a sequence of the plane entering a
+ball.
 \end{intuition}
 
 \begin{figure}[H]
@@ -227,7 +229,8 @@ Criterion (iv) of \cref{convergence:prop:criteria} uses only open sets.
           \ge\sup_{0\le t<1}\abs{t^k-0}=1 .
         \]
         The distances $d_\infty(f_k,f)$ do not tend to $0$: the functions
-        $f_k$ do not converge to $f$ in $\Bnd[0,1]$.
+        $f_k$ do not converge to $f$ in $\Bnd[0,1]$
+        (\cref{convergence:fig:powers}).
         \Cref{ch:boundedness} studies this.
   \item In $\Cont[0,1]$ with the integral metric $d_1$
         (\cref{metric-spaces:prop:integral-metric}), the same $f_k(t)=t^k$
@@ -428,7 +431,8 @@ $i_m$ is the term of the first odd index $n\ge m$: $i_m=-(1+\frac1m)$ if
 $m$ is odd and $i_m=-(1+\frac1{m+1})$ if $m$ is even. For instance
 $s_3=s_4=1+\frac14=1.25$ and $i_4=i_5=-(1+\frac15)=-1.2$. Every $s_m$ is
 greater than $1$, and $s_m\le1+\frac1m$, so
-$\limsup x_n=\inf_ms_m=1$; in the same way $\liminf x_n=\sup_mi_m=-1$. By
+$\limsup x_n=\inf_ms_m=1$; in the same way $\liminf x_n=\sup_mi_m=-1$
+(\cref{convergence:fig:limsup}). By
 \cref{convergence:thm:limsup} below, the sequence does not converge.
 
 For $x_n=n$, the tail $T_m=\{m,m+1,\dots\}$ is not bounded above and its
@@ -868,7 +872,8 @@ $n_l\ge l\ge N$, so $d(x_{n_k},x_{n_l})<\eps$.
 
 Neither (i) nor (ii) has a converse. The sequence $((-1)^n)$ is bounded and
 not Cauchy: $d(x_n,x_{n+1})=2$ for every $n$. A Cauchy sequence that does
-not converge is given after \cref{convergence:thm:R-complete}; there is
+not converge is given in the paragraph ``A Cauchy sequence of $\Q$ without
+a limit in $\Q$'' (p.~\pageref{convergence:par:cauchy-no-limit}); there is
 none in $\R$.
 
 \begin{theorem}[Completeness of $\R$ and $\R^n$]
@@ -895,7 +900,11 @@ $d(z,w)=\abs{z-w}$ is $\R^2$ with the Euclidean metric $d_2$
 The hidden ingredient is the existence of suprema in $\R$, used in the
 definition of the limit superior and in Step~1 of the proof of
 \cref{convergence:thm:bolzano}. The subspace $\Q$ of $\R$ lacks it, and
-the theorem fails there. Let $a_N$ be the decimal expansion of $\sqrt2$
+the theorem fails there.
+
+\phantomsection\label{convergence:par:cauchy-no-limit}%
+\emph{A Cauchy sequence of $\Q$ without a limit in $\Q$.} Let $a_N$ be the
+decimal expansion of $\sqrt2$
 cut after $N-1$ decimals: $a_1=1$, $a_2=1.4$, $a_3=1.41$,
 $a_4=1.414,\dots$ Each $a_N$ is rational, and
 $a_N\le\sqrt2<a_N+10^{-(N-1)}$. For $m,n\ge N$, both $a_m$ and $a_n$ lie in
@@ -1070,6 +1079,7 @@ then $d(x_n,x)\le\frac{2^{-n}}{1-\frac12}=2^{1-n}$: already
 $d(x_{11},x)\le2^{-10}<0.001$.
 
 \begin{pitfall}[Small steps are not enough]
+\phantomsection\label{convergence:pit:small-steps}%
 If $d(x_n,x_{n+1})\to0$, the sequence need not be Cauchy. The partial sums
 $x_n=1+\frac12+\dots+\frac1n$ of the harmonic series have steps $\frac1{n+1}$
 tending to $0$, but
@@ -1085,7 +1095,9 @@ that the steps be
 \begin{mlthread}[Stopping rules]
 Iterative algorithms (gradient descent, expectation--maximization, power
 iteration) are usually stopped when $\norm{\theta_{k+1}-\theta_k}$ falls
-below a tolerance. The pitfall above shows that this does not certify that
+below a tolerance. The pitfall ``Small steps are not enough''
+(p.~\pageref{convergence:pit:small-steps}) shows that this does not certify
+that
 the iterates converge, nor that $\theta_k$ is close to a limit. What
 convergence proofs establish instead is a summable bound, typically
 $\norm{\theta_{k+1}-\theta_k}\le Cq^k$ with $q<1$, from which the Cauchy

@@ -103,6 +103,7 @@ is open, and a quotient map also satisfies the converse.
 \end{intuition}
 
 \begin{example*}[A quotient topology computed by hand]
+\phantomsection\label{quotients:ex:sign}%
 Let $q\colon\R\to Y=\{-1,0,1\}$ be the sign map: $q(x)=-1$ for $x<0$,
 $q(0)=0$ and $q(x)=1$ for $x>0$. The set $Y$ has eight subsets; we compute
 the preimage of each one and keep the subsets whose preimage is open in
@@ -147,6 +148,8 @@ under $q$ is open in $X$ is open in $Y$; hence $g^{-1}(W)$ is open in $Y$.
 Therefore $g$ is continuous.
 \end{proof}
 
+\Cref{quotients:fig:triangle} records the theorem as a diagram.
+
 \begin{figure}[H]
 \begin{minipage}[c]{0.34\linewidth}
 \centering
@@ -168,6 +171,7 @@ of the form $g\circ q$ exactly when $h$ is constant on the fibres of $q$.}
 \end{minipage}
 \end{figure}
 
+\phantomsection\label{quotients:par:maps-out}%
 \paragraph{Maps out of a quotient.} The theorem is mostly used in the
 following form. Let $q\colon X\to Y$ be a quotient map and $h\colon X\to Z$
 a continuous map that is \emph{constant on the fibres of $q$}:
@@ -239,6 +243,7 @@ in $Y$. So $q$ is a closed map, and a quotient map by
 
 \begin{pitfall}[Continuous surjections that are not quotient maps;
 quotient maps that are not open]
+\phantomsection\label{quotients:pit:not-quotient}%
 \emph{(a)} The map $f\colon[0,2\pi)\to S^1$, $f(t)=(\cos t,\sin t)$, is a
 continuous bijection (\cref{continuity:ex:homeo}~(c)), and it is not a
 quotient map. The set $A=[0,\pi)$ is open in $[0,2\pi)$, and
@@ -474,7 +479,8 @@ $f\colon[0,2\pi)\to S^1$, $f(t)=(\cos t,\sin t)$, is injective; so
 $\sim_f$ is equality, every class is a one-point set, $q$ is a
 homeomorphism of $[0,2\pi)$ onto $[0,2\pi)/{\sim_f}$, and $\bar f$ is $f$
 up to this renaming. The quotient is a half-open interval, not a circle:
-$f$ is not a quotient map (the pitfall of \cref{quotients:sec:quotient}),
+$f$ is not a quotient map (pitfall ``Continuous surjections that are not
+quotient maps'', p.~\pageref{quotients:pit:not-quotient}, part~(a)),
 and $\bar f$ is a continuous bijection that is not a homeomorphism.
 \end{pitfall}
 
@@ -764,6 +770,7 @@ map (\cref{quotients:prop:recognize}), and by \cref{quotients:thm:induced}
 \[
   \R/\Z\cong S^1 .
 \]
+\Cref{quotients:fig:helix} shows the map $p$.
 
 \emph{The $n$-torus as $\R^n/\Z^n$.} The group $\Z^n$ acts on $\R^n$ by
 translations. Let $p^n\colon\R^n\to(S^1)^n$,
@@ -831,8 +838,9 @@ discontinuous on the circle.
 
 The quotients of \cref{quotients:sec:homeomorphisms} are homeomorphic to
 subsets of Euclidean spaces, so they are metrizable. In general a quotient
-of a metric space need not even be Hausdorff; the sign map of
-\cref{quotients:sec:quotient} was a first example. In each example below,
+of a metric space need not even be Hausdorff; the sign map of the example
+``A quotient topology computed by hand''
+(p.~\pageref{quotients:ex:sign}) was a first example. In each example below,
 $q$ is the canonical projection, and we use \eqref{quotients:eq:saturated}:
 the preimage under $q$ of an open set of the quotient is a saturated open
 set.
@@ -931,7 +939,8 @@ preimage of a closed set under the continuous map $q$; hence the class is
 closed in $X$.
 
 \emph{The induced map.} The map $\bar f$ is well defined and continuous by
-the paragraph ``Maps out of a quotient'' of \cref{quotients:sec:quotient}:
+the paragraph ``Maps out of a quotient''
+(p.~\pageref{quotients:par:maps-out}):
 $f$ is continuous and constant on the fibres of $q$, which are the classes.
 Assume that $\bar f$ is injective, and let $a\ne b$ in $X/{\sim}$. Then
 $\bar f(a)\ne\bar f(b)$, and since $Y$ is Hausdorff there are disjoint open

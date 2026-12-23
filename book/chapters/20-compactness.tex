@@ -347,6 +347,10 @@ Let $X$ be Hausdorff.
 \end{enumerate}
 \end{proposition}
 
+\Needspace{13\baselineskip}
+\Cref{compactness:fig:separate} shows the sets $U$ and $V$ that the proof
+of (i) constructs.
+
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.1]
@@ -392,9 +396,9 @@ sets $U_y\ni x$ and $V_y\ni y$. The sets $V_y$, $y\in K$, are open and
 their union contains $K$; by \cref{compactness:prop:fip}~(i) there are
 $y_1,\dots,y_n\in K$ with $K\subset V_{y_1}\cup\dots\cup V_{y_n}$. Put
 \[
-  V=V_{y_1}\cup\dots\cup V_{y_n},\qquad U=U_{y_1}\cap\dots\cap U_{y_n}
+  V=V_{y_1}\cup\dots\cup V_{y_n},\qquad U=U_{y_1}\cap\dots\cap U_{y_n} .
 \]
-(\cref{compactness:fig:separate}). Then $V$ is open and contains $K$, and
+Then $V$ is open and contains $K$, and
 $U$ contains $x$ and is open, as a \emph{finite} intersection of open sets.
 They are disjoint: a point $z\in U\cap V$ would lie in some $V_{y_j}$, and
 also in $U\subset U_{y_j}$, although $U_{y_j}\cap V_{y_j}=\varnothing$.
@@ -560,7 +564,9 @@ the closure of the tail of the net that starts at $\alpha$
 (\cref{compactness:fig:tails}). These sets are closed, and they have the
 finite intersection property: given $\alpha_1,\dots,\alpha_n\in D$, let
 $\gamma$ be a common upper bound (\cref{convergence-nets:def:net} and the
-remark after it); then $\gamma\ge\alpha_j$ for every $j$, so
+paragraph ``Common upper bounds'',
+p.~\pageref{convergence-nets:par:upper-bounds}); then
+$\gamma\ge\alpha_j$ for every $j$, so
 \[
   x_\gamma\in\{x_\beta:\beta\ge\alpha_j\}\subset T_{\alpha_j}
   \quad\text{for }j=1,\dots,n,\qquad\text{that is,}\qquad
@@ -861,7 +867,10 @@ topological space converges to $x$ if $\nbhd(x)\subset\mathcal F$, that an
 ultrafilter is a filter not contained in any larger filter, and that a
 filter $\mathcal U$ on $X$ is an ultrafilter iff for every $A\subset X$,
 $A\in\mathcal U$ or $X\setminus A\in\mathcal U$
-(\cref{convergence-nets:lem:ultrafilter}). We shall use this test in the
+(\cref{convergence-nets:lem:ultrafilter}).
+
+\phantomsection\label{compactness:par:ultrafilter-unions}%
+\emph{Finite unions in an ultrafilter.} We shall use this test in the
 following form: \emph{if $\mathcal U$ is an ultrafilter and
 $A_1\cup\dots\cup A_n\in\mathcal U$, then $A_j\in\mathcal U$ for some $j$.}
 Suppose, on the contrary, that no $A_j$ is in $\mathcal U$. By the test,
@@ -968,7 +977,8 @@ are $x_1,\dots,x_n$ with
 \[
   O_{x_1}\cup\dots\cup O_{x_n}=X\in\mathcal U .
 \]
-By the remark before \cref{compactness:lem:ultrafilter}, some $O_{x_j}$ is
+By the paragraph ``Finite unions in an ultrafilter''
+(p.~\pageref{compactness:par:ultrafilter-unions}), some $O_{x_j}$ is
 in $\mathcal U$: a contradiction.
 
 \emph{In a non-compact space, some ultrafilter does not converge.} Let
@@ -1091,8 +1101,8 @@ only finitely many coordinates.
 \end{intuition}
 
 \begin{pitfall}[The theorem is about the product topology]
-The last sentence of the box above fails for the box topology
-(\cref{products:ex:box}), and so does the theorem. Give $\{0,1\}^\N$ the
+In the box topology (\cref{products:ex:box}) a neighbourhood may constrain
+infinitely many coordinates, and the theorem fails for it. Give $\{0,1\}^\N$ the
 box topology, each factor $\{0,1\}$ being discrete and compact. For a
 point $x=(x_n)_n$, the set $\prod_n\{x_n\}=\{x\}$ is a product of open
 sets, hence open in the box topology. So the box topology on $\{0,1\}^\N$
@@ -1198,6 +1208,7 @@ $K$ of $x$ contains some $\ball x{2r}$, hence $\cball xr$, which is closed
 in $K$ and therefore compact (\cref{compactness:prop:basic}~(i)).
 
 \begin{example*}[Locally compact spaces, and two that are not]
+\phantomsection\label{compactness:ex:local}%
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item $\R^n$ is locally compact: the closed ball $\cball x1$ is a
@@ -1478,7 +1489,8 @@ set $\{1,2,3\}$ (blue points); its points are red.}
   \item $\Q^*$ is compact and not Hausdorff: compact by
         \cref{compactness:thm:alexandroff}~(i), and not Hausdorff by
         \cref{compactness:thm:alexandroff}~(ii), because $\Q$ is not locally
-        compact (example~(e) after \cref{compactness:def:local}).
+        compact (example ``Locally compact spaces, and two that are
+        not''~(e), p.~\pageref{compactness:ex:local}).
   \item If $X$ is already compact, $X^*$ is $X$ with an isolated point
         added: $\{\infty\}=\{\infty\}\cup(X\setminus X)$ is open. For
         instance $[0,1]^*\cong[0,1]\cup\{2\}$, by

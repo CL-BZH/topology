@@ -630,6 +630,8 @@ has an $\eps$-net, the smallest size of an $\eps$-net is the
 points of the nets are taken.
 \end{definition}
 
+\Cref{boundedness:fig:eps-net} shows an $\eps$-net of a set of the plane.
+
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.8]
@@ -854,7 +856,8 @@ $\R$; therefore, by the product part, $S$ is totally bounded.
         $(e^{(m)})$ has no Cauchy subsequence. By
         \cref{boundedness:thm:cauchy}, the unit ball of $\ell^\infty$,
         which is bounded, is not totally bounded.
-  \item The same happens in $\Cont[0,1]$ with the supremum metric. Let
+  \item \begin{keeptogether}
+        The same happens in $\Cont[0,1]$ with the supremum metric. Let
         $g_n$ be the tent of height $1$ over the interval
         $[\frac1{n+1},\frac1n]$: $g_n$ is $0$ outside the interval, $1$
         at its midpoint $c_n$, and linear on each half of the interval
@@ -863,7 +866,6 @@ $\R$; therefore, by the product part, $S$ is totally bounded.
         $c_n\notin[\frac1{m+1},\frac1m]$, so $g_m(c_n)=0$ and
         $\abs{g_n(c_n)-g_m(c_n)}=1$; hence $d_\infty(g_m,g_n)=1$: a
         bounded sequence without Cauchy subsequence.
-\end{enumerate}
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=8cm,y=1.15cm]
@@ -887,6 +889,8 @@ $\R$; therefore, by the product part, $S$ is totally bounded.
 vanish.}
 \label{boundedness:fig:tents}
 \end{figure}
+        \end{keeptogether}
+\end{enumerate}
 In infinite-dimensional normed spaces, the unit ball is never totally
 bounded: it contains unit vectors pairwise at distance at least $\frac12$
 (the proof of \cref{metric-compactness:thm:riesz}).
@@ -896,38 +900,10 @@ bounded: it contains unit vectors pairwise at distance at least $\frac12$
 \label{boundedness:ex:cube}
 Let $Q=[0,1]^n$ in $\R^n$ with the metric $d_\infty$, let $\eps>0$,
 and let $m=\lfloor\frac1{2\eps}\rfloor+1$. Then $m>\frac1{2\eps}$, that is,
-$\frac1{2m}<\eps$. We show that $N(Q,\eps)=m^n$
-(\cref{boundedness:fig:net} shows the case $n=2$, $\eps=0.15$, $m=4$).
+$\frac1{2m}<\eps$. We show that $N(Q,\eps)=m^n$.
 
-\emph{A net with $m^n$ points.} Cut $[0,1]$ into the $m$ intervals
-$[\frac{j-1}m,\frac jm]$, $j=1,\dots,m$, of length $\frac1m$, with
-midpoints $c_j=\frac{2j-1}{2m}$. Every $t\in[0,1]$ lies in one of these
-intervals, so $\abs{t-c_j}\le\frac1{2m}$ for some $j$. Let $x\in Q$, and
-choose such an index $j_i$ for each coordinate $x_i$. The point
-$y=(c_{j_1},\dots,c_{j_n})$ satisfies
-\[
-  d_\infty(x,y)=\max_i\abs{x_i-c_{j_i}}\le\frac1{2m}<\eps .
-\]
-So the $m^n$ points whose coordinates are among $c_1,\dots,c_m$ form an
-$\eps$-net: $N(Q,\eps)\le m^n$.
-
-\emph{No net has fewer points.} The $m$ numbers $t_j=2(j-1)\eps$,
-$j=1,\dots,m$, lie in $[0,1]$: the largest is
-$2(m-1)\eps=2\eps\lfloor\frac1{2\eps}\rfloor\le2\eps\cdot\frac1{2\eps}=1$.
-Let $P$ be the set of the $m^n$ points of $Q$ whose coordinates are among
-$t_1,\dots,t_m$. Two different points of $P$ differ in some coordinate, by
-at least $2\eps$; so their $d_\infty$-distance is at least $2\eps$. Now
-let $F$ be any $\eps$-net for $Q$. Each point of $P$ lies in a ball
-$\ball y\eps$ with $y\in F$. Two points $u,v$ of the same ball satisfy
-$d_\infty(u,v)\le d_\infty(u,y)+d_\infty(y,v)<2\eps$, so one ball contains
-at most one point of $P$. The $m^n$ points of $P$ thus lie in $m^n$
-different balls: $F$ has at least $m^n$ points.
-
-\emph{Numbers.} For $\eps=0.1$: $\frac1{2\eps}=5$ and $m=6$. In the plane
-($n=2$) the net has $6^2=36$ points. For $n=100$ it has $6^{100}$ points,
-about $6.5\times10^{77}$ (since $100\log_{10}6\approx77.8$).
-\end{example}
-
+\begin{keeptogether}
+\Cref{boundedness:fig:net} shows the case $n=2$, $\eps=0.15$, $m=4$.
 \begin{figure}[H]
 \noindent
 \begin{tikzpicture}[scale=3.9]
@@ -1010,6 +986,37 @@ its sides) contains at most one of them: every $\eps$-net has at least $16$
 points.}
 \label{boundedness:fig:net}
 \end{figure}
+\end{keeptogether}
+
+\emph{A net with $m^n$ points.} Cut $[0,1]$ into the $m$ intervals
+$[\frac{j-1}m,\frac jm]$, $j=1,\dots,m$, of length $\frac1m$, with
+midpoints $c_j=\frac{2j-1}{2m}$. Every $t\in[0,1]$ lies in one of these
+intervals, so $\abs{t-c_j}\le\frac1{2m}$ for some $j$. Let $x\in Q$, and
+choose such an index $j_i$ for each coordinate $x_i$. The point
+$y=(c_{j_1},\dots,c_{j_n})$ satisfies
+\[
+  d_\infty(x,y)=\max_i\abs{x_i-c_{j_i}}\le\frac1{2m}<\eps .
+\]
+So the $m^n$ points whose coordinates are among $c_1,\dots,c_m$ form an
+$\eps$-net: $N(Q,\eps)\le m^n$.
+
+\emph{No net has fewer points.} The $m$ numbers $t_j=2(j-1)\eps$,
+$j=1,\dots,m$, lie in $[0,1]$: the largest is
+$2(m-1)\eps=2\eps\lfloor\frac1{2\eps}\rfloor\le2\eps\cdot\frac1{2\eps}=1$.
+Let $P$ be the set of the $m^n$ points of $Q$ whose coordinates are among
+$t_1,\dots,t_m$. Two different points of $P$ differ in some coordinate, by
+at least $2\eps$; so their $d_\infty$-distance is at least $2\eps$. Now
+let $F$ be any $\eps$-net for $Q$. Each point of $P$ lies in a ball
+$\ball y\eps$ with $y\in F$. Two points $u,v$ of the same ball satisfy
+$d_\infty(u,v)\le d_\infty(u,y)+d_\infty(y,v)<2\eps$, so one ball contains
+at most one point of $P$. The $m^n$ points of $P$ thus lie in $m^n$
+different balls: $F$ has at least $m^n$ points.
+
+\emph{Numbers.} For $\eps=0.1$: $\frac1{2\eps}=5$ and $m=6$. In the plane
+($n=2$) the net has $6^2=36$ points. For $n=100$ it has $6^{100}$ points,
+about $6.5\times10^{77}$ (since $100\log_{10}6\approx77.8$).
+\end{example}
+
 
 \begin{keyidea}
 Total boundedness is the metric half of compactness. A totally bounded set
@@ -1023,8 +1030,9 @@ Generalization bounds control the gap between training and test error
 uniformly over a class $\mathcal H$ of models. When $\mathcal H$ is
 infinite, a standard technique replaces it by an $\eps$-net for a suitable
 metric on $\mathcal H$: the bound then grows with $\log N(\mathcal H,\eps)$
-instead of with the number of models. For parameters in a box of $\R^n$, the
-example above gives $\log N\approx n\log\frac1{2\eps}$: linear in the number
+instead of with the number of models. For parameters in a box of $\R^n$,
+\cref{boundedness:ex:cube} gives $\log N\approx n\log\frac1{2\eps}$: linear
+in the number
 of parameters. The exponential growth of $N$ itself is one face of the
 \emph{curse of dimensionality}: covering $[0,1]^n$ at resolution $\eps$
 requires exponentially many points, so grid search and nearest-neighbour

@@ -56,6 +56,9 @@ A topological space $X$ is
 \end{itemize}
 \end{definition}
 
+\Cref{separation:fig:axioms} pictures the three axioms that separate by
+open sets: Hausdorff, regular and normal.
+
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.9]
@@ -524,8 +527,26 @@ normal spaces are completely regular.
 
 The idea is to build the sets that will be the ``sublevel sets'' $\{f<r\}$
 first, for $r$ in a countable dense set of levels, and to recover $f$ from
-them (\cref{separation:fig:urysohn}).
+them.
 
+\begin{proof}
+\emph{Step 1: a scale of open sets.} For $n\ge0$ let
+$D_n=\{k/2^n:k=0,1,\dots,2^n\}$, so that $D_0=\{0,1\}\subset
+D_1=\{0,\frac12,1\}\subset D_2=\{0,\frac14,\frac12,\frac34,1\}\subset\cdots$,
+and let $D=\bigcup_nD_n$ be the set of dyadic rationals of $[0,1]$. We
+construct open sets $U_r$, $r\in D$, with
+\begin{equation}
+\label{separation:eq:scale}
+  A\subset U_0,\qquad U_1=X\setminus B,\qquad
+  \cl{U_r}\subset U_s\ \text{ for all } r<s\text{ in }D .
+\end{equation}
+The construction is by induction on $n$: at stage $n$ the sets $U_r$,
+$r\in D_n$, are defined and satisfy $\cl{U_r}\subset U_s$ for $r<s$ in
+$D_n$.
+
+\Needspace{20\baselineskip}
+\Cref{separation:fig:urysohn} shows such sets $U_r$, and the function $f$
+that Step~2 builds from them, in an example in the plane.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.75]
@@ -571,21 +592,6 @@ $\min\bigl(1,\max(0,\frac23\norm x-1)\bigr)$; right, its values along a ray,
 with $f=0$ on $A$ (green) and $f=1$ on $B$ (red).}
 \label{separation:fig:urysohn}
 \end{figure}
-
-\begin{proof}
-\emph{Step 1: a scale of open sets.} For $n\ge0$ let
-$D_n=\{k/2^n:k=0,1,\dots,2^n\}$, so that $D_0=\{0,1\}\subset
-D_1=\{0,\frac12,1\}\subset D_2=\{0,\frac14,\frac12,\frac34,1\}\subset\cdots$,
-and let $D=\bigcup_nD_n$ be the set of dyadic rationals of $[0,1]$. We
-construct open sets $U_r$, $r\in D$, with
-\begin{equation}
-\label{separation:eq:scale}
-  A\subset U_0,\qquad U_1=X\setminus B,\qquad
-  \cl{U_r}\subset U_s\ \text{ for all } r<s\text{ in }D .
-\end{equation}
-The construction is by induction on $n$: at stage $n$ the sets $U_r$,
-$r\in D_n$, are defined and satisfy $\cl{U_r}\subset U_s$ for $r<s$ in
-$D_n$.
 
 \emph{Stage $0$.} Put $U_1=X\setminus B$, an open set containing the closed
 set $A$. By \cref{separation:prop:closed-nbhds}~(ii) there is an open set

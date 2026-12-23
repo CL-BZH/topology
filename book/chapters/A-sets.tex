@@ -337,22 +337,12 @@ bijection from $X$ onto $Y$.
 \end{theorem}
 
 \begin{proof}
+\Needspace{20\baselineskip}
 \emph{Step 1: the map.} Let $C_0=X\setminus g(Y)$, $C_{n+1}=g(f(C_n))$ and
 $C=\bigcup_nC_n$. Define $h=f$ on $C$ and $h=g^{-1}$ on $X\setminus C$. This
 makes sense: $X\setminus C$ is contained in $X\setminus C_0=g(Y)$, and
 $g^{-1}$ is defined on $g(Y)$ since $g$ is injective.
-
-\emph{Step 2: $h$ is injective.} On $C$, $h=f$ is injective, and on
-$X\setminus C$, $h=g^{-1}$ is injective. A point $c\in C$, say $c\in C_n$, and
-a point $x\in X\setminus C$ cannot have the same image: $f(c)=g^{-1}(x)$ would
-give $x=g(f(c))\in C_{n+1}\subset C$.
-
-\emph{Step 3: $h$ is surjective.} Let $y\in Y$. If $g(y)\notin C$, then
-$h(g(y))=g^{-1}(g(y))=y$. If $g(y)\in C$, then $g(y)\notin C_0$, as $C_0$
-misses $g(Y)$, so $g(y)\in C_{n+1}=g(f(C_n))$ for some $n$: $g(y)=g(f(c))$
-with $c\in C_n$, and $y=f(c)=h(c)$ since $g$ is injective.
-\end{proof}
-
+\Cref{sets:fig:schroder} shows the sets $C_n$ and the map $h$.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[>=Stealth,yscale=0.8]
@@ -392,6 +382,17 @@ $g^{-1}$ on the
 rest of $X$, which $g$ maps onto from $Y\setminus f(C)$.}
 \label{sets:fig:schroder}
 \end{figure}
+
+\emph{Step 2: $h$ is injective.} On $C$, $h=f$ is injective, and on
+$X\setminus C$, $h=g^{-1}$ is injective. A point $c\in C$, say $c\in C_n$, and
+a point $x\in X\setminus C$ cannot have the same image: $f(c)=g^{-1}(x)$ would
+give $x=g(f(c))\in C_{n+1}\subset C$.
+
+\emph{Step 3: $h$ is surjective.} Let $y\in Y$. If $g(y)\notin C$, then
+$h(g(y))=g^{-1}(g(y))=y$. If $g(y)\in C$, then $g(y)\notin C_0$, as $C_0$
+misses $g(Y)$, so $g(y)\in C_{n+1}=g(f(C_n))$ for some $n$: $g(y)=g(f(c))$
+with $c\in C_n$, and $y=f(c)=h(c)$ since $g$ is injective.
+\end{proof}
 
 Two sets have the \emph{same cardinality} if there is a bijection between
 them.

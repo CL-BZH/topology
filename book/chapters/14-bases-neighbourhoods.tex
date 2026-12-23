@@ -47,6 +47,7 @@ all), so $\varnothing$ never has to belong to a base. In practice one uses
 the following pointwise form.
 
 \begin{intuition}[Base, pointwise form]
+\phantomsection\label{bases-neighbourhoods:box:pointwise}%
 A family $\mathcal B$ of open sets of $(X,\topo)$ is a base of $\topo$ if and
 only if
 \[
@@ -81,6 +82,9 @@ Then the unions of members of $\mathcal B$ form a topology $\topo_{\mathcal
 B}$, of which $\mathcal B$ is a base. Conversely, a base of any topology
 satisfies (B1) and (B2).
 \end{theorem}
+
+\Cref{bases-neighbourhoods:fig:base} illustrates condition (B2) for the
+open discs of the plane.
 
 \begin{figure}[H]
 \centering
@@ -124,7 +128,8 @@ $x\in B_x\subset B_i\cap B'_j$; so $B_i\cap B'_j=\bigcup_{x\in B_i\cap
 B'_j}B_x$ is a union of members of $\mathcal B$. By Step~1, the union
 $U\cap V$ of these sets is in $\topo_{\mathcal B}$. So the intersection of
 two members of $\topo_{\mathcal B}$ is a member, which is enough for (T3)
-(see the remark after \cref{topological-spaces:def:topology}). Thus
+(``Two sets are enough for (T3)'',
+p.~\pageref{topological-spaces:par:two-sets}). Thus
 $\topo_{\mathcal B}$ is a topology; $\mathcal B\subset\topo_{\mathcal B}$,
 and every member of $\topo_{\mathcal B}$ is a union of members of
 $\mathcal B$, so $\mathcal B$ is a base of $\topo_{\mathcal B}$.
@@ -142,6 +147,7 @@ base, since the open sets of such a topology are, by definition, the unions
 of members of $\mathcal B$.
 
 \begin{pitfall}[A cover that is not a base]
+\phantomsection\label{bases-neighbourhoods:pit:cover}%
 Condition (B2) can fail. The closed intervals $[a,b]$, $a<b$, cover $\R$,
 but $[0,1]\cap[1,2]=\{1\}$ contains no interval $[a,b]$ with $a<b$; so the
 unions of such intervals are not the open sets of a topology (the
@@ -392,7 +398,8 @@ since the open intervals already form a base, so does this larger family of
 open sets. The rays form a subbase of the usual topology.
 
 On $X=\{a,b,c\}$, let $\mathcal S=\{\{a,b\},\{b,c\}\}$, the family of the
-pitfall of \cref{bases-neighbourhoods:sec:bases}. Its finite intersections
+pitfall ``A cover that is not a base''
+(p.~\pageref{bases-neighbourhoods:pit:cover}). Its finite intersections
 are $X$, $\{a,b\}$, $\{b,c\}$ and $\{a,b\}\cap\{b,c\}=\{b\}$; their unions
 give the topology $\{\varnothing,\{b\},\{a,b\},\{b,c\},X\}$. The family
 $\mathcal S$ is a subbase of this topology and not a base of it: $\{b\}$ is
@@ -416,7 +423,8 @@ if every neighbourhood of $x$ contains a member of $\mathcal B_x$.
 A neighbourhood base does at the single point $x$ what a base does
 everywhere. Its members need not be open.
 \begin{itemize}
-  \item \emph{Metric spaces.} $\{\ball x{\frac1n}:n\in\N\}$ is a
+  \item \phantomsection\label{bases-neighbourhoods:par:nbhd-metric}%
+        \emph{Metric spaces.} $\{\ball x{\frac1n}:n\in\N\}$ is a
         neighbourhood base at $x$. Each ball is open and contains $x$, so
         it is a neighbourhood of $x$. If $N\in\nbhd(x)$, there is an open
         $U$ with $x\in U\subset N$, then $r>0$ with $\ball xr\subset U$, and
@@ -426,13 +434,15 @@ everywhere. Its members need not be open.
         $\ball x{\frac1n}$, so it is a neighbourhood of $x$; and for
         $n>\frac1r$, $\cball x{\frac1n}\subset\ball xr\subset N$, because
         $d(x,y)\le\frac1n<r$ for $y\in\cball x{\frac1n}$.
-  \item \emph{From a base.} If $\mathcal B$ is a base of the topology, the
+  \item \phantomsection\label{bases-neighbourhoods:par:nbhd-from-base}%
+        \emph{From a base.} If $\mathcal B$ is a base of the topology, the
         members of $\mathcal B$ containing $x$ form a neighbourhood base at
         $x$. They are open sets containing $x$, hence neighbourhoods of $x$.
         If $N\in\nbhd(x)$, with $x\in U\subset N$ and $U$ open, the
         pointwise form gives $B\in\mathcal B$ with $x\in B\subset U\subset
         N$.
-  \item \emph{Sorgenfrey line.} $\{[x,x+\frac1n):n\in\N\}$ is a
+  \item \phantomsection\label{bases-neighbourhoods:par:nbhd-sorgenfrey}%
+        \emph{Sorgenfrey line.} $\{[x,x+\frac1n):n\in\N\}$ is a
         neighbourhood base at $x$. Each $[x,x+\frac1n)$ is a basic open set
         containing $x$. If $N\in\nbhd(x)$, the previous item gives a basic
         set $[a,b)$ with $x\in[a,b)\subset N$, that is, $a\le x<b$; for
@@ -538,8 +548,9 @@ contains the $\topo$-open set $U$, which contains $x$: $N$ is a
 $\topo$-neighbourhood of $x$.
 
 \emph{Step 4: uniqueness.} In any topology, the open sets are exactly the
-sets that are neighbourhoods of each of their points (shown after
-\cref{topological-spaces:def:neighbourhood}). So two topologies with the
+sets that are neighbourhoods of each of their points (``Open sets through
+neighbourhoods'', p.~\pageref{topological-spaces:par:open-nbhd}). So two
+topologies with the
 same neighbourhood systems have the same open sets.
 \end{proof}
 
@@ -576,9 +587,9 @@ A second countable space is first countable, separable and Lindelöf.
 Let $\mathcal B=\{B_1,B_2,\dots\}$ be a countable base of $X$.
 
 \emph{First countable.} For $x\in X$, the members of $\mathcal B$
-containing $x$ form a neighbourhood base at $x$ (shown after
-\cref{bases-neighbourhoods:def:nbhd-base}), and there are countably many of
-them.
+containing $x$ form a neighbourhood base at $x$ (item ``From a base'',
+p.~\pageref{bases-neighbourhoods:par:nbhd-from-base}), and there are
+countably many of them.
 
 \emph{Separable.} Choose a point $x_n$ in each non-empty $B_n$, and let $D$
 be the set of these points; $D$ is countable. Let $U$ be a non-empty open
@@ -607,8 +618,9 @@ countable, separable and Lindelöf are equivalent.
 
 \begin{proof}
 Let $d$ be a metric inducing the topology of $X$. The balls $\ball
-x{\frac1n}$, $n\in\N$, form a countable neighbourhood base at $x$ (shown
-after \cref{bases-neighbourhoods:def:nbhd-base}); so $X$ is first countable.
+x{\frac1n}$, $n\in\N$, form a countable neighbourhood base at $x$ (item
+``Metric spaces'', p.~\pageref{bases-neighbourhoods:par:nbhd-metric}); so
+$X$ is first countable.
 By \cref{bases-neighbourhoods:prop:second}, second countable implies
 separable and Lindelöf. It remains to show that a separable metric space is
 second countable, and that a Lindelöf metric space is separable.
@@ -759,7 +771,8 @@ second countable. Hence it is not metrizable.
 disjoint, and contain $x$ and $y$.
 
 \emph{First countable.} $\{[x,x+\frac1n):n\in\N\}$ is a neighbourhood
-base at $x$ (shown after \cref{bases-neighbourhoods:def:nbhd-base}).
+base at $x$ (item ``Sorgenfrey line'',
+p.~\pageref{bases-neighbourhoods:par:nbhd-sorgenfrey}).
 
 \emph{Separable.} Let $U$ be a non-empty open set. It contains a basic set
 $[a,b)$ with $a<b$, and there is a rational in $(a,b)$. So $\Q$ meets every

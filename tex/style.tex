@@ -113,6 +113,17 @@
 
 \newcommand{\hint}[1]{\par\noindent{\small\itshape Hint: #1}}
 
+% ---------- keeping a figure on the page of its text ------------------------
+% Outside boxes: \Needspace{n\baselineskip} (package needspace) before the
+% paragraph that cites the figure starts a new page unless n lines are left.
+% Inside a box (example, theorem, pitfall, ...) or a list item, where
+% \Needspace has no effect: put the citing text and the figure[H] in a
+% keeptogether environment, which is never split between two pages.
+\newenvironment{keeptogether}
+  {\par\noindent\begin{minipage}[t]{\linewidth}%
+   \setlength{\parskip}{4pt plus 2pt}\setlength{\parindent}{0pt}}
+  {\end{minipage}\par\smallskip}
+
 % ---------- lists right after a run-in theorem head start on a new line ----
 \makeatletter
 \newcommand{\book@listnewline}{\if@inlabel\leavevmode\fi}
