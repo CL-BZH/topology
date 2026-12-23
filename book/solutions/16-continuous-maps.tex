@@ -3,52 +3,174 @@
 
 % ---------------------------------------------------------------------
 \solution{continuous-maps:exr:eight}
-$\gamma$ is continuous. \emph{Injective}: suppose $\gamma(t)=\gamma(s)$ with
-$t\ne s$ in $(-\pi,\pi)$. From $\sin t=\sin s$, $s=\pi-t$ or $s=-\pi-t$. In
-both cases $\sin2s=-\sin2t$, and $\sin2s=\sin2t$ gives $\sin2t=0$, so
-$t\in\{0,\frac\pi2,-\frac\pi2\}$. For $t=0$, $s=\pm\pi$, outside the domain;
-for $t=\frac\pi2$, $s=\frac\pi2=t$ or $s=-\frac{3\pi}2$; for $t=-\frac\pi2$,
-$s=\frac{3\pi}2$ or $s=-\frac\pi2=t$. Each case is excluded.
-\emph{Not an embedding}: as $t\to\pi^-$, $\gamma(t)\to(0,0)=\gamma(0)$, while
-$t\not\to0$; so $\gamma^{-1}$ is not continuous at $(0,0)$ on the image.
+\emph{Continuous.} Both components $\sin2t$ and $\sin t$ are continuous, so
+$\gamma$ is continuous into $\R^2$
+(Proposition~\ref*{book-continuity:prop:product}).
+
+\emph{Injective.} Suppose $\gamma(t)=\gamma(s)$ with $t\ne s$ in
+$(-\pi,\pi)$. From $\sin s=\sin t$ we get $s=t+2k\pi$ or $s=\pi-t+2k\pi$
+for some integer $k$. The first is impossible, since $0<\abs{s-t}<2\pi$. So
+$s=\pi-t+2k\pi$, and then
+\[
+  \sin2s=\sin(2\pi-2t+4k\pi)=-\sin2t .
+\]
+With $\sin2s=\sin2t$ this gives $\sin2t=0$, so $t\in\{0,\frac\pi2,
+-\frac\pi2\}$ (the solutions in $(-\pi,\pi)$).
+\begin{itemize}
+  \item If $t=0$: $s=\pi+2k\pi$ is never in $(-\pi,\pi)$.
+  \item If $t=\frac\pi2$: $s=\frac\pi2+2k\pi$ lies in $(-\pi,\pi)$ only for
+        $k=0$, giving $s=\frac\pi2=t$, excluded.
+  \item If $t=-\frac\pi2$: $s=\frac{3\pi}2+2k\pi$ lies in $(-\pi,\pi)$ only
+        for $k=-1$, giving $s=-\frac\pi2=t$, excluded.
+\end{itemize}
+So no such $s$ exists, and $\gamma$ is injective.
+
+\emph{Not an embedding.} Let $C=\gamma((-\pi,\pi))$ with the subspace
+topology of $\R^2$, and let $t_n=\pi-\frac1n$. Then
+\[
+  \gamma(t_n)=\bigl(\sin(2\pi-\tfrac2n),\sin(\pi-\tfrac1n)\bigr)
+  =\bigl(-\sin\tfrac2n,\sin\tfrac1n\bigr)\to(0,0)=\gamma(0)
+\]
+in $C$. If the inverse $\gamma^{-1}\colon C\to(-\pi,\pi)$ were continuous,
+we would get $t_n=\gamma^{-1}(\gamma(t_n))\to\gamma^{-1}(\gamma(0))=0$; but
+$t_n\to\pi$. So $\gamma^{-1}$ is not continuous at $(0,0)$, and $\gamma$ is
+not a homeomorphism onto its image.
 
 % ---------------------------------------------------------------------
 \solution{continuous-maps:exr:annulus}
-In polar coordinates, $(r\cos\theta,r\sin\theta)\mapsto(\cos\theta,\sin\theta,
-r-1)$ maps the annulus onto $S^1\times(0,1)$; it is $x\mapsto\bigl(\frac
-x{\norm x},\norm x-1\bigr)$, continuous with continuous inverse
-$(u,s)\mapsto(1+s)u$. For $\R^2\setminus\{0\}$, use a homeomorphism
-$\phi\colon(1,2)\to(0,\infty)$, for instance $\phi(r)=\frac{r-1}{2-r}$, and
-$x\mapsto\phi(\norm x)\frac x{\norm x}$, with inverse
-$y\mapsto\phi^{-1}(\norm y)\frac y{\norm y}$.
+Let $A=\{x\in\R^2:1<\norm x<2\}$ and $C=S^1\times(0,1)\subset\R^3$, where
+$S^1=\{u\in\R^2:\norm u=1\}$.
+
+\emph{Annulus and cylinder.} Define
+\[
+  F\colon A\to C,\quad F(x)=\Bigl(\frac x{\norm x},\ \norm x-1\Bigr),
+  \qquad
+  G\colon C\to A,\quad G(u,s)=(1+s)u .
+\]
+For $x\in A$, $\frac x{\norm x}\in S^1$ and $0<\norm x-1<1$, so $F(x)\in C$;
+for $(u,s)\in C$, $\norm{(1+s)u}=1+s\in(1,2)$, so $G(u,s)\in A$. Both maps
+are continuous: their components are products and quotients of continuous
+functions, with $\norm x\ne0$ on $A$. They are inverse to each other:
+\[
+  G(F(x))=(1+\norm x-1)\frac x{\norm x}=x,\qquad
+  F(G(u,s))=\Bigl(\frac{(1+s)u}{1+s},\ 1+s-1\Bigr)=(u,s).
+\]
+So $F$ is a homeomorphism. In polar coordinates it is
+$(r\cos\theta,r\sin\theta)\mapsto(\cos\theta,\sin\theta,r-1)$.
+
+\emph{Annulus and punctured plane.} The map $\phi(r)=\frac{r-1}{2-r}$ is a
+homeomorphism from $(1,2)$ onto $(0,\infty)$: it is continuous, and solving
+$s=\frac{r-1}{2-r}$ gives $r=\frac{1+2s}{1+s}=\phi^{-1}(s)$, continuous on
+$(0,\infty)$, with $1<\frac{1+2s}{1+s}<2$ for $s>0$. Define
+\[
+  H\colon A\to\R^2\setminus\{0\},\quad H(x)=\phi(\norm x)\frac x{\norm x},
+  \qquad
+  H'\colon\R^2\setminus\{0\}\to A,\quad
+  H'(y)=\phi^{-1}(\norm y)\frac y{\norm y}.
+\]
+Both are continuous, $\norm{H(x)}=\phi(\norm x)>0$ and
+$\norm{H'(y)}=\phi^{-1}(\norm y)\in(1,2)$. Since $H(x)$ is a positive
+multiple of $x$, $\frac{H(x)}{\norm{H(x)}}=\frac x{\norm x}$, so
+\[
+  H'(H(x))=\phi^{-1}\bigl(\phi(\norm x)\bigr)\frac x{\norm x}
+  =\norm x\,\frac x{\norm x}=x,
+\]
+and in the same way $H(H'(y))=y$. So $H$ is a homeomorphism.
 
 % ---------------------------------------------------------------------
 \solution{continuous-maps:exr:open-closed}
-A constant map is closed (images of all sets are one point, which is closed)
-and not open. The sine is neither: $\sin((0,2\pi))=[-1,1]$ is not open, and
-the closed set $\{2\pi n+\frac1n:n\ge1\}$ (a set of points at mutual distance
-greater than $1$) has image $\{\sin\frac1n\}$, which is not closed since its
-limit $0$ is not in it.
+\emph{Closed, not open.} Let $f\colon\R\to\R$ be constant, $f\equiv c$. It
+is continuous. The image of any non-empty set is $\{c\}$, which is closed
+and not open in $\R$; the image of $\varnothing$ is $\varnothing$. So $f$
+maps closed sets to closed sets, and maps the open set $\R$ to the set
+$\{c\}$, which is not open.
+
+\emph{Neither.} Let $f=\sin$. The image of the open set $(0,2\pi)$ is
+$[-1,1]$, which is not open; so $\sin$ is not open. Let
+$F=\{2\pi n+\frac1n:n\ge1\}$. Two distinct points of $F$ are at distance
+greater than $1$ (for $m<n$, $2\pi(n-m)+\frac1n-\frac1m>2\pi-1$), so a
+convergent sequence of points of $F$ is eventually constant and its limit is
+in $F$: $F$ is closed. Its image is
+\[
+  \sin(F)=\{\sin(2\pi n+\tfrac1n):n\ge1\}=\{\sin\tfrac1n:n\ge1\},
+\]
+which is not closed: $\sin\frac1n\to0$, and $0\notin\sin(F)$ because
+$0<\frac1n\le1<\pi$ gives $\sin\frac1n>0$. So $\sin$ is not closed.
 
 % ---------------------------------------------------------------------
 \solution{continuous-maps:exr:lsc}
-If $f=\sup_if_i$ is finite, $\{f>a\}=\bigcup_i\{f_i>a\}$, a union of open
-sets. For the indicator of an open set $U$, $\{\ind_U>a\}$ is $X$ for $a<0$,
-$U$ for $0\le a<1$ and $\varnothing$ for $a\ge1$; all open.
+\emph{Suprema.} Let $a\in\R$. For $x\in X$, $f(x)=\sup_if_i(x)>a$ if and
+only if $f_i(x)>a$ for some $i$: if all $f_i(x)\le a$, the supremum is $\le
+a$; and if some $f_i(x)>a$, then $f(x)\ge f_i(x)>a$. Hence
+\[
+  \{f>a\}=\bigcup_{i\in I}\{f_i>a\},
+\]
+a union of open sets (each $f_i$ is continuous); so $\{f>a\}$ is open for
+every $a$, and $f$ is lower semicontinuous.
+
+\emph{Indicators.} Let $U\subset X$ be open. The set $\{\ind_U>a\}$ is $X$
+for $a<0$, $U$ for $0\le a<1$, and $\varnothing$ for $a\ge1$; all three are
+open.
+
+\emph{A supremum that is not continuous.} On $\R$, let $f_n(x)=\min\{1,
+\max\{nx,0\}\}$ for $n\ge1$: $f_n$ is continuous, $f_n(x)=0$ for $x\le0$,
+and for $x>0$ we have $f_n(x)=\min\{1,nx\}$, which equals $1$ as soon as
+$n\ge\frac1x$. So $\sup_nf_n=\ind_{(0,\infty)}$, which is not continuous
+(Example~\ref*{book-continuous-maps:ex:continuous}~(d)).
 
 % ---------------------------------------------------------------------
 \solution{continuous-maps:exr:initial-metric}
-The initial topology has subbase $\{f^{-1}(V):V\text{ open in }Y\}$, which
-is already a topology (preimages commute with unions and intersections). The
-balls of $e$ are $B_e(x;r)=f^{-1}(B_d(f(x);r))$, so $e$-open sets are
-preimages of unions of balls, that is, of open sets; and if $V$ is open in $Y$
-and $x\in f^{-1}(V)$, a ball $B_d(f(x);r)\subset V$ gives
-$B_e(x;r)\subset f^{-1}(V)$. So the two topologies coincide.
+\emph{The sets $f^{-1}(V)$ form a topology.} Let $\topo_f=\{f^{-1}(V):V
+\text{ open in }Y\}$. It contains $\varnothing=f^{-1}(\varnothing)$ and
+$X=f^{-1}(Y)$. Preimages commute with unions and intersections:
+\[
+  \bigcup_if^{-1}(V_i)=f^{-1}\Bigl(\bigcup_iV_i\Bigr),\qquad
+  f^{-1}(V)\cap f^{-1}(V')=f^{-1}(V\cap V'),
+\]
+and $\bigcup_iV_i$, $V\cap V'$ are open in $Y$. So $\topo_f$ is a topology.
+The initial topology is the coarsest topology containing the sets
+$f^{-1}(V)$; as $\topo_f$ is a topology consisting exactly of these sets,
+the initial topology is $\topo_f$.
+
+\emph{Hausdorff if and only if injective.} Let $Y$ be Hausdorff. Suppose
+$f$ is injective and $x\ne x'$ in $X$. Then $f(x)\ne f(x')$, so there are
+disjoint open sets $V\ni f(x)$ and $V'\ni f(x')$ in $Y$; the sets
+$f^{-1}(V)\ni x$ and $f^{-1}(V')\ni x'$ are open in $X$, and
+$f^{-1}(V)\cap f^{-1}(V')=f^{-1}(V\cap V')=\varnothing$. So $X$ is
+Hausdorff. Conversely, suppose $f$ is not injective: $f(x)=f(x')$ for some
+$x\ne x'$. Every open set of $X$ is $f^{-1}(V)$ for some $V$, and $x\in
+f^{-1}(V)$ if and only if $f(x)\in V$, if and only if $x'\in f^{-1}(V)$. So
+every open set containing $x$ contains $x'$, and $X$ is not Hausdorff.
 
 % ---------------------------------------------------------------------
 \solution{continuous-maps:exr:invariants}
-Label the spaces $A=\R$, $B=$ cofinite $\R$, $C=$ Sorgenfrey line, $D=$
-discrete $\R$, $E=[0,1]$. $B$ is the only one that is not Hausdorff, which
-separates it from all others. $A$ and $E$ are second countable, $C$ and $D$
-are not; $C$ is separable and $D$ is not. $A$ and $E$ differ by compactness
-($E$ is compact, $A$ is not: Heine--Borel). This separates all ten pairs.
+Label the spaces $A=\R$ (usual topology), $B=\R$ with the cofinite
+topology, $C$ the Sorgenfrey line, $D=\R$ with the discrete topology,
+$E=[0,1]$. We use invariants of
+Proposition~\ref*{book-continuous-maps:prop:invariants}.
+
+\emph{Hausdorff.} $A$, $D$, $E$ are metrizable, hence Hausdorff; $C$ is
+Hausdorff (Theorem~\ref*{book-bases-neighbourhoods:thm:sorgenfrey}); $B$ is
+not (Example~\ref*{book-topological-spaces:ex:non-metrizable}~(d)). So $B$
+is homeomorphic to none of the other four.
+
+\emph{Second countability.} $A$ and $E$ are second countable
+(Example~\ref*{book-bases-neighbourhoods:ex:countability}~(a)); $C$ is not
+(Theorem~\ref*{book-bases-neighbourhoods:thm:sorgenfrey}), and $D$ is not
+(Example~\ref*{book-bases-neighbourhoods:ex:countability}~(b)). So neither
+of $A$, $E$ is homeomorphic to $C$ or to $D$.
+
+\emph{Separability.} $C$ is separable
+(Theorem~\ref*{book-bases-neighbourhoods:thm:sorgenfrey}) and $D$ is not
+(Example~\ref*{book-bases-neighbourhoods:ex:countability}~(b)). So $C$ and
+$D$ are not homeomorphic.
+
+\emph{Compactness.} $E=[0,1]$ is compact and $A=\R$ is not
+(Theorem~\ref*{book-metric-compactness:thm:heine-borel}: $\R$ is not
+bounded). If $f\colon E\to A$ were a homeomorphism, $A=f(E)$ would be a
+continuous image of a compact metric space, hence compact
+(Theorem~\ref*{book-metric-compactness:thm:image}). So $A$ and $E$ are not
+homeomorphic.
+
+The ten pairs are covered: $B$ with each of $A,C,D,E$ (four pairs);
+$\{A,E\}$ against $\{C,D\}$ (four pairs); $C$ with $D$; $A$ with $E$.

@@ -111,7 +111,9 @@ $f_i$ continuous.
 Let $X$ be a set with the initial topology of maps $f_i\colon X\to Y_i$
 ($i\in I$) into topological spaces (\bk{continuous-maps:def:initial}). A
 map $g\colon Z\to X$ from any topological space $Z$
-is continuous if and only if every $f_i\circ g$ is continuous.
+is continuous if and only if every $f_i\circ g$ is continuous. A net
+$(x_\alpha)$ converges to $x$ in $X$ if and only if $f_i(x_\alpha)\to
+f_i(x)$ for every $i$ (\bk{continuous-maps:prop:initial-nets}).
 \end{essthm}
 
 \begin{essex}[2]{Initial topologies}{continuous-maps:ex:initial}
@@ -140,6 +142,12 @@ than the norm topology, strictly so in infinite dimension.
 
 \begin{esspitfall}
 \begin{tight}
+  \item Continuity is about preimages, not images: $x\mapsto x^2$ is
+        continuous on $\R$ and maps the open set $(-1,1)$ onto $[0,1)$,
+        which is not open.
+  \item Gluing needs all pieces closed (finitely many) or all open: the
+        indicator of $(0,\infty)$ is continuous on $(-\infty,0]$ and on
+        $(0,\infty)$, not on $\R$.
   \item A continuous bijection between topological spaces need not be a
         homeomorphism: the identity from discrete $\R$ to usual $\R$.
   \item A continuous injection need not be an embedding: the figure eight

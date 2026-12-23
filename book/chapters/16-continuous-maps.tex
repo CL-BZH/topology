@@ -40,7 +40,14 @@ You will learn:
 Continuity of a map between topological spaces, and continuity at a point,
 were defined in \cref{convergence-nets:def:continuous}: preimages of open
 sets are open, and preimages of neighbourhoods of $f(x)$ are neighbourhoods
-of $x$.
+of $x$. Throughout the chapter, $X$, $Y$, $Z$ are topological spaces. We
+use freely that preimages commute with unions, intersections and
+complements (\cref{sets:prop:preimages}):
+\[
+  f^{-1}\Bigl(\bigcup_iB_i\Bigr)=\bigcup_if^{-1}(B_i),\qquad
+  f^{-1}\Bigl(\bigcap_iB_i\Bigr)=\bigcap_if^{-1}(B_i),\qquad
+  f^{-1}(Y\setminus B)=X\setminus f^{-1}(B).
+\]
 
 \begin{theorem}[Criteria for continuity]
 \label{continuous-maps:thm:criteria}
@@ -57,36 +64,127 @@ For $f\colon X\to Y$ the following are equivalent:
 
 \begin{proof}
 (i)$\Leftrightarrow$(ii) was shown after
-\cref{convergence-nets:def:continuous}. (i)$\Leftrightarrow$(iii): complements.
-(iii)$\Rightarrow$(iv): $f^{-1}(\cl{f(A)})$ is closed and contains $A$, so
-it contains $\cl A$. (iv)$\Rightarrow$(iii): with $A=f^{-1}(F)$,
-$f(\cl A)\subset\cl F=F$, so $\cl A\subset A$. (i)$\Rightarrow$(v) is
-clear; (v)$\Rightarrow$(i) because preimages commute with unions and
-intersections: an open $V$ is a union of finite intersections of subbasic
-sets, and $f^{-1}(V)$ is the corresponding union of finite intersections of
-open sets. (ii)$\Leftrightarrow$(vi) is
-\cref{convergence-nets:thm:nets}~(iii).
+\cref{convergence-nets:def:continuous}.
+
+(i)$\Leftrightarrow$(iii). For $B\subset Y$, $f^{-1}(Y\setminus
+B)=X\setminus f^{-1}(B)$. Suppose (i), and let $F$ be closed in $Y$. Then
+$Y\setminus F$ is open, so $X\setminus f^{-1}(F)=f^{-1}(Y\setminus F)$ is
+open, and $f^{-1}(F)$ is closed. Suppose (iii), and let $V$ be open in $Y$.
+Then $Y\setminus V$ is closed, so $X\setminus f^{-1}(V)=f^{-1}(Y\setminus
+V)$ is closed, and $f^{-1}(V)$ is open.
+
+(iii)$\Rightarrow$(iv). Let $A\subset X$. The set $\cl{f(A)}$ is closed in
+$Y$, so $f^{-1}(\cl{f(A)})$ is closed in $X$ by (iii). It contains $A$,
+because $f(A)\subset\cl{f(A)}$. Hence it contains the smallest closed set
+containing $A$: $\cl A\subset f^{-1}(\cl{f(A)})$, that is, $f(\cl
+A)\subset\cl{f(A)}$.
+
+(iv)$\Rightarrow$(iii). Let $F$ be closed in $Y$ and $A=f^{-1}(F)$. Then
+$f(A)\subset F$, so $\cl{f(A)}\subset\cl F=F$. By (iv), $f(\cl
+A)\subset\cl{f(A)}\subset F$, which means $\cl A\subset f^{-1}(F)=A$. As
+$A\subset\cl A$, we get $\cl A=A$: $f^{-1}(F)$ is closed.
+
+(i)$\Rightarrow$(v). The members of a subbase or of a base are open.
+
+(v)$\Rightarrow$(i). Let $\mathcal S$ be the subbase, and $V$ open in $Y$.
+By \cref{bases-neighbourhoods:def:subbase}, $V$ is a union of sets of the
+form $S_1\cap\dots\cap S_n$ with $S_j\in\mathcal S$ (or equal to $Y$). For
+such a set,
+\[
+  f^{-1}(S_1\cap\dots\cap S_n)=f^{-1}(S_1)\cap\dots\cap f^{-1}(S_n)
+\]
+is a finite intersection of open sets of $X$ (and $f^{-1}(Y)=X$), so it is
+open; and $f^{-1}(V)$ is the union of these preimages, so it is open. For a
+base $\mathcal B$ the argument is shorter: $V=\bigcup_iB_i$ gives
+$f^{-1}(V)=\bigcup_if^{-1}(B_i)$.
+
+(ii)$\Leftrightarrow$(vi). By \cref{convergence-nets:thm:nets}~(iii), for
+each $x$, $f$ is continuous at $x$ if and only if $f(x_\alpha)\to f(x)$ for
+every net $x_\alpha\to x$.
 \end{proof}
 
-In first countable spaces, nets can be replaced by sequences
-(\cref{convergence-nets:thm:first-countable}).
+In first countable spaces, nets can be replaced by sequences in (vi)
+(\cref{convergence-nets:thm:first-countable}). Criterion (v) is the one used
+most: to prove that a map into $\R$, into a product or into a function
+space is continuous, one checks the preimages of a few simple sets only.
+
+\begin{pitfall}[Preimages, not images]
+Continuity says nothing about images of open or closed sets. The continuous
+map $f(x)=x^2$ on $\R$ sends the open set $(-1,1)$ to $[0,1)$, which is not
+open. The continuous map $\arctan$ sends the closed set $\R$ to
+$(-\frac\pi2,\frac\pi2)$, which is not closed. In (iv) the inclusion can be
+strict for the same reason: for $f=\arctan$ and $A=\R$, $f(\cl
+A)=(-\frac\pi2,\frac\pi2)$ while $\cl{f(A)}=[-\frac\pi2,\frac\pi2]$. Maps
+that do send open sets to open sets, or closed sets to closed sets, are
+studied in \cref{continuous-maps:sec:homeomorphisms}.
+\end{pitfall}
 
 \begin{example}
 \label{continuous-maps:ex:continuous}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item Every map from a discrete space and every map into an indiscrete
-        space is continuous; constant maps are continuous.
-  \item The identity $(X,\topo_1)\to(X,\topo_2)$ is continuous iff
-        $\topo_2\subset\topo_1$: a finer topology on the domain or a coarser
-        one on the codomain helps continuity.
-  \item A map $f\colon X\to\R$ is continuous iff $\{f<b\}$ and $\{f>a\}$ are
-        open for all $a,b$: the rays form a subbase of $\R$.
-  \item A map $f\colon X\to\R$ is continuous for the topology of right rays
-        on $\R$ iff $\{f>a\}$ is open for every $a$: these are the
-        \emph{lower semicontinuous} functions.
+  \item Every map $f$ from a discrete space $X$ is continuous: every subset
+        of $X$ is open, in particular every preimage. Every map into an
+        indiscrete space $Y$ is continuous: the open sets of $Y$ are
+        $\varnothing$ and $Y$, with preimages $\varnothing$ and $X$. A
+        constant map $f\equiv c$ is continuous: $f^{-1}(V)$ is $X$ if $c\in
+        V$ and $\varnothing$ otherwise.
+  \item The identity $\id\colon(X,\topo_1)\to(X,\topo_2)$ is continuous iff
+        $\topo_2\subset\topo_1$, because $\id^{-1}(V)=V$: continuity says
+        that every member of $\topo_2$ is in $\topo_1$. So a finer topology
+        on the domain or a coarser one on the codomain helps continuity.
+        For instance the identity from the Sorgenfrey line $\R_\ell$ to $\R$
+        with the usual topology is continuous, and the identity from $\R$
+        to $\R_\ell$ is not: $[0,1)$ is open in $\R_\ell$ and not in $\R$.
+  \item A map $f\colon X\to\R$ is continuous iff the sets
+        $\{f<b\}=f^{-1}((-\infty,b))$ and $\{f>a\}=f^{-1}((a,\infty))$ are
+        open for all $a,b\in\R$: the rays form a subbase of the usual
+        topology of $\R$ (\cref{bases-neighbourhoods:sec:subbases}), so
+        this is criterion (v).
+  \item Let $\R_{\mathrm{ray}}$ be $\R$ with the topology of right rays
+        (\cref{topological-spaces:ex:topologies}~(f)), whose open sets are
+        $\varnothing$, $\R$ and the rays $(a,\infty)$. Since
+        $f^{-1}(\varnothing)=\varnothing$ and $f^{-1}(\R)=X$ are always
+        open, a map $f\colon X\to\R_{\mathrm{ray}}$ is continuous iff
+        $\{f>a\}$ is open for every $a\in\R$. Such functions are called
+        \emph{lower semicontinuous}. By (c), a continuous function $X\to\R$
+        is lower semicontinuous. The converse fails: the indicator function
+        $\ind_{(0,\infty)}$ of the open set $(0,\infty)\subset\R$ is lower
+        semicontinuous and not continuous
+        (\cref{continuous-maps:fig:lsc}). Indeed $\{\ind_{(0,\infty)}>a\}$
+        is $\R$ for $a<0$, $(0,\infty)$ for $0\le a<1$ and $\varnothing$
+        for $a\ge1$, all open; but
+        $\{\ind_{(0,\infty)}<\frac12\}=(-\infty,0]$ is not open.
 \end{enumerate}
 \end{example}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.6cm,y=1.3cm]
+  \draw[->,gray] (-2.2,0) -- (2.4,0) node[right,font=\small] {$x$};
+  \draw[->,gray] (0,-0.35) -- (0,1.5);
+  \draw[very thick,bookaccent] (-2.2,0) -- (0,0);
+  \draw[very thick,bookaccent] (0,1) -- (2.3,1);
+  \fill[bookaccent] (0,0) circle (2.2pt);
+  \draw[thick,bookaccent,fill=white] (0,1) circle (2.2pt);
+  \draw[dashed,bookexample] (-2.2,0.5) -- (2.3,0.5);
+  \node[bookexample,font=\small,anchor=west] at (2.35,0.5) {$a=\frac12$};
+  \node[font=\small,anchor=east] at (-0.08,1) {$1$};
+  \node[font=\small,anchor=north west] at (0.02,-0.03) {$0$};
+  \draw[very thick,bookdef] (0,-0.55) -- (2.3,-0.55);
+  \draw[thick,bookdef,fill=white] (0,-0.55) circle (2.2pt);
+  \node[bookdef,font=\small,anchor=west] at (2.35,-0.55) {$\{f>\frac12\}=(0,\infty)$};
+  \draw[very thick,bookpitfall] (-2.2,-0.9) -- (0,-0.9);
+  \fill[bookpitfall] (0,-0.9) circle (2.2pt);
+  \node[bookpitfall,font=\small,anchor=west] at (2.35,-0.9) {$\{f<\frac12\}=(-\infty,0]$};
+\end{tikzpicture}
+\caption{The graph (blue) of $f=\ind_{(0,\infty)}$, with $f(0)=0$ (filled
+dot) and the level $a=\frac12$ (dashed orange). The set $\{f>\frac12\}$
+(green) is open, while $\{f<\frac12\}$ (red) contains its end point $0$ and
+is not open: $f$ is lower semicontinuous and not continuous. At the jump, a
+lower semicontinuous function takes the lower value.}
+\label{continuous-maps:fig:lsc}
+\end{figure}
 
 \begin{proposition}[Building continuous maps]
 \label{continuous-maps:prop:building}
@@ -103,13 +201,53 @@ In first countable spaces, nets can be replaced by sequences
 \end{proposition}
 
 \begin{proof}
-(i) and (iii) as in \cref{continuity:prop:composition,continuity:thm:gluing};
-only open and closed sets were used. (ii) For $A\subset X$ and $V$ open in
-$Y$, $(f|_A)^{-1}(V)=A\cap f^{-1}(V)$, open in $A$ by the definition of the
-subspace topology. For $f\colon X\to B\subset Y$, the open sets of $B$ are
-the traces $V\cap B$, $V$ open in $Y$, and $f^{-1}(V\cap B)=f^{-1}(V)$
-because $f(X)\subset B$; so $f$ is continuous into $B$ iff into $Y$.
+The proofs are those of
+\cref{continuity:prop:composition,continuity:thm:gluing}, which used only
+open and closed sets; we repeat them.
+
+(i) Let $f\colon X\to Y$ and $g\colon Y\to Z$ be continuous and $W$ open in
+$Z$. Then $g^{-1}(W)$ is open in $Y$, and $(g\circ
+f)^{-1}(W)=f^{-1}(g^{-1}(W))$ is open in $X$.
+
+(ii) Let $f\colon X\to Y$ be continuous, $A\subset X$ and $V$ open in $Y$.
+Then $(f|_A)^{-1}(V)=A\cap f^{-1}(V)$ is the trace on $A$ of an open set of
+$X$, so it is open in $A$. Now let $f\colon X\to Y$ with $f(X)\subset
+B\subset Y$, and write $f_B\colon X\to B$ for the same map with codomain
+$B$. The open sets of $B$ are the traces $V\cap B$ with $V$ open in $Y$,
+and
+\[
+  f_B^{-1}(V\cap B)=\{x:f(x)\in V\text{ and }f(x)\in B\}=f^{-1}(V),
+\]
+because $f(x)\in B$ for every $x$. So the preimages under $f_B$ of the open
+sets of $B$ are exactly the preimages under $f$ of the open sets of $Y$:
+$f_B$ is continuous iff $f$ is.
+
+(iii) For every $S\subset Y$, since the sets $A_i$ cover $X$,
+\[
+  f^{-1}(S)=\bigcup_i\bigl(A_i\cap f^{-1}(S)\bigr)
+  =\bigcup_i(f|_{A_i})^{-1}(S).
+\]
+\emph{Closed pieces.} Let $F$ be closed in $Y$. Each $(f|_{A_i})^{-1}(F)$
+is closed in the subspace $A_i$ (criterion (iii) of
+\cref{continuous-maps:thm:criteria} for $f|_{A_i}$); as $A_i$ is closed in
+$X$, it is closed in $X$ (\cref{topological-spaces:prop:subspace}~(iii)). So
+$f^{-1}(F)$ is a union of $m$ closed sets of $X$, hence closed, and $f$ is
+continuous by criterion (iii).
+\emph{Open pieces.} Let $V$ be open in $Y$. Each $(f|_{A_i})^{-1}(V)$ is
+open in $A_i$, hence open in $X$ because $A_i$ is open
+(\cref{topological-spaces:prop:subspace}~(iii)). So $f^{-1}(V)$ is a union
+of open sets of $X$, hence open.
 \end{proof}
+
+\begin{pitfall}[Gluing needs closed or open pieces]
+The function $f=\ind_{(0,\infty)}$ of \cref{continuous-maps:fig:lsc} is
+constant on $A_1=(-\infty,0]$ and on $A_2=(0,\infty)$, so both restrictions
+are continuous, and $\R=A_1\cup A_2$; but $f$ is not continuous. Here $A_1$
+is closed and $A_2$ is open: the pieces must be all closed or all open. The
+number of closed pieces must be finite: $\R$ is the union of the closed
+sets $\{x\}$, $x\in\R$, and every function is continuous on a one-point
+set.
+\end{pitfall}
 
 \begin{lemma}[Uniform limits]
 \label{continuous-maps:lem:uniform-limit}
@@ -120,12 +258,25 @@ Then $f$ is continuous.
 
 \begin{proof}
 Let $z\in X$ and $\eps>0$. Choose $n$ with $e(f_n(x),f(x))<\frac\eps3$ for
-all $x$, and, by continuity of $f_n$ at $z$, a neighbourhood $N$ of $z$ on
-which $e(f_n(x),f_n(z))<\frac\eps3$ (the preimage of a ball). For $x\in N$,
-$e(f(x),f(z))\le e(f(x),f_n(x))+e(f_n(x),f_n(z))+e(f_n(z),f(z))<\eps$. So
-$f^{-1}(\ball{f(z)}\eps)$ contains $N$; as the balls form a neighbourhood
-base at $f(z)$, $f$ is continuous at $z$.
+all $x\in X$. The ball $\ball{f_n(z)}{\frac\eps3}$ is a neighbourhood of
+$f_n(z)$ and $f_n$ is continuous at $z$, so
+$N=f_n^{-1}\bigl(\ball{f_n(z)}{\frac\eps3}\bigr)$ is a neighbourhood of
+$z$; for $x\in N$, $e(f_n(x),f_n(z))<\frac\eps3$. Hence, for $x\in N$,
+\[
+  e(f(x),f(z))\le e(f(x),f_n(x))+e(f_n(x),f_n(z))+e(f_n(z),f(z))
+  <\frac\eps3+\frac\eps3+\frac\eps3=\eps .
+\]
+So $N\subset f^{-1}(\ball{f(z)}\eps)$, and $f^{-1}(\ball{f(z)}\eps)$ is a
+neighbourhood of $z$. Every neighbourhood $M$ of $f(z)$ contains some ball
+$\ball{f(z)}\eps$, so $f^{-1}(M)\supset f^{-1}(\ball{f(z)}\eps)$ is a
+neighbourhood of $z$: $f$ is continuous at $z$.
 \end{proof}
+
+Pointwise convergence is not enough: on $[0,1]$, the continuous functions
+$f_n(x)=x^n$ converge at every point to the function equal to $0$ on
+$[0,1)$ and to $1$ at $1$, which is not continuous; here
+$\sup_x\abs{f_n(x)-f(x)}=1$ for every $n$
+(\cref{boundedness:ex:pointwise}).
 
 % =====================================================================
 \section{Homeomorphisms and invariants}
@@ -160,35 +311,79 @@ a continuous bijection is a homeomorphism iff it is open, iff it is closed.
 \end{proposition}
 
 \begin{proof}
-For $U\subset X$, $(f^{-1})^{-1}(U)=f(U)$, so $f^{-1}$ is continuous iff
-$f(U)$ is open for every open $U$, that is iff $f$ is open. As $f$ is a
-bijection, $f(X\setminus U)=Y\setminus f(U)$; so $f$ maps open sets to open
-sets iff it maps closed sets to closed sets. The rest follows: $f$ is a
-homeomorphism iff $f$ and $f^{-1}$ are continuous, that is iff
-$f^{-1}(V)$ is open for open $V$ and $f(U)$ is open for open $U$; as
-$V=f(f^{-1}(V))$, this says that $f(U)$ is open exactly when $U$ is.
+Write $g=f^{-1}\colon Y\to X$. For $U\subset X$,
+\[
+  g^{-1}(U)=\{y\in Y:f^{-1}(y)\in U\}=f(U).
+\]
+So $g$ is continuous iff $f(U)$ is open for every open $U\subset X$, that
+is, iff $f$ is open.
+
+As $f$ is a bijection, $f(X\setminus U)=Y\setminus f(U)$ for every $U\subset
+X$. If $f$ is open and $F$ is closed in $X$, then $f(X\setminus F)$ is
+open, so $f(F)=Y\setminus f(X\setminus F)$ is closed: $f$ is closed. If $f$
+is closed and $U$ is open in $X$, then $f(X\setminus U)$ is closed, so
+$f(U)=Y\setminus f(X\setminus U)$ is open: $f$ is open.
+
+By definition and the first part, $f$ is a homeomorphism iff $f$ is
+continuous and open. If $f$ is continuous and open, then $U$ open implies
+$f(U)$ open, and $f(U)$ open implies $U=f^{-1}(f(U))$ open ($f$ is
+injective and continuous). Conversely, if ``$f(U)$ is open exactly when $U$
+is open'', then $f$ is open, and $f$ is continuous because for $V$ open in
+$Y$ the set $U=f^{-1}(V)$ has $f(U)=V$ open ($f$ is onto), so $U$ is open.
+The last statement combines the first two.
 \end{proof}
 
-Being homeomorphic is an equivalence relation: identities, inverses and
-composites of homeomorphisms are homeomorphisms.
+A homeomorphism therefore matches the open sets of $X$ with the open sets
+of $Y$, one to one: $U\mapsto f(U)$ is a bijection from the topology of $X$
+onto the topology of $Y$, with inverse $V\mapsto f^{-1}(V)$. Being
+homeomorphic is an equivalence relation: the identity of $X$ is a
+homeomorphism; if $f$ is a homeomorphism, so is $f^{-1}$; and if $f\colon
+X\to Y$ and $g\colon Y\to Z$ are homeomorphisms, then $g\circ f$ is a
+continuous bijection with continuous inverse $f^{-1}\circ g^{-1}$
+(\cref{continuous-maps:prop:building}~(i)). For maps that are not
+bijections, ``open'' and ``closed'' are different conditions (see the table
+in \cref{continuous-maps:sec:embeddings}).
 
 \begin{example}[Homeomorphisms]
 \label{continuous-maps:ex:homeomorphisms}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item Any two non-empty open intervals of $\R$ are homeomorphic: affine
-        maps between bounded ones, $x\mapsto\frac x{1-\abs x}$ from $(-1,1)$
-        onto $\R$, and its restriction $x\mapsto\frac x{1-x}$ from $(0,1)$
-        onto $(0,\infty)$ (composed with affine maps and $x\mapsto-x$ for
-        other half-lines). So are any two closed bounded intervals with more
-        than one point, by affine maps.
-  \item The open unit ball of $\R^n$ and $\R^n$, by
-        $x\mapsto\frac x{1-\norm x}$ with inverse $y\mapsto\frac y{1+\norm
-        y}$ (any norm).
-  \item The graph of a continuous $f\colon\R^n\to\R^m$ is homeomorphic to
-        $\R^n$, by $x\mapsto(x,f(x))$, with inverse the projection.
+  \item Any two non-empty open intervals of $\R$ are homeomorphic. Two
+        bounded ones, $(a,b)$ and $(c,d)$, by the affine map
+        $x\mapsto c+\frac{d-c}{b-a}(x-a)$, whose inverse
+        $y\mapsto a+\frac{b-a}{d-c}(y-c)$ is affine too. The interval
+        $(-1,1)$ and $\R$, by $x\mapsto\frac x{1-\abs x}$
+        (\cref{continuity:ex:homeo}~(a)). The interval $(0,1)$ and
+        $(0,\infty)$, by $x\mapsto\frac x{1-x}$, with inverse
+        $y\mapsto\frac y{1+y}$. A half-line $(a,\infty)$ and $(0,\infty)$,
+        by $x\mapsto x-a$; a half-line $(-\infty,b)$ and $(0,\infty)$, by
+        $x\mapsto b-x$. Composing these, every non-empty open interval is
+        homeomorphic to $(0,1)$. In the same way any two closed bounded
+        intervals $[a,b]$, $[c,d]$ with $a<b$ and $c<d$ are homeomorphic,
+        by the same affine map.
+  \item The open unit ball $B=\{x:\norm x<1\}$ of $\R^n$ (for any norm) and
+        $\R^n$ are homeomorphic, by $\phi(x)=\frac x{1-\norm x}$ with
+        inverse $\psi(y)=\frac y{1+\norm y}$. Both are continuous, as
+        products of the identity with continuous scalar functions whose
+        denominators do not vanish, and $\norm{\psi(y)}=\frac{\norm
+        y}{1+\norm y}<1$. For $x\in B$, $\norm{\phi(x)}=\frac{\norm
+        x}{1-\norm x}$, so $1+\norm{\phi(x)}=\frac1{1-\norm x}$ and
+        $\psi(\phi(x))=\frac x{1-\norm x}(1-\norm x)=x$. For $y\in\R^n$,
+        $1-\norm{\psi(y)}=\frac1{1+\norm y}$, so
+        $\phi(\psi(y))=\frac y{1+\norm y}(1+\norm y)=y$.
+  \item The graph $G=\{(x,f(x)):x\in\R^n\}\subset\R^{n+m}$ of a continuous
+        $f\colon\R^n\to\R^m$ is homeomorphic to $\R^n$, by
+        $j(x)=(x,f(x))$. The map $j$ is continuous into $\R^{n+m}$ because
+        its two components are (\cref{continuity:prop:product}), hence
+        continuous into the subspace $G$
+        (\cref{continuous-maps:prop:building}~(ii)); it is a bijection onto
+        $G$; and its inverse is the restriction to $G$ of the projection
+        $(x,y)\mapsto x$, which is continuous.
   \item The identity of $\R$ from the discrete topology to the usual one is
-        a continuous bijection, not a homeomorphism.
+        a continuous bijection (its domain is discrete) and not a
+        homeomorphism: its inverse is not continuous, since $\{0\}$ is open
+        in the discrete topology and not in the usual one. A continuous
+        bijection need not have a continuous inverse.
 \end{enumerate}
 \end{example}
 
@@ -200,25 +395,55 @@ invariants. Boundedness and completeness of a metric are not.
 \end{proposition}
 
 \begin{proof}
-Let $f\colon X\to Y$ be a homeomorphism; $U\mapsto f(U)$ is a bijection from
-the open sets of $X$ onto those of $Y$, with inverse $V\mapsto f^{-1}(V)$.
-\emph{Cardinality}: $f$ is a bijection. \emph{Hausdorff}: for $u\ne v$ in
-$Y$, disjoint open sets $U\ni f^{-1}(u)$, $U'\ni f^{-1}(v)$ give disjoint open
-sets $f(U)\ni u$, $f(U')\ni v$ ($f$ is injective). \emph{Second
-countability}: if $\mathcal B$ is a countable base of $X$ and $V$ is open in
-$Y$, then $f^{-1}(V)$ is a union of members of $\mathcal B$, so $V$ is the
-union of their images: $\{f(B):B\in\mathcal B\}$ is a countable base of $Y$.
-\emph{First countability}: in the same way, the images of a countable
-neighbourhood base at $x$ form one at $f(x)$. \emph{Separability}: if $D$ is
-countable and dense in $X$ and $V\ne\varnothing$ is open in $Y$, then
-$f^{-1}(V)$ meets $D$, so $V$ meets $f(D)$, which is countable and dense.
-\emph{Lindelöf}: an open cover $\mathcal V$ of $Y$ gives the open cover
-$\{f^{-1}(V)\}$ of $X$; a countable subcover $f^{-1}(V_1),f^{-1}(V_2),\dots$
-gives $Y=\bigcup_kV_k$, as $f$ is onto. \emph{Metrizability}: if $d$ induces
-the topology of $X$, then $d(f^{-1}(u),f^{-1}(v))$ induces that of $Y$, since
-$f$ maps the $d$-balls onto its balls. For the last statement, $(-1,1)$ and
-$\R$ are homeomorphic (\cref{continuity:ex:homeo}~(a)), and $(-1,1)$ is
-bounded and not complete while $\R$ is unbounded and complete.
+Let $f\colon X\to Y$ be a homeomorphism, and suppose $X$ has the property;
+we show that $Y$ has it. Recall that $f(U)$ is open in $Y$ for $U$ open in
+$X$, and $f^{-1}(V)$ is open in $X$ for $V$ open in $Y$.
+
+\emph{Cardinality.} $f$ is a bijection.
+
+\emph{Hausdorff.} Let $u\ne v$ in $Y$. Then $f^{-1}(u)\ne f^{-1}(v)$, so
+there are disjoint open sets $U\ni f^{-1}(u)$ and $U'\ni f^{-1}(v)$ in $X$.
+The sets $f(U)\ni u$ and $f(U')\ni v$ are open, and disjoint because $f$ is
+injective.
+
+\emph{Second countability.} Let $\mathcal B$ be a countable base of $X$.
+The family $\{f(B):B\in\mathcal B\}$ is countable and consists of open sets
+of $Y$. If $V$ is open in $Y$, then $f^{-1}(V)=\bigcup_iB_i$ with
+$B_i\in\mathcal B$, and $V=f(f^{-1}(V))=\bigcup_if(B_i)$. So it is a base
+of $Y$.
+
+\emph{First countability.} Let $y=f(x)\in Y$, and let $\{N_k\}$ be a
+countable neighbourhood base at $x$. Each $f(N_k)$ is a neighbourhood of
+$y$: $N_k$ contains an open $U\ni x$, and $f(N_k)\supset f(U)\ni y$ with
+$f(U)$ open. If $M$ is a neighbourhood of $y$, then $f^{-1}(M)$ is a
+neighbourhood of $x$ ($f$ is continuous), so it contains some $N_k$, and
+$M\supset f(N_k)$. So $\{f(N_k)\}$ is a countable neighbourhood base at $y$.
+
+\emph{Separability.} Let $D$ be countable and dense in $X$. Then $f(D)$ is
+countable. If $V$ is a non-empty open set of $Y$, then $f^{-1}(V)$ is a
+non-empty open set of $X$, so it contains a point $q\in D$, and $f(q)\in
+V\cap f(D)$. So $f(D)$ is dense in $Y$.
+
+\emph{Lindelöf.} Let $\mathcal V$ be an open cover of $Y$. The sets
+$f^{-1}(V)$, $V\in\mathcal V$, form an open cover of $X$; choose a
+countable subcover $f^{-1}(V_1),f^{-1}(V_2),\dots$. For $y\in Y$, the point
+$f^{-1}(y)$ lies in some $f^{-1}(V_k)$, so $y\in V_k$: the sets $V_k$ cover
+$Y$.
+
+\emph{Metrizability.} Let $d$ be a metric inducing the topology of $X$, and
+put $e(u,v)=d(f^{-1}(u),f^{-1}(v))$ for $u,v\in Y$; it is a metric on $Y$,
+the pull-back of $d$ by the injection $f^{-1}$. For $x\in X$ and $r>0$,
+\[
+  f(B_d(x;r))=\{f(x'):d(x',x)<r\}=\{u\in Y:e(u,f(x))<r\}=B_e(f(x);r).
+\]
+The open sets of $Y$ are the images $f(U)$ of the open sets $U$ of $X$;
+those are the unions of $d$-balls, so the open sets of $Y$ are the unions
+of $e$-balls, that is, the $e$-open sets
+(\cref{open-closed:prop:union-balls}). So $e$ induces the topology of $Y$.
+
+\emph{Boundedness and completeness.} $(-1,1)$ and $\R$, with the usual
+metric, are homeomorphic (\cref{continuity:ex:homeo}~(a)); $(-1,1)$ is
+bounded and not complete, while $\R$ is unbounded and complete.
 \end{proof}
 
 Compactness and connectedness, defined in \cref{ch:connectedness,ch:compactness}
@@ -226,15 +451,58 @@ for topological spaces, are invariants too, since continuous images of
 compact or connected spaces are compact or connected
 (\cref{compactness:prop:basic,connectedness:thm:image}).
 
-So $[0,1]$ and $\R$ are not homeomorphic ($[0,1]$ is compact); $\R$ with the
-usual topology is not homeomorphic to $\R$ with the cofinite topology
-(Hausdorff), nor to the Sorgenfrey line (second countable); $\Q$ and $\Z$ are
-not homeomorphic ($\Z$ is discrete, $\Q$ has no isolated point). Other proofs
-of non-homeomorphy use connectedness: $(0,1)$ and $[0,1)$ are not
-homeomorphic, because removing the point $0$ from $[0,1)$ leaves a connected
-space, while removing any point from $(0,1)$ disconnects it
-(\cref{ch:connectedness}). That $\R^m$ and $\R^n$ are not homeomorphic for
-$m\ne n$ is true but requires algebraic topology beyond this book.
+\emph{Proving that two spaces are not homeomorphic} means finding an
+invariant that one has and the other has not.
+\begin{itemize}
+  \item $[0,1]$ and $\R$ are not homeomorphic: $[0,1]$ is compact and $\R$
+        is not.
+  \item $\R$ with the usual topology is not homeomorphic to $\R$ with the
+        cofinite topology, which is not Hausdorff; nor to the Sorgenfrey
+        line, which is not second countable.
+  \item $\Q$ and $\Z$ (subspaces of $\R$) are not homeomorphic, although
+        both are countable: in $\Z$ every one-point set is open, and a
+        homeomorphism $f\colon\Z\to\Q$ would make every $\{f(n)\}$ open in
+        $\Q$; but no one-point set $\{q\}$ is open in $\Q$, since every
+        interval around $q$ contains other rationals.
+  \item $(0,1)$ and $[0,1)$ are not homeomorphic. Removing the point $0$
+        from $[0,1)$ leaves the interval $(0,1)$, in one piece, while
+        removing any point $c$ from $(0,1)$ leaves two pieces $(0,c)$ and
+        $(c,1)$ (\cref{continuous-maps:fig:remove}). A homeomorphism
+        $f\colon[0,1)\to(0,1)$ would restrict to a homeomorphism from
+        $(0,1)$ onto $(0,1)\setminus\{f(0)\}$; \cref{ch:connectedness}
+        makes ``in one piece'' precise (connectedness) and shows that this
+        is impossible.
+\end{itemize}
+That $\R^m$ and $\R^n$ are not homeomorphic for $m\ne n$ is true but
+requires algebraic topology beyond this book.
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[x=3.2cm,y=1cm]
+  \draw[very thick,bookaccent] (0,0) -- (1,0);
+  \draw[thick,bookaccent,fill=white] (0,0) circle (2.2pt);
+  \draw[thick,bookaccent,fill=white] (1,0) circle (2.2pt);
+  \draw[thick,bookpitfall,fill=white] (0.45,0) circle (2.2pt);
+  \node[below,font=\small] at (0,-0.1) {$0$};
+  \node[below,font=\small] at (1,-0.1) {$1$};
+  \node[below,font=\small,bookpitfall] at (0.45,-0.1) {$c$};
+  \node[above,font=\small] at (0.5,0.15) {$(0,1)\setminus\{c\}$: two pieces};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[x=3.2cm,y=1cm]
+  \draw[very thick,bookaccent] (0,0) -- (1,0);
+  \draw[thick,bookpitfall,fill=white] (0,0) circle (2.2pt);
+  \draw[thick,bookaccent,fill=white] (1,0) circle (2.2pt);
+  \node[below,font=\small,bookpitfall] at (0,-0.1) {$0$};
+  \node[below,font=\small] at (1,-0.1) {$1$};
+  \node[above,font=\small] at (0.5,0.15) {$[0,1)\setminus\{0\}$: one piece};
+\end{tikzpicture}
+\caption{Removing a point (red hollow dot) as an invariant. Left: removing
+any point $c$ from $(0,1)$ leaves the two intervals $(0,c)$ and $(c,1)$.
+Right: removing the end point $0$ from $[0,1)$ leaves the single interval
+$(0,1)$. Hollow dots are points that do not belong to the set.}
+\label{continuous-maps:fig:remove}
+\end{figure}
 
 \begin{mlthread}[Normalizing flows and topology]
 A normalizing flow is an invertible network $T\colon\R^n\to\R^n$, a
@@ -253,6 +521,10 @@ using mixtures of flows are ways around the obstruction.
 \label{continuous-maps:sec:euclidean}
 % =====================================================================
 
+In this section $\norm\cdot$ is the Euclidean norm, $tK=\{tx:x\in K\}$ for
+$t>0$, and a set $K\subset\R^n$ is \emph{convex} if $(1-\lambda)x+\lambda
+y\in K$ whenever $x,y\in K$ and $0\le\lambda\le1$.
+
 \begin{theorem}[Convex bodies are balls]
 \label{continuous-maps:thm:convex}
 Let $K\subset\R^n$ be compact and convex, with $0$ in its interior. Then
@@ -264,35 +536,75 @@ onto the open ball.
 \begin{proof}
 \emph{Step 1: the gauge.} Let $\mu(x)=\inf\{t>0:x\in tK\}$, the \emph{gauge} of
 $K$ (\cref{continuous-maps:fig:gauge}). Since $0$ is interior and $K$ is bounded,
-choose $0<r<R$ with $\cball0r\subset K\subset\cball0R$ (Euclidean norm). If
-$x\ne0$, then $x\in tK$ for $t=\frac{\norm x}r$, because $\frac{rx}{\norm x}\in\cball0r\subset K$;
-and $x\notin tK$ for $t<\frac{\norm x}R$, because $tK\subset\cball0{tR}$. So
-$\frac{\norm x}R\le\mu(x)\le\frac{\norm x}r$, and $\mu(0)=0$.
+choose $0<r<R$ with $\cball0r\subset K\subset\cball0R$. If
+$x\ne0$, then $x\in tK$ for $t=\frac{\norm x}r$, because $\frac xt=\frac{rx}{\norm
+x}\in\cball0r\subset K$; so the set $\{t>0:x\in tK\}$ is not empty and
+$\mu(x)\le\frac{\norm x}r$. And $x\notin tK$ for $0<t<\frac{\norm x}R$, because
+$tK\subset\cball0{tR}$ and $\norm x>tR$; so $\mu(x)\ge\frac{\norm x}R$. Hence
+\[
+  \frac{\norm x}R\le\mu(x)\le\frac{\norm x}r\qquad(x\in\R^n),
+\]
+including $x=0$: $0\in tK$ for every $t>0$, so $\mu(0)=0$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.5,>=Stealth]
+  \fill[bookdef!15] (-1.2,-0.8) -- (1.3,-0.9) -- (0.9,1.1) -- (-0.7,1.0) -- cycle;
+  \draw[thick,bookdef] (-1.2,-0.8) -- (1.3,-0.9) -- (0.9,1.1) -- (-0.7,1.0) -- cycle;
+  \node[bookdef] at (-0.55,0.6) {$K$};
+  \fill (0,0) circle (1.1pt) node[below left,font=\small] {$0$};
+  % ray through x
+  \draw[dashed] (0,0) -- (25:2.0);
+  \fill (25:0.75) circle (1.3pt) node[below right,font=\small] {$x$};
+  % boundary point of K on the ray: intersect with edge (1.3,-0.9)-(0.9,1.1)
+  \coordinate (b) at (25:1.1304);
+  \fill[bookpitfall] (b) circle (1.4pt) node[above left,font=\small] {$\frac x{\mu(x)}$};
+  \begin{scope}[xshift=4.2cm]
+    \fill[bookaccent!12] (0,0) circle (1);
+    \draw[thick,bookaccent] (0,0) circle (1);
+    \fill (0,0) circle (1.1pt) node[below left,font=\small] {$0$};
+    \draw[dashed] (0,0) -- (25:2.0);
+    \fill (25:{0.75/1.1304}) circle (1.3pt) node[below=1pt,font=\small] {$h(x)$};
+    \fill[bookpitfall] (25:1) circle (1.4pt);
+  \end{scope}
+  \draw[->,thick] (2.0,-0.6) to[bend right=20] node[below,font=\small] {$h$} (3.0,-0.6);
+\end{tikzpicture}
+\caption{The homeomorphism of \cref{continuous-maps:thm:convex}. Along each
+ray from $0$, the gauge $\mu$ measures how far a point is along the ray in units
+of the boundary point $\frac x{\mu(x)}$ of $K$ (red). The map $h$ keeps each ray and
+rescales it so that this boundary point lands on the unit circle: $x$ goes to
+the point of norm $\mu(x)$ on its ray.}
+\label{continuous-maps:fig:gauge}
+\end{figure}
 
 \emph{Step 2: homogeneity and subadditivity.} For $\lambda>0$, $x\in tK$ if and
 only if $\lambda x\in\lambda tK$, so $\mu(\lambda x)=\lambda\mu(x)$; this also holds for
-$\lambda=0$. If $x\in sK$ and $y\in tK$ with $s,t>0$, then $\frac xs,\frac yt\in K$ and,
-by convexity,
+$\lambda=0$, since $\mu(0)=0$. If $x\in sK$ and $y\in tK$ with $s,t>0$, then
+$\frac xs,\frac yt\in K$ and, by convexity,
 \[
-  x+y=(s+t)\Bigl(\frac s{s+t}\,\frac xs+\frac t{s+t}\,\frac yt\Bigr)\in(s+t)K .
+  x+y=(s+t)\Bigl(\frac s{s+t}\,\frac xs+\frac t{s+t}\,\frac yt\Bigr)\in(s+t)K ,
 \]
-Taking infima over $s$ and $t$ gives $\mu(x+y)\le\mu(x)+\mu(y)$.
+so $\mu(x+y)\le s+t$. Taking the infimum over $s$, then over $t$, gives
+$\mu(x+y)\le\mu(x)+\mu(y)$.
 
 \emph{Step 3: continuity.} By Step~2, $\mu(x)\le\mu(y)+\mu(x-y)$ and
 $\mu(y)\le\mu(x)+\mu(y-x)$, so by Step~1
-$\abs{\mu(x)-\mu(y)}\le\max\{\mu(x-y),\mu(y-x)\}\le\frac{\norm{x-y}}r$: $\mu$ is
-$\frac1r$-Lipschitz.
+\[
+  \abs{\mu(x)-\mu(y)}\le\max\{\mu(x-y),\mu(y-x)\}\le\frac{\norm{x-y}}r:
+\]
+$\mu$ is $\frac1r$-Lipschitz, hence continuous.
 
-\emph{Step 4: $K=\{\mu\le1\}$.} If $x\in K$ then $\mu(x)\le1$. Conversely, if
-$\mu(x)\le1$, then for every $t>1$ there is $s<t$ with $x\in sK$, and
+\emph{Step 4: $K=\{\mu\le1\}$.} If $x\in K=1\cdot K$, then $\mu(x)\le1$.
+Conversely, let $\mu(x)\le1$. For every $t>1$ there is $s<t$ with $x\in sK$
+(as $t>\mu(x)$, the infimum), and
 $\frac xt=\frac st\cdot\frac xs+(1-\frac st)\cdot0\in K$ by convexity (as $0\in K$). As
 $t\to1^+$, $\frac xt\to x$, and $K$ is closed, so $x\in K$. Moreover
 $\{\mu<1\}$ is the interior of $K$ and $\{\mu=1\}$ its boundary. If
 $\mu(x)<1$, then by continuity (Step~3) $\mu<1$ on a ball about $x$, which is
 therefore contained in $\{\mu\le1\}=K$: $x$ is interior. If $\mu(x)=1$, the
-points $(1+\eps)x$ have $\mu=1+\eps>1$ (Step~2), so they are outside $K$, and
-they tend to $x$: $x$ is not interior. Since $K$ is closed, its boundary is
-$K\setminus\interior K=\{\mu=1\}$.
+points $(1+\eps)x$, $\eps>0$, have $\mu=1+\eps>1$ (Step~2), so they are
+outside $K$, and they tend to $x$ as $\eps\to0$: $x$ is not interior. Since
+$K$ is closed, its boundary is $K\setminus\interior K=\{\mu=1\}$.
 
 \emph{Step 5: the homeomorphism.} Let $h(x)=\frac{\mu(x)}{\norm x}x$ for $x\ne0$
 and $h(0)=0$, and $g(y)=\frac{\norm y}{\mu(y)}y$ for $y\ne0$ and $g(0)=0$ (note
@@ -310,45 +622,35 @@ $\mu(g(y))=c'\mu(y)$, $\norm{g(y)}=c'\norm y$, and
   h(g(y))=\frac{c'\mu(y)}{c'\norm y}\,c'y=\frac{\mu(y)}{\norm y}\cdot
   \frac{\norm y}{\mu(y)}\,y=y .
 \]
-So $h$ is a homeomorphism of $\R^n$. Finally
-$\norm{h(x)}=\mu(x)$, and $\mu(g(y))=\norm y$, so $h$ maps $\{\mu\le1\}=K$ onto the
-closed unit ball,
-$\{\mu<1\}$ onto the open ball and $\{\mu=1\}$ onto the sphere.
+Also $g(h(0))=0$ and $h(g(0))=0$. So $h$ is a bijection of $\R^n$ with
+inverse $g$, both continuous: a homeomorphism of $\R^n$.
+
+\emph{Step 6: images.} For every $x$, $\norm{h(x)}=\mu(x)$ (for $x\ne0$,
+$\norm{h(x)}=\frac{\mu(x)}{\norm x}\norm x$). So $x\in K=\{\mu\le1\}$ if and
+only if $\norm{h(x)}\le1$: as $h$ is a bijection of $\R^n$, it maps $K$ onto
+the closed unit ball. In the same way $h$ maps $\{\mu<1\}=\interior K$ onto
+the open unit ball and $\{\mu=1\}=\bd K$ onto the unit sphere. By
+\cref{continuous-maps:prop:building}~(ii), the restriction of $h$ to $K$ and
+the restriction of $g$ to the closed ball are continuous, so $K$ and the
+closed ball are homeomorphic.
 \end{proof}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=1.5,>=Stealth]
-  \fill[bookdef!15] (-1.2,-0.8) -- (1.3,-0.9) -- (0.9,1.1) -- (-0.7,1.0) -- cycle;
-  \draw[thick,bookdef] (-1.2,-0.8) -- (1.3,-0.9) -- (0.9,1.1) -- (-0.7,1.0) -- cycle;
-  \node[bookdef] at (-0.85,0.65) {$K$};
-  \fill (0,0) circle (1.1pt) node[below left,font=\small] {$0$};
-  % ray through x
-  \draw[dashed] (0,0) -- (25:2.0);
-  \fill (25:0.75) circle (1.3pt) node[below right,font=\small] {$x$};
-  % boundary point of K on the ray: intersect with edge (1.3,-0.9)-(0.9,1.1)
-  \coordinate (b) at (25:1.1304);
-  \fill[bookpitfall] (b) circle (1.4pt) node[above left,font=\small] {$\frac x{\mu(x)}$};
-  \begin{scope}[xshift=4.2cm]
-    \fill[bookaccent!12] (0,0) circle (1);
-    \draw[thick,bookaccent] (0,0) circle (1);
-    \fill (0,0) circle (1.1pt) node[below left,font=\small] {$0$};
-    \draw[dashed] (0,0) -- (25:2.0);
-    \fill (25:{0.75/1.1304}) circle (1.3pt) node[below right,font=\small] {$h(x)$};
-    \fill[bookpitfall] (25:1) circle (1.4pt);
-  \end{scope}
-  \draw[->,thick] (2.0,-0.6) to[bend right=20] node[below,font=\small] {$h$} (3.0,-0.6);
-\end{tikzpicture}
-\caption{The homeomorphism of \cref{continuous-maps:thm:convex}. Along each
-ray from $0$, the gauge $\mu$ measures how far a point is along the ray in units
-of the boundary point $\frac x{\mu(x)}$ of $K$ (red). The map $h$ keeps each ray and
-rescales it so that this boundary point lands on the unit circle: $x$ goes to
-the point of norm $\mu(x)$ on its ray.}
-\label{continuous-maps:fig:gauge}
-\end{figure}
+\emph{A worked case.} Let $K=[-1,1]^2\subset\R^2$, the square. Then $x\in
+tK$ if and only if $\abs{x_1}\le t$ and $\abs{x_2}\le t$, so
+$\mu(x)=\max\{\abs{x_1},\abs{x_2}\}$, and
+\[
+  h(x)=\frac{\max\{\abs{x_1},\abs{x_2}\}}{\sqrt{x_1^2+x_2^2}}\,x .
+\]
+The corner $(1,1)$ goes to $\frac1{\sqrt2}(1,1)$, of norm $1$; the midpoint
+$(1,0)$ of a side stays at $(1,0)$; and the interior point
+$(\frac12,\frac12)$ goes to $\frac{1/2}{1/\sqrt2}(\frac12,\frac12)
+=\frac1{2\sqrt2}(1,1)$, of norm $\frac12$.
 
-So a square, a triangle, a cube and a simplex are all homeomorphic to balls
-of the same dimension; their corners are invisible to topology.
+The hypothesis ``$0$ in the interior'' is only a normalization: if $p$ is
+any interior point of a compact convex set $K$, the theorem applies to the
+translate $K-p$, and translations are homeomorphisms. So a square, a
+triangle, a cube and a simplex are all homeomorphic to balls of the same
+dimension; their corners are invisible to topology.
 
 \begin{proposition}[Stereographic projection]
 \label{continuous-maps:prop:stereographic}
@@ -361,22 +663,54 @@ $\sigma^{-1}(y)=\frac1{\norm y^2+1}\bigl(2y,\ \norm y^2-1\bigr)$.
 \end{proposition}
 
 \begin{proof}
-Both maps are continuous (rational functions with non-vanishing
-denominators). For $y\in\R^n$, $\sigma^{-1}(y)$ has norm $1$ and last
-coordinate less than $1$, and $\sigma(\sigma^{-1}(y))=y$ since
-$1-\frac{\norm y^2-1}{\norm y^2+1}=\frac2{\norm y^2+1}$. For $x\in
-S^n\setminus\{N\}$, write $y=\sigma(x)$; using $x_1^2+\dots+x_n^2=1-x_{n+1}^2$,
-$\norm y^2=\frac{1+x_{n+1}}{1-x_{n+1}}$, so $\norm y^2+1=\frac2{1-x_{n+1}}$ and
-$\norm y^2-1=\frac{2x_{n+1}}{1-x_{n+1}}$. Hence
+Write $\tau(y)=\frac1{\norm y^2+1}(2y,\norm y^2-1)$ for $y\in\R^n$; we show
+that $\tau$ is the inverse of $\sigma$.
+
+\emph{Continuity.} A point $x\in S^n$ with $x_{n+1}=1$ has
+$x_1^2+\dots+x_n^2=1-x_{n+1}^2=0$, so it is $N$. Hence $1-x_{n+1}\ne0$ on
+$S^n\setminus\{N\}$, and $\sigma$ is continuous there, as a quotient of
+continuous functions. The denominator $\norm y^2+1$ never vanishes, so
+$\tau$ is continuous on $\R^n$.
+
+\emph{$\tau$ maps $\R^n$ into $S^n\setminus\{N\}$.} For $y\in\R^n$,
+\[
+  \norm{\tau(y)}^2=\frac{4\norm y^2+(\norm y^2-1)^2}{(\norm y^2+1)^2}
+  =\frac{(\norm y^2+1)^2}{(\norm y^2+1)^2}=1,
+\]
+and the last coordinate $\frac{\norm y^2-1}{\norm y^2+1}$ of $\tau(y)$ is
+less than $1$, so $\tau(y)\ne N$.
+
+\emph{$\sigma\circ\tau=\id$.} For $x=\tau(y)$,
+$1-x_{n+1}=1-\frac{\norm y^2-1}{\norm y^2+1}=\frac2{\norm y^2+1}$, so
+\[
+  \sigma(\tau(y))=\frac{\norm y^2+1}2\cdot\frac{2y}{\norm y^2+1}=y .
+\]
+
+\emph{$\tau\circ\sigma=\id$.} Let $x\in S^n\setminus\{N\}$ and $y=\sigma(x)$.
+Using $x_1^2+\dots+x_n^2=1-x_{n+1}^2=(1-x_{n+1})(1+x_{n+1})$,
+\[
+  \norm y^2=\frac{1-x_{n+1}^2}{(1-x_{n+1})^2}=\frac{1+x_{n+1}}{1-x_{n+1}},
+  \qquad
+  \norm y^2+1=\frac2{1-x_{n+1}},\qquad
+  \norm y^2-1=\frac{2x_{n+1}}{1-x_{n+1}} .
+\]
+Hence
 $\frac{2y}{\norm y^2+1}=(1-x_{n+1})y=(x_1,\dots,x_n)$ and
-$\frac{\norm y^2-1}{\norm y^2+1}=x_{n+1}$: $\sigma^{-1}(y)=x$.
+$\frac{\norm y^2-1}{\norm y^2+1}=x_{n+1}$: $\tau(y)=x$.
+
+So $\sigma$ is a continuous bijection from $S^n\setminus\{N\}$ onto $\R^n$
+with continuous inverse $\tau$.
 \end{proof}
 
 Geometrically, $\sigma(x)$ is the point where the line through $N$ and $x$
-meets the hyperplane $x_{n+1}=0$. The sphere is the plane plus one point at
+meets the hyperplane $x_{n+1}=0$
+(\cref{continuous-maps:fig:stereographic}): the point $N+t(x-N)$ of this
+line has last coordinate $1+t(x_{n+1}-1)$, which vanishes for
+$t=\frac1{1-x_{n+1}}$, and its first $n$ coordinates are then
+$t(x_1,\dots,x_n)=\sigma(x)$. The sphere is the plane plus one point at
 infinity: this is the one-point compactification of \cref{ch:compactness}.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.6,>=Stealth]
   \draw[thick,bookaccent] (0,0) circle (1);
@@ -414,22 +748,30 @@ An \emph{embedding} is a continuous injection $f\colon X\to Y$ that is a
 homeomorphism of $X$ onto the subspace $f(X)$.
 \end{definition}
 
+In detail: $f$ is injective, and both the bijection $x\mapsto f(x)$ from
+$X$ onto $f(X)$ and its inverse $f(X)\to X$ are continuous, $f(X)$ carrying
+the subspace topology of $Y$. An embedding lets us regard $X$ as a subspace
+of $Y$.
+
 \begin{example}
 \label{continuous-maps:ex:embeddings}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item The inclusion of a subspace, and $x\mapsto(x,0)$ from $\R^n$ into
-        $\R^{n+m}$, are embeddings.
+  \item The inclusion $i\colon A\to X$ of a subspace is an embedding: onto
+        its image $A$ it is the identity of $A$. The map $x\mapsto(x,0)$
+        from $\R^n$ into $\R^{n+m}$ is an embedding: it is the graph map of
+        \cref{continuous-maps:ex:homeomorphisms}~(c) for the constant
+        function $0$.
   \item $t\mapsto(\cos t,\sin t)$ from $[0,2\pi)$ onto the circle is a
-        continuous injection and not an embedding
-        (\cref{continuity:ex:homeo}).
+        continuous injection and not an embedding: its inverse is not
+        continuous at the point $(1,0)$ (\cref{continuity:ex:homeo}~(c)).
   \item The ``figure eight'' $t\mapsto(\sin2t,\sin t)$ on $(-\pi,\pi)$ is a
         continuous injection into $\R^2$ and not an embedding
-        (\cref{continuous-maps:exr:eight}).
+        (\cref{continuous-maps:fig:eight,continuous-maps:exr:eight}).
 \end{enumerate}
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=6.5cm,height=6.5cm,xmin=-1.2,xmax=1.2,ymin=-1.2,ymax=1.2,
@@ -438,7 +780,8 @@ homeomorphism of $X$ onto the subspace $f(X)$.
   \addplot[only marks,mark=*,mark size=1.6pt,bookpitfall] coordinates {(-0.2955,0.1494) (0.2955,-0.1494)};
   \node[bookpitfall,font=\scriptsize,anchor=south] at (axis cs:-0.3,0.2) {$t\approx\pi$};
   \node[bookpitfall,font=\scriptsize,anchor=north] at (axis cs:0.3,-0.2) {$t\approx-\pi$};
-  \node[font=\scriptsize,anchor=north west] at (axis cs:0.02,-0.02) {$t=0$};
+  \draw[thin] (axis cs:0,0) -- (axis cs:0.06,0.3);
+  \node[font=\scriptsize,anchor=south west,inner sep=1pt] at (axis cs:0.05,0.3) {$t=0$};
 \end{axis}
 \end{tikzpicture}
 \caption{The figure eight $\gamma(t)=(\sin2t,\sin t)$, $t\in(-\pi,\pi)$
@@ -449,21 +792,56 @@ of $\gamma$ is not continuous, and $\gamma$ is not an embedding.}
 \label{continuous-maps:fig:eight}
 \end{figure}
 
-A continuous injection that is open (or closed) as a map into $Y$ is an
-embedding: if $f$ is open and $U$ is open in $X$, then $f(U)=f(U)\cap f(X)$ is
-open in $f(X)$ (similarly with closed sets). The converse fails: the
-inclusion of $[0,1)$ in $\R$ is an embedding that is neither open nor
-closed. Open and closed maps are independent of each other
-(\cref{continuity:ex:homeo} and \cref{continuous-maps:exr:open-closed}),
-and of continuity: the inverse of the continuous bijection of
-\cref{continuity:ex:homeo}~(c) is open and closed but not continuous. In \cref{ch:compactness} we prove
-that a continuous injection from a compact space into a Hausdorff space is
-always an embedding.
+A continuous injection $f\colon X\to Y$ that is open, or closed, as a map
+into $Y$ is an embedding. By \cref{continuous-maps:prop:building}~(ii), $f$
+is a continuous bijection from $X$ onto the subspace $f(X)$. If $f$ is open
+and $U$ is open in $X$, then $f(U)=f(U)\cap f(X)$ is the trace on $f(X)$ of
+an open set of $Y$, so it is open in $f(X)$; thus $f\colon X\to f(X)$ is an
+open continuous bijection, hence a homeomorphism
+(\cref{continuous-maps:prop:open-bijection}). If $f$ is closed and $F$ is
+closed in $X$, then $f(F)=f(F)\cap f(X)$ is closed in $f(X)$
+(\cref{topological-spaces:prop:subspace}~(i)); thus $f\colon X\to f(X)$ is
+a closed continuous bijection, hence a homeomorphism.
+
+The converse fails: the inclusion of $[0,1)$ in $\R$ is an embedding, and
+it is neither open nor closed, since the image $[0,1)$ of the whole space
+(which is both open and closed in itself) is neither open nor closed in
+$\R$. In \cref{ch:compactness} we prove that a continuous injection from a
+compact space into a Hausdorff space is always an embedding.
+
+For maps that are not bijections, ``continuous'', ``open'' and ``closed''
+are three independent properties. The table lists one example for several
+combinations; the facts are proved in the references given.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule
+map & continuous & open & closed\\
+\midrule
+a homeomorphism & yes & yes & yes\\
+the projection $\pi_1\colon\R^2\to\R$, $\pi_1(x,y)=x$
+  (\cref{continuity:ex:homeo}~(b)) & yes & yes & no\\
+a constant map $\R\to\R$ (\cref{continuous-maps:exr:open-closed}) & yes & no & yes\\
+$\sin\colon\R\to\R$ (\cref{continuous-maps:exr:open-closed}) & yes & no & no\\
+the inverse of $t\mapsto(\cos t,\sin t)$, $t\in[0,2\pi)$
+  (\cref{continuity:ex:homeo}~(c)) & no & yes & yes\\
+\bottomrule
+\end{tabularx}
+\end{center}
+In the last line, the map $f(t)=(\cos t,\sin t)$ is a continuous bijection
+from $[0,2\pi)$ onto the circle, so its inverse $g$ satisfies $g(U)=f^{-1}(U)$
+for every subset $U$ of the circle: $g$ sends open sets to open sets and
+closed sets to closed sets, because $f$ is continuous; and $g$ is not
+continuous, because $f$ is not a homeomorphism.
 
 % =====================================================================
 \section{Initial topologies}
 \label{continuous-maps:sec:initial}
 % =====================================================================
+
+Many topologies are defined by saying which maps should be continuous. If
+the maps go \emph{out of} the set to be topologized, the construction is
+the following.
 
 \begin{definition}[Initial topology]
 \label{continuous-maps:def:initial}
@@ -473,10 +851,18 @@ the sets $f_i^{-1}(V)$, $i\in I$, $V$ open in $Y_i$
 (\cref{bases-neighbourhoods:prop:subbase}).
 \end{definition}
 
-It is the coarsest topology for which every $f_i$ is continuous: a topology
-makes every $f_i$ continuous exactly when it contains all the sets
-$f_i^{-1}(V)$, and the topology generated by these sets is the coarsest one
-that contains them.
+So the sets $f_i^{-1}(V)$ form a subbase: the open sets of the initial
+topology are the unions of finite intersections
+\[
+  f_{i_1}^{-1}(V_1)\cap\dots\cap f_{i_k}^{-1}(V_k),\qquad
+  i_1,\dots,i_k\in I,\quad V_j\text{ open in }Y_{i_j}.
+\]
+It is the coarsest topology for which every $f_i$ is continuous. A topology
+$\topo$ on $X$ makes every $f_i$ continuous exactly when it contains all
+the sets $f_i^{-1}(V)$; and by \cref{bases-neighbourhoods:prop:subbase} the
+topology generated by these sets is the coarsest topology containing them.
+Continuity of a map \emph{into} $X$ is then tested through the $f_i$
+(\cref{continuous-maps:fig:initial}).
 
 \begin{theorem}[Universal property]
 \label{continuous-maps:thm:initial}
@@ -484,10 +870,34 @@ With the initial topology on $X$, a map $g\colon Z\to X$ from any space $Z$
 is continuous if and only if every $f_i\circ g$ is continuous.
 \end{theorem}
 
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=2.6cm,y=1.5cm,every node/.style={font=\small},>=Stealth]
+  \node (Z) at (0,0) {$Z$};
+  \node (X) at (1,0) {$X$};
+  \node (Y) at (2,0) {$Y_i$};
+  \draw[->] (Z) -- node[above] {$g$} (X);
+  \draw[->] (X) -- node[above] {$f_i$} (Y);
+  \draw[->,bookaccent] (Z) to[bend right=30] node[below] {$f_i\circ g$} (Y);
+\end{tikzpicture}
+\caption{The universal property of the initial topology: $g$ (into $X$) is
+continuous if and only if each composite $f_i\circ g$ (blue, into $Y_i$) is.
+Continuity of a map into $X$ is tested after composing with the maps $f_i$
+that define the topology.}
+\label{continuous-maps:fig:initial}
+\end{figure}
+
 \begin{proof}
-If $g$ is continuous, so are the compositions. Conversely, the sets
-$f_i^{-1}(V)$ form a subbase, and $g^{-1}(f_i^{-1}(V))=(f_i\circ
-g)^{-1}(V)$ is open; apply \cref{continuous-maps:thm:criteria}~(v).
+The maps $f_i$ are continuous for the initial topology. If $g$ is
+continuous, each $f_i\circ g$ is continuous as a composition
+(\cref{continuous-maps:prop:building}~(i)). Conversely, suppose every
+$f_i\circ g$ is continuous. The sets $f_i^{-1}(V)$, $V$ open in $Y_i$, form
+a subbase of $X$, and
+\[
+  g^{-1}\bigl(f_i^{-1}(V)\bigr)=(f_i\circ g)^{-1}(V)
+\]
+is open in $Z$. Therefore, by \cref{continuous-maps:thm:criteria}~(v), $g$
+is continuous.
 \end{proof}
 
 \begin{example}[Initial topologies]
@@ -495,16 +905,24 @@ g)^{-1}(V)$ is open; apply \cref{continuous-maps:thm:criteria}~(v).
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item The subspace topology on $A\subset X$ is the initial topology of the
-        inclusion $A\to X$.
+        inclusion $i\colon A\to X$: the sets $i^{-1}(V)=V\cap A$, $V$ open
+        in $X$, are exactly the open sets of the subspace $A$, and they
+        already form a topology. The universal property is then
+        \cref{continuous-maps:prop:building}~(ii): a map into $A$ is
+        continuous iff it is continuous into $X$.
   \item For an injective $f\colon X\to(Y,d)$, the initial topology is
-        induced by the pull-back metric $e(x,y)=d(f(x),f(y))$: its balls are
-        $B_e(x;r)=f^{-1}(B_d(f(x);r))$, open in the initial topology; and
-        for $V$ open in $Y$ and $x\in f^{-1}(V)$, a ball $B_d(f(x);r)\subset
-        V$ gives $B_e(x;r)\subset f^{-1}(V)$, so $f^{-1}(V)$ is $e$-open.
+        induced by the pull-back metric $e(x,y)=d(f(x),f(y))$. The balls of
+        $e$ are $B_e(x;r)=\{x':d(f(x'),f(x))<r\}=f^{-1}(B_d(f(x);r))$, open
+        in the initial topology; so every $e$-open set, a union of
+        $e$-balls, is open in the initial topology. Conversely, the sets
+        $f^{-1}(V)$, $V$ open in $Y$, are $e$-open: for $x\in f^{-1}(V)$, a
+        ball $B_d(f(x);r)\subset V$ gives $B_e(x;r)\subset f^{-1}(V)$. So
+        the $e$-open sets form a topology containing the subbase, hence
+        containing the initial topology.
   \item The \emph{product topology} on $\prod_iX_i$ is the initial topology
         of the projections (\cref{ch:products}); the topology of pointwise
         convergence on functions $S\to\R$ is the initial topology of the
-        evaluations $f\mapsto f(s)$
+        evaluations $f\mapsto f(s)$, $s\in S$
         (\cref{convergence-nets:exr:pointwise}).
   \item The \emph{weak topology} of a normed space $V$ is the initial
         topology of all continuous linear functionals $V\to\K$. It is
@@ -514,6 +932,37 @@ g)^{-1}(V)$ is open; apply \cref{continuous-maps:thm:criteria}~(v).
         (\emph{Functional Analysis}, Proposition~5.5).
 \end{enumerate}
 \end{example}
+
+\begin{proposition}[Convergence in an initial topology]
+\label{continuous-maps:prop:initial-nets}
+Let $X$ carry the initial topology of maps $f_i\colon X\to Y_i$, $i\in I$.
+A net $(x_\alpha)$ in $X$ converges to $x$ if and only if $f_i(x_\alpha)\to
+f_i(x)$ in $Y_i$ for every $i\in I$.
+\end{proposition}
+
+\begin{proof}
+If $x_\alpha\to x$, then $f_i(x_\alpha)\to f_i(x)$ because $f_i$ is
+continuous (\cref{continuous-maps:thm:criteria}~(vi)). Conversely, suppose
+$f_i(x_\alpha)\to f_i(x)$ for every $i$, and let $N$ be a neighbourhood of
+$x$. It contains an open set containing $x$, hence a basic set
+\[
+  B=f_{i_1}^{-1}(V_1)\cap\dots\cap f_{i_k}^{-1}(V_k)\quad\text{with }x\in
+  B\subset N,
+\]
+where $V_j$ is open in $Y_{i_j}$ (if the basic set is $X$, there is nothing
+to prove). For each $j$, $f_{i_j}(x)\in V_j$ and $f_{i_j}(x_\alpha)\to
+f_{i_j}(x)$, so there is $\alpha_j$ with $f_{i_j}(x_\alpha)\in V_j$ for all
+$\alpha\ge\alpha_j$. Let $\alpha_0$ be an upper bound of
+$\alpha_1,\dots,\alpha_k$. For $\alpha\ge\alpha_0$, $x_\alpha\in
+f_{i_j}^{-1}(V_j)$ for every $j$, that is, $x_\alpha\in B\subset N$. Hence
+$x_\alpha\to x$.
+\end{proof}
+
+This is why the initial topology of the evaluations is called the topology
+of \emph{pointwise convergence}: $g_\alpha\to g$ if and only if
+$g_\alpha(s)\to g(s)$ for every $s$. For a subspace $A\subset X$ it says
+that a net of $A$ converges in $A$ to $x\in A$ if and only if it converges
+to $x$ in $X$.
 
 % =====================================================================
 \begin{sources}
@@ -547,9 +996,13 @@ homeomorphisms his Section~13.6.
   \item Compact convex bodies with interior are homeomorphic to balls (gauge
         map); spheres minus a point are homeomorphic to $\R^n$ (stereographic
         projection).
-  \item Embeddings are homeomorphisms onto their images.
+  \item Embeddings are homeomorphisms onto their images; a continuous
+        injection need not be one. Continuous, open and closed are
+        independent properties of a map.
   \item The initial topology of a family of maps is the coarsest making them
-        continuous; maps into it are continuous iff their compositions are.
+        continuous; maps into it are continuous iff their compositions are,
+        and a net converges for it iff its images under all the maps
+        converge.
 \end{itemize}
 \end{chaptersummary}
 
@@ -559,7 +1012,8 @@ homeomorphisms his Section~13.6.
 \begin{exercise}[The figure eight]
 \label{continuous-maps:exr:eight}
 Show that $\gamma(t)=(\sin2t,\sin t)$ is a continuous injection of
-$(-\pi,\pi)$ into $\R^2$ but not an embedding.
+$(-\pi,\pi)$ into $\R^2$ but not an embedding
+(\cref{continuous-maps:fig:eight}).
 \hint{look at $\gamma(t)$ as $t\to\pm\pi$.}
 \end{exercise}
 
@@ -577,16 +1031,20 @@ neither open nor closed.
 
 \begin{exercise}[Lower semicontinuity]
 \label{continuous-maps:exr:lsc}
-Show that the supremum of any family of continuous functions $X\to\R$ is
-lower semicontinuous (\cref{continuous-maps:ex:continuous}~(d)) where it is
-finite, and that the indicator function of an open set is lower
-semicontinuous.
+Let $(f_i)_{i\in I}$ be a family of continuous functions $X\to\R$ such that
+$f(x)=\sup_if_i(x)$ is finite for every $x\in X$. Show that $f$ is lower
+semicontinuous (\cref{continuous-maps:ex:continuous}~(d)). Show that the
+indicator function of an open subset of $X$ is lower semicontinuous, and
+give a supremum of continuous functions on $\R$ that is not continuous.
 \end{exercise}
 
-\begin{exercise}[Pull-back metrics as initial topologies]
+\begin{exercise}[The initial topology of one map]
 \label{continuous-maps:exr:initial-metric}
-Let $f\colon X\to(Y,d)$ be injective. Show that the initial topology of $f$
-on $X$ is induced by the metric $e(x,y)=d(f(x),f(y))$.
+Let $f\colon X\to Y$ be a map from a set $X$ into a topological space $Y$.
+Show that the sets $f^{-1}(V)$, $V$ open in $Y$, are all the open sets of
+the initial topology of $f$ (not only a subbase of it). Show that, when $Y$
+is Hausdorff, the initial topology is Hausdorff if and only if $f$ is
+injective.
 \end{exercise}
 
 \begin{exercise}[Invariants]
