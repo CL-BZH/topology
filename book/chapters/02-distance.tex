@@ -143,10 +143,13 @@ or $\inf S=-\infty$.
 \begin{proof}
 \emph{$S$ bounded above and below.} Let $M=\sup S$ and $m=\inf S$, both
 real. For $x,y\in S$, $m\le x\le M$ and $m\le y\le M$, so
-$\abs{x-y}\le M-m$; hence $\diam S\le M-m$. Conversely, let $\eps>0$. By
+$x-y\le M-m$ and $y-x\le M-m$, that is, $\abs{x-y}\le M-m$. The number
+$M-m$ is thus an upper bound of the set of distances; hence
+$\diam S\le M-m$ (\cref{distance:lem:inf}~(iii)). Conversely, let $\eps>0$. By
 the approximation property, there are $x,y\in S$ with $x>M-\frac\eps2$ and
-$y<m+\frac\eps2$, so $\diam S\ge x-y>M-m-\eps$. As $\eps$ is arbitrary,
-$\diam S\ge M-m$.
+$y<m+\frac\eps2$, so
+$\diam S\ge\abs{x-y}\ge x-y>\bigl(M-\frac\eps2\bigr)-\bigl(m+\frac\eps2\bigr)
+=M-m-\eps$. As $\eps$ is arbitrary, $\diam S\ge M-m$.
 
 \emph{$S$ not bounded above.} Fix $b\in S$. For every $p>0$ there is $a\in
 S$ with $a>b+p$, so $\diam S\ge\abs{a-b}>p$. Hence $\diam S=+\infty$. The
@@ -170,9 +173,39 @@ case where $S$ is not bounded below is symmetric.
         and the corners $(0,0)$ and $(1,1)$ are at exactly this distance.
         So $\diam_{d_p}Q=\norm{(1,1)}_p=2^{1/p}$, that is $2$ for $p=1$,
         $\sqrt2\approx1.414$ for $p=2$, and $1$ for $p=\infty$. The same set
-        has different diameters for different metrics.
+        has different diameters for different metrics
+        (\cref{distance:fig:diam-square}).
 \end{enumerate}
 \end{example}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=2.4,>=Stealth]
+  \fill[bookexample!12] (0,0) rectangle (1,1);
+  \draw[thick,bookexample] (0,0) rectangle (1,1);
+  \node[bookexample] at (0.25,0.75) {$Q$};
+  % d_1: the two coordinate differences are added
+  \draw[very thick,bookdef] (0,0) -- (1,0) -- (1,1);
+  \node[bookdef,below=2pt,font=\small] at (0.5,0) {$\abs{x_1-y_1}=1$};
+  \node[bookdef,right=2pt,font=\small] at (1,0.45) {$\abs{x_2-y_2}=1$};
+  % d_2: the diagonal
+  \draw[very thick,bookaccent] (0,0) -- (1,1);
+  \node[bookaccent,font=\small] at (0.66,0.42) {$\sqrt2$};
+  \fill (0,0) circle (0.9pt) node[left=2pt] {$x=(0,0)$};
+  \fill (1,1) circle (0.9pt) node[right=2pt] {$y=(1,1)$};
+  \node[anchor=west,align=left,font=\small] at (2.3,0.5)
+    {$d_1(x,y)=1+1=2$\\[3pt]
+     $d_2(x,y)=\sqrt{1^2+1^2}=\sqrt2$\\[3pt]
+     $d_\infty(x,y)=\max\{1,1\}=1$};
+\end{tikzpicture}
+\caption{The unit square $Q$ of \cref{distance:ex:diameters}~(c) and its
+opposite corners $x=(0,0)$ and $y=(1,1)$, two points of $Q$ as far apart as
+possible for every $d_p$. Their two coordinate differences are both $1$
+(green sides); $d_1$ adds them, $d_2$ is the length $\sqrt2$ of the diagonal
+(blue), and $d_\infty$ keeps the larger one. So $\diam Q$ is $2$, $\sqrt2$
+or $1$ according to the metric.}
+\label{distance:fig:diam-square}
+\end{figure}
 
 % =====================================================================
 \section{The distance from a point to a set}
@@ -207,10 +240,15 @@ points of $A$ are at distance less than $r+\eps$, for every $\eps>0$.
 \label{distance:ex:dist-real}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item In $\R$, $\dist(0,(1,2))=1$: every $a\in(1,2)$ has
-        $\abs{0-a}=a>1$, and $a=1+\frac1n$ belongs to $(1,2)$ for $n\ge2$,
-        with $\abs{0-a}=1+\frac1n$, as close to $1$ as we like. Also
-        $\dist(1,(1,2))=0$, although $1\notin(1,2)$.
+  \item In $\R$, $\dist(0,(1,2))=1$. Every $a\in(1,2)$ has
+        $\abs{0-a}=a>1$, so $1$ is a lower bound of the distances and
+        $\dist(0,(1,2))\ge1$. And $a=1+\frac1n$ belongs to $(1,2)$ for
+        $n\ge2$, with $\abs{0-a}=1+\frac1n$, so
+        $\dist(0,(1,2))\le1+\frac1n$ for every $n\ge2$; hence
+        $\dist(0,(1,2))\le1$. No point of $(1,2)$ is at distance exactly
+        $1$ from $0$: the infimum is not attained. In the same way
+        $\dist(1,(1,2))=0$, since $\abs{1-(1+\frac1n)}=\frac1n$, although
+        $1\notin(1,2)$.
   \item Every real number is at distance $0$ from $\Q$: for $x\in\R$ and
         $\eps>0$, the interval $(x,x+\eps)$ contains a rational number $q$
         (density of $\Q$ in $\R$), and $\abs{x-q}<\eps$. In the same way,
@@ -248,6 +286,12 @@ every $b\in B$, both $a$ and $b$ lie in $B$, so
 So $\dist(x,A)-\diam B$ is a lower bound of $\{d(x,b):b\in B\}$, and by
 \cref{distance:lem:inf}~(iii) it is at most $\dist(x,B)$.
 \end{proof}
+
+The second inequality needs $A\ne\varnothing$: for $A=\varnothing$ and
+$B=\{x\}$, the left-hand side is $\dist(x,\varnothing)=+\infty$ and the
+right-hand side is $0+0$. And the term $\diam B$ cannot be removed: in
+$\R$, with $x=0$, $A=\{3\}$ and $B=[0,3]$, we get $\dist(x,A)=3$,
+$\dist(x,B)=0$ and $\diam B=3$, so the inequality reads $3\le0+3$.
 
 The next theorem is the most used property of the distance to a set: it
 moves no faster than the point.
@@ -288,8 +332,58 @@ If $a$ moves to $b$, its distance to $S$ changes by at most $d(a,b)$:
 $\dist(\cdot,S)$ is $1$-Lipschitz (\cref{ch:uniform-continuity}). For a
 one-point set $S=\{c\}$ this is the reverse triangle inequality of
 \cref{metric-spaces:prop:triangle-consequences}. The second inequality
-says that two points close to a small set are close to each other.
+says that two points close to a small set are close to each other
+(\cref{distance:fig:lipschitz}).
 \end{intuition}
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[scale=1.15,>=Stealth,baseline=0pt]
+  % left panel: moving a to b changes the distance to S by at most d(a,b)
+  \fill[bookexample!15] (0,0) circle (1.1);
+  \draw[thick,bookexample] (0,0) circle (1.1);
+  \node[bookexample] at (-0.35,-0.3) {$S$};
+  \coordinate (a) at (3.3,1.1);
+  \coordinate (b) at (2.2,-1.5);
+  % nearest points of the disc: 1.1 a/|a| and 1.1 b/|b|
+  \coordinate (pa) at (1.0434,0.3478);
+  \coordinate (pb) at (0.9088,-0.6196);
+  \draw[very thick,bookdef] (a) -- node[above=1pt,sloped,font=\small]
+    {$\dist(a,S)$} (pa);
+  \draw[very thick,bookdef] (b) -- node[below=1pt,sloped,font=\small]
+    {$\dist(b,S)$} (pb);
+  \draw[very thick,bookaccent] (a) -- node[right=2pt,font=\small]
+    {$d(a,b)$} (b);
+  \fill (a) circle (1.5pt) node[above right] {$a$};
+  \fill (b) circle (1.5pt) node[below right] {$b$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.15,>=Stealth,baseline=0pt]
+  % right panel: a and b on opposite sides of S
+  \fill[bookexample!15] (0,0) circle (1.1);
+  \draw[thick,bookexample] (0,0) circle (1.1);
+  \node[bookexample] at (0,0.6) {$S$};
+  \coordinate (a) at (-3.0,0);
+  \coordinate (b) at (2.9,0);
+  \draw[very thick,bookdef] (a) -- node[above=1pt,font=\small]
+    {$\dist(a,S)$} (-1.1,0);
+  \draw[very thick,bookdef] (1.1,0) -- node[above=1pt,font=\small]
+    {$\dist(b,S)$} (b);
+  \draw[very thick,bookpitfall] (-1.1,0) -- node[below=1pt,font=\small]
+    {$\diam S$} (1.1,0);
+  \draw[decorate,decoration={brace,mirror,amplitude=5pt}]
+    (-3.0,-1.3) -- node[below=6pt,font=\small] {$d(a,b)$} (2.9,-1.3);
+  \fill (a) circle (1.5pt) node[below=2pt] {$a$};
+  \fill (b) circle (1.5pt) node[below=2pt] {$b$};
+\end{tikzpicture}
+\caption{The two inequalities of \cref{distance:thm:lipschitz} in the
+plane, for a disc $S$. Left: the distances from $a$ and from $b$ to $S$
+(green) differ by at most $d(a,b)$ (blue). Right: with $a$ and $b$ on
+opposite sides of $S$ and on a line through its centre, $d(a,b)$ is exactly
+$\dist(a,S)+\diam S+\dist(b,S)$ (green, red, green), so the second
+inequality cannot be improved.}
+\label{distance:fig:lipschitz}
+\end{figure}
 
 \subsection{Unions and intersections}
 
@@ -332,9 +426,17 @@ $B$ the one centred at $(-1,0)$. They meet only at the origin: a common
 point $x$ has $(x_1-1)^2+x_2^2\le1$ and $(x_1+1)^2+x_2^2\le1$, and adding,
 $2x_1^2+2x_2^2+2\le2$, so $x=0$. Hence
 $\dist((0,1),A\cap B)=\norm{(0,1)}_2=1$. But every $x\in A$ satisfies
-$\norm{(0,1)-x}_2\ge\norm{(0,1)-(1,0)}_2-\norm{(1,0)-x}_2\ge\sqrt2-1$, and
-the point $(1-\frac1{\sqrt2},\frac1{\sqrt2})$ of $A$ is at distance exactly
-$\sqrt2(1-\frac1{\sqrt2})=\sqrt2-1$ from $(0,1)$. By the symmetry
+$\norm{(0,1)-x}_2\ge\norm{(0,1)-(1,0)}_2-\norm{(1,0)-x}_2\ge\sqrt2-1$ (the
+reverse triangle inequality, then $\norm{(0,1)-(1,0)}_2=\norm{(-1,1)}_2
+=\sqrt2$ and $\norm{(1,0)-x}_2\le1$). The point
+$p=(1-\frac1{\sqrt2},\frac1{\sqrt2})$ belongs to $A$, since
+$\norm{p-(1,0)}_2=\norm{(-\frac1{\sqrt2},\frac1{\sqrt2})}_2=1$, and
+\[
+  (0,1)-p=\Bigl(1-\tfrac1{\sqrt2}\Bigr)(-1,1),\qquad
+  \norm{(0,1)-p}_2=\Bigl(1-\tfrac1{\sqrt2}\Bigr)\sqrt2=\sqrt2-1 .
+\]
+So $\sqrt2-1$ is a lower bound of the distances from $(0,1)$ to the points
+of $A$, and it is attained at $p$. By the symmetry
 $(x_1,x_2)\mapsto(-x_1,x_2)$, an isometry that exchanges $A$ and $B$ and fixes
 $(0,1)$, the same holds for $B$:
 \[
@@ -344,20 +446,20 @@ $(0,1)$, the same holds for $B$:
 way.)
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=1.5,>=Stealth]
+\begin{tikzpicture}[scale=1.1,>=Stealth]
   \fill[bookdef!15] (1,0) circle (1);
   \fill[bookexample!15] (-1,0) circle (1);
   \draw[thick,bookdef] (1,0) circle (1);
   \draw[thick,bookexample] (-1,0) circle (1);
-  \node[bookdef] at (1.45,-0.45) {$A$};
-  \node[bookexample] at (-1.45,-0.45) {$B$};
+  \node[bookdef] at (1.5,0.45) {$A$};
+  \node[bookexample] at (-1.5,0.45) {$B$};
   \fill (1,0) circle (1pt) node[below] {$(1,0)$};
   \fill (-1,0) circle (1pt) node[below] {$(-1,0)$};
   \fill (0,1) circle (1.4pt) node[above] {$(0,1)$};
   \fill[bookpitfall] (0,0) circle (1.4pt);
-  \draw[bookpitfall,<-,shorten <=2pt] (0,0) -- (0,-1.3) node[below] {$A\cap
+  \draw[bookpitfall,<-,shorten <=2pt] (0,0) -- (0,-1.1) node[below] {$A\cap
   B=\{(0,0)\}$};
   % nearest points of A and B to (0,1): on the segment to the centres
   \coordinate (pa) at ({1-cos(45)},{sin(45)});
@@ -367,14 +469,14 @@ way.)
   \draw[very thick,bookdef] (0,1) -- (pa);
   \draw[very thick,bookexample] (0,1) -- (pb);
   \draw[very thick,bookpitfall] (0,1) -- (0,0);
-  \node[bookpitfall,left,font=\small] at (0,0.5) {$1$};
+  \draw[bookpitfall,thin] (-0.03,0.5) -- (-0.7,1.25)
+    node[left,font=\small] {$1$};
   \draw[thin] (0.12,0.88) -- (0.6,1.25) node[right,font=\small] {$\sqrt2-1$};
 \end{tikzpicture}
-\caption{The two discs of \cref{distance:ex:kissing-discs}, which meet only
-at the origin. The point $(0,1)$ is at distance $\sqrt2-1\approx0.414$ from
-each disc (thick segments, along the dashed lines to the centres), but at
-distance $1$ from their intersection $\{(0,0)\}$: the distance to an
-intersection can exceed every distance to the members.}
+\caption{The two discs of \cref{distance:ex:kissing-discs} meet only at the
+origin. The point $(0,1)$ is at distance $\sqrt2-1\approx0.414$ from each
+disc (thick segments, on the dashed lines to the centres), but at distance
+$1$ from $A\cap B=\{(0,0)\}$ (red segment).}
 \label{distance:fig:kissing-discs}
 \end{figure}
 
@@ -447,10 +549,17 @@ of the distances, attained at $z^*$: it is $\dist(z,H)$.
 
 \emph{Uniqueness.} The vector $z-x$ splits as
 $(z-z^*)+(z^*-x)$, where $z-z^*=\lambda w$ and
-$\inner w{z^*-x}=c-c=0$. So the two pieces are orthogonal and
-$\norm{z-x}^2=\norm{z-z^*}^2+\norm{z^*-x}^2$ (expand the square as in the
-proof of \cref{metric-spaces:cor:inner-norm}). If $x$ is also at distance
-$\dist(z,H)=\norm{z-z^*}$ from $z$, then $\norm{z^*-x}=0$ and $x=z^*$.
+$\inner w{z^*-x}=c-c=0$. So the two pieces are orthogonal:
+$\inner{z-z^*}{z^*-x}=\lambda\inner w{z^*-x}=0$. Expanding the square as in
+the proof of \cref{metric-spaces:cor:inner-norm} (the space is real, so
+$\inner uv+\inner vu=2\inner uv$),
+\[
+  \norm{z-x}^2=\norm{z-z^*}^2+2\inner{z-z^*}{z^*-x}+\norm{z^*-x}^2
+  =\norm{z-z^*}^2+\norm{z^*-x}^2 .
+\]
+If $x$ is also at distance $\dist(z,H)=\norm{z-z^*}$ from $z$, this equality
+reads $\norm{z-z^*}^2=\norm{z-z^*}^2+\norm{z^*-x}^2$, so $\norm{z^*-x}=0$ and
+$x=z^*$.
 \end{proof}
 
 For example, in $\R^2$ with $w=(3,4)$, $c=5$ and $z=(1,3)$:
@@ -670,7 +779,12 @@ are the same in $Z$ and in $X$, so $\dist(z,S\setminus\{z\})$ is the same
 number in both spaces.
 \end{proof}
 
-In a normed space, no point is isolated.
+In (ii) the set $S$ is the same and only the available points change:
+for $S=(0,1)$, $\operatorname{acc}_\R(S)=[0,1]$, but in the subspace
+$Z=(0,1)$, $\operatorname{acc}_Z(S)=Z\cap[0,1]=(0,1)$, since $0,1\notin Z$.
+
+In a normed space $V$, no point is isolated in $V$ (a subset can have
+isolated points, as $\N$ in $\R$, \cref{distance:ex:isolated}~(b)).
 
 \begin{proposition}[Normed spaces have no isolated points]
 \label{distance:prop:normed-no-isolated}
@@ -739,17 +853,19 @@ sets that ``touch''.
         intervals in (a), neither set has a point at distance $0$ from the
         other: $\dist(a,B)=\frac1x>0$ for $a=(x,\frac1x)\in A$, since
         $d_2(a,(t,0))\ge\frac1x$ for every $t$, with equality for $t=x$; and
-        $\dist(b,A)\ge\min\{1,\frac1{\abs t+1}\}>0$ for $b=(t,0)$, since a
-        point $(x,\frac1x)$ with $\abs{x-t}<1$ has $x<\abs t+1$, so its second
-        coordinate is larger than $\frac1{\abs t+1}$. The distance
-        is approached only ``at infinity''.
+        $\dist(b,A)\ge\min\{1,\frac1{\abs t+1}\}>0$ for $b=(t,0)$: for
+        $a=(x,\frac1x)\in A$, $d_2(a,b)$ is at least $\abs{x-t}$ and at
+        least $\frac1x$ (the two coordinates of $a-b$); if
+        $\abs{x-t}\ge1$, then $d_2(a,b)\ge1$, and if $\abs{x-t}<1$, then
+        $0<x<\abs t+1$, so $d_2(a,b)\ge\frac1x>\frac1{\abs t+1}$. The
+        distance $0$ is approached only ``at infinity''.
 \end{enumerate}
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=11cm,height=6.5cm,xmin=0,xmax=8.6,ymin=-0.12,ymax=1.35,
+\begin{axis}[width=11cm,height=4.4cm,xmin=0,xmax=8.6,ymin=-0.12,ymax=1.35,
   axis lines=left,xtick={1,2,4,8},ytick={0.5,1},
   yticklabels={$\frac12$,$1$},tick label style={font=\small},clip=false]
   \addplot[thick,bookaccent,domain=0.75:8.5,samples=120] {1/x};
@@ -782,6 +898,7 @@ $\dist(\{0\},\{2\})=2$, but $\dist(\{0\},[0,2])+\dist([0,2],\{2\})=0+0$. A
 genuine metric between sets, the \emph{Hausdorff distance}, is the subject
 of \cref{ch:boundedness}.
 \end{pitfall}
+
 
 % =====================================================================
 \section{Nearest points}
@@ -818,30 +935,29 @@ uninformative.
 \end{enumerate}
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=1.4,>=Stealth]
+\begin{tikzpicture}[scale=1.35,>=Stealth]
   \fill[bookexample!12] (-1,0) rectangle (1,2);
   \draw[thick,bookexample] (-1,0) rectangle (1,2);
   \draw[thick,bookaccent] (0,1) circle (1);
-  \draw[thick] (-2.3,0) -- (2.3,0) node[right] {$L$};
+  \draw[thick] (-1.9,0) -- (1.9,0) node[right] {$L$};
   \draw[line width=3pt,bookexample] (-1,0) -- (1,0);
   \fill (0,1) circle (1.4pt) node[right] {$z$};
   \fill[bookaccent] (0,0) circle (1.8pt);
   \node[bookaccent,below,font=\small] at (0,-0.05) {$(0,0)$};
-  \node[bookexample,below,font=\small] at (-1,-0.05) {$(-1,0)$};
-  \node[bookexample,below,font=\small] at (1,-0.05) {$(1,0)$};
-  \node[bookexample,anchor=west,font=\small] at (1.05,1.7) {$d_\infty$-sphere};
-  \node[bookaccent,anchor=east,font=\small] at (-1.08,1.6) {$d_2$-circle};
-  \draw[bookaccent,thin] (-1.08,1.6) -- (-0.6,1.75);
+  \node[bookexample,below,font=\small] at (-1.05,-0.05) {$(-1,0)$};
+  \node[bookexample,below,font=\small] at (1.05,-0.05) {$(1,0)$};
+  \node[bookexample,above,font=\small] at (0.45,2) {$d_\infty$-sphere};
+  \node[bookaccent,font=\small] at (0,1.5) {$d_2$-circle};
 \end{tikzpicture}
 \caption{Nearest points depend on the metric
 (\cref{distance:ex:nearest}~(d)). The points at distance $1$ from
-$z=(0,1)$ form a circle for $d_2$ and a square for $d_\infty$. Both touch the
-line $L$, so $\dist(z,L)=1$ for both metrics; the circle touches it only at
-$(0,0)$, the unique nearest point for $d_2$, while the square touches it
-along the whole segment from $(-1,0)$ to $(1,0)$ (thick), all of whose
-points are nearest points for $d_\infty$.}
+$z=(0,1)$ form a circle for $d_2$ (blue) and a square for $d_\infty$
+(orange). Both touch the line $L$, so $\dist(z,L)=1$ for both metrics. The
+circle touches $L$ only at $(0,0)$, the unique nearest point for $d_2$; the
+square touches $L$ along the whole segment from $(-1,0)$ to $(1,0)$
+(thick), all of whose points are nearest points for $d_\infty$.}
 \label{distance:fig:nearest-metric}
 \end{figure}
 
