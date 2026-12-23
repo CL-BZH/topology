@@ -93,7 +93,7 @@ matter. Criterion (iv) does not mention the metric, only open sets.
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=2.6,>=Stealth]
+\begin{tikzpicture}[scale=2.25,>=Stealth]
   \fill[bookdef!12] (0,0) circle (0.4);
   \draw[bookdef,dashed,thick] (0,0) circle (0.4);
   \draw[gray!60] plot[smooth] coordinates {(0.5443,1.0694) (-0.4347,0.5972) (-0.5492,-0.0877) (-0.1397,-0.4327) (0.2756,-0.2744) (0.3253,0.1067) (0.0471,0.3037) (-0.2270,0.1637) (-0.2292,-0.1179) (0.0011,-0.2394) (0.2001,-0.1007) (0.1698,0.1248) (-0.0323,0.1966) (-0.1803,0.0573) (-0.1266,-0.1283) (0.0544,-0.1635) (0.1633,-0.0246) (0.0922,0.1291) (-0.0705,0.1355) (-0.1474,-0.0013) (-0.0635,-0.1275) (0.0821,-0.1107) (0.1318,0.0223) (0.0388,0.1238) (-0.0901,0.0882) (-0.1162,-0.0392) (-0.0173,-0.1182) (0.0951,-0.0673) (0.1006,0.0529) (-0.0015,0.1110)};
@@ -156,16 +156,18 @@ $d(x,y)=0$, and $x=y$.
 
 When $x_n\to x$ we call $x$ \emph{the} limit and write $x=\lim x_n$.
 
-Uniqueness can also be seen with balls (\cref{convergence:fig:unique}). If
+\begin{figure}[H]
+\begin{minipage}[c]{0.54\linewidth}
+Uniqueness can also be seen with balls (\cref{convergence:fig:unique}, on the right). If
 $x\ne y$, let $r=\frac14d(x,y)>0$. The balls $\ball xr$ and $\ball yr$ are
 disjoint: a point $z$ in both would give
 $d(x,y)\le d(x,z)+d(z,y)<2r<d(x,y)$. If $x_n\to x$, a tail $T_N$ lies in
 $\ball xr$, so $\ball yr$ contains $x_n$ for no $n\ge N$: no tail of
 $(x_n)$ lies in $\ball yr$, and $(x_n)$ does not converge to $y$.
-
-\begin{figure}[H]
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
 \centering
-\begin{tikzpicture}[scale=0.95,>=Stealth]
+\begin{tikzpicture}[scale=0.72,>=Stealth]
   \coordinate (x) at (0,0);
   \coordinate (y) at (4,0);
   \fill[bookdef!12] (x) circle (1.6);
@@ -186,11 +188,10 @@ $(x_n)$ lies in $\ball yr$, and $(x_n)$ does not converge to $y$.
   \node[bookdef,font=\small] at (0,-1.95) {a tail of $(x_n)$};
   \node[bookexample,font=\small] at (4,-1.95) {no term of that tail};
 \end{tikzpicture}
-\caption{Why a limit is unique. For $x\ne y$, the balls $\ball xr$ (left)
-and $\ball yr$ (right) with $r=\frac14d(x,y)$ are disjoint. A sequence
-converging to $x$ has a tail (dots) inside $\ball xr$; no term of that tail
-is in $\ball yr$, so the sequence does not converge to $y$.}
+\caption{The disjoint balls $\ball xr$ and $\ball yr$, with
+$r=\frac14d(x,y)$.}
 \label{convergence:fig:unique}
+\end{minipage}
 \end{figure}
 
 \begin{corollary}[Same topology, same convergent sequences]
@@ -202,33 +203,6 @@ sequences, with the same limits.
 \begin{proof}
 Criterion (iv) of \cref{convergence:prop:criteria} uses only open sets.
 \end{proof}
-
-\begin{proposition}[The metric is continuous]
-\label{convergence:prop:metric-continuous}
-If $x_n\to x$ and $y_n\to y$, then $d(x_n,y_n)\to d(x,y)$. If $x_n\to x$,
-then $\dist(x_n,A)\to\dist(x,A)$ for every non-empty $A\subset X$.
-\end{proposition}
-
-\begin{proof}
-By the quadrilateral inequality
-(\cref{metric-spaces:prop:triangle-consequences}), for every $n$,
-\[
-  0\le\abs{d(x_n,y_n)-d(x,y)}\le d(x_n,x)+d(y_n,y) .
-\]
-Given $\eps>0$, there is $N$ such that $d(x_n,x)<\frac\eps2$ and
-$d(y_n,y)<\frac\eps2$ for all $n\ge N$; for these $n$,
-$\abs{d(x_n,y_n)-d(x,y)}<\eps$. So $d(x_n,y_n)\to d(x,y)$.
-
-For the second statement, \cref{distance:thm:lipschitz} gives
-$\abs{\dist(x_n,A)-\dist(x,A)}\le d(x_n,x)$ for every $n$, and
-$d(x_n,x)<\eps$ for all large $n$; hence $\dist(x_n,A)\to\dist(x,A)$.
-\end{proof}
-
-Both proofs use the same device, which serves throughout the book: to prove
-that a real sequence $(u_n)$ converges to $u$, find real numbers $v_n\ge0$
-with $\abs{u_n-u}\le v_n$ for all large $n$ and $v_n\to0$. Indeed, given
-$\eps>0$, $v_n<\eps$ for all large $n$, so $\abs{u_n-u}<\eps$ for all large
-$n$. We call this \emph{domination by a sequence tending to $0$}.
 
 \begin{example}[Convergence in some spaces]
 \label{convergence:ex:spaces}
@@ -263,7 +237,7 @@ $n$. We call this \emph{domination by a sequence tending to $0$}.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=7.5cm,height=5cm,xmin=0,xmax=1.05,ymin=-0.05,ymax=1.12,
+\begin{axis}[width=7.5cm,height=3.7cm,xmin=0,xmax=1.05,ymin=-0.05,ymax=1.12,
   axis lines=left,xtick={0,0.5,1},ytick={0,0.5,1},tick label style={font=\small},
   clip=false,legend pos=north west,legend style={font=\scriptsize,draw=none}]
   \addplot[thick,bookaccent!42,domain=0:1,samples=150] {x^1}; \addlegendentry{$k=1$}
@@ -277,16 +251,40 @@ $n$. We call this \emph{domination by a sequence tending to $0$}.
   \node[bookpitfall,font=\small,anchor=south] at (axis cs:0.3,0.01) {limit $f$};
 \end{axis}
 \end{tikzpicture}
-\caption{The functions $f_k(t)=t^k$ of \cref{convergence:ex:spaces}~(d), for
-$k=1,2,5,10,30$, and their pointwise limit $f$, which is $0$ on $[0,1)$ and
-$1$ at $1$. For every $k$, $f_k(t)$ is close to $1$ for $t<1$ close to $1$
-(for large $k$, $f_k$ climbs from near $0$ to $1$ on a short interval just
-left of $1$), so the largest gap $\sup_t\abs{f_k(t)-f(t)}$ stays equal to $1$:
-the convergence is not uniform. The area between $f_k$ and $0$,
-$\frac1{k+1}$, does tend to $0$.}
+\caption{The functions $f_k(t)=t^k$ of (d) and (e) and their pointwise
+limit $f$ (red). Every $f_k$ climbs to $1$ just left of $1$: the largest
+gap $\sup_t\abs{f_k(t)-f(t)}$ stays $1$, while the area $\frac1{k+1}$ under
+$f_k$ tends to $0$.}
 \label{convergence:fig:powers}
 \end{figure}
 \end{example}
+
+\begin{proposition}[The metric is continuous]
+\label{convergence:prop:metric-continuous}
+If $x_n\to x$ and $y_n\to y$, then $d(x_n,y_n)\to d(x,y)$. If $x_n\to x$,
+then $\dist(x_n,A)\to\dist(x,A)$ for every non-empty $A\subset X$.
+\end{proposition}
+
+\begin{proof}
+By the quadrilateral inequality
+(\cref{metric-spaces:prop:triangle-consequences}), for every $n$,
+\[
+  0\le\abs{d(x_n,y_n)-d(x,y)}\le d(x_n,x)+d(y_n,y) .
+\]
+Given $\eps>0$, there is $N$ such that $d(x_n,x)<\frac\eps2$ and
+$d(y_n,y)<\frac\eps2$ for all $n\ge N$; for these $n$,
+$\abs{d(x_n,y_n)-d(x,y)}<\eps$. So $d(x_n,y_n)\to d(x,y)$.
+
+For the second statement, \cref{distance:thm:lipschitz} gives
+$\abs{\dist(x_n,A)-\dist(x,A)}\le d(x_n,x)$ for every $n$, and
+$d(x_n,x)<\eps$ for all large $n$; hence $\dist(x_n,A)\to\dist(x,A)$.
+\end{proof}
+
+Both proofs use the same device, which serves throughout the book: to prove
+that a real sequence $(u_n)$ converges to $u$, find real numbers $v_n\ge0$
+with $\abs{u_n-u}\le v_n$ for all large $n$ and $v_n\to0$. Indeed, given
+$\eps>0$, $v_n<\eps$ for all large $n$, so $\abs{u_n-u}<\eps$ for all large
+$n$. We call this \emph{domination by a sequence tending to $0$}.
 
 \begin{proposition}[Sums and scalar multiples]
 \label{convergence:prop:algebra}
@@ -709,9 +707,7 @@ sets is closed (\cref{open-closed:thm:topology}); therefore the set of
 cluster points is closed.
 \end{proof}
 
-\begin{example}[Counting cluster points]
-\label{convergence:ex:cluster}
-\leavevmode
+\begin{pitfall}[Counting cluster points]
 \begin{enumerate}[label=(\alph*)]
   \item The sequence $x_n=(-1)^n(1+\frac1n)$ of
         \cref{convergence:ex:limsup} has the cluster points $1$ and $-1$:
@@ -737,7 +733,7 @@ cluster points is closed.
         the sequence does not converge: its limit would be a cluster
         point, hence $0$, but $\abs{x_n-0}=n\ge1$ for every odd $n$.
 \end{enumerate}
-\end{example}
+\end{pitfall}
 
 \begin{pitfall}[Indices, not values]
 ``Infinitely many terms'' counts indices: the constant sequence
