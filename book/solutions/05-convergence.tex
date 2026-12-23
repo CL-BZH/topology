@@ -3,11 +3,21 @@
 
 % ---------------------------------------------------------------------
 \solution{convergence:exr:subsub}
-If $x_n\to x$, every subsequence converges to $x$, and is its own further
-subsequence. Conversely, suppose $x_n\not\to x$. Then there is $\eps>0$ such
-that $d(x_n,x)\ge\eps$ for infinitely many $n$; listing these indices in
-increasing order gives a subsequence all of whose terms are at distance at
-least $\eps$ from $x$. None of its subsequences converges to $x$.
+If $x_n\to x$, every subsequence converges to $x$ (remark after
+Definition~\ref*{book-convergence:def:subsequence}), and a sequence is a
+subsequence of itself ($n_k=k$); so every subsequence has a further
+subsequence converging to $x$, namely itself.
+
+Conversely, suppose that $(x_n)$ does not converge to $x$. Negating
+Definition~\ref*{book-convergence:def:convergence}: there is $\eps>0$ such
+that for every $N$ some index $n\ge N$ has $d(x_n,x)\ge\eps$. So the set of
+indices $n$ with $d(x_n,x)\ge\eps$ is infinite (a finite set of indices
+would have a largest element, and $N$ could be taken beyond it). Listing
+these indices in increasing order, $n_1<n_2<\cdots$, gives a subsequence
+$(x_{n_k})$ with $d(x_{n_k},x)\ge\eps$ for every $k$. A further subsequence
+of $(x_{n_k})$ has all its terms at distance at least $\eps$ from $x$, so
+it does not converge to $x$. This proves the contrapositive of the
+converse.
 
 % ---------------------------------------------------------------------
 \solution{convergence:exr:cesaro}
@@ -18,11 +28,17 @@ $n\ge N$,
   \le\frac1n\sum_{k<N}\abs{x_k-x}+\frac{n-N+1}n\,\eps
   \le\frac Cn+\eps,
 \]
-where $C=\sum_{k<N}\abs{x_k-x}$ does not depend on $n$. For $n>\frac C\eps$
-the right side is less than $2\eps$. So $a_n\to x$.
+where $C=\sum_{k<N}\abs{x_k-x}$ does not depend on $n$: the sum was split
+into the terms with $k<N$ and the $n-N+1$ terms with $N\le k\le n$, each of
+which is less than $\eps$, and $\frac{n-N+1}n\le1$. For
+$n\ge\max\{N,\frac C\eps+1\}$, $\frac Cn<\eps$ and so
+$\abs{a_n-x}<2\eps$. As $\eps>0$ is arbitrary, $a_n\to x$.
 
-The converse fails: for $x_n=(-1)^n$, $a_n$ is $0$ or $-\frac1n$, so
-$a_n\to0$, while $(x_n)$ does not converge.
+The converse fails: let $x_n=(-1)^n$. The sum $x_1+\dots+x_n$ is $0$ when
+$n$ is even (the terms cancel in pairs) and $-1$ when $n$ is odd, so $a_n$
+is $0$ or $-\frac1n$, and $\abs{a_n}\le\frac1n\to0$: $a_n\to0$. But $(x_n)$
+does not converge, since $\limsup x_n=1\ne-1=\liminf x_n$
+(Theorem~\ref*{book-convergence:thm:limsup}).
 
 % ---------------------------------------------------------------------
 \solution{convergence:exr:rationals}
