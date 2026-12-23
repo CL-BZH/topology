@@ -100,7 +100,7 @@ $\dist(x,A^c)>0$. (iii) combines (i) for $A$ and for $A^c$.
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=9cm,height=5.5cm,xmin=0,xmax=1,ymin=-0.2,ymax=1.5,
+\begin{axis}[width=9cm,height=4.7cm,xmin=0,xmax=1,ymin=-0.2,ymax=1.5,
   axis lines=left,xtick={0,1},ytick=\empty,tick label style={font=\small},
   clip=false]
   \addplot[name path=up,draw=none,domain=0:1,samples=80]
@@ -204,7 +204,33 @@ $\bd S=\varnothing$.
 (i) Let $y\in\ball xr$ and $s=r-d(x,y)>0$. For $z\in\ball ys$, the triangle
 inequality gives $d(x,z)\le d(x,y)+d(y,z)<d(x,y)+s=r$, so
 $\ball ys\subset\ball xr$; by \cref{open-closed:thm:criteria}~(i), $\ball
-xr$ is open. For the closed ball, let $y\notin\cball xr$, so $d(x,y)>r$, and
+xr$ is open (\cref{open-closed:fig:ball-open}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+  \fill[bookaccent!10] (0,0) circle (1.5);
+  \draw[thick,bookaccent,dashed] (0,0) circle (1.5);
+  \fill (0,0) circle (1.2pt) node[below left] {$x$};
+  \coordinate (y) at (0.75,0.55);
+  \fill (y) circle (1.2pt);
+  \pgfmathsetmacro{\dxy}{sqrt(0.75^2+0.55^2)}
+  \pgfmathsetmacro{\s}{1.5-\dxy}
+  \fill[bookdef!25] (y) circle (\s);
+  \draw[thick,bookdef,dashed] (y) circle (\s);
+  \fill (y) circle (1.2pt) node[above left=-1pt] {$y$};
+  \draw (0,0) -- node[pos=0.2,below right=-1pt,font=\small] {$d(x,y)$} (y);
+  \draw[->,bookdef] (y) -- ++(36.25:\s) node[pos=1,above right=-1pt,font=\small] {$s$};
+  \draw[->,bookaccent] (0,0) -- (-120:1.5) node[midway,left,font=\small] {$r$};
+  \node[bookaccent] at (-0.65,0.3) {$\ball xr$};
+\end{tikzpicture}
+\caption{Why an open ball is open (\cref{open-closed:thm:balls-open}~(i)):
+for $y\in\ball xr$, the ball about $y$ of radius $s=r-d(x,y)$ stays inside
+$\ball xr$. The dashed circles are not part of the open balls.}
+\label{open-closed:fig:ball-open}
+\end{figure}
+
+For the closed ball, let $y\notin\cball xr$, so $d(x,y)>r$, and
 $s=d(x,y)-r>0$. For $z\in\ball ys$, the reverse triangle inequality gives
 $d(x,z)\ge d(x,y)-d(y,z)>r$, so $\ball ys$ lies in the complement of
 $\cball xr$: the complement is open and the closed ball is closed. For
@@ -223,30 +249,6 @@ $A\subset F$, then $\cl A\subset\cl F=F$. (iv) $\cl{\bd A}=\bd A$
 (\cref{closure-interior:thm:idempotent}).
 \end{proof}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=1.5,>=Stealth]
-  \fill[bookaccent!10] (0,0) circle (1.5);
-  \draw[thick,bookaccent,dashed] (0,0) circle (1.5);
-  \fill (0,0) circle (1.2pt) node[below left] {$x$};
-  \coordinate (y) at (0.75,0.55);
-  \fill (y) circle (1.2pt);
-  \pgfmathsetmacro{\dxy}{sqrt(0.75^2+0.55^2)}
-  \pgfmathsetmacro{\s}{1.5-\dxy}
-  \fill[bookdef!25] (y) circle (\s);
-  \draw[thick,bookdef,dashed] (y) circle (\s);
-  \fill (y) circle (1.2pt) node[above left=-1pt] {$y$};
-  \draw (0,0) -- node[pos=0.2,below right=-1pt,font=\small] {$d(x,y)$} (y);
-  \draw[->,bookdef] (y) -- ++(36.25:\s) node[pos=1,above right=-1pt,font=\small] {$s$};
-  \draw[->,bookaccent] (0,0) -- (-120:1.5) node[midway,left,font=\small] {$r$};
-  \node[bookaccent] at (-0.9,0.75) {$\ball xr$};
-\end{tikzpicture}
-\caption{Why an open ball is open (\cref{open-closed:thm:balls-open}~(i)).
-For a point $y$ of $\ball xr$, the ball about $y$ of radius
-$s=r-d(x,y)$ stays inside $\ball xr$, by the triangle inequality. The
-dashed circles are not part of the open balls.}
-\label{open-closed:fig:ball-open}
-\end{figure}
 
 \begin{intuition}
 To decide whether a set is open, look at each of its points and ask: is
@@ -323,15 +325,31 @@ $i$ there is $r_i>0$ with $\ball x{r_i}\subset U_i$. Let
 $r=\min\{r_1,\dots,r_k\}>0$; then $\ball xr\subset\ball x{r_i}\subset U_i$
 for every $i$. (The minimum of finitely many positive numbers is positive;
 this is where finiteness is used.)
-(iv) Take complements in (i)--(iii), using De Morgan's laws and
-\cref{open-closed:thm:criteria}~(iii).
+(iv) Take complements in (i)--(iii), using
+\cref{open-closed:thm:criteria}~(iii) (a set is closed exactly when its
+complement is open) and De Morgan's laws. The sets $\varnothing=X^c$ and
+$X=\varnothing^c$ are closed by (i). If $\mathcal F$ is a collection of
+closed sets, then
+\[
+  \Bigl(\bigcap_{F\in\mathcal F}F\Bigr)^c=\bigcup_{F\in\mathcal F}F^c
+\]
+is a union of open sets, hence open by (ii); therefore
+$\bigcap_{F\in\mathcal F}F$ is closed. If $F_1,\dots,F_k$ are closed, then
+$(F_1\cup\dots\cup F_k)^c=F_1^c\cap\dots\cap F_k^c$ is a finite
+intersection of open sets, hence open by (iii); therefore
+$F_1\cup\dots\cup F_k$ is closed.
 \end{proof}
 
 \begin{example}[Infinite intersections and unions]
 \label{open-closed:ex:infinite}
-The open intervals $(-\frac1n,\frac1n)$ have intersection $\{0\}$, which is
-not open; the closed intervals $[\frac1n,1]$ have union $(0,1]$, which is not
-closed. In the proof of (iii), the radii $\frac1n$ have infimum $0$.
+The open intervals $(-\frac1n,\frac1n)$, $n\in\N$, have intersection
+$\{0\}$: the point $0$ lies in all of them, and a point $x\ne0$ is not in
+$(-\frac1n,\frac1n)$ as soon as $\frac1n\le\abs x$. The set $\{0\}$ is not
+open in $\R$, since every ball $(-r,r)$ contains points other than $0$. In
+the proof of (iii), the radii would be $r_n=\frac1n$, with infimum $0$: no
+positive radius works for all the intervals at once. In the same way, the
+closed intervals $[\frac1n,1]$ have union $(0,1]$, which is not closed
+($0$ is at distance $0$ from $(0,1]$ and does not belong to it).
 \end{example}
 
 \begin{definition}[Topology of a metric space]
@@ -376,13 +394,20 @@ Let $d$ be a metric on $X$, $e=\min\{d,1\}$ and $f=\frac d{1+d}$
 (\cref{metric-spaces:ex:bounded-metrics}).
 \begin{enumerate}[label=(\alph*)]
   \item For $r\le1$, $B_e(x;r)=B_d(x;r)$, because $e(x,y)<r\le1$ exactly
-        when $d(x,y)<r$. Since a ball of radius $r>1$ contains the ball of
-        radius $1$ with the same centre, \cref{open-closed:prop:same-topology}
-        applies both ways: $e$ and $d$ have the same topology.
+        when $d(x,y)<r$. Now let $x\in X$ and $r>0$, and put
+        $s=\min\{r,1\}$. Then $B_e(x;s)=B_d(x;s)\subset B_d(x;r)$ and
+        $B_d(x;s)=B_e(x;s)\subset B_e(x;r)$. Therefore
+        \cref{open-closed:prop:same-topology} applies both ways: $e$ and $d$
+        have the same topology.
   \item For $0<r<1$, $f(x,y)<r$ means $d<r(1+d)$, that is,
-        $d(x,y)<\frac r{1-r}$. So $B_f(x;r)=B_d(x;\frac r{1-r})$, and
-        $B_d(x;\rho)=B_f(x;\frac\rho{1+\rho})$ for every $\rho>0$; for
-        $r\ge1$, $B_f(x;r)=X$ since $f<1$. Again the topologies agree.
+        $d(x,y)<\frac r{1-r}$. So $B_f(x;r)=B_d(x;\frac r{1-r})$; for
+        $r\ge1$, $B_f(x;r)=X$ since $f<1$. Conversely, for $\rho>0$ the
+        number $r=\frac\rho{1+\rho}$ lies in $(0,1)$ and
+        $\frac r{1-r}=\rho$, so $B_d(x;\rho)=B_f(x;\frac\rho{1+\rho})$.
+        Every $d$-ball about $x$ is thus an $f$-ball about $x$, and every
+        $f$-ball about $x$ is a $d$-ball about $x$ or all of $X$; so
+        \cref{open-closed:prop:same-topology} applies both ways, and again
+        the topologies agree.
 \end{enumerate}
 On the other hand, the discrete metric and the Euclidean metric on $\R$ do
 not have the same topology: $\{0\}$ is open for the first and not for the
@@ -534,7 +559,7 @@ $\mu_\infty(x,y)\le\mu_p(x,y)<r$. Together with $\mu_p\le\mu_1$ this gives
   B_{\mu_\infty}(x;\tfrac rn)\subset B_{\mu_1}(x;r)\subset B_{\mu_p}(x;r)
   \subset B_{\mu_\infty}(x;r)
 \]
-(\cref{open-closed:fig:product-balls}). So \cref{open-closed:prop:same-topology}
+(\cref{open-closed:fig:product-balls}, left). So \cref{open-closed:prop:same-topology}
 applies both ways between $\mu_p$ and $\mu_\infty$: a $\mu_\infty$-ball of radius $r$
 contains the $\mu_p$-ball of radius $r$, and a $\mu_p$-ball of radius $r$
 contains the $\mu_\infty$-ball of radius $\frac rn$. They have the same open sets.
@@ -560,9 +585,9 @@ of open sets, hence open by Step~4; their union is open, and the product of
 the $F_i$ is closed.
 \end{proof}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=1.6]
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[scale=1.55,baseline=(current bounding box.center)]
   \draw[thick,bookaccent] (-1,-1) rectangle (1,1);
   \draw[thick,bookdef] (1,0) -- (0,1) -- (-1,0) -- (0,-1) -- cycle;
   \draw[thick,bookexample] (0,0) circle (1);
@@ -573,16 +598,50 @@ the $F_i$ is closed.
   \node[bookdef,anchor=west,font=\small] at (1.08,0.05) {$B_{\mu_1}(x;r)$};
   \node[bookpitfall,anchor=west,font=\small] at (1.08,-0.35) {$B_{\mu_\infty}(x;\frac r2)$};
 \end{tikzpicture}
-\caption{The chain of balls in the proof of \cref{open-closed:thm:product}, for
-$\R^2=\R\times\R$ ($n=2$): the square $B_{\mu_\infty}(x;\frac r2)$ lies in the
-diamond $B_{\mu_1}(x;r)$, which lies in the disc $B_{\mu_2}(x;r)$, which lies
-in the square $B_{\mu_\infty}(x;r)$.}
+\hfill
+\begin{tikzpicture}[scale=1.25,>=Stealth,baseline=(current bounding box.center)]
+  \fill[bookaccent!10] (0,0) circle (1);
+  \draw[thick,bookaccent,dashed] (0,0) circle (1);
+  \node[bookaccent] at (-0.5,0.5) {$D$};
+  \draw[->] (-1.35,0) -- (1.45,0);
+  \draw[->] (0,-1.2) -- (0,1.35);
+  % a point x of D and a product of intervals around it, inside D
+  \coordinate (x) at (-0.45,-0.4);
+  \fill[bookdef!30] (-0.7,-0.6) rectangle (-0.2,-0.2);
+  \draw[thick,bookdef,dashed] (-0.7,-0.6) rectangle (-0.2,-0.2);
+  \fill (x) circle (1pt) node[right=1pt,font=\small] {$x$};
+  \draw[bookdef,thin] (-0.7,-0.5) -- (-1.3,-0.85) node[left,font=\small]
+    {$\ball{x_1}{r_1}\times\ball{x_2}{r_2}$};
+  % the three points showing that D is not a product
+  \draw[bookpitfall,thin,densely dotted] (0.9,0) -- (0.9,0.9) -- (0,0.9);
+  \fill[bookpitfall] (0.9,0) circle (1.2pt)
+    node[below right=1pt,font=\small] {$(0.9,0)$};
+  \fill[bookpitfall] (0,0.9) circle (1.2pt);
+  \node[bookpitfall,anchor=south east,font=\small] at (-0.04,0.98) {$(0,0.9)$};
+  \draw[bookpitfall,fill=white,thick] (0.9,0.9) circle (1.2pt)
+    node[right=2pt,font=\small] {$(0.9,0.9)\notin D$};
+\end{tikzpicture}
+\caption{Left: the chain of balls in the proof of
+\cref{open-closed:thm:product}, for $\R^2=\R\times\R$ ($n=2$): the square
+$B_{\mu_\infty}(x;\frac r2)$ lies in the diamond $B_{\mu_1}(x;r)$, which lies
+in the disc $B_{\mu_2}(x;r)$, which lies in the square $B_{\mu_\infty}(x;r)$.
+Right: the open unit disc $D$ of $\R^2$ (the dashed circle is not part of
+it). A point $x$ of $D$ has an open rectangle
+$\ball{x_1}{r_1}\times\ball{x_2}{r_2}$ inside $D$ (green), but $D$ is not a
+product: it contains $(0.9,0)$ and $(0,0.9)$ (red dots) and not $(0.9,0.9)$
+(open dot).}
 \label{open-closed:fig:product-balls}
 \end{figure}
 
-In particular, all the metrics $d_p$ on $\R^n$ have the same open sets. An
-open set of the plane need not be a product: the open unit disc is not a
-product of two subsets of $\R$, but it is a union of open rectangles.
+In particular, all the metrics $d_p$ on $\R^n$ have the same open sets.
+An open set of the plane need not be a product. The open unit disc $D$ of
+$\R^2$ is not a product $A\times B$ of two subsets of $\R$: the points
+$(0.9,0)$ and $(0,0.9)$ lie in $D$, so a product containing them would
+contain $(0.9,0.9)$, which is not in $D$ since $0.9^2+0.9^2=1.62>1$. But
+each point of $D$ has an open rectangle around it inside $D$, as the
+theorem says (\cref{open-closed:fig:product-balls}, right), so $D$ is a
+union of open rectangles.
+
 
 % =====================================================================
 \section{Nested closed sets in \texorpdfstring{$\R$}{R}}
@@ -614,8 +673,31 @@ satisfies $a-\eps<a_n\le a$. So $\dist(a,F_m)=0$, and $a\in F_m$ because
 $F_m$ is closed. As $m$ is arbitrary, $a\in\bigcap_nF_n$.
 
 If $\diam F_n\to0$ and $b,c$ both lie in the intersection, then
-$\abs{b-c}\le\diam F_n$ for every $n$, so $b=c$.
+$b,c\in F_n$ and so $\abs{b-c}\le\diam F_n$ for every $n$. The left-hand
+side does not depend on $n$ and the right-hand side tends to $0$; hence
+$\abs{b-c}=0$, that is, $b=c$.
 \end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=10cm,y=0.45cm,>=Stealth]
+  \foreach \n/\l/\r in {1/0.05/1,2/0.2/0.95,3/0.3/0.8,4/0.36/0.74} {
+    \draw[line width=2pt,bookaccent] (\l,-\n) -- (\r,-\n);
+    \fill[bookpitfall] (\l,-\n) circle (2.4pt);
+    \node[left,font=\small] at (-0.02,-\n) {$F_{\n}$};
+    \node[bookpitfall,above left=-1pt,font=\small] at (\l,-\n) {$a_{\n}$};}
+  \node[left,font=\small] at (-0.02,-5) {$\vdots$};
+  \draw[dashed,bookdef,thick] (0.42,-0.3) -- (0.42,-5.6)
+    node[below,font=\small] {$a=\sup_na_n$};
+  \draw[->,bookpitfall,thin] (0.08,-5.1) -- (0.39,-5.1);
+\end{tikzpicture}
+\caption{The proof of \cref{open-closed:thm:cantor-intersection}, with
+closed intervals for the sets $F_n$ (blue). The left end points
+$a_n=\inf F_n$ (red) move to the right as $n$ grows; their supremum $a$
+(dashed green line) is at distance $0$ from every $F_m$, hence in every
+$F_m$.}
+\label{open-closed:fig:cantor-intersection}
+\end{figure}
 
 \begin{example}[Each hypothesis is needed]
 \label{open-closed:ex:cantor-hypotheses}
@@ -671,26 +753,9 @@ $\norm{y-y_t}=(t-1)r$, which is as small as we like: these points of the
 complement come arbitrarily close to $y$, so $y\notin\interior{\cball xr}$. Hence
 $\interior{\cball xr}=\ball xr$.
 
-\emph{Boundaries.} By \cref{closure-interior:thm:basic}~(iii), $\bd\ball xr=\cl{\ball xr}\setminus\ball xr=S(x;r)$, and
-$\bd\cball xr=\cball xr\setminus\ball xr=S(x;r)$.
-
-(ii) Both diameters are at most $2r$ by the triangle inequality. Choose
-$v\in V$ with $\norm v=1$ (normalize any non-zero vector). For $0<t<r$, the
-points $x\pm tv$ lie in $\ball xr$ and are at distance $2t$; so
-$\diam\ball xr\ge2t$ for every $t<r$, hence $\ge2r$.
-
-(iii) $\norm{y-x}<r$ if and only if $\norm{(y-x)/r}<1$. For convexity, if
-$\norm{y-x}<r$ and $\norm{z-x}<r$, then
-\[
-  \norm{\lambda y+(1-\lambda)z-x}=\norm{\lambda(y-x)+(1-\lambda)(z-x)}
-  \le\lambda\norm{y-x}+(1-\lambda)\norm{z-x}<r,
-\]
-and likewise with $\le$ for closed balls.
-\end{proof}
-
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=1.5,>=Stealth]
+\begin{tikzpicture}[scale=1.25,>=Stealth]
   \fill[bookaccent!10] (0,0) circle (1.3);
   \draw[thick,bookaccent] (0,0) circle (1.3);
   \fill (0,0) circle (1.2pt) node[below left] {$x$};
@@ -700,9 +765,9 @@ and likewise with $\le$ for closed balls.
   \foreach \t in {1.15,1.35,1.55} {\fill[bookpitfall] (30:{1.3*\t}) circle (1.1pt);}
   \fill (y) circle (1.5pt);
   \node[above left,font=\small] at (y) {$y$};
-  \node[bookdef,font=\small] at (-20:0.75) {$y_t,\ t<1$};
+  \node[bookdef,font=\small] at (-28:0.6) {$y_t,\ t<1$};
   \node[bookpitfall,font=\small,anchor=west] at (40:1.95) {$y_t,\ t>1$};
-  \node[bookaccent] at (-1.35,1.0) {$S(x;r)$};
+  \node[bookaccent,anchor=south east] at (135:1.35) {$S(x;r)$};
 \end{tikzpicture}
 \caption{The points $y_t=x+t(y-x)$ in the proof of
 \cref{open-closed:thm:normed-balls}~(i), for a point $y$ of the sphere
@@ -711,6 +776,31 @@ its closure; those with $t>1$ lie outside the closed ball and tend to $y$, so
 $y$ is not an interior point of it.}
 \label{open-closed:fig:normed-balls}
 \end{figure}
+
+\emph{Boundaries.} By \cref{closure-interior:thm:basic}~(iii), $\bd\ball xr=\cl{\ball xr}\setminus\ball xr=S(x;r)$, and
+$\bd\cball xr=\cball xr\setminus\ball xr=S(x;r)$.
+
+(ii) For $y,z\in\cball xr$, the triangle inequality gives
+$\norm{y-z}\le\norm{y-x}+\norm{x-z}\le2r$; so
+$\diam\ball xr\le\diam\cball xr\le2r$. Choose $u\in V$ with $u\ne0$ and let
+$v=u/\norm u$, so that $\norm v=1$. For $0<t<r$, the points $x+tv$ and
+$x-tv$ lie in $\ball xr$ (they are at distance $t\norm v=t<r$ from $x$),
+and $\norm{(x+tv)-(x-tv)}=\norm{2tv}=2t$. So $\diam\ball xr\ge2t$ for every
+$t<r$, hence $\diam\ball xr\ge2r$. Therefore
+$2r\le\diam\ball xr\le\diam\cball xr\le2r$.
+
+(iii) Here $x+r\,\ball01$ denotes the set $\{x+ru:u\in\ball01\}$. A point
+$y$ can be written $y=x+ru$ with $u=(y-x)/r$, and $\norm{y-x}<r$ if and
+only if $\norm u=\norm{y-x}/r<1$; so $y\in\ball xr$ if and only if
+$y\in x+r\,\ball01$. For convexity, if
+$\norm{y-x}<r$ and $\norm{z-x}<r$, then
+\[
+  \norm{\lambda y+(1-\lambda)z-x}=\norm{\lambda(y-x)+(1-\lambda)(z-x)}
+  \le\lambda\norm{y-x}+(1-\lambda)\norm{z-x}<r,
+\]
+and likewise with $\le$ for closed balls.
+\end{proof}
+
 
 \begin{pitfall}[Without a norm, balls can surprise]
 \Cref{open-closed:thm:normed-balls} uses the segments $x+t(y-x)$, which a
