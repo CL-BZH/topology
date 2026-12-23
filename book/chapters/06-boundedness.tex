@@ -40,8 +40,9 @@ You will learn:
 \label{boundedness:sec:bounded}
 % =====================================================================
 
-Recall (\cref{distance:def:diameter}) that $A\subset X$ is bounded when
-$\diam A<\infty$; the empty set is bounded.
+Throughout, $(X,d)$ is a metric space. Recall
+(\cref{distance:def:diameter}) that $A\subset X$ is bounded when
+$\diam A=\sup\{d(a,b):a,b\in A\}<\infty$; the empty set is bounded.
 
 \begin{proposition}[Criteria for boundedness]
 \label{boundedness:prop:criteria}
@@ -49,18 +50,61 @@ Let $A$ be a non-empty subset of $X$ and $z\in X$. The following are
 equivalent:
 \begin{enumerate}[label=(\roman*)]
   \item $A$ is bounded;
-  \item $A$ lies in some ball about $z$;
-  \item $A$ lies in some ball.
+  \item $A$ lies in some open ball $\ball zr$ about $z$;
+  \item $A$ lies in some ball (open or closed, with any centre).
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(i)$\Rightarrow$(ii): fix $a\in A$; for $x\in A$,
-$d(x,z)\le d(x,a)+d(a,z)\le\diam A+d(a,z)$, so
-$A\subset\cball z{\diam A+d(a,z)+1}$. (ii)$\Rightarrow$(iii) is clear.
-(iii)$\Rightarrow$(i): a closed ball of radius $r$ has diameter at most $2r$
-by the triangle inequality, and so does an open one.
+(i)$\Rightarrow$(ii): fix a point $a\in A$
+(\cref{boundedness:fig:criteria}). For every $x\in A$, the triangle
+inequality and the definition of the diameter give
+\[
+  d(x,z)\le d(x,a)+d(a,z)\le\diam A+d(a,z) .
+\]
+With $r=\diam A+d(a,z)+1$, a real number because $A$ is bounded,
+$d(x,z)<r$ for every $x\in A$: $A\subset\ball zr$.
+
+(ii)$\Rightarrow$(iii): an open ball about $z$ is a ball.
+
+(iii)$\Rightarrow$(i): let $A$ lie in a ball of centre $c$ and radius $r$,
+open or closed. For $x,y\in A$,
+$d(x,y)\le d(x,c)+d(c,y)\le r+r=2r$. So $2r$ is an upper bound of the
+distances between points of $A$, and $\diam A\le2r<\infty$
+(\cref{distance:lem:inf}~(iii)).
 \end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.62,>=Stealth]
+  % diam A = 2.4, d(a,z) = 1.487, radius = 3.887
+  \coordinate (z) at (1.5,0.8);
+  \coordinate (a) at (0.5,-0.3);
+  \coordinate (x) at (-0.95,0.2);
+  \draw[bookdef,dashed,thick] (z) circle (3.887);
+  \fill[bookaccent!15] (0,0) ellipse (1.2 and 0.6);
+  \draw[bookaccent,thick] (0,0) ellipse (1.2 and 0.6);
+  \draw[bookaccent,thin] (-0.6,-0.5) -- (-1.5,-1.2) node[left=1pt] {$A$};
+  \draw[gray] (x) -- (a) -- (z);
+  \draw[bookpitfall,thick] (x) -- (z);
+  \fill (x) circle (2pt) node[left=2pt,font=\small] {$x$};
+  \fill (a) circle (2pt) node[below=2pt,font=\small] {$a$};
+  \fill (z) circle (2pt) node[above left=1pt,font=\small] {$z$};
+  \draw[->,bookdef] (z) -- ($(z)+(-25:3.887)$)
+    node[pos=0.47,below,sloped,font=\footnotesize] {$\diam A+d(a,z)$};
+\end{tikzpicture}
+\caption{Proof of \cref{boundedness:prop:criteria}, (i)$\Rightarrow$(ii).
+The set $A$ is shaded; $a$ is a fixed point of $A$, and $z$ is any point
+of $X$, in $A$ or not. For every $x\in A$, going from
+$x$ to $z$ through $a$ (grey) costs at most $\diam A+d(a,z)$, so the
+direct distance $d(x,z)$ (red) is at most that number: $A$ lies inside the
+dashed circle, of centre $z$ and radius $\diam A+d(a,z)$.}
+\label{boundedness:fig:criteria}
+\end{figure}
+
+The centre is free: a bounded set lies in a ball about \emph{any} point,
+at the cost of a larger radius. This is used to give several bounded sets
+balls with a common centre.
 
 \begin{proposition}[Operations]
 \label{boundedness:prop:operations}
@@ -71,25 +115,59 @@ sequences are bounded.
 \end{proposition}
 
 \begin{proof}
-Subsets: monotonicity of the diameter. Closures:
-$\diam\cl A=\diam A$ (\cref{closure-interior:prop:dist-closure}). Unions:
-if $A_i\subset\ball z{r_i}$ for $i=1,\dots,m$ (the same centre, by
-\cref{boundedness:prop:criteria}), then the union lies in $\ball z{\max_ir_i}$.
-Products: $d_i(a_i,b_i)\le\mu_p(a,b)\le\sum_jd_j(a_j,b_j)$ give
-$\diam\pi_i(S)\le\diam S\le\sum_j\diam\pi_j(S)$. Sequences:
-\cref{convergence:prop:cauchy}.
+\emph{Subsets.} If $B\subset A$, then $\diam B\le\diam A$
+(\cref{distance:prop:diam-monotone}); so $B$ is bounded when $A$ is.
+
+\emph{Closures.} $\diam\cl A=\diam A$
+(\cref{closure-interior:prop:dist-closure}).
+
+\emph{Finite unions.} Let $A_1,\dots,A_m$ be bounded and non-empty (empty
+sets do not change the union), and fix $z\in X$. By
+\cref{boundedness:prop:criteria} there are radii $r_i$ with
+$A_i\subset\ball z{r_i}$, all the balls having the centre $z$. With
+$r=\max\{r_1,\dots,r_m\}$, $A_1\cup\dots\cup A_m\subset\ball zr$; hence the
+union is bounded, by \cref{boundedness:prop:criteria} again.
+
+\emph{Products.} Here $\pi_i\colon X_1\times\dots\times X_k\to X_i$,
+$\pi_i(a)=a_i$, is the $i$-th coordinate map, and $d_i$ is the metric of
+$X_i$. Let $S$ be non-empty. As in the proof of
+\cref{convergence:thm:product}, for $a,b\in S$ and each $i$,
+\[
+  d_i(a_i,b_i)\le\mu_p(a,b)\le\sum_{j=1}^kd_j(a_j,b_j) .
+\]
+The left inequality gives $d_i(a_i,b_i)\le\diam S$ for all $a,b\in S$,
+and the right one gives $\mu_p(a,b)\le\sum_j\diam\pi_j(S)$ for all
+$a,b\in S$. Taking suprema,
+\[
+  \diam\pi_i(S)\le\diam S\le\sum_{j=1}^k\diam\pi_j(S) .
+\]
+So $\diam S$ is finite if and only if every $\diam\pi_i(S)$ is.
+
+\emph{Sequences.} A Cauchy sequence is bounded, and a convergent sequence
+is Cauchy (\cref{convergence:prop:cauchy}~(i) and~(ii)).
 \end{proof}
+
+``Finite'' cannot be dropped: in $\R$ each set $\{n\}$, $n\in\N$, is
+bounded, and their union $\N$ is not.
 
 \begin{example}[Boundedness depends on the metric]
 \label{boundedness:ex:metric}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item For any metric $d$, the metric $\min\{d,1\}$ has the same open sets
-        (\cref{open-closed:ex:same-topology}) and makes every set bounded.
-  \item On $(0,\infty)$ with $e(a,b)=\abs{\frac1a-\frac1b}$, the set $\N$ has
-        diameter $1$ and $\{\frac1n:n\in\N\}$ is unbounded. For the
-        Euclidean metric it is the other way round; the two metrics have the
-        same open sets (\cref{convergence:ex:cauchy-metric}).
+        (\cref{open-closed:ex:same-topology}) and makes every set bounded:
+        all its values are at most $1$, so every diameter is at most $1$.
+        For instance $\R$ is unbounded for the Euclidean metric
+        $d(a,b)=\abs{a-b}$ and has diameter $1$ for $\min\{d,1\}$.
+  \item On $(0,\infty)$ let $e(a,b)=\abs{\frac1a-\frac1b}$. For
+        $m,n\in\N$, $e(m,n)=\abs{\frac1m-\frac1n}<1$ and
+        $e(1,n)=1-\frac1n$, which is as close to $1$ as we like: the set
+        $\N$ has $e$-diameter $1$. The set $\{\frac1n:n\in\N\}$ is
+        $e$-unbounded: $e(1,\frac1n)=n-1$. For the Euclidean metric it is
+        the other way round: $\N$ is unbounded and
+        $\{\frac1n:n\in\N\}\subset(0,1]$ has diameter at most $1$. The two
+        metrics have the same open sets
+        (\cref{convergence:ex:cauchy-metric}).
 \end{enumerate}
 So boundedness is not a topological property
 (\cref{continuity:def:topological-property}), and ``closed and bounded''
@@ -117,12 +195,35 @@ metric on $\Bnd(S,Y)$.
 \end{proposition}
 
 \begin{proof}
-Fix $w\in Y$. If $f(S)\subset\ball w\alpha$ and $g(S)\subset\ball w\beta$,
-then $e(f(x),g(x))\le\alpha+\beta$ for every $x$, so $d_\infty(f,g)$ is
-finite. Positivity and symmetry are inherited from $e$, and $d_\infty(f,g)=0$
-forces $f(x)=g(x)$ for every $x$. For the triangle inequality,
-$e(f(x),g(x))\le e(f(x),h(x))+e(h(x),g(x))\le d_\infty(f,h)+d_\infty(h,g)$
-for each $x$; take the supremum over $x$.
+\emph{Finite.} Fix $w\in Y$. Since $f(S)$ and $g(S)$ are bounded, there
+are radii $\alpha,\beta$ with $f(S)\subset\ball w\alpha$ and
+$g(S)\subset\ball w\beta$ (\cref{boundedness:prop:criteria}, with the same
+centre $w$). For every $x\in S$,
+\[
+  e\bigl(f(x),g(x)\bigr)\le e\bigl(f(x),w\bigr)+e\bigl(w,g(x)\bigr)
+  <\alpha+\beta .
+\]
+The set $\{e(f(x),g(x)):x\in S\}$ is non-empty, because $S$ is, and
+bounded above by $\alpha+\beta$; hence its supremum $d_\infty(f,g)$ is a
+real number, and $d_\infty(f,g)\ge0$.
+
+\emph{Zero distance.} If $f=g$, every $e(f(x),g(x))$ is $0$, so
+$d_\infty(f,g)=0$. If $d_\infty(f,g)=0$, then
+$0\le e(f(x),g(x))\le d_\infty(f,g)=0$ for every $x$, so $f(x)=g(x)$ for
+every $x$: $f=g$.
+
+\emph{Symmetry.} $e(f(x),g(x))=e(g(x),f(x))$ for every $x$, so
+$d_\infty(f,g)=d_\infty(g,f)$.
+
+\emph{Triangle inequality.} Let $f,g,h\in\Bnd(S,Y)$. For each $x\in S$,
+\[
+  e\bigl(f(x),g(x)\bigr)\le e\bigl(f(x),h(x)\bigr)+e\bigl(h(x),g(x)\bigr)
+  \le d_\infty(f,h)+d_\infty(h,g) .
+\]
+The number $d_\infty(f,h)+d_\infty(h,g)$ is thus an upper bound of the set
+$\{e(f(x),g(x)):x\in S\}$; therefore
+$d_\infty(f,g)\le d_\infty(f,h)+d_\infty(h,g)$
+(\cref{distance:lem:inf}~(iii)).
 \end{proof}
 
 \begin{proposition}[Attaining bounds]
@@ -132,11 +233,17 @@ largest and a smallest value.
 \end{proposition}
 
 \begin{proof}
-$\sup f(S)$ is at distance $0$ from $f(S)$ (\cref{distance:prop:dist-sup}),
-so it lies in the closed set $f(S)$; likewise the infimum.
+The set $f(S)\subset\R$ is non-empty and bounded, so $M=\sup f(S)$ is a
+real number. By \cref{distance:prop:dist-sup}, $\dist(M,f(S))=0$, that is,
+$M\in\cl{f(S)}$. Since $f(S)$ is closed, $\cl{f(S)}=f(S)$; therefore
+$M\in f(S)$: there is $x_0\in S$ with $f(x_0)=M\ge f(x)$ for every
+$x\in S$. In the same way $\inf f(S)\in f(S)$ is the smallest value.
 \end{proof}
 
-The converse fails: $f(x)=x$ on $S=\{0\}\cup(\frac14,\frac34)\cup\{1\}$
+Without closedness the conclusion can fail: $f(x)=x$ on $S=(0,1)$ is
+bounded, with $\sup f(S)=1$, and has no largest value, since $1$ is not a
+value; here $f(S)=(0,1)$ is not closed. Closedness is sufficient, not
+necessary: $f(x)=x$ on $S=\{0\}\cup(\frac14,\frac34)\cup\{1\}$
 attains its bounds $0$ and $1$, but its range $S$ is not closed.
 \Cref{ch:metric-compactness} gives the usual sufficient condition: continuity on
 a compact set.
@@ -157,9 +264,59 @@ Let $f_n,f\colon S\to Y$. The sequence $(f_n)$ converges
 \end{itemize}
 \end{definition}
 
-The difference is the order of quantifiers. Pointwise: for each $x$ and
-$\eps$ there is $N$, which may depend on $x$. Uniformly: for each $\eps$
-there is one $N$ that works for every $x$.
+The difference is the order of quantifiers. Written out with
+\cref{convergence:def:convergence}, pointwise convergence is
+\[
+  \text{for every }x\in S\text{ and every }\eps>0\text{ there is }N
+  \text{ with }e\bigl(f_n(x),f(x)\bigr)<\eps\text{ for all }n\ge N,
+\]
+where $N$ may depend on $x$ as well as on $\eps$. Uniform convergence says
+that for every $\eps>0$ there is $N$ with
+$\sup_{x\in S}e(f_n(x),f(x))<\eps$ for all $n\ge N$, and then
+\[
+  e\bigl(f_n(x),f(x)\bigr)<\eps\quad
+  \text{for all }n\ge N\text{ and all }x\in S\text{ at once}:
+\]
+one $N$ works for every $x$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5cm,xmin=0,xmax=1,ymin=0,ymax=1.1,
+  axis lines=left,xtick=\empty,ytick=\empty,clip=false,
+  legend style={font=\small,draw=none,at={(0.99,0.99)},anchor=north east}]
+  \addplot[name path=U,bookdef,dashed,domain=0:1,samples=120,forget plot]
+    {0.55+0.25*sin(300*x)+0.12};
+  \addplot[name path=L,bookdef,dashed,domain=0:1,samples=120,forget plot]
+    {0.55+0.25*sin(300*x)-0.12};
+  \addplot[bookdef!14,forget plot] fill between[of=U and L];
+  \addplot[very thick,bookaccent,domain=0:1,samples=120]
+    {0.55+0.25*sin(300*x)};
+  \addlegendentry{$f$}
+  \addplot[thick,bookexample,domain=0:1,samples=400]
+    {0.55+0.25*sin(300*x)+0.07*sin(2520*x)};
+  \addlegendentry{$f_n$}
+  \node[bookdef,anchor=west,font=\small] at (axis cs:1.01,0.4535) {$f+\eps$};
+  \node[bookdef,anchor=west,font=\small] at (axis cs:1.01,0.2135) {$f-\eps$};
+\end{axis}
+\end{tikzpicture}
+\caption{The band of half-height $\eps$ around the graph of a real function
+$f$ (thick blue curve): the region between the dashed curves $f-\eps$ and
+$f+\eps$. Here the graph of $f_n$ (thin orange curve) lies in the band,
+that is, $\sup_x\abs{f_n(x)-f(x)}<\eps$. The sequence $(f_n)$ converges
+uniformly to $f$ when, for every $\eps>0$, this holds for all large $n$.}
+\label{boundedness:fig:band}
+\end{figure}
+
+\begin{intuition}
+For real functions, $\abs{f_n(x)-f(x)}<\eps$ for all $x$ means
+$f(x)-\eps<f_n(x)<f(x)+\eps$ for all $x$: the whole graph of $f_n$ lies in
+the band of half-height $\eps$ around the graph of $f$
+(\cref{boundedness:fig:band}). Uniform convergence says that for every
+$\eps$, however small, the graphs of the $f_n$ are all in that band from
+some index on. Pointwise convergence only looks at one vertical line at a
+time.
+\end{intuition}
 
 \begin{proposition}
 \label{boundedness:prop:uniform}
@@ -174,31 +331,67 @@ there is one $N$ that works for every $x$.
 \end{proposition}
 
 \begin{proof}
-(i) $e(f_n(x),f(x))\le\sup_ye(f_n(y),f(y))$. (ii) Choose $n$ with
-$e(f_n(x),f(x))\le1$ for all $x$; if $f_n(S)\subset\ball wr$ then
-$f(S)\subset\ball w{r+1}$. (iii) is the definition.
+(i) Let $f_n\to f$ uniformly and $x\in S$. For every $n$,
+\[
+  0\le e\bigl(f_n(x),f(x)\bigr)\le\sup_{y\in S}e\bigl(f_n(y),f(y)\bigr),
+\]
+and the right side tends to $0$; hence $e(f_n(x),f(x))\to0$, that is,
+$f_n(x)\to f(x)$.
+
+(ii) Let the $f_n$ be bounded and $f_n\to f$ uniformly. The suprema
+$\sup_{x\in S}e(f_n(x),f(x))$ tend to $0$, so one of them is at most $1$:
+fix such an index $n$. Fix $w\in Y$; since $f_n(S)$ is bounded, there is
+$r$ with $f_n(S)\subset\ball wr$ (\cref{boundedness:prop:criteria}). For every $x\in S$,
+\[
+  e\bigl(f(x),w\bigr)\le e\bigl(f(x),f_n(x)\bigr)+e\bigl(f_n(x),w\bigr)
+  <1+r .
+\]
+So $f(S)\subset\ball w{r+1}$, and $f$ is bounded.
+
+(iii) Let $f_n,f\in\Bnd(S,Y)$. By \cref{boundedness:def:bounded-functions},
+$\sup_{x\in S}e(f_n(x),f(x))=d_\infty(f_n,f)$. So $(f_n)$ converges
+uniformly to $f$ if and only if $d_\infty(f_n,f)\to0$, that is, if and only
+if $f_n\to f$ in the metric space $(\Bnd(S,Y),d_\infty)$
+(\cref{convergence:prop:criteria}~(ii)).
 \end{proof}
 
 \begin{example}[Pointwise but not uniform]
 \label{boundedness:ex:pointwise}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item On $[0,1]$, $f_n(x)=x^n$ converges pointwise to the function $f$
-        that is $0$ on $[0,1)$ and $1$ at $1$, and
-        $\sup_x\abs{f_n(x)-f(x)}=\sup_{x<1}x^n=1$: not uniformly. On
-        $[0,a]$ with $a<1$, the convergence is uniform:
-        $\sup_{[0,a]}x^n=a^n\to0$.
-  \item On $[0,1]$, the ``moving bump'' $f_n(x)=\max\{0,1-\abs{nx-1}\}$
-        (a tent of height $1$ on $[0,\frac2n]$) converges pointwise to $0$,
-        but $\sup f_n=f_n(\frac1n)=1$.
-  \item On $(0,\infty)$, $f_n(x)=\frac1{nx}$ converges pointwise to $0$, and
-        $\sup_{x>0}\frac1{nx}=\infty$ for every $n$, so the convergence is not
-        uniform. On $[a,\infty)$, $a>0$, it is
-        uniform: $\sup f_n=\frac1{na}$.
+  \item On $[0,1]$, let $f_n(x)=x^n$
+        (\cref{convergence:ex:spaces}~(d) and
+        \cref{convergence:fig:powers}). For $0\le x<1$, $x^n\to0$, and
+        $f_n(1)=1$ for every $n$; so $(f_n)$ converges pointwise to the
+        function $f$ that is $0$ on $[0,1)$ and $1$ at $1$. The convergence
+        is not uniform: for every $n$,
+        \[
+          \sup_{x\in[0,1]}\abs{f_n(x)-f(x)}=\sup_{0\le x<1}x^n=1,
+        \]
+        because $x^n\to1$ as $x\to1$ with $x<1$. On $[0,a]$ with $a<1$,
+        the limit is the zero function and the convergence is uniform:
+        $\sup_{x\in[0,a]}\abs{x^n-0}=a^n\to0$. The same sequence of
+        formulas converges uniformly or not according to the set $S$.
+  \item On $[0,1]$, the ``moving bump'' $f_n(x)=\max\{0,1-\abs{nx-1}\}$ is
+        a tent of height $1$ on $[0,\frac2n]$
+        (\cref{boundedness:fig:bumps}). It converges pointwise to $0$:
+        $f_n(0)=\max\{0,1-1\}=0$ for every $n$; and for $x>0$, as soon as
+        $n\ge\frac2x$ we have $nx-1\ge1$, so $1-\abs{nx-1}\le0$ and
+        $f_n(x)=0$. How long one must wait depends on $x$: at
+        $x=\frac1n$ the $n$-th tent is at its peak. Indeed
+        $\sup_x\abs{f_n(x)-0}=f_n(\frac1n)=1$ for every $n$, so the
+        convergence is not uniform.
+  \item On $(0,\infty)$, let $f_n(x)=\frac1{nx}$. For each $x>0$,
+        $\frac1{nx}\to0$ as $n\to\infty$: $(f_n)$ converges pointwise to
+        $0$. For each $n$, $f_n(\frac1{n^2})=n$, and more generally
+        $\frac1{nx}$ is as large as we like for $x$ close to $0$:
+        $\sup_{x>0}\abs{f_n(x)-0}=\infty$ for every $n$, so the
+        convergence is not uniform. On $[a,\infty)$ with $a>0$ it is
+        uniform: $\sup_{x\ge a}\frac1{nx}=\frac1{na}\to0$.
 \end{enumerate}
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=9cm,height=5.2cm,xmin=0,xmax=1.02,ymin=0,ymax=1.15,
@@ -231,8 +424,10 @@ pointwise limit $f$ and show that $\sup_x e(f_n(x),f(x))\not\to0$: by
 
 \begin{example}[Sequence spaces]
 \label{boundedness:ex:sequence-spaces}
-Inside $\ell^\infty$ sit the space $c$ of convergent sequences and the space
-$c_0$ of sequences converging to $0$. The inclusions
+Inside $\ell^\infty$ sit the space $c$ of convergent real sequences and
+the space $c_0$ of real sequences converging to $0$; a convergent sequence
+is bounded (\cref{boundedness:prop:operations}), so $c\subset\ell^\infty$.
+The inclusions
 $c_0\subset c\subset\ell^\infty$ are strict: $(1,1,1,\dots)\in c\setminus
 c_0$ and $((-1)^n)\in\ell^\infty\setminus c$. All three carry the supremum
 norm $\norm x_\infty=\sup_n\abs{x_n}$.
@@ -247,7 +442,12 @@ How far apart are two sets? The distance $\dist(A,B)$ of
 \cref{ch:distance} only measures the closest approach: two sets that touch
 are at distance $0$, however different they are. The Hausdorff distance
 measures the worst case: how far one must travel from a point of one set to
-reach the other.
+reach the other. For $a\in A$, the number $\dist(a,B)$ is the length of
+the shortest trip from $a$ to $B$; $\sup_{a\in A}\dist(a,B)$ is the length
+of that trip from the worst-placed point of $A$. This quantity is not
+symmetric in $A$ and $B$ (in \cref{boundedness:ex:hausdorff}~(a) below it
+is $1$ one way and $0$ the other way), so the definition takes the larger
+of the two.
 
 \begin{definition}[Hausdorff distance]
 \label{boundedness:def:hausdorff}
@@ -265,25 +465,56 @@ $h$ is a metric on $\mathcal F(X)$, and $h(\{x\},\{y\})=d(x,y)$.
 \end{theorem}
 
 \begin{proof}
-\emph{Finite.} Fix $a_0\in A$, $b_0\in B$. For $a\in A$,
-$\dist(a,B)\le d(a,b_0)\le\diam A+d(a_0,b_0)$; similarly for $b\in B$.
+Let $A,B,C\in\mathcal F(X)$.
 
-\emph{Positive, symmetric.} Symmetry is built in. If $h(A,B)=0$, then
-$\dist(a,B)=0$ for every $a\in A$, so $A\subset\cl B=B$; likewise
-$B\subset A$.
+\emph{Finite.} Fix $a_0\in A$ and $b_0\in B$. For every $a\in A$,
+\[
+  \dist(a,B)\le d(a,b_0)\le d(a,a_0)+d(a_0,b_0)\le\diam A+d(a_0,b_0),
+\]
+so $\sup_{a\in A}\dist(a,B)\le\diam A+d(a_0,b_0)<\infty$, since $A$ is
+bounded. In the same way
+$\sup_{b\in B}\dist(b,A)\le\diam B+d(a_0,b_0)<\infty$. So $h(A,B)$ is a
+real number, and $h(A,B)\ge0$ because distances to sets are $\ge0$.
 
-\emph{Triangle inequality.} Let $A,B,C\in\mathcal F(X)$ and $a\in A$. For
-every $b\in B$, $\dist(a,C)\le d(a,b)+\dist(b,C)\le d(a,b)+h(B,C)$
-(\cref{distance:thm:lipschitz}). Taking the infimum over $b$,
-$\dist(a,C)\le\dist(a,B)+h(B,C)\le h(A,B)+h(B,C)$. In the same way
-$\dist(c,A)\le h(C,B)+h(B,A)$ for $c\in C$. Taking suprema,
-$h(A,C)\le h(A,B)+h(B,C)$.
+\emph{Zero distance.} For $a\in A$, $\dist(a,A)=0$; so $h(A,A)=0$.
+Conversely, suppose $h(A,B)=0$. For every $a\in A$,
+$0\le\dist(a,B)\le h(A,B)=0$, so $a\in\cl B$
+(\cref{closure-interior:def:cl-int}), and $\cl B=B$ because $B$ is closed.
+Hence $A\subset B$. Exchanging the roles, $B\subset A$; so $A=B$. This is
+where closedness is used.
 
-Finally $\dist(x,\{y\})=d(x,y)$, so $h(\{x\},\{y\})=d(x,y)$.
+\emph{Symmetry.} The formula does not change when $A$ and $B$ are
+exchanged.
+
+\emph{Triangle inequality.} Let $a\in A$. For every $b\in B$,
+\cref{distance:thm:lipschitz} gives $\dist(a,C)\le d(a,b)+\dist(b,C)$, and
+$\dist(b,C)\le h(B,C)$; so
+\[
+  \dist(a,C)-h(B,C)\le d(a,b)\qquad\text{for every }b\in B .
+\]
+The left side is a lower bound of the numbers $d(a,b)$, $b\in B$, so it is
+at most their infimum $\dist(a,B)$, which is at most $h(A,B)$:
+\[
+  \dist(a,C)\le\dist(a,B)+h(B,C)\le h(A,B)+h(B,C)\qquad
+  \text{for every }a\in A .
+\]
+The same argument with the roles of $A$ and $C$ exchanged gives
+$\dist(c,A)\le h(C,B)+h(B,A)=h(A,B)+h(B,C)$ for every $c\in C$. Both
+suprema in the definition of $h(A,C)$ are therefore at most
+$h(A,B)+h(B,C)$, and $h(A,C)\le h(A,B)+h(B,C)$.
+
+\emph{Singletons.} $\dist(x,\{y\})=d(x,y)=\dist(y,\{x\})$, so
+$h(\{x\},\{y\})=\max\{d(x,y),d(x,y)\}=d(x,y)$.
 \end{proof}
 
 For $r\ge0$ write $A^r=\{x:\dist(x,A)\le r\}$, the closed $r$-neighbourhood
-of $A$. Then directly from the definition:
+of $A$. A supremum is at most $r$ exactly when all the numbers are, so
+\[
+  \sup_{a\in A}\dist(a,B)\le r\iff\dist(a,B)\le r\text{ for every }a\in A
+  \iff A\subset B^r,
+\]
+and likewise $\sup_{b\in B}\dist(b,A)\le r\iff B\subset A^r$. Since
+$h(A,B)$ is the larger of the two suprema,
 \[
   h(A,B)\le r\iff A\subset B^r\text{ and }B\subset A^r .
 \]
@@ -294,20 +525,36 @@ $r$-neighbourhood of the other.
 \label{boundedness:ex:hausdorff}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item For the discs $A=\cball02$ and $B=\cball01$ of $\R^2$: $B\subset
-        A$, so $\sup_B\dist(\cdot,A)=0$; for $a\in A$,
-        $\dist(a,B)=\max\{\norm a-1,0\}\le1$ (if $\norm a>1$, every $b\in B$
-        has $\norm{a-b}\ge\norm a-\norm b\ge\norm a-1$, and $\frac a{\norm
-        a}\in B$ is at distance $\norm a-1$), with equality on the outer
-        circle. So $h(A,B)=1$, while $\dist(A,B)=0$.
-  \item In $\R$, the finite sets $F_n=\{\frac kn:k=0,\dots,n\}$ satisfy
-        $h(F_n,[0,1])=\frac1{2n}$: every point of $[0,1]$ is within
-        $\frac1{2n}$ of a grid point, the midpoints of the grid intervals
-        being exactly that far. Finite sets converge to an interval.
+  \item Let $A=\cball02$ and $B=\cball01$ be the closed discs of radii
+        $2$ and $1$ about $0$ in $\R^2$ with the Euclidean norm
+        (\cref{boundedness:fig:hausdorff}, left).
+
+        \emph{From $B$ to $A$.} Since $B\subset A$, $\dist(b,A)=0$ for
+        every $b\in B$: $\sup_{b\in B}\dist(b,A)=0$.
+
+        \emph{From $A$ to $B$.} Let $a\in A$. If $\norm a\le1$, then
+        $a\in B$ and $\dist(a,B)=0$. If $\norm a>1$, every $b\in B$ has
+        $\norm{a-b}\ge\norm a-\norm b\ge\norm a-1$, and the point
+        $b=\frac a{\norm a}$ of $B$ has
+        $\norm{a-b}=\bigl(1-\frac1{\norm a}\bigr)\norm a=\norm a-1$;
+        hence $\dist(a,B)=\norm a-1$. As $\norm a\le2$, $\dist(a,B)\le1$,
+        with equality when $\norm a=2$: $\sup_{a\in A}\dist(a,B)=1$.
+
+        So $h(A,B)=\max\{1,0\}=1$, while $\dist(A,B)=0$ because the discs
+        have common points.
+  \item In $\R$, let $F_n=\{\frac kn:k=0,\dots,n\}$
+        (\cref{boundedness:fig:hausdorff}, right, for $n=4$). Since
+        $F_n\subset[0,1]$, $\sup_{y\in F_n}\dist(y,[0,1])=0$. A point
+        $x\in[0,1]$ lies in an interval $[\frac kn,\frac{k+1}n]$ of length
+        $\frac1n$, so it is within $\frac1{2n}$ of the nearer end point:
+        $\dist(x,F_n)\le\frac1{2n}$, with equality at the midpoints
+        $\frac{2k+1}{2n}$. So $h(F_n,[0,1])=\frac1{2n}\to0$: in the metric
+        space $(\mathcal F(\R),h)$, the finite sets $F_n$ converge to the
+        interval $[0,1]$.
 \end{enumerate}
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[>=Stealth]
   \begin{scope}[scale=0.85]
@@ -349,8 +596,11 @@ at distance $\frac18$, so $h(F_4,[0,1])=\frac18$.}
 \label{boundedness:fig:hausdorff}
 \end{figure}
 
-Closedness is needed for $h$ to be a metric: on all bounded sets, the same
-formula gives $h(A,\cl A)=0$, so it is only a pseudometric
+Closedness is needed for $h$ to be a metric. On all non-empty bounded
+sets the same formula is still finite, but $h(A,\cl A)=0$ for every $A$:
+points of $A$ are in $\cl A$, and points of $\cl A$ are at distance $0$
+from $A$. For $A=(0,1)$ in $\R$ this gives $h((0,1),[0,1])=0$ with
+$(0,1)\ne[0,1]$. So on bounded sets $h$ is only a pseudometric
 (\cref{metric-spaces:def:pseudometric}).
 
 \begin{mlthread}[Comparing point clouds and shapes]
@@ -380,12 +630,47 @@ has an $\eps$-net, the smallest size of an $\eps$-net is the
 points of the nets are taken.
 \end{definition}
 
-The points of the net may be taken in $S$, at the cost of doubling $\eps$: if
-$F$ is an $\eps$-net, choose for each $y\in F$ with $\ball y\eps\cap
-S\ne\varnothing$ a point $s_y$ of that intersection; the $s_y$ form a
-$2\eps$-net for $S$ lying in $S$. So total boundedness does not depend on
-the space $S$ sits in: $S$ is totally bounded in $X$ if and only if it is
-totally bounded as a metric space on its own.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \fill[bookaccent!15] (0,0) ellipse (2 and 1);
+  \draw[bookaccent,thick] (0,0) ellipse (2 and 1);
+  \foreach \p in {(-1.5,0),(-0.5,0.6),(-0.5,-0.6),(0.55,0.6),(0.55,-0.6),
+                  (1.55,0.25),(1.75,-0.95)} {
+    \draw[bookdef,dashed] \p circle (0.9);
+    \fill[bookpitfall] \p circle (1.4pt);
+  }
+  \draw[bookaccent,thin] (-1.9,-0.3) -- (-3.0,-0.9)
+    node[left=1pt] {$S$};
+  \draw[<->,bookdef] (1.75,-0.95) -- ++(-20:0.9)
+    node[midway,below,font=\small] {$\eps$};
+\end{tikzpicture}
+\caption{An $\eps$-net with seven points (red dots) for a set $S$ (shaded):
+the seven dashed balls of radius $\eps$ cover $S$. A point of a net need
+not belong to $S$: the lowest one on the right does not.}
+\label{boundedness:fig:eps-net}
+\end{figure}
+
+\emph{The covering number depends on the ambient space.} Let
+$S=\{-1,1\}\subset\R$ and $\eps=\frac32$. In $X=\R$, the single point $0$
+is an $\eps$-net, since $\abs{\pm1-0}=1<\frac32$: $N(S,\frac32)=1$. In the
+space $X=S$ itself, the only candidates are $-1$ and $1$, at distance
+$2>\frac32$ from each other, so both are needed: $N(S,\frac32)=2$.
+
+\emph{Total boundedness does not.} The points of the net may be taken in
+$S$, at the cost of doubling $\eps$. Let $F$ be an $\eps$-net for $S$. For
+each $y\in F$ such that $\ball y\eps\cap S\ne\varnothing$, choose a point
+$s_y$ of that intersection. Let $x\in S$. There is $y\in F$ with
+$x\in\ball y\eps$; the ball $\ball y\eps$ meets $S$ (at $x$), so $s_y$ is
+defined, and
+\[
+  d(x,s_y)\le d(x,y)+d(y,s_y)<\eps+\eps=2\eps .
+\]
+So the finitely many points $s_y$ form a $2\eps$-net for $S$ lying in $S$.
+Consequently $S$ is totally bounded in $X$ if and only if $S$ is totally
+bounded as a metric space on its own: a net with points of $S$ is in
+particular a net with points of $X$, and conversely, given $\eps>0$, an
+$\frac\eps2$-net in $X$ yields an $\eps$-net in $S$.
 
 \begin{proposition}
 \label{boundedness:prop:tb-bounded}
@@ -393,9 +678,15 @@ A totally bounded set is bounded.
 \end{proposition}
 
 \begin{proof}
-If $S\subset\ball{y_1}1\cup\dots\cup\ball{y_m}1$, then $S$ is a finite
-union of bounded sets.
+Take a $1$-net $\{y_1,\dots,y_m\}$ for $S$:
+$S\subset\ball{y_1}1\cup\dots\cup\ball{y_m}1$. Each ball is bounded
+(\cref{boundedness:prop:criteria}), a finite union of bounded sets is
+bounded, and so is a subset of a bounded set
+(\cref{boundedness:prop:operations}); therefore $S$ is bounded.
 \end{proof}
+
+The converse is true in $\R^n$ (\cref{boundedness:prop:tb-operations}) and
+false in general (\cref{boundedness:ex:not-tb}).
 
 \begin{theorem}[Totally bounded means Cauchy subsequences]
 \label{boundedness:thm:cauchy}
@@ -404,31 +695,94 @@ Cauchy subsequence.
 \end{theorem}
 
 \begin{proof}
-\emph{Necessity.} Let $(x_n)$ be a sequence in $S$. Cover $S$ by finitely
-many balls of radius $\frac12$. One of them contains $x_n$ for infinitely
-many $n$; let $I_1\subset\N$ be this infinite set of indices. Cover $S$ by
-finitely many balls of radius $\frac14$; one of them contains $x_n$ for
-infinitely many $n\in I_1$; call this set $I_2$. Continuing, we get infinite
-sets $I_1\supset I_2\supset\cdots$ such that the points $x_n$, $n\in I_k$,
-lie in one ball of radius $2^{-k}$, and so are pairwise at distance less than
-$2^{1-k}$. Choose $n_1\in I_1$ and, recursively, $n_k\in I_k$ with
-$n_k>n_{k-1}$ (possible because $I_k$ is infinite). For $j\ge k$, both
-$n_j$ and $n_k$ lie in $I_k$, so $d(x_{n_j},x_{n_k})<2^{1-k}$. The
-subsequence $(x_{n_k})$ is Cauchy.
+\emph{Totally bounded implies Cauchy subsequences.} Let $S$ be totally
+bounded and $(x_n)$ a sequence in $S$.
 
-\emph{Sufficiency.} Suppose $S$ is not totally bounded: for some $r>0$, no
-finite union of balls $\ball sr$ with centres $s\in S$ covers $S$. Choose
-$x_1\in S$, and recursively $x_{n+1}\in S\setminus\bigcup_{k\le n}\ball
-{x_k}r$. Then $d(x_m,x_n)\ge r$ for all $m\ne n$, so no subsequence is
+\emph{Step 1: one refinement.} Let $\eps>0$ and let $I\subset\N$ be an
+infinite set of indices. We claim that there is an infinite set
+$J\subset I$ such that $d(x_m,x_n)<2\eps$ for all $m,n\in J$. Indeed, let
+$\{y_1,\dots,y_q\}$ be an $\eps$-net for $S$. Every index $n\in I$ has
+$x_n$ in at least one of the $q$ balls $\ball{y_i}\eps$. If each ball
+contained $x_n$ for only finitely many $n\in I$, then $I$, a union of $q$
+finite sets, would be finite. So some ball $\ball{y_i}\eps$ contains $x_n$
+for infinitely many $n\in I$; let $J$ be the set of these indices. For
+$m,n\in J$, $d(x_m,x_n)\le d(x_m,y_i)+d(y_i,x_n)<2\eps$.
+
+\emph{Step 2: a decreasing chain of index sets.} Apply Step~1 with $I=\N$
+and $\eps=\frac12$, and call the result $I_1$; then with $I=I_1$ and
+$\eps=\frac14$, and call the result $I_2$; and so on, with
+$\eps=2^{-k}$ at the $k$-th stage. This gives infinite sets
+$\N\supset I_1\supset I_2\supset\cdots$ such that
+\[
+  d(x_m,x_n)<2\cdot2^{-k}=2^{1-k}\qquad\text{for all }m,n\in I_k .
+\]
+
+\emph{Step 3: one index from each set}
+(\cref{boundedness:fig:diagonal}). The intersection of the sets $I_k$ may
+be empty, so we take one index from each: choose $n_1\in I_1$ and,
+recursively, $n_k\in I_k$ with $n_k>n_{k-1}$, which is possible because
+$I_k$ is infinite. Let $j\ge k$. Then $n_j\in I_j\subset I_k$ and
+$n_k\in I_k$, so $d(x_{n_j},x_{n_k})<2^{1-k}$. Given $\eps>0$, choose $K$
+with $2^{1-K}<\eps$; for $j\ge k\ge K$,
+$d(x_{n_j},x_{n_k})<2^{1-k}\le2^{1-K}<\eps$. The subsequence $(x_{n_k})$ is
 Cauchy.
+
+\emph{Cauchy subsequences imply totally bounded.} We prove the
+contrapositive. Suppose $S$ is not totally bounded: there is $r>0$ for
+which $S$ has no $r$-net. In particular $S\ne\varnothing$ (the empty set
+is a net for the empty set), and for every finite set
+$\{s_1,\dots,s_n\}\subset S$ the balls $\ball{s_k}r$ do not cover $S$.
+Choose $x_1\in S$. If $x_1,\dots,x_n\in S$ have been chosen, the balls
+$\ball{x_1}r,\dots,\ball{x_n}r$ do not cover $S$: choose
+$x_{n+1}\in S$ outside all of them. Then $d(x_m,x_n)\ge r$ whenever
+$m>n$, hence whenever $m\ne n$. Every subsequence $(x_{n_k})$ satisfies
+$d(x_{n_j},x_{n_k})\ge r$ for $j\ne k$, so it is not Cauchy (take
+$\eps=r$ in \cref{convergence:def:cauchy}). So $(x_n)$ is a sequence in
+$S$ with no Cauchy subsequence.
 \end{proof}
 
-\begin{keyidea}
-Total boundedness is the metric half of compactness. A totally bounded set
-whose Cauchy sequences converge, that is, a complete totally bounded set, is
-exactly a compact one: every sequence then has a \emph{convergent}
-subsequence (\cref{ch:metric-compactness}).
-\end{keyidea}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.62cm,y=0.5cm]
+  \foreach \n in {1,...,18}
+    \node[font=\scriptsize] at (\n,1) {$\n$};
+  \node[anchor=east,font=\small] at (0.3,1) {index $n$};
+  % I_1
+  \foreach \n in {1,...,18} \draw[gray!60] (\n,0) circle (2.2pt);
+  \foreach \n in {2,3,5,6,8,9,11,12,14,15,17,18}
+    \fill[bookaccent] (\n,0) circle (2.2pt);
+  \node[anchor=east,font=\small] at (0.3,0) {$I_1$};
+  % I_2
+  \foreach \n in {1,...,18} \draw[gray!60] (\n,-1) circle (2.2pt);
+  \foreach \n in {3,6,8,11,12,15,17}
+    \fill[bookaccent] (\n,-1) circle (2.2pt);
+  \node[anchor=east,font=\small] at (0.3,-1) {$I_2$};
+  % I_3
+  \foreach \n in {1,...,18} \draw[gray!60] (\n,-2) circle (2.2pt);
+  \foreach \n in {6,11,12,17}
+    \fill[bookaccent] (\n,-2) circle (2.2pt);
+  \node[anchor=east,font=\small] at (0.3,-2) {$I_3$};
+  \node[anchor=west,font=\small] at (18.5,0) {$d(x_m,x_n)<1$};
+  \node[anchor=west,font=\small] at (18.5,-1) {$d(x_m,x_n)<\frac12$};
+  \node[anchor=west,font=\small] at (18.5,-2) {$d(x_m,x_n)<\frac14$};
+  % chosen indices
+  \draw[bookpitfall,thick] (2,0) circle (5pt);
+  \draw[bookpitfall,thick] (3,-1) circle (5pt);
+  \draw[bookpitfall,thick] (6,-2) circle (5pt);
+  \node[bookpitfall,font=\small] at (2,-3) {$n_1$};
+  \node[bookpitfall,font=\small] at (3,-3) {$n_2$};
+  \node[bookpitfall,font=\small] at (6,-3) {$n_3$};
+  \draw[bookpitfall,->] (2,-2.65) -- (2,-0.35);
+  \draw[bookpitfall,->] (3,-2.65) -- (3,-1.35);
+  \draw[bookpitfall,->] (6,-2.65) -- (6,-2.35);
+\end{tikzpicture}
+\caption{Steps~2 and~3 of the proof of \cref{boundedness:thm:cauchy}, on a
+made-up example. In each row the filled dots are the indices of the set
+named on the left; the bound on the right holds for all $m,n$ in that set.
+The circled indices are the choices $n_1\in I_1$, $n_2\in I_2$,
+$n_3\in I_3$.}
+\label{boundedness:fig:diagonal}
+\end{figure}
 
 \begin{proposition}[Operations]
 \label{boundedness:prop:tb-operations}
@@ -439,38 +793,100 @@ subset of $\R^n$ is totally bounded.
 \end{proposition}
 
 \begin{proof}
-\emph{Subsets}: an $\eps$-net for $S$ is one for any subset.
-\emph{Closures}: an $\eps$-net $F$ for $S$ is a $2\eps$-net for $\cl S$,
-since each $x\in\cl S$ is within $\eps$ of some $s\in S$, which is within
-$\eps$ of some $y\in F$. \emph{Finite unions}: unite the nets.
+Let $\eps>0$ throughout. \emph{Subsets.} If $T\subset S$ and $F$ is an $\eps$-net for $S$, then
+$T\subset S\subset\bigcup_{y\in F}\ball y\eps$: $F$ is an $\eps$-net for
+$T$.
 
-\emph{Products.} The projection $\pi_i$ does not increase distances, so the
-projection of an $\eps$-net for $S$ is an $\eps$-net for $\pi_i(S)$.
-Conversely, let $F_i$ be an $\frac\eps k$-net for $\pi_i(S)$, for each $i$.
-For $s\in S$, choose $y_i\in F_i$ with $d_i(s_i,y_i)<\frac\eps k$; the point
-$y=(y_1,\dots,y_k)$ of the finite set $F_1\times\dots\times F_k$ satisfies
-$\mu_p(s,y)\le\sum_id_i(s_i,y_i)<\eps$.
+\emph{Closures.} Let $F$ be an $\frac\eps2$-net for $S$, and let
+$x\in\cl S$. Since $\dist(x,S)=0<\frac\eps2$, there is $s\in S$ with
+$d(x,s)<\frac\eps2$, and there is $y\in F$ with $d(s,y)<\frac\eps2$. So
+$d(x,y)\le d(x,s)+d(s,y)<\eps$: $F$ is an $\eps$-net for $\cl S$.
 
-\emph{$\R^n$.} A bounded subset of $\R$ lies in an interval $[a,b]$, and for
-$\eps>0$ the points $a+j\eps$, $0\le j\le\frac{b-a}\eps$, form an
-$\eps$-net. A bounded subset of $\R^n$ has bounded projections, which are
-totally bounded.
+\emph{Finite unions.} If $F_1,\dots,F_m$ are $\eps$-nets for
+$S_1,\dots,S_m$, the finite set $F_1\cup\dots\cup F_m$ is an $\eps$-net
+for $S_1\cup\dots\cup S_m$.
+
+\emph{Products.} Let $d_i$ be the metric of $X_i$ and $\pi_i$ the $i$-th
+coordinate map; recall that
+$d_i(a_i,b_i)\le\mu_p(a,b)\le\sum_{j=1}^kd_j(a_j,b_j)$.
+
+Suppose $S$ is totally bounded and let $F$ be an $\eps$-net for $S$. Let
+$t\in\pi_i(S)$, say $t=s_i$ with $s\in S$. There is $y\in F$ with
+$\mu_p(s,y)<\eps$, and then $d_i(t,y_i)=d_i(s_i,y_i)\le\mu_p(s,y)<\eps$.
+So the finite set $\pi_i(F)$ is an $\eps$-net for $\pi_i(S)$.
+
+Conversely, suppose each $\pi_i(S)$ is totally bounded, and let $F_i$ be
+an $\frac\eps k$-net for $\pi_i(S)$. The set $F_1\times\dots\times F_k$ is
+finite. For $s\in S$ and each $i$, $s_i\in\pi_i(S)$, so there is
+$y_i\in F_i$ with $d_i(s_i,y_i)<\frac\eps k$; the point
+$y=(y_1,\dots,y_k)$ of $F_1\times\dots\times F_k$ satisfies
+\[
+  \mu_p(s,y)\le\sum_{i=1}^kd_i(s_i,y_i)<k\cdot\frac\eps k=\eps .
+\]
+So $F_1\times\dots\times F_k$ is an $\eps$-net for $S$.
+
+\emph{$\R^n$.} First let $A$ be a non-empty bounded subset of $\R$; it
+lies in some interval $[a,b]$. Let $J=\lfloor\frac{b-a}\eps\rfloor$ and
+$y_j=a+j\eps$ for $j=0,1,\dots,J$. For $x\in[a,b]$, let
+$j=\lfloor\frac{x-a}\eps\rfloor$, an integer with $0\le j\le J$; then
+$j\le\frac{x-a}\eps<j+1$, that is, $0\le x-y_j<\eps$. So
+$\{y_0,\dots,y_J\}$ is an $\eps$-net for $[a,b]$, hence for $A$: $A$ is
+totally bounded. Now let $S$ be a bounded subset of $\R^n$, for a metric
+$d_p$. The metric $d_p$ is the product metric $\mu_p$ of $n$ copies of
+$\R$, so each projection $\pi_i(S)$ is bounded
+(\cref{boundedness:prop:operations}), hence totally bounded by the case of
+$\R$; therefore, by the product part, $S$ is totally bounded.
 \end{proof}
 
 \begin{example}[Bounded but not totally bounded]
 \label{boundedness:ex:not-tb}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item An infinite discrete space has diameter $1$, but no finite union of
-        balls of radius $\frac12$ (singletons) covers it.
-  \item In $\ell^\infty$, the unit ball contains the points $e^{(m)}$, with
-        $d_\infty(e^{(m)},e^{(k)})=1$ for $m\ne k$
-        (\cref{convergence:exr:sequence-space}): no subsequence is Cauchy.
-        The same happens in $\Cont[0,1]$ with the supremum metric, with
-        the tents $g_n$ of height $1$ that vanish outside
-        $[\frac1{n+1},\frac1n]$ and are linear on each half of it: for
-        $m\ne n$, $g_m$ vanishes where $g_n$ peaks, so $d_\infty(g_m,g_n)=1$.
+  \item An infinite discrete space $X$ has diameter $1$, so it is
+        bounded. A ball of radius $\frac12$ is a single point, so a finite
+        union of balls of radius $\frac12$ is a finite set, and does not
+        cover $X$: there is no $\frac12$-net.
+  \item In $\ell^\infty$, let $e^{(m)}$ be the sequence with $1$ in
+        position $m$ and $0$ elsewhere
+        (\cref{convergence:exr:sequence-space}). These points lie in the
+        closed unit ball $\cball01$, since $d_\infty(e^{(m)},0)=1$, and
+        $d_\infty(e^{(m)},e^{(k)})=1$ for $m\ne k$: the sequence
+        $(e^{(m)})$ has no Cauchy subsequence. By
+        \cref{boundedness:thm:cauchy}, the unit ball of $\ell^\infty$,
+        which is bounded, is not totally bounded.
+  \item The same happens in $\Cont[0,1]$ with the supremum metric. Let
+        $g_n$ be the tent of height $1$ over the interval
+        $[\frac1{n+1},\frac1n]$: $g_n$ is $0$ outside the interval, $1$
+        at its midpoint $c_n$, and linear on each half of the interval
+        (\cref{boundedness:fig:tents}). Each $g_n$ is continuous with
+        values in $[0,1]$, so $d_\infty(g_n,0)=1$. For $m\ne n$,
+        $c_n\notin[\frac1{m+1},\frac1m]$, so $g_m(c_n)=0$ and
+        $\abs{g_n(c_n)-g_m(c_n)}=1$; hence $d_\infty(g_m,g_n)=1$: a
+        bounded sequence without Cauchy subsequence.
 \end{enumerate}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=8cm,y=1.15cm]
+  \draw[->] (0,0) -- (1.08,0);
+  \draw[->] (0,0) -- (0,1.25);
+  \draw (-0.012,1) -- (0.012,1) node[left=3pt,font=\small] {$1$};
+  \foreach \t/\l in {1/1,0.5/\frac12,0.3333/\frac13,0.25/\frac14,0.2/\frac15}
+    \draw (\t,0.03) -- (\t,-0.03) node[below,font=\small] {$\l$};
+  \node[below,font=\small] at (0,-0.03) {$0$};
+  \draw[thick,bookaccent] (0.5,0) -- (0.75,1) -- (1,0);
+  \draw[thick,bookdef] (0.3333,0) -- (0.4167,1) -- (0.5,0);
+  \draw[thick,bookexample] (0.25,0) -- (0.2917,1) -- (0.3333,0);
+  \draw[thick,bookpitfall] (0.2,0) -- (0.225,1) -- (0.25,0);
+  \node[bookaccent,above,font=\small] at (0.75,1) {$g_1$};
+  \node[bookdef,above,font=\small] at (0.4167,1) {$g_2$};
+  \node[bookexample,above,font=\small] at (0.2917,1) {$g_3$};
+  \node[bookpitfall,above,font=\small] at (0.225,1) {$g_4$};
+  \node[font=\small] at (0.1,0.5) {$\cdots$};
+\end{tikzpicture}
+\caption{The tents $g_1,\dots,g_4$ of (c): where one tent peaks, the others
+vanish.}
+\label{boundedness:fig:tents}
+\end{figure}
 In infinite-dimensional normed spaces, the unit ball is never totally
 bounded: it contains unit vectors pairwise at distance at least $\frac12$
 (the proof of \cref{metric-compactness:thm:riesz}).
@@ -478,23 +894,43 @@ bounded: it contains unit vectors pairwise at distance at least $\frac12$
 
 \begin{example}[Covering numbers of a cube]
 \label{boundedness:ex:cube}
-For the cube $[0,1]^n$ with $d_\infty$, let $m=\lfloor\frac1{2\eps}\rfloor+1$,
-so that $\frac1{2m}<\eps$. Every point of $[0,1]$ is within $\frac1{2m}$ of
-one of the numbers $\frac{2j-1}{2m}$, $j=1,\dots,m$, so the $m^n$ points with
-these coordinates form an $\eps$-net, and $N([0,1]^n,\eps)\le m^n$. In fact
-$N([0,1]^n,\eps)=m^n$. The $m$ numbers $0,2\eps,\dots,2(m-1)\eps$ lie in
-$[0,1]$, since $2(m-1)\eps=2\eps\lfloor\frac1{2\eps}\rfloor\le1$, and the
-$m^n$ points with these coordinates are pairwise at $d_\infty$-distance at
-least $2\eps$. Two points of a ball $\ball y\eps$ are at distance less than
-$2\eps$, so each ball of an $\eps$-net contains at most one of them: an
-$\eps$-net has at least $m^n$ points. For $\eps=0.1$ and $n=100$ this is
-$6^{100}$,
-about $6.5\times10^{77}$.
+Let $Q=[0,1]^n$ in $\R^n$ with the metric $d_\infty$, let $\eps>0$,
+and let $m=\lfloor\frac1{2\eps}\rfloor+1$. Then $m>\frac1{2\eps}$, that is,
+$\frac1{2m}<\eps$. We show that $N(Q,\eps)=m^n$
+(\cref{boundedness:fig:net} shows the case $n=2$, $\eps=0.15$, $m=4$).
+
+\emph{A net with $m^n$ points.} Cut $[0,1]$ into the $m$ intervals
+$[\frac{j-1}m,\frac jm]$, $j=1,\dots,m$, of length $\frac1m$, with
+midpoints $c_j=\frac{2j-1}{2m}$. Every $t\in[0,1]$ lies in one of these
+intervals, so $\abs{t-c_j}\le\frac1{2m}$ for some $j$. Let $x\in Q$, and
+choose such an index $j_i$ for each coordinate $x_i$. The point
+$y=(c_{j_1},\dots,c_{j_n})$ satisfies
+\[
+  d_\infty(x,y)=\max_i\abs{x_i-c_{j_i}}\le\frac1{2m}<\eps .
+\]
+So the $m^n$ points whose coordinates are among $c_1,\dots,c_m$ form an
+$\eps$-net: $N(Q,\eps)\le m^n$.
+
+\emph{No net has fewer points.} The $m$ numbers $t_j=2(j-1)\eps$,
+$j=1,\dots,m$, lie in $[0,1]$: the largest is
+$2(m-1)\eps=2\eps\lfloor\frac1{2\eps}\rfloor\le2\eps\cdot\frac1{2\eps}=1$.
+Let $P$ be the set of the $m^n$ points of $Q$ whose coordinates are among
+$t_1,\dots,t_m$. Two different points of $P$ differ in some coordinate, by
+at least $2\eps$; so their $d_\infty$-distance is at least $2\eps$. Now
+let $F$ be any $\eps$-net for $Q$. Each point of $P$ lies in a ball
+$\ball y\eps$ with $y\in F$. Two points $u,v$ of the same ball satisfy
+$d_\infty(u,v)\le d_\infty(u,y)+d_\infty(y,v)<2\eps$, so one ball contains
+at most one point of $P$. The $m^n$ points of $P$ thus lie in $m^n$
+different balls: $F$ has at least $m^n$ points.
+
+\emph{Numbers.} For $\eps=0.1$: $\frac1{2\eps}=5$ and $m=6$. In the plane
+($n=2$) the net has $6^2=36$ points. For $n=100$ it has $6^{100}$ points,
+about $6.5\times10^{77}$ (since $100\log_{10}6\approx77.8$).
 \end{example}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=4.2]
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[scale=3.9]
   \draw[very thick,bookaccent] (0,0) rectangle (1,1);
   \draw[bookdef,fill=bookdef,fill opacity=0.07] (-0.0250,-0.0250) rectangle
   (0.2750,0.2750);
@@ -548,14 +984,39 @@ about $6.5\times10^{77}$.
     \node[left,font=\small] at (-0.02,\t) {$\l$};}
   \draw[<->] (0.875,1.08) -- (1.025,1.08) node[midway,above,font=\small]
   {$\eps$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=3.9]
+  \draw[very thick,bookaccent] (0,0) rectangle (1,1);
+  \draw[bookdef,dashed,fill=bookdef,fill opacity=0.07] (0.27,0.35) rectangle
+  (0.57,0.65);
+  \foreach \a in {0,0.3,0.6,0.9} \foreach \b in {0,0.3,0.6,0.9}
+    \fill[bookexample] (\a,\b) circle (0.014);
+  \fill[bookpitfall] (0.42,0.5) circle (0.012)
+    node[below right=-1pt,font=\small] {$y$};
+  \foreach \t/\l in {0/0,1/1} {\node[below,font=\small] at (\t,-0.02) {$\l$};
+    \node[left,font=\small] at (-0.02,\t) {$\l$};}
+  \draw[<->] (0.6,1.08) -- (0.9,1.08) node[midway,above,font=\small]
+  {$2\eps$};
 \end{tikzpicture}
-\caption{An $\eps$-net for the square $([0,1]^2,d_\infty)$ with $\eps=0.15$
-(\cref{boundedness:ex:cube}): here $m=\lfloor\frac1{0.3}\rfloor+1=4$, and the
-$m^2=16$ points with coordinates $\frac18,\frac38,\frac58,\frac78$ are the
-centres of $d_\infty$-balls of radius $\eps$ (squares of side $0.3$) that
-cover the square. In dimension $n$ the same construction needs $m^n$ points.}
+\caption{The two halves of \cref{boundedness:ex:cube} for the square
+$([0,1]^2,d_\infty)$ with $\eps=0.15$, where
+$m=\lfloor\frac1{0.3}\rfloor+1=4$. Left: the $m^2=16$ points with
+coordinates $\frac18,\frac38,\frac58,\frac78$ (red dots) are the centres of
+$d_\infty$-balls of radius $\eps$ (green squares of side $0.3$) that cover
+the square: an $\eps$-net. Right: the $16$ points with coordinates
+$0,0.3,0.6,0.9$ (orange dots) are pairwise at $d_\infty$-distance at least
+$2\eps=0.3$, so a ball $\ball y\eps$ (dashed square of side $0.3$, without
+its sides) contains at most one of them: every $\eps$-net has at least $16$
+points.}
 \label{boundedness:fig:net}
 \end{figure}
+
+\begin{keyidea}
+Total boundedness is the metric half of compactness. A totally bounded set
+whose Cauchy sequences converge, that is, a complete totally bounded set, is
+exactly a compact one: every sequence then has a \emph{convergent}
+subsequence (\cref{ch:metric-compactness}).
+\end{keyidea}
 
 \begin{mlthread}[Covering numbers in learning theory]
 Generalization bounds control the gap between training and test error

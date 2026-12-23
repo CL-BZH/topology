@@ -8,9 +8,13 @@ $1+nx^2\ge2\sqrt n\abs x$ (the inequality $(1-\sqrt n\abs x)^2\ge0$),
 $\abs{f_n(x)}\le\frac1{2\sqrt n}$ for every $x$, and $\frac1{2\sqrt n}\to0$.
 
 \emph{$g_n(x)=nxe^{-nx}$ on $[0,\infty)$: pointwise but not uniformly.}
-$g_n(0)=0$, and for $x>0$, $g_n(x)=te^{-t}$ with $t=nx\to\infty$, so
-$g_n(x)\to0$. The pointwise limit is $0$, the only possible uniform limit,
-but $\sup_xg_n(x)\ge g_n(\frac1n)=e^{-1}$ for every $n$.
+$g_n(0)=0$ for every $n$. For $t>0$, $e^t\ge1+t+\frac{t^2}2>\frac{t^2}2$,
+so $0<te^{-t}<\frac2t$. For $x>0$, with $t=nx$, this gives
+$0<g_n(x)<\frac2{nx}\to0$ as $n\to\infty$. So the pointwise limit is $0$,
+the only possible uniform limit
+(Proposition~\ref*{book-boundedness:prop:uniform}~(i)). But
+$\sup_x\abs{g_n(x)-0}\ge g_n(\frac1n)=1\cdot e^{-1}=e^{-1}$ for every $n$,
+so the suprema do not tend to $0$.
 
 % ---------------------------------------------------------------------
 \solution{boundedness:exr:products}
@@ -34,7 +38,11 @@ For $x\in\R$, $\dist(x,[c,d])=\max\{c-x,\,x-d,\,0\}$. For $x\in[a,b]$,
 $c-x\le c-a$ and $x-d\le b-d$, with equality at $x=a$ and $x=b$
 respectively; so $\sup_{x\in[a,b]}\dist(x,[c,d])=\max\{c-a,\,b-d,\,0\}$.
 Exchanging the roles, $\sup_{y\in[c,d]}\dist(y,[a,b])=\max\{a-c,\,d-b,\,0\}$.
-The larger of the two is $\max\{\abs{a-c},\abs{b-d}\}$.
+The larger of the two is
+\[
+  \max\{c-a,\ a-c,\ b-d,\ d-b,\ 0\}=\max\{\abs{a-c},\abs{b-d}\},
+\]
+since $\max\{t,-t\}=\abs t\ge0$.
 
 % ---------------------------------------------------------------------
 \solution{boundedness:exr:hausdorff-limit}
@@ -42,8 +50,10 @@ $K$ and $I_k$ are non-empty, closed and bounded. Since $K\subset I_k$,
 $\dist(y,I_k)=0$ for $y\in K$. Let $x\in I_k$; it lies in one of the
 intervals $J$ of $I_k$, of length $3^{-k}$. The end points of $J$ belong to
 $K$ (Proposition~\ref*{book-closure-interior:prop:cantor}), and $x$ is within
-$\frac12\cdot3^{-k}$ of one of them. So $\dist(x,K)\le\frac12\cdot3^{-k}$,
-and $h(I_k,K)\le3^{-k}\to0$.
+$\frac12\cdot3^{-k}$ of one of them. So $\dist(x,K)\le\frac12\cdot3^{-k}$
+for every $x\in I_k$. Both suprema in the definition of $h(I_k,K)$ are
+therefore at most $\frac12\cdot3^{-k}$, and
+$h(I_k,K)\le\frac12\cdot3^{-k}\le3^{-k}\to0$.
 
 % ---------------------------------------------------------------------
 \solution{boundedness:exr:cube}
