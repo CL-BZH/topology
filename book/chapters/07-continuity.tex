@@ -60,7 +60,7 @@ The following are equivalent:
 \end{enumerate}
 \end{theorem}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[>=Stealth]
   \draw[thick,gray] plot[smooth cycle,tension=0.8] coordinates
@@ -92,14 +92,34 @@ The image $f(\ball z\delta)$ (darker region) need not be a ball.}
 \end{figure}
 
 \begin{proof}
-(i)$\Leftrightarrow$(ii) is a rewording. (ii)$\Rightarrow$(iii): $V$
-contains a ball $\ball{f(z)}\eps$; take $U=\ball z\delta$.
-(iii)$\Rightarrow$(iv): given an open $V\ni f(z)$, choose $U$ as in (iii);
-$U$ contains a tail of $(x_n)$, so $V$ contains a tail of $(f(x_n))$
-(\cref{convergence:prop:criteria}). (iv)$\Rightarrow$(i): if (i) fails,
-there is $\eps>0$ such that for every $n$ some $x_n$ has
-$d(x_n,z)<\frac1n$ and $e(f(x_n),f(z))\ge\eps$. Then $x_n\to z$ and
-$f(x_n)\not\to f(z)$.
+(i)$\Leftrightarrow$(ii): $d(x,z)<\delta$ means $x\in\ball z\delta$, and
+$e(f(x),f(z))<\eps$ means $f(x)\in\ball{f(z)}\eps$. So the condition
+``$e(f(x),f(z))<\eps$ for all $x$ with $d(x,z)<\delta$'' says that $f$
+maps every point of $\ball z\delta$ into $\ball{f(z)}\eps$, that is,
+$f(\ball z\delta)\subset\ball{f(z)}\eps$.
+
+(ii)$\Rightarrow$(iii): let $V$ be an open set containing $f(z)$. There is
+$\eps>0$ with $\ball{f(z)}\eps\subset V$
+(\cref{open-closed:thm:criteria}~(i)), and by (ii) there is $\delta>0$
+with $f(\ball z\delta)\subset\ball{f(z)}\eps$. The set $U=\ball z\delta$
+is open (\cref{open-closed:thm:balls-open}~(i)), contains $z$, and
+$f(U)\subset\ball{f(z)}\eps\subset V$.
+
+(iii)$\Rightarrow$(iv): let $x_n\to z$, and let $V$ be an open set
+containing $f(z)$. Choose $U$ as in (iii). Since $U$ is an open set
+containing $z$, there is $N$ with $x_n\in U$ for all $n\ge N$
+(\cref{convergence:prop:criteria}~(iv)); then
+$f(x_n)\in f(U)\subset V$ for all $n\ge N$. So every open set containing
+$f(z)$ contains a tail of $(f(x_n))$; hence, by
+\cref{convergence:prop:criteria}~(iv) again, $f(x_n)\to f(z)$.
+
+(iv)$\Rightarrow$(i): we prove the contrapositive. Suppose $f$ is not
+continuous at $z$. Negating \cref{continuity:def:local}: there is
+$\eps>0$ such that for every $\delta>0$ some $x\in X$ has $d(x,z)<\delta$
+and $e(f(x),f(z))\ge\eps$. Taking $\delta=\frac1n$ for $n=1,2,\dots$ gives
+points $x_n$ with $d(x_n,z)<\frac1n$ and $e(f(x_n),f(z))\ge\eps$. Then
+$x_n\to z$, but $(f(x_n))$ does not converge to $f(z)$, since no term is
+in $\ball{f(z)}\eps$. So (iv) fails.
 \end{proof}
 
 \begin{intuition}
@@ -113,27 +133,57 @@ on the point $z$; when one $\delta$ works for all points, the map is
 \label{continuity:ex:local}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item A map is continuous at every isolated point $z$ of $X$: take
-        $\delta$ with $\ball z\delta=\{z\}$. In particular every map from
-        a discrete space, or from $\N\subset\R$, is continuous.
-  \item Maps that do not increase distances, such as $x\mapsto d(x,a)$,
-        $x\mapsto\dist(x,A)$, a norm, or a projection
-        $\pi_i\colon X_1\times\dots\times X_k\to X_i$ with a metric $\mu_p$,
-        are continuous at every point: take $\delta=\eps$.
-  \item The indicator function $\ind_\Q\colon\R\to\R$ is continuous
-        nowhere: every interval contains rationals and irrationals, so
-        every $z$ is the limit of sequences on which $\ind_\Q$ is $1$ and of
-        sequences on which it is $0$.
+  \item A map is continuous at every isolated point $z$ of $X$
+        (\cref{distance:def:isolated}): the other points of $X$ are at
+        distance at least $\delta=\dist(z,X\setminus\{z\})>0$ from $z$, so
+        $\ball z\delta=\{z\}$, and for every $\eps>0$ the only $x$ with
+        $d(x,z)<\delta$ is $x=z$, for which $e(f(x),f(z))=0<\eps$. In
+        particular every map from a discrete space, or from the subspace
+        $\N$ of $\R$ (where $\ball n1=\{n\}$), is continuous at every
+        point.
+  \item A map that does not increase distances,
+        $e(f(x),f(z))\le d(x,z)$ for all $x,z$, is continuous at every
+        point: take $\delta=\eps$. This covers $x\mapsto d(x,a)$ (by the
+        reverse triangle inequality $\abs{d(x,a)-d(z,a)}\le d(x,z)$),
+        $x\mapsto\dist(x,A)$ (\cref{distance:thm:lipschitz}), a norm
+        ($\abs{\norm x-\norm z}\le\norm{x-z}$), and a projection
+        $\pi_i\colon X_1\times\dots\times X_k\to X_i$ with a metric $\mu_p$
+        ($d_i(x_i,z_i)\le\mu_p(x,z)$, \cref{metric-spaces:thm:product}).
+  \item The indicator function $\ind_\Q\colon\R\to\R$ ($1$ on $\Q$, $0$
+        elsewhere) is continuous nowhere. Let $z\in\R$. For each $n$ the
+        interval $(z,z+\frac1n)$ contains a rational $q_n$ and an
+        irrational $t_n$; so $q_n\to z$ and $t_n\to z$, while
+        $\ind_\Q(q_n)=1\to1$ and $\ind_\Q(t_n)=0\to0$. If $\ind_\Q$ were
+        continuous at $z$, both sequences of values would converge to
+        $\ind_\Q(z)$ (\cref{continuity:thm:local}~(iv)), which cannot be
+        both $1$ and $0$.
   \item Let $f(x,y)=\frac{xy}{x^2+y^2}$ on $\R^2\setminus\{0\}$ and
-        $f(0,0)=\alpha$. On the line $y=mx$, $f=\frac m{1+m^2}$, a value
-        that depends on $m$; so for any $\alpha$, some sequence
-        $(\frac1n,\frac mn)\to0$ has $f(\frac1n,\frac mn)\not\to\alpha$. $f$
-        is not continuous at $0$, although, for $\alpha=0$, each partial
-        map $x\mapsto f(x,y)$ and $y\mapsto f(x,y)$ is continuous.
+        $f(0,0)=\alpha$ (\cref{continuity:fig:xy}). On the line $y=mx$,
+        for $x\ne0$,
+        \[
+          f(x,mx)=\frac{mx^2}{x^2+m^2x^2}=\frac m{1+m^2},
+        \]
+        a value that depends on the line. The points $(\frac1n,0)$ (line
+        $m=0$) and $(\frac1n,\frac1n)$ (line $m=1$) both converge to
+        $(0,0)$, with $f(\frac1n,0)=0$ and $f(\frac1n,\frac1n)=\frac12$
+        for every $n$. If $f$ were continuous at $(0,0)$, both sequences
+        of values would converge to $\alpha$, so $\alpha=0$ and
+        $\alpha=\frac12$. Hence $f$ is not continuous at $(0,0)$, whatever
+        $\alpha$ is. Yet for $\alpha=0$ each partial map $x\mapsto f(x,y)$
+        ($y$ fixed) and $y\mapsto f(x,y)$ ($x$ fixed) is continuous on
+        $\R$: for $y\ne0$ it is a quotient with denominator
+        $x^2+y^2>0$, and for $y=0$ it is the zero function. Continuity in
+        each variable separately does not give continuity.
+  \item A jump. Let $h\colon\R\to\R$ be $0$ on $(-\infty,0)$ and $1$ on
+        $[0,\infty)$. At $z=0$ the definition fails for $\eps=\frac12$:
+        for every $\delta>0$ the point $x=-\frac\delta2$ has
+        $\abs{x-0}<\delta$ and $\abs{h(x)-h(0)}=1\ge\frac12$. At every
+        $z\ne0$, $h$ is continuous: it is constant on the ball
+        $\ball z{\abs z}$.
 \end{enumerate}
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.4]
   \draw[thick,black!30] (0,0) -- (1.900,0.000);
@@ -202,6 +252,16 @@ the definitions: if $z\in A$ is an accumulation point of $A$, then $f$ is
 continuous at $z$ if and only if $\lim_{x\to z}f(x)=f(z)$; if $z$ is an
 isolated point of $A$, $f$ is continuous at $z$ in any case.
 
+For instance, let $A=\R\setminus\{1\}$ and $f(x)=\frac{x^2-1}{x-1}$ on
+$A$. The point $z=1$ is an accumulation point of $A$ that is not in $A$.
+For $x\in A$, $f(x)=x+1$, so $\abs{f(x)-2}=\abs{x-1}$; given $\eps>0$,
+$\delta=\eps$ gives $\abs{f(x)-2}<\eps$ whenever $0<\abs{x-1}<\delta$.
+Hence $\lim_{x\to1}f(x)=2$, although $f(1)$ is not defined. For the jump
+$h$ of \cref{continuity:ex:local}~(e), $\lim_{x\to0}h(x)$ does not exist:
+a limit $y$ would have to satisfy $\abs{0-y}<\frac12$ (values at points
+$x<0$ close to $0$) and $\abs{1-y}<\frac12$ (points $x>0$), which is
+impossible since $\abs{0-y}+\abs{1-y}\ge1$.
+
 % =====================================================================
 \section{Continuous maps}
 \label{continuity:sec:global}
@@ -222,24 +282,60 @@ Such an $f$ is called \emph{continuous}.
 \end{theorem}
 
 \begin{proof}
-(i)$\Leftrightarrow$(vi) by \cref{continuity:thm:local}.
+We prove (i)$\Leftrightarrow$(vi), then
+(i)$\Rightarrow$(ii)$\Rightarrow$(iv)$\Rightarrow$(i), then
+(ii)$\Leftrightarrow$(iii), and finally
+(vi)$\Rightarrow$(v)$\Rightarrow$(iii); together these give all the
+equivalences.
 
-(i)$\Rightarrow$(ii): let $V$ be open and $z\in f^{-1}(V)$. By
-\cref{continuity:thm:local}~(iii) there is an open $U\ni z$ with
-$f(U)\subset V$, that is, $U\subset f^{-1}(V)$. So $f^{-1}(V)$ contains an
-open set around each of its points, and is a union of open sets.
+(i)$\Leftrightarrow$(vi): this is
+\cref{continuity:thm:local}~(i)$\Leftrightarrow$(iv), applied at each
+point $x$ of $X$.
 
-(ii)$\Leftrightarrow$(iii) because $f^{-1}(Y\setminus S)=X\setminus
-f^{-1}(S)$. (ii)$\Rightarrow$(iv) because balls are open.
-(iv)$\Rightarrow$(i): $f^{-1}(\ball{f(z)}\eps)$ is an open set containing
-$z$, so it contains a ball $\ball z\delta$.
+(i)$\Rightarrow$(ii): let $V\subset Y$ be open and $z\in f^{-1}(V)$, so
+that $f(z)\in V$. By \cref{continuity:thm:local}~(iii) there is an open
+set $U_z$ containing $z$ with $f(U_z)\subset V$, that is,
+$U_z\subset f^{-1}(V)$. Then $f^{-1}(V)$ is the union of the open sets
+$U_z$, $z\in f^{-1}(V)$; therefore, by \cref{open-closed:thm:topology},
+$f^{-1}(V)$ is open.
 
-(vi)$\Rightarrow$(v): if $x\in\cl A$, some sequence $a_n\in A$ converges to
-$x$, so $f(a_n)\to f(x)$ and $f(x)\in\cl{f(A)}$
-(\cref{convergence:thm:closure}). (v)$\Rightarrow$(iii): let $F$ be closed
-and $A=f^{-1}(F)$. Then $f(\cl A)\subset\cl{f(A)}\subset\cl F=F$, so
-$\cl A\subset f^{-1}(F)=A$, and $A$ is closed.
+(ii)$\Rightarrow$(iv): an open ball is an open set.
+
+(iv)$\Rightarrow$(i): let $z\in X$ and $\eps>0$. The set
+$f^{-1}(\ball{f(z)}\eps)$ is open by (iv) and contains $z$, so it
+contains a ball $\ball z\delta$. Then
+$f(\ball z\delta)\subset\ball{f(z)}\eps$, which is
+\cref{continuity:thm:local}~(ii): $f$ is continuous at $z$.
+
+(ii)$\Leftrightarrow$(iii): for every $S\subset Y$,
+$f^{-1}(Y\setminus S)=X\setminus f^{-1}(S)$, because
+$f(x)\notin S$ means $x\notin f^{-1}(S)$. Suppose (ii) and let $F$ be
+closed in $Y$. Then $Y\setminus F$ is open, so
+$X\setminus f^{-1}(F)=f^{-1}(Y\setminus F)$ is open, and $f^{-1}(F)$ is
+closed (\cref{open-closed:thm:criteria}~(iii)). The proof of
+(iii)$\Rightarrow$(ii) is the same with ``open'' and ``closed''
+exchanged.
+
+(vi)$\Rightarrow$(v): let $A\subset X$ and $x\in\cl A$. Some sequence
+$(a_n)$ of points of $A$ converges to $x$
+(\cref{convergence:thm:closure}~(i)). By (vi), $f(a_n)\to f(x)$, and the
+points $f(a_n)$ belong to $f(A)$; hence $f(x)\in\cl{f(A)}$, by
+\cref{convergence:thm:closure}~(i) again.
+
+(v)$\Rightarrow$(iii): let $F\subset Y$ be closed and $A=f^{-1}(F)$, so
+that $f(A)\subset F$. By (v) and the monotonicity of the closure
+(\cref{closure-interior:prop:monotone}),
+\[
+  f(\cl A)\subset\cl{f(A)}\subset\cl F=F .
+\]
+So every point of $\cl A$ is sent into $F$:
+$\cl A\subset f^{-1}(F)=A$. Hence $A=\cl A$ is closed.
 \end{proof}
+
+In (v) the inclusion can be strict: for $f=\exp\colon\R\to\R$ and $A=\R$,
+$f(\cl A)=(0,\infty)$ while $\cl{f(A)}=[0,\infty)$. Criterion (v) says that
+a continuous map sends points adherent to $A$ to points adherent to
+$f(A)$.
 
 \begin{keyidea}
 Continuous maps pull open sets back to open sets and closed sets back to
@@ -258,6 +354,41 @@ $\{c\}$. For instance, the unit sphere $\{x:\norm x=1\}$ of a normed space is
 closed, and the set of $(x,y)\in\R^2$ with $xy>1$ is open, once we know that
 $(x,y)\mapsto xy$ is continuous (\cref{continuity:prop:algebra}).
 Compare the direct proofs of \cref{open-closed:exr:classify}.
+\Cref{continuity:fig:preimage} shows the case $g(x)=x^3-x$ on $\R$ and
+$c=0$: since $g(x)=x(x-1)(x+1)$,
+\[
+  \{g<0\}=(-\infty,-1)\cup(0,1),\qquad
+  \{g\le0\}=(-\infty,-1]\cup[0,1],\qquad\{g=0\}=\{-1,0,1\}.
+\]
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9cm,height=4.6cm,xmin=-1.6,xmax=1.6,ymin=-0.75,ymax=0.75,
+  axis lines=middle,xtick=\empty,ytick=\empty,clip=false]
+  \addplot[thick,bookaccent,domain=-1.26:1.26,samples=120] {x^3-x};
+  \draw[line width=2.4pt,bookdef] (axis cs:-1.6,0) -- (axis cs:-1,0);
+  \draw[line width=2.4pt,bookdef] (axis cs:0,0) -- (axis cs:1,0);
+  \draw[bookdef,fill=white] (axis cs:-1,0) circle (2pt);
+  \draw[bookdef,fill=white] (axis cs:0,0) circle (2pt);
+  \draw[bookdef,fill=white] (axis cs:1,0) circle (2pt);
+  \node[bookaccent,font=\small,anchor=west] at (axis cs:1.28,0.7) {$g$};
+  \node[font=\small,anchor=north west] at (axis cs:-1,-0.02) {$-1$};
+  \node[font=\small,anchor=north east] at (axis cs:0,-0.02) {$0$};
+  \node[font=\small,anchor=north west] at (axis cs:1.02,-0.02) {$1$};
+  \node[bookdef,font=\small,above] at (axis cs:-1.35,0.02) {$\{g<0\}$};
+  \node[bookdef,font=\small,above] at (axis cs:0.5,0.02) {$\{g<0\}$};
+\end{axis}
+\end{tikzpicture}
+\caption{The function $g(x)=x^3-x$ (blue curve) and the set $\{g<0\}$
+(thick green, on the horizontal axis): the points over which the graph is
+below the axis. It is the open set $(-\infty,-1)\cup(0,1)$; the three
+white dots $-1,0,1$, where $g=0$, do not belong to it.}
+\label{continuity:fig:preimage}
+\end{figure}
+For a discontinuous function the conclusion can fail, and this is how
+criterion (ii) detects a jump: for the step function $h$ of
+\cref{continuity:ex:local}~(e), $\{h>\frac12\}=[0,\infty)$ is not open,
+although $(\frac12,\infty)$ is.
 \end{example}
 
 \begin{pitfall}[Images are not preimages]
@@ -281,11 +412,33 @@ into the subspace $Y_0$ if and only if it is continuous as a map into $Y$.
 \end{proposition}
 
 \begin{proof}
-$(g\circ f)^{-1}(W)=f^{-1}(g^{-1}(W))$. For the restriction,
-$(f|_S)^{-1}(V)=S\cap f^{-1}(V)$, open in $S$
-(\cref{open-closed:thm:subspace}). For the codomain, the distances
-$e(f(x),f(z))$ are the same in $Y_0$ and in $Y$.
+\emph{Composition.} Let $W\subset Z$ be open. Then $g^{-1}(W)$ is open in
+$Y$ because $g$ is continuous, and
+$(g\circ f)^{-1}(W)=f^{-1}\bigl(g^{-1}(W)\bigr)$ is open in $X$ because
+$f$ is continuous. So $g\circ f$ is continuous
+(\cref{continuity:thm:global}~(ii)).
+
+\emph{Restriction.} Let $V\subset Y$ be open. Then
+$(f|_S)^{-1}(V)=\{x\in S:f(x)\in V\}=S\cap f^{-1}(V)$, the trace on $S$ of
+the open set $f^{-1}(V)$ of $X$; therefore, by
+\cref{open-closed:thm:subspace}~(i), $(f|_S)^{-1}(V)$ is open in $S$.
+
+\emph{Codomain.} \Cref{continuity:def:local} involves the codomain only
+through the distances $e(f(x),f(z))$, which are the same numbers in the
+subspace $Y_0$ and in $Y$.
 \end{proof}
+
+\begin{pitfall}[Continuity of a restriction]
+The continuity of $f|_S$ says nothing about the continuity of $f$ at the
+points of $S$. The restriction of $\ind_\Q$ to $\Q$ is the constant $1$,
+which is continuous on the space $\Q$; but $\ind_\Q\colon\R\to\R$ is
+continuous at no point, in particular at no point of $\Q$
+(\cref{continuity:ex:local}~(c)). The restriction only sees the points of
+$S$: sequences of irrationals converging to a rational are sequences of
+$\R$, not of $\Q$. The gluing theorem below
+(\cref{continuity:thm:gluing}) says when continuous restrictions do add
+up to a continuous map.
+\end{pitfall}
 
 \begin{proposition}[Maps into products]
 \label{continuity:prop:product}
@@ -295,10 +448,21 @@ component $f_i=\pi_i\circ f$ is continuous.
 \end{proposition}
 
 \begin{proof}
-If $f$ is continuous, so is $\pi_i\circ f$. Conversely, if each $f_i$ is
-continuous and $x_n\to x$, then $f_i(x_n)\to f_i(x)$ for each $i$, so
-$f(x_n)\to f(x)$ (\cref{convergence:thm:product}).
+The projection $\pi_i\colon P\to Y_i$ is continuous
+(\cref{continuity:ex:local}~(b)). So if $f$ is continuous, then
+$f_i=\pi_i\circ f$ is continuous (\cref{continuity:prop:composition}).
+Conversely, suppose each $f_i$ is continuous and let $x_n\to x$ in $X$.
+Then $f_i(x_n)\to f_i(x)$ in $Y_i$ for each $i$: the $i$-th coordinate of
+$f(x_n)$ converges to the $i$-th coordinate of $f(x)$. Therefore, by
+\cref{convergence:thm:product}, $f(x_n)\to f(x)$ in $P$; hence $f$ is
+continuous (\cref{continuity:thm:global}~(vi)).
 \end{proof}
+
+For instance $t\mapsto(\cos t,\sin t)$ is continuous from $\R$ to $\R^2$
+because $\cos$ and $\sin$ are continuous. There is no such statement for
+maps \emph{out of} a product: by \cref{continuity:ex:local}~(d), a function
+on $\R^2$ can be continuous in each variable separately without being
+continuous.
 
 \begin{proposition}[Algebraic operations]
 \label{continuity:prop:algebra}
@@ -317,19 +481,50 @@ Let $V$ be a normed space over $\K$.
 \end{proposition}
 
 \begin{proof}
-(i) By sequences and \cref{convergence:prop:algebra}.
-(ii) $f+g$ is addition composed with $x\mapsto(f(x),g(x))$, continuous by
-\cref{continuity:prop:product}; likewise $\lambda f$ and $fg$. Next,
-$\abs f$ is the norm composed with $f$, and
-$\max\{f,g\}=\frac12(f+g+\abs{f-g})$, $\min\{f,g\}=\frac12(f+g-\abs{f-g})$.
-For the quotient it suffices that $y\mapsto\frac1y$ is continuous on
-$\K\setminus\{0\}$ (then $\frac fg=f\cdot\frac1g$): if $y_n\to y\ne0$, then $\abs{y_n}\ge\frac{\abs y}2$ for
-large $n$, and $\abs{\frac1{y_n}-\frac1y}=\frac{\abs{y-y_n}}{\abs{y_n}\abs y}
-\le\frac{2\abs{y_n-y}}{\abs y^2}\to0$.
-(iii) Constants and coordinates (projections) are continuous, and
-polynomials are built from them by sums and products, so they are continuous
-by (ii); a rational function is a quotient of polynomials, continuous where
-the denominator does not vanish by (ii).
+(i) We use the sequence criterion (\cref{continuity:thm:global}~(vi)).
+Let $(x_n,y_n)\to(x,y)$ in $V\times V$. Then $x_n\to x$ and $y_n\to y$ in
+$V$ (\cref{convergence:thm:product}), so $x_n+y_n\to x+y$
+(\cref{convergence:prop:algebra}): addition is continuous. In the same
+way, if $(\lambda_n,x_n)\to(\lambda,x)$ in $\K\times V$, then
+$\lambda_n\to\lambda$ and $x_n\to x$, so $\lambda_nx_n\to\lambda x$; and if
+$x_n\to x$ in $V$, then $\norm{x_n}\to\norm x$
+(\cref{convergence:prop:algebra} again).
+
+(ii) The map $x\mapsto(f(x),g(x))$ from $X$ to $V\times V$ is continuous
+because its components are (\cref{continuity:prop:product}), and $f+g$ is
+this map followed by addition; so $f+g$ is continuous
+(\cref{continuity:prop:composition}). Likewise $\lambda f$ is
+$x\mapsto(\lambda(x),f(x))$ followed by scalar multiplication. For
+$f,g\colon X\to\K$, the product $fg$ is the case $V=\K$ of $\lambda f$,
+and $\abs f$ is $f$ followed by the norm $\abs\cdot$ of $\K$. For real
+$f,g$, the function $f-g=f+(-1)g$ is continuous, hence so are
+\[
+  \max\{f,g\}=\tfrac12\bigl(f+g+\abs{f-g}\bigr),\qquad
+  \min\{f,g\}=\tfrac12\bigl(f+g-\abs{f-g}\bigr)
+\]
+(if $f(x)\ge g(x)$, then $\abs{f(x)-g(x)}=f(x)-g(x)$ and the first
+expression is $f(x)$, the second $g(x)$; if $f(x)<g(x)$ the roles are
+exchanged).
+
+For the quotient, we first show that $\iota(y)=\frac1y$ is continuous on
+$\K\setminus\{0\}$. Let $y_n\to y$ with $y_n,y\ne0$. For large $n$,
+$\abs{y_n-y}<\frac{\abs y}2$, so
+$\abs{y_n}\ge\abs y-\abs{y_n-y}>\frac{\abs y}2$, and
+\[
+  \Bigl|\frac1{y_n}-\frac1y\Bigr|=\frac{\abs{y-y_n}}{\abs{y_n}\abs y}
+  \le\frac{2}{\abs y^2}\,\abs{y_n-y}\to0 .
+\]
+On the subspace $\{g\ne0\}$ of $X$, the restriction of $g$ is continuous
+with values in $\K\setminus\{0\}$, so $\frac1g=\iota\circ g$ is continuous
+there (\cref{continuity:prop:composition}), and
+$\frac fg=f\cdot\frac1g$ is continuous as a product.
+
+(iii) On $\K^n$, constant maps are continuous (take any $\delta$), and so
+are the coordinate maps $x\mapsto x_i$, which are projections
+(\cref{continuity:ex:local}~(b)). A polynomial is obtained from constants
+and coordinates by finitely many sums and products, so it is continuous by
+(ii). A rational function is a quotient of two polynomials; therefore, by
+(ii), it is continuous on the set where the denominator does not vanish.
 \end{proof}
 
 The elementary functions of calculus ($\exp$, $\log$, $\sin$, $\cos$, roots,
@@ -344,15 +539,64 @@ $f|_{A_i}$ is continuous, then $f$ is continuous.
 \end{theorem}
 
 \begin{proof}
-\emph{Closed pieces.} Let $F\subset Y$ be closed. Then
-$f^{-1}(F)=\bigcup_i(f|_{A_i})^{-1}(F)$. Each $(f|_{A_i})^{-1}(F)$ is closed
-in $A_i$, hence closed in $X$ since $A_i$ is closed
-(\cref{open-closed:thm:subspace}~(iii)). A finite union of closed sets is
-closed.
+For every $S\subset Y$, since the pieces cover $X$,
+\[
+  f^{-1}(S)=\bigcup_i\bigl(A_i\cap f^{-1}(S)\bigr)
+  =\bigcup_i(f|_{A_i})^{-1}(S) .
+\]
+
+\emph{Closed pieces.} Let $F\subset Y$ be closed. Each
+$(f|_{A_i})^{-1}(F)$ is closed in the subspace $A_i$, because $f|_{A_i}$
+is continuous (\cref{continuity:thm:global}~(iii)); since $A_i$ is closed
+in $X$, it is closed in $X$ (\cref{open-closed:thm:subspace}~(iii)). So
+$f^{-1}(F)$ is a union of $m$ closed sets of $X$; therefore, by
+\cref{open-closed:thm:topology}, $f^{-1}(F)$ is closed. Hence $f$ is
+continuous (\cref{continuity:thm:global}~(iii)).
 
 \emph{Open pieces.} Let $V\subset Y$ be open. Each $(f|_{A_i})^{-1}(V)$ is
-open in $A_i$, hence in $X$, and $f^{-1}(V)$ is their union.
+open in $A_i$, hence open in $X$ because $A_i$ is open
+(\cref{open-closed:thm:subspace}~(iii)). So $f^{-1}(V)$ is a union of open
+sets of $X$, which is open, whatever the number of pieces. Hence $f$ is
+continuous (\cref{continuity:thm:global}~(ii)).
 \end{proof}
+
+The theorem is used to \emph{define} maps by cases: if $g_i\colon A_i\to Y$
+are continuous and $g_i=g_j$ on $A_i\cap A_j$ for all $i,j$, then
+$f(x)=g_i(x)$ for $x\in A_i$ is a well-defined map on $X$, with
+$f|_{A_i}=g_i$, and the theorem applies.
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[scale=1.1,>=Stealth]
+  \draw[->,gray] (-2.2,0) -- (2.3,0) node[below,black,font=\small] {$x$};
+  \draw[->,gray] (0,-0.4) -- (0,2.1);
+  \draw[very thick,bookaccent] (-2.1,0) -- (0,0);
+  \draw[very thick,bookdef] (0,0) -- (1.9,1.9);
+  \fill[bookpitfall] (0,0) circle (2pt);
+  \node[bookaccent,font=\small,above] at (-1.2,0.05) {$0$ on $(-\infty,0]$};
+  \node[bookdef,font=\small,anchor=west] at (1.25,1.0) {$x$ on $[0,\infty)$};
+  \node[font=\small] at (0,-0.75) {two closed pieces: continuous};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=1.1,>=Stealth]
+  \draw[->,gray] (-2.2,0) -- (2.3,0) node[below,black,font=\small] {$x$};
+  \draw[->,gray] (0,-0.4) -- (0,2.1);
+  \draw[very thick,bookaccent] (-2.1,0) -- (0,0);
+  \draw[very thick,bookdef] (0,1) -- (2.1,1);
+  \draw[bookaccent,fill=white] (0,0) circle (2pt);
+  \fill[bookdef] (0,1) circle (2pt);
+  \node[bookaccent,font=\small,above] at (-1.2,0.05) {$0$ on $(-\infty,0)$};
+  \node[bookdef,font=\small,above] at (1.15,1.05) {$1$ on $[0,\infty)$};
+  \node[font=\small] at (0,-0.75) {one piece is not closed: a jump};
+\end{tikzpicture}
+\caption{Gluing two continuous pieces on $\R$. Left: the pieces
+$(-\infty,0]$ and $[0,\infty)$ are both closed and the two formulas agree
+at their common point $0$ (red dot); the glued map $\max\{0,x\}$ is
+continuous. Right: the pieces $(-\infty,0)$ and $[0,\infty)$ cover $\R$
+and each restriction is constant, but the first piece is not closed and
+the second is not open; the glued map jumps at $0$
+(\cref{continuity:ex:gluing}~(a) and~(c)).}
+\label{continuity:fig:gluing}
+\end{figure}
 
 \begin{example}[The hypotheses matter]
 \label{continuity:ex:gluing}
@@ -363,8 +607,10 @@ open in $A_i$, hence in $X$, and $f^{-1}(V)$ is their union.
         not. The first piece is open but not closed and the second closed
         but not open, so neither case of the theorem applies.
   \item Infinitely many closed pieces do not suffice: on $\R$, the pieces
-        $\{x\}$, $x\in\R$, are closed, and every restriction of every map to
-        a point is continuous.
+        $\{x\}$, $x\in\R$, are closed and cover $\R$, and the restriction
+        of any map to a one-point space is continuous. If the theorem held
+        for these pieces, every map $\R\to\R$ would be continuous, and
+        $\ind_\Q$ is not.
   \item The function $\operatorname{ReLU}(x)=\max\{0,x\}$ is continuous by
         gluing $0$ on $(-\infty,0]$ and $x$ on $[0,\infty)$; it is also
         $\max\{0,x\}$ in the sense of \cref{continuity:prop:algebra}.
@@ -403,30 +649,59 @@ equivalent:
 \end{theorem}
 
 \begin{proof}
-(i)$\Rightarrow$(ii) is clear. (ii)$\Rightarrow$(iii): with $\eps=1$ there
-is $\delta>0$ such that $\norm x<\delta$ implies $\norm{Tx}<1$. For $x\ne0$,
-the vector $y=\frac\delta{2\norm x}x$ has $\norm y<\delta$, so
-$\norm{Ty}<1$, that is, $\norm{Tx}<\frac2\delta\norm x$. Take
-$C=\frac2\delta$. (iii)$\Rightarrow$(i):
-$\norm{Tx-Tz}=\norm{T(x-z)}\le C\norm{x-z}$; take $\delta=\frac\eps C$ (or
-any $\delta$ if $C=0$).
+(i)$\Rightarrow$(ii): continuity at every point includes the point $0$.
+
+(ii)$\Rightarrow$(iii): since $T$ is linear, $T0=0$. Continuity at $0$
+with $\eps=1$ gives $\delta>0$ such that $\norm x<\delta$ implies
+$\norm{Tx}=\norm{Tx-T0}<1$. Let $x\ne0$. The vector
+$y=\frac\delta{2\norm x}\,x$ has norm $\frac\delta2<\delta$, so
+$\norm{Ty}<1$. By linearity $Ty=\frac\delta{2\norm x}\,Tx$, so
+\[
+  \norm{Tx}=\frac{2\norm x}\delta\,\norm{Ty}<\frac2\delta\,\norm x .
+\]
+For $x=0$ both sides of $\norm{Tx}\le\frac2\delta\norm x$ are $0$. So
+(iii) holds with $C=\frac2\delta$.
+
+(iii)$\Rightarrow$(i): for $x,z\in V$, by linearity,
+\[
+  \norm{Tx-Tz}=\norm{T(x-z)}\le C\norm{x-z} .
+\]
+Given $\eps>0$, take $\delta=\frac\eps C$ if $C>0$ (and any $\delta$ if
+$C=0$): $\norm{x-z}<\delta$ implies $\norm{Tx-Tz}<\eps$. So $T$ is
+continuous at every $z$.
 \end{proof}
+
+``Bounded'' here does not mean that $T(V)$ is a bounded set (for $T\ne0$
+it never is, since $\norm{T(\lambda x)}=\abs\lambda\norm{Tx}$): it means
+that $T$ is bounded on the unit ball, $\norm{Tx}\le C$ when
+$\norm x\le1$. The step (ii)$\Rightarrow$(iii) is where linearity turns
+information near $0$ into information everywhere, by rescaling $x$.
 
 \begin{example}
 \label{continuity:ex:linear}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item Every linear map $T\colon\K^n\to W$ is continuous, for any $d_p$ on
-        $\K^n$: writing $x=\sum_ix_ie_i$,
-        $\norm{Tx}\le\sum_i\abs{x_i}\norm{Te_i}\le M\norm x_1\le nM\norm
-        x_p$ with $M=\max_i\norm{Te_i}$
-        (\cref{metric-spaces:prop:norm-comparison}).
-  \item On the space of polynomials on $[0,1]$ with the supremum norm,
-        differentiation is linear and not continuous:
-        $\norm{t^n}_\infty=1$ while $\norm{nt^{n-1}}_\infty=n$.
-  \item On $\Cont[0,1]$, the map $f\mapsto\int_0^1f$ is continuous for the
-        supremum norm and for the norm $\norm f_1=\int_0^1\abs f$, since
-        $\abs{\int f}\le\norm f_1\le\norm f_\infty$. The evaluation
+  \item Every linear map $T\colon\K^n\to W$ is continuous, for any norm
+        $\norm\cdot_p$ on $\K^n$. Let $e_1,\dots,e_n$ be the standard
+        basis and $M=\max_i\norm{Te_i}$. For $x=\sum_ix_ie_i$,
+        \[
+          \norm{Tx}=\Bigl\|\sum_{i=1}^nx_i\,Te_i\Bigr\|
+          \le\sum_{i=1}^n\abs{x_i}\norm{Te_i}\le M\norm x_1
+          \le nM\norm x_\infty\le nM\norm x_p
+        \]
+        (\cref{metric-spaces:prop:norm-comparison}): $T$ is bounded, with
+        $C=nM$.
+  \item On the space of polynomial functions on $[0,1]$ with the supremum
+        norm, differentiation $D$ is linear and not continuous. For
+        $p_n(t)=t^n$, $\norm{p_n}_\infty=1$, while $Dp_n(t)=nt^{n-1}$ has
+        $\norm{Dp_n}_\infty=n$. A constant $C$ with
+        $\norm{Dp}_\infty\le C\norm p_\infty$ for all $p$ would satisfy
+        $n\le C$ for every $n$; there is none.
+  \item On $\Cont[0,1]$, the map $f\mapsto\int_0^1f$ is linear, and
+        continuous for the supremum norm and for the norm
+        $\norm f_1=\int_0^1\abs f$, since
+        $\abs{\int_0^1f}\le\int_0^1\abs f=\norm f_1\le\norm f_\infty$
+        ($C=1$ in both cases). The evaluation
         $f\mapsto f(0)$ is continuous for $\norm\cdot_\infty$ but not for
         $\norm\cdot_1$ (\cref{continuity:exr:evaluation}).
 \end{enumerate}
@@ -449,13 +724,16 @@ $f$ is \emph{open} if $f(U)$ is open for every open $U\subset X$, and
 continuous; $X$ and $Y$ are then \emph{homeomorphic}.
 \end{definition}
 
-A continuous bijection is a homeomorphism if and only if it is open, if and
-only if it is closed: for a bijection, $f(U)=(f^{-1})^{-1}(U)$, and images of
-complements are complements of images. A homeomorphism identifies the open
-sets of $X$ with those of $Y$, so it preserves everything defined from open
-sets: convergence of sequences, closures, continuity of maps, and the
-properties of \cref{ch:connectedness,ch:compactness}. It need not preserve
-distances, boundedness or Cauchy sequences.
+A continuous bijection $f$ is a homeomorphism if and only if $f$ is
+open, if and only if $f$ is closed. To see this, let $g=f^{-1}\colon Y\to X$.
+For $U\subset X$, the preimage of $U$ under $g$ is
+$g^{-1}(U)=\{y\in Y:f^{-1}(y)\in U\}=f(U)$. By
+\cref{continuity:thm:global}~(ii), $g$ is continuous if and only if
+$g^{-1}(U)=f(U)$ is open for every open $U\subset X$, that is, if and only
+if $f$ is open; and by \cref{continuity:thm:global}~(iii), if and only if
+$g^{-1}(F)=f(F)$ is closed for every closed $F\subset X$, that is, if and
+only if $f$ is closed. (For maps that are not bijective, ``open'' and
+``closed'' are different conditions: \cref{continuity:ex:homeo}~(b).)
 
 \begin{example}
 \label{continuity:ex:homeo}
@@ -470,20 +748,29 @@ distances, boundedness or Cauchy sequences.
         $\psi(\phi(x))=\frac x{1-\abs x}\cdot(1-\abs x)=x$; for $y\in\R$,
         $1-\abs{\psi(y)}=\frac1{1+\abs y}$, so $\phi(\psi(y))=y$. A bounded
         space is homeomorphic to an unbounded one.
-  \item The projection $\pi_1\colon\R^2\to\R$ is open
-        (\cref{continuity:exr:projection}) but not closed: it sends the
-        closed hyperbola $\{xy=1\}$ to $\R\setminus\{0\}$.
-  \item The map $t\mapsto(\cos t,\sin t)$ from $[0,2\pi)$ onto the unit
-        circle is a continuous bijection, but not a homeomorphism: the
-        points $(\cos t,\sin t)$ with $t$ close to $2\pi$ converge to
-        $(1,0)$, the image of $0$, while $t\not\to0$.
+  \item The projection $\pi_1\colon\R^2\to\R$, $\pi_1(x,y)=x$, is open
+        (\cref{continuity:exr:projection}) but not closed: the hyperbola
+        $H=\{(x,y):xy=1\}$ is closed in $\R^2$
+        (\cref{continuity:ex:inequalities}), and
+        $\pi_1(H)=\R\setminus\{0\}$ (a point $x$ is the first coordinate
+        of a point of $H$ exactly when $x\ne0$, the point being
+        $(x,\frac1x)$), which is not closed in $\R$.
+  \item The map $f(t)=(\cos t,\sin t)$ from $[0,2\pi)$ onto the unit
+        circle is a continuous bijection, but not a homeomorphism
+        (\cref{continuity:fig:homeo}, right). Let $t_n=2\pi-\frac1n$. By
+        continuity of $\cos$ and $\sin$ on $\R$, the points
+        $f(t_n)$ converge to $(\cos2\pi,\sin2\pi)=(1,0)=f(0)$. But
+        $f^{-1}(f(t_n))=t_n$ does not converge to $f^{-1}(1,0)=0$:
+        $\abs{t_n-0}\ge2\pi-1$ for every $n$. So
+        $f^{-1}$ is not continuous at $(1,0)$
+        (\cref{continuity:thm:local}~(iv)).
 \end{enumerate}
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=6.4cm,height=6cm,xmin=-1.15,xmax=1.15,ymin=-6,ymax=6,
+\begin{axis}[width=6cm,height=4.6cm,xmin=-1.15,xmax=1.15,ymin=-6,ymax=6,
   axis lines=middle,xtick={-1,1},ytick={-4,4},tick label style={font=\small},
   clip=true]
   \addplot[thick,bookaccent,domain=-0.86:0.86,samples=150] {x/(1-abs(x))};
@@ -491,7 +778,7 @@ distances, boundedness or Cauchy sequences.
   \draw[dashed,gray] (axis cs:1,-6) -- (axis cs:1,6);
 \end{axis}
 \end{tikzpicture}\hfill
-\begin{tikzpicture}[scale=1.25,>=Stealth]
+\begin{tikzpicture}[scale=1.05,>=Stealth]
   \draw[thick] (0,-1.75) -- (3.1,-1.75);
   \fill[bookpitfall] (0,-1.75) circle (1.8pt) node[below,font=\small] {$0$};
   \draw[bookaccent,fill=white] (3.1,-1.75) circle (1.8pt) node[below,font=\small,black] {$2\pi$};
@@ -501,14 +788,18 @@ distances, boundedness or Cauchy sequences.
   \foreach \t in {2.75,2.9,3.0} {\fill[bookaccent] ({1.55+cos(deg(\t*2*pi/3.1))},{sin(deg(\t*2*pi/3.1))}) circle (1.3pt);}
   \draw[->,gray] (2.9,-1.6) to[bend right=30] (2.5,-0.45);
 \end{tikzpicture}
-\caption{Two maps of \cref{continuity:ex:homeo}. Left: $x\mapsto\frac x{1-\abs x}$
-stretches the bounded interval $(-1,1)$ onto all of $\R$, homeomorphically.
-Right: $t\mapsto(\cos t,\sin t)$ wraps $[0,2\pi)$ once around the circle,
-bijectively, but the points $t$ close to $2\pi$ (blue) land next to $(1,0)$,
-the image of $0$ (red), although they are far from $0$: the inverse map is not
-continuous at $(1,0)$.}
+\caption{Left, for (a): $x\mapsto\frac x{1-\abs x}$ stretches $(-1,1)$ onto
+$\R$. Right, for (c): $t\mapsto(\cos t,\sin t)$ wraps $[0,2\pi)$ once
+around the circle; the points $t$ close to $2\pi$ (blue) land next to
+$(1,0)$, the image of $0$ (red), although they are far from $0$.}
 \label{continuity:fig:homeo}
 \end{figure}
+
+A homeomorphism identifies the open
+sets of $X$ with those of $Y$, so it preserves everything defined from open
+sets: convergence of sequences, closures, continuity of maps, and the
+properties of \cref{ch:connectedness,ch:compactness}. It need not preserve
+distances, boundedness or Cauchy sequences.
 
 \begin{definition}[Topological property]
 \label{continuity:def:topological-property}
@@ -548,18 +839,29 @@ is continuous.
 \end{theorem}
 
 \begin{proof}
-Let $z\in X$ and $\eps>0$. Choose $n$ with $e(f_n(x),f(x))<\frac\eps3$ for
-all $x$, and then $\delta>0$ with $e(f_n(x),f_n(z))<\frac\eps3$ when
-$d(x,z)<\delta$. For such $x$,
+Let $z\in X$ and $\eps>0$. By uniform convergence
+(\cref{boundedness:def:uniform}), there is an index $n$ with
+$\sup_{x\in X}e(f_n(x),f(x))<\frac\eps3$; we fix this one $n$. The map
+$f_n$ is continuous at $z$, so there is $\delta>0$ with
+$e(f_n(x),f_n(z))<\frac\eps3$ whenever $d(x,z)<\delta$. For such $x$, the
+triangle inequality through $f_n(x)$ and $f_n(z)$ gives
 \[
-  e(f(x),f(z))\le e(f(x),f_n(x))+e(f_n(x),f_n(z))+e(f_n(z),f(z))<\eps .
-\qedhere
+  e(f(x),f(z))\le\underbrace{e(f(x),f_n(x))}_{<\eps/3}
+  +\underbrace{e(f_n(x),f_n(z))}_{<\eps/3}
+  +\underbrace{e(f_n(z),f(z))}_{<\eps/3}<\eps .
 \]
+So $f$ is continuous at $z$.
 \end{proof}
 
-This is the ``$\frac\eps3$ argument''. Pointwise limits of continuous
-maps need not be continuous: $t^n$ on $[0,1]$
-(\cref{boundedness:ex:pointwise}).
+This is the ``$\frac\eps3$ argument''. The first and the third terms are
+small because $f_n$ is close to $f$ \emph{at every point at once}, in
+particular at the unknown point $x$; this is exactly what uniform
+convergence provides and pointwise convergence does not. Pointwise limits
+of continuous maps need not be continuous: the functions $t^n$ on $[0,1]$
+are continuous, and their pointwise limit is $0$ on $[0,1)$ and $1$ at
+$1$ (\cref{boundedness:ex:pointwise}~(a)). There the first term cannot be
+controlled: for a fixed $n$, the points $x<1$ close to $z=1$ have
+$\abs{f(x)-f_n(x)}=x^n$ close to $1$.
 
 \begin{definition}[Bounded continuous functions]
 \label{continuity:def:cb}
@@ -574,9 +876,15 @@ $\Cont_b(X,Y)$ is closed in $\Bnd(X,Y)$.
 \end{corollary}
 
 \begin{proof}
-A limit in $\Bnd(X,Y)$ of a sequence in $\Cont_b(X,Y)$ is a uniform limit
-of continuous maps (\cref{boundedness:prop:uniform}), hence continuous;
-apply \cref{convergence:thm:closure}~(iii).
+Let $(f_n)$ be a sequence in $\Cont_b(X,Y)$ that converges in
+$\Bnd(X,Y)$ to some $f\in\Bnd(X,Y)$. Convergence in
+$(\Bnd(X,Y),d_\infty)$ is uniform convergence
+(\cref{boundedness:prop:uniform}~(iii)), so $f$ is a uniform limit of
+continuous maps; therefore, by \cref{continuity:thm:uniform-limit}, $f$ is
+continuous, and $f\in\Cont_b(X,Y)$. So $\Cont_b(X,Y)$ contains the limit
+of each of its sequences that converges in $\Bnd(X,Y)$; hence, by
+\cref{convergence:thm:closure}~(iii), $\Cont_b(X,Y)$ is closed in
+$\Bnd(X,Y)$.
 \end{proof}
 
 The space $\Bnd(X,Y)$ does not depend on the metric $d$ of $X$, while
@@ -594,20 +902,37 @@ $\{u<\frac12\}$ and $\{u>\frac12\}$.
 \end{proposition}
 
 \begin{proof}
-The denominator is continuous and never $0$: if it were $0$ at $x$, then
-$\dist(x,A)=\dist(x,B)=0$, so $x\in\cl A\cap\cl B=A\cap B=\varnothing$.
-So $u$ is continuous (\cref{continuity:prop:algebra}). $u(x)=0$ if and only
-if $\dist(x,A)=0$, that is, $x\in A$; $u(x)=1$ if and only if $\dist(x,B)=0$.
+Write $a(x)=\dist(x,A)\ge0$ and $b(x)=\dist(x,B)\ge0$; both functions
+are continuous on $X$ (\cref{continuity:ex:local}~(b)).
+
+\emph{The denominator is never $0$.} If $a(x)+b(x)=0$, then
+$a(x)=b(x)=0$, so $x\in\cl A\cap\cl B$; as $A$ and $B$ are closed,
+$\cl A\cap\cl B=A\cap B=\varnothing$, a contradiction. So $a+b>0$ on $X$,
+and $u=\frac a{a+b}$ is continuous
+(\cref{continuity:prop:algebra}~(ii)).
+
+\emph{Values.} Since $0\le a(x)\le a(x)+b(x)$, $0\le u(x)\le1$. Moreover
+$u(x)=0$ if and only if $a(x)=0$, that is, $x\in\cl A=A$; and $u(x)=1$ if
+and only if $a(x)=a(x)+b(x)$, that is, $b(x)=0$, that is, $x\in\cl B=B$.
+
+\emph{Separation.} The sets $\{u<\frac12\}$ and $\{u>\frac12\}$ are open
+(\cref{continuity:ex:inequalities}) and disjoint; the first contains $A$,
+where $u=0$, and the second contains $B$, where $u=1$.
 \end{proof}
 
 In the language of \cref{ch:separation}, metric spaces are \emph{normal}.
-The distance $\dist(A,B)$ may be $0$, as for the closed sets $\N$ and
-$\{n+\frac1n:n\ge2\}$ of $\R$; the function $u$ separates them anyway.
+The distance $\dist(A,B)$ may be $0$, as for the disjoint closed sets $\N$
+and $\{n+\frac1n:n\ge2\}$ of $\R$, which contain the points $n$ and
+$n+\frac1n$ at distance $\frac1n$; the function $u$ separates them anyway.
+Closedness is needed: for $A=(0,1)$ and $B=\{1\}$ in $\R$, disjoint but
+with $1\in\cl A$, the denominator vanishes at $x=1$, and no continuous
+$u$ can be $0$ on $A$ and $1$ at the point $1$, a limit of points of
+$A$.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=10cm,height=4.6cm,xmin=-4,xmax=4,ymin=-0.15,ymax=1.2,
+\begin{axis}[width=10cm,height=3.9cm,xmin=-4,xmax=4,ymin=-0.15,ymax=1.2,
   axis lines=middle,xtick={-3,-2,-1,0,1,2,3},ytick={1},
   tick label style={font=\small},clip=false]
   \draw[line width=3pt,bookdef] (axis cs:-2,0) -- (axis cs:-1,0);

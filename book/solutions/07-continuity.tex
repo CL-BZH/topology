@@ -3,9 +3,11 @@
 
 % ---------------------------------------------------------------------
 \solution{continuity:exr:thomae}
-\emph{Rationals.} At $z=\frac pq$, $f(z)=\frac1q>0$, while the irrational
-numbers $z+\frac{\sqrt2}n$ tend to $z$ and have $f=0$. So $f$ is not
-continuous at $z$.
+\emph{Rationals.} Let $z=\frac pq$ in lowest terms, so $f(z)=\frac1q>0$.
+The numbers $x_n=z+\frac{\sqrt2}n$ are irrational (otherwise
+$\sqrt2=n(x_n-z)$ would be rational) and tend to $z$, while
+$f(x_n)=0$ does not tend to $f(z)=\frac1q$. So $f$ is not continuous at $z$
+(Theorem~\ref*{book-continuity:thm:local}~(iv)).
 
 \emph{Irrationals.} Let $z$ be irrational and $\eps>0$; choose an integer
 $N\ge\frac1\eps$. The rationals in $(z-1,z+1)$ with denominator $q\le N$
@@ -51,15 +53,30 @@ open.
 
 % ---------------------------------------------------------------------
 \solution{continuity:exr:zero-sets}
-Let $g(x)=\dist(x,F)$, continuous (it does not increase distances). Its zero
-set is $\cl F=F$. Then $F=\bigcap_{n\in\N}\{x:g(x)<\frac1n\}$, and each set
+Let $g(x)=\dist(x,F)\ge0$, continuous because it does not increase
+distances (Example~\ref*{book-continuity:ex:local}~(b)). Its zero set is
+$\{x:\dist(x,F)=0\}=\cl F=F$, since $F$ is closed. A number $g(x)\ge0$ is
+$0$ exactly when it is less than $\frac1n$ for every $n$, so
+$F=\bigcap_{n\in\N}\{x:g(x)<\frac1n\}$, and each set
 $\{g<\frac1n\}$ is open (Example~\ref*{book-continuity:ex:inequalities}). (If
 $F=\varnothing$, take $g=1$ instead; then $\{g<\frac1n\}=\varnothing$ for
 $n\ge2$.)
 
 % ---------------------------------------------------------------------
 \solution{continuity:exr:uniform-point}
-The proof of Theorem~\ref*{book-continuity:thm:uniform-limit} uses continuity
-of $f_n$ only at the point $z$, so it applies verbatim. For pointwise
-convergence, $f_n(t)=t^n$ on $[0,1]$ is continuous everywhere, and the limit
-($0$ on $[0,1)$, $1$ at $1$) is not continuous at $z=1$.
+Let $\eps>0$. By uniform convergence there is an index $n$ with
+$e(f_n(x),f(x))<\frac\eps3$ for all $x\in X$; fix it. Since $f_n$ is
+continuous at $z$, there is $\delta>0$ with $e(f_n(x),f_n(z))<\frac\eps3$
+whenever $d(x,z)<\delta$. For such $x$,
+\[
+  e(f(x),f(z))\le e(f(x),f_n(x))+e(f_n(x),f_n(z))+e(f_n(z),f(z))
+  <\tfrac\eps3+\tfrac\eps3+\tfrac\eps3=\eps .
+\]
+So $f$ is continuous at $z$. (This is the proof of
+Theorem~\ref*{book-continuity:thm:uniform-limit}, which uses the continuity
+of $f_n$ only at the point $z$.)
+
+For pointwise convergence the statement fails: $f_n(t)=t^n$ on $[0,1]$ is
+continuous everywhere, and the pointwise limit $f$ ($0$ on $[0,1)$, $1$ at
+$1$) is not continuous at $z=1$, since $1-\frac1k\to1$ while
+$f(1-\frac1k)=0$ does not tend to $f(1)=1$.
