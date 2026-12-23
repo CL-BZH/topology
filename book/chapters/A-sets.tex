@@ -29,8 +29,12 @@ You will find:
 For a map $f\colon X\to Y$, $A\subset X$ and $B\subset Y$, the \emph{image}
 is $f(A)=\{f(a):a\in A\}$ and the \emph{preimage} is
 $f^{-1}(B)=\{x\in X:f(x)\in B\}$; the preimage is defined whether or not $f$
-is invertible. $f$ is \emph{injective} if $f(x)=f(x')$ implies $x=x'$,
-\emph{surjective} if $f(X)=Y$, and \emph{bijective} if both. A family
+is invertible. The map $f$ is \emph{injective} if $f(x_1)=f(x_2)$ implies
+$x_1=x_2$, \emph{surjective} if $f(X)=Y$, and \emph{bijective} if both.
+For example, for $f\colon\R\to\R$, $f(x)=x^2$: $f([-1,2])=[0,4]$,
+$f^{-1}([1,4])=[-2,-1]\cup[1,2]$ and $f^{-1}([-3,-1])=\varnothing$; this
+$f$ is neither injective ($f(-1)=f(1)$) nor surjective ($-1\notin f(\R)$). A
+family
 $(X_i)_{i\in I}$ has the \emph{product} $\prod_iX_i$, the set of maps
 $x\colon I\to\bigcup_iX_i$ with $x_i\in X_i$ for every $i$; for $X_i=X$ it is
 the set $X^I$ of all maps $I\to X$.
@@ -51,23 +55,57 @@ For $f\colon X\to Y$ and families $(A_i)$ in $X$ and $(B_i)$ in $Y$:
 \end{proposition}
 
 \begin{proof}
-Each statement is checked by following one point. (i) $x\in
-f^{-1}(\bigcup_iB_i)$ iff $f(x)\in B_i$ for some $i$ iff $x\in
-\bigcup_if^{-1}(B_i)$; $x\in f^{-1}(\bigcap_iB_i)$ iff $f(x)\in B_i$ for
-every $i$ iff $x\in\bigcap_if^{-1}(B_i)$; $x\in f^{-1}(Y\setminus B)$ iff
-$f(x)\notin B$ iff $x\notin f^{-1}(B)$. (ii) $y\in f(\bigcup_iA_i)$ iff
-$y=f(a)$ with $a\in A_i$ for some $i$ iff $y\in\bigcup_if(A_i)$. If
-$y\in f(\bigcap_iA_i)$, $y=f(a)$ with $a$ in every $A_i$, so $y\in f(A_i)$
-for every $i$. If $f(a)=f(a')=y$ with $a\ne a'$, then
-$f(\{a\}\cap\{a'\})=\varnothing\ne
-\{y\}=f(\{a\})\cap f(\{a'\})$; conversely, if $f$ is injective and
-$y=f(a_i)$ with $a_i\in A_i$ for every $i$, all the $a_i$ are equal, to some
-$a\in\bigcap_iA_i$, and $y=f(a)$. (iii)
-$y\in f(f^{-1}(B))$ iff $y=f(x)$ for some $x$ with $f(x)\in B$, iff $y\in
-B\cap f(X)$. If $x\in A$, then $f(x)\in f(A)$, so $x\in f^{-1}(f(A))$. If $f$
-is injective, $f(x)\in f(A)$ forces $x\in A$; if $f(a)=f(a')$ with $a\ne a'$,
-then $f^{-1}(f(\{a\}))$ contains $a'$, so it is larger than $\{a\}$.
+Each statement is checked by following one point.
+
+(i) For $x\in X$:
+\begin{align*}
+  x\in f^{-1}\bigl(\textstyle\bigcup_iB_i\bigr)
+  &\iff f(x)\in B_i\text{ for some }i
+  \iff x\in\textstyle\bigcup_if^{-1}(B_i),\\
+  x\in f^{-1}\bigl(\textstyle\bigcap_iB_i\bigr)
+  &\iff f(x)\in B_i\text{ for every }i
+  \iff x\in\textstyle\bigcap_if^{-1}(B_i),\\
+  x\in f^{-1}(Y\setminus B)
+  &\iff f(x)\notin B\iff x\notin f^{-1}(B).
+\end{align*}
+
+(ii) \emph{Unions.} $y\in f(\bigcup_iA_i)$ iff $y=f(a)$ for some $a$ that
+belongs to some $A_i$, iff $y\in f(A_i)$ for some $i$, iff
+$y\in\bigcup_if(A_i)$.
+
+\emph{Intersections, the inclusion.} If $y\in f(\bigcap_iA_i)$, then
+$y=f(a)$ with $a$ in every $A_i$, so $y\in f(A_i)$ for every $i$.
+
+\emph{Equality when $f$ is injective.} Let $y\in\bigcap_if(A_i)$: for every
+$i$ there is $a_i\in A_i$ with $f(a_i)=y$. As $f$ is injective, all the
+$a_i$ are equal to one point $a$; so $a\in\bigcap_iA_i$ and
+$y=f(a)\in f(\bigcap_iA_i)$.
+
+\emph{Failure when $f$ is not injective.} If $f(a_1)=f(a_2)=y$ with
+$a_1\ne a_2$, take $A_1=\{a_1\}$ and $A_2=\{a_2\}$: then
+$f(A_1\cap A_2)=f(\varnothing)=\varnothing$, while
+$f(A_1)\cap f(A_2)=\{y\}$.
+
+(iii) \emph{$f(f^{-1}(B))=B\cap f(X)$.} $y\in f(f^{-1}(B))$ iff $y=f(x)$ for
+some $x$ with $f(x)\in B$, iff $y\in B$ and $y\in f(X)$.
+
+\emph{$A\subset f^{-1}(f(A))$.} If $x\in A$, then $f(x)\in f(A)$, that is,
+$x\in f^{-1}(f(A))$.
+
+\emph{Equality when $f$ is injective.} If $x\in f^{-1}(f(A))$, then
+$f(x)=f(a)$ for some $a\in A$, and injectivity gives $x=a\in A$.
+
+\emph{Failure when $f$ is not injective.} If $f(a_1)=f(a_2)$ with
+$a_1\ne a_2$, then $f^{-1}(f(\{a_1\}))$ contains $a_2$, so it is larger
+than $\{a_1\}$.
 \end{proof}
+
+For $f(x)=x^2$ on $\R$, $A_1=[-2,-1]$ and $A_2=[1,2]$: $f(A_1\cap
+A_2)=f(\varnothing)=\varnothing$, while $f(A_1)\cap f(A_2)=[1,4]$; and
+$f^{-1}(f(A_2))=[-2,-1]\cup[1,2]$, larger than $A_2$. Two consequences of
+(iii) are
+used constantly: $f(f^{-1}(B))\subset B$, with equality when $f$ is
+surjective; and $f(A)\subset B$ if and only if $A\subset f^{-1}(B)$.
 
 This is why topology is phrased with preimages: they preserve every set
 operation, and so continuity (``preimages of open sets are open'') fits the
@@ -80,8 +118,22 @@ piece). The set of classes is written $X/{\sim}$, and $x\mapsto[x]$ is the
 \emph{quotient map} (\cref{ch:quotients}). A \emph{partial order} $\le$ is
 reflexive, antisymmetric and transitive; a \emph{chain} is a subset on which
 any two elements are comparable; an \emph{upper bound} of a subset $S$ is an
-element $u$ with $s\le u$ for all $s\in S$; a \emph{maximal} element $m$ is
-one with no $x\ne m$ such that $m\le x$.
+element $u$ with $s\le u$ for all $s\in S$ (the element $u$ need not belong
+to $S$); a \emph{maximal} element $m$ is one with no $x\ne m$ such that
+$m\le x$.
+
+\begin{pitfall}[Maximal is not greatest]
+In a partially ordered set two elements may be incomparable, so ``nothing
+is above $m$'' (maximal) is weaker than ``$m$ is above everything''
+(greatest). Let $P$ be the set of subsets of $\{1,2,3\}$ other than
+$\{1,2,3\}$ itself, ordered by inclusion. The sets $\{1,2\}$, $\{1,3\}$
+and $\{2,3\}$ are maximal: no member of $P$ strictly contains one of them.
+None of them is the greatest element, since they do not contain one
+another. The family $\{\varnothing,\{1\},\{1,2\}\}$ is a chain in $P$;
+the family $\{\{1\},\{2\}\}$ is not, and it has the upper bound $\{1,2\}$
+in $P$. Zorn's lemma (\cref{sets:thm:zorn}) produces maximal elements, not
+greatest ones.
+\end{pitfall}
 
 % =====================================================================
 \section{Countable and uncountable sets}
@@ -103,19 +155,33 @@ $\N$; otherwise it is \emph{uncountable}.
 \end{lemma}
 
 \begin{proof}
-(i) If $s\colon\N\to A$ is onto, $x\mapsto\min s^{-1}(x)$ is an injection
-$A\to\N$. Conversely, if $j\colon A\to\N$ is injective and $A$ contains a
-point $x_0$, the map sending $n$ to $j^{-1}(n)$ if $n\in j(A)$ and to $x_0$
-otherwise is onto. (ii) A subset of $A$ injects into $\N$ by the restriction
-of an injection; if $s\colon\N\to A$ is onto and $f$ is a map, $f\circ s$
-is onto $f(A)$. (iii) By (i), $A$ is in bijection with an infinite subset $S$
-of $\N$; listing the elements of $S$ in increasing order,
-$s_1<s_2<\cdots$ ($s_1=\min S$, and each $s_{k+1}$ the least element of $S$
-larger than $s_k$, which exists as $S$ is infinite), gives an injective map
-$k\mapsto s_k$. It is onto $S$: if $s\in S$ and $m$ is the number of
+(i) If $s\colon\N\to A$ is onto, each set $s^{-1}(\{x\})$, $x\in A$, is a
+non-empty subset of $\N$, so it has a least element $j(x)$. The map
+$j\colon A\to\N$ is injective, because $s(j(x))=x$: if $j(x_1)=j(x_2)$,
+then $x_1=s(j(x_1))=s(j(x_2))=x_2$. (The empty set injects into $\N$ by the
+empty map.) Conversely, let $j\colon A\to\N$ be injective. If
+$A=\varnothing$, $A$ is countable by definition. Otherwise fix $x_0\in A$,
+and define $s\colon\N\to A$ by $s(n)=x$ if $n=j(x)$ (there is at most one
+such $x$), and $s(n)=x_0$ if $n\notin j(A)$. Then $s(j(x))=x$ for every
+$x\in A$, so $s$ is onto.
+
+(ii) If $j\colon A\to\N$ is injective and $B\subset A$, the restriction
+$j|_B$ is injective; so $B$ is countable by (i). If $s\colon\N\to A$ is
+onto and $f\colon A\to Z$ is a map, then $f\circ s$ maps $\N$ onto $f(A)$;
+so $f(A)$ is countable.
+
+(iii) By (i), $A$ is in bijection with the infinite subset $S=j(A)$ of
+$\N$. List the elements of $S$ in increasing order: $s_1=\min S$, and
+$s_{k+1}$ is the least element of $S$ larger than $s_k$, which exists
+because $S$ is infinite. This gives $s_1<s_2<\cdots$, so $k\mapsto s_k$ is
+injective. It is onto $S$: let $s\in S$, and let $m$ be the number of
 elements of $S$ smaller than $s$ (finitely many, as they lie in
-$\{1,\dots,s-1\}$), these are $s_1,\dots,s_m$ by induction, and then
-$s=s_{m+1}$.
+$\{1,\dots,s-1\}$). The $m$ smallest elements of $S$ are
+$s_1,\dots,s_m$, by induction on the definition of the $s_k$; they are the
+elements of $S$ smaller than $s$, so the least element of $S$ larger than
+$s_m$ is $s$ itself: $s=s_{m+1}$ (and $s=s_1$ if $m=0$). Composing the
+bijections $A\to S$ and $S\to\N$, $s_k\mapsto k$, gives a bijection from
+$A$ onto $\N$.
 \end{proof}
 
 \begin{proposition}[Countable sets]
@@ -131,19 +197,36 @@ $s=s_{m+1}$.
 \end{proposition}
 
 \begin{proof}
-(i) $(m,n)\mapsto2^m3^n$ is injective (unique factorization). If $A$ and $B$
-inject into $\N$ by $j$ and $k$, then $A\times B$ injects into $\N\times\N$ by
-$(a,b)\mapsto(j(a),k(b))$, hence into $\N$; by induction, finite products of
-countable sets are countable (\cref{sets:lem:countable}). (ii) Discard the
-empty $A_m$. If $A=\bigcup_mA_m$ and $s_m\colon\N\to A_m$ are surjections
-(chosen for every $m$ at once, which uses the axiom of countable choice),
-then
-$(m,n)\mapsto s_m(n)$ is a surjection from $\N\times\N$ onto $A$. (iii) $\Z$
-is an image of $\N\times\N$ by $(m,n)\mapsto m-n$, and $\Q$ is an image of
-$\Z\times\N$ by $(p,q)\mapsto p/q$. A finite sequence $(n_1,\dots,n_k)$ maps
-injectively to $2^{n_1}3^{n_2}\cdots p_k^{n_k}$ (the $k$-th prime) when we
-first add $1$ to each term; finite subsets are increasing finite sequences.
-$\Q^n$ is countable by (i).
+(i) The map $(m,n)\mapsto2^m3^n$ from $\N\times\N$ to $\N$ is injective,
+by the uniqueness of the factorization into primes; so $\N\times\N$ is
+countable (\cref{sets:lem:countable}~(i)). If $A$ and $B$ inject into $\N$
+by $j$ and $k$, then $(a,b)\mapsto(j(a),k(b))$ is an injection of $A\times
+B$ into $\N\times\N$, and composing with the previous map gives an
+injection into $\N$. So the product of two countable sets is countable,
+and by induction so is every finite product, since $A_1\times\dots\times
+A_{n+1}$ is in bijection with $(A_1\times\dots\times A_n)\times A_{n+1}$.
+
+(ii) Let $A=\bigcup_{m\in\N}A_m$ with each $A_m$ countable. Discard the
+empty $A_m$ (if all are empty, $A=\varnothing$ is countable). Choose a
+surjection $s_m\colon\N\to A_m$ for every $m$ (all at once, which uses the
+axiom of countable choice, \cref{sets:sec:zorn}). Then $(m,n)\mapsto
+s_m(n)$ is a surjection from $\N\times\N$ onto $A$: a point of $A$ lies in
+some $A_m$, hence is $s_m(n)$ for some $n$. So $A$ is the image of a
+countable set, and is countable (\cref{sets:lem:countable}~(ii)). A union
+indexed by any countable set is covered by this, after indexing by $\N$.
+
+(iii) $\Z$ is the image of $\N\times\N$ under $(m,n)\mapsto m-n$, and
+$\Q$ is the image of $\Z\times\N$ under $(p,q)\mapsto p/q$; both are
+images of countable sets. $\Q^n$ is a finite product of countable sets. A
+finite sequence $(n_1,\dots,n_k)$ in $\N$ is sent to the integer
+$2^{n_1}3^{n_2}\cdots p_k^{n_k}$, where $p_k$ is the $k$-th prime; as every
+exponent $n_i$ is at least $1$, the sequence can be read off from the
+factorization of this integer (its length $k$ is the number of primes that
+divide it), so the map is injective. For example $(2,1,3)\mapsto
+2^2\cdot3^1\cdot5^3=1500$. Finally a finite subset of $\N$ is determined
+by the finite sequence of its elements in increasing order, so the finite
+subsets inject into the finite sequences (the empty set going to the empty
+sequence, sent to $1$).
 \end{proof}
 
 \begin{theorem}[Cantor]
@@ -153,14 +236,20 @@ its subsets, and so no injection from $\Pow(X)$ into $X$.
 \end{theorem}
 
 \begin{proof}
-Let $s\colon X\to\Pow(X)$ and $D=\{x\in X:x\notin s(x)\}$. If $D=s(d)$, then
-$d\in D$ iff $d\notin s(d)=D$, which is absurd; so $D$ is not in the image.
-An injection $j\colon\Pow(X)\to X$ would give a surjection $X\to\Pow(X)$,
-sending $j(A)$ to $A$ and every point outside the image of $j$ to
-$\varnothing$.
+Let $s\colon X\to\Pow(X)$ be any map, and let $D=\{x\in X:x\notin s(x)\}$,
+a subset of $X$. Suppose $D=s(d)$ for some $d\in X$. If $d\in D$, then by
+the definition of $D$, $d\notin s(d)=D$; if $d\notin D$, then $d\notin
+s(d)$, so $d\in D$ by the definition of $D$. Both cases are absurd; so $D$
+is not in the image of $s$, and $s$ is not surjective
+(\cref{sets:fig:cantor}).
+
+Suppose $j\colon\Pow(X)\to X$ is injective. Define $s\colon X\to\Pow(X)$
+by $s(j(A))=A$ for $A\subset X$ (well defined because $j$ is injective) and
+$s(x)=\varnothing$ for $x$ outside the image of $j$. Then $s$ is
+surjective, which contradicts the first part.
 \end{proof}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=0.6cm,y=-0.5cm]
   \node[font=\small] at (1,0) {$1$};
@@ -264,7 +353,7 @@ misses $g(Y)$, so $g(y)\in C_{n+1}=g(f(C_n))$ for some $n$: $g(y)=g(f(c))$
 with $c\in C_n$, and $y=f(c)=h(c)$ since $g$ is injective.
 \end{proof}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[>=Stealth,yscale=0.8]
   \foreach \x/\n in {0/X,4.5/Y} {
@@ -314,16 +403,36 @@ have the same cardinality. In particular $\R$ is uncountable.
 \end{proposition}
 
 \begin{proof}
-$\Pow(\N)$ and $\{0,1\}^\N$ correspond by indicator functions, and $\Pow(D)$
-corresponds to $\Pow(\N)$ through a bijection $D\to\N$
-(\cref{sets:lem:countable}~(iii)). The map
-$A\mapsto\sum_{n\in A}2\cdot3^{-n}$ from $\Pow(\N)$ to $\R$ is injective: if
-$A\ne B$ and $n$ is the least element of the symmetric difference, say $n\in
-A$, the sums differ by at least $2\cdot3^{-n}-\sum_{k>n}2\cdot3^{-k}=3^{-n}>0$.
-The map $x\mapsto\{q\in\Q:q<x\}$ from $\R$ to $\Pow(\Q)$ is injective, since
-between two reals lies a rational. Conclude with
-\cref{sets:thm:schroder}, and with \cref{sets:thm:cantor} for
-uncountability.
+\emph{$\Pow(\N)$, $\{0,1\}^\N$ and $\Pow(D)$.} A subset $A\subset\N$
+corresponds to its indicator function $\ind_A\in\{0,1\}^\N$, and a function
+$\chi\in\{0,1\}^\N$ to the set $\{n:\chi(n)=1\}$; these two maps are
+inverse bijections. If $\beta\colon D\to\N$ is a bijection
+(\cref{sets:lem:countable}~(iii)), then $A\mapsto\beta(A)$ is a bijection
+from $\Pow(D)$ onto $\Pow(\N)$.
+
+\emph{An injection $\Pow(\N)\to\R$.} Let $\Phi(A)=\sum_{n\in A}2\cdot
+3^{-n}$ (a convergent series, with $\Phi(\varnothing)=0$). Let $A\ne B$, and
+let $n$ be the least integer that belongs to one of the two sets and not to
+the other, say $n\in A\setminus B$. The terms of index $<n$ are the same in
+$\Phi(A)$ and $\Phi(B)$, so
+\[
+  \Phi(A)-\Phi(B)\ge2\cdot3^{-n}-\sum_{k>n}2\cdot3^{-k}
+  =2\cdot3^{-n}-2\cdot\frac{3^{-(n+1)}}{1-\frac13}=2\cdot3^{-n}-3^{-n}
+  =3^{-n}>0 .
+\]
+So $\Phi$ is injective.
+
+\emph{An injection $\R\to\Pow(\N)$.} The map $x\mapsto\{q\in\Q:q<x\}$
+from $\R$ to $\Pow(\Q)$ is injective: if $x<y$, there is a rational $q$
+with $x<q<y$, which belongs to the set of $y$ and not to the set of $x$.
+Composing with a bijection $\Pow(\Q)\to\Pow(\N)$ (first part, $\Q$ being
+countably infinite) gives an injection $\R\to\Pow(\N)$.
+
+\emph{Conclusion.} By the Schröder--Bernstein theorem
+(\cref{sets:thm:schroder}) there is a bijection between $\R$ and
+$\Pow(\N)$. If $\R$ were countable, there would be a surjection
+$\N\to\R$, hence a surjection $\N\to\Pow(\N)$, which contradicts
+\cref{sets:thm:cantor}. So $\R$ is uncountable.
 \end{proof}
 
 % =====================================================================
@@ -345,6 +454,16 @@ If every chain in a non-empty partially ordered set has an upper bound, the
 set has a maximal element.
 \end{theorem}
 
+The hypothesis is about \emph{every} chain, however long. In $(\N,\le)$ the
+whole set is a chain with no upper bound, and indeed $\N$ has no maximal
+element. The empty chain has every element as an upper bound, which is why
+the set is assumed non-empty. To apply the lemma one must therefore do
+three things: say what the ordered set is and why it is non-empty; show that
+a non-empty chain has an upper bound \emph{in that set} (for families of
+sets ordered by inclusion, the natural candidate is the union of the
+chain, and the work is to check that the union still has the required
+property); and show that a maximal element is the object wanted.
+
 Zorn's lemma is equivalent to the axiom of choice, a classical theorem of set
 theory that we do not prove (Halmos, \emph{Naive Set Theory}, Section~16,
 derives Zorn's lemma from the axiom of choice); we take Zorn's lemma as an
@@ -355,11 +474,27 @@ typical application:
 
 \begin{example}[Bases of vector spaces]
 \label{sets:ex:hamel}
-Every vector space $V\ne\{0\}$ has a basis. Order the linearly independent
-subsets of $V$ by inclusion. The union of a chain of independent sets is
-independent (a finite subset of the union lies in one member of the chain),
-so it is an upper bound. A maximal independent set $M$ spans $V$: if $v\notin
-\operatorname{span}M$, then $M\cup\{v\}$ is independent and larger. For
+Every vector space $V\ne\{0\}$ has a basis.
+
+\emph{The ordered set.} Let $P$ be the set of linearly independent subsets
+of $V$, ordered by inclusion. It is non-empty: $\varnothing\in P$.
+
+\emph{Chains have upper bounds.} Let $\Gamma\subset P$ be a non-empty
+chain, and $U=\bigcup\Gamma$. The set $U$ is independent: a finite subset
+$\{v_1,\dots,v_k\}$ of $U$ has each $v_i$ in some member $M_i$ of
+$\Gamma$; as $\Gamma$ is a chain, one of $M_1,\dots,M_k$ contains the
+others, so $v_1,\dots,v_k$ lie in one independent set, and are independent.
+So $U\in P$, and $U$ contains every member of $\Gamma$: an upper bound.
+
+\emph{A maximal element is a basis.} By Zorn's lemma, $P$ has a maximal
+element $M$. It spans $V$: if some $v\in V$ were not in
+$\operatorname{span}M$, then $M\cup\{v\}$ would be independent (in a
+vanishing linear combination of $v$ and elements of $M$, the coefficient
+of $v$ is $0$ because $v\notin\operatorname{span}M$, and then the others
+are $0$ because $M$ is independent) and strictly larger than $M$,
+contradicting maximality. So $M$ is independent and spans $V$.
+
+\emph{A remark on size.} For
 infinite-dimensional Banach spaces such a basis is uncountable: a countable
 basis $(e_n)$ would make the space the union of the finite-dimensional
 subspaces spanned by $e_1,\dots,e_n$, which are closed
