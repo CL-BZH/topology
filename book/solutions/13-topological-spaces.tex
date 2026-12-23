@@ -3,82 +3,196 @@
 
 % ---------------------------------------------------------------------
 \solution{topological-spaces:exr:small}
-On $\{a,b\}$ there are four topologies: $\{\varnothing,X\}$,
-$\{\varnothing,\{a\},X\}$, $\{\varnothing,\{b\},X\}$, and the discrete
-topology.
-Only the discrete one is metrizable: the others are not Hausdorff (in each,
-one of the points lies in no open set other than $X$).
-
-On $\{a,b,c\}$, a topology containing $\{a\}$ and $\{b\}$ contains
-$\{a,b\}$, so it contains
+Let $X=\{a,b\}$. A topology on $X$ contains $\varnothing$ and $X$, and the
+only other subsets are $\{a\}$ and $\{b\}$; so there are at most four
+candidates, according to which of $\{a\}$, $\{b\}$ are included:
 \[
-  \topo_0=\{\varnothing,\{a\},\{b\},\{a,b\},X\},
+  \{\varnothing,X\},\qquad\{\varnothing,\{a\},X\},\qquad
+  \{\varnothing,\{b\},X\},\qquad\{\varnothing,\{a\},\{b\},X\}=\Pow(X).
 \]
-which is a topology. The
-remaining candidates are $\{c\}$, $\{a,c\}$, $\{b,c\}$. Adding $\{a,c\}$
-alone gives a topology (its unions and intersections with members of
-$\topo_0$ are $\{a\}$, $\{a,c\}$, $X$, $\varnothing$); likewise $\{b,c\}$
-alone. Adding both forces $\{a,c\}\cap\{b,c\}=\{c\}$, and adding $\{c\}$
-forces $\{a,c\}$ and $\{b,c\}$: either gives the discrete topology. So there
-are four such topologies.
+The first is the indiscrete topology and the last the discrete one. The
+second and the third are nested families of three sets, so unions and
+intersections of members are members. All four are topologies.
+
+The discrete topology is induced by the discrete metric. The other three
+are not Hausdorff, hence not metrizable
+(Proposition~\ref*{book-topological-spaces:prop:metrizable-hausdorff}): in
+$\{\varnothing,X\}$ and in $\{\varnothing,\{a\},X\}$, the only open set
+containing $b$ is $X$, which contains $a$, so $a$ and $b$ do not lie in
+disjoint open sets; in $\{\varnothing,\{b\},X\}$ the same holds with $a$ and
+$b$ exchanged.
+
+On $X=\{a,b,c\}$, a topology containing $\{a\}$ and $\{b\}$ contains
+$\{a\}\cup\{b\}=\{a,b\}$, so it contains
+\[
+  \topo_0=\{\varnothing,\{a\},\{b\},\{a,b\},X\}.
+\]
+$\topo_0$ is a topology: the union of two of its members is the larger one
+when they are nested, and $\{a\}\cup\{b\}=\{a,b\}$ otherwise; the
+intersection is the smaller one when they are nested, and
+$\{a\}\cap\{b\}=\varnothing$ otherwise. The subsets of $X$ not in $\topo_0$
+are $\{c\}$, $\{a,c\}$, $\{b,c\}$; a topology containing $\topo_0$ is
+$\topo_0$ together with some of these three.
+\begin{itemize}
+  \item Adding $\{a,c\}$ alone gives a topology: its unions with the members
+        of $\topo_0$ are $\{a,c\}$ (with $\varnothing$ and $\{a\}$) and $X$
+        (with $\{b\}$, $\{a,b\}$, $X$); its intersections are $\varnothing$
+        (with $\varnothing$ and $\{b\}$), $\{a\}$ (with $\{a\}$ and
+        $\{a,b\}$) and $\{a,c\}$ (with $X$).
+  \item Adding $\{b,c\}$ alone gives a topology, by the same check with $a$
+        and $b$ exchanged.
+  \item Adding $\{c\}$ forces $\{a\}\cup\{c\}=\{a,c\}$ and
+        $\{b\}\cup\{c\}=\{b,c\}$; adding both $\{a,c\}$ and $\{b,c\}$ forces
+        $\{a,c\}\cap\{b,c\}=\{c\}$. In both cases all three sets are added,
+        and the topology is $\Pow(X)$.
+\end{itemize}
+So there are four such topologies: $\topo_0$, $\topo_0\cup\{\{a,c\}\}$,
+$\topo_0\cup\{\{b,c\}\}$ and $\Pow(X)$.
 
 % ---------------------------------------------------------------------
 \solution{topological-spaces:exr:compare}
-Each ray $(a,\infty)$ is open in the usual topology, so the topology of rays
-is coarser; it is strictly coarser, since $(0,1)$ is not a ray. The ray
-$(0,\infty)$ is not cofinite, and the cofinite set $\R\setminus\{0\}$ is not
-a ray (nor $\R$, nor $\varnothing$); so the two topologies are not
-comparable. The closed sets are $\varnothing$, $\R$ and the half-lines
-$(-\infty,a]$. The closure of $\{0\}$ is the smallest of these containing
-$0$, namely $(-\infty,0]$.
+\emph{Coarser than the usual topology.} Each ray $(a,\infty)$ is open in the
+usual topology
+(Example~\ref*{book-open-closed:ex:open-closed}~(a)), and so are $\varnothing$
+and $\R$; so every member of the topology of rays is open in the usual
+topology. The inclusion is strict, since $(0,1)$ is open in the usual
+topology and is not a ray.
+
+\emph{Not comparable with the cofinite topology.} The ray $(0,\infty)$ is
+not cofinite: its complement $(-\infty,0]$ is infinite. The cofinite set
+$\R\setminus\{0\}$ is not $\varnothing$, not $\R$, and not a ray
+$(a,\infty)$: a ray containing $-1$ has $a<-1$, so it contains $0$. So
+neither topology contains the other.
+
+\emph{Closed sets.} They are the complements of $\R$, $\varnothing$ and
+$(a,\infty)$: the sets $\varnothing$, $\R$ and the half-lines
+$(-\infty,a]$, $a\in\R$.
+
+\emph{Closure of $\{0\}$.} The closed sets containing $0$ are $\R$ and the
+half-lines $(-\infty,a]$ with $a\ge0$; the smallest is $(-\infty,0]$. So
+$\cl{\{0\}}=(-\infty,0]$.
 
 % ---------------------------------------------------------------------
 \solution{topological-spaces:exr:union}
-$\topo_1=\{\varnothing,\{a\},X\}$ and $\topo_2=\{\varnothing,\{b\},X\}$. Their
-union contains $\{a\}$ and $\{b\}$ but not $\{a,b\}$.
+\emph{A union that is a topology.} Let $\topo_1=\{\varnothing,\{a\},X\}$ and
+$\topo_2=\{\varnothing,\{a,b\},X\}$. Each is a nested family of three sets
+containing $\varnothing$ and $X$, hence a topology; $\{a\}\notin\topo_2$
+and $\{a,b\}\notin\topo_1$, so neither contains the other. Their union
+$\{\varnothing,\{a\},\{a,b\},X\}$ is again nested
+($\varnothing\subset\{a\}\subset\{a,b\}\subset X$), so a union of members is
+the largest of them and an intersection of two members the smaller one: the
+union is a topology (the top left family of
+Figure~\ref*{book-topological-spaces:fig:families}).
+
+\emph{A union that is not.} Let $\topo_3=\{\varnothing,\{a,b\},X\}$ and
+$\topo_4=\{\varnothing,\{b,c\},X\}$, both topologies for the same reason.
+Their union $\{\varnothing,\{a,b\},\{b,c\},X\}$ is the bottom right family of
+Figure~\ref*{book-topological-spaces:fig:families}: it contains $\{a,b\}$ and
+$\{b,c\}$ and not $\{a,b\}\cap\{b,c\}=\{b\}$, so (T3) fails.
+
+\emph{The generated topology.} A topology containing
+$\topo_3\cup\topo_4$ contains $\{b\}$, hence the family
+$\topo=\{\varnothing,\{b\},\{a,b\},\{b,c\},X\}$. This family is a topology.
+Its non-empty members all contain $b$, so the intersection of two non-empty
+members is $\{b\}$ or one of the two (when they are nested); and the union
+of two members is the larger one when they are nested, and
+$\{a,b\}\cup\{b,c\}=X$ otherwise. By
+Proposition~\ref*{book-topological-spaces:prop:intersection}, the generated
+topology is the coarsest topology containing $\topo_3\cup\topo_4$; it
+contains $\topo$, and $\topo$ is such a topology, so the generated topology
+is $\topo$.
 
 % ---------------------------------------------------------------------
 \solution{topological-spaces:exr:kuratowski}
-First, $c$ is monotone: if $A\subset B$, then
-$c(B)=c(A\cup B)=c(A)\cup c(B)\supset c(A)$. Call $F$ closed if $c(F)=F$.
-$\varnothing$ is closed by hypothesis, and $X$ is closed since $X\subset
-c(X)\subset X$. If $F,G$ are closed, $c(F\cup G)=F\cup G$. If $F_i$ are
-closed and $F=\bigcap_iF_i$, then $c(F)\subset c(F_i)=F_i$ for each $i$, so
-$c(F)\subset F\subset c(F)$. So the complements of closed sets form a
-topology. For any $A$, $c(A)$ is closed ($c(c(A))=c(A)$) and contains $A$;
-and if $F$ is closed with $A\subset F$, then $c(A)\subset c(F)=F$. So $c(A)$
-is the smallest closed set containing $A$: its closure.
+\emph{Step 1: $c$ is monotone.} If $A\subset B$, then $A\cup B=B$, so
+\[
+  c(B)=c(A\cup B)=c(A)\cup c(B)\supset c(A).
+\]
+
+\emph{Step 2: the sets $F$ with $c(F)=F$ satisfy the rules of closed sets.}
+Call such a set $c$-closed. $\varnothing$ is $c$-closed by hypothesis. $X$
+is $c$-closed, since $X\subset c(X)\subset X$. If $F$ and $G$ are
+$c$-closed, then $c(F\cup G)=c(F)\cup c(G)=F\cup G$, so $F\cup G$ is
+$c$-closed. If the sets $F_i$, $i\in I$, are $c$-closed and
+$F=\bigcap_iF_i$, then $F\subset F_i$ gives $c(F)\subset c(F_i)=F_i$ for
+each $i$ by Step~1, so $c(F)\subset\bigcap_iF_i=F$; with $F\subset c(F)$
+this gives $c(F)=F$.
+
+\emph{Step 3: a topology.} Let $\topo$ be the family of complements
+$X\setminus F$ of the $c$-closed sets. (T1): $X=X\setminus\varnothing$ and
+$\varnothing=X\setminus X$. (T2):
+$\bigcup_i(X\setminus F_i)=X\setminus\bigcap_iF_i$, and $\bigcap_iF_i$ is
+$c$-closed. (T3): $(X\setminus F)\cap(X\setminus G)=X\setminus(F\cup G)$,
+and $F\cup G$ is $c$-closed. So $\topo$ is a topology, and its closed sets
+(the complements of its members) are exactly the $c$-closed sets.
+
+\emph{Step 4: $c(A)$ is the closure of $A$.} For any $A$, the set $c(A)$ is
+$c$-closed, because $c(c(A))=c(A)$, and it contains $A$. If $F$ is
+$c$-closed and $A\subset F$, then $c(A)\subset c(F)=F$ by Step~1. So $c(A)$
+is the smallest closed set of $(X,\topo)$ containing $A$, that is, $\cl A$.
 
 % ---------------------------------------------------------------------
 \solution{topological-spaces:exr:subspace-interior}
-$\interior S\cap A$ is open in $A$ (the trace of an open set) and contained in
-$S$, so it is contained in the largest such set, $\operatorname{Int}_AS$. For
-$S=A=[0,1]\subset\R$: $\operatorname{Int}_AS=A=[0,1]$, while
-$\interior S\cap A=(0,1)$.
+The set $\interior S$ is open in $X$, so $\interior S\cap A$ is open in $A$
+by definition of the subspace topology. It is contained in $S$, because
+$\interior S\subset S$. The set $\operatorname{Int}_AS$ is the largest set
+open in $A$ and contained in $S$; hence
+$\interior S\cap A\subset\operatorname{Int}_AS$.
+
+For a strict inclusion, take $X=\R$ and $S=A=[0,1]$. The whole space $A$ is
+open in $A$, so $\operatorname{Int}_AS=[0,1]$, while
+$\interior S\cap A=(0,1)\cap[0,1]=(0,1)$. The points $0$ and $1$ are
+interior points of $S$ in $A$ and not in $\R$.
 
 % ---------------------------------------------------------------------
 \solution{topological-spaces:exr:cocountable}
-The closed sets are the complements of open sets: $\R$ and the countable
-sets. Two non-empty open sets $U,V$ have countable complements, so
-$\R\setminus(U\cap V)$ is countable and $U\cap V\ne\varnothing$; the space is
-not Hausdorff, hence not metrizable.
+\emph{Closed sets.} The open sets are $\varnothing$ and the sets with
+countable complement; so the closed sets, their complements, are $\R$ and
+the countable sets.
 
-Let $x_n\to x$. The set $S=\{x_n:x_n\ne x\}$ is countable, so $U=\R\setminus
-S$ is open, and contains $x$. A tail of the sequence lies in $U$, that is,
-$x_n=x$ for all large $n$. But $\{x\}$ is not open, its complement being
-uncountable. So the convergent sequences are those of the discrete topology,
-while the topology is far from discrete: sequences do not determine this
-topology (see Chapter~\ref*{book-ch:convergence-nets}).
+\emph{Not metrizable.} Let $U,V$ be non-empty open sets. Their complements
+are countable, so $\R\setminus(U\cap V)=(\R\setminus U)\cup(\R\setminus V)$
+is countable; as $\R$ is uncountable, $U\cap V\ne\varnothing$. So two
+distinct points never lie in disjoint open sets: the space is not Hausdorff,
+hence not metrizable
+(Proposition~\ref*{book-topological-spaces:prop:metrizable-hausdorff}).
+
+\emph{Convergent sequences.} Suppose that every open set containing $x$
+contains $x_n$ for all large $n$. The set $S=\{x_n:n\in\N,\ x_n\ne x\}$ is
+countable, so $U=\R\setminus S$ is open, and $x\in U$ because $x\notin S$.
+Hence there is $N$ with $x_n\in U$ for all $n\ge N$. For such $n$, $x_n\notin
+S$, which by definition of $S$ means $x_n=x$. So the sequence is eventually
+equal to $x$. (Conversely, a sequence eventually equal to $x$ converges to
+$x$ in any topology.)
+
+\emph{$\{x\}$ is not open.} Its complement $\R\setminus\{x\}$ is
+uncountable.
+
+So the convergent sequences are those of the discrete topology, while the
+topology is far from discrete: sequences do not determine this topology (see
+Chapter~\ref*{book-ch:convergence-nets}).
 
 % ---------------------------------------------------------------------
 \solution{topological-spaces:exr:dense-open}
-Let $U,V$ be dense and open, and $W$ non-empty and open. Then $W\cap U$ is
-open and non-empty ($U$ is dense), so it meets $V$
-(Proposition~\ref*{book-topological-spaces:prop:closure}~(iv)). So $U\cap V$ meets
-every non-empty open set: it is dense, and it is open.
+We use Proposition~\ref*{book-topological-spaces:prop:closure}~(iv): a set
+is dense if and only if it meets every non-empty open set.
 
-If $D$ is dense and $U$ open, a non-empty open subset $W$ of the subspace
-$U$ is open in $X$ (Proposition~\ref*{book-topological-spaces:prop:subspace}~(iii)),
-so it meets $D$, hence $D\cap U$. So $D\cap U$ is dense in $U$.
+\emph{Two dense open sets.} Let $U,V$ be dense and open, and let $W$ be
+non-empty and open. Since $U$ is dense, $W\cap U\ne\varnothing$; and $W\cap
+U$ is open. Since $V$ is dense, it meets the non-empty open set $W\cap U$:
+$W\cap(U\cap V)=(W\cap U)\cap V\ne\varnothing$. So $U\cap V$ meets every
+non-empty open set, and it is dense. It is open by (T3).
 
-Two dense sets can be disjoint: $\Q$ and $\R\setminus\Q$.
+\emph{$D\cap U$ is dense in $U$.} Let $D$ be dense and $U$ open. Let $W$ be
+a non-empty open set of the subspace $U$. Since $U$ is open in $X$, $W$ is
+open in $X$
+(Proposition~\ref*{book-topological-spaces:prop:subspace}~(iii)); so $W$
+meets $D$. As $W\subset U$, $W\cap(D\cap U)=W\cap D\ne\varnothing$. So
+$D\cap U$ meets every non-empty open set of the subspace $U$: it is dense in
+$U$.
+
+\emph{Two dense sets.} Their intersection need not be dense: $\Q$ and
+$\R\setminus\Q$ are both dense in $\R$
+(Example~\ref*{book-closure-interior:ex:rationals}) and their intersection
+is empty. So the hypothesis ``open'' was needed (for one of the two sets:
+the argument above used only that $U$ is open).

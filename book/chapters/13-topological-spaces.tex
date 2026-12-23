@@ -53,8 +53,39 @@ The pair $(X,\topo)$ is a \emph{topological space}, and the members of
 $\topo$ are its \emph{open sets}.
 \end{definition}
 
-When the topology is clear, we write $X$ for the space. By induction, (T3)
-is equivalent to: the intersection of two open sets is open.
+When the topology is clear, we write $X$ for the space. In (T2) the union
+is over any family $(U_i)_{i\in I}$ of members of $\topo$, with an index set
+$I$ of any size (finite, countable or uncountable): the axiom says
+$\bigcup_{i\in I}U_i\in\topo$. In (T3) the family is finite: for
+$U_1,\dots,U_n\in\topo$, the axiom says $U_1\cap\dots\cap U_n\in\topo$.
+
+Axiom (T3) is equivalent to its case $n=2$: the intersection of two open
+sets is open. The case $n=2$ is part of (T3). Conversely, suppose that the
+intersection of two members of $\topo$ is always in $\topo$, and let
+$U_1,\dots,U_n\in\topo$. For $n=1$ there is nothing to prove. If the
+intersection of any $n-1$ members is in $\topo$, then
+\[
+  U_1\cap\dots\cap U_n=(U_1\cap\dots\cap U_{n-1})\cap U_n
+\]
+is the intersection of two members of $\topo$; hence
+$U_1\cap\dots\cap U_n\in\topo$, and (T3) follows by induction on $n$. So, to
+check (T3), it is enough to take two open sets.
+
+\begin{intuition}
+The three axioms are exactly the three properties of the open sets of a
+metric space proved in \cref{open-closed:thm:topology}~(i)--(iii). In
+Part~I they were theorems about balls; here they are the starting point,
+and a set is open simply because the family $\topo$ contains it.
+\end{intuition}
+
+\begin{pitfall}[Why only finite intersections]
+The intersection of infinitely many open sets need not be open: in $\R$
+with its usual topology,
+$\bigcap_{n\ge1}\bigl(-\frac1n,\frac1n\bigr)=\{0\}$, and $\{0\}$ is not open
+(\cref{open-closed:ex:infinite}). An axiom asking for all intersections
+would therefore exclude the open sets of $\R$, the example the definition is
+modelled on.
+\end{pitfall}
 
 \begin{example}[Topologies]
 \label{topological-spaces:ex:topologies}
@@ -62,77 +93,121 @@ Let $X$ be a set.
 \begin{enumerate}[label=(\alph*)]
   \item \emph{Metric topologies.} The open sets of a metric space form a
         topology (\cref{open-closed:thm:topology}), the \emph{topology
-        induced} by the metric. On $\R^n$ it is the \emph{usual} or
-        \emph{Euclidean} topology.
-  \item \emph{Discrete and indiscrete.} The discrete topology $\Pow(X)$
-        (every set is open) and the indiscrete topology
-        $\{\varnothing,X\}$. The first is induced by the discrete metric.
+        induced} by the metric. On $\R^n$, the topology induced by the
+        Euclidean metric is the \emph{usual} or \emph{Euclidean} topology.
+  \item \emph{Discrete and indiscrete.} The \emph{discrete} topology is
+        $\Pow(X)$: every subset is open. The \emph{indiscrete} topology is
+        $\{\varnothing,X\}$: only $\varnothing$ and $X$ are open. Both
+        satisfy (T1)--(T3): a union or an intersection of subsets of $X$ is
+        a subset of $X$, and a union or an intersection of sets each equal
+        to $\varnothing$ or $X$ is $\varnothing$ or $X$. The discrete
+        topology is induced by the discrete metric, for which every set is
+        open (\cref{open-closed:ex:open-closed}).
   \item \emph{Cofinite.} $\topo_{\mathrm{cf}}$ consists of $\varnothing$
-        and the sets whose complement is finite. (T2): a union of non-empty
-        cofinite sets has complement contained in the complement of any one
-        of them, so finite. (T3): $X\setminus(U\cap V)=(X\setminus
-        U)\cup(X\setminus V)$ is finite. Similarly, the \emph{cocountable}
-        topology: $\varnothing$ and the sets with countable complement.
+        and the sets $U\subset X$ whose complement $X\setminus U$ is finite.
+        (T1): $\varnothing\in\topo_{\mathrm{cf}}$ by definition, and
+        $X\setminus X=\varnothing$ is finite. (T2): let
+        $(U_i)_{i\in I}$ be members. If all $U_i$ are empty, the union is
+        $\varnothing$. Otherwise some $U_{i_0}$ is non-empty, and
+        \[
+          X\setminus\bigcup_{i\in I}U_i\subset X\setminus U_{i_0},
+        \]
+        a finite set; thus the union has a finite complement. (T3): let
+        $U,V$ be members. If one of them is empty, $U\cap V=\varnothing$.
+        Otherwise $X\setminus(U\cap V)=(X\setminus U)\cup(X\setminus V)$ is
+        a union of two finite sets, so it is finite.
+
+        The \emph{cocountable} topology $\topo_{\mathrm{cc}}$ consists of
+        $\varnothing$ and the sets whose complement is countable (finite or
+        countably infinite). The verification is the same with ``countable''
+        in place of ``finite'': a subset of a countable set is countable,
+        and a union of two countable sets is countable.
   \item \emph{Sierpiński space.} $X=\{0,1\}$ with
-        $\topo=\{\varnothing,\{1\},X\}$: a union or intersection of members
-        is again one of the three.
-  \item \emph{Particular point.} For $p\in X$, $\topo_p$ consists of
-        $\varnothing$ and the sets containing $p$: a union of sets
-        containing $p$ (or empty) contains $p$ or is empty, and an
-        intersection of two sets containing $p$ contains $p$.
-  \item \emph{Right rays.} On $\R$, the sets $(a,\infty)$, $a\in\R$,
-        together with $\varnothing$ and $\R$. An arbitrary union of rays is a
-        ray (with $a$ the infimum of the left ends) or $\R$; an intersection
-        of two rays is a ray.
+        $\topo=\{\varnothing,\{1\},X\}$. The three members are nested,
+        $\varnothing\subset\{1\}\subset X$, so the union of any of them is
+        the largest one among them and the intersection is the smallest one:
+        both are members.
+  \item \emph{Particular point.} For a fixed $p\in X$, $\topo_p$ consists
+        of $\varnothing$ and the sets containing $p$. (T1): $p\in X$. (T2):
+        a union of members is empty if all of them are empty, and contains
+        $p$ if one of them does. (T3): if $U,V$ are members, either one of
+        them is empty and $U\cap V=\varnothing$, or $p\in U$ and $p\in V$,
+        so $p\in U\cap V$. The Sierpiński space is the case $X=\{0,1\}$,
+        $p=1$.
+  \item \emph{Right rays.} On $\R$, let $\topo_{\mathrm{ray}}$ consist of
+        the rays $(a,\infty)$, $a\in\R$, together with $\varnothing$ and
+        $\R$. (T3): $(a,\infty)\cap(b,\infty)=(\max\{a,b\},\infty)$, and an
+        intersection with $\varnothing$ or $\R$ gives $\varnothing$ or the
+        other set. (T2): empty members do not change a union, and a union
+        with $\R$ is $\R$; so let $(a_i,\infty)$, $i\in I$, be rays with
+        $I\ne\varnothing$. If the set $\{a_i:i\in I\}$ is not bounded below,
+        every $x\in\R$ satisfies $x>a_i$ for some $i$, so the union is $\R$.
+        If it is bounded below, let $a=\inf_ia_i$. For $x>a$, the number $x$
+        is not a lower bound of the $a_i$, so $x>a_i$ for some $i$;
+        conversely, $x>a_i$ gives $x>a$ because $a_i\ge a$. Hence
+        \[
+          \bigcup_{i\in I}(a_i,\infty)=(a,\infty).
+        \]
+        For instance $\bigcup_{n\ge1}(\frac1n,\infty)=(0,\infty)$.
 \end{enumerate}
 \end{example}
 
-\begin{figure}[ht]
+In (f) the rays must be open rays. The closed rays $[a,\infty)$, $a\in\R$,
+together with $\varnothing$ and $\R$, do not form a topology:
+$\bigcup_{n\ge1}[\frac1n,\infty)=(0,\infty)$ is none of them, so (T2) fails.
+On a finite set, a family can be checked member by member;
+\cref{topological-spaces:fig:families} shows two topologies on
+$\{a,b,c\}$ and two families that fail one axiom each.
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.3]
   \begin{scope}[xshift=0cm]
     \draw[thick,bookaccent] (0,0) circle (0.28);
-    \draw[thick,bookexample,rounded corners=8pt] (-0.42,-0.58) rectangle (1.42,0.42);
-    \draw[thick,rounded corners=10pt] (-0.62,-0.82) rectangle (2.62,0.66);
-    \fill (0,0) circle (1.5pt) node[below=7pt,font=\small] {$a$};
-    \fill (1,0) circle (1.5pt) node[below=7pt,font=\small] {$b$};
-    \fill (2,0) circle (1.5pt) node[below=7pt,font=\small] {$c$};
-    \node[font=\small,bookdef,align=center] at (1,-1.2) {topology};
+    \draw[thick,bookexample,rounded corners=8pt] (-0.42,-0.7) rectangle (1.42,0.42);
+    \draw[thick,rounded corners=10pt] (-0.62,-0.95) rectangle (2.62,0.66);
+    \fill (0,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$a$};
+    \fill (1,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$b$};
+    \fill (2,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$c$};
+    \node[font=\small,bookdef,align=center] at (1,-1.3) {topology};
   \end{scope}
   \begin{scope}[xshift=4.3cm]
     \draw[thick,bookaccent] (0,0) circle (0.28);
     \draw[thick,bookdef] (1,0) circle (0.28);
-    \draw[thick,bookexample,rounded corners=8pt] (-0.42,-0.58) rectangle (1.42,0.42);
-    \draw[thick,rounded corners=10pt] (-0.62,-0.82) rectangle (2.62,0.66);
-    \fill (0,0) circle (1.5pt) node[below=7pt,font=\small] {$a$};
-    \fill (1,0) circle (1.5pt) node[below=7pt,font=\small] {$b$};
-    \fill (2,0) circle (1.5pt) node[below=7pt,font=\small] {$c$};
-    \node[font=\small,bookdef,align=center] at (1,-1.2) {topology};
+    \draw[thick,bookexample,rounded corners=8pt] (-0.42,-0.7) rectangle (1.42,0.42);
+    \draw[thick,rounded corners=10pt] (-0.62,-0.95) rectangle (2.62,0.66);
+    \fill (0,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$a$};
+    \fill (1,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$b$};
+    \fill (2,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$c$};
+    \node[font=\small,bookdef,align=center] at (1,-1.3) {topology};
   \end{scope}
-  \begin{scope}[yshift=-2.9cm]
+  \begin{scope}[yshift=-2.8cm]
     \draw[thick,bookaccent] (0,0) circle (0.28);
     \draw[thick,bookdef] (1,0) circle (0.28);
-    \draw[thick,rounded corners=10pt] (-0.62,-0.82) rectangle (2.62,0.66);
-    \fill (0,0) circle (1.5pt) node[below=7pt,font=\small] {$a$};
-    \fill (1,0) circle (1.5pt) node[below=7pt,font=\small] {$b$};
-    \fill (2,0) circle (1.5pt) node[below=7pt,font=\small] {$c$};
-    \node[font=\small,bookpitfall,align=center] at (1,-1.35) {not a topology:\\$\{a\}\cup\{b\}$ missing};
+    \draw[thick,rounded corners=10pt] (-0.62,-0.95) rectangle (2.62,0.66);
+    \fill (0,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$a$};
+    \fill (1,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$b$};
+    \fill (2,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$c$};
+    \node[font=\small,bookpitfall,align=center] at (1,-1.5) {not a topology:\\$\{a\}\cup\{b\}$ missing};
   \end{scope}
-  \begin{scope}[xshift=4.3cm,yshift=-2.9cm]
-    \draw[thick,bookexample,rounded corners=8pt] (-0.42,-0.58) rectangle (1.42,0.42);
-    \draw[thick,bookkey,rounded corners=8pt] (0.58,-0.66) rectangle (2.42,0.5);
-    \draw[thick,rounded corners=10pt] (-0.62,-0.82) rectangle (2.62,0.66);
-    \fill (0,0) circle (1.5pt) node[below=7pt,font=\small] {$a$};
-    \fill (1,0) circle (1.5pt) node[below=7pt,font=\small] {$b$};
-    \fill (2,0) circle (1.5pt) node[below=7pt,font=\small] {$c$};
-    \node[font=\small,bookpitfall,align=center] at (1,-1.35) {not a topology:\\$\{a,b\}\cap\{b,c\}$ missing};
+  \begin{scope}[xshift=4.3cm,yshift=-2.8cm]
+    \draw[thick,bookexample,rounded corners=8pt] (-0.42,-0.7) rectangle (1.42,0.42);
+    \draw[thick,bookkey,rounded corners=8pt] (0.58,-0.8) rectangle (2.42,0.5);
+    \draw[thick,rounded corners=10pt] (-0.62,-0.95) rectangle (2.62,0.66);
+    \fill (0,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$a$};
+    \fill (1,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$b$};
+    \fill (2,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$c$};
+    \node[font=\small,bookpitfall,align=center] at (1,-1.5) {not a topology:\\$\{a,b\}\cap\{b,c\}$ missing};
   \end{scope}
 \end{tikzpicture}
 \caption{Four families of subsets of $\{a,b,c\}$; each drawn curve is a member,
-and $\varnothing$ belongs to every family. The first two are topologies. The
-third is not closed under unions: $\{a\}\cup\{b\}=\{a,b\}$ is not in it. The
-fourth is not closed under intersections: $\{a,b\}\cap\{b,c\}=\{b\}$ is not in
-it.}
+and $\varnothing$ belongs to every family. Top left:
+$\{\varnothing,\{a\},\{a,b\},X\}$, a topology. Top right:
+$\{\varnothing,\{a\},\{b\},\{a,b\},X\}$, a topology. Bottom left:
+$\{\varnothing,\{a\},\{b\},X\}$ is not closed under unions:
+$\{a\}\cup\{b\}=\{a,b\}$ is not in it. Bottom right:
+$\{\varnothing,\{a,b\},\{b,c\},X\}$ is not closed under intersections:
+$\{a,b\}\cap\{b,c\}=\{b\}$ is not in it.}
 \label{topological-spaces:fig:families}
 \end{figure}
 
@@ -156,21 +231,59 @@ topologies.
 \label{topological-spaces:sec:closure}
 % =====================================================================
 
+Throughout this section, $(X,\topo)$ is a topological space.
+
 \begin{definition}[Closed set, closure, interior, boundary]
 \label{topological-spaces:def:closure}
 A subset of $X$ is \emph{closed} if its complement is open. For $A\subset
 X$, the \emph{closure} $\cl A$ is the intersection of all closed sets
 containing $A$, the \emph{interior} $\interior A$ is the union of all open
 sets contained in $A$, and the \emph{boundary} is $\bd A=\cl A\setminus
-\interior A$. $A$ is \emph{dense} if $\cl A=X$.
+\interior A$. The set $A$ is \emph{dense} if $\cl A=X$.
 \end{definition}
 
-By De Morgan's laws, the closed sets satisfy: $\varnothing$ and $X$ are
-closed, arbitrary intersections and finite unions of closed sets are closed.
-So $\cl A$ is the smallest closed set containing $A$ and $\interior A$ the
-largest open set contained in $A$; in a metric space they agree with the
-definitions of \cref{ch:closure-interior}
-(\cref{open-closed:thm:balls-open}).
+The closed sets satisfy three rules, obtained from (T1)--(T3) by taking
+complements.
+\begin{enumerate}[label=(C\arabic*)]
+  \item $\varnothing$ and $X$ are closed, because
+        $X\setminus\varnothing=X$ and $X\setminus X=\varnothing$ are open.
+  \item Every intersection of closed sets is closed: if the sets $F_i$,
+        $i\in I$, are closed, then by De Morgan's law
+        $X\setminus\bigcap_{i\in I}F_i=\bigcup_{i\in I}(X\setminus F_i)$ is a
+        union of open sets, so it is open by (T2).
+  \item Every union of finitely many closed sets is closed: if $F$ and $G$
+        are closed, then $X\setminus(F\cup G)=(X\setminus F)\cap(X\setminus
+        G)$ is an intersection of two open sets, so it is open by (T3);
+        induction gives finitely many sets.
+\end{enumerate}
+Consequently $\cl A$ is the \emph{smallest closed set containing $A$}. The
+family of closed sets containing $A$ is not empty, since $X$ belongs to it;
+the intersection $\cl A$ of this family is closed by (C2); $\cl A$ contains
+$A$, because every set of the family does; and if $F$ is closed and
+$A\subset F$, then $F$ is one of the sets intersected, so $\cl A\subset F$.
+In the same way $\interior A$ is the \emph{largest open set contained in
+$A$}: the union $\interior A$ is open by (T2); it is contained in $A$,
+because every set of the union is; and if $U$ is open and $U\subset A$, then
+$U$ is one of the sets of the union, so $U\subset\interior A$.
+
+These definitions agree with those of \cref{ch:closure-interior} when the
+topology is induced by a metric $d$. There, the closure
+$\{x:\dist(x,A)=0\}$ was shown to be the smallest closed set containing $A$
+and the interior $\{x:\dist(x,X\setminus A)>0\}$ the largest open set
+contained in $A$ (\cref{open-closed:thm:balls-open}~(ii) and~(iii)), and a
+smallest or largest set is unique. The boundary of
+\cref{closure-interior:def:cl-int} is the set of points $x$ with
+$\dist(x,A)=0$ and $\dist(x,X\setminus A)=0$, that is, the points of the
+closure that are not in the interior: again $\cl A\setminus\interior A$.
+
+\begin{pitfall}[Closed is not the opposite of open]
+A set can be both open and closed ($\varnothing$ and $X$ always are), or
+neither ($[0,1)$ in $\R$). In the Sierpiński space $\{0,1\}$ with
+$\topo=\{\varnothing,\{1\},X\}$, the closed sets are the complements
+$X$, $\{0\}$, $\varnothing$. So $\{1\}$ is open and not closed, and $\{0\}$
+is closed and not open: in a topological space, a one-point set need not be
+closed, unlike in a metric space.
+\end{pitfall}
 
 \begin{definition}[Neighbourhood]
 \label{topological-spaces:def:neighbourhood}
@@ -179,10 +292,22 @@ $N\subset X$ that contains an open set $U$ with $x\in U$. We write
 $\nbhd(x)$ for the set of neighbourhoods of $x$.
 \end{definition}
 
+A neighbourhood need not be open. In $\R$, the interval $[0,1]$ is a
+neighbourhood of $\frac12$, since $\frac12\in(0,1)\subset[0,1]$; it is not a
+neighbourhood of $0$, because an open set containing $0$ contains an
+interval $(-r,r)$ with $r>0$, and $(-r,r)\not\subset[0,1]$. An open set
+containing $x$ is a neighbourhood of $x$ (take $U=N$); it is called an
+\emph{open neighbourhood} of $x$. In the Sierpiński space, the only
+neighbourhood of $0$ is $X$, while $1$ has the neighbourhoods $\{1\}$ and
+$X$.
+
 A set $A$ is open if and only if it is a neighbourhood of each of its
-points. If $A$ is open, it is a neighbourhood of each of its points, with
-$U=A$. Conversely, if for each $x\in A$ an open $U_x$ with $x\in U_x\subset
-A$ is chosen, then $A=\bigcup_{x\in A}U_x$, a union of open sets.
+points. If $A$ is open, then for each $x\in A$ the open set $U=A$ satisfies
+$x\in U\subset A$, so $A\in\nbhd(x)$. Conversely, suppose that for each
+$x\in A$ there is an open set $U_x$ with $x\in U_x\subset A$. Then
+$A\subset\bigcup_{x\in A}U_x$ because each $x$ lies in $U_x$, and
+$\bigcup_{x\in A}U_x\subset A$ because each $U_x$ does; hence
+$A=\bigcup_{x\in A}U_x$ is a union of open sets, and $A$ is open by (T2).
 
 \begin{proposition}[Closure and interior by neighbourhoods]
 \label{topological-spaces:prop:closure}
@@ -197,16 +322,85 @@ Let $A\subset X$ and $x\in X$.
 \end{enumerate}
 \end{proposition}
 
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \fill[bookaccent!12] plot[smooth cycle,tension=0.8] coordinates
+    {(0,0) (2.2,-0.5) (4.2,0.2) (4.0,1.9) (2.0,2.4) (0.2,1.7)};
+  \draw[thick,bookaccent,dashed] plot[smooth cycle,tension=0.8] coordinates
+    {(0,0) (2.2,-0.5) (4.2,0.2) (4.0,1.9) (2.0,2.4) (0.2,1.7)};
+  \node[bookaccent,font=\small] at (0.9,0.45) {$A$};
+  % interior point
+  \draw[thick,bookdef,dashed] (2.1,1.0) circle (0.55);
+  \fill (2.1,1.0) circle (1.4pt) node[below=2pt,font=\small] {$x$};
+  \node[bookdef,font=\small] at (2.1,1.78) {$U$};
+  % boundary point
+  \draw[thick,bookexample,dashed] (4.42,1.0) circle (0.55);
+  \fill (4.42,1.0) circle (1.4pt) node[right,font=\small] {$y$};
+  \node[bookexample,font=\small] at (5.05,1.62) {$V$};
+  % exterior point
+  \draw[thick,bookpitfall,dashed] (6.6,1.0) circle (0.55);
+  \fill (6.6,1.0) circle (1.4pt) node[below=2pt,font=\small] {$z$};
+  \node[bookpitfall,font=\small] at (6.6,1.78) {$W$};
+\end{tikzpicture}
+\caption{A set $A$ of the plane (shaded) and three points. The open disc $U$
+(green) contains $x$ and lies in $A$: $x\in\interior A$. Every open set
+containing $y$, like the disc $V$ (orange), meets both $A$ and its
+complement: $y\in\bd A$. The open disc $W$ (red) contains $z$ and misses
+$A$: $z\notin\cl A$.}
+\label{topological-spaces:fig:closure}
+\end{figure}
+
 \begin{proof}
-(i) If some open $U\ni x$ misses $A$, then $X\setminus U$ is a closed set
-containing $A$ and not $x$, so $x\notin\cl A$. Conversely, if
-$x\notin\cl A$, some closed $F\supset A$ misses $x$, and $X\setminus F$ is an
-open set containing $x$ and missing $A$.
-(ii) is the definition of the interior. (iv) The complement of the smallest
-closed set containing $A$ is the largest open set disjoint from $A$. The
-second statement follows from (i). (iii) combines (i) for $A$ and (ii) in
-the form $x\notin\interior A$ iff every open $U\ni x$ meets $X\setminus A$.
+(i) We prove the equivalent statement: $x\notin\cl A$ if and only if some
+open set containing $x$ is disjoint from $A$. Suppose that $U$ is open,
+$x\in U$ and $U\cap A=\varnothing$. Then $F=X\setminus U$ is closed,
+$A\subset F$ and $x\notin F$. Since $\cl A\subset F$, it follows that
+$x\notin\cl A$. Conversely, suppose $x\notin\cl A$. As $\cl A$ is the
+intersection of the closed sets containing $A$, there is a closed set $F$
+with $A\subset F$ and $x\notin F$. Then $U=X\setminus F$ is open, $x\in U$,
+and $U\cap A\subset U\cap F=\varnothing$.
+
+(ii) By definition of a union, $x\in\interior A$ if and only if there is an
+open set $U$ with $U\subset A$ and $x\in U$; this is the definition of
+``$A$ is a neighbourhood of $x$''.
+
+(iii) By definition, $x\in\bd A$ if and only if $x\in\cl A$ and
+$x\notin\interior A$. By (ii), $x\notin\interior A$ means that no open set
+$U$ containing $x$ satisfies $U\subset A$, that is, every open set
+containing $x$ meets $X\setminus A$. By (i), $x\in\cl A$ means that every
+open set containing $x$ meets $A$. Together these give (iii).
+
+(iv) For $x\in X$,
+\begin{align*}
+  x\in X\setminus\cl A
+  &\iff\text{some open }U\text{ satisfies }x\in U\text{ and }U\cap
+       A=\varnothing &&\text{by (i)}\\
+  &\iff\text{some open }U\text{ satisfies }x\in U\subset X\setminus A\\
+  &\iff x\in\interior{(X\setminus A)} &&\text{by (ii).}
+\end{align*}
+Therefore $X\setminus\cl A=\interior{(X\setminus A)}$. For the second
+statement, $A$ is dense if and only if $X\setminus\cl A=\varnothing$, that
+is, by the first statement, if and only if
+$\interior{(X\setminus A)}=\varnothing$. The set
+$\interior{(X\setminus A)}$ is the union of the open sets contained in
+$X\setminus A$, so it is empty exactly when the only open set contained in
+$X\setminus A$ is $\varnothing$; that is, when every non-empty open set
+contains a point of $A$.
 \end{proof}
+
+Statement (iv), applied to $A$ and to $X\setminus A$, is used in the
+following two forms: for every $A\subset X$,
+\begin{equation}
+\label{topological-spaces:eq:duality}
+  \cl A=X\setminus\interior{(X\setminus A)}
+  \qquad\text{and}\qquad
+  \interior A=X\setminus\cl{X\setminus A}.
+\end{equation}
+The first is (iv) with complements taken on both sides. The second is (iv)
+for the set $X\setminus A$, whose complement is $A$:
+$X\setminus\cl{X\setminus A}=\interior{(X\setminus(X\setminus A))}
+=\interior A$.
 
 The rules of \cref{ch:closure-interior} were proved there with distances;
 in a topological space they follow from the definitions.
@@ -228,35 +422,94 @@ Let $A,B\subset X$.
 \end{proposition}
 
 \begin{proof}
-(i) $\cl A$ is an intersection of closed sets containing $A$, so it is closed
-and contains $A$. If $A$ is closed, it is one of these sets, so $\cl
-A\subset A$, hence $\cl A=A$; conversely $\cl A$ is closed. Applied to the
-closed set $\cl A$, this gives $\cl{\cl A}=\cl A$.
-(ii) $\cl B$ is closed and contains $B\supset A$, so it contains $\cl A$.
-(iii) $\cl A\cup\cl B$ is closed (a finite union) and contains $A\cup B$, so it
-contains $\cl{A\cup B}$; the reverse inclusion follows from (ii).
-(iv) By \cref{topological-spaces:prop:closure}~(iv) applied to $X\setminus A$,
-$\interior A=X\setminus\cl{X\setminus A}$; take complements in (i)--(iii),
-applied to $X\setminus A$ and $X\setminus B$.
-(v) By the same formula, $X\setminus\interior A=\cl{X\setminus A}$, so
-$\bd A=\cl A\setminus\interior A=\cl A\cap\cl{X\setminus A}$, an intersection
-of two closed sets.
+(i) That $\cl A$ is closed and contains $A$ was shown after
+\cref{topological-spaces:def:closure}. If $A$ is closed, then $A$ is a
+closed set containing $A$, so $\cl A\subset A$; with $A\subset\cl A$ this
+gives $\cl A=A$. Conversely, if $\cl A=A$, then $A$ is closed because
+$\cl A$ is. Finally, the set $\cl A$ is closed; therefore, by the
+equivalence just proved, $\cl{\cl A}=\cl A$.
+
+(ii) Let $A\subset B$. The set $\cl B$ is closed and contains $B$, hence
+$A$. As $\cl A$ is the smallest closed set containing $A$, $\cl A\subset\cl
+B$.
+
+(iii) The set $\cl A\cup\cl B$ is closed by (C3), and it contains $A\cup
+B$; so it contains the smallest closed set containing $A\cup B$:
+$\cl{A\cup B}\subset\cl A\cup\cl B$. For the reverse inclusion, $A\subset
+A\cup B$ and $B\subset A\cup B$ give, by (ii), $\cl A\subset\cl{A\cup B}$
+and $\cl B\subset\cl{A\cup B}$; hence $\cl A\cup\cl B\subset\cl{A\cup B}$.
+
+(iv) That $\interior A$ is open and contained in $A$ was shown after
+\cref{topological-spaces:def:closure}. If $A$ is open, then $A$ is an open
+set contained in $A$, so $A\subset\interior A$; with $\interior A\subset A$
+this gives $\interior A=A$. Conversely, if $\interior A=A$, then $A$ is
+open because $\interior A$ is. The set $\interior A$ is open; thus, by this
+equivalence, $\interior{(\interior A)}=\interior A$. If $A\subset B$, then
+$\interior A$ is an open set contained in $B$, and $\interior B$ is the
+largest one, so $\interior A\subset\interior B$. Finally, $\interior
+A\cap\interior B$ is open by (T3) and contained in $A\cap B$, so
+$\interior A\cap\interior B\subset\interior{(A\cap B)}$; and $A\cap
+B\subset A$, $A\cap B\subset B$ give $\interior{(A\cap
+B)}\subset\interior A$ and $\interior{(A\cap B)}\subset\interior B$, hence
+$\interior{(A\cap B)}\subset\interior A\cap\interior B$.
+
+(v) By \eqref{topological-spaces:eq:duality},
+$X\setminus\interior A=\cl{X\setminus A}$. Hence
+\[
+  \bd A=\cl A\setminus\interior A=\cl A\cap(X\setminus\interior A)
+  =\cl A\cap\cl{X\setminus A}.
+\]
+Both $\cl A$ and $\cl{X\setminus A}$ are closed; therefore, by (C2), $\bd A$
+is closed.
 \end{proof}
+
+\begin{pitfall}[Closure and intersections, interior and unions]
+Rules (iii) and (iv) do not extend to the other operation. From (ii),
+$\cl{A\cap B}\subset\cl A\cap\cl B$ and
+$\interior A\cup\interior B\subset\interior{(A\cup B)}$, and both inclusions
+can be strict. In $\R$, take $A=(0,1)$ and $B=(1,2)$: then
+$\cl{A\cap B}=\cl\varnothing=\varnothing$, while
+$\cl A\cap\cl B=[0,1]\cap[1,2]=\{1\}$. Take $A=[0,1]$ and $B=[1,2]$: then
+$\interior{(A\cup B)}=(0,2)$, while
+$\interior A\cup\interior B=(0,1)\cup(1,2)$ does not contain $1$. Rule
+(iii) is also limited to finitely many sets: the sets
+$A_n=\{\frac1n\}$, $n\ge1$, are closed in $\R$, so
+$\bigcup_n\cl{A_n}=\{\frac1n:n\ge1\}$, but the closure of
+$\bigcup_nA_n$ also contains $0$ (\cref{closure-interior:ex:finite}).
+\end{pitfall}
 
 \begin{example}[Closures in some spaces]
 \label{topological-spaces:ex:closure}
-\leavevmode
+In each space, we first list the closed sets (the complements of the open
+sets), then read off closures as smallest closed supersets.
 \begin{enumerate}[label=(\alph*)]
-  \item \emph{Cofinite topology on an infinite set.} The closed sets are $X$
-        and the finite sets. So a finite set is its own closure, and every
-        infinite set is dense. Any two non-empty open sets meet.
-  \item \emph{Indiscrete topology.} Every non-empty set is dense; the only
-        open set containing $x$ is $X$.
-  \item \emph{Particular point topology.} $\cl A=X$ if $p\in A$, and
-        $\cl A=A$ if $p\notin A$ (a set not containing $p$ is closed, since
-        its complement contains $p$). So $\{p\}$ is dense.
-  \item \emph{Sierpiński space.} $\cl{\{1\}}=\{0,1\}$ and
-        $\cl{\{0\}}=\{0\}$.
+  \item \emph{Cofinite topology on an infinite set $X$.} The closed sets
+        are $X$ (the complement of $\varnothing$) and the finite sets. A
+        finite set is closed, so it is its own closure. An infinite set $A$
+        is contained in no finite set, so the only closed set containing
+        $A$ is $X$: $\cl A=X$, and every infinite set is dense. For
+        instance, in $\N$ with the cofinite topology, the set $E$ of even
+        numbers has $\cl E=\N$; its interior is empty, because a non-empty
+        open set has a finite complement and $\N\setminus E$ is infinite;
+        so $\bd E=\N$. Any two non-empty open sets $U,V$ meet:
+        $X\setminus(U\cap V)=(X\setminus U)\cup(X\setminus V)$ is finite
+        and $X$ is infinite, so $U\cap V\ne\varnothing$.
+  \item \emph{Indiscrete topology.} The closed sets are $\varnothing$ and
+        $X$. If $A\ne\varnothing$, the only closed set containing $A$ is
+        $X$, so $\cl A=X$: every non-empty set is dense. If $A\ne X$, the
+        only open set contained in $A$ is $\varnothing$, so
+        $\interior A=\varnothing$. The only open set containing a given
+        point $x$ is $X$.
+  \item \emph{Particular point topology $\topo_p$.} The closed sets are $X$
+        and the sets not containing $p$. If $p\in A$, a closed set
+        containing $A$ contains $p$, so it is $X$: $\cl A=X$. If $p\notin
+        A$, then $A$ is closed and $\cl A=A$. In particular $\{p\}$ is
+        dense, while $\cl{\{q\}}=\{q\}$ for every $q\ne p$. For
+        interiors: $\interior A=A$ if $p\in A$ or $A=\varnothing$, and
+        $\interior A=\varnothing$ if $p\notin A$.
+  \item \emph{Sierpiński space.} This is (c) with $X=\{0,1\}$ and $p=1$:
+        the closed sets are $\varnothing$, $\{0\}$, $X$, so
+        $\cl{\{1\}}=\{0,1\}$ and $\cl{\{0\}}=\{0\}$.
 \end{enumerate}
 \end{example}
 
@@ -272,22 +525,49 @@ If $\topo_1\subset\topo_2$ are topologies on $X$, then $\topo_2$ is
 smaller).
 \end{definition}
 
-A finer topology has more open sets, hence more closed sets, smaller
-closures and fewer dense sets. On any set, the
-discrete topology is the finest and the indiscrete the coarsest. On $\R$:
+The words are used in the wide sense: a topology is finer and coarser than
+itself. Two topologies need not be comparable. Let
+$\topo_1\subset\topo_2$, and write $\operatorname{Cl}_1$,
+$\operatorname{Cl}_2$ and $\operatorname{Int}_1$, $\operatorname{Int}_2$ for
+closures and interiors in $(X,\topo_1)$ and $(X,\topo_2)$. The finer
+topology $\topo_2$ has more open sets, hence more closed sets (the
+complement of a member of $\topo_1$ is the complement of a member of
+$\topo_2$), and for every $A\subset X$
+\[
+  \operatorname{Cl}_2A\subset\operatorname{Cl}_1A
+  \qquad\text{and}\qquad
+  \operatorname{Int}_1A\subset\operatorname{Int}_2A.
+\]
+The set $\operatorname{Cl}_1A$ is $\topo_1$-closed, hence
+$\topo_2$-closed, and contains $A$; so it contains the smallest
+$\topo_2$-closed set containing $A$, which is $\operatorname{Cl}_2A$. The
+set $\operatorname{Int}_1A$ is $\topo_1$-open, hence $\topo_2$-open, and
+contained in $A$; so it is contained in the largest such set,
+$\operatorname{Int}_2A$. In particular a set that is dense for $\topo_2$ is
+dense for $\topo_1$: if $\operatorname{Cl}_2A=X$, then
+$\operatorname{Cl}_1A=X$. A finer topology has smaller closures, larger
+interiors and fewer dense sets.
+
+On any set $X$, the discrete topology is the finest (it contains every
+family of subsets) and the indiscrete the coarsest (every topology contains
+$\varnothing$ and $X$). On $\R$:
 \[
   \{\varnothing,\R\}\subset\topo_{\mathrm{cf}}\subset\topo_{\mathrm{usual}}
-  \subset\Pow(\R),
+  \subset\Pow(\R).
 \]
-and the topology of right rays is coarser than the usual one (rays are open
-intervals) but not comparable with the cofinite one: $(0,\infty)$ is a ray
-and not cofinite, and $\R\setminus\{0\}$ is cofinite and not a ray.
-For metrics, ``finer'' is ``topologically stronger''
-(\cref{equivalent-metrics:thm:compare}).
+For the middle inclusion, a non-empty member of $\topo_{\mathrm{cf}}$ is
+$\R\setminus F$ with $F$ finite; a finite set is closed in the metric space
+$\R$ (\cref{closure-interior:ex:finite}), so $\R\setminus F$ is open in the
+usual topology. The inclusion is strict: $(0,1)$ is open in the usual
+topology and its complement is infinite. The topology of right rays is
+coarser than the usual one (rays are open intervals) but not comparable with
+the cofinite one: $(0,\infty)$ is a ray and not cofinite, and
+$\R\setminus\{0\}$ is cofinite and not a ray. For metrics, ``finer'' is
+``topologically stronger'' (\cref{equivalent-metrics:thm:compare}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
-\begin{tikzpicture}[x=1.6cm,y=1.05cm,every node/.style={font=\small}]
+\begin{tikzpicture}[x=1.6cm,y=0.92cm,every node/.style={font=\small}]
   \node[draw,rounded corners] (dis) at (0,3) {discrete $\Pow(\R)$};
   \node[draw,rounded corners] (us) at (0,2) {usual};
   \node[draw,rounded corners] (cf) at (-1.4,1) {cofinite};
@@ -305,6 +585,61 @@ contains the other (\cref{topological-spaces:exr:compare}).}
 \label{topological-spaces:fig:compare}
 \end{figure}
 
+\emph{One set, five closures.} Let $A=(0,1)\subset\R$. Its closure is the
+smallest closed set containing $A$, and the closed sets depend on the
+topology (\cref{topological-spaces:fig:five-closures}). For the indiscrete
+topology, the closed sets are $\varnothing$ and $\R$, so $\cl A=\R$. For
+the cofinite topology, they are $\R$ and the finite sets; $A$ is infinite,
+so $\cl A=\R$. For the right rays, they are the complements of
+$\varnothing$, $\R$ and $(a,\infty)$, that is, $\R$, $\varnothing$ and the
+half-lines $(-\infty,a]$, $a\in\R$; the half-line $(-\infty,a]$ contains
+$(0,1)$ if and only if $a\ge1$, and the smallest of these is
+$(-\infty,1]$: $\cl A=(-\infty,1]$. For the usual topology, $\cl A=[0,1]$
+(\cref{closure-interior:ex:intervals}). For the discrete topology, every
+set is closed, so $\cl A=A=(0,1)$. Along each chain of
+\cref{topological-spaces:fig:compare}, the closure shrinks as the topology
+gets finer: $\R\supset\R\supset[0,1]\supset(0,1)$ through the cofinite
+topology, and $\R\supset(-\infty,1]\supset[0,1]\supset(0,1)$ through the
+right rays.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.5cm,y=0.72cm,every node/.style={font=\small}]
+  \foreach \y/\name in {4/indiscrete,3/cofinite,2/right rays,1/usual,0/discrete}{
+    \draw[gray] (-1.6,\y) -- (2.6,\y);
+    \draw[gray] (0,\y-0.12) -- (0,\y+0.12);
+    \draw[gray] (1,\y-0.12) -- (1,\y+0.12);
+    \node[anchor=east] at (-1.8,\y) {\name};
+  }
+  \node[gray,below] at (0,-0.15) {$0$};
+  \node[gray,below] at (1,-0.15) {$1$};
+  % indiscrete, cofinite: all of R
+  \draw[very thick,bookaccent,<->] (-1.6,4) -- (2.6,4);
+  \draw[very thick,bookaccent,<->] (-1.6,3) -- (2.6,3);
+  % right rays: (-inf,1]
+  \draw[very thick,bookaccent,<-] (-1.6,2) -- (1,2);
+  \fill[bookaccent] (1,2) circle (2.2pt);
+  % usual: [0,1]
+  \draw[very thick,bookaccent] (0,1) -- (1,1);
+  \fill[bookaccent] (0,1) circle (2.2pt);
+  \fill[bookaccent] (1,1) circle (2.2pt);
+  % discrete: (0,1)
+  \draw[very thick,bookaccent] (0,0) -- (1,0);
+  \draw[thick,bookaccent,fill=white] (0,0) circle (2.2pt);
+  \draw[thick,bookaccent,fill=white] (1,0) circle (2.2pt);
+  \node[anchor=west] at (2.8,4) {$\R$};
+  \node[anchor=west] at (2.8,3) {$\R$};
+  \node[anchor=west] at (2.8,2) {$(-\infty,1]$};
+  \node[anchor=west] at (2.8,1) {$[0,1]$};
+  \node[anchor=west] at (2.8,0) {$(0,1)$};
+\end{tikzpicture}
+\caption{The closure (thick blue) of $A=(0,1)$ in five topologies on $\R$, computed in
+the text above. A filled dot is an end point
+that belongs to the closure, a hollow dot one that does not, and an arrow
+means that the closure continues without end in that direction.}
+\label{topological-spaces:fig:five-closures}
+\end{figure}
+
 \begin{proposition}[Intersections of topologies]
 \label{topological-spaces:prop:intersection}
 Any intersection of topologies on $X$ is a topology. Hence, for every family
@@ -314,14 +649,42 @@ topology \emph{generated} by $\mathcal S$.
 \end{proposition}
 
 \begin{proof}
-Each axiom holds in each topology of the family, hence in the intersection.
-The discrete topology contains $\mathcal S$, so the intersection is over a
-non-empty family.
+Let $(\topo_j)_{j\in J}$ be a non-empty family of topologies on $X$ and
+$\topo=\bigcap_{j\in J}\topo_j$: a subset of $X$ is in $\topo$ when it is in
+every $\topo_j$. (T1): $\varnothing$ and $X$ are in every $\topo_j$, so they
+are in $\topo$. (T2): let $(U_i)_{i\in I}$ be members of $\topo$. For each
+$j$, all the $U_i$ are in $\topo_j$, so $\bigcup_iU_i\in\topo_j$ by (T2) for
+$\topo_j$. This holds for every $j$; hence $\bigcup_iU_i\in\topo$. (T3): if
+$U,V\in\topo$, then for each $j$ both are in $\topo_j$, so $U\cap
+V\in\topo_j$; thus $U\cap V\in\topo$.
+
+Now let $\mathcal S\subset\Pow(X)$. The family of all topologies on $X$
+containing $\mathcal S$ is not empty: the discrete topology $\Pow(X)$ is one
+of them. Let $\topo(\mathcal S)$ be the intersection of this family. By the
+first part, $\topo(\mathcal S)$ is a topology; it contains $\mathcal S$,
+because every topology of the family does; and if $\topo'$ is any topology
+containing $\mathcal S$, then $\topo'$ is one of the topologies intersected,
+so $\topo(\mathcal S)\subset\topo'$. Therefore $\topo(\mathcal S)$ is the
+coarsest topology containing $\mathcal S$.
 \end{proof}
 
-A union of two topologies need not be a topology
-(\cref{topological-spaces:exr:union}). The generated topology is described
-explicitly in \cref{ch:bases-neighbourhoods}.
+For instance, on $X=\{a,b,c\}$ let $\mathcal S=\{\{a\},\{b\}\}$. A topology
+containing $\mathcal S$ contains $\varnothing$ and $X$ by (T1) and
+$\{a\}\cup\{b\}=\{a,b\}$ by (T2), so it contains
+$\{\varnothing,\{a\},\{b\},\{a,b\},X\}$. This family is a topology (the top
+right family of \cref{topological-spaces:fig:families}); hence it is the
+topology generated by $\mathcal S$. The generated topology is described
+explicitly, for any $\mathcal S$, in \cref{ch:bases-neighbourhoods}.
+
+\begin{pitfall}[A union of topologies need not be a topology]
+On $X=\{a,b,c\}$, the families $\topo_1=\{\varnothing,\{a\},X\}$ and
+$\topo_2=\{\varnothing,\{b\},X\}$ are topologies (each is a nested family of
+three sets). Their union $\{\varnothing,\{a\},\{b\},X\}$ is the bottom left
+family of \cref{topological-spaces:fig:families}: it contains $\{a\}$ and
+$\{b\}$ and not $\{a,b\}$, so (T2) fails. The smallest topology containing
+both $\topo_1$ and $\topo_2$ is not their union but the topology generated
+by the union, here $\{\varnothing,\{a\},\{b\},\{a,b\},X\}$.
+\end{pitfall}
 
 % =====================================================================
 \section{Subspaces}
@@ -341,13 +704,83 @@ $\topo_A$ is a topology on $A$.
 \end{lemma}
 
 \begin{proof}
-$\varnothing=\varnothing\cap A$ and $A=X\cap A$ are in $\topo_A$;
-$\bigcup_i(U_i\cap A)=(\bigcup_iU_i)\cap A$ and $(U\cap A)\cap(V\cap
-A)=(U\cap V)\cap A$, with $\bigcup_iU_i$ and $U\cap V$ open in $X$.
+(T1): $\varnothing=\varnothing\cap A$ and $A=X\cap A$, with $\varnothing$
+and $X$ in $\topo$. (T2): let $(V_i)_{i\in I}$ be members of $\topo_A$, and
+choose $U_i\in\topo$ with $V_i=U_i\cap A$. Then
+\[
+  \bigcup_{i\in I}V_i=\bigcup_{i\in I}(U_i\cap A)
+  =\Bigl(\bigcup_{i\in I}U_i\Bigr)\cap A,
+\]
+and $\bigcup_iU_i\in\topo$; thus $\bigcup_iV_i\in\topo_A$. (T3): if
+$V=U\cap A$ and $V'=U'\cap A$ with $U,U'\in\topo$, then $V\cap
+V'=(U\cap U')\cap A$ and $U\cap U'\in\topo$; so $V\cap V'\in\topo_A$.
 \end{proof}
 
-For a metric space, it is the topology of
-the metric subspace (\cref{open-closed:thm:subspace}).
+The members of $\topo_A$ are called the sets \emph{open in $A$}, and their
+complements in $A$ the sets \emph{closed in $A$}. For $S\subset A$ we write
+$\operatorname{Cl}_AS$ and $\operatorname{Int}_AS$ for the closure and the
+interior of $S$ in the space $(A,\topo_A)$, while $\cl S$ and $\interior S$
+keep denoting the closure and the interior in $X$. When $\topo$ is induced
+by a metric $d$, the subspace topology $\topo_A$ is the topology induced by
+the restriction of $d$ to $A$ (\cref{open-closed:thm:subspace}~(i)).
+
+``Open'' is always relative to a space
+(\cref{topological-spaces:fig:subspace}). In $X=\R$ with $A=[0,2]$, the set
+$[0,1)=(-1,1)\cap A$ is open in $A$, but it is not open in $\R$, since it
+contains no interval $(-r,r)$ around its point $0$. In the subspace
+$\Z\subset\R$, each one-point set
+$\{n\}=(n-\frac12,n+\frac12)\cap\Z$ is open, so every subset of $\Z$ is a
+union of open sets: the subspace topology of $\Z$ is discrete, although the
+topology of $\R$ is not. \Cref{open-closed:ex:subspace-Q,open-closed:ex:subspace}
+give further examples in $\Q$ and in $[0,1]$.
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[scale=1.25]
+  \draw[gray,->] (-1.7,0) -- (2.9,0) node[right,font=\small] {$\R$};
+  \foreach \t/\l in {-1/$-1$,0/$0$,1/$1$,2/$2$}{
+    \draw[gray] (\t,-0.08) -- (\t,0.08);
+    \node[gray,below,font=\small] at (\t,-0.12) {\l};}
+  % A = [0,2]
+  \draw[very thick,bookaccent] (0,0.55) -- (2,0.55);
+  \fill[bookaccent] (0,0.55) circle (1.8pt);
+  \fill[bookaccent] (2,0.55) circle (1.8pt);
+  \node[bookaccent,font=\small,right] at (2.1,0.55) {$A$};
+  % U = (-1,1)
+  \draw[very thick,bookdef] (-1,1.1) -- (1,1.1);
+  \draw[thick,bookdef,fill=white] (-1,1.1) circle (1.8pt);
+  \draw[thick,bookdef,fill=white] (1,1.1) circle (1.8pt);
+  \node[bookdef,font=\small,right] at (1.1,1.1) {$U$};
+  % U cap A = [0,1)
+  \draw[very thick,bookexample] (0,1.65) -- (1,1.65);
+  \fill[bookexample] (0,1.65) circle (1.8pt);
+  \draw[thick,bookexample,fill=white] (1,1.65) circle (1.8pt);
+  \node[bookexample,font=\small,right] at (1.1,1.65) {$U\cap A$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.0]
+  \fill[bookaccent!12] (0,0) rectangle (3,2.4);
+  \draw[thick,bookaccent] (0,0) rectangle (3,2.4);
+  \node[bookaccent,font=\small] at (0.45,0.35) {$A$};
+  \begin{scope}
+    \clip (0,0) rectangle (3,2.4);
+    \fill[bookexample!45] (3,2.4) circle (1.5);
+  \end{scope}
+  \draw[thick,bookdef,dashed] (3,2.4) circle (1.5);
+  \draw[very thick,bookexample] (3,0.9) -- (3,2.4) -- (1.5,2.4);
+  \node[bookdef,font=\small] at (4.5,3.45) {$U$};
+  \node[bookexample!70!black,font=\small] at (2.4,1.8) {$U\cap A$};
+\end{tikzpicture}
+\caption{Open sets of a subspace. Left: in $\R$, the subspace $A=[0,2]$
+(blue), the open interval $U=(-1,1)$ (green) and the trace $U\cap A=[0,1)$
+(orange), which is open in $A$ and not in $\R$; filled dots are end points
+that belong to the set, hollow dots end points that do not. Right: in the
+plane, a closed rectangle $A$ (blue, with its edges) and an open disc $U$
+(dashed green circle, not part of $U$); the trace $U\cap A$ (orange)
+contains the thick orange part of the edges of $A$, so it is not open in the
+plane, but it is open in $A$.}
+\label{topological-spaces:fig:subspace}
+\end{figure}
 
 \begin{proposition}[Closed sets and closures in subspaces]
 \label{topological-spaces:prop:subspace}
@@ -363,15 +796,54 @@ Let $A\subset X$.
 \end{proposition}
 
 \begin{proof}
-(i) $A\setminus(U\cap A)=(X\setminus U)\cap A$. (ii) $\cl S\cap A$ is closed
-in $A$ and contains $S$; and if $F\cap A$ is closed in $A$ and contains $S$,
-then $F\supset S$, so $F\supset\cl S$ and $F\cap A\supset\cl S\cap A$.
-(iii) An intersection of two open (closed) sets of $X$ is open (closed) in
-$X$. (iv) $(U\cap A)\cap B=U\cap B$.
+(i) A set $E\subset A$ is closed in $A$ if and only if $A\setminus E=U\cap
+A$ for some $U$ open in $X$. For $U$ open in $X$,
+\[
+  A\setminus(U\cap A)=(X\setminus U)\cap A .
+\]
+So if $E$ is closed in $A$, with $A\setminus E=U\cap A$, then
+$E=A\setminus(U\cap A)=F\cap A$ with $F=X\setminus U$ closed in $X$.
+Conversely, if $E=F\cap A$ with $F$ closed in $X$, then $U=X\setminus F$ is
+open in $X$ and $A\setminus E=A\setminus(F\cap A)=U\cap A$ is open in $A$;
+thus $E$ is closed in $A$.
+
+(ii) The set $\cl S\cap A$ is closed in $A$ by (i), and it contains $S$
+because $S\subset\cl S$ and $S\subset A$. Let $E$ be any set closed in $A$
+with $S\subset E$. By (i), $E=F\cap A$ with $F$ closed in $X$. Then
+$S\subset F$, so $\cl S\subset F$, and $\cl S\cap A\subset F\cap A=E$.
+Hence $\cl S\cap A$ is the smallest closed set of $A$ containing $S$, which
+is $\operatorname{Cl}_AS$.
+
+(iii) Let $A$ be open in $X$. A set open in $A$ has the form $U\cap A$ with
+$U$ open in $X$; it is the intersection of two open sets of $X$, so it is
+open in $X$, and it is contained in $A$. Conversely, if $V$ is open in $X$
+and $V\subset A$, then $V=V\cap A$ is open in $A$. The closed case is the
+same with (i): if $A$ is closed in $X$, a set closed in $A$ has the form
+$F\cap A$ with $F$ closed in $X$, an intersection of two closed sets of
+$X$, hence closed in $X$ and contained in $A$; and a closed set $F$ of $X$
+with $F\subset A$ is $F=F\cap A$, closed in $A$.
+
+(iv) The open sets of $B$ as a subspace of $(A,\topo_A)$ are the sets $V\cap
+B$ with $V\in\topo_A$, that is, the sets $(U\cap A)\cap B$ with
+$U\in\topo$. Since $B\subset A$, $(U\cap A)\cap B=U\cap B$. So these are
+the sets $U\cap B$ with $U\in\topo$, the open sets of $B$ as a subspace of
+$X$.
 \end{proof}
 
-Interiors do not behave as well: $\operatorname{Int}_AS\supset\interior S\cap A$, with
-strict inclusion in general (\cref{topological-spaces:exr:subspace-interior}).
+With numbers: in $X=\R$, let $A=(0,2)$ and $S=(0,1)$. Then
+$\operatorname{Cl}_AS=\cl S\cap A=[0,1]\cap(0,2)=(0,1]$: the point $0$ of
+$\cl S$ is lost because it is not in $A$. Likewise the closure of
+$\Q\cap(0,1)$ in the subspace $\Q$ is $[0,1]\cap\Q$.
+
+\begin{pitfall}[When $A$ is neither open nor closed]
+In (iii) the hypothesis on $A$ cannot be dropped. For $A=[0,2]$, which is
+not open in $\R$, the set $[0,1)$ is open in $A$ and not open in $\R$
+(\cref{topological-spaces:fig:subspace}). For $A=(0,2)$, which is not closed
+in $\R$, the set $(0,1]=[-1,1]\cap A$ is closed in $A$ and not closed in
+$\R$. Interiors do not behave like closures in (ii):
+$\operatorname{Int}_AS\supset\interior S\cap A$, with strict inclusion in
+general (\cref{topological-spaces:exr:subspace-interior}).
+\end{pitfall}
 
 % =====================================================================
 \section{Metrizable spaces}
@@ -385,6 +857,12 @@ metric. It is \emph{Hausdorff} if any two distinct points lie in disjoint
 open sets.
 \end{definition}
 
+In symbols, $(X,\topo)$ is Hausdorff when for all $x\ne y$ in $X$ there are
+$U,V\in\topo$ with $x\in U$, $y\in V$ and $U\cap V=\varnothing$. A
+metrizable space does not come with one metric: if $d$ induces $\topo$, so
+do $\min\{d,1\}$ and $\frac d{1+d}$ (\cref{open-closed:ex:same-topology}).
+``Metrizable'' is a property of the topology alone.
+
 \begin{proposition}
 \label{topological-spaces:prop:metrizable-hausdorff}
 Metrizable spaces are Hausdorff, and their one-point sets are closed.
@@ -392,62 +870,112 @@ Subspaces of metrizable spaces are metrizable.
 \end{proposition}
 
 \begin{proof}
-If $x\ne y$ and $r=\frac12d(x,y)$, the balls $\ball xr$ and $\ball yr$ are
-disjoint. One-point sets are closed in a metric space. The subspace topology
-is induced by the restricted metric.
-\end{proof}
+Let $d$ be a metric inducing the topology of $X$.
 
-\begin{figure}[ht]
+\emph{Hausdorff.} Let $x\ne y$ and $r=\frac12d(x,y)>0$. The balls $\ball
+xr$ and $\ball yr$ are open (\cref{open-closed:thm:balls-open}~(i)) and
+contain $x$ and $y$. They are disjoint: if a point $z$ were in both, the
+triangle inequality would give
+\[
+  d(x,y)\le d(x,z)+d(z,y)<r+r=d(x,y),
+\]
+which is impossible (\cref{topological-spaces:fig:hausdorff}).
+
+\begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=1.2]
+\begin{tikzpicture}[scale=0.85]
   \fill[bookaccent!12] (0,0) circle (1); \draw[thick,bookaccent,dashed] (0,0) circle (1);
   \fill[bookdef!12] (2,0) circle (1); \draw[thick,bookdef,dashed] (2,0) circle (1);
-  \fill (0,0) circle (1.4pt) node[below,font=\small] {$x$};
-  \fill (2,0) circle (1.4pt) node[below,font=\small] {$y$};
   \draw[dashed] (0,0) -- (2,0);
-  \node[font=\small,above] at (0.5,0.02) {$d$};
-  \node[bookaccent,font=\small] at (-0.8,1.05) {$\ball xr$};
-  \node[bookdef,font=\small] at (2.8,1.05) {$\ball yr$};
-  \begin{scope}[xshift=5.2cm]
-    \fill[bookpitfall!10] (-0.9,-0.9) rectangle (2.9,0.9);
-    \draw[thick] (-0.9,0) -- (2.9,0) node[right,font=\small] {$\R$};
-    \fill (0,0) circle (1.4pt) node[below,font=\small] {$x$};
-    \fill (2,0) circle (1.4pt) node[below,font=\small] {$y$};
-    \foreach \t in {-0.5,0.45,1.3,2.6} {\draw[thick,bookpitfall,fill=white] (\t,0) circle (2pt);}
-    \foreach \t in {0.8,1.7} {\draw[thick,bookaccent,fill=white] (\t,0) circle (2pt);}
-    \node[font=\small,align=center] at (1,-1.35) {cofinite: $U\ni x$ and $V\ni y$\\miss finitely many points each};
-  \end{scope}
+  \fill (0,0) circle (1.4pt) node[below=2pt,font=\small] {$x$};
+  \fill (2,0) circle (1.4pt) node[below=2pt,font=\small] {$y$};
+  \node[bookaccent,font=\small,anchor=east] at (-1.05,0.55) {$\ball xr$};
+  \node[bookdef,font=\small,anchor=west] at (3.05,0.55) {$\ball yr$};
 \end{tikzpicture}
-\caption{Left: in a metric space, two points at distance $d$ lie in the
-disjoint open balls of radius $r=\frac d2$ (the dashed circles are not part
-of them; they touch at one point, which neither ball contains), so metric
-spaces are Hausdorff
-(\cref{topological-spaces:prop:metrizable-hausdorff}). Right: in the cofinite
-topology on $\R$, an open set containing $x$ misses only finitely many points
-(red), and so does one containing $y$ (blue); since $\R$ is infinite, the two
-sets meet, and $x,y$ cannot be separated
-(\cref{topological-spaces:ex:non-metrizable}).}
+\caption{Two points $x\ne y$ of a metric space lie in the disjoint open
+balls of radius $r=\frac12d(x,y)$ (blue and green; the dashed circles are
+not part of the balls). The dashed segment joining $x$ to $y$ stands for the
+distance $d(x,y)=2r$.}
 \label{topological-spaces:fig:hausdorff}
 \end{figure}
 
+\emph{One-point sets.} Let $x\in X$. For each $y\ne x$, the previous step
+gives an open set $V_y$ with $y\in V_y$ and $x\notin V_y$. Then
+$X\setminus\{x\}=\bigcup_{y\ne x}V_y$: each $y\ne x$ lies in $V_y$, and no
+$V_y$ contains $x$. So $X\setminus\{x\}$ is open by (T2), and $\{x\}$ is
+closed. This step used only the Hausdorff property: in every Hausdorff
+space, one-point sets are closed.
+
+\emph{Subspaces.} Let $A\subset X$, and let $d_A$ be the restriction of $d$
+to $A\times A$, a metric on $A$. By \cref{open-closed:thm:subspace}~(i), the
+open sets of the metric space $(A,d_A)$ are the sets $U\cap A$ with $U$
+open in $(X,d)$, that is, the members of $\topo_A$. Thus $d_A$ induces
+$\topo_A$, and $(A,\topo_A)$ is metrizable.
+\end{proof}
+
+
+By contraposition, a space that is not Hausdorff, or in which some
+one-point set is not closed, is not metrizable: no metric at all induces
+its topology. This is the usual way to prove non-metrizability.
+
 \begin{example}[Non-metrizable spaces]
 \label{topological-spaces:ex:non-metrizable}
-The following are not Hausdorff, hence not metrizable: an indiscrete space
-with at least two points; the Sierpiński space (the only open set containing $0$ is $X$, which
-contains $1$); a
-particular point space with at least two points (every non-empty open set
-contains $p$); an infinite cofinite space (any two non-empty open sets meet);
-$\R$ with the cocountable topology (likewise). Hausdorff spaces that are not
-metrizable exist too, for instance uncountable products of $\R$
+The following spaces are not Hausdorff, hence not metrizable. In each case
+we exhibit two distinct points $x,y$ such that every open set containing $x$
+meets every open set containing $y$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{An indiscrete space with at least two points.} For any $x\ne
+        y$, the only open set containing $x$ is $X$, and $X$ contains $y$.
+  \item \emph{The Sierpiński space.} The only open set containing $0$ is
+        $X$, which contains $1$; so every open set containing $0$ meets
+        every open set containing $1$.
+  \item \emph{A particular point space with at least two points.} Every
+        non-empty open set contains $p$; so for $x\ne y$, any open sets
+        $U\ni x$ and $V\ni y$ both contain $p$.
+  \item \emph{An infinite cofinite space.} Any two non-empty open sets meet
+        (\cref{topological-spaces:ex:closure}~(a) and
+        \cref{topological-spaces:fig:cofinite}).
+  \item \emph{$\R$ with the cocountable topology.} If $U$ and $V$ are
+        non-empty and open, then $\R\setminus(U\cap V)=(\R\setminus
+        U)\cup(\R\setminus V)$ is countable; as $\R$ is uncountable, $U\cap
+        V\ne\varnothing$.
+\end{enumerate}
+The size conditions matter. A one-point space is metrizable (by the only
+metric on a one-point set), whatever name its topology has. On a finite set
+$X$ the cofinite topology is the discrete topology, since every subset has
+a finite complement; it is induced by the discrete metric. Hausdorff spaces
+that are not metrizable exist too, for instance uncountable products of $\R$
 (\cref{ch:products}); deciding which spaces are metrizable is the subject of
 the metrization theorems (\cref{ch:separation}).
 \end{example}
 
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.2]
+  \draw[thick] (-0.9,0) -- (3.4,0) node[right,font=\small] {$\R$};
+  \fill (0,0) circle (1.4pt) node[below=2pt,font=\small] {$x$};
+  \fill (2,0) circle (1.4pt) node[below=2pt,font=\small] {$y$};
+  \foreach \t in {-0.5,0.45,1.3,2.6} {\draw[thick,bookpitfall,fill=white] (\t,0) circle (2pt);}
+  \foreach \t in {0.8,1.7,3.0} {\draw[thick,bookaccent,fill=white] (\t,0) circle (2pt);}
+\end{tikzpicture}
+\caption{The cofinite topology on $\R$ is not Hausdorff
+(\cref{topological-spaces:ex:non-metrizable}~(d)). An open set $U$
+containing $x$ is $\R$ without finitely many points (the four red hollow
+dots), and an open set $V$ containing $y$ is $\R$ without finitely many
+points (the three blue hollow dots). Every other point of the line is in
+both $U$ and $V$, so $U\cap V\ne\varnothing$.}
+\label{topological-spaces:fig:cofinite}
+\end{figure}
+
 \begin{pitfall}[Properties that are not topological]
 Distances, diameters, balls, boundedness, Cauchy sequences, completeness,
 total boundedness, uniform continuity and Lipschitz constants have no
-meaning in a topological space. The notions of Part~I that survive are those
-of the first block of the table at the end of
+meaning in a topological space: two metrics inducing the same topology can
+disagree about them. On $\R$, the metrics $d(x,y)=\abs{x-y}$ and
+$e=\min\{d,1\}$ induce the same topology
+(\cref{open-closed:ex:same-topology}); for $d$ the set $\R$ is unbounded,
+and for $e$ it has diameter $1$. The notions of Part~I that survive are
+those of the first block of the table at the end of
 \cref{ch:equivalent-metrics}.
 \end{pitfall}
 
@@ -477,11 +1005,16 @@ the metric cannot be recovered from the topology.
   \item Closure (smallest closed superset) and interior (largest open
         subset) are described by open sets: $x\in\cl A$ iff every open set
         containing $x$ meets $A$.
-  \item Topologies on a set are ordered by inclusion; intersections of
-        topologies are topologies; every family generates a topology.
+  \item Topologies on a set are ordered by inclusion; a finer topology has
+        smaller closures and larger interiors. Intersections of topologies
+        are topologies, unions need not be; every family generates a
+        topology.
   \item The subspace topology consists of traces $U\cap A$; closures in a
-        subspace are traces of closures.
-  \item Metrizable spaces are Hausdorff; many natural spaces are not.
+        subspace are traces of closures. A set open in $A$ need not be open
+        in $X$, unless $A$ is open in $X$.
+  \item Metrizable spaces are Hausdorff, and in a Hausdorff space
+        one-point sets are closed; many natural spaces are not Hausdorff,
+        hence not metrizable.
 \end{itemize}
 \end{chaptersummary}
 
@@ -504,7 +1037,11 @@ closure of $\{0\}$, in the topology of right rays?
 
 \begin{exercise}[Unions of topologies]
 \label{topological-spaces:exr:union}
-On $X=\{a,b,c\}$, find two topologies whose union is not a topology.
+On $X=\{a,b,c\}$, find two topologies, neither of which contains the other,
+whose union is a topology. Then find two topologies on $X$, different from
+the pair $\{\varnothing,\{a\},X\}$, $\{\varnothing,\{b\},X\}$ of the text,
+whose union is not closed under intersections, and determine the topology
+generated by their union.
 \end{exercise}
 
 \begin{exercise}[Kuratowski's closure axioms]
@@ -525,8 +1062,9 @@ and give an example in $\R$ where the inclusion is strict.
 \label{topological-spaces:exr:cocountable}
 Show that $\R$ with the cocountable topology is not metrizable, that its
 closed sets are $\R$ and the countable sets, and that a sequence converges
-to $x$ in this topology (every open set containing $x$ contains a tail) only
-if it is eventually equal to $x$. Yet $\{x\}$ is not open.
+to $x$ in this topology (meaning: every open set containing $x$ contains
+$x_n$ for all $n$ from some index on) only if $x_n=x$ for all $n$ from some
+index on. Show also that $\{x\}$ is not open.
 \end{exercise}
 
 \begin{exercise}[Dense open sets]
