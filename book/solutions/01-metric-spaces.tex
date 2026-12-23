@@ -156,6 +156,11 @@ both. Every point is aligned with itself and with $0$; if $c\ne0$ and $c$
 is aligned with $a$ and with $b$, then $a$ and $b$ both lie on the line
 $\R c$, so they are aligned. In all cases
 $\rho(a,b)\ge\norm{a-b}_2$, since $\norm{a-b}_2\le\norm a_2+\norm b_2$.
+We also use the reverse triangle inequality
+(Proposition~\ref*{book-metric-spaces:prop:triangle-consequences}) for the
+Euclidean metric $d_2$ and the points $b$, $c$, $0$:
+$\norm{c-b}_2=d_2(c,b)\ge d_2(b,0)-d_2(c,0)=\norm b_2-\norm c_2$, for all
+$b,c\in\R^2$.
 
 \emph{Positivity.} If $a,b$ are aligned, $\rho(a,b)=\norm{a-b}_2$, which is
 $\ge0$ and is $0$ only for $a=b$. If they are not aligned, neither is $0$,

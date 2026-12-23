@@ -478,8 +478,12 @@ carries it.
 
 On $\C$, let $d(z,w)=\abs{z-w}$, where $\abs{x+iy}=\sqrt{x^2+y^2}$.
 Positivity and symmetry are checked as on $\R$. For the triangle
-inequality, let $u,v\in\C$. Since $\abs{u}^2=u\bar u$ and
-$\operatorname{Re}(u\bar v)\le\abs{u\bar v}=\abs u\abs v$,
+inequality, let $u,v\in\C$. We use three facts about the modulus:
+$\abs{u}^2=u\bar u$; the real part of a complex number $z=x+iy$ satisfies
+$\operatorname{Re}z=x\le\abs x=\sqrt{x^2}\le\sqrt{x^2+y^2}=\abs z$; and
+$\abs{u\bar v}=\abs u\abs{\bar v}=\abs u\abs v$. Moreover
+$\bar uv=\overline{u\bar v}$, so
+$u\bar v+\bar uv=2\operatorname{Re}(u\bar v)$. Therefore
 \[
   \abs{u+v}^2=(u+v)(\bar u+\bar v)
   =\abs u^2+2\operatorname{Re}(u\bar v)+\abs v^2
@@ -645,8 +649,11 @@ insertion or a deletion changes the length, and a substitution changes only
 one position, whereas $u$ and $v$ differ in two. So $L(u,v)=2=h(u,v)$. For
 $u=\mathtt{abc}$ and $v=\mathtt{bca}$, the words differ in all three
 positions, so $h(u,v)=3$; but deleting the first letter and appending
-$\mathtt a$ at the end takes two edits, and one edit is not enough for the
-same reason as before. So $L(u,v)=2<3=h(u,v)$.
+$\mathtt a$ at the end takes two edits
+($\mathtt{abc}\to\mathtt{bc}\to\mathtt{bca}$). One edit is not enough: an
+insertion or a deletion changes the length, whereas $u$ and $v$ both have
+length $3$, and a substitution changes only one position, whereas $u$ and
+$v$ differ in three. So $L(u,v)=2<3=h(u,v)$.
 \end{example}
 
 \begin{mlthread}[Distances between discrete objects]
@@ -718,10 +725,21 @@ Let $d$ be a metric on $X$.
 Both new metrics take their values in $[0,1]$, whatever $d$. On $\R$ with
 $a=0$ and $b=3$, for example, they give $\min\{3,1\}=1$ and
 $\frac{3}{1+3}=0.75$. For distances smaller than $1$ the first metric does
-not change anything, and the second changes little: $\psi(t)$ lies between
-$\frac t2$ and $t$ when $t\le1$. \Cref{ch:equivalent-metrics} makes precise
+not change anything, and the second changes little: when $0\le t\le1$,
+the denominator satisfies $1\le1+t\le2$, so
+$\frac t2\le\frac t{1+t}=\psi(t)\le t$. \Cref{ch:equivalent-metrics} makes precise
 the sense in which these metrics ``see the same space'' as $d$.
 \end{example}
+
+Subadditivity cannot be dropped from
+\cref{metric-spaces:lem:subadditive}. The function $\varphi(t)=t^2$
+vanishes only at $0$ and is non-decreasing on $[0,\infty)$, but it is not
+subadditive: $\varphi(1+1)=4>2=\varphi(1)+\varphi(1)$. And
+$\varphi\circ d$, for the Euclidean metric $d$ of $\R$, is the function
+$(a-b)^2$ of \cref{metric-spaces:ex:non-metrics}~(b), which is not a
+metric. Condition (a) cannot be dropped either: for $\varphi=0$, the
+function $\varphi\circ d$ is $0$ at every pair of points, and for
+$\varphi=1$ (constant) it is $1$ even at the pairs $(a,a)$.
 
 \subsection{Functions}
 
@@ -802,12 +820,20 @@ and $\int_a^bh(x)\,dx=0$. Then $h(x)=0$ for all $x\in[a,b]$.
 Suppose, to the contrary, that $h(x_0)>0$ for some $x_0\in[a,b]$, and let
 $\eps=\frac12h(x_0)$. By continuity at $x_0$, there is $\delta>0$ such that
 $\abs{h(x)-h(x_0)}<\eps$, and hence $h(x)>h(x_0)-\eps=\eps$, for every
-$x\in[a,b]$ with $\abs{x-x_0}<\delta$. These points form an interval
-$J=[a,b]\cap(x_0-\delta,x_0+\delta)$ of some length $\ell>0$ (positive
-because $a<b$). Since $h\ge0$ on $[a,b]$ and $h>\eps$ on $J$, and the
-integral is monotone,
+$x\in[a,b]$ with $\abs{x-x_0}<\delta$. These points form the interval
+$J=[a,b]\cap(x_0-\delta,x_0+\delta)$, with end points
+$\alpha=\max\{a,x_0-\delta\}$ and $\beta=\min\{b,x_0+\delta\}$. Its length
+$\ell=\beta-\alpha$ is positive: each of $a$ and $x_0-\delta$ is smaller
+than each of $b$ and $x_0+\delta$ (because $a<b$, $a\le x_0<x_0+\delta$,
+$x_0-\delta<x_0\le b$ and $x_0-\delta<x_0+\delta$), so $\alpha<\beta$. Split
+the integral at $\alpha$ and $\beta$. On $[a,\alpha]$ and on $[\beta,b]$,
+$h\ge0$, so the two corresponding integrals are $\ge0$; on $(\alpha,\beta)$,
+$h>\eps$, so the integral over $[\alpha,\beta]$ is at least
+$\eps(\beta-\alpha)$. Therefore
 \[
-  \int_a^bh(x)\,dx\ \ge\ \int_Jh(x)\,dx\ \ge\ \eps\,\ell>0,
+  \int_a^bh(x)\,dx
+  =\int_a^\alpha h(x)\,dx+\int_\alpha^\beta h(x)\,dx+\int_\beta^bh(x)\,dx
+  \ \ge\ 0+\eps\,\ell+0>0,
 \]
 which contradicts the hypothesis.
 \end{proof}
@@ -838,18 +864,13 @@ For the functions $f(x)=x$ and $g(x)=x^2$ of
 \[
   d_1(f,g)=\int_0^1(x-x^2)\,dx=\frac12-\frac13=\frac16,
 \]
-smaller than $d_\infty(f,g)=\frac14$. In general
-$d_1(f,g)\le(b-a)\,d_\infty(f,g)$ on $\Cont[a,b]$ (a continuous function on
-$[a,b]$ is bounded, a theorem of real analysis proved in
-\cref{uniform-continuity:prop:bounded}, so $d_\infty$ is defined there), since
-the integrand is
-at most $d_\infty(f,g)$; but two functions can have a small area between
-them and a large maximal gap (\cref{metric-spaces:exr:tent}).
+smaller than $d_\infty(f,g)=\frac14$
+(\cref{metric-spaces:fig:sup-integral}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=7.5cm,height=6.5cm,xmin=0,xmax=1.08,ymin=0,ymax=1.08,
+\begin{axis}[width=6.6cm,height=5.4cm,xmin=0,xmax=1.08,ymin=0,ymax=1.08,
   axis lines=left,xtick={0,0.5,1},xticklabels={$0$,$\frac12$,$1$},
   ytick={0.25,0.5,1},yticklabels={$\frac14$,$\frac12$,$1$},
   tick label style={font=\small},clip=false]
@@ -858,11 +879,11 @@ them and a large maximal gap (\cref{metric-spaces:exr:tent}).
   \addplot[fill=white,draw=none,domain=0:1,samples=60] {x^2} \closedcycle;
   \addplot[thick,bookaccent,domain=0:1,samples=60] {x};
   \addplot[thick,bookdef,domain=0:1,samples=60] {x^2};
-  \node[bookaccent,anchor=south east,font=\small] at (axis cs:0.33,0.36)
+  \node[bookaccent,anchor=south east,font=\small] at (axis cs:0.62,0.66)
     {$f(x)=x$};
   \node[bookdef,anchor=west,font=\small] at (axis cs:0.9,0.6) {$g(x)=x^2$};
   \draw[very thick,bookpitfall,<->] (axis cs:0.5,0.25) -- (axis cs:0.5,0.5);
-  \node[bookpitfall,anchor=west,font=\small] at (axis cs:0.52,0.33)
+  \node[bookpitfall,anchor=west,font=\small] at (axis cs:0.53,0.15)
     {$d_\infty=\frac14$};
   \draw[bookexample!80!black] (axis cs:0.72,0.62) -- (axis cs:0.95,0.3);
   \node[bookexample!80!black,anchor=west,font=\small] at (axis cs:0.95,0.3)
@@ -876,6 +897,15 @@ $x=\frac12$ (arrow); the integral metric $d_1(f,g)=\frac16$ is the shaded
 area between the graphs.}
 \label{metric-spaces:fig:sup-integral}
 \end{figure}
+
+In general
+$d_1(f,g)\le(b-a)\,d_\infty(f,g)$ on $\Cont[a,b]$ (a continuous function on
+$[a,b]$ is bounded, a theorem of real analysis proved in
+\cref{uniform-continuity:prop:bounded}, so $d_\infty$ is defined there), since
+the integrand is
+at most $d_\infty(f,g)$; but two functions can have a small area between
+them and a large maximal gap (\cref{metric-spaces:exr:tent}).
+
 
 \begin{pitfall}[Continuity is needed]
 On the larger set of Riemann integrable functions on $[0,1]$, the formula
@@ -950,7 +980,7 @@ if $v=0$, by positivity of $d$. \ref{metric-spaces:ax:N2}: by homogeneity,
 $\norm{\lambda v}=d(\lambda v,\lambda 0)=\abs\lambda\,d(v,0)
 =\abs\lambda\norm v$ (note that $\lambda0=0$).
 \ref{metric-spaces:ax:N3}: by the triangle inequality with intermediate
-point $u$, then translation invariance and symmetry,
+point $u$, then translation invariance,
 \[
   \norm{u+v}=d(u+v,0)\le d(u+v,u)+d(u,0)=d(v,0)+d(u,0)=\norm u+\norm v,
 \]
@@ -1075,7 +1105,15 @@ $(p-1)q=p$,
   \norm z_q=\Bigl(\sum_i\abs{x_i+y_i}^{(p-1)q}\Bigr)^{1/q}
   =\Bigl(\sum_i\abs{x_i+y_i}^{p}\Bigr)^{1/q}=S^{1/q}.
 \]
-Therefore $S\le\bigl(\norm x_p+\norm y_p\bigr)S^{1/q}$. Dividing by
+H\"older's inequality therefore gives
+\[
+  \sum_i\abs{x_i}\,\abs{x_i+y_i}^{p-1}\le\norm x_p\,\norm z_q
+  =\norm x_p\,S^{1/q},
+  \qquad
+  \sum_i\abs{y_i}\,\abs{x_i+y_i}^{p-1}\le\norm y_p\,S^{1/q},
+\]
+and adding the two bounds,
+$S\le\bigl(\norm x_p+\norm y_p\bigr)S^{1/q}$. Dividing by
 $S^{1/q}>0$ and using $1-\frac1q=\frac1p$ gives
 $S^{1/p}\le\norm x_p+\norm y_p$, that is,
 $\norm{x+y}_p\le\norm x_p+\norm y_p$.
@@ -1195,12 +1233,20 @@ $\inner{\lambda u}{v}=\lambda\inner uv$ (linearity in the first variable);
 $\inner vu=\overline{\inner uv}$; and $\inner vv>0$ for $v\ne0$.
 \end{definition}
 
+When $\K=\R$ the conjugation does nothing, and the second condition says
+that $\inner vu=\inner uv$. In the second variable an inner product is
+\emph{conjugate linear}: applying the second condition, then linearity in
+the first variable, then the second condition again,
+\begin{gather*}
+  \inner u{v+w}=\overline{\inner{v+w}u}
+  =\overline{\inner vu}+\overline{\inner wu}=\inner uv+\inner uw,
+  \\
+  \inner u{\lambda v}=\overline{\inner{\lambda v}u}
+  =\overline{\lambda}\,\overline{\inner vu}=\overline\lambda\,\inner uv .
+\end{gather*}
 For every $v$, $\inner vv=\overline{\inner vv}$ is real, it is $>0$ for
 $v\ne0$, and $\inner00=\inner{0\cdot0}0=0\cdot\inner00=0$. So
 $\inner vv\ge0$, and we may write $\norm v=\sqrt{\inner vv}$.
-
-The square root makes sense: $\inner vv=\overline{\inner vv}$ is real, it is
-$>0$ for $v\ne0$, and $\inner00=\inner{0\cdot0}0=0\cdot\inner00=0$.
 
 On $\K^n$, $\inner xy=\sum_ix_i\overline{y_i}$ is an inner product:
 linearity in $x$ and $\inner yx=\overline{\inner xy}$ are read off the formula,
@@ -1244,12 +1290,19 @@ $\norm v=\sqrt{\inner vv}$ is a norm on $V$.
 \begin{proof}
 \ref{metric-spaces:ax:N1} is the positivity of the inner product.
 \ref{metric-spaces:ax:N2}: $\inner{\lambda v}{\lambda v}
-=\lambda\overline\lambda\inner vv=\abs\lambda^2\norm v^2$.
-\ref{metric-spaces:ax:N3}: expanding as in the previous proof,
-$\norm{u+v}^2=\norm u^2+\inner uv+\inner vu+\norm v^2
-=\norm u^2+2\operatorname{Re}\inner uv+\norm v^2$, and by Cauchy--Schwarz
+=\lambda\overline\lambda\inner vv=\abs\lambda^2\norm v^2$, and taking
+square roots, $\norm{\lambda v}=\abs\lambda\norm v$.
+\ref{metric-spaces:ax:N3}: expanding as in the previous proof, and using
+$\inner vu=\overline{\inner uv}$,
+\[
+  \norm{u+v}^2=\norm u^2+\inner uv+\inner vu+\norm v^2
+  =\norm u^2+2\operatorname{Re}\inner uv+\norm v^2 .
+\]
+By Cauchy--Schwarz,
 $\operatorname{Re}\inner uv\le\abs{\inner uv}\le\norm u\norm v$, so
-$\norm{u+v}^2\le(\norm u+\norm v)^2$.
+$\norm{u+v}^2\le\norm u^2+2\norm u\norm v+\norm v^2=(\norm u+\norm v)^2$.
+Both $\norm{u+v}$ and $\norm u+\norm v$ are non-negative, so taking square
+roots gives $\norm{u+v}\le\norm u+\norm v$.
 \end{proof}
 
 \begin{mlthread}[Cosine similarity is not a distance]
@@ -1259,7 +1312,9 @@ systems often compare embeddings with the ``cosine distance''
 $1-\cos(u,v)$. It is not a metric. Positivity fails, since
 $1-\cos(u,2u)=0$; that could be repaired by working with directions only.
 But the triangle inequality fails too: in $\R^2$, with $u=(1,0)$, $w=(1,1)$
-and $v=(0,1)$,
+and $v=(0,1)$, we have $\inner uv=0$, $\inner uw=\inner wv=1$,
+$\norm u_2=\norm v_2=1$ and $\norm w_2=\sqrt2$, so $\cos(u,v)=0$ and
+$\cos(u,w)=\cos(w,v)=\frac1{\sqrt2}$:
 \[
   1-\cos(u,v)=1,\qquad
   \bigl(1-\cos(u,w)\bigr)+\bigl(1-\cos(w,v)\bigr)
@@ -1566,6 +1621,8 @@ representatives. Positivity: $\hat d([a],[b])=d(a,b)\ge0$, and it is $0$ if
 and only if $a\sim b$, that is, $[a]=[b]$.
 \end{proof}
 
+% keep the example and its figure together on one page
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<6\baselineskip\newpage\fi
 \begin{example}
 \label{metric-spaces:ex:square-quotient}
 For $d(a,b)=\abs{a^2-b^2}$ on $\R$, $a\sim b$ means $a^2=b^2$, so the
