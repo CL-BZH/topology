@@ -3,59 +3,156 @@
 
 % ---------------------------------------------------------------------
 \solution{convergence-nets:exr:sequential}
-The closed sets are $\R$ and the countable sets; $(0,1)$ is uncountable, so
-its closure is $\R$. A convergent sequence is eventually constant
-(Example~\ref*{book-convergence-nets:ex:limits}~(c)), so the limits of
-sequences in $(0,1)$ are the points of $(0,1)$. The closure is much larger
-than the ``sequential closure''.
+\emph{Closure.} The closed sets of the cocountable topology are $\R$ and the
+countable sets. The interval $(0,1)$ is uncountable, so the only closed set
+containing it is $\R$: $\cl{(0,1)}=\R$.
+
+\emph{Limits of sequences.} Let $(x_n)$ be a sequence in $(0,1)$ converging
+to $x$. A convergent sequence is eventually constant
+(Example~\ref*{book-convergence-nets:ex:limits}~(c)): $x_n=x$ for all large
+$n$, so $x\in(0,1)$. Conversely, each $x\in(0,1)$ is the limit of the
+constant sequence $x_n=x$. So the set of limits of sequences in $(0,1)$ is
+$(0,1)$ itself.
+
+The closure $\R$ is much larger than this ``sequential closure'' $(0,1)$:
+for instance $2\in\cl{(0,1)}$, and no sequence in $(0,1)$ converges to $2$.
 
 % ---------------------------------------------------------------------
 \solution{convergence-nets:exr:unconditional}
-\emph{Non-negative terms.} The net $s_F=\sum_{i\in F}a_i$ is increasing:
-$F\subset G$ implies $s_F\le s_G$. If $S=\sup_Fs_F<\infty$ and $\eps>0$, some
-$s_{F_0}>S-\eps$, and then $S-\eps<s_F\le S$ for all $F\supset F_0$: the net
-converges to $S$. If $S=\infty$, the net is eventually larger than any bound
-and does not converge.
+Write $s_F=\sum_{i\in F}a_i$ for a finite set $F$ of indices.
 
-\emph{Real sequences.} If $\sum\abs{a_n}<\infty$, let $s=\sum_na_n$, and given
-$\eps$ choose $N$ with $\sum_{n>N}\abs{a_n}<\eps$. For finite $F\supset
-\{1,\dots,N\}$, $\abs{s_F-s}\le\sum_{n\notin F}\abs{a_n}<\eps$. Conversely,
-suppose $s_F\to s$ but $\sum\abs{a_n}=\infty$; then $\sum a_n^+=\infty$ or
-$\sum a_n^-=\infty$, say the first. Choose $F_0$ with $\abs{s_F-s}<1$ for
-$F\supset F_0$, and a finite set $G$ disjoint from $F_0$ of indices with
-$a_n>0$ and $\sum_{n\in G}a_n>2$ (possible since the positive terms outside
-the finite set $F_0$ still have infinite sum). Then
-$s_{F_0\cup G}-s_{F_0}>2$, while both are within $1$ of $s$: a contradiction.
+\emph{Non-negative terms.} If $F\subset G$, then
+$s_G=s_F+\sum_{i\in G\setminus F}a_i\ge s_F$. Let $S=\sup_Fs_F$.
+
+Suppose $S<\infty$, and let $\eps>0$. By definition of the supremum there
+is a finite $F_0$ with $s_{F_0}>S-\eps$. For every finite $F\supset F_0$,
+$S-\eps<s_{F_0}\le s_F\le S$, so $\abs{s_F-S}<\eps$. Hence the net converges
+to $S$.
+
+Suppose $S=\infty$, and suppose the net converged to some $s\in\R$. There
+would be $F_0$ with $\abs{s_F-s}<1$ for all $F\supset F_0$. As $S=\infty$,
+there is a finite $G$ with $s_G>s+1$; then $F=F_0\cup G\supset F_0$ and
+$s_F\ge s_G>s+1$, a contradiction. So the net does not converge.
+
+\emph{Real sequences, absolutely convergent case.} Let
+$\sum_n\abs{a_n}<\infty$. Then $\sum_na_n$ converges; let $s$ be its sum.
+Given $\eps>0$, choose $N$ with $\sum_{n>N}\abs{a_n}<\eps$, and let
+$F_0=\{1,\dots,N\}$. For a finite $F\supset F_0$,
+\[
+  \abs{s_F-s}=\Bigl|\sum_{n\notin F}a_n\Bigr|\le\sum_{n\notin F}\abs{a_n}
+  \le\sum_{n>N}\abs{a_n}<\eps,
+\]
+because every $n\notin F$ satisfies $n>N$. So $s_F\to s$.
+
+\emph{Real sequences, converse.} Suppose $s_F\to s$ but
+$\sum_n\abs{a_n}=\infty$. Write $a_n^+=\max\{a_n,0\}$ and
+$a_n^-=\max\{-a_n,0\}$, so that $\abs{a_n}=a_n^++a_n^-$; then $\sum_na_n^+$
+or $\sum_na_n^-$ is infinite. Suppose it is the first (in the other case,
+apply the argument to the sequence $(-a_n)$, whose net of partial sums
+converges to $-s$). Choose a finite $F_0$ with $\abs{s_F-s}<1$ for all
+finite $F\supset F_0$. Removing the finitely many indices of $F_0$ leaves
+$\sum_{n\notin F_0}a_n^+=\infty$, so there is a finite set $G$, disjoint
+from $F_0$, of indices $n$ with $a_n>0$, such that $\sum_{n\in G}a_n>2$.
+Then
+\[
+  s_{F_0\cup G}-s_{F_0}=\sum_{n\in G}a_n>2,
+\]
+while $\abs{s_{F_0\cup G}-s}<1$ and $\abs{s_{F_0}-s}<1$ give
+$\abs{s_{F_0\cup G}-s_{F_0}}<2$: a contradiction.
+
+So, for a real sequence, the net of finite partial sums converges if and
+only if the series converges absolutely. The alternating harmonic series
+$\sum(-1)^{n+1}/n$ converges as a series, but its net of finite partial sums
+does not converge.
 
 % ---------------------------------------------------------------------
 \solution{convergence-nets:exr:subnet}
-$E$ is directed: $(\max\{m,m'\},\max\{n,n'\})$ is an upper bound. $h$ is
-cofinal: given $\alpha_0\in\N$, every $(m,n)\ge(\alpha_0,1)$ has
-$h(m,n)\ge\alpha_0+1$. So $(x_{m+n})_{(m,n)\in E}$ is a subnet. It is not a
-subsequence: it is indexed by $E$, which is not totally ordered, and $h$ is
-not injective ($h(1,2)=h(2,1)$).
+\emph{$E$ is directed.} It is non-empty, and the relation is reflexive and
+transitive because $\le$ on $\N$ is. An upper bound of $(m,n)$ and
+$(m',n')$ is $(\max\{m,m'\},\max\{n,n'\})$.
+
+\emph{$h$ is cofinal.} Let $\alpha_0\in\N$, and $\beta_0=(\alpha_0,1)$. If
+$(m,n)\ge(\alpha_0,1)$, then $m\ge\alpha_0$ and $n\ge1$, so
+$h(m,n)=m+n\ge\alpha_0+1\ge\alpha_0$.
+
+So $(x_{m+n})_{(m,n)\in E}$ is a subnet of $(x_n)$
+(Definition~\ref*{book-convergence-nets:def:subnet}).
+
+\emph{Not a subsequence.} A subsequence is indexed by $\N$ through a
+strictly increasing map $k\mapsto n_k$, which is injective. Here the index
+set $E$ is not totally ordered ($(1,2)$ and $(2,1)$ are not comparable), and
+$h$ is not injective: $h(1,2)=h(2,1)=3$.
 
 % ---------------------------------------------------------------------
 \solution{convergence-nets:exr:cluster-set}
-$x$ is a cluster point iff every neighbourhood of $x$ meets every tail
-$T_{\alpha_0}=\{x_\alpha:\alpha\ge\alpha_0\}$, iff $x\in\cl{T_{\alpha_0}}$
-for every $\alpha_0$ (Proposition~\ref*{book-topological-spaces:prop:closure}).
-An intersection of closed sets is closed.
+Write $T_{\alpha_0}=\{x_\alpha:\alpha\ge\alpha_0\}$ for the tails. By
+definition, $x$ is a cluster point if and only if, for every neighbourhood
+$N$ of $x$ and every $\alpha_0$, there is $\alpha\ge\alpha_0$ with
+$x_\alpha\in N$; that is, if and only if every neighbourhood of $x$ meets
+every tail $T_{\alpha_0}$.
+
+Fix $\alpha_0$. Every neighbourhood of $x$ meets $T_{\alpha_0}$ if and only
+if every open set containing $x$ meets $T_{\alpha_0}$ (an open set
+containing $x$ is a neighbourhood of $x$, and a neighbourhood of $x$
+contains one), that is, if and only if $x\in\cl{T_{\alpha_0}}$
+(Proposition~\ref*{book-topological-spaces:prop:closure}~(i)).
+
+Hence the set of cluster points is
+$\bigcap_{\alpha_0\in D}\cl{T_{\alpha_0}}$. Each $\cl{T_{\alpha_0}}$ is
+closed, and an intersection of closed sets is closed.
 
 % ---------------------------------------------------------------------
 \solution{convergence-nets:exr:pointwise}
-The basic open sets are the finite intersections
-$\{g:g(t_1)\in V_1,\dots,g(t_k)\in V_k\}$. If $f_\alpha\to f$ in $X$ and
-$t\in[0,1]$, for an open $V\ni f(t)$ the set $\{g:g(t)\in V\}$ is a
-neighbourhood of $f$, so $f_\alpha(t)\in V$ eventually: $f_\alpha(t)\to f(t)$.
-Conversely, suppose $f_\alpha(t)\to f(t)$ for every $t$, and let $N$ be a
-neighbourhood of $f$; it contains a basic set as above with $f(t_j)\in V_j$.
-For each $j$, $f_\alpha(t_j)\in V_j$ for $\alpha\ge\alpha_j$; an upper bound of
-$\alpha_1,\dots,\alpha_k$ is a threshold after which $f_\alpha\in N$.
+For $t\in[0,1]$ and $V\subset\R$ open, write $W(t,V)=\{g\in X:g(t)\in V\}$.
+By Proposition~\ref*{book-bases-neighbourhoods:prop:subbase}, the finite
+intersections
+\[
+  W(t_1,V_1)\cap\dots\cap W(t_k,V_k)
+  =\{g:g(t_1)\in V_1,\dots,g(t_k)\in V_k\}
+\]
+(together with $X$) form a base of the topology.
+
+\emph{Convergence in $X$ implies pointwise convergence.} Let $f_\alpha\to
+f$ in $X$ and $t\in[0,1]$. Let $V$ be an open subset of $\R$ containing
+$f(t)$. The set $W(t,V)$ is open in $X$ and contains $f$, so there is
+$\alpha_0$ with $f_\alpha\in W(t,V)$, that is, $f_\alpha(t)\in V$, for all
+$\alpha\ge\alpha_0$. Hence the net of real numbers $(f_\alpha(t))$ converges
+to $f(t)$.
+
+\emph{Pointwise convergence implies convergence in $X$.} Suppose
+$f_\alpha(t)\to f(t)$ for every $t$, and let $N$ be a neighbourhood of $f$
+in $X$. It contains an open set containing $f$, hence a basic set
+$B=W(t_1,V_1)\cap\dots\cap W(t_k,V_k)$ with $f\in B\subset N$ (if the basic
+set is $X$ itself, there is nothing to prove). So $f(t_j)\in V_j$ for
+$j=1,\dots,k$. For each $j$, as $f_\alpha(t_j)\to f(t_j)$ and $V_j$ is a
+neighbourhood of $f(t_j)$, there is $\alpha_j$ with $f_\alpha(t_j)\in V_j$
+for all $\alpha\ge\alpha_j$. Let $\alpha_0$ be an upper bound of
+$\alpha_1,\dots,\alpha_k$. For $\alpha\ge\alpha_0$, $f_\alpha(t_j)\in V_j$
+for every $j$, that is, $f_\alpha\in B\subset N$. Hence $f_\alpha\to f$ in
+$X$.
 
 % ---------------------------------------------------------------------
 \solution{convergence-nets:exr:ultrafilter}
-$\mathcal F_x=\{A:x\in A\}$ is a filter. If $\mathcal G\supsetneq\mathcal
-F_x$ were a filter, it would contain some $A$ with $x\notin A$, and
-$\{x\}\in\mathcal G$, so $\varnothing=A\cap\{x\}\in\mathcal G$, which is
-impossible.
+\emph{$\mathcal F_x$ is a filter.} It is non-empty ($X\in\mathcal F_x$);
+$\varnothing\notin\mathcal F_x$ because $x\notin\varnothing$; if $x\in A$
+and $x\in B$ then $x\in A\cap B$; and if $x\in A\subset B$ then $x\in B$.
+
+\emph{$\mathcal F_x$ is an ultrafilter.} For every $A\subset X$, either
+$x\in A$ or $x\in X\setminus A$; so $A\in\mathcal F_x$ or $X\setminus
+A\in\mathcal F_x$. By Lemma~\ref*{book-convergence-nets:lem:ultrafilter},
+$\mathcal F_x$ is an ultrafilter. (Directly: if a filter $\mathcal G$
+contained $\mathcal F_x$ and a set $A$ with $x\notin A$, it would contain
+$\{x\}\in\mathcal F_x$ and $A$, hence $A\cap\{x\}=\varnothing$, which is
+impossible.)
+
+\emph{Finite sets.} Let $\mathcal U$ be an ultrafilter on a finite set $X$,
+and let $M$ be the intersection of all the members of $\mathcal U$. There
+are finitely many members, so $M\in\mathcal U$; in particular
+$M\ne\varnothing$. Choose $x\in M$. By
+Lemma~\ref*{book-convergence-nets:lem:ultrafilter}, $\{x\}\in\mathcal U$ or
+$X\setminus\{x\}\in\mathcal U$. The second is impossible, because every
+member of $\mathcal U$ contains $M$, hence $x$. So $\{x\}\in\mathcal U$,
+and then every set containing $x$ is in $\mathcal U$:
+$\mathcal F_x\subset\mathcal U$. Conversely every member of $\mathcal U$
+contains $x$, so $\mathcal U\subset\mathcal F_x$. Hence $\mathcal
+U=\mathcal F_x$.
