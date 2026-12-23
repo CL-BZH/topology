@@ -79,6 +79,10 @@
   \theoremstyle{definition}\newtheorem*{example*}{Example}
   \tcolorboxenvironment{example*}{bookthm=bookexample}
 \fi
+% unnumbered remark, for the same reason
+\ifcsname remark*\endcsname\else
+  \theoremstyle{remark}\newtheorem*{remark*}{Remark}
+\fi
 
 % ---------- pedagogical boxes ---------------------------------------------
 \newtcolorbox{intuition}[1][In words]{bookbox=bookintuition, title={#1}}

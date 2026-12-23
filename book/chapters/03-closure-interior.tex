@@ -332,7 +332,9 @@ those of \cref{closure-interior:def:cantor-stages}.
 \caption{The first five stages $I_0,\dots,I_4$ of the construction of the
 Cantor set. Each stage removes the open middle third of every interval of
 the previous one. The end points of the intervals drawn are never removed
-later, so they belong to the Cantor set $K$.}
+later, so they belong to the Cantor set $K$. The dashed lines mark
+$\frac14$ and $\frac34$, which lie in every stage without ever being end
+points (see the remark after \cref{closure-interior:prop:cantor}).}
 \label{closure-interior:fig:cantor}
 \end{figure}
 
@@ -376,6 +378,57 @@ are in $K$ by the first part, and at least one of them differs from $x$; it
 is within $3^{-n}$ of $x$. So $\dist(x,K\setminus\{x\})\le3^{-n}$ for every
 $n$, that is, $\dist(x,K\setminus\{x\})=0$.
 \end{proof}
+
+\begin{remark*}[Points of $K$ that are not end points]
+The end points of the intervals of the stages are not all of $K$. For
+instance, $\frac14$ and $\frac34$ lie in $K$, but neither is an end point of
+an interval of any $I_n$ (\cref{closure-interior:fig:cantor}, dashed lines).
+
+\emph{Two maps that send stages into stages.} Let $f_1(x)=\frac x3$ and
+$f_2(x)=\frac{x+2}3$. We show by induction on $n$:
+\begin{quote}
+$(P_n)$\quad if $J\in\mathcal J_n$, then $f_1(J)\in\mathcal J_{n+1}$ and
+$f_2(J)\in\mathcal J_{n+1}$.
+\end{quote}
+For $n=0$: $f_1([0,1])=[0,\frac13]$ and $f_2([0,1])=[\frac23,1]$, the two
+intervals of $\mathcal J_1$. Suppose that $(P_n)$ holds, and let
+$J'\in\mathcal J_{n+1}$. By \cref{closure-interior:def:cantor-stages}, there
+is $J=[a,b]\in\mathcal J_n$ such that $J'=[a,a+\frac{b-a}3]$ or
+$J'=[b-\frac{b-a}3,b]$. Let $i\in\{1,2\}$. The map $f_i$ is increasing and
+$f_i(x)=\frac x3+c_i$, with $c_1=0$ and $c_2=\frac23$, so
+$f_i(J)=[f_i(a),f_i(b)]$, of length $f_i(b)-f_i(a)=\frac{b-a}3$, and
+\begin{align*}
+  f_i\Bigl(a+\frac{b-a}3\Bigr)&=f_i(a)+\frac{b-a}9
+  =f_i(a)+\frac{f_i(b)-f_i(a)}3,\\
+  f_i\Bigl(b-\frac{b-a}3\Bigr)&=f_i(b)-\frac{b-a}9
+  =f_i(b)-\frac{f_i(b)-f_i(a)}3 .
+\end{align*}
+So $f_i(J')$ is the first or the last third of $f_i(J)$. By $(P_n)$,
+$f_i(J)\in\mathcal J_{n+1}$; therefore, by
+\cref{closure-interior:def:cantor-stages}, $f_i(J')\in\mathcal J_{n+2}$.
+This proves $(P_{n+1})$. Taking unions over $J\in\mathcal J_n$,
+$f_1(I_n)\subset I_{n+1}$ and $f_2(I_n)\subset I_{n+1}$ for every $n$.
+
+\emph{$\frac14$ and $\frac34$ are in $K$.} They are exchanged by the two
+maps: $f_1(\frac34)=\frac14$ and $f_2(\frac14)=\frac{1/4+2}3=\frac34$.
+Both lie in $I_0=[0,1]$. If both lie in $I_n$, then
+$\frac14=f_1(\frac34)\in f_1(I_n)\subset I_{n+1}$ and
+$\frac34=f_2(\frac14)\in f_2(I_n)\subset I_{n+1}$. By induction, both lie in
+every $I_n$; therefore $\frac14\in K$ and $\frac34\in K$.
+
+\emph{They are not end points.} Every end point of an interval of
+$\mathcal J_n$ is of the form $\frac k{3^n}$ with $k$ an integer, by
+induction on $n$: for $n=0$ the end points are $0$ and $1$; and if
+$a=\frac k{3^n}$ and $b=\frac l{3^n}$, the end points of the two new
+intervals are
+\[
+  a=\frac{3k}{3^{n+1}},\quad a+\frac{b-a}3=\frac{2k+l}{3^{n+1}},\quad
+  b-\frac{b-a}3=\frac{k+2l}{3^{n+1}},\quad b=\frac{3l}{3^{n+1}} .
+\]
+If $\frac14=\frac k{3^n}$, then $3^n=4k$ is even; but $3^n$ is odd. If
+$\frac34=\frac k{3^n}$, then $3^{n+1}=4k$, and the same contradiction
+follows. So neither $\frac14$ nor $\frac34$ is an end point.
+\end{remark*}
 
 \subsection{The graph of \texorpdfstring{$\sin\frac1x$}{sin(1/x)}}
 
