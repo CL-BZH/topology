@@ -76,7 +76,19 @@ def _():
 def _():
     # centres (2j-1)/8 of the 1/8-cubes, squares of half-width 0.15, dot 0.012
     c = [(2 * j - 1) / 8 for j in range(1, 5)]
-    return c + [t - 0.15 for t in c] + [t + 0.15 for t in c] + [0.012]
+    left = c + [t - 0.15 for t in c] + [t + 0.15 for t in c] + [0.012]
+    # right panel: the points 2(j-1)eps (eps = 0.15), a ball of radius eps
+    # about y = (0.42, 0.5), dot 0.014
+    p = [2 * (j - 1) * 0.15 for j in range(1, 5)]
+    right = p + [0.42 - 0.15, 0.42 + 0.15, 0.5 - 0.15, 0.5 + 0.15, 0.42, 0.5, 0.014]
+    return left + right
+
+
+@fig('boundedness:fig:tents')
+def _():
+    # end points 1/(n+1), 1/n and midpoints of the tents g_1, ..., g_4
+    e = [1 / n for n in range(1, 6)]
+    return e + [(e[i] + e[i + 1]) / 2 for i in range(4)]
 
 
 @fig('continuity:fig:xy')
