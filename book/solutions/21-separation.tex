@@ -30,16 +30,29 @@ We use the closed-neighbourhood form of regularity
 of $T_1$ spaces are $T_1$ (a point of a product is the intersection of the
 closed sets $\pi_i^{-1}(\{x_i\})$).
 
-\emph{Subspace $S$.} Let $x\in S$ and $W$ open in $X$. Choose $U$ open in $X$
-with $x\in U\subset\cl U\subset W$. Then $U\cap S$ is open in $S$, and its
-closure in $S$ is contained in $\cl U\cap S\subset W\cap S$.
+\emph{Subspace $S$ of a regular space $X$.} An open set of $S$ containing a
+point $x\in S$ is $W\cap S$ with $W$ open in $X$ and $x\in W$. Choose $U$
+open in $X$ with $x\in U\subset\cl U\subset W$. Then $U\cap S$ is open in
+$S$ and contains $x$, and its closure in $S$ is $\cl{U\cap S}\cap S$
+(Proposition~\ref*{book-topological-spaces:prop:subspace}~(ii)), which is
+contained in $\cl U\cap S\subset W\cap S$. So the condition of
+Proposition~\ref*{book-separation:prop:closed-nbhds}~(i) holds in $S$.
 
-\emph{Product.} A neighbourhood of $x$ contains a basic one
-$\bigcap_{i\in F}\pi_i^{-1}(W_i)$, $F$ finite. Choose $U_i$ open with
-$x_i\in U_i\subset\cl{U_i}\subset W_i$. The open set
-$\bigcap_{i\in F}\pi_i^{-1}(U_i)$ contains $x$, and its closure is contained
-in the closed set $\bigcap_{i\in F}\pi_i^{-1}(\cl{U_i})\subset\bigcap_{i\in F}
-\pi_i^{-1}(W_i)$.
+\emph{Product $X=\prod_iX_i$ of regular spaces.} Let $W$ be open in $X$
+and $x\in W$. The set $W$ contains a basic open set
+$\bigcap_{i\in J}\pi_i^{-1}(W_i)$ containing $x$, with $J$ finite and $W_i$
+open in $X_i$ (Proposition~\ref*{book-products:prop:base}). For each
+$i\in J$, $x_i\in W_i$, and regularity of $X_i$ gives $U_i$ open in $X_i$
+with $x_i\in U_i\subset\cl{U_i}\subset W_i$. The set
+$U=\bigcap_{i\in J}\pi_i^{-1}(U_i)$ is open and contains $x$. The set
+$\bigcap_{i\in J}\pi_i^{-1}(\cl{U_i})$ is closed (the projections are
+continuous) and contains $U$, so it contains $\cl U$; hence
+\[
+  x\in U\subset\cl U\subset\bigcap_{i\in J}\pi_i^{-1}(\cl{U_i})
+  \subset\bigcap_{i\in J}\pi_i^{-1}(W_i)\subset W ,
+\]
+and $X$ is regular by
+Proposition~\ref*{book-separation:prop:closed-nbhds}~(i).
 
 % ---------------------------------------------------------------------
 \solution{separation:exr:tietze-converse}

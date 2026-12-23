@@ -36,6 +36,10 @@ You will learn:
 \label{separation:sec:axioms}
 % =====================================================================
 
+Each axiom below says that two disjoint objects (points, or closed sets)
+can be put inside two disjoint open sets, or told apart by a continuous
+function. The objects get larger down the list, so the axioms get stronger.
+
 \begin{definition}[Separation axioms]
 \label{separation:def:axioms}
 A topological space $X$ is
@@ -52,7 +56,7 @@ A topological space $X$ is
 \end{itemize}
 \end{definition}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.9]
   \draw[gray] (-1.9,-1.2) rectangle (1.9,1.2);
@@ -90,21 +94,65 @@ containing it, and around two disjoint closed sets $A$, $B$.}
 \label{separation:fig:axioms}
 \end{figure}
 
-Some authors do not include $T_1$ in ``regular'' and ``normal''; without it,
-an indiscrete space would be normal. With it, the axioms form a chain:
+The Hausdorff property is the one of \cref{topological-spaces:def:metrizable}.
+The condition $T_1$ can be read with open sets: $X$ is $T_1$ if and only if
+for any two distinct points $x$, $y$ there is an open set containing $x$
+and not $y$ (\cref{separation:exr:t1}). The difference with Hausdorff is
+that the open set around $x$ and the open set around $y$ are not asked to
+be disjoint.
+
+\paragraph{Why $T_1$ is part of the definitions.} Some authors do not
+include $T_1$ in ``regular'' and ``normal''. Without it the chain below
+would break. Let $X$ be an indiscrete space with at least two points. Its
+closed sets are $\varnothing$ and $X$, so two disjoint closed sets are
+$\varnothing$ and a closed set $G$, which lie in the disjoint open sets
+$\varnothing$ and $X$; and a closed set $F$ with a point $x\notin F$ is
+$F=\varnothing$, again separated from $x$ by $\varnothing$ and $X$. So $X$
+satisfies the separation conditions of ``regular'' and ``normal'', although
+two distinct points of $X$ lie in no disjoint open sets. The condition
+$T_1$ is what allows a point to be used as a closed set.
+
+\paragraph{The chain.} With $T_1$ included, the axioms form a chain:
 \[
   \text{metrizable}\Rightarrow\text{normal}\Rightarrow
   \text{completely regular}\Rightarrow\text{regular}\Rightarrow
   \text{Hausdorff}\Rightarrow T_1.
 \]
-Normal spaces are regular since points are closed; completely regular spaces
-are regular, with $U=\{f<\frac12\}$ and $V=\{f>\frac12\}$; regular spaces are
-Hausdorff since points are closed. That normal spaces are completely regular
-is Urysohn's lemma (\cref{separation:thm:urysohn}), and that metric spaces are
-normal is \cref{continuity:prop:urysohn}. None of the implications can be
-reversed:
+Four of the five implications are short.
 \begin{itemize}
-  \item an infinite cofinite space is $T_1$ but not Hausdorff;
+  \item \emph{Hausdorff $\Rightarrow T_1$.} Let $x\in X$. Each $y\ne x$ lies
+        in an open set $V_y$ that does not contain $x$ (one of two disjoint
+        open sets separating $x$ and $y$). So
+        $X\setminus\{x\}=\bigcup_{y\ne x}V_y$ is open, and $\{x\}$ is
+        closed.
+  \item \emph{Regular $\Rightarrow$ Hausdorff.} Let $x\ne y$. The set
+        $F=\{y\}$ is closed, because $X$ is $T_1$, and $x\notin F$. So
+        there are disjoint open sets $U\ni x$ and $V\supset\{y\}$.
+  \item \emph{Completely regular $\Rightarrow$ regular.} Let $F$ be closed
+        and $x\notin F$, and let $f\colon X\to[0,1]$ be continuous with
+        $f(x)=0$ and $f=1$ on $F$. The sets
+        \[
+          U=f^{-1}\bigl([0,\tfrac12)\bigr),\qquad
+          V=f^{-1}\bigl((\tfrac12,1]\bigr)
+        \]
+        are open in $X$, as preimages of open subsets of $[0,1]$; they are
+        disjoint, $x\in U$ because $f(x)=0$, and $F\subset V$ because $f=1$
+        on $F$.
+  \item \emph{Normal $\Rightarrow$ regular.} Let $F$ be closed and $x\notin
+        F$. The set $\{x\}$ is closed, because $X$ is $T_1$, and disjoint
+        from $F$; normality gives disjoint open sets $U\supset\{x\}$ and
+        $V\supset F$.
+  \item \emph{Metrizable $\Rightarrow$ normal} is
+        \cref{separation:thm:normal}~(i) below.
+\end{itemize}
+The remaining implication, normal $\Rightarrow$ completely regular, is not
+short: from open sets one must produce a continuous function. This is
+Urysohn's lemma (\cref{separation:thm:urysohn}). None of the implications
+can be reversed:
+\begin{itemize}
+  \item an infinite cofinite space is $T_1$ (finite sets are closed) but
+        not Hausdorff (two non-empty open sets have finite complements, so
+        they meet);
   \item the $K$-topology on $\R$ is Hausdorff but not regular
         (\cref{separation:ex:k-topology});
   \item the Sorgenfrey plane is completely regular but not normal
@@ -120,22 +168,89 @@ reversed:
 \begin{example}[The $K$-topology]
 \label{separation:ex:k-topology}
 Let $K=\{\frac1n:n\in\N\}$ and let $\tau_K$ be the family of sets
-$U\setminus C$ with $U$ open in $\R$ and $C\subset K$. It is a topology:
-$\varnothing$ and $\R$ are in it ($C=\varnothing$);
-$(U\setminus C)\cap(U'\setminus C')=(U\cap U')\setminus(C\cup C')$ with
-$C\cup C'\subset K$; and $\bigcup_i(U_i\setminus C_i)=U\setminus C$ with
-$U=\bigcup_iU_i$ and $C=U\setminus\bigcup_i(U_i\setminus C_i)$, which lies
-in $K$, since a point of $U$ not in the union lies in $C_i$ for every $i$
-with $x\in U_i$, and there is such an $i$. It contains every Euclidean open
-set ($C=\varnothing$), so it is Hausdorff. It is not regular: $K$ is closed,
-as $\R\setminus K$ is of the form $U\setminus C$, and $0\notin K$. Let
-$U\ni0$ and $V\supset K$ be in $\tau_K$, $U=U_0\setminus C$ with $U_0$
-Euclidean open and $0\in U_0$; then $U\supset(-\eps,\eps)\setminus K$ for
-some $\eps>0$. Choose $\frac1n<\eps$. As $\frac1n\in V=V_0\setminus C'$,
-$V_0$ contains an interval $(\frac1n-\eta,\frac1n+\eta)\subset
-(-\eps,\eps)$, and its points outside $K$, which exist, lie in $U\cap V$.
-So $0$ and $K$ have no disjoint neighbourhoods.
+$U\setminus C$ with $U$ open in $\R$ (for the usual topology) and $C\subset
+K$. Compared with the usual topology, $\tau_K$ has one more kind of open
+set: an open set from which some points $\frac1n$ have been removed.
+
+\emph{$\tau_K$ is a topology.} With $C=\varnothing$, every usual open set is
+in $\tau_K$, in particular $\varnothing$ and $\R$. For two members,
+\[
+  (U_1\setminus C_1)\cap(U_2\setminus C_2)=(U_1\cap U_2)\setminus(C_1\cup C_2),
+  \qquad C_1\cup C_2\subset K .
+\]
+For a family $(U_i\setminus C_i)_{i\in I}$ of members, let $U=\bigcup_iU_i$
+and $G=\bigcup_i(U_i\setminus C_i)\subset U$. Put $C=U\setminus G$, so that
+$G=U\setminus C$. We check $C\subset K$: a point $z\in C$ lies in some
+$U_i$, and not in $U_i\setminus C_i$ (which is a part of $G$), so $z\in
+C_i\subset K$. Hence $G\in\tau_K$.
+
+\emph{$\tau_K$ is Hausdorff.} Two distinct real numbers lie in disjoint
+usual open sets, which belong to $\tau_K$.
+
+\emph{$K$ is closed for $\tau_K$}, since $\R\setminus K$ is of the form
+$U\setminus C$ with $U=\R$ and $C=K$. (For the usual topology $K$ is not
+closed: $0\in\cl K\setminus K$.)
+
+\begin{center}
+\begin{tikzpicture}[x=14cm,y=1cm]
+  \draw[gray] (-0.2,0) -- (0.62,0);
+  % U: (-eps,eps) minus K
+  \draw[bookaccent,very thick] (-0.15,0) -- (0.42,0);
+  \foreach \n in {3,4,5,6,7,8,9,10,12,14,17,21,27,36,50} {
+    \fill[white] ({1/\n},0) circle (1.7pt);
+    \draw[bookpitfall] ({1/\n},0) circle (1.7pt);
+  }
+  \fill[bookpitfall] (0.5,0) circle (1.7pt);
+  \draw[bookaccent] (-0.15,0.12) -- (-0.15,-0.12)
+    node[below,font=\small] {$-\eps$};
+  \draw[bookaccent] (0.42,0.12) -- (0.42,-0.12)
+    node[below,font=\small] {$\eps$};
+  \fill (0,0) circle (1.6pt) node[below=2pt,font=\small] {$0$};
+  \node[below=2pt,font=\small,bookpitfall] at (0.5,0) {$\frac12$};
+  \node[below=2pt,font=\small,bookpitfall] at (0.3333,0) {$\frac1n$};
+  \node[bookaccent,font=\small] at (-0.08,0.38) {$U$};
+  % interval around 1/3
+  \draw[bookdef,thick] (0.285,0.62) -- (0.38,0.62);
+  \draw[bookdef] (0.285,0.52) -- (0.285,0.72);
+  \draw[bookdef] (0.38,0.52) -- (0.38,0.72);
+  \node[bookdef,font=\small,anchor=south] at (0.3325,0.74)
+    {$(\frac1n-\eta,\frac1n+\eta)\subset V_0$};
+  \fill[bookexample] (0.355,0) circle (1.5pt);
+  \node[bookexample,font=\small,above=1pt] at (0.355,0) {$z$};
+\end{tikzpicture}
+\captionof{figure}{The $K$-topology is not regular
+(\cref{separation:ex:k-topology}). The points of $K$ are the red circles
+(only some are drawn; they accumulate at $0$). An open set $U\ni0$
+contains the blue set $(-\eps,\eps)\setminus K$, in which the points of $K$
+are missing (hollow circles). An open set $V\supset K$ contains the point
+$\frac1n<\eps$, so it contains all the points outside $K$ of an interval
+around $\frac1n$ (green bracket), for example the orange point $z$, which
+is also in $U$.}
+\label{separation:fig:k-topology}
+\end{center}
+
+\emph{$\tau_K$ is not regular.} The point $0$ is not in the closed set $K$.
+Let $U\ni0$ and $V\supset K$ be in $\tau_K$; we show that $U\cap
+V\ne\varnothing$ (\cref{separation:fig:k-topology}). Write $U=U_0\setminus
+C_0$ and $V=V_0\setminus C_1$ with $U_0,V_0$ open in the usual topology and
+$C_0,C_1\subset K$. As $0\in U_0$, there is $\eps>0$ with
+$(-\eps,\eps)\subset U_0$, so
+\[
+  (-\eps,\eps)\setminus K\subset U .
+\]
+Choose $n$ with $\frac1n<\eps$. As $\frac1n\in K\subset V\subset V_0$, there
+is $\eta>0$ with $(\frac1n-\eta,\frac1n+\eta)\subset V_0$, and we may take
+$\eta$ so small that $(\frac1n-\eta,\frac1n+\eta)\subset(0,\eps)$. This
+interval is uncountable and $K$ is countable, so the interval contains a
+point $z\notin K$. Then $z\in V_0\setminus K\subset V_0\setminus C_1=V$ and
+$z\in(-\eps,\eps)\setminus K\subset U$. So $z\in U\cap V$: the point $0$
+and the closed set $K$ have no disjoint neighbourhoods.
 \end{example}
+
+
+Regularity and normality are most often used in the following form: an
+open set around a point (or around a closed set) can be shrunk so that even
+the \emph{closure} of the smaller set stays inside.
 
 \begin{proposition}[Reformulations]
 \label{separation:prop:closed-nbhds}
@@ -150,21 +265,57 @@ Let $X$ be $T_1$.
 \end{proposition}
 
 \begin{proof}
-(ii) If $X$ is normal, separate $F$ and $X\setminus W$ by disjoint open sets
-$U\supset F$ and $V\supset X\setminus W$; then $\cl U\subset X\setminus V
-\subset W$, since $X\setminus V$ is closed and contains $U$. Conversely, for
-disjoint closed $F$, $G$, take $W=X\setminus G$ and the sets $U$ and
-$X\setminus\cl U$. (i) If $X$ is regular, $W$ is open and $x\in W$, separate
-$x$ and the closed set $X\setminus W$ by disjoint open sets $U\ni x$ and
-$V\supset X\setminus W$; then $\cl U\subset X\setminus V\subset W$. Conversely,
-for $F$ closed and $x\notin F$, apply the condition to $W=X\setminus F$, and
-take the sets $U$ and $X\setminus\cl U$.
+(i) \emph{Suppose $X$ is regular}, and let $W$ be open and $x\in W$. The set
+$X\setminus W$ is closed and does not contain $x$, so there are disjoint
+open sets $U\ni x$ and $V\supset X\setminus W$. As $U\cap V=\varnothing$, we
+have $U\subset X\setminus V$; the set $X\setminus V$ is closed, so it
+contains the closure of $U$. Therefore
+\[
+  x\in U\subset\cl U\subset X\setminus V\subset W,
+\]
+the last inclusion because $V\supset X\setminus W$.
+
+\emph{Suppose the condition holds}, and let $F$ be closed and $x\notin F$.
+The set $W=X\setminus F$ is open and contains $x$; choose an open $U$ with
+$x\in U\subset\cl U\subset W$, and put $V=X\setminus\cl U$. Then $V$ is
+open, $U\cap V=\varnothing$ because $U\subset\cl U$, and $F=X\setminus
+W\subset X\setminus\cl U=V$. As $X$ is $T_1$, $X$ is regular.
+
+\emph{Neighbourhood bases.} The condition says that every neighbourhood of
+$x$ (which contains an open $W\ni x$) contains the closed neighbourhood
+$\cl U$ of $x$; this is the statement that the closed neighbourhoods of $x$
+form a neighbourhood base (\cref{bases-neighbourhoods:def:nbhd-base}).
+
+(ii) The proof is the same with the point $x$ replaced by a closed set.
+\emph{Suppose $X$ is normal}, and let $F$ be closed and $W\supset F$ open.
+The closed sets $F$ and $X\setminus W$ are disjoint, so there are disjoint
+open sets $U\supset F$ and $V\supset X\setminus W$. As before, $U\subset
+X\setminus V$ with $X\setminus V$ closed, so
+\[
+  F\subset U\subset\cl U\subset X\setminus V\subset W .
+\]
+\emph{Suppose the condition holds}, and let $F$, $G$ be disjoint closed
+sets. The set $W=X\setminus G$ is open and contains $F$; choose an open $U$
+with $F\subset U\subset\cl U\subset W$, and put $V=X\setminus\cl U$. Then
+$U$ and $V$ are disjoint open sets, $F\subset U$, and $G=X\setminus W\subset
+X\setminus\cl U=V$. As $X$ is $T_1$, $X$ is normal.
 \end{proof}
+
+For example, in $\R$ with $x=0$ and $W=(-1,1)$, the set $U=(-\frac12,\frac12)$
+has $\cl U=[-\frac12,\frac12]\subset W$. In the $K$-topology this fails at
+$x=0$ for $W=\R\setminus K$: an open $U\ni0$ contains some
+$(-\eps,\eps)\setminus K$, and every $\frac1n<\eps$ is in the closure of
+this set for $\tau_K$ (each $\tau_K$-open set containing $\frac1n$ meets
+it, by the argument of \cref{separation:ex:k-topology}); so $\cl U$ meets
+$K$ and is not contained in $W$.
 
 % =====================================================================
 \section{Normal spaces}
 \label{separation:sec:normal}
 % =====================================================================
+
+Normality is the axiom under which the two main theorems of the chapter
+hold, so we first need to know which spaces are normal.
 
 \begin{theorem}[Sources of normal spaces]
 \label{separation:thm:normal}
@@ -179,53 +330,106 @@ take the sets $U$ and $X\setminus\cl U$.
 \end{theorem}
 
 \begin{proof}
-(i) Points of a metric space are closed. Let $A$, $B$ be disjoint closed
-sets; if one is empty, take $\varnothing$ and $X$; otherwise
-\cref{continuity:prop:urysohn} applies.
+(i) Let $X$ be metrizable, with a metric $d$ inducing its topology.
+One-point sets are closed (\cref{topological-spaces:prop:metrizable-hausdorff}),
+so $X$ is $T_1$. Let $A$, $B$ be disjoint closed sets. If $A=\varnothing$,
+the open sets $\varnothing$ and $X$ contain $A$ and $B$; likewise if
+$B=\varnothing$. Otherwise, by \cref{continuity:prop:urysohn}, the function
+$u=\dist(\cdot,A)/(\dist(\cdot,A)+\dist(\cdot,B))$ is continuous with
+$u=0$ on $A$ and $u=1$ on $B$; therefore $\{u<\frac12\}$ and
+$\{u>\frac12\}$ are disjoint open sets containing $A$ and $B$.
 
-(ii) A compact Hausdorff space is $T_1$. Two disjoint closed subsets are
-compact (\cref{compactness:prop:basic}), so they lie in disjoint open sets by
-\cref{compactness:prop:separate}~(ii).
+(ii) Let $X$ be compact Hausdorff. It is $T_1$ (Hausdorff $\Rightarrow
+T_1$). Let $A$, $B$ be disjoint closed sets. As closed subsets of a compact
+space, $A$ and $B$ are compact (\cref{compactness:prop:basic}~(i));
+therefore, by \cref{compactness:prop:separate}~(ii), $A$ and $B$ lie in
+disjoint open sets.
 
-(iv) Let $Y$ be a closed subspace of a normal space $X$. It is $T_1$, as a
-subspace of a $T_1$ space. Two disjoint closed subsets of $Y$ are closed in
-$X$, since $Y$ is; separate them by disjoint open sets of $X$, whose traces on
-$Y$ separate them in $Y$.
+(iv) Let $Y$ be a closed subspace of a normal space $X$. One-point subsets
+of $Y$ are closed in $X$, hence in $Y$; so $Y$ is $T_1$. Let $A$, $B$ be
+disjoint closed subsets of $Y$. As $Y$ is closed in $X$, the sets $A$ and
+$B$ are closed in $X$ (\cref{topological-spaces:prop:subspace}~(iii)). By
+normality of $X$ there are disjoint open sets $U\supset A$ and $V\supset B$
+of $X$; then $U\cap Y$ and $V\cap Y$ are disjoint open sets of $Y$
+containing $A$ and $B$.
 
-(iii) Let $X$ be regular and Lindelöf, and $A$, $B$ disjoint closed sets.
+(iii) A second countable space is Lindelöf
+(\cref{bases-neighbourhoods:prop:second}), so it is enough to treat a
+regular Lindelöf space $X$. It is $T_1$ by definition. Let $A$, $B$ be
+disjoint closed sets.
 
-\emph{Step 1: countable covers.} A closed subset of a Lindelöf space is
-Lindelöf: add its complement to a cover by open sets of $X$. By regularity
-and \cref{separation:prop:closed-nbhds}~(i), applied with $W=X\setminus B$,
-each $a\in A$ has an open neighbourhood whose closure misses $B$; countably
-many of them, $U_1,U_2,\dots$, cover $A$. Likewise, open sets
-$V_1,V_2,\dots$ cover $B$ and have closures that miss $A$.
+\emph{Step 1: countable covers with small closures.} For each $a\in A$,
+the set $X\setminus B$ is open and contains $a$; by
+\cref{separation:prop:closed-nbhds}~(i) there is an open set $O_a$ with
+$a\in O_a$ and $\cl{O_a}\cap B=\varnothing$. The sets $O_a$, $a\in A$,
+together with the open set $X\setminus A$, cover $X$. As $X$ is Lindelöf,
+countably many of them cover $X$; leaving out $X\setminus A$, which
+contains no point of $A$, we obtain countably many sets $O_a$ that cover
+$A$. Call them $U_1,U_2,\dots$ (repeating one of them if there are finitely
+many; if $A=\varnothing$ the theorem is clear). So
+\[
+  A\subset\bigcup_nU_n,\qquad U_n\text{ open},\qquad\cl{U_n}\cap
+  B=\varnothing\ \text{ for all }n .
+\]
+Exchanging the roles of $A$ and $B$, there are open sets $V_1,V_2,\dots$
+with $B\subset\bigcup_nV_n$ and $\cl{V_n}\cap A=\varnothing$ for all $n$.
+
+The sets $\bigcup_nU_n$ and $\bigcup_nV_n$ are open and contain $A$ and
+$B$, but they may meet. The next step removes the overlap.
 
 \emph{Step 2: shrinking.} Let
 \[
-  U_n'=U_n\setminus\bigcup_{k\le n}\cl{V_k},\qquad
-  V_n'=V_n\setminus\bigcup_{k\le n}\cl{U_k}.
+  G_n=U_n\setminus\bigl(\cl{V_1}\cup\dots\cup\cl{V_n}\bigr),\qquad
+  H_n=V_n\setminus\bigl(\cl{U_1}\cup\dots\cup\cl{U_n}\bigr).
 \]
-These are open, as an open set minus a finite union of closed sets. A point
-$a\in A$ lies in some $U_n$ and in no $\cl{V_k}$, so $a\in U_n'$: the open set
-$U=\bigcup_nU_n'$ contains $A$. Likewise $V=\bigcup_nV_n'$ contains $B$.
+These sets are open, as an open set minus a finite union of closed sets.
+Let $U=\bigcup_nG_n$ and $V=\bigcup_nH_n$; both are open. A point $a\in A$
+lies in some $U_n$, and in no $\cl{V_k}$ (Step~1), so $a\in G_n$: thus
+$A\subset U$. In the same way $B\subset V$.
 
-\emph{Step 3: $U\cap V=\varnothing$.} Suppose $x\in U_n'\cap V_m'$. If $m\le
-n$, then $x\in V_m\subset\cl{V_m}$, and $\cl{V_m}$ is one of the sets removed
-from $U_n$ to form $U_n'$: a contradiction. If $n\le m$, then symmetrically
-$x\in\cl{U_n}$, which was removed from $V_m$. So no such $x$ exists.
+\emph{Step 3: $U\cap V=\varnothing$.} Suppose $x\in G_n\cap H_m$ for some
+$n$, $m$. If $m\le n$: on the one hand $x\in H_m\subset V_m\subset\cl{V_m}$;
+on the other hand $x\in G_n$, and $\cl{V_m}$ is one of the sets
+$\cl{V_1},\dots,\cl{V_n}$ removed from $U_n$ to form $G_n$, so
+$x\notin\cl{V_m}$: a contradiction. If $n<m$: $x\in G_n\subset
+U_n\subset\cl{U_n}$, and $\cl{U_n}$ is one of the sets
+$\cl{U_1},\dots,\cl{U_m}$ removed from $V_m$ to form $H_m$, so
+$x\notin\cl{U_n}$: a contradiction again. So $G_n\cap H_m=\varnothing$ for
+all $n,m$, and $U\cap V=\varnothing$.
 \end{proof}
+
+\begin{pitfall}[What normality does not pass to]
+Part (iv) is about \emph{closed} subspaces. An arbitrary subspace of a
+normal space need not be normal; the standard example, the ``deleted
+Tychonoff plank'' inside a compact Hausdorff space, is beyond this book
+(Steen and Seebach, \emph{Counterexamples in Topology}, Counterexamples~86
+and~87). A product of two normal spaces need not be normal either: this is
+\cref{separation:thm:sorgenfrey-plane} below. By contrast, the Hausdorff
+property and regularity pass to all subspaces and all products
+(\cref{products:prop:properties}, \cref{separation:exr:regular}). This lack
+of stability is the price of normality; what it buys is Urysohn's lemma.
+\end{pitfall}
 
 \begin{example}
 \label{separation:ex:normal}
-The Sorgenfrey line is normal: it is Lindelöf
-(\cref{bases-neighbourhoods:thm:sorgenfrey}) and regular. It is $T_1$, since
-$\R\setminus\{x\}=(-\infty,x)\cup(x,\infty)$ is a union of half-open
-intervals; and its basic
-sets $[a,b)$ are closed as well as open (their complement
-$(-\infty,a)\cup[b,\infty)$ is a union of half-open intervals), so a point
-$x\notin F$, $F$ closed, has a neighbourhood $[x,b)$ disjoint from $F$ which
-is clopen.
+The Sorgenfrey line $\R_\ell$ (\cref{bases-neighbourhoods:sec:sorgenfrey}),
+whose basic open sets are the intervals $[a,b)$, is normal. By
+\cref{separation:thm:normal}~(iii) it is enough to show that $\R_\ell$ is
+Lindelöf and regular. It is Lindelöf by
+\cref{bases-neighbourhoods:thm:sorgenfrey}.
+
+\emph{$T_1$.} For $x\in\R$, the set
+$\R\setminus\{x\}=\bigcup_n[x-n,x)\cup\bigcup_n[x+\frac1n,x+n)$ is a union
+of basic sets, so it is open, and $\{x\}$ is closed.
+
+\emph{Basic sets are closed as well as open.} The complement of $[a,b)$ is
+$(-\infty,a)\cup[b,\infty)=\bigcup_n[a-n,a)\cup\bigcup_n[b,b+n)$, a union of
+basic sets.
+
+\emph{Regular.} Let $F$ be closed and $x\notin F$. The open set $\R\setminus
+F$ contains $x$, so it contains a basic set $[x,b)$ with $b>x$. Then
+$U=[x,b)$ and $V=\R\setminus[x,b)$ are open (by the previous point),
+disjoint, $x\in U$ and $F\subset V$.
 \end{example}
 
 \begin{theorem}[The Sorgenfrey plane is not normal]
@@ -235,45 +439,81 @@ product of two normal spaces need not be normal.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: regularity.} The half-open rectangles $[a,b)\times[c,d)$ are
-clopen, by the argument of \cref{separation:ex:normal}. If $F$ is closed and
-$p\notin F$, some rectangle $R\ni p$ misses $F$, and $R$ and
-its complement are disjoint open sets containing $p$ and $F$. The plane is $T_1$
-(it is
-Hausdorff, as a product of Hausdorff spaces), hence regular.
+Write $S=\R_\ell\times\R_\ell$. The half-open rectangles
+$R=[a,b)\times[c,d)$ form a base of $S$ (\cref{products:prop:base}).
 
-\emph{Step 2: many closed sets.} Suppose the plane were normal. By
-\cref{products:thm:sorgenfrey-plane}, the antidiagonal $L$ is closed and
-discrete, so every subset $A\subset L$ is closed in $L$, hence in the plane,
-and so is $L\setminus A$. Choose disjoint open sets $U_A\supset A$ and
-$V_A\supset L\setminus A$.
+\emph{Step 1: regularity.} A rectangle $R=[a,b)\times[c,d)$ is open, and it
+is closed: $[a,b)$ and $[c,d)$ are closed in $\R_\ell$
+(\cref{separation:ex:normal}), and a product of closed sets is closed
+(\cref{products:prop:properties}~(i)). The space $S$ is Hausdorff, as a
+product of Hausdorff spaces (\cref{products:prop:properties}~(ii)), hence
+$T_1$. Let $F$ be closed and $p\notin F$. The open set $S\setminus F$
+contains a rectangle $R\ni p$; then $R$ and $S\setminus R$ are disjoint
+open sets containing $p$ and $F$. So $S$ is regular.
 
-\emph{Step 3: an injection into a countable set's subsets.} Let
-$D=\Q\times\Q$, which is dense. If $A\ne B$, say $p\in A\setminus B$ (the case
-$p\in B\setminus A$ is symmetric), then $p\in U_A$ and $p\in L\setminus
-B\subset V_B$, so $U_A\cap V_B$ is a non-empty open set and contains a point
-of $D$. This point lies in $U_A$ but not in $U_B$, which is disjoint from
-$V_B$. So $U_A\cap D\ne U_B\cap D$, and $A\mapsto U_A\cap D$ is an injection
-from the subsets of $L$ to the subsets of $D$.
+\emph{Step 2: every subset of the antidiagonal is closed.} By
+\cref{products:thm:sorgenfrey-plane}, the antidiagonal $L=\{(x,-x):x\in\R\}$
+is closed in $S$, and its subspace topology is discrete. So every subset
+$A\subset L$ is closed in $L$, hence closed in $S$ because $L$ is closed in
+$S$ (\cref{topological-spaces:prop:subspace}~(iii)); and so is $L\setminus
+A$.
 
-\emph{Step 4: counting.} $L$ has the cardinality of $\R$, and so does the set
-of subsets of the countable set $D$ (\cref{sets:prop:continuum}). Step~3
-would then give an injection from the subsets of $L$ into $L$, while there are
-strictly more subsets of $L$ than elements of $L$ (\cref{sets:thm:cantor}): a
-contradiction.
+Suppose now that $S$ is normal. Then for every $A\subset L$ we can choose
+disjoint open sets
+\[
+  U_A\supset A,\qquad V_A\supset L\setminus A .
+\]
+
+\emph{Step 3: an injection $\Pow(L)\to\Pow(D)$.} Let $D=\Q\times\Q$. It is
+countable, and it meets every non-empty open set of $S$, because a
+non-empty rectangle $[a,b)\times[c,d)$ contains a point with rational
+coordinates. Define
+\[
+  \Phi\colon\Pow(L)\to\Pow(D),\qquad\Phi(A)=U_A\cap D .
+\]
+Let $A\ne B$ be subsets of $L$. Exchanging the names if necessary, there is
+a point $p\in A\setminus B$. Then $p\in A\subset U_A$ and $p\in L\setminus
+B\subset V_B$; so $U_A\cap V_B$ is a non-empty open set, and it contains a
+point $q\in D$. This $q$ is in $U_A$, and not in $U_B$, because $q\in V_B$
+and $U_B\cap V_B=\varnothing$. So $q\in\Phi(A)\setminus\Phi(B)$, and
+$\Phi(A)\ne\Phi(B)$: the map $\Phi$ is injective.
+
+\emph{Step 4: counting.} The map $x\mapsto(x,-x)$ is a bijection from $\R$
+onto $L$, and there is a bijection from $\Pow(D)$ onto $\R$, because $D$ is
+countably infinite (\cref{sets:prop:continuum}). Composing,
+\[
+  \Pow(L)\xrightarrow{\ \Phi\ }\Pow(D)\longrightarrow\R\longrightarrow L
+\]
+is an injection $\Pow(L)\to L$. By Cantor's theorem (\cref{sets:thm:cantor})
+there is no such injection: a contradiction. So $S$ is not normal.
 \end{proof}
 
-The Sorgenfrey plane is completely regular: it is $T_1$ (Step~1 of the proof of
-\cref{separation:thm:sorgenfrey-plane}), and if $F$
-is closed and $p\notin F$, a half-open rectangle $R\ni p$ misses $F$; $R$ is
-clopen, so the indicator of the complement of $R$ is continuous, equal to $0$
-at $p$ and to $1$ on $F$. More generally, products of completely regular
-spaces are completely regular (\cref{separation:exr:cube}).
+The proof is a count. The map $A\mapsto U_A\cap D$ shows that separating
+the pairs $(A,L\setminus A)$ by open sets would require as many different
+subsets of the countable set $D$ as there are subsets of the uncountable
+set $L$, and there are not enough.
+
+The Sorgenfrey plane is completely regular. It is $T_1$ (Step~1 of the
+proof of \cref{separation:thm:sorgenfrey-plane}). Let $F$ be closed and
+$p\notin F$, and let $R\ni p$ be a half-open rectangle that misses $F$. Let
+$f$ be the indicator function of $S\setminus R$: $f=0$ on $R$ and $f=1$
+outside $R$. The preimage under $f$ of a subset of $[0,1]$ is one of
+$\varnothing$, $R$, $S\setminus R$, $S$, all of which are open because $R$
+is open and closed; so $f$ is continuous, with $f(p)=0$ and $f=1$ on $F$.
+More generally, products of completely regular spaces are completely
+regular (\cref{separation:exr:cube}).
 
 % =====================================================================
 \section{Urysohn's lemma}
 \label{separation:sec:urysohn}
 % =====================================================================
+
+In a metric space, two disjoint non-empty closed sets $A$ and $B$ are
+separated by the explicit continuous function
+$\dist(\cdot,A)/(\dist(\cdot,A)+\dist(\cdot,B))$
+(\cref{continuity:prop:urysohn}). A normal space has no distance, only the
+ability to separate closed sets by open sets. Urysohn's lemma manufactures
+a continuous function from that ability alone.
 
 \begin{theorem}[Urysohn's lemma]
 \label{separation:thm:urysohn}
@@ -282,52 +522,11 @@ $f\colon X\to[0,1]$ with $f=0$ on $A$ and $f=1$ on $B$. In particular,
 normal spaces are completely regular.
 \end{theorem}
 
-\begin{proof}
-\emph{Step 1: a scale of open sets.} Let $D$ be the set of dyadic rationals
-$k/2^n$ in $[0,1]$. We construct open
-sets $U_r$, $r\in D$, with
-\[
-  A\subset U_0,\qquad U_1=X\setminus B,\qquad
-  \cl{U_r}\subset U_s\ \text{ for } r<s.
-\]
-By \cref{separation:prop:closed-nbhds}~(ii), choose $U_0$ open with
-$A\subset U_0\subset\cl{U_0}\subset X\setminus B$. Suppose $U_r$ is defined
-for the $r\in D$ with denominator $2^n$. For $r=(2k+1)/2^{n+1}$, its
-neighbours $r^-=k/2^n<r<r^+=(k+1)/2^n$ have $\cl{U_{r^-}}\subset U_{r^+}$, and
-\cref{separation:prop:closed-nbhds}~(ii) gives $U_r$ open with
-$\cl{U_{r^-}}\subset U_r\subset\cl{U_r}\subset U_{r^+}$. Call these $r$
-new. The condition then holds for all $r<s$ with denominator $2^{n+1}$. If
-neither is new, this is the induction hypothesis. If $s$ is new, then
-$r\le s^-$ (if $r$ is new too, $r^+\le s^-$), and
-$\cl{U_r}\subset\cl{U_{s^-}}\subset U_s$; the first inclusion is an equality
-if $r=s^-$, follows from $\cl{U_r}\subset U_{r^+}\subset\cl{U_{s^-}}$ if $r$ is
-new, and from the induction hypothesis otherwise. If $s$ is not new and $r$
-is, then $r^+\le s$, and $\cl{U_r}\subset U_{r^+}\subset U_s$, the last
-inclusion being an equality or following from the induction hypothesis.
-Finally, set $U_r=X$ for dyadic $r>1$.
+The idea is to build the sets that will be the ``sublevel sets'' $\{f<r\}$
+first, for $r$ in a countable dense set of levels, and to recover $f$ from
+them (\cref{separation:fig:urysohn}).
 
-\emph{Step 2: the function.} Let $f(x)=\inf\{r:x\in U_r\}$, the infimum over all
-dyadic $r\ge0$ with
-$x\in U_r$; it lies in $[0,1]$. On $A\subset U_0$, $f=0$. On $B$, $x\notin
-U_1\supset U_r$ for $r\le1$, so $f=1$. Two observations follow from the
-nesting of the $U_r$:
-\begin{itemize}
-  \item if $x\in\cl{U_r}$, then $x\in U_s$ for every dyadic $s>r$, so $f(x)\le
-        r$ (dyadic rationals are dense);
-  \item if $x\notin U_r$, then $x\notin U_s$ for $s<r$, so $f(x)\ge r$.
-\end{itemize}
-\emph{Step 3: continuity.} Now $f^{-1}((-\infty,a))=\bigcup_{r<a}U_r$: if
-$f(x)<a$, some $r<a$ has
-$x\in U_r$, and conversely $x\in U_r$ gives $f(x)\le r$. For $a<0$,
-$f^{-1}((a,\infty))=X$; for $a\ge0$,
-$f^{-1}((a,\infty))=\bigcup_{r>a}(X\setminus\cl{U_r})$: if $f(x)>a$, choose
-dyadic $r$ with $a<r<f(x)$; by the first observation $x\notin\cl{U_r}$.
-Conversely, if $x\notin\cl{U_r}$ with $r>a$, then $x\notin U_r$, so $f(x)\ge
-r>a$. Both preimages are open, and the half-lines form a subbase of $\R$, so
-$f$ is continuous (\cref{continuous-maps:thm:criteria}).
-\end{proof}
-
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.75]
   \fill[bookpitfall!12] (-3.6,-3.6) rectangle (3.6,3.6);
@@ -373,15 +572,128 @@ with $f=0$ on $A$ (green) and $f=1$ on $B$ (red).}
 \label{separation:fig:urysohn}
 \end{figure}
 
+\begin{proof}
+\emph{Step 1: a scale of open sets.} For $n\ge0$ let
+$D_n=\{k/2^n:k=0,1,\dots,2^n\}$, so that $D_0=\{0,1\}\subset
+D_1=\{0,\frac12,1\}\subset D_2=\{0,\frac14,\frac12,\frac34,1\}\subset\cdots$,
+and let $D=\bigcup_nD_n$ be the set of dyadic rationals of $[0,1]$. We
+construct open sets $U_r$, $r\in D$, with
+\begin{equation}
+\label{separation:eq:scale}
+  A\subset U_0,\qquad U_1=X\setminus B,\qquad
+  \cl{U_r}\subset U_s\ \text{ for all } r<s\text{ in }D .
+\end{equation}
+The construction is by induction on $n$: at stage $n$ the sets $U_r$,
+$r\in D_n$, are defined and satisfy $\cl{U_r}\subset U_s$ for $r<s$ in
+$D_n$.
+
+\emph{Stage $0$.} Put $U_1=X\setminus B$, an open set containing the closed
+set $A$. By \cref{separation:prop:closed-nbhds}~(ii) there is an open set
+$U_0$ with $A\subset U_0\subset\cl{U_0}\subset U_1$.
+
+\emph{From stage $n$ to stage $n+1$.} The points of $D_{n+1}\setminus D_n$
+are the numbers $r=(2k+1)/2^{n+1}$, $0\le k<2^n$; each lies midway between
+two consecutive points of $D_n$,
+\[
+  \frac k{2^n}<\frac{2k+1}{2^{n+1}}<\frac{k+1}{2^n}.
+\]
+By the induction hypothesis $\cl{U_{k/2^n}}\subset U_{(k+1)/2^n}$. So
+\cref{separation:prop:closed-nbhds}~(ii), applied to the closed set
+$\cl{U_{k/2^n}}$ and the open set $U_{(k+1)/2^n}$, gives an open set $U_r$
+with
+\[
+  \cl{U_{k/2^n}}\subset U_r\subset\cl{U_r}\subset U_{(k+1)/2^n}.
+\]
+We check the nesting on $D_{n+1}$. Two consecutive points $t<t'$ of
+$D_{n+1}$ are of the form $t=k/2^n$, $t'=(2k+1)/2^{n+1}$ or
+$t=(2k+1)/2^{n+1}$, $t'=(k+1)/2^n$, and in both cases the last display gives
+$\cl{U_t}\subset U_{t'}$. For arbitrary $r<s$ in $D_{n+1}$, let
+$r=t_0<t_1<\dots<t_m=s$ be the points of $D_{n+1}$ from $r$ to $s$; then
+\[
+  \cl{U_r}=\cl{U_{t_0}}\subset U_{t_1}\subset\cl{U_{t_1}}\subset U_{t_2}
+  \subset\dots\subset U_{t_m}=U_s .
+\]
+This completes the induction, and gives \eqref{separation:eq:scale}: any
+$r<s$ in $D$ both belong to some $D_n$. Finally, put $U_r=X$ for every
+dyadic rational $r>1$. Then $\cl{U_r}\subset U_s$ holds for all dyadic
+rationals $0\le r<s$ (if $s>1$, $U_s=X$).
+
+\emph{Step 2: the function.} For $x\in X$ let
+\[
+  f(x)=\inf\{r:r\ge0\text{ dyadic},\ x\in U_r\}.
+\]
+The set on the right contains every dyadic $r>1$, so it is non-empty and
+$f(x)\le1$; and $f(x)\ge0$. Thus $f\colon X\to[0,1]$. If $x\in A$, then
+$x\in U_0$, so $f(x)=0$. If $x\in B$, then $x\notin U_1$, and $x\notin U_r$
+for $r<1$ because $U_r\subset\cl{U_r}\subset U_1$; so every $r$ with $x\in
+U_r$ is $>1$, and $f(x)=1$. Two observations follow from the nesting:
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{if $x\in\cl{U_r}$, then $f(x)\le r$.} For every dyadic $s>r$,
+        $x\in\cl{U_r}\subset U_s$, so $f(x)\le s$. As dyadic rationals $s>r$
+        exist arbitrarily close to $r$, $f(x)\le r$.
+  \item \emph{if $x\notin U_r$, then $f(x)\ge r$.} For every dyadic $s<r$,
+        $U_s\subset\cl{U_s}\subset U_r$, so $x\notin U_s$. Hence every
+        dyadic $s$ with $x\in U_s$ satisfies $s>r$, and $f(x)\ge r$.
+\end{enumerate}
+
+\emph{Step 3: continuity.} The open half-lines $(-\infty,a)$ and
+$(a,\infty)$, $a\in\R$, form a subbase of the topology of $\R$ (their
+finite intersections include the open intervals). By
+\cref{continuous-maps:thm:criteria}~(v) it is enough to show that their
+preimages are open.
+
+\emph{$f^{-1}((-\infty,a))=\bigcup_{r<a}U_r$} (union over the dyadic $r\ge0$
+with $r<a$; it is empty if $a\le0$, and so is the preimage, since
+$f\ge0$). If $f(x)<a$, the definition of the infimum gives a dyadic $r<a$
+with $x\in U_r$. Conversely, if $x\in U_r$ with $r<a$, then $f(x)\le r<a$.
+So the preimage is a union of open sets.
+
+\emph{$f^{-1}((a,\infty))$.} For $a<0$ this is $X$. For $a\ge0$ we show
+\[
+  f^{-1}((a,\infty))=\bigcup_{r>a}\bigl(X\setminus\cl{U_r}\bigr)
+\]
+(union over the dyadic $r>a$), which is a union of open sets. If $f(x)>a$,
+choose a dyadic $r$ with $a<r<f(x)$; then $x\notin\cl{U_r}$, since
+otherwise $f(x)\le r$ by (a). Conversely, if $x\notin\cl{U_r}$ with $r>a$,
+then $x\notin U_r$, so $f(x)\ge r>a$ by (b).
+
+\emph{Complete regularity.} Let $F$ be closed and $x\notin F$. In the
+normal space $X$ the set $\{x\}$ is closed; applying the lemma to $A=\{x\}$
+and $B=F$ gives a continuous $f\colon X\to[0,1]$ with $f(x)=0$ and $f=1$ on
+$F$.
+\end{proof}
+
 The proof needs only the interpolation property
-\cref{separation:prop:closed-nbhds}~(ii), applied countably many times. In a
-metric space, the explicit formula of \cref{continuity:prop:urysohn} does the
-same in one step.
+\cref{separation:prop:closed-nbhds}~(ii), applied countably many times:
+once for $U_0$, once for $U_{1/2}$, twice for $U_{1/4}$ and $U_{3/4}$, four
+times at the next stage, and so on. In a metric space, the explicit formula
+of \cref{continuity:prop:urysohn} does the same in one step.
+
+\begin{pitfall}[What Urysohn's lemma does not give]
+The lemma says $f=0$ on $A$; it does not say $f^{-1}(0)=A$. In the
+construction, $f=0$ on all of $U_0$, an open set that may be much larger
+than $A$. In a metric space the function $u$ of
+\cref{continuity:prop:urysohn} does satisfy $u^{-1}(0)=A$ and
+$u^{-1}(1)=B$; in a general normal space such an exact function need not
+exist. For the applications below only $f=0$ on $A$ and $f=1$ on $B$
+matter.
+
+The hypothesis cannot be weakened: if a $T_1$ space $X$ has, for all
+disjoint closed sets $A$ and $B$, a continuous $f\colon X\to[0,1]$ with
+$f=0$ on $A$ and $f=1$ on $B$, then $f^{-1}([0,\frac12))$ and
+$f^{-1}((\frac12,1])$ are disjoint open sets containing $A$ and $B$, so $X$
+is normal. Separation of closed sets by functions and by open sets are the
+same property.
+\end{pitfall}
 
 % =====================================================================
 \section{The Tietze extension theorem}
 \label{separation:sec:tietze}
 % =====================================================================
+
+Urysohn's lemma extends one particular function, equal to $0$ on $A$ and
+$1$ on $B$, from the closed set $A\cup B$ to the whole space. Tietze's
+theorem extends every continuous real function from a closed set.
 
 \begin{theorem}[Tietze]
 \label{separation:thm:tietze}
@@ -390,44 +702,12 @@ A\to[-1,1]$ extends to a continuous $F\colon X\to[-1,1]$, and every
 continuous $f\colon A\to\R$ extends to a continuous $F\colon X\to\R$.
 \end{theorem}
 
-\begin{proof}
-\emph{Step 1.} If $g\colon A\to[-c,c]$ is continuous, there is a continuous
-$h\colon X\to[-\frac c3,\frac c3]$ with $\abs{g-h}\le\frac{2c}3$ on $A$.
-Indeed, $P=g^{-1}([-c,-\frac c3])$ and $Q=g^{-1}([\frac c3,c])$ are disjoint
-and closed in $A$, hence in $X$. If both are non-empty, Urysohn's lemma gives
-$u\colon X\to[0,1]$ with $u=0$ on $P$, $u=1$ on $Q$; let
-$h=\frac c3(2u-1)$. (If $P$ is empty, take $u=1$ on the whole space, or $u=0$
-if $Q$ is empty; if both are, $h=0$.) On $P$, $h=-\frac c3$ and $g\in
-[-c,-\frac c3]$; on $Q$, $h=\frac c3$ and $g\in[\frac c3,c]$; elsewhere on $A$,
-$\abs g<\frac c3$ and $\abs h\le\frac c3$. In all cases
-$\abs{g-h}\le\frac{2c}3$.
+The proof approximates $f$ on $A$ by a function defined on all of $X$,
+with an error that is a fixed fraction, $\frac23$, of the size of $f$; then
+it approximates the error in the same way, and so on
+(\cref{separation:fig:tietze}).
 
-\emph{Step 2.} Apply step 1 to $f$ with $c=1$, giving $h_1$; then to
-$f-h_1$ on $A$ with $c=\frac23$, giving $h_2$; and so on. We obtain continuous
-$h_n\colon X\to\R$ with
-\[
-  \abs{h_n}\le\frac13\Bigl(\frac23\Bigr)^{n-1}\ \text{on }X,\qquad
-  \Bigl|f-\sum_{k=1}^nh_k\Bigr|\le\Bigl(\frac23\Bigr)^n\ \text{on }A.
-\]
-Let $S_n=\sum_{k\le n}h_k$. For $m>n$ and every $x\in X$,
-$\abs{S_m(x)-S_n(x)}\le\sum_{k>n}\frac13(\frac23)^{k-1}=(\frac23)^n$, so
-$(S_n(x))$ is Cauchy and converges to a number $F(x)$, and letting
-$m\to\infty$, $\abs{F(x)-S_n(x)}\le(\frac23)^n$
-(\cref{convergence:lem:inequalities}). So $S_n\to F$ uniformly on $X$, and
-$F$ is continuous (\cref{continuous-maps:lem:uniform-limit}). Moreover
-$\abs F\le\frac13\sum_k(\frac23)^{k-1}=1$, and $F=f$ on $A$, since
-$\abs{f-S_n}\le(\frac23)^n$ there.
-
-\emph{Step 3.} For $f\colon A\to\R$, let $\phi\colon\R\to(-1,1)$ be a
-homeomorphism (for instance $t\mapsto t/(1+\abs t)$). Extend $\phi\circ f$ to
-$G\colon X\to[-1,1]$ by step 2. The set $C=G^{-1}(\{-1,1\})$ is closed and
-disjoint from $A$. By Urysohn's lemma there is $u\colon X\to[0,1]$ with
-$u=1$ on $A$ and $u=0$ on $C$ (take $u=1$ if $C=\varnothing$). Then $uG$
-takes values in $(-1,1)$ and equals $\phi\circ f$ on $A$, so
-$F=\phi^{-1}\circ(uG)$ is the required extension.
-\end{proof}
-
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=11cm,height=5.4cm,xmin=-3,xmax=3,ymin=-1.1,ymax=1.1,
@@ -639,17 +919,129 @@ across the gap $(-0.8,0.6)$.}
 \label{separation:fig:tietze}
 \end{figure}
 
+\begin{proof}
+\emph{Step 1: one approximation.} We show: \emph{if $c>0$ and $g\colon
+A\to[-c,c]$ is continuous, there is a continuous $h\colon
+X\to[-\frac c3,\frac c3]$ with $\abs{g(x)-h(x)}\le\frac{2c}3$ for all $x\in
+A$.} The sets
+\[
+  P=g^{-1}\bigl([-c,-\tfrac c3]\bigr),\qquad
+  Q=g^{-1}\bigl([\tfrac c3,c]\bigr)
+\]
+are disjoint, and closed in $A$ because $g$ is continuous; as $A$ is closed
+in $X$, they are closed in $X$
+(\cref{topological-spaces:prop:subspace}~(iii)). By Urysohn's lemma
+(\cref{separation:thm:urysohn}, which allows $P$ or $Q$ to be empty) there
+is a continuous $u\colon X\to[0,1]$ with $u=0$ on $P$ and $u=1$ on $Q$. Let
+\[
+  h=\frac c3(2u-1).
+\]
+As $0\le u\le1$, we have $-1\le2u-1\le1$, so $h$ maps $X$ into
+$[-\frac c3,\frac c3]$, and $h$ is continuous. Let $x\in A$; there are
+three cases.
+\begin{itemize}
+  \item $x\in P$: then $h(x)=-\frac c3$ and $-c\le g(x)\le-\frac c3$, so
+        $-\frac{2c}3\le g(x)-h(x)\le0$.
+  \item $x\in Q$: then $h(x)=\frac c3$ and $\frac c3\le g(x)\le c$, so
+        $0\le g(x)-h(x)\le\frac{2c}3$.
+  \item $x\notin P\cup Q$: then $\abs{g(x)}<\frac c3$ and
+        $\abs{h(x)}\le\frac c3$, so
+        $\abs{g(x)-h(x)}\le\abs{g(x)}+\abs{h(x)}<\frac{2c}3$.
+\end{itemize}
+In all cases $\abs{g(x)-h(x)}\le\frac{2c}3$.
+
+\emph{Step 2: bounded functions.} Let $f\colon A\to[-1,1]$ be continuous.
+We construct by induction continuous functions $h_n\colon X\to\R$, $n\ge1$,
+such that, with $S_n=h_1+\dots+h_n$ (and $S_0=0$),
+\begin{equation}
+\label{separation:eq:tietze}
+  \abs{h_n}\le\frac13\Bigl(\frac23\Bigr)^{n-1}\ \text{on }X,\qquad
+  \abs{f-S_n}\le\Bigl(\frac23\Bigr)^n\ \text{on }A.
+\end{equation}
+Suppose $h_1,\dots,h_n$ are constructed ($n\ge0$; for $n=0$ the second
+inequality reads $\abs f\le1$). The function $g=f-S_n|_A$ is continuous on
+$A$ with values in $[-c,c]$, where $c=(\frac23)^n$. Step~1 gives a
+continuous $h_{n+1}\colon X\to[-\frac c3,\frac c3]$, that is,
+$\abs{h_{n+1}}\le\frac13(\frac23)^n$, with
+\[
+  \abs{f-S_{n+1}}=\abs{g-h_{n+1}}\le\frac{2c}3=\Bigl(\frac23\Bigr)^{n+1}
+  \quad\text{on }A .
+\]
+This is \eqref{separation:eq:tietze} for $n+1$.
+
+\emph{The series converges uniformly.} For $m>n$ and every $x\in X$,
+\[
+  \abs{S_m(x)-S_n(x)}\le\sum_{k=n+1}^m\abs{h_k(x)}
+  \le\sum_{k=n+1}^\infty\frac13\Bigl(\frac23\Bigr)^{k-1}
+  =\frac13\Bigl(\frac23\Bigr)^n\frac1{1-\frac23}=\Bigl(\frac23\Bigr)^n .
+\]
+So $(S_n(x))_n$ is a Cauchy sequence of real numbers; let $F(x)$ be its
+limit. Letting $m\to\infty$ in the inequality gives
+$\abs{F(x)-S_n(x)}\le(\frac23)^n$ for all $x\in X$
+(\cref{convergence:lem:inequalities}). So $S_n\to F$ uniformly on $X$; each
+$S_n$ is continuous, as a finite sum of continuous functions; therefore, by
+\cref{continuous-maps:lem:uniform-limit}, $F$ is continuous.
+
+\emph{$F$ is the required extension.} With $n=0$ the last bound reads
+$\abs{F(x)}\le1$, so $F$ maps $X$ into $[-1,1]$. For $x\in A$,
+$\abs{f(x)-S_n(x)}\le(\frac23)^n\to0$ by \eqref{separation:eq:tietze}, so
+$f(x)=\lim_nS_n(x)=F(x)$.
+
+\emph{Step 3: unbounded functions.} Let $f\colon A\to\R$ be continuous, and
+let $\phi\colon\R\to(-1,1)$, $\phi(t)=t/(1+\abs t)$, a homeomorphism
+(\cref{continuity:ex:homeo}~(a)). The function $\phi\circ f\colon
+A\to(-1,1)\subset[-1,1]$ is continuous; by Step~2 it extends to a
+continuous $G\colon X\to[-1,1]$. The extension $G$ may take the values
+$\pm1$, where $\phi^{-1}$ is not defined, so $G$ must be corrected. The set
+\[
+  C=G^{-1}(\{-1,1\})
+\]
+is closed in $X$, and disjoint from $A$, because $G=\phi\circ f$ takes
+values in $(-1,1)$ on $A$. By Urysohn's lemma there is a continuous $u\colon
+X\to[0,1]$ with $u=1$ on $A$ and $u=0$ on $C$. Consider the continuous
+function $uG$. If $x\in C$, then $u(x)G(x)=0$. If $x\notin C$, then
+$\abs{G(x)}<1$ and $0\le u(x)\le1$, so $\abs{u(x)G(x)}<1$. Hence $uG$ maps
+$X$ into $(-1,1)$, and
+\[
+  F=\phi^{-1}\circ(uG)\colon X\to\R
+\]
+is continuous. For $x\in A$, $u(x)=1$, so $u(x)G(x)=\phi(f(x))$ and
+$F(x)=f(x)$.
+\end{proof}
+
+\begin{remark*}[Other intervals]
+The first statement holds for every closed bounded interval: \emph{a
+continuous $f\colon A\to[a,b]$, $a<b$, extends to a continuous $F\colon
+X\to[a,b]$.} Indeed $\ell(t)=\frac{2t-a-b}{b-a}$ is a homeomorphism from
+$[a,b]$ onto $[-1,1]$, with inverse $\ell^{-1}(s)=\frac{a+b}2+\frac{b-a}2s$;
+extend $\ell\circ f\colon A\to[-1,1]$ to $G\colon X\to[-1,1]$ and take
+$F=\ell^{-1}\circ G$. In particular a bounded continuous function on $A$
+has an extension with the same bounds.
+\end{remark*}
+
 \begin{pitfall}[Closedness matters]
-$\sin\frac1x$ on $(0,1]$ is continuous and bounded, but has no continuous
-extension to $[0,1]$. Tietze's theorem extends from closed sets; extension
-from dense sets requires uniform continuity
-(\cref{completeness:thm:extension}).
+The function $f(x)=\sin\frac1x$ on $A=(0,1]$ is continuous and bounded, but
+has no continuous extension to $X=[0,1]$. An extension $F$ would satisfy
+$F(0)=\lim_nF(x_n)$ for every sequence $x_n\to0$ in $(0,1]$; but
+$x_n=\frac1{n\pi}$ gives $f(x_n)=\sin(n\pi)=0$ for all $n$, and
+$y_n=\frac1{2n\pi+\pi/2}$ gives $f(y_n)=\sin(2n\pi+\frac\pi2)=1$ for all
+$n$. This does not contradict the theorem: $(0,1]$ is not closed in
+$[0,1]$. Tietze's theorem extends from closed sets; extension from dense
+sets requires uniform continuity (\cref{completeness:thm:extension}).
+
+Normality matters too: the extension property for closed sets
+characterizes normal spaces among $T_1$ spaces
+(\cref{separation:exr:tietze-converse}).
 \end{pitfall}
 
 % =====================================================================
 \section{Urysohn's metrization theorem}
 \label{separation:sec:metrization}
 % =====================================================================
+
+\Cref{ch:topological-spaces} asked which topologies come from a metric. A
+metrizable space is normal, hence regular; so regularity is necessary. For
+spaces with a countable base it is also sufficient.
 
 \begin{theorem}[Urysohn's metrization theorem]
 \label{separation:thm:metrization}
@@ -658,42 +1050,64 @@ particular it is metrizable.
 \end{theorem}
 
 \begin{proof}
-Let $X$ be regular with a countable base $\mathcal B$.
+Let $X$ be regular with a countable base $\mathcal B$. If $X=\varnothing$
+there is nothing to prove; let $X\ne\varnothing$.
 
-\emph{Step 1: countably many features.} By
-\cref{separation:thm:normal}~(iii), $X$ is normal. For every pair
-$(B,B')\in\mathcal B^2$ with $\cl B\subset B'$, the closed sets $\cl B$ and
-$X\setminus B'$ are disjoint, and Urysohn's lemma gives a continuous
-$f_{B,B'}\colon X\to[0,1]$ equal to $1$ on $\cl B$ and $0$ off $B'$. There are
-countably many such pairs, and at least one if $X\ne\varnothing$ (by Step~2
-with $W=X$; if $X=\varnothing$ there is nothing to prove). List the
-functions as a sequence $f_1,f_2,\dots$, with repetitions if there are only
-finitely many, and let
-$F(x)=(f_n(x))_{n}\in[0,1]^\N$. $F$ is continuous, since its coordinates are
-(\cref{products:thm:universal}).
+\emph{Step 1: countably many functions.} By
+\cref{separation:thm:normal}~(iii), $X$ is normal. Let $\mathcal P$ be the
+set of pairs $(B,B')\in\mathcal B\times\mathcal B$ with $\cl B\subset B'$.
+For such a pair, the closed sets $\cl B$ and $X\setminus B'$ are disjoint,
+and Urysohn's lemma (\cref{separation:thm:urysohn}) gives a continuous
+\[
+  f_{B,B'}\colon X\to[0,1],\qquad f_{B,B'}=1\text{ on }\cl B,\qquad
+  f_{B,B'}=0\text{ on }X\setminus B' .
+\]
+The set $\mathcal P$ is countable, as a subset of the countable set
+$\mathcal B\times\mathcal B$ (\cref{sets:prop:countable}), and it is
+non-empty by Step~2 below, applied to $W=X$ and any $x\in X$. List the
+functions $f_{B,B'}$, $(B,B')\in\mathcal P$, as a sequence $f_1,f_2,\dots$
+(repeating some of them if $\mathcal P$ is finite), and let
+\[
+  F\colon X\to[0,1]^\N,\qquad F(x)=(f_n(x))_{n\in\N}.
+\]
+Each coordinate $f_n$ of $F$ is continuous; therefore, by
+\cref{products:thm:universal}, $F$ is continuous.
 
-\emph{Step 2: key property.} For $W$ open and $x\in W$, there is $n$ with
-$f_n(x)=1$ and $f_n=0$ off $W$. Indeed, choose $B'\in\mathcal B$ with $x\in
-B'\subset W$; by regularity (\cref{separation:prop:closed-nbhds}~(i)), an
-open $V$ with $x\in V\subset\cl V\subset B'$; and $B\in\mathcal B$ with $x\in
-B\subset V$. Then $\cl B\subset\cl V\subset B'$, so $(B,B')$ is one of the
-pairs, and $f_{B,B'}$ is $1$ at $x\in B$ and $0$ off $B'\subset W$.
+\emph{Step 2: the key property.} We show: \emph{for every open $W\subset X$
+and every $x\in W$ there is $n$ with $f_n(x)=1$ and $f_n=0$ on $X\setminus
+W$.} As $\mathcal B$ is a base, there is $B'\in\mathcal B$ with $x\in
+B'\subset W$. By regularity (\cref{separation:prop:closed-nbhds}~(i)) there
+is an open $V$ with $x\in V\subset\cl V\subset B'$. Again as $\mathcal B$ is
+a base, there is $B\in\mathcal B$ with $x\in B\subset V$. Then $\cl
+B\subset\cl V\subset B'$, so $(B,B')\in\mathcal P$, and the function
+$f_{B,B'}$ equals $1$ at $x\in B$ and $0$ on $X\setminus B'\supset
+X\setminus W$. This function is $f_n$ for some $n$.
 
 \emph{Step 3: $F$ is injective.} Let $x\ne y$. As $X$ is $T_1$,
 $W=X\setminus\{y\}$ is open and contains $x$; Step~2 gives $n$ with
 $f_n(x)=1$ and $f_n(y)=0$, so $F(x)\ne F(y)$.
 
-\emph{Step 4: $F$ is an embedding.} Let $W$ be open and $x\in W$, with $n$ as
-in Step~2. The set $O=\{z\in F(X):z_n>0\}$ is open in $F(X)$, since the
-coordinate $z\mapsto z_n$ is continuous, and it contains $F(x)$. If $F(y)\in
-O$, then $f_n(y)>0$, so $y\in W$: hence $O\subset F(W)$. So $F(W)$ is a
-neighbourhood in $F(X)$ of each of its points, hence open in $F(X)$. Thus the
-continuous bijection $F\colon X\to F(X)$ maps open sets to open sets, and is a
-homeomorphism.
+\emph{Step 4: $F$ is an embedding.} By Step~3, $F$ is a continuous
+bijection from $X$ onto the subspace $F(X)$ of $[0,1]^\N$; we show that it
+maps open sets of $X$ to open sets of $F(X)$. Let $W\subset X$ be open and
+let $x\in W$, with $n$ as in Step~2. The set
+\[
+  O=\{z\in F(X):z_n>0\}
+\]
+is open in $F(X)$, since the coordinate map $z\mapsto z_n$ is continuous.
+It contains $F(x)$, because $f_n(x)=1>0$. And $O\subset F(W)$: a point of
+$O$ is $F(y)$ for some $y\in X$ with $f_n(y)>0$, and then $y\in W$ because
+$f_n=0$ outside $W$. So $F(W)$ contains an open set of $F(X)$ around each
+of its points $F(x)$; therefore $F(W)$ is open in $F(X)$. By
+\cref{continuous-maps:prop:open-bijection}, $F\colon X\to F(X)$ is a
+homeomorphism, that is, $F$ is an embedding
+(\cref{continuous-maps:def:embedding}).
 
-\emph{Step 5: metrizability.} $[0,1]^\N$ is metrizable
-(\cref{products:thm:countable-metric}), and so are its subspaces, such as
-$F(X)\cong X$.
+\emph{Step 5: metrizability.} The cube $[0,1]^\N$ is metrizable
+(\cref{products:thm:countable-metric}). If a metric $d$ induces its
+topology, the restriction of $d$ to $F(X)$ induces the subspace topology of
+$F(X)$, and then $(x,y)\mapsto d(F(x),F(y))$ is a metric on $X$ inducing
+the topology of $X$, because $F\colon X\to F(X)$ is a homeomorphism.
 \end{proof}
 
 \begin{corollary}
@@ -704,11 +1118,39 @@ regular.
 \end{corollary}
 
 \begin{proof}
-Compact metric spaces are Lindelöf (every open cover has a finite subcover),
-hence second countable (\cref{bases-neighbourhoods:thm:metric}), and compact
-Hausdorff spaces are
-normal, hence regular. Metrizable spaces are regular.
+\emph{Second statement.} Let $X$ be second countable. If $X$ is metrizable,
+$X$ is normal (\cref{separation:thm:normal}~(i)), hence regular. If $X$ is
+regular, $X$ is metrizable by \cref{separation:thm:metrization}.
+
+\emph{First statement.} Let $X$ be compact Hausdorff. If $X$ is metrizable,
+then $X$ is Lindelöf (an open cover has a finite subcover, which is
+countable), and a Lindelöf metrizable space is second countable
+(\cref{bases-neighbourhoods:thm:metric}). Conversely, if $X$ is second
+countable: $X$ is normal (\cref{separation:thm:normal}~(ii)), hence
+regular, hence metrizable by the second statement.
 \end{proof}
+
+\begin{example*}[The two hypotheses]
+\emph{Regular cannot be weakened to Hausdorff.} The line with the
+$K$-topology (\cref{separation:ex:k-topology}) is Hausdorff and second
+countable, and not metrizable. It is not metrizable because it is not
+regular. It is second countable: let $\mathcal B_K$ be the countable family
+of the sets $(a,b)$ and $(a,b)\setminus K$ with $a<b$ rational; these sets
+are in $\tau_K$. Let $x\in U\setminus C$ with $U$ open for the usual
+topology and $C\subset K$. If $x=0$, choose rationals $a<0<b$ with
+$(a,b)\subset U$; then $0\in(a,b)\setminus K\subset U\setminus C$. If
+$x\ne0$, the distance $\delta$ from $x$ to $(K\cup\{0\})\setminus\{x\}$ is
+positive (the points of $K$ accumulate only at $0$); choose rationals
+$a<x<b$ with $(a,b)\subset U$ and $b-a<\delta$. Then $(a,b)$ contains no
+point of $K$ other than possibly $x$ itself, which is not in $C$; so
+$x\in(a,b)\subset U\setminus C$. Thus $\mathcal B_K$ is a base
+(\cref{bases-neighbourhoods:def:base}).
+
+\emph{Second countable cannot be weakened to separable, or to Lindelöf.}
+The Sorgenfrey line is regular, even normal
+(\cref{separation:ex:normal}), separable and Lindelöf, and it is not
+metrizable (\cref{bases-neighbourhoods:thm:sorgenfrey}).
+\end{example*}
 
 Second countability is not necessary for metrizability (uncountable discrete
 spaces are metrizable). The general answer, the Nagata--Smirnov theorem,
