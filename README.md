@@ -32,10 +32,9 @@ The repository holds three kinds of documents.
 It is one book of a series written on the same conventions; the others
 cite its results instead of proving them again (see *Related* below).
 
-**Status: drafted.** All chapters and the appendix are written, with
-exercises and full solutions. The status column below says, for each
-chapter, whether it is *drafted* (written, not yet checked) or *reviewed*
-(checked by the author).
+**Status.** All chapters and the appendix are complete (*drafted* in the
+table below), with exercises and full solutions. The text may still be
+revised.
 
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
