@@ -86,7 +86,8 @@ McCluskey & McMaster, whose sections are not numbered.
 | `example` | worked examples with numbers | orange left bar |
 | `example*` (with a title) | an example or counterexample added without renumbering what follows | orange left bar, unnumbered |
 | `remark` | side comments | unboxed |
-| `remark*` (with a title) | a side comment, or a statement with its proof, added without renumbering | unboxed, unnumbered |
+| `proposition*` (with a title) | a result added later, stated and proved like the others, without a number. A result that is stated and proved is always in a box, never in a run-in paragraph | blue left bar, unnumbered |
+| `remark*` (with a title) | a side comment added without renumbering | unboxed, unnumbered |
 | `intuition` | what a definition or result says, in words | blue box "In words" |
 | `keyidea` | the one thing to remember from a section | purple box |
 | `pitfall` | common mistakes; misprints in a textbook | red box |
@@ -98,14 +99,15 @@ McCluskey & McMaster, whose sections are not numbered.
 ## Unnumbered items and how to cite them
 
 New counterexamples, contrasts and warnings go in unnumbered boxes
-(`pitfall`, `example*`, `remark*`, a titled `intuition` or `keyidea`), so
+(`pitfall`, `example*`, `proposition*`, `remark*`, a titled `intuition` or
+`keyidea`), so
 that existing results keep their numbers. An unnumbered item that is cited
 gets a title and a label, and is cited by title and page, never by position
 ("the pitfall below", "the remark after Theorem 3"):
 
 ```latex
 \begin{pitfall}[A cover that is not a base]
-\phantomsection\label{bases-neighbourhoods:pit:cover}%
+\pagelabel{bases-neighbourhoods:pit:cover}
 ...
 the pitfall ``A cover that is not a base''
 (p.~\pageref{bases-neighbourhoods:pit:cover})
@@ -113,7 +115,8 @@ the pitfall ``A cover that is not a base''
 
 A paragraph of running text that is cited gets a run-in title in italics,
 `\phantomsection\label{slug:par:name}%` and `\emph{Title.}`. Label kinds:
-`pit` (pitfall), `ex` (example), `rem` (remark), `box` (In words), `key`
+`pit` (pitfall), `ex` (example), `prop` (proposition), `rem` (remark), `box`
+(In words), `key`
 (key idea), `par` (titled paragraph or list item). The solutions and the
 guides cite them with `p.~\pageref*{book-...} of the book`.
 

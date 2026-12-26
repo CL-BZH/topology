@@ -83,6 +83,12 @@
 \ifcsname remark*\endcsname\else
   \theoremstyle{remark}\newtheorem*{remark*}{Remark}
 \fi
+% unnumbered proposition: a result stated and proved, added without
+% renumbering the results that follow
+\ifcsname proposition*\endcsname\else
+  \theoremstyle{plain}\newtheorem*{proposition*}{Proposition}
+  \tcolorboxenvironment{proposition*}{bookthm=bookaccent}
+\fi
 
 % ---------- pedagogical boxes ---------------------------------------------
 \newtcolorbox{intuition}[1][In words]{bookbox=bookintuition, title={#1}}
@@ -123,6 +129,10 @@
 % Inside a box (example, theorem, pitfall, ...) or a list item, where
 % \Needspace has no effect: put the citing text and the figure[H] in a
 % keeptogether environment, which is never split between two pages.
+% \pagelabel{slug:kind:name}: the label of an unnumbered item, cited by its
+% title and \pageref; it starts the paragraph, so that the label stays on the
+% page of the text.
+\newcommand{\pagelabel}[1]{\leavevmode\phantomsection\label{#1}\ignorespaces}
 \newenvironment{keeptogether}
   {\par\noindent\begin{minipage}[t]{\linewidth}%
    \setlength{\parskip}{4pt plus 2pt}\setlength{\parindent}{0pt}}
