@@ -488,8 +488,10 @@ closure.
   ymin=-1.3, ymax=1.3, axis lines=middle, xtick={0.2,0.4,0.6},
   ytick={-1,1}, tick label style={font=\small}]
   % parametrized by t = 1/x, with steps of about 0.1 radian, so that every
-  % oscillation is drawn with its full height
-  \addplot[bookaccent, thin, samples=2500, variable=\t, domain=1.538:250]
+  % oscillation is drawn with its full height; round joins, because mitred
+  % ones stick out above 1 and below -1 at the narrow peaks
+  \addplot[bookaccent, thin, line join=round, samples=2500, variable=\t,
+    domain=1.538:250]
     ({1/t},{sin(deg(t))});
   \addplot[bookpitfall, line width=2pt] coordinates {(0,-1) (0,1)};
 \end{axis}
@@ -737,6 +739,8 @@ same $i$, that is, in $\bd A_i$. For the intersection, $\bd(\bigcap_iA_i)
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=9cm,y=0.27cm]
+  \draw[dashed,bookpitfall] (0,0) -- (0,-8) node[below,font=\small] {$0$};
+  \draw[dashed] (1,0) -- (1,-8) node[below,font=\small] {$1$};
   \foreach \n in {1,...,5} {
     \draw[line width=1.8pt,bookaccent] ({1/\n},-\n) -- (1,-\n);
     \fill[bookaccent] ({1/\n},-\n) circle (2.2pt) (1,-\n) circle (2.2pt);
@@ -746,8 +750,6 @@ same $i$, that is, in $\bd A_i$. For the intersection, $\bd(\bigcap_iA_i)
   \draw[bookdef,fill=white,thick] (0,-7.2) circle (2.4pt);
   \fill[bookdef] (1,-7.2) circle (2.2pt);
   \node[left,font=\footnotesize,bookdef] at (-0.03,-7.2) {union $(0,1]$};
-  \draw[dashed,bookpitfall] (0,0) -- (0,-8) node[below,font=\small] {$0$};
-  \draw[dashed] (1,0) -- (1,-8) node[below,font=\small] {$1$};
 \end{tikzpicture}
 \caption{The closed intervals $[\frac1n,1]$ of
 \cref{closure-interior:ex:unions}~(a), for $n=1,\dots,5$ (blue; for $n=1$,
@@ -953,13 +955,14 @@ $X=\cl B\subset\cl{\cl A}=\cl A$, by monotonicity and
 \begin{mlthread}[Universal approximation is a density theorem]
 Let $K\subset\R^n$ be a non-empty closed bounded set and $\Cont(K)$ the space
 of continuous functions $K\to\R$ with the supremum metric. The universal
-approximation theorems say that the functions computed by neural networks with one hidden
-layer, a suitable activation and any number of units form a dense subset of
-$\Cont(K)$: every continuous target can be approximated uniformly within any
-$\eps>0$. Density says nothing about how many units are needed, nor whether
-training will find the approximation; it only says that no continuous target
-on $K$ is out of reach of the class of models. \Cref{ch:function-spaces} proves
-such a theorem from the Stone--Weierstrass theorem.
+approximation theorems say that the functions computed by neural networks
+with one hidden layer, a suitable activation and any number of units,
+restricted to $K$, form a dense subset of $\Cont(K)$: every continuous
+target can be approximated uniformly within any $\eps>0$. Density says
+nothing about how many units are needed, nor whether training will find the
+approximation; it only says that no continuous target on $K$ is out of reach
+of the class of models. \Cref{ch:function-spaces} proves such a theorem from
+the Stone--Weierstrass theorem.
 \end{mlthread}
 
 % =====================================================================
@@ -974,7 +977,8 @@ routes agree. His results match the ones here as follows: 3.1.2 and 3.6.9
 3.3.6 and 3.7.2 (repetition), 3.4.1 (subspaces), 3.5.1 and 3.8.1 (unions
 and intersections), 3.6.11 (distances to the closure), 3.6.13 (partition),
 3.7.1 (monotonicity), 3.7.3 (sandwich). His Example~3.3.4 shows that the
-graph of $\frac1x$ is its own boundary, and Q\,3.4 treats $\sin\frac1x$.
+graph of $\frac1x$ is its own boundary; his Example~3.3.5 and Q\,3.4 treat
+the graph of $\sin\frac1x$.
 Dense sets are in his Section~4.2.
 
 \textbf{López.} Section~4.3 characterizes interior and closure in a metric
