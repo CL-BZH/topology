@@ -96,7 +96,8 @@
 
 % ---------- chapter frame --------------------------------------------------
 % companion books of the series: titles as links
-\input{../tex/series}
+% from book/ the path is ../tex, from guides/<name>/ it is ../../tex
+\IfFileExists{../tex/series.tex}{\input{../tex/series}}{\input{../../tex/series}}
 \newcommand{\prerequisites}[1]{%
   \par\smallskip\noindent{\color{bookaccent}\textbf{Prerequisites.}}
   \global\seriescitedfalse #1\seriespointer\par}
