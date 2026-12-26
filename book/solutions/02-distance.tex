@@ -63,10 +63,10 @@ For the point $(t,-t)$ of $L$,
   d_1\bigl((0,2),(t,-t)\bigr)=\abs{t}+\abs{-t-2}=\abs t+\abs{t+2}
   \ge\abs{(t+2)-t}=2,
 \]
-by the triangle inequality in $\R$. Equality holds exactly when
-$t$ and $t+2$ do not have the same strict sign
-(Exercise~\ref*{book-metric-spaces:exr:between}), that is, when
-$t\le0\le t+2$, or $-2\le t\le0$. So $\dist(z,L)=2$, and the nearest points
+by the triangle inequality in $\R$. Equality means
+$\abs{0-(-2)}=\abs{0-t}+\abs{t-(-2)}$, which holds exactly when $t$ lies
+between $-2$ and $0$ (Exercise~\ref*{book-metric-spaces:exr:between}). So
+$\dist(z,L)=2$, and the nearest points
 form the whole segment $\{(t,-t):-2\le t\le0\}$, from $(-2,2)$ to $(0,0)$.
 
 For the Euclidean metric, $L=\{x:\inner wx=0\}$ with $w=(1,1)$, and
@@ -120,8 +120,10 @@ $\frac1k+\frac1n$ belongs to $S$, differs from $\frac1k$, and is at distance
 $\frac1n$ from it. So $\dist(\frac1k,S\setminus\{\frac1k\})\le\frac1n$ for
 every $n$, hence it is $0$.
 
-\emph{$0$ is an accumulation point.} $\frac2n=\frac1n+\frac1n\in S$ is at
-distance $\frac2n$ from $0$.
+\emph{$0$ is an accumulation point.} For $n\in\N$, the point
+$\frac2n=\frac1n+\frac1n$ belongs to $S$, differs from $0$, and is at distance
+$\frac2n$ from $0$. So $\dist(0,S\setminus\{0\})\le\frac2n$ for every $n$,
+hence it is $0$.
 
 \emph{No other point is.} If $z<0$, every $s\in S$ has $s-z>\abs z$, so
 $\dist(z,S\setminus\{z\})\ge\abs z>0$. Let $z>0$ with $z\ne\frac1k$ for

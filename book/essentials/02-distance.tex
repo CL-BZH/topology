@@ -11,8 +11,8 @@ T\le\sup T'$ (monotonicity). If $\inf T=m$ is real, then for every $\eps>0$
 some $t\in T$ has $t<m+\eps$ (approximation). If $c\le t$ for every $t\in T$,
 then $c\le\inf T$, and if $t\le c$ for every $t\in T$, then $\sup T\le c$
 (bounds). Here $\sup\varnothing=-\infty$ and $\inf\varnothing=+\infty$
-(\bk{distance:def:sup-inf}). \inwords{every argument about distances to
-sets is one of these three.}
+(\bk{distance:def:sup-inf}). \inwords{most proofs about distances to
+sets start from one of these three.}
 \end{essthm}
 
 \begin{essdef}[3]{Diameter, bounded set}{distance:def:diameter}
@@ -52,8 +52,8 @@ $X$, $\dist(x,\bigcup\mathcal C)=\inf_{A\in\mathcal C}\dist(x,A)$
 \begin{essthm}[3]{Distance to a set of real numbers}{distance:prop:dist-sup}
 In $\R$ with the usual metric, let $S\subset\R$ be non-empty and bounded
 above, with $M=\sup S$. For $z\in\R$, $\dist(z,S)\le\abs{z-M}$, with equality
-if $z\ge M$; in particular $\dist(M,S)=0$. The same holds for $\inf S$ when
-$S$ is bounded below.
+if $z\ge M$; in particular $\dist(M,S)=0$. If $S$ is non-empty and bounded
+below, $\dist(z,S)\le\abs{z-\inf S}$, with equality if $z\le\inf S$.
 \end{essthm}
 
 \begin{essthm}[2]{Distance to a hyperplane}{distance:thm:hyperplane}
@@ -140,8 +140,8 @@ Let $(X,d)$ be a metric space, $S\subset X$ non-empty and $z\in X$.
         point of $S$ (\stars{2}).
   \item \exr{distance:exr:double}: in $\R$, the accumulation points of
         $\{\frac1m+\frac1n:m,n\in\N\}$ are $\{\frac1k:k\in\N\}\cup\{0\}$.
-  \item \exr{distance:exr:taxicab-line}: in $(\R^2,d_1)$, the nearest
-        points of a line to a point for the taxicab
-        metric are not unique.
+  \item \exr{distance:exr:taxicab-line}: in $(\R^2,d_1)$ (the taxicab
+        metric), a point can have several nearest points on a line: those of
+        $\{(t,-t):t\in\R\}$ to $(0,2)$ are the $(t,-t)$ with $-2\le t\le0$.
 \end{tight}
 \end{essexercises}
