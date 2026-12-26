@@ -7,8 +7,8 @@
 A set that contains none of its boundary points is \emph{open}: around each
 of its points there is room to move a little without leaving it. A set that
 contains all of its boundary points is \emph{closed}: whatever can be
-approximated by its points already belongs to it. Most sets are neither,
-and a few are both. These two kinds of sets matter for different reasons.
+approximated by its points already belongs to it. Many sets are neither, and
+some are both. These two kinds of sets matter for different reasons.
 Closed sets are where limits stay: if a sequence of admissible parameters
 converges, the limit is admissible when the constraint set is closed, and
 existence theorems for minimizers rest on this. Open sets matter because
@@ -34,6 +34,9 @@ You will learn:
 \end{itemize}
 \prerequisites{\cref{ch:closure-interior}.}
 \end{chapterintro}
+
+Throughout, unless another space is named, $(X,d)$ is a metric space, and
+$A^c=X\setminus A$ for $A\subset X$, as in \cref{ch:closure-interior}.
 
 % =====================================================================
 \section{Balls}
@@ -73,7 +76,10 @@ Let $A\subset X$ and $x\in X$.
 holds for every $r>0$ exactly when $\dist(x,A)=0$. (ii) $\ball xr\subset A$
 means that no point of $A^c$ is at distance less than $r$ from $x$, that is,
 $\dist(x,A^c)\ge r$. Some such $r>0$ exists exactly when
-$\dist(x,A^c)>0$. (iii) combines (i) for $A$ and for $A^c$.
+$\dist(x,A^c)>0$ (if $A=X$, then $\dist(x,\varnothing)=+\infty$ and every
+$r>0$ works). (iii) By definition, $x\in\bd A$ means that $\dist(x,A)=0$ and
+$\dist(x,A^c)=0$; by (i) for $A$ and for $A^c$, this says that every
+$\ball xr$ meets $A$ and that every $\ball xr$ meets $A^c$.
 \end{proof}
 
 \begin{example}[Balls in some spaces]
@@ -90,10 +96,13 @@ $\dist(x,A^c)>0$. (iii) combines (i) for $A$ and for $A^c$.
         generally, $\ball xr=\{x\}$ for $r\le1$ and $\ball xr=X$ for $r>1$.
   \item In $\Bnd(S)$ with the supremum metric, $g\in\cball fr$ if and only
         if $f(t)-r\le g(t)\le f(t)+r$ for every $t\in S$: the graph of $g$ lies
-        in the band of half-width $r$ around the graph of $f$. The open ball
-        is \emph{not} described by strict inequalities at every point: on
-        $S=(0,1)$, the function $g(t)=f(t)+r(1-t)$ satisfies $g(t)<f(t)+r$ for
-        every $t$, but $d_\infty(f,g)=\sup_t r(1-t)=r$, so $g\notin\ball fr$.
+        in the band of half-width $r$ around the graph of $f$. In general, the
+        open ball is \emph{not} described by strict inequalities at every
+        point: on $S=(0,1)$, the function $g(t)=f(t)+r(1-t)$ is bounded and
+        satisfies $f(t)-r<g(t)<f(t)+r$ for every $t$, but
+        $d_\infty(f,g)=\sup_t r(1-t)=r$, so $g\notin\ball fr$. (If $S$ is
+        finite, the supremum is a maximum, and the strict inequalities do
+        describe $\ball fr$.)
         \Cref{open-closed:fig:sup-ball} draws the band.
 \end{enumerate}
 \end{example}
@@ -118,11 +127,11 @@ $\dist(x,A^c)>0$. (iii) combines (i) for $A$ and for $A^c$.
   \addplot[thick,bookexample,domain=0:1,samples=80]
     {0.5+0.3*sin(deg(2*pi*x))+0.25*x+0.18*cos(deg(5*pi*x))};
   \node[bookaccent,anchor=west,font=\small] at (axis cs:1.01,0.75) {$f$};
-  \node[bookexample,font=\small] at (axis cs:0.2,0.58) {$g$};
+  \node[bookexample,anchor=east,font=\small] at (axis cs:-0.01,0.68) {$g$};
   \node[bookdef,anchor=west,font=\small] at (axis cs:1.01,1.0) {$f+r$};
   \node[bookdef,anchor=west,font=\small] at (axis cs:1.01,0.5) {$f-r$};
-  \draw[<->,bookpitfall] (axis cs:0.06,0.6254) -- (axis cs:0.06,0.8754)
-    node[midway,right,font=\small] {$r$};
+  \draw[<->,bookpitfall] (axis cs:0.92,0.5855) -- (axis cs:0.92,0.8355)
+    node[midway,left,font=\small] {$r$};
 \end{axis}
 \end{tikzpicture}
 \caption{A closed ball $\cball fr$ in $\Bnd([0,1])$ with the supremum metric
@@ -135,13 +144,17 @@ curves $f-r$ and $f+r$).}
 \begin{mlthread}[Adversarial perturbations live in balls]
 A classifier is \emph{robust at $x$ with radius $\eps$} if it gives the
 same label to every point of a ball $\ball x\eps$. Which ball depends on the
-metric. For images, the usual choice is $d_\infty$: each pixel may be
-changed by at most $\eps$, and the ball is a cube. For $d_2$, the total
+metric. For images, a common choice is $d_\infty$: each pixel may be
+changed by less than $\eps$, and the ball is a cube. For $d_2$, the total
 energy of the change is bounded, and the ball is round. In $\R^n$,
 $B_2(x;\eps)\subset B_\infty(x;\eps)\subset B_2(x;\sqrt n\,\eps)$
 (\cref{open-closed:exr:linf-l2}), and for a $28\times28$ image,
-$\sqrt n=28$.
-Robustness for one metric says little about robustness for the other.
+$\sqrt n=28$. By the first inclusion, a classifier that is robust for
+$d_\infty$ with radius $\eps$ is robust for $d_2$ with the same radius. In
+the other direction much is lost: by the second inclusion, applied to the
+radius $\eps/\sqrt n$, robustness for $d_2$ with radius $\eps$ gives
+robustness for $d_\infty$ with radius $\eps/\sqrt n=\eps/28$, and in general
+with no larger radius, since the factor $\sqrt n$ cannot be made smaller.
 \end{mlthread}
 
 % =====================================================================
@@ -182,8 +195,9 @@ $\cl S=\{x:\dist(x,S)=0\}=S\cup\bd S=S\cup\operatorname{acc}(S)$
 (\cref{closure-interior:thm:basic}).
 (iii) By (i) and (ii), and $\bd S=\bd(S^c)$: $S$ is open iff
 $S\cap\bd S=\varnothing$ iff $\bd(S^c)\subset S^c$ iff $S^c$ is closed.
-(iv) $S\cap\bd S=\varnothing$ and $\bd S\subset S$ together say
-$\bd S=\varnothing$.
+(iv) By (i) and (ii), $S$ is both open and closed exactly when
+$S\cap\bd S=\varnothing$ and $\bd S\subset S$. If both hold, then
+$\bd S=S\cap\bd S=\varnothing$; and if $\bd S=\varnothing$, both hold.
 \end{proof}
 
 \begin{theorem}[Balls, interiors and closures]
@@ -237,14 +251,17 @@ $d(x,z)\ge d(x,y)-d(y,z)>r$, so $\ball ys$ lies in the complement of
 $\cball xr$: the complement is open and the closed ball is closed. For
 the sphere $S(x;r)$, let $y\notin S(x;r)$, so $s=\abs{d(x,y)-r}>0$. For
 $z\in\ball ys$, $\abs{d(x,z)-d(x,y)}\le d(y,z)<s$ by the reverse
-triangle inequality (\cref{metric-spaces:prop:triangle-consequences}), so $d(x,z)\ne r$ (it lies strictly between $d(x,y)-s$ and
-$d(x,y)+s$, an interval that does not contain $r$). So $\ball ys$ lies in
-the complement of the sphere, which is open, and the sphere is
-closed.
+triangle inequality (\cref{metric-spaces:prop:triangle-consequences}), so
+$d(x,z)$ lies strictly between $d(x,y)-s$ and $d(x,y)+s$. One of these two
+numbers is $r$, because $s=\abs{d(x,y)-r}$; hence $d(x,z)\ne r$. So
+$\ball ys$ lies in the complement of the sphere, which is open, and the
+sphere is closed.
 
 (ii) $\interior{(\interior A)}=\interior A$
-(\cref{closure-interior:thm:idempotent}), so $\interior A$ is open. If $U$ is
-open and $U\subset A$, monotonicity gives $U=\interior U\subset\interior A$.
+(\cref{closure-interior:thm:idempotent}), so $\interior A$ is open; and
+$\interior A\subset A\subset\cl A$
+(\cref{closure-interior:thm:basic}~(i)). If $U$ is open and $U\subset A$,
+monotonicity gives $U=\interior U\subset\interior A$.
 (iii) $\cl{\cl A}=\cl A$, so $\cl A$ is closed; if $F$ is closed and
 $A\subset F$, then $\cl A\subset\cl F=F$. (iv) $\cl{\bd A}=\bd A$
 (\cref{closure-interior:thm:idempotent}).
@@ -294,9 +311,9 @@ everything it can approximate.
 \end{example}
 
 \begin{pitfall}[``Not open'' does not mean ``closed'']
-Open and closed are not opposites. A set can be both ($\varnothing$, $X$),
-and most sets are neither. What is true is that a set is open if and only if
-its \emph{complement} is closed.
+Open and closed are not opposites. A set can be both ($\varnothing$ and $X$
+always are), and a set can be neither (as $[0,1)$ and $\Q$ in $\R$). What is
+true is that a set is open if and only if its \emph{complement} is closed.
 \end{pitfall}
 
 % =====================================================================
@@ -318,7 +335,8 @@ Let $X$ be a metric space.
 
 \begin{proof}
 (i) Their boundaries are empty.
-(ii) Let $\mathcal U$ be a collection of open sets and
+(ii) The union of no sets is $\varnothing$, open by (i). Let $\mathcal U$ be
+a non-empty collection of open sets and
 $x\in\bigcup\mathcal U$, say $x\in U\in\mathcal U$. There is $r>0$ with
 $\ball xr\subset U\subset\bigcup\mathcal U$.
 (iii) Let $U_1,\dots,U_k$ be open and $x\in U_1\cap\dots\cap U_k$. For each
@@ -329,8 +347,8 @@ this is where finiteness is used.)
 (iv) Take complements in (i)--(iii), using
 \cref{open-closed:thm:criteria}~(iii) (a set is closed exactly when its
 complement is open) and De Morgan's laws. The sets $\varnothing=X^c$ and
-$X=\varnothing^c$ are closed by (i). If $\mathcal F$ is a collection of
-closed sets, then
+$X=\varnothing^c$ are closed by (i). If $\mathcal F$ is a non-empty
+collection of closed sets, then
 \[
   \Bigl(\bigcap_{F\in\mathcal F}F\Bigr)^c=\bigcup_{F\in\mathcal F}F^c
 \]
@@ -347,10 +365,10 @@ The open intervals $(-\frac1n,\frac1n)$, $n\in\N$, have intersection
 $\{0\}$: the point $0$ lies in all of them, and a point $x\ne0$ is not in
 $(-\frac1n,\frac1n)$ as soon as $\frac1n\le\abs x$. The set $\{0\}$ is not
 open in $\R$, since every ball $(-r,r)$ contains points other than $0$. In
-the proof of (iii), the radii would be $r_n=\frac1n$, with infimum $0$: no
-positive radius works for all the intervals at once. In the same way, the
-closed intervals $[\frac1n,1]$ have union $(0,1]$, which is not closed
-($0$ is at distance $0$ from $(0,1]$ and does not belong to it).
+the proof of (iii) for $x=0$, the radii would be $r_n=\frac1n$, with
+infimum $0$: no positive radius works for all the intervals at once. In the
+same way, the closed intervals $[\frac1n,1]$ have union $(0,1]$, which is
+not closed ($0$ is at distance $0$ from $(0,1]$ and does not belong to it).
 \end{example}
 
 \begin{definition}[Topology of a metric space]
@@ -369,7 +387,7 @@ Open balls are open, so their unions are open
 (\cref{open-closed:thm:topology}). Conversely, if $U$ is open, choose for
 each $x\in U$ a radius $r_x>0$ with $\ball x{r_x}\subset U$; then
 $U=\bigcup_{x\in U}\ball x{r_x}$, since each $x$ lies in its own ball and
-each ball lies in $U$.
+each ball lies in $U$. (For $U=\varnothing$, this is the union of no balls.)
 \end{proof}
 
 Two metrics on the same set can have the same open sets. Many properties
@@ -453,8 +471,11 @@ $E=(X\setminus U)\cap Z$.
 
 (iii) If $Z$ is open in $X$ and $V=U\cap Z$ with $U$ open in $X$, then $V$
 is an intersection of two open sets of $X$, so it is open in $X$; and an
-open set of $X$ contained in $Z$ equals its own trace on $Z$. The closed case
-is the same with closed sets.
+open set $V$ of $X$ contained in $Z$ is its own trace, $V=V\cap Z$, so it is
+open in $Z$ by (i). If $Z$ is closed in $X$ and $E=F\cap Z$ with $F$ closed in
+$X$, then $E$ is an intersection of two closed sets of $X$, so it is closed in
+$X$; and a closed set $E$ of $X$ contained in $Z$ satisfies $E=E\cap Z$, so it
+is closed in $Z$ by (ii).
 \end{proof}
 
 \begin{example}
@@ -488,11 +509,15 @@ $(\sqrt2,\infty)\cap\Q$.
 \begin{example}
 \label{open-closed:ex:subspace}
 In the subspace $Z=[0,1]$ of $\R$, the set $[0,\frac12)$ is open: it is
-$(-1,\frac12)\cap Z$. It is not open in $\R$: every ball
-$\ball0r=(-r,r)$ of $\R$ centred at $0$ contains negative numbers, which are
-not in $[0,\frac12)$ (\cref{open-closed:fig:subspace}).
-\end{example}
+$(-1,\frac12)\cap Z$, and $(-1,\frac12)$ is open in $\R$
+(\cref{open-closed:thm:subspace}~(i)).
 
+\begin{keeptogether}
+The set $[0,\frac12)$ is not open in $\R$: every ball
+$\ball0r=(-r,r)$ of $\R$ centred at $0$ contains negative numbers, which are
+not in $[0,\frac12)$ (\cref{open-closed:fig:subspace}). It is not closed in
+$\R$ either: $\dist(\frac12,[0,\frac12))=0$ and
+$\frac12\notin[0,\frac12)$.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=5cm,y=1cm]
@@ -519,7 +544,8 @@ $B_Z(0;\frac12)=[0,\frac12)$ around it; in $\R$ it has no ball inside
 $[0,\frac12)$.}
 \label{open-closed:fig:subspace}
 \end{figure}
-
+\end{keeptogether}
+\end{example}
 
 \begin{pitfall}[Open in what?]
 Whether a set is open or closed depends on the ambient space. The interval
@@ -576,14 +602,15 @@ the balls of radius $r$, which is $B_{\mu_\infty}(x;r)$, lies in $U$.
 \emph{Step 4: products of open sets.} Let $U_i$ be open in $X_i$ for each $i$
 and $x\in U_1\times\dots\times U_n$. Choose $r_i>0$ with $\ball{x_i}{r_i}\subset U_i$; then
 $\ball{x_1}{r_1}\times\dots\times\ball{x_n}{r_n}\subset U_1\times\dots\times U_n$, and the
-criterion shows that the product is open.
+criterion of Step~3 shows that the product is open.
 
 \emph{Step 5: products of closed sets.} Let $F_i$ be closed in $X_i$. A point
 $y$ lies outside $F_1\times\dots\times F_n$ exactly when $y_i\notin F_i$ for some
 $i$, so the complement of the product is the union over $i$ of the sets
 $X_1\times\dots\times(X_i\setminus F_i)\times\dots\times X_n$. Each of these is a product
-of open sets, hence open by Step~4; their union is open, and the product of
-the $F_i$ is closed.
+of open sets ($X_j$ is open in itself), hence open by Step~4; their union is
+open by \cref{open-closed:thm:topology}~(ii), and therefore the product of the
+$F_i$ is closed.
 \end{proof}
 
 \begin{figure}[H]
@@ -635,6 +662,9 @@ product: it contains $(0.9,0)$ and $(0,0.9)$ (red dots) and not $(0.9,0.9)$
 \end{figure}
 
 In particular, all the metrics $d_p$ on $\R^n$ have the same open sets.
+
+\begin{example*}[An open set that is not a product]
+\pagelabel{open-closed:ex:disc-not-product}
 An open set of the plane need not be a product. The open unit disc $D$ of
 $\R^2$ is not a product $A\times B$ of two subsets of $\R$: the points
 $(0.9,0)$ and $(0,0.9)$ lie in $D$, so a product containing them would
@@ -642,6 +672,7 @@ contain $(0.9,0.9)$, which is not in $D$ since $0.9^2+0.9^2=1.62>1$. But
 each point of $D$ has an open rectangle around it inside $D$, as the
 theorem says (\cref{open-closed:fig:product-balls}, right), so $D$ is a
 union of open rectangles.
+\end{example*}
 
 
 % =====================================================================
@@ -679,6 +710,7 @@ side does not depend on $n$ and the right-hand side tends to $0$; hence
 $\abs{b-c}=0$, that is, $b=c$.
 \end{proof}
 
+\Needspace{13\baselineskip}
 \Cref{open-closed:fig:cantor-intersection} illustrates the first part of
 the proof.
 
@@ -712,8 +744,13 @@ $F_m$.}
   \item Not in $\R$: in the subspace $\Q$, the sets
         $F_n=[\sqrt2-\frac1n,\sqrt2+\frac1n]\cap\Q$ are non-empty, closed in
         $\Q$ (\cref{open-closed:thm:subspace}) and bounded, but their
-        intersection would be $\{\sqrt2\}\cap\Q=\varnothing$.
+        intersection is $\{\sqrt2\}\cap\Q=\varnothing$.
 \end{enumerate}
+The sets must also decrease: the sets $F_n=\{n\}$ are non-empty, closed and
+bounded, and no point lies in two of them. And without $\diam F_n\to0$ the
+intersection can have more than one point: for $F_n=[0,1]$ for every $n$, it
+is $[0,1]$.
+
 Case (c) shows that the theorem uses a property of $\R$ that $\Q$ lacks:
 its completeness, through the existence of suprema. \Cref{ch:completeness}
 proves the version with $\diam F_n\to0$ in every complete metric space, and
@@ -775,9 +812,10 @@ $\interior{\cball xr}=\ball xr$.
 \end{tikzpicture}
 \caption{The points $y_t=x+t(y-x)$ in the proof of
 \cref{open-closed:thm:normed-balls}~(i), for a point $y$ of the sphere
-$S(x;r)$. Those with $t<1$ lie in the open ball and tend to $y$, so $y$ is in
-its closure; those with $t>1$ lie outside the closed ball and tend to $y$, so
-$y$ is not an interior point of it.}
+$S(x;r)$. Those with $t<1$ (green) lie in the open ball and come as close to
+$y$ as we like, so $y$ is in the closure of the open ball; those with $t>1$
+(red) lie outside the closed ball and come as close to $y$ as we like, so $y$
+is not an interior point of the closed ball.}
 \label{open-closed:fig:normed-balls}
 \end{figure}
 
@@ -798,12 +836,18 @@ $y$ can be written $y=x+ru$ with $u=(y-x)/r$, and $\norm{y-x}<r$ if and
 only if $\norm u=\norm{y-x}/r<1$; so $y\in\ball xr$ if and only if
 $y\in x+r\,\ball01$. For convexity, if
 $\norm{y-x}<r$ and $\norm{z-x}<r$, then
-\[
-  \norm{\lambda y+(1-\lambda)z-x}=\norm{\lambda(y-x)+(1-\lambda)(z-x)}
-  \le\lambda\norm{y-x}+(1-\lambda)\norm{z-x}<r,
-\]
-and likewise with $\le$ for closed balls.
+\begin{align*}
+  \norm{\lambda y+(1-\lambda)z-x}&=\norm{\lambda(y-x)+(1-\lambda)(z-x)}\\
+  &\le\lambda\norm{y-x}+(1-\lambda)\norm{z-x}
+  \le\max\{\norm{y-x},\norm{z-x}\}<r .
+\end{align*}
+If instead $\norm{y-x}\le r$ and $\norm{z-x}\le r$, the last inequality is
+$\le r$: closed balls are convex too.
 \end{proof}
+
+The hypothesis $V\ne\{0\}$ is used only in (ii), to choose $u\ne0$. For
+$V=\{0\}$, both balls are $\{0\}$ and the sphere is empty, so (i) and (iii)
+hold, but the diameter is $0$ and not $2r$.
 
 
 \begin{pitfall}[Without a norm, balls can surprise]
@@ -813,7 +857,11 @@ distance at least $1$ (their difference is a non-zero integer), so
 $\ball01=\{0\}$; it is its own
 closure, $\cball01=\{-1,0,1\}$ is its own interior, and $\diam\ball01=0$ instead
 of $2$ (\cref{open-closed:exr:integer-balls}). In a discrete space
-with at least two points, $\diam\ball x2=1<4$.
+with at least two points, $\diam\ball x2=1<4$. Even on a vector space, the
+metric must come from a norm: for $e(x,y)=\min\{\abs{x-y},1\}$ on $\R$, which
+has the usual open sets (\cref{open-closed:ex:same-topology}~(a)), the ball
+$B_e(0;1)=(-1,1)$ has closure $[-1,1]$ and diameter $1$, while the closed ball
+of radius $1$ about $0$ is all of $\R$.
 \end{pitfall}
 
 % =====================================================================
@@ -865,7 +913,8 @@ two definitions agree.
         by products of balls.
   \item Cantor: a decreasing sequence of non-empty closed bounded subsets of
         $\R$ has non-empty intersection.
-  \item In a normed space, the closure of the open ball is the closed ball,
+  \item In a normed space $V\ne\{0\}$, the closure of the open ball is the
+        closed ball,
         its boundary is the sphere, its diameter is $2r$, and balls are
         convex.
 \end{itemize}

@@ -22,8 +22,8 @@ $\abs{x-a}<s$ and $\abs{y-b}<s$, then $\abs y<\abs b+1$ and
 so $xy>ab-\delta=1$. The $d_\infty$-ball of radius $s$ about $(a,b)$ lies in
 $H$, so $H$ is open (Theorem~\ref*{book-open-closed:thm:product}: all the
 $d_p$ have the same open sets). It is not closed: $(1,1)\notin H$, but the
-points $(1+t,1+t)$, $t>0$, lie in $H$ at $d_\infty$-distance $t$, so
-$(1,1)\in\cl H$.
+points $(1+t,1+t)$, $t>0$, lie in $H$, since $(1+t)^2>1$, at Euclidean
+distance $\sqrt2\,t$ from $(1,1)$, so $(1,1)\in\cl H$.
 
 \emph{The parabola $P$: closed, not open.} Let $(a,b)\notin P$, so
 $\delta=\abs{b-a^2}>0$, and choose $0<s\le1$ with $s(2\abs a+2)\le\delta$.
@@ -54,13 +54,16 @@ $y\in(a,x]\subset U$. In the same way every $y$ with $x\le y<b_x$ lies in
 $U$; so $I_x\subset U$. Suppose $a_x$ is finite and lies in $U$. Since $U$
 is open, $(a_x-\eta,a_x+\eta)\subset U$ for some $\eta>0$, and with what we
 have just shown, $(a_x-\eta,x]\subset U$. Then $a_x-\eta\in A$, contradicting
-$a_x=\inf A$. So $a_x\notin U$; likewise $b_x\notin U$ when finite.
+$a_x=\inf A$. So $a_x\notin U$. Suppose $b_x$ is finite and lies in $U$. Then
+$(b_x-\eta,b_x+\eta)\subset U$ for some $\eta>0$, so $[x,b_x+\eta)\subset U$
+and $b_x+\eta\in B$, contradicting $b_x=\sup B$. So $b_x\notin U$.
 
 (b) We first show: \emph{if $J$ is an interval with $z\in J\subset U$, then
 $J\subset I_z$.} Let $y\in J$ with $y<z$. Then $(y,z]\subset J\subset U$, so
 $y\in A_z$ (the set $A$ built from $z$) and $y\ge a_z$; as $y\in U$ and
-$a_z\notin U$ (when finite), $y>a_z$. Points $y>z$ of $J$ are treated in the
-same way, so $J\subset(a_z,b_z)=I_z$.
+$a_z\notin U$ (when finite), $y>a_z$. If $y\in J$ and $y>z$, then
+$[z,y)\subset J\subset U$, so $y\le b_z$; as $y\in U$ and $b_z\notin U$ (when
+finite), $y<b_z$. Finally $z\in I_z$. So $J\subset(a_z,b_z)=I_z$.
 
 Now suppose $z\in I_x\cap I_y$. Applying the claim to $J=I_x$ gives
 $I_x\subset I_z$, so $x\in I_z$; applying it to $J=I_z$ and the point $x$
@@ -70,15 +73,15 @@ gives $I_z\subset I_x$. So $I_x=I_z$, and likewise $I_y=I_z$.
 (b) two of these intervals are equal or disjoint. Each of them is a
 non-empty open interval, so it contains a rational number; choosing one
 rational in each interval defines a map from the set of intervals to $\Q$,
-injective because the intervals are disjoint. So there are countably many
+injective because distinct intervals are disjoint. So there are countably many
 of them.
 
 % ---------------------------------------------------------------------
 \solution{open-closed:exr:ultrametric-balls}
 Let $y\in\ball xr$. For $z\in\ball yr$,
 $d(x,z)\le\max\{d(x,y),d(y,z)\}<r$, so $\ball yr\subset\ball xr$. Since
-$d(y,x)<r$, the point $x$ lies in $\ball yr$, and the same argument gives
-$\ball xr\subset\ball yr$.
+$d(y,x)<r$, the point $x$ lies in $\ball yr$; what we have just shown, with
+$x$ and $y$ exchanged, gives $\ball xr\subset\ball yr$.
 
 Let $\ball xr$ and $\ball ys$ meet at $z$, with $r\le s$. Then
 $\ball xr=\ball zr\subset\ball zs=\ball ys$.
@@ -96,8 +99,9 @@ every subset of $\N$, a union of singletons, is open
 (Theorem~\ref*{book-open-closed:thm:topology}). For the discrete metric every
 set is open too, so the two topologies coincide.
 
-In $K=\{0\}\cup\{\frac1n:n\in\N\}$, the set $\{0\}$ is not open: every ball
-about $0$ in $K$ contains the points $\frac1n$ with $n>\frac1r$.
+In $K=\{0\}\cup\{\frac1n:n\in\N\}$, the set $\{0\}$ is not open: for every
+$r>0$, the ball of radius $r$ about $0$ in $K$ contains the points $\frac1n$
+with $n>\frac1r$, which are not in $\{0\}$.
 
 % ---------------------------------------------------------------------
 \solution{open-closed:exr:shrinking}
