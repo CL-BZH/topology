@@ -45,7 +45,7 @@ def _():
 @fig('open-closed:fig:sup-ball')
 def _():
     f = lambda x: 0.5 + 0.3 * math.sin(2 * math.pi * x) + 0.25 * x
-    return [f(0.06), f(0.06) + 0.25]
+    return [f(0.92), f(0.92) + 0.25]
 
 
 @fig('convergence:fig:convergence')
