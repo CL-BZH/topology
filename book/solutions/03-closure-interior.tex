@@ -143,8 +143,13 @@ product is at distance $0$ from $A_1\times\dots\times A_n$.
 % ---------------------------------------------------------------------
 \solution{closure-interior:exr:subspace-strict}
 Let $Z=[0,1]$ and $S=[0,\frac12]$. In $Z$, the complement of $S$ is
-$(\frac12,1]$; the point $0$ is at distance $\frac12$ from it, so
-$0\in\operatorname{Int}_ZS$, and $\operatorname{Int}_ZS=[0,\frac12)$. In
-$\R$, $\operatorname{Int}_\R S=(0,\frac12)$, so
-$Z\cap\operatorname{Int}_\R S=(0,\frac12)\ne[0,\frac12)$. Likewise
-$\bd_ZS=\{\frac12\}$, while $\bd_\R S=\{0,\frac12\}$.
+$(\frac12,1]$. A point $x\in[0,\frac12)$ is at distance $\frac12-x>0$ from
+this complement, and the point $\frac12$ is at distance $0$ from it; therefore
+$\operatorname{Int}_ZS=[0,\frac12)$. In
+$\R$, $\operatorname{Int}_\R S=(0,\frac12)$
+(Example~\ref*{book-closure-interior:ex:intervals}), so
+$Z\cap\operatorname{Int}_\R S=(0,\frac12)\ne[0,\frac12)$. For the
+boundaries, $\cl S^Z=Z\cap\cl S^\R=[0,\frac12]$
+(Proposition~\ref*{book-closure-interior:prop:subspace}), so
+$\bd_ZS=\cl S^Z\setminus\operatorname{Int}_ZS=\{\frac12\}$, while
+$\bd_\R S=\{0,\frac12\}$.

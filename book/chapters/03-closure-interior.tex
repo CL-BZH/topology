@@ -9,11 +9,13 @@ A point can relate to a set in three ways. It can be \emph{inside} the
 set, with some room to spare: every point close enough to it is also in the
 set. It can be \emph{outside} the set, with room to spare. Or it can be on
 the \emph{boundary}, with points of the set and points of its complement as
-close to it as we like. The function $x\mapsto\dist(x,A)$ of
-\cref{ch:distance} sorts the points of a metric space into these three
-classes: the closure of $A$ is where $\dist(x,A)=0$, the interior where
-$\dist(x,X\setminus A)>0$, and the boundary where both distances are $0$.
-Every property in this chapter is read off from these three descriptions.
+close to it as we like. The two distances $\dist(x,A)$ and
+$\dist(x,X\setminus A)$ of \cref{ch:distance} sort the points $x$ of a metric
+space $X$ into these three classes: the interior of $A$ is where
+$\dist(x,X\setminus A)>0$, the exterior where $\dist(x,A)>0$, and the boundary
+where both distances are $0$. The interior and the boundary together form the
+\emph{closure} of $A$, the set where $\dist(x,A)=0$. Every property in this
+chapter is read off from these descriptions.
 The closure answers a question that comes up constantly in approximation:
 which objects can be approximated arbitrarily well by members of $A$? When
 every point can, $A$ is \emph{dense}. That a class of models is dense in a
@@ -23,8 +25,8 @@ for neural networks.
 You will learn:
 \begin{itemize}
   \item the closure, the interior, the exterior and the boundary of a set,
-        all defined from distances, and the partition of the space into
-        interior, boundary and exterior;
+        all defined from distances, and why the space is the disjoint union
+        of the interior, the boundary and the exterior;
   \item how these operations interact with complements, inclusions,
         repetition, finite and infinite unions and intersections;
   \item two instructive examples: the Cantor set, which is its own
@@ -63,19 +65,38 @@ When the ambient space must be named, we write $\cl A^X$ (or
 $\operatorname{Cl}_X A$), $\operatorname{Int}_XA$ and $\bd_XA$.
 \end{definition}
 
-By the meaning of an infimum (\cref{distance:sec:point-set}), these
-conditions can be written without the word ``distance'':
-\begin{itemize}
+By the meaning of an infimum, these conditions can be written with radii
+instead of distances to sets.
+
+\begin{proposition*}[The definitions with radii]
+\pagelabel{closure-interior:prop:radii}
+Let $A\subset X$ and $x\in X$.
+\begin{enumerate}[label=(\roman*)]
   \item $x\in\cl A$ if and only if, for every $r>0$, some point $a\in A$
-        has $d(x,a)<r$;
+        has $d(x,a)<r$.
   \item $x\in\interior A$ if and only if there is $r>0$ such that every
-        point $y$ with $d(x,y)<r$ lies in $A$ (the points at distance less
-        than $r$ from $x$ are not in $A^c$; if $A^c=\varnothing$, the
-        distance is $+\infty>0$ and every $r$ works);
+        point $y\in X$ with $d(x,y)<r$ lies in $A$.
   \item $x\in\bd A$ if and only if, for every $r>0$, there are a point of
         $A$ and a point of $A^c$ at distance less than $r$ from $x$.
-\end{itemize}
-\Cref{ch:open-closed} rewrites them once more, with balls.
+\end{enumerate}
+\end{proposition*}
+
+\begin{proof}
+(i) If $\dist(x,A)=0$ and $r>0$, the approximation property
+(\cref{distance:lem:inf}~(ii)) gives $a\in A$ with $d(x,a)<0+r$. Conversely,
+if for every $r>0$ some $a\in A$ has $d(x,a)<r$, then
+$0\le\dist(x,A)\le d(x,a)<r$ for every $r>0$, so $\dist(x,A)=0$.
+
+(ii) The condition $\dist(x,A^c)>0$ says that $\dist(x,A^c)$ is not $0$,
+that is, by (i) for the set $A^c$, that there is $r>0$ such that no point
+$y\in A^c$ has $d(x,y)<r$; in other words, every point $y\in X$ with
+$d(x,y)<r$ lies in $A$. (If $A^c=\varnothing$, then $\dist(x,A^c)=+\infty>0$,
+and every $r>0$ works.)
+
+(iii) This is (i) for the set $A$ together with (i) for the set $A^c$.
+\end{proof}
+
+\Cref{ch:open-closed} rewrites these conditions once more, with balls.
 
 \begin{intuition}
 The four notions are read from two numbers attached to each point $x$: its
@@ -93,8 +114,10 @@ $>0$ & $=0$ & an exterior point of $A$ \\
 \end{center}
 The fourth combination, both distances positive, never happens: $x$ lies
 in $A$ or in $A^c$, and its distance to the set that contains it is $0$.
-\Cref{closure-interior:fig:int-bd-ext} shows points of the three kinds.
 \end{intuition}
+
+\Needspace{17\baselineskip}
+\Cref{closure-interior:fig:int-bd-ext} shows points of the three kinds.
 
 \begin{figure}[H]
 \centering
@@ -167,8 +190,10 @@ define the interior, the boundary and the exterior.
 
 (iii) By (ii), $\cl A=\{\alpha=0\}$ is the disjoint union of
 $\interior A=\{\alpha=0,\beta>0\}$ and $\bd A=\{\alpha=0,\beta=0\}$. So
-$\cl A=\interior A\cup\bd A$ and $\interior A=\cl A\setminus\bd A$. Next,
-$A\cup\bd A$ lies in $\cl A$ by (i), and conversely
+$\cl A=\interior A\cup\bd A$ and $\interior A=\cl A\setminus\bd A$; in the
+same way, $\bd A=\cl A\setminus\interior A$. Next,
+$A\subset\cl A$ by (i) and $\bd A\subset\cl A$, so
+$A\cup\bd A\subset\cl A$; and conversely
 $\cl A=\interior A\cup\bd A\subset A\cup\bd A$, again by (i). Finally, a
 point of $A$ has $\alpha=0$, so it is in the interior if $\beta>0$ and in the
 boundary if $\beta=0$; hence $A\setminus\bd A\subset\interior A$, and the
@@ -213,9 +238,9 @@ that $(a,b)\subset I\subset[a,b]$ (\cref{closure-interior:fig:intervals}).
     {$r=x-a$} (3.4,0.45);
   \draw[bookaccent,thin] (2,0.1) -- (2,0.6) (3.4,0.1) -- (3.4,0.6);
   % exterior point
-  \fill (0.4,0) circle (2pt) node[below=4pt] {$x'$};
+  \fill (0.4,0) circle (2pt) node[below=4pt] {$z$};
   \draw[<->,bookexample,thick] (0.4,0.45) -- node[above,font=\small]
-    {$a-x'$} (2,0.45);
+    {$a-z$} (2,0.45);
   \draw[bookexample,thin] (0.4,0.1) -- (0.4,0.6);
   % points outside I close to b
   \foreach \t in {0.9,0.45,0.22,0.11}
@@ -223,7 +248,7 @@ that $(a,b)\subset I\subset[a,b]$ (\cref{closure-interior:fig:intervals}).
   \node[bookpitfall,above=3pt,font=\small] at (7.75,0) {$b+\frac1n$};
 \end{tikzpicture}
 \caption{\Cref{closure-interior:ex:intervals} for $I=[a,b)$ (green): $x$
-is interior (here $r=x-a$), $x'$ is exterior, and $b$ is a boundary point
+is interior (here $r=x-a$), $z$ is exterior, and $b$ is a boundary point
 (the points $b+\frac1n$, red, are outside $I$).}
 \label{closure-interior:fig:intervals}
 \end{figure}
@@ -231,7 +256,9 @@ Let $a<x<b$ and $r=\min\{x-a,b-x\}>0$. A point $y\notin I$ satisfies
 $y\le a$ or $y\ge b$, so $\abs{x-y}\ge x-a\ge r$ or $\abs{x-y}\ge b-x\ge r$;
 hence $\dist(x,\R\setminus I)\ge r>0$, and $x\in\interior I$. Let $x<a$.
 Every $y\in I$ satisfies $y\ge a$, so $\abs{x-y}\ge a-x$; hence
-$\dist(x,I)\ge a-x>0$, and $x$ is exterior; likewise for $x>b$. The end
+$\dist(x,I)\ge a-x>0$, and $x$ is exterior. Let $x>b$. Every $y\in I$
+satisfies $y\le b$, so $\abs{x-y}\ge x-b$; hence $\dist(x,I)\ge x-b>0$, and
+$x$ is exterior. The end
 point $a$ has $\dist(a,I)=0$ (\cref{distance:prop:dist-sup} with
 $\inf I=a$) and $\dist(a,\R\setminus I)=0$ (the points $a-\frac1n$ are not
 in $I$, at distance $\frac1n$ from $a$), so $a\in\bd I$; in the same way,
@@ -254,8 +281,10 @@ closure and the same boundary.
 \begin{enumerate}[label=(\alph*)]
   \item In any metric space, $\cl\varnothing=\interior\varnothing=\varnothing$
         and $\cl X=\interior X=X$, so $\bd\varnothing=\bd X=\varnothing$
-        (the distance to $\varnothing$ is $+\infty$).
-  \item A finite set $F$ is its own closure: a point $x\notin F$ is at
+        (for every $x\in X$, $\dist(x,\varnothing)=+\infty$ and
+        $\dist(x,X)=0$).
+  \item A finite set $F$ is its own closure. For $F=\varnothing$ this is
+        (a). For $F\ne\varnothing$, a point $x\notin F$ is at
         positive distance from each of the finitely many points of $F$, so
         $\dist(x,F)$, the smallest of these distances, is positive.
   \item Let $S=\{\frac1n:n\in\N\}\subset\R$. Its only accumulation point is
@@ -317,7 +346,7 @@ Cantor set. Each stage removes the open middle third of every interval of
 the previous one. The end points of the intervals drawn are never removed
 later, so they belong to the Cantor set $K$. The dashed lines mark
 $\frac14$ and $\frac34$, which lie in every stage without ever being end
-points (see the remark ``Points of $K$ that are not end points'',
+points (see the proposition ``Points of $K$ that are not end points'',
 p.~\pageref{closure-interior:rem:not-end-points}).}
 \label{closure-interior:fig:cantor}
 \end{figure}
@@ -383,12 +412,16 @@ is within $3^{-n}$ of $x$. So $\dist(x,K\setminus\{x\})\le3^{-n}$ for every
 $n$, that is, $\dist(x,K\setminus\{x\})=0$.
 \end{proof}
 
-\begin{remark*}[Points of $K$ that are not end points]
-\phantomsection\label{closure-interior:rem:not-end-points}%
-The end points of the intervals of the stages are not all of $K$. For
-instance, $\frac14$ and $\frac34$ lie in $K$, but neither is an end point of
-an interval of any $I_n$ (\cref{closure-interior:fig:cantor}, dashed lines).
+The end points of the intervals of the stages are not all of $K$: the dashed
+lines of \cref{closure-interior:fig:cantor} mark two other points.
 
+\begin{proposition*}[Points of $K$ that are not end points]
+\pagelabel{closure-interior:rem:not-end-points}
+The points $\frac14$ and $\frac34$ lie in $K$, and neither is an end point of
+an interval of any $I_n$.
+\end{proposition*}
+
+\begin{proof}
 \emph{Two maps that send stages into stages.} Let $f_1(x)=\frac x3$ and
 $f_2(x)=\frac{x+2}3$. We show by induction on $n$:
 \begin{quote}
@@ -433,7 +466,7 @@ intervals are
 If $\frac14=\frac k{3^n}$, then $3^n=4k$ is even; but $3^n$ is odd. If
 $\frac34=\frac k{3^n}$, then $3^{n+1}=4k$, and the same contradiction
 follows. So neither $\frac14$ nor $\frac34$ is an end point.
-\end{remark*}
+\end{proof}
 
 \subsection{The graph of \texorpdfstring{$\sin\frac1x$}{sin(1/x)}}
 
@@ -454,8 +487,10 @@ closure.
 \begin{axis}[width=11cm, height=3.8cm, xmin=-0.05, xmax=0.65,
   ymin=-1.3, ymax=1.3, axis lines=middle, xtick={0.2,0.4,0.6},
   ytick={-1,1}, tick label style={font=\small}]
-  \addplot[bookaccent, thin, samples=2500, domain=0.004:0.65]
-    {sin(deg(1/x))};
+  % parametrized by t = 1/x, with steps of about 0.1 radian, so that every
+  % oscillation is drawn with its full height
+  \addplot[bookaccent, thin, samples=2500, variable=\t, domain=1.538:250]
+    ({1/t},{sin(deg(t))});
   \addplot[bookpitfall, line width=2pt] coordinates {(0,-1) (0,1)};
 \end{axis}
 \end{tikzpicture}
@@ -466,6 +501,7 @@ every point of which is approached by $G$
 (\cref{closure-interior:prop:sine}).}
 \label{closure-interior:fig:sine}
 \end{figure}
+
 \begin{proof}
 We use that $d_2(p,q)$ is at least the absolute difference of the first
 coordinates of $p$ and $q$, and at least that of the second coordinates.
@@ -492,7 +528,10 @@ $\dist((p,q),G)\ge\min\{\delta,\frac\eta2\}>0$.
 \emph{Empty interior.} For $(x,\sin\frac1x)\in G$ and $t\ne0$, the point
 $(x,\sin\frac1x+t)$ is not in $G$ (it lies above or below the only point of
 $G$ with first coordinate $x$) and is at distance $\abs t$. So every point of
-$G$ is at distance $0$ from $G^c$.
+$G$ is at distance $0$ from $G^c$; hence no point of $G$ is interior to $G$,
+and $\interior G=\varnothing$. Therefore, by
+\cref{closure-interior:thm:basic}~(iii),
+$\bd G=\cl G\setminus\interior G=\cl G$.
 \end{proof}
 
 % =====================================================================
@@ -521,8 +560,9 @@ Adding boundary points can change the boundary: $\bd\Q=\R$, while
 $\bd(\cl\Q)=\bd\R=\varnothing$.
 \end{pitfall}
 
-The next result was \cref{distance:exr:closure-preview}; it is the key to
-everything that follows, so we prove it here.
+The first equality of the next result was
+\cref{distance:exr:closure-preview}. The next theorem, on repeating the
+operations, rests on this equality, so we prove it here.
 
 \begin{proposition}[Distances to the closure]
 \label{closure-interior:prop:dist-closure}
@@ -539,7 +579,8 @@ $\dist(x,\cl A)\le\dist(x,A)$. Conversely, for $y\in\cl A$,
 $\dist(x,A)\le\dist(y,A)+d(x,y)=d(x,y)$; taking the infimum over $y$,
 $\dist(x,A)\le\dist(x,\cl A)$.
 
-\emph{Diameter.} $\diam A\le\diam\cl A$ by monotonicity. Let $u,v\in\cl A$
+\emph{Diameter.} $\diam A\le\diam\cl A$ by
+\cref{distance:prop:diam-monotone}. Let $u,v\in\cl A$
 and $\eps>0$; choose $a,b\in A$ with $d(u,a)<\eps$ and $d(v,b)<\eps$. Then
 $d(u,v)\le d(u,a)+d(a,b)+d(b,v)<\diam A+2\eps$. As $u,v,\eps$ are
 arbitrary, $\diam\cl A\le\diam A$.
@@ -590,6 +631,12 @@ $\bd S=\bd(S^c)$: $\bd(\interior A)=\bd\bigl((\interior A)^c\bigr)
 =\bd(\cl{A^c})\subset\bd(A^c)=\bd A$. Finally
 $\bd(\bd A)\subset\cl{\bd A}=\bd A$ by (iii).
 \end{proof}
+
+The three inclusions of (ii) can be strict. For $A=\Q$ in $\R$, $\bd\Q=\R$
+(\cref{closure-interior:ex:rationals}), but
+$\bd(\cl\Q)=\bd\R=\varnothing$,
+$\bd(\interior\Q)=\bd\varnothing=\varnothing$ and
+$\bd(\bd\Q)=\bd\R=\varnothing$.
 
 \begin{corollary}
 \label{closure-interior:cor:sandwich}
@@ -670,10 +717,10 @@ same $i$, that is, in $\bd A_i$. For the intersection, $\bd(\bigcap_iA_i)
 \label{closure-interior:ex:unions}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item The intervals $[\frac1n,1]$, $n\in\N$, are their own closures, and
+  \item The intervals $[\frac1n,1]$, $n\in\N$, are their own closures (for
+        $n=1$, the interval is the finite set $\{1\}$), and
         their union $(0,1]$ has closure $[0,1]$: the point $0$ is in the
-        closure of the union but in the closure of none of the sets
-        (\cref{closure-interior:fig:unions}).
+        closure of the union but in the closure of none of the sets.
   \item The intervals $(-\frac1n,\frac1n)$ all contain $0$ in their
         interior, but their intersection $\{0\}$ has empty interior.
   \item For $I=(0,1)$ and $J=(1,2)$, $I\cap J=\varnothing$ but
@@ -684,12 +731,15 @@ same $i$, that is, in $\bd A_i$. For the intersection, $\bd(\bigcap_iA_i)
 \end{enumerate}
 \end{example}
 
+\Needspace{14\baselineskip}
+\Cref{closure-interior:fig:unions} shows the intervals and the union of (a).
+
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=9cm,y=0.27cm]
   \foreach \n in {1,...,5} {
     \draw[line width=1.8pt,bookaccent] ({1/\n},-\n) -- (1,-\n);
-    \fill[bookaccent] ({1/\n},-\n) circle (2.2pt);
+    \fill[bookaccent] ({1/\n},-\n) circle (2.2pt) (1,-\n) circle (2.2pt);
     \node[left,font=\footnotesize] at (-0.03,-\n) {$n=\n$};}
   \node[left,font=\footnotesize] at (-0.03,-5.9) {$\cdots$};
   \draw[line width=1.8pt,bookdef] (0,-7.2) -- (1,-7.2);
@@ -700,19 +750,29 @@ same $i$, that is, in $\bd A_i$. For the intersection, $\bd(\bigcap_iA_i)
   \draw[dashed] (1,0) -- (1,-8) node[below,font=\small] {$1$};
 \end{tikzpicture}
 \caption{The closed intervals $[\frac1n,1]$ of
-\cref{closure-interior:ex:unions}~(a), for $n=1,\dots,5$ (blue), and their
-union $(0,1]$ (green). No interval comes close to $0$, but the union does:
-$0$ is in the closure of the union and in the closure of none of the sets.}
+\cref{closure-interior:ex:unions}~(a), for $n=1,\dots,5$ (blue; for $n=1$,
+the single point $1$), and the union $(0,1]$ of all the intervals, $n\in\N$
+(green). The interval $[\frac1n,1]$ is at the positive distance $\frac1n$ from
+$0$, but these distances tend to $0$, so the union is at distance $0$ from
+$0$: the point $0$ is in the closure of the union and in the closure of none
+of the sets.}
 \label{closure-interior:fig:unions}
 \end{figure}
 
-Part (v) of \cref{closure-interior:thm:unions} also fails for infinite
-collections. The one-point sets $\{q\}$, $q\in\Q$, have boundary
+\begin{example*}[Boundaries and infinite collections]
+\pagelabel{closure-interior:ex:bd-infinite}
+Part (v) of \cref{closure-interior:thm:unions} can fail for an infinite
+collection. The one-point sets $\{q\}$, $q\in\Q$, have boundary
 $\bd\{q\}=\{q\}$ in $\R$ (a finite set is its own closure, and the points
 $q+\frac1n$ are outside $\{q\}$), so the union of their boundaries is $\Q$.
 But their union is $\Q$, whose boundary is $\R$
 (\cref{closure-interior:ex:rationals}): the irrational numbers are boundary
-points of the union and of none of the sets.
+points of the union and of none of the sets. The complements
+$\R\setminus\{q\}$, $q\in\Q$, give the same for intersections: each has the
+boundary $\{q\}$ of its complement
+(\cref{closure-interior:thm:basic}~(iv)), and their intersection
+$\R\setminus\Q$ has boundary $\R$.
+\end{example*}
 
 % =====================================================================
 \section{The role of the ambient space and of the metric}
@@ -748,14 +808,23 @@ $\bd_ZS\subset\bd_XS$.
 \label{closure-interior:ex:relative}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item The interval $(7,17]$ has boundary $\{7,17\}$ in $\R$, but in
-        $\R^2$, where $\R$ is the horizontal axis, every point of $[7,17]$
-        is a boundary point: points above the axis are arbitrarily close.
-        Its interior in $\R^2$ is empty
-        (\cref{closure-interior:fig:relative}).
+  \item The interval $S=(7,17]$ has boundary $\{7,17\}$ in $\R$
+        (\cref{closure-interior:ex:intervals}). In $\R^2$ with the Euclidean
+        metric, where $\R$ is the horizontal axis, its boundary is the whole
+        segment $[7,17]$. First,
+        every point $x$ of the axis is at distance $0$ from the complement of
+        $S$: the points above the axis are not in $S$, and some of them are
+        as close to $x$ as we like. So no point of $S$ is interior: the
+        interior of $S$ in $\R^2$ is empty, and its boundary is its
+        closure. Next, the closure of $S$ in $\R^2$ is $[7,17]$: a point
+        $(s,t)$ with $t\ne0$ is at distance at least $\abs t>0$ from the axis,
+        hence from $S$; and by \cref{closure-interior:prop:subspace}, a point
+        of the axis is in the closure of $S$ in $\R^2$ exactly when it is in
+        the closure $[7,17]$ of $S$ in $\R$.
   \item In the subspace $X=[0,1]\cup[7,8]$ of $\R$, the set $[0,1]$ has
         empty boundary: its points are at distance at least $6$ from its
-        complement $[7,8]$, and conversely. A space in which some set other
+        complement $[7,8]$, and the points of $[7,8]$ are at distance at
+        least $6$ from $[0,1]$. A space in which some set other
         than $\varnothing$ and $X$ has empty boundary is \emph{disconnected}
         (\cref{ch:connectedness}).
   \item $\Q$ has empty boundary as a subset of the space $\Q$, but boundary
@@ -763,9 +832,12 @@ $\bd_ZS\subset\bd_XS$.
 \end{enumerate}
 \end{example}
 
+\Needspace{14\baselineskip}
+\Cref{closure-interior:fig:relative} shows the two cases of (a).
+
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[x=0.47cm,y=0.44cm]
+\begin{tikzpicture}[x=0.47cm,y=0.47cm]
   % left panel: (7,17] in R
   \begin{scope}
     \draw[thick] (5,0) -- (19,0);
@@ -806,9 +878,9 @@ The metric matters as much as the space. Already on $\R$: for the Euclidean
 metric $\cl{(0,1)}=[0,1]$ (\cref{closure-interior:ex:intervals}), while for
 the discrete metric every set is its own closure
 (\cref{closure-interior:ex:finite}~(d)), so $\cl{(0,1)}=(0,1)$. In
-\cref{closure-interior:exr:metric} the set of continuous functions on $[0,1]$ that vanish at $0$ is its own
-closure for the supremum metric, but its closure is the whole space for the
-integral metric.
+\cref{closure-interior:exr:metric} the set of continuous functions on
+$[0,1]$ that vanish at $0$ is its own closure for the supremum metric, but
+its closure is the whole space for the integral metric.
 
 % =====================================================================
 \section{Dense sets}
@@ -822,18 +894,29 @@ $\dist(x,A)=0$ for every $x\in X$.
 \end{definition}
 
 So $A$ is dense when every point of $X$ can be approximated as closely as
-we like by points of $A$. Taking complements in
-\cref{closure-interior:thm:basic}~(v), $(\cl A)^c=\interior{(A^c)}$; hence
+we like by points of $A$. For example, $\Q$ and $\R\setminus\Q$ are dense in
+$\R$ (\cref{closure-interior:ex:rationals}); a discrete metric space has no
+dense subset other than itself, since each of its subsets is its own closure
+(\cref{closure-interior:ex:finite}~(d)).
+
+\begin{proposition*}[Dense sets and empty interiors]
+\pagelabel{closure-interior:prop:dense-complement}
+A set $A\subset X$ is dense in $X$ if and only if its complement $A^c$ has
+empty interior.
+\end{proposition*}
+
+\begin{proof}
+By \cref{closure-interior:thm:basic}~(v), $(\cl A)^c=\interior{(A^c)}$. So
 \[
   A\text{ is dense in }X
+  \iff\cl A=X
   \iff(\cl A)^c=\varnothing
-  \iff\interior{(A^c)}=\varnothing .
+  \iff\interior{(A^c)}=\varnothing .\qedhere
 \]
-A set is dense exactly when its complement has empty interior: no point
-$x$ has a radius $r>0$ such that all the points within $r$ of $x$ avoid
-$A$. $\Q$ and $\R\setminus\Q$ are dense in $\R$; a
-discrete metric space has no dense subset other than itself
-(\cref{closure-interior:ex:finite}).
+\end{proof}
+
+In other words, $A$ is dense when no point $x$ has a radius $r>0$ such that
+all the points within $r$ of $x$ avoid $A$.
 
 \begin{proposition}[Dense subsets of $\K^n$]
 \label{closure-interior:prop:Qn-dense}
@@ -845,9 +928,13 @@ $\{x+iy:x,y\in\Q\}^n$ is dense in $(\C^n,d_p)$.
 Let $x\in\R^n$ and $\eps>0$. For each $i$, choose a rational $q_i$ with
 $\abs{x_i-q_i}<\frac\eps n$ (density of $\Q$ in $\R$). By
 \cref{metric-spaces:prop:norm-comparison},
-$d_p(x,q)\le d_1(x,q)=\sum_i\abs{x_i-q_i}<\eps$. For $\C^n$, approximate the
-real and imaginary parts of each coordinate within $\frac\eps{2n}$, and use
-$\abs{a+ib}\le\abs a+\abs b$.
+$d_p(x,q)\le d_1(x,q)=\sum_i\abs{x_i-q_i}<\eps$.
+
+Now let $z\in\C^n$, with $z_j=x_j+iy_j$. For each $j$, choose rationals $q_j$
+and $s_j$ with $\abs{x_j-q_j}<\frac\eps{2n}$ and
+$\abs{y_j-s_j}<\frac\eps{2n}$, and let $w_j=q_j+is_j$. Then
+$\abs{z_j-w_j}\le\abs{x_j-q_j}+\abs{y_j-s_j}<\frac\eps n$, so
+$d_p(z,w)\le d_1(z,w)=\sum_j\abs{z_j-w_j}<\eps$.
 \end{proof}
 
 \begin{proposition}[Density is transitive]
@@ -864,15 +951,15 @@ $X=\cl B\subset\cl{\cl A}=\cl A$, by monotonicity and
 \end{proof}
 
 \begin{mlthread}[Universal approximation is a density theorem]
-Let $K\subset\R^n$ be a closed bounded set and $\Cont(K)$ the continuous
-functions on $K$ with the supremum metric. The universal approximation
-theorems say that the functions computed by neural networks with one hidden
+Let $K\subset\R^n$ be a non-empty closed bounded set and $\Cont(K)$ the space
+of continuous functions $K\to\R$ with the supremum metric. The universal
+approximation theorems say that the functions computed by neural networks with one hidden
 layer, a suitable activation and any number of units form a dense subset of
 $\Cont(K)$: every continuous target can be approximated uniformly within any
 $\eps>0$. Density says nothing about how many units are needed, nor whether
-training will find the approximation; it only says that the class of models
-is not limited in principle. \Cref{ch:function-spaces} proves such a theorem
-from the Stone--Weierstrass theorem.
+training will find the approximation; it only says that no continuous target
+on $K$ is out of reach of the class of models. \Cref{ch:function-spaces} proves
+such a theorem from the Stone--Weierstrass theorem.
 \end{mlthread}
 
 % =====================================================================
@@ -891,9 +978,9 @@ graph of $\frac1x$ is its own boundary, and Q\,3.4 treats $\sin\frac1x$.
 Dense sets are in his Section~4.2.
 
 \textbf{López.} Section~4.3 characterizes interior and closure in a metric
-space with balls (Proposition~4.3.1) and computes the closure and interior
-of balls in $\R^n$ (Theorem~4.3.2). Proposition~4.4.7 is the closure through
-the distance to a set. The definitions for topological spaces, with
+space with balls (Proposition~4.3.1) and computes the interior, the boundary
+and the exterior of balls in $\R^n$ (Theorem~4.3.2). Proposition~4.4.7 is the
+closure through the distance to a set. The definitions for topological spaces, with
 neighbourhoods, are in Section~3.3 (Definitions~3.3.1 and~3.3.6), and dense
 sets are in his Exercises~3.6.8--3.6.10. \Cref{ch:topological-spaces} of
 this book shows that the definitions agree.
@@ -906,23 +993,26 @@ Definition~2.10, with its basic properties in Proposition~2.11.
 \begin{itemize}
   \item $\cl A=\{\dist(x,A)=0\}$, $\interior A=\{\dist(x,A^c)>0\}$,
         $\bd A=\{\dist(x,A)=0=\dist(x,A^c)\}$; the exterior is
-        $\{\dist(x,A)>0\}$. Interior, boundary and exterior partition $X$.
+        $\{\dist(x,A)>0\}$. $X$ is the disjoint union of the interior, the
+        boundary and the exterior.
   \item $\cl A=A\cup\bd A=A\cup\operatorname{acc}(A)$,
         $\interior A=A\setminus\bd A$, $\bd A=\cl A\cap\cl{A^c}=\bd(A^c)$,
         and $(\interior A)^c=\cl{A^c}$.
-  \item Closure and interior are monotone and idempotent; boundaries are
-        neither monotone nor additive, but
+  \item Closure and interior are monotone, and repeating either of them
+        changes nothing. Boundaries are not monotone, and $\bd(A\cup B)$ can
+        be smaller than $\bd A\cup\bd B$; but
         $\bd(\cl A),\bd(\interior A),\bd(\bd A)\subset\bd A$ and
         $\cl{\bd A}=\bd A$.
   \item $\dist(x,\cl A)=\dist(x,A)$ and $\diam\cl A=\diam A$.
   \item The closure of a finite union is the union of the closures; the
         interior of a finite intersection is the intersection of the
-        interiors. Neither holds for infinite collections.
+        interiors. Both can fail for infinite collections.
   \item The Cantor set equals its own boundary; the closure of the graph of
         $\sin\frac1x$ adds the segment $\{0\}\times[-1,1]$.
   \item Closure, interior and boundary depend on the ambient space and on
         the metric.
-  \item $A$ is dense in $X$ when $\cl A=X$; $\Q^n$ is dense in $\R^n$.
+  \item $A$ is dense in $X$ when $\cl A=X$, that is, when $A^c$ has empty
+        interior; $\Q^n$ is dense in $\R^n$.
 \end{itemize}
 \end{chaptersummary}
 
