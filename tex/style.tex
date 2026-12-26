@@ -95,8 +95,11 @@
   title={#1}}
 
 % ---------- chapter frame --------------------------------------------------
+% companion books of the series: titles as links
+\input{../tex/series}
 \newcommand{\prerequisites}[1]{%
-  \par\smallskip\noindent{\color{bookaccent}\textbf{Prerequisites.}} #1\par}
+  \par\smallskip\noindent{\color{bookaccent}\textbf{Prerequisites.}}
+  \global\seriescitedfalse #1\seriespointer\par}
 \newtcolorbox{chapterintro}{enhanced, breakable, sharp corners, boxrule=0pt,
   frame hidden, colback=bookaccent!6!white,
   borderline north={1pt}{0pt}{bookaccent},
