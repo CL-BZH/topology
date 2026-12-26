@@ -8,7 +8,8 @@ zero from the rest of a set defines isolated and accumulation points.}
 \begin{essthm}[3]{Three properties of infima and suprema}{distance:lem:inf}
 For subsets $T\subset T'$ of $[-\infty,+\infty]$: $\inf T'\le\inf T$ and $\sup
 T\le\sup T'$ (monotonicity). If $\inf T=m$ is real, then for every $\eps>0$
-some $t\in T$ has $t<m+\eps$ (approximation). If $c\le t$ for every $t\in T$,
+some $t\in T$ has $t<m+\eps$; if $\sup T=M$ is real, then for every $\eps>0$
+some $t\in T$ has $t>M-\eps$ (approximation). If $c\le t$ for every $t\in T$,
 then $c\le\inf T$, and if $t\le c$ for every $t\in T$, then $\sup T\le c$
 (bounds). Here $\sup\varnothing=-\infty$ and $\inf\varnothing=+\infty$
 (\bk{distance:def:sup-inf}). \inwords{most proofs about distances to
@@ -112,9 +113,11 @@ Let $(X,d)$ be a metric space, $S\subset X$ non-empty and $z\in X$.
 
 \begin{esspitfall}
 \begin{tight}
-  \item In a subspace of $\R$, a supremum is taken among the points of the
-        subspace: in $X=(0,1)\cup[4,7)$, the supremum of $(0,1)$ in $X$ is
-        $4$, at distance $3$ from $(0,1)$.
+  \item For $S\subset\R$ non-empty and bounded above, $\dist(\sup S,S)=0$
+        needs the supremum taken in $\R$. If only the points of a subspace
+        are allowed as upper bounds, this can fail: in $X=(0,1)\cup[4,7)$,
+        the least upper bound of $(0,1)$ is $4$, at distance $3$ from $(0,1)$
+        (p.~\pageref*{book-distance:pit:sup-subspace}).
   \item $\dist(A,B)$ is not a metric on the subsets of a metric space:
         disjoint sets can be at distance $0$, and the triangle inequality
         fails
