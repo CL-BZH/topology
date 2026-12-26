@@ -40,8 +40,9 @@ $d(a,b')=\abs{d(a,c)-d(b,c)}\le r$, whether $b$ is closer to $c$ than $a$
 form used later, with $r$ the radius of a ball: $d(a,b)\le r\implies
 d(a,c)-r\le d(b,c)\le d(a,c)+r$. When both ends move (quadrilateral
 inequality, Fig.~\bkp{metric-spaces:fig:quad}): $d(a,a')\le r$ and
-$d(b,b')\le s\implies d(a,b)-r-s\le d(a',b')\le d(a,b)+r+s$, the two
-bounds being the far and near ends of the discs on the line $(ab)$.}
+$d(b,b')\le s\implies d(a,b)-r-s\le d(a',b')\le d(a,b)+r+s$. In the plane,
+for $a\ne b$, the upper bound is reached at the far ends of the discs on the
+line $(ab)$, and the lower one, if $r+s\le d(a,b)$, at the near ends.}
 \par\smallskip\noindent\hspace*{1.5cm}\begin{tikzpicture}[scale=0.7,>=Stealth,baseline=0pt]
   \coordinate (c) at (0,0);
   \coordinate (a) at (2.4,0);
@@ -148,14 +149,14 @@ with these two properties comes from the norm $\norm v=d(v,0)$
 \end{essdef}
 
 \begin{essthm}[3]{Hölder and Minkowski}{metric-spaces:thm:minkowski}
-Let $\K$ be $\R$ or $\C$ and $x=(x_1,\dots,x_n)\in\K^n$. For $p\in[1,\infty)$,
-$\norm x_p=(\sum_i\abs{x_i}^p)^{1/p}$, and $\norm x_\infty=\max_i\abs{x_i}$.
-Each $\norm\cdot_p$, $p\in[1,\infty]$, is a norm on $\K^n$; the triangle
-inequality is Minkowski's inequality. It rests on Hölder's inequality
-$\sum_i\abs{x_iy_i}\le\norm x_p\norm y_q$ for $x,y\in\K^n$ and $1<p,q<\infty$
-with $\frac1p+\frac1q=1$ (\bk{metric-spaces:thm:holder}), itself from Young's
-inequality $ab\le\frac{a^p}p+\frac{b^q}q$ for $a,b\ge0$. The metric $d_2$ of
-$\norm\cdot_2$ is the Euclidean metric.
+Let $\K$ be $\R$ or $\C$, $n\ge1$ and $x=(x_1,\dots,x_n)\in\K^n$. For
+$p\in[1,\infty)$, $\norm x_p=(\sum_i\abs{x_i}^p)^{1/p}$, and $\norm
+x_\infty=\max_i\abs{x_i}$. Each $\norm\cdot_p$, $p\in[1,\infty]$, is a norm on
+$\K^n$; the triangle inequality is Minkowski's inequality. It rests on Hölder's
+inequality $\sum_i\abs{x_iy_i}\le\norm x_p\norm y_q$ for $x,y\in\K^n$ and
+$1<p,q<\infty$ with $\frac1p+\frac1q=1$ (\bk{metric-spaces:thm:holder}), itself
+from Young's inequality $ab\le\frac{a^p}p+\frac{b^q}q$ for $a,b\ge0$. The metric
+$d_2$ of $\norm\cdot_2$ is the Euclidean metric.
 \end{essthm}
 
 \begin{essthm}[3]{Comparing the $p$-norms}{metric-spaces:prop:norm-comparison}
@@ -222,8 +223,10 @@ classes (\bk{metric-spaces:lem:zero-classes},
   \item $\int_0^1\abs{f-g}$ is only a pseudometric on Riemann integrable
         functions: the function equal to $1$ at $\frac12$ and $0$
         elsewhere has integral $0$. Continuity is needed.
-  \item For $0<p<1$, $(\sum_i\abs{x_i}^p)^{1/p}$ is not a norm:
-        $\norm{(1,1)}_{1/2}=4>\norm{(1,0)}_{1/2}+\norm{(0,1)}_{1/2}=2$.
+  \item For $0<p<1$ and $n\ge2$, $\norm x_p=(\sum_i\abs{x_i}^p)^{1/p}$ is not a
+        norm on $\K^n$: on $\R^2$,
+        $\norm{(1,1)}_p=2^{1/p}>2=\norm{(1,0)}_p+\norm{(0,1)}_p$ (for
+        $p=\frac12$, $4>2$).
   \item A map that preserves norms need not preserve distances:
         $x\mapsto\abs x$ on $\R$. For linear maps it does.
   \item $\min\{d,e\}$ of two metrics on the same set need not be a metric:
@@ -245,7 +248,7 @@ classes (\bk{metric-spaces:lem:zero-classes},
   \item \exr{metric-spaces:exr:ultrametric}: ultrametrics and the $p$-adic
         metric; every triangle is isosceles (\stars{1}).
   \item \exr{metric-spaces:exr:parallelogram}: norms from inner products
-        satisfy the parallelogram law; $\norm\cdot_1$ does not
+        satisfy the parallelogram law; $\norm\cdot_1$ on $\R^2$ does not
         (\stars{2}).
   \item \exr{metric-spaces:exr:norm-comparison}: sharper constants
         $\norm x_2\le\sqrt n\norm x_\infty$, $\norm x_1\le\sqrt n

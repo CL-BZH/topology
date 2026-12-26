@@ -6,11 +6,11 @@
 \begin{chapterintro}
 The distance between two points of the plane is measured along the
 straight segment that joins them. Three of its properties are so basic that
-we rarely notice them: the distance between two distinct points is
-positive, it is the same in both directions, and going through a third
-point is never shorter. A \emph{metric} is any function with these three
-properties. Remarkably many quantities are metrics: the number of letters
-in which two words differ, the largest gap between the graphs of two
+we rarely notice them: the distance is zero from a point to itself and
+positive between two distinct points, it is the same in both directions, and
+going through a third point is never shorter. A \emph{metric} is any function
+with these three properties. Remarkably many quantities are metrics: the number
+of letters in which two words differ, the largest gap between the graphs of two
 functions, the area between them. Machine learning uses such distances
 constantly, to find the nearest neighbours of a point, to cluster data, to
 compare a prediction with a target. It also uses many ``distances'' that
@@ -31,7 +31,7 @@ You will learn:
         the metric space obtained by identifying such points.
 \end{itemize}
 \prerequisites{the real numbers (absolute value, supremum and infimum of
-a bounded set); vector spaces over $\R$ or $\C$; for two examples,
+a bounded set); vector spaces over $\R$ or $\C$; in a few places,
 continuity of real functions, the derivative test for monotonicity and the
 Riemann integral of a continuous function. The set-theoretic vocabulary
 (maps, products, equivalence relations) is recalled in \cref{ch:sets}.}
@@ -161,7 +161,7 @@ call distances.
         \[
           e(a,b)=(0-2)^2=4,\qquad e(a,c)+e(c,b)=(0-1)^2+(1-2)^2=2,
         \]
-        so $e(a,b)>e(a,c)+e(c,b)$. Squaring a metric does not give a
+        so $e(a,b)>e(a,c)+e(c,b)$. The square of a metric need not be a
         metric.
   \item \emph{Distinct points at distance zero.} On $\R$, let
         $p(a,b)=\abs{a^2-b^2}$. It is symmetric, non-negative and satisfies
@@ -175,11 +175,11 @@ call distances.
 
 The triangle inequality bounds a distance \emph{from above} by a sum.
 Rearranged, it also bounds the \emph{difference} of two distances, and
-this second form is the one used most often in the rest of the book.
+this second form is used in many places in the rest of the book.
 
 \begin{proposition}[Consequences of the triangle inequality]
 \label{metric-spaces:prop:triangle-consequences}
-Let $d$ be a function on $X\times X$ that satisfies
+Let $d\colon X\times X\to\R$ be a function that satisfies
 \ref{metric-spaces:ax:symmetric} and \ref{metric-spaces:ax:triangle} (in
 particular, let $d$ be a metric). Then, for all points of $X$:
 \begin{enumerate}[label=(\roman*)]
@@ -343,9 +343,9 @@ inequality with $c=a'$), so $d(a',b)-s\le d(a',b')\le d(a',b)+s$
   \quad\Longrightarrow\quad
   d(a,b)-r-s\;\le\; d(a',b')\;\le\; d(a,b)+r+s .
 \]
-In the plane both bounds are reached, with $a'$ and $b'$ on the line
-$(ab)$: pushed apart for the upper one, pushed towards each other for the
-lower one when $r+s\le d(a,b)$ (\cref{metric-spaces:fig:quad}, right).
+In the plane, for $a\ne b$, both bounds are reached, with $a'$ and $b'$ on
+the line $(ab)$: pushed apart for the upper one, pushed towards each other for
+the lower one when $r+s\le d(a,b)$ (\cref{metric-spaces:fig:quad}, right).
 
 \begin{figure}[H]
 \noindent
@@ -502,15 +502,16 @@ under a one-to-one map.
 \label{metric-spaces:prop:pullback}
 Let $(Y,e)$ be a metric space, $X$ a set and $f\colon X\to Y$ a map.
 Define $d_f(a,b)=e\bigl(f(a),f(b)\bigr)$ for $a,b\in X$. Then $d_f$ is
-non-negative and satisfies \ref{metric-spaces:ax:symmetric} and
-\ref{metric-spaces:ax:triangle}; it is a metric on $X$ if and only if $f$
-is injective.
+non-negative, $d_f(a,a)=0$ for every $a\in X$, and $d_f$ satisfies
+\ref{metric-spaces:ax:symmetric} and \ref{metric-spaces:ax:triangle}; it is a
+metric on $X$ if and only if $f$ is injective.
 \end{proposition}
 
 \begin{proof}
 Non-negativity and symmetry of $d_f$ are those of $e$ at the points
-$f(a),f(b)$. For the triangle inequality, let $a,b,c\in X$; the triangle
-inequality of $e$ at the points $f(a),f(b),f(c)$ gives
+$f(a),f(b)$, and $d_f(a,a)=e\bigl(f(a),f(a)\bigr)=0$ by positivity of $e$. For
+the triangle inequality, let $a,b,c\in X$; the triangle inequality of $e$ at the
+points $f(a),f(b),f(c)$ gives
 \[
   d_f(a,b)=e\bigl(f(a),f(b)\bigr)\le e\bigl(f(a),f(c)\bigr)
   +e\bigl(f(c),f(b)\bigr)=d_f(a,c)+d_f(c,b).
@@ -518,9 +519,8 @@ inequality of $e$ at the points $f(a),f(b),f(c)$ gives
 It remains to compare the condition ``$d_f(a,b)=0$ only if $a=b$'' with
 injectivity. By positivity of $e$, $d_f(a,b)=0$ if and only if
 $f(a)=f(b)$. So $d_f(a,b)=0$ implies $a=b$ for all $a,b$ exactly when
-$f(a)=f(b)$ implies $a=b$, that is, when $f$ is injective. In that case
-$d_f(a,a)=e(f(a),f(a))=0$ as well, so all of \ref{metric-spaces:ax:positive}
-holds.
+$f(a)=f(b)$ implies $a=b$, that is, when $f$ is injective. In that case,
+since $d_f(a,a)=0$ as well, all of \ref{metric-spaces:ax:positive} holds.
 \end{proof}
 
 \begin{example}[Stretching and shrinking the line]
@@ -623,8 +623,8 @@ operations: inserting one letter at some position, deleting one letter, or
 substituting one letter by another. For $u,v\in\Sigma^*$, let $L(u,v)$ be
 the smallest number of edits that turn $u$ into $v$. This minimum exists:
 there is always at least one sequence of edits (delete the letters of $u$
-one by one, then insert those of $v$), and a non-empty set of natural
-numbers has a least element. We check that $L$ is a metric on
+one by one, then insert those of $v$), and a non-empty set of non-negative
+integers has a least element. We check that $L$ is a metric on
 $\Sigma^*$, the \emph{edit distance} (or Levenshtein distance).
 
 \emph{Positivity.} $L(u,v)\ge0$ is clear. $L(u,u)=0$ (no edit is needed),
@@ -644,8 +644,8 @@ $L(u,w)$ edits from $u$ to $w$ and a sequence of $L(w,v)$ edits from $w$
 to $v$. Performed one after the other, they turn $u$ into $v$ in
 $L(u,w)+L(w,v)$ edits, so $L(u,v)\le L(u,w)+L(w,v)$.
 
-Two small computations show how $L$ differs from the Hamming distance on
-words of the same length. For $u=\mathtt{ab}$ and $v=\mathtt{ba}$, two
+Two small computations compare $L$ with the Hamming distance on words of
+the same length. For $u=\mathtt{ab}$ and $v=\mathtt{ba}$, two
 substitutions suffice, so $L(u,v)\le2$. One edit is not enough: an
 insertion or a deletion changes the length, and a substitution changes only
 one position, whereas $u$ and $v$ differ in two. So $L(u,v)=2=h(u,v)$. For
@@ -661,10 +661,10 @@ $v$ differ in three. So $L(u,v)=2<3=h(u,v)$.
 \begin{mlthread}[Distances between discrete objects]
 Binary hash codes, used to search large collections of images or
 documents, compare items by the Hamming distance between their codes, which
-a computer evaluates by counting the bits of an exclusive-or. The edit
-distance compares character strings and DNA sequences; spelling correction
+a computer evaluates by counting the bits equal to $1$ in an exclusive-or. The
+edit distance compares character strings and DNA sequences; spelling correction
 proposes the dictionary words at smallest edit distance from a typo. In
-both cases the triangle inequality is what makes fast search possible:
+both cases the triangle inequality can spare many computations of distances:
 if a query $q$ is far from a reference word $r$ and $r$ is close to $w$,
 then $L(q,w)\ge L(q,r)-L(r,w)$
 (\cref{metric-spaces:prop:triangle-consequences}) shows that $w$ is far
@@ -674,8 +674,8 @@ from $q$ without computing $L(q,w)$.
 \subsection{Metrics built from other metrics}
 
 A metric can be modified by an increasing function, provided the function
-does not destroy the triangle inequality. The following lemma says exactly
-what is needed.
+does not destroy the triangle inequality. The following lemma gives three
+conditions on the function that are sufficient.
 
 \begin{lemma}[Composing a metric with a subadditive function]
 \label{metric-spaces:lem:subadditive}
@@ -727,8 +727,8 @@ Let $d$ be a metric on $X$.
 Both new metrics take their values in $[0,1]$, whatever $d$. On $\R$ with
 $a=0$ and $b=3$, for example, they give $\min\{3,1\}=1$ and
 $\frac{3}{1+3}=0.75$. For distances smaller than $1$ the first metric does
-not change anything, and the second changes little: when $0\le t\le1$,
-the denominator satisfies $1\le1+t\le2$, so
+not change anything, and the second divides them by at most $2$: when
+$0\le t\le1$, the denominator satisfies $1\le1+t\le2$, so
 $\frac t2\le\frac t{1+t}=\psi(t)\le t$. \Cref{ch:equivalent-metrics} makes precise
 the sense in which these metrics ``see the same space'' as $d$.
 \end{example}
@@ -740,8 +740,43 @@ subadditive: $\varphi(1+1)=4>2=\varphi(1)+\varphi(1)$. And
 $\varphi\circ d$, for the Euclidean metric $d$ of $\R$, is the function
 $(a-b)^2$ of \cref{metric-spaces:ex:non-metrics}~(b), which is not a
 metric. Condition (a) cannot be dropped either: for $\varphi=0$, the
-function $\varphi\circ d$ is $0$ at every pair of points, and for
-$\varphi=1$ (constant) it is $1$ even at the pairs $(a,a)$.
+function $\varphi\circ d$ is $0$ at every pair of points, also at two distinct
+points if $X$ has some, and for $\varphi=1$ (constant) it is $1$ even at the
+pairs $(a,a)$. The next example deals with condition (b).
+
+\begin{example*}[The role of monotonicity]
+\pagelabel{metric-spaces:ex:monotonicity}
+Condition (b) of \cref{metric-spaces:lem:subadditive} cannot be dropped, but
+it is not necessary: two functions that satisfy (a) and (c) but not (b) show
+both facts. Let $d$ be the Euclidean metric of $\R$.
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{The conclusion can fail.} Let $\varphi(0)=0$, $\varphi(t)=3$
+        for $0<t\le1$ and $\varphi(t)=1$ for $t>1$. Then $\varphi$ vanishes
+        only at $0$. It is subadditive: if $s=0$ or $t=0$, the two sides of
+        (c) are equal; if $s,t>0$ and $s+t\le1$, then $s,t\le1$ and (c) reads
+        $3\le3+3$; if $s,t>0$ and $s+t>1$, the left-hand side is $1$ and the
+        right-hand side is at least $1+1$. It is not non-decreasing, since
+        $\varphi(1)=3>1=\varphi(2)$. For the points $0$, $1$ and $3$ of $\R$,
+        with $3$ as the intermediate point,
+        \[
+          \varphi\bigl(d(0,1)\bigr)=\varphi(1)=3,\qquad
+          \varphi\bigl(d(0,3)\bigr)+\varphi\bigl(d(3,1)\bigr)
+          =\varphi(3)+\varphi(2)=1+1=2 .
+        \]
+        The triangle inequality fails, so $\varphi\circ d$ is not a metric.
+  \item \emph{The conclusion can hold.} Let $\varphi(0)=0$, $\varphi(t)=2$
+        for $0<t<1$ and $\varphi(t)=1$ for $t\ge1$. This $\varphi$ vanishes
+        only at $0$ and is not non-decreasing, since
+        $\varphi(\frac12)=2>1=\varphi(1)$. It is subadditive: if $s=0$ or
+        $t=0$, the two sides of (c) are equal; if $s,t>0$, the left-hand side
+        is at most $2$ and the right-hand side at least $1+1$. Now
+        $e=\varphi\circ d$ is a metric on $\R$. Positivity and symmetry are
+        proved as in the lemma, without (b). For the triangle inequality
+        $e(a,b)\le e(a,c)+e(c,b)$: if $c=a$ or $c=b$, the two sides are
+        equal; otherwise $e(a,c)\ge1$ and $e(c,b)\ge1$, so the right-hand side
+        is at least $2$, and $e(a,b)\le2$.
+\end{enumerate}
+\end{example*}
 
 \subsection{Functions}
 
@@ -830,7 +865,8 @@ than each of $b$ and $x_0+\delta$ (because $a<b$, $a\le x_0<x_0+\delta$,
 $x_0-\delta<x_0\le b$ and $x_0-\delta<x_0+\delta$), so $\alpha<\beta$. Split
 the integral at $\alpha$ and $\beta$. On $[a,\alpha]$ and on $[\beta,b]$,
 $h\ge0$, so the two corresponding integrals are $\ge0$; on $(\alpha,\beta)$,
-$h>\eps$, so the integral over $[\alpha,\beta]$ is at least
+$h>\eps$, and by continuity $h\ge\eps$ at the end points $\alpha$ and $\beta$
+too, so the integral over $[\alpha,\beta]$ is at least
 $\eps(\beta-\alpha)$. Therefore
 \[
   \int_a^bh(x)\,dx
@@ -853,9 +889,11 @@ is a metric on $\Cont[a,b]$.
 \begin{proof}
 The integrand $\abs{f-g}$ is continuous and non-negative, so the integral
 exists and is $\ge0$. If $d_1(f,g)=0$, \cref{metric-spaces:lem:zero-integral}
-applied to $h=\abs{f-g}$ gives $f=g$; and $d_1(f,f)=\int_a^b0=0$.
+applied to the function $\abs{f-g}$ gives $f=g$; and
+$d_1(f,f)=\int_a^b0\,dx=0$.
 Symmetry holds because the integrands $\abs{f-g}$ and $\abs{g-f}$ are the
-same function. For the triangle inequality, the pointwise inequality
+same function. For the triangle inequality, let $f,g,h\in\Cont[a,b]$; the
+pointwise inequality
 $\abs{f(x)-g(x)}\le\abs{f(x)-h(x)}+\abs{h(x)-g(x)}$ integrates, by
 monotonicity and linearity of the integral, to
 $d_1(f,g)\le d_1(f,h)+d_1(h,g)$.
@@ -900,23 +938,42 @@ area between the graphs.}
 \label{metric-spaces:fig:sup-integral}
 \end{figure}
 
-In general
-$d_1(f,g)\le(b-a)\,d_\infty(f,g)$ on $\Cont[a,b]$ (a continuous function on
-$[a,b]$ is bounded, a theorem of real analysis proved in
-\cref{uniform-continuity:prop:bounded}, so $d_\infty$ is defined there), since
-the integrand is
-at most $d_\infty(f,g)$; but two functions can have a small area between
-them and a large maximal gap (\cref{metric-spaces:exr:tent}).
+The two metrics are related by an inequality in one direction. A continuous
+function on $[a,b]$ is bounded, a theorem of real analysis proved in
+\cref{uniform-continuity:prop:bounded}; so $\Cont[a,b]\subset\Bnd([a,b])$, and
+$d_\infty$ is defined on $\Cont[a,b]$.
 
+\begin{proposition*}[The integral metric is controlled by the supremum metric]
+\pagelabel{metric-spaces:prop:integral-sup}
+Let $a<b$. For all $f,g\in\Cont[a,b]$,
+\[
+  d_1(f,g)\le(b-a)\,d_\infty(f,g).
+\]
+\end{proposition*}
+
+\begin{proof}
+For every $x\in[a,b]$, $\abs{f(x)-g(x)}\le d_\infty(f,g)$, because the
+supremum is an upper bound. By monotonicity of the integral,
+\[
+  d_1(f,g)=\int_a^b\abs{f(x)-g(x)}\,dx\le\int_a^bd_\infty(f,g)\,dx
+  =(b-a)\,d_\infty(f,g).\qedhere
+\]
+\end{proof}
+
+For $f(x)=x$ and $g(x)=x^2$ on $[0,1]$ the inequality reads
+$\frac16\le1\cdot\frac14$. In the other direction, no inequality
+$d_\infty\le C\,d_1$ holds on $\Cont[0,1]$, whatever the constant $C$: two
+functions can have an area between them as small as we like and a maximal gap
+equal to $1$ (\cref{metric-spaces:exr:tent}).
 
 \begin{pitfall}[Continuity is needed]
 On the larger set of Riemann integrable functions on $[0,1]$, the formula
 $\int_0^1\abs{f-g}$ no longer defines a metric. The function $f$ equal to
 $1$ at $x=\frac12$ and to $0$ elsewhere is integrable, $\int_0^1\abs f=0$,
 but $f$ is not the zero function. On that set, the formula gives only a
-pseudometric (\cref{metric-spaces:sec:pseudometrics}). Identifying the
-functions at distance zero is exactly how the spaces $L^1$ are built in
-measure theory.
+pseudometric (\cref{metric-spaces:sec:pseudometrics}). In measure theory, the
+space $L^1$ is built by identifying functions at distance zero in the same
+way, on the larger set of Lebesgue integrable functions.
 \end{pitfall}
 
 % =====================================================================
@@ -1004,7 +1061,7 @@ norm is homogeneous, so $\delta$ comes from no norm on $\R$.
 \subsection{The \texorpdfstring{$p$}{p}-norms on
 \texorpdfstring{$\K^n$}{Kn}}
 
-For $x=(x_1,\dots,x_n)\in\K^n$ and a real number $p\ge1$, let
+Let $n\ge1$. For $x=(x_1,\dots,x_n)\in\K^n$ and a real number $p\ge1$, let
 \[
   \norm x_p=\Bigl(\sum_{i=1}^{n}\abs{x_i}^p\Bigr)^{1/p},\qquad
   \norm x_\infty=\max_{1\le i\le n}\abs{x_i}.
@@ -1013,21 +1070,28 @@ For $x=(3,-4)$, for instance, $\norm x_1=3+4=7$,
 $\norm x_2=\sqrt{9+16}=5$ and $\norm x_\infty=4$. The number $\norm x_2$ is
 the Euclidean length.
 
-\phantomsection\label{metric-spaces:par:norms-1-infty}%
-\emph{The cases $p=1$ and $p=\infty$.} That $\norm\cdot_1$ and
-$\norm\cdot_\infty$ are norms follows directly from the triangle inequality
-in $\K$
-(\cref{metric-spaces:ex:real-line}): for each $i$,
-$\abs{x_i+y_i}\le\abs{x_i}+\abs{y_i}$; summing over $i$ gives
-$\norm{x+y}_1\le\norm x_1+\norm y_1$, and bounding the right-hand side by
-$\norm x_\infty+\norm y_\infty$ and taking the maximum over $i$ gives
-$\norm{x+y}_\infty\le\norm x_\infty+\norm y_\infty$. For
-\ref{metric-spaces:ax:N1}, both are sums or maxima of the non-negative
-numbers $\abs{x_i}$, which vanish only if every $x_i=0$; for
-\ref{metric-spaces:ax:N2}, $\abs{\lambda x_i}=\abs\lambda\abs{x_i}$, so the
-factor $\abs\lambda$ comes out of the sum and of the maximum. For $1<p<\infty$
-the triangle
-inequality is harder and rests on three inequalities. For such $p$, the
+\begin{proposition*}[The cases $p=1$ and $p=\infty$]
+\pagelabel{metric-spaces:par:norms-1-infty}
+$\norm\cdot_1$ and $\norm\cdot_\infty$ are norms on $\K^n$.
+\end{proposition*}
+
+\begin{proof}
+Let $x,y\in\K^n$ and $\lambda\in\K$.
+\ref{metric-spaces:ax:N1}: $\norm x_1$ is the sum and $\norm x_\infty$ the
+maximum of the non-negative numbers $\abs{x_i}$. Both are therefore $\ge0$, and
+each of them is $0$ if and only if every $\abs{x_i}$ is $0$, that is, $x=0$.
+\ref{metric-spaces:ax:N2}: $\abs{\lambda x_i}=\abs\lambda\abs{x_i}$ for each
+$i$, so the factor $\abs\lambda\ge0$ comes out of the sum and of the maximum.
+\ref{metric-spaces:ax:N3}: by the triangle inequality in $\K$
+(\cref{metric-spaces:ex:real-line}), $\abs{x_i+y_i}\le\abs{x_i}+\abs{y_i}$ for
+each $i$. Summing over $i$ gives $\norm{x+y}_1\le\norm x_1+\norm y_1$. Bounding
+instead the right-hand side by $\norm x_\infty+\norm y_\infty$ and taking the
+maximum over $i$ gives $\norm{x+y}_\infty\le\norm x_\infty+\norm y_\infty$.
+\end{proof}
+
+For $1<p<\infty$ the triangle inequality is harder: it is Minkowski's
+inequality, which rests on H\"older's inequality, and this one on Young's. For
+such $p$, the
 \emph{conjugate exponent} $q$ is the number with $\frac1p+\frac1q=1$, that
 is, $q=\frac{p}{p-1}$; it also satisfies $1<q<\infty$ (as $p>p-1>0$),
 $(p-1)(q-1)=(p-1)\frac{p-(p-1)}{p-1}=1$ and $(p-1)q=p$. (For $p=2$,
@@ -1090,10 +1154,11 @@ particular, $\norm{x+y}_p\le\norm x_p+\norm y_p$ for all $x,y\in\K^n$.
 \end{theorem}
 
 \begin{proof}
-The cases $p=1$ and $p=\infty$ were done above. Let $1<p<\infty$, with
-conjugate exponent $q$. \ref{metric-spaces:ax:N1}: $\norm x_p\ge0$, and
-$\norm x_p=0$ if and only if every $\abs{x_i}^p$ is $0$, that is, $x=0$.
-\ref{metric-spaces:ax:N2}: $\norm{\lambda x}_p
+The cases $p=1$ and $p=\infty$ are the proposition ``The cases $p=1$ and
+$p=\infty$'' (p.~\pageref{metric-spaces:par:norms-1-infty}). Let
+$1<p<\infty$, with conjugate exponent $q$. \ref{metric-spaces:ax:N1}: $\norm
+x_p\ge0$, and $\norm x_p=0$ if and only if every $\abs{x_i}^p$ is $0$, that is,
+$x=0$. \ref{metric-spaces:ax:N2}: $\norm{\lambda x}_p
 =(\sum_i\abs\lambda^p\abs{x_i}^p)^{1/p}=\abs\lambda\norm x_p$.
 
 \ref{metric-spaces:ax:N3}: let $x,y\in\K^n$ and
@@ -1189,14 +1254,17 @@ inequality described in the pitfall ``Exponents below $1$''
 \begin{pitfall}[Exponents below $1$]
 \phantomsection\label{metric-spaces:pit:exponents}%
 The formula $\norm x_p=(\sum_i\abs{x_i}^p)^{1/p}$ makes sense for
-$0<p<1$, but it is not a norm. With $p=\frac12$, $u=(1,0)$ and $v=(0,1)$,
+$0<p<1$, but for $n\ge2$ it does not define a norm on $\K^n$. In $\R^2$, let
+$u=(1,0)$ and $v=(0,1)$. For $0<p<1$ we have $\frac1p>1$, so
 \[
-  \norm{u+v}_{1/2}=\bigl(1^{1/2}+1^{1/2}\bigr)^2=4,\qquad
-  \norm u_{1/2}+\norm v_{1/2}=1+1=2,
+  \norm{u+v}_p=\bigl(1^p+1^p\bigr)^{1/p}=2^{1/p}>2=1+1
+  =\norm u_p+\norm v_p ,
 \]
-so the triangle inequality fails. Geometrically
-(\cref{metric-spaces:fig:unit-spheres}), $u$ and $v$ lie on the curve
-$\norm x_{1/2}=1$, but their midpoint $(\frac12,\frac12)$, with
+and the triangle inequality fails; for $p=\frac12$, for instance,
+$\norm{u+v}_{1/2}=2^2=4$. For $n>2$, complete $u$ and $v$ with zeros. (For
+$n=1$ the formula gives $\abs{x_1}$, which is a norm, for every $p>0$.)
+Geometrically (\cref{metric-spaces:fig:unit-spheres}), $u$ and $v$ lie on the
+curve $\norm x_{1/2}=1$, but their midpoint $(\frac12,\frac12)$, with
 $\norm{\cdot}_{1/2}=(2\cdot\frac1{\sqrt2})^2=2$, lies outside it.
 \end{pitfall}
 
@@ -1242,9 +1310,24 @@ $\inner vu=\overline{\inner uv}$; and $\inner vv>0$ for $v\ne0$.
 \end{definition}
 
 When $\K=\R$ the conjugation does nothing, and the second condition says
-that $\inner vu=\inner uv$. In the second variable an inner product is
-\emph{conjugate linear}: applying the second condition, then linearity in
-the first variable, then the second condition again,
+that $\inner vu=\inner uv$.
+
+\begin{proposition*}[First rules for inner products]
+\pagelabel{metric-spaces:prop:inner-rules}
+Let $\inner\cdot\cdot$ be an inner product on $V$. For all $u,v,w\in V$ and
+$\lambda\in\K$,
+\[
+  \inner u{v+w}=\inner uv+\inner uw,\qquad
+  \inner u{\lambda v}=\overline\lambda\,\inner uv
+\]
+(an inner product is \emph{conjugate linear} in the second variable).
+Moreover $\inner vv$ is real and $\inner vv\ge0$, with equality if and only if
+$v=0$.
+\end{proposition*}
+
+\begin{proof}
+We apply the second condition, then linearity in the first variable, then the
+second condition again:
 \begin{gather*}
   \inner u{v+w}=\overline{\inner{v+w}u}
   =\overline{\inner vu}+\overline{\inner wu}=\inner uv+\inner uw,
@@ -1252,9 +1335,12 @@ the first variable, then the second condition again,
   \inner u{\lambda v}=\overline{\inner{\lambda v}u}
   =\overline{\lambda}\,\overline{\inner vu}=\overline\lambda\,\inner uv .
 \end{gather*}
-For every $v$, $\inner vv=\overline{\inner vv}$ is real, it is $>0$ for
-$v\ne0$, and $\inner00=\inner{0\cdot0}0=0\cdot\inner00=0$. So
-$\inner vv\ge0$, and we may write $\norm v=\sqrt{\inner vv}$.
+For every $v$, the number $\inner vv=\overline{\inner vv}$ is real. It is $>0$
+for $v\ne0$ by definition, and for $v=0$, linearity in the first variable gives
+$\inner00=\inner{0\cdot0}0=0\cdot\inner00=0$.
+\end{proof}
+
+Since $\inner vv\ge0$, we may write $\norm v=\sqrt{\inner vv}$.
 
 On $\K^n$, $\inner xy=\sum_ix_i\overline{y_i}$ is an inner product:
 linearity in $x$ and $\inner yx=\overline{\inner xy}$ are read off the formula,
@@ -1268,15 +1354,16 @@ is the content of the next two results.
 \begin{theorem}[Cauchy--Schwarz inequality]
 \label{metric-spaces:thm:cauchy-schwarz}
 For all $u,v$ in a space with an inner product,
-$\abs{\inner uv}\le\norm u\,\norm v$.
+$\abs{\inner uv}\le\norm u\,\norm v$, where $\norm w=\sqrt{\inner ww}$.
 \end{theorem}
 
 \begin{proof}
 If $v=0$, then $\inner uv=\inner u{0\cdot v}=\overline{\inner{0\cdot v}u}
 =\overline{0\cdot\inner vu}=0$, and both sides are $0$. Let $v\ne0$ and
-$\lambda=\inner uv/\norm v^2$. Expanding with the rules of
-\cref{metric-spaces:def:inner} (linearity in the first variable, conjugate
-linearity in the second),
+$\lambda=\inner uv/\norm v^2$. Expanding with linearity in the first variable
+(\cref{metric-spaces:def:inner}) and conjugate linearity in the second
+(proposition ``First rules for inner products'',
+p.~\pageref{metric-spaces:prop:inner-rules}),
 \[
   0\le\inner{u-\lambda v}{u-\lambda v}
   =\norm u^2-\overline\lambda\inner uv-\lambda\inner vu
@@ -1296,7 +1383,8 @@ $\norm v=\sqrt{\inner vv}$ is a norm on $V$.
 \end{corollary}
 
 \begin{proof}
-\ref{metric-spaces:ax:N1} is the positivity of the inner product.
+\ref{metric-spaces:ax:N1}: $\norm v\ge0$, and $\norm v=0$ if and only if
+$\inner vv=0$, that is, if and only if $v=0$.
 \ref{metric-spaces:ax:N2}: $\inner{\lambda v}{\lambda v}
 =\lambda\overline\lambda\inner vv=\abs\lambda^2\norm v^2$, and taking
 square roots, $\norm{\lambda v}=\abs\lambda\norm v$.
@@ -1422,7 +1510,7 @@ indistinguishable, and we say that $\varphi$ \emph{embeds} $X$ in $Y$.
         $x\mapsto Qx$ is an isometry of $(\R^n,d_2)$, because
         $\norm{Qx}_2^2=(Qx)^\top Qx=x^\top Q^\top Qx=\norm x_2^2$ and $Q$ is
         linear, so $\norm{Qx-Qy}_2=\norm{Q(x-y)}_2=\norm{x-y}_2$.
-  \item The same rotation need not be an isometry for another metric. The
+  \item A map as in (d) need not be an isometry for another metric. The
         rotation by $45^\circ$ of $\R^2$ sends $(1,0)$ to
         $(\frac1{\sqrt2},\frac1{\sqrt2})$. For $d_1$, the distance of
         $(1,0)$ to the origin is $1$, but that of its image is
@@ -1464,7 +1552,8 @@ $\norm u_p\le\norm v_p$ for every $p\in[1,\infty]$.
 For $p<\infty$, $u_i^p\le v_i^p$ for each $i$, since $t\mapsto t^p$ is
 increasing on $[0,\infty)$; summing and taking the power $\frac1p$, which is
 also increasing, gives the claim. For $p=\infty$, $u_i\le v_i\le\norm v_\infty$
-for each $i$.
+for each $i$, so the largest $u_i$, which is $\norm u_\infty$, is at most
+$\norm v_\infty$.
 \end{proof}
 
 \begin{theorem}[Product metrics]
@@ -1637,10 +1726,12 @@ and only if $a\sim b$, that is, $[a]=[b]$.
 \begin{example}
 \label{metric-spaces:ex:square-quotient}
 For $d(a,b)=\abs{a^2-b^2}$ on $\R$, $a\sim b$ means $a^2=b^2$, so the
-classes are the pairs $\{a,-a\}$ (and $\{0\}$). The map $[a]\mapsto a^2$ is
-well defined (it takes the same value on $a$ and $-a$), bijective from
-$\R/{\sim}$ onto $[0,\infty)$, and an isometry for the Euclidean metric of
-$[0,\infty)$: $\abs{a^2-b^2}=\hat d([a],[b])$. The metric quotient is
+classes are the pairs $\{a,-a\}$ with $a\ne0$, and $\{0\}$. The map
+$[a]\mapsto a^2$ from $\R/{\sim}$ to $[0,\infty)$ is well defined (it takes the
+same value on $a$ and $-a$). It is injective, since $a^2=b^2$ means $[a]=[b]$,
+and surjective, since every $s\ge0$ is the image of $[\sqrt s]$. It is an
+isometry for the Euclidean metric of $[0,\infty)$:
+$\abs{a^2-b^2}=\hat d([a],[b])$. The metric quotient is
 ``$[0,\infty)$ in disguise'' (\cref{metric-spaces:fig:square-quotient}).
 \end{example}
 
@@ -1678,9 +1769,10 @@ A trained network maps each input $x$ to a feature vector $\phi(x)\in\R^k$,
 and inputs are often compared through $d(x,y)=\norm{\phi(x)-\phi(y)}_2$. By
 \cref{metric-spaces:prop:pullback} this is a pseudometric, and a metric
 only if $\phi$ is injective. Two inputs with the same features are at
-distance $0$: for every method built on $d$ (nearest neighbours,
-clustering), they are the same point. The metric quotient makes this
-literal: it is the set of feature vectors that actually occur.
+distance $0$: a method that uses the inputs only through $d$ (nearest
+neighbours, clustering) cannot tell them apart. In the metric quotient they
+are one point; the quotient is isometric, by $[x]\mapsto\phi(x)$, to the set
+of feature vectors that actually occur.
 \end{mlthread}
 
 % =====================================================================
@@ -1734,7 +1826,8 @@ the topological spaces of their Chapter~2.
         continuous functions.
   \item A norm defines a translation invariant, homogeneous metric, and every
         such metric comes from a norm. The $p$-norms on $\K^n$ are norms for
-        $p\ge1$ (Young, H\"older, Minkowski), not for $p<1$; they satisfy
+        $p\ge1$ (Young, H\"older, Minkowski), but not for $0<p<1$ when
+        $n\ge2$; for $p\ge1$ they satisfy
         $\norm x_\infty\le\norm x_p\le\norm x_1\le n\norm x_\infty$. Inner
         products define norms (Cauchy--Schwarz).
   \item An isometry preserves distances; it is injective, and a bijective
@@ -1860,7 +1953,7 @@ $(\abs{x_i})_i$ and $(1,\dots,1)$.}
 \label{metric-spaces:exr:edit-hamming}
 Let $L$ be the edit distance and $h$ the Hamming distance
 (\cref{metric-spaces:ex:hamming,metric-spaces:ex:edit}). Show that
-$L(u,v)\le h(u,v)$ for words $u,v$ of the same length, and that
+$L(u,v)\le h(u,v)$ for words $u,v$ of the same length $n\ge1$, and that
 $L(u,v)\ge\bigl|\abs u-\abs v\bigr|$ for all words, where $\abs u$ is the
 length of $u$.
 \end{exercise}

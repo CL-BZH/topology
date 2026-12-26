@@ -103,10 +103,11 @@ Proposition~\ref*{book-metric-spaces:prop:pullback}. For the given intervals,
 
 % ---------------------------------------------------------------------
 \solution{metric-spaces:exr:ultrametric}
-\emph{(a)} By symmetry of the roles of $a$ and $b$, we may suppose
-$d(a,c)<d(c,b)$. The ultrametric inequality gives
-$d(a,b)\le\max\{d(a,c),d(c,b)\}=d(c,b)$. It also gives, for the points
-$c,b$ with intermediate point $a$,
+\emph{(a)} Exchanging $a$ and $b$ exchanges the two numbers
+$d(a,c)$ and $d(c,b)$ and changes neither $d(a,b)$ nor their maximum, because
+$d$ is symmetric. We may therefore suppose $d(a,c)<d(c,b)$. The ultrametric
+inequality gives $d(a,b)\le\max\{d(a,c),d(c,b)\}=d(c,b)$. It also gives, for the
+points $c,b$ with intermediate point $a$,
 \[
   d(c,b)\le\max\{d(c,a),d(a,b)\}.
 \]
@@ -128,7 +129,8 @@ $y=p^l\frac uv$ as in the statement, with, say, $k\le l$. Then
 \]
 The integer $N=rv+p^{l-k}us$ is non-zero (since $x+y\ne0$); write
 $N=p^jN'$ with $j\ge0$ and $p$ not dividing $N'$. The integer $sv$ is not
-divisible by $p$. So $x+y=p^{k+j}\frac{N'}{sv}$ and
+divisible by $p$, since $p$ is prime and divides neither $s$ nor $v$. So
+$x+y=p^{k+j}\frac{N'}{sv}$ and
 \[
   \abs{x+y}_p=p^{-k-j}\le p^{-k}=\max\{p^{-k},p^{-l}\}
   =\max\{\abs x_p,\abs y_p\},
