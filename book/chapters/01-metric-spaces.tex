@@ -125,6 +125,24 @@ side is $0$ by hypothesis, and $d(b,a)=d(a,b)$ by symmetry, so
 $0\le 2\,d(a,b)$, that is, $d(a,b)\ge0$.
 \end{proof}
 
+\begin{remark*}[The hypothesis $d(a,a)=0$ can be dropped]
+\pagelabel{metric-spaces:rem:nonneg}
+Let $d\colon X\times X\to\R$ satisfy only \ref{metric-spaces:ax:symmetric} and
+\ref{metric-spaces:ax:triangle}, and let $a,b\in X$. The triangle inequality
+with the three points equal to $a$ gives $d(a,a)\le d(a,a)+d(a,a)$; subtracting
+$d(a,a)$ gives $0\le d(a,a)$. The triangle inequality for the
+points $a,a$ with $b$ as the intermediate point, followed by symmetry, gives
+$d(a,a)\le d(a,b)+d(b,a)=2\,d(a,b)$. Therefore $0\le d(a,a)\le2\,d(a,b)$, and
+dividing by $2$ gives $d(a,b)\ge0$.
+
+\Cref{metric-spaces:prop:nonneg} keeps this hypothesis, which is part of the
+condition ``$d(a,b)=0$ if and only if $a=b$'' that replaces
+\ref{metric-spaces:ax:positive}. A metric needs $d(a,a)=0$: on a non-empty set,
+the function $d=1$ everywhere satisfies \ref{metric-spaces:ax:symmetric},
+\ref{metric-spaces:ax:triangle} and $d\ge0$, but is not a metric
+(p.~\pageref{metric-spaces:par:constant-one}).
+\end{remark*}
+
 Neither symmetry nor the triangle inequality can be dropped. Let
 $X=\{a,b\}$ with $a\ne b$.
 \begin{itemize}
@@ -238,6 +256,7 @@ point $x_n$, followed by the induction hypothesis, gives
 \end{proof}
 
 \begin{intuition}
+\begin{keeptogether}
 In a triangle $a,b,c$, the triangle inequality says that a side is at
 \emph{most} the sum of the other two; the reverse triangle inequality says
 that it is at \emph{least} their difference:
@@ -248,19 +267,7 @@ that it is at \emph{least} their difference:
 from $a$: the circle centred at $c$ through $b$ meets the ray from $c$
 through $a$ at $b'$, and $d(a,b')=\abs{d(a,c)-d(b,c)}\le r$, whether $b$
 is closer to $c$ than $a$ is (\cref{metric-spaces:fig:reverse}, middle)
-or farther (\cref{metric-spaces:fig:reverse}, right). Moving a point by
-at most $r$ thus changes its distance to $c$ by at most $r$. This is the form
-used later, with $r$ the radius of a ball:
-\[ d(a,b)\le r \quad\Longrightarrow\quad d(a,c)-r\;\le\; d(b,c)\;\le\; d(a,c)+r . \]
-A small move gives a small change: the distance to a fixed point cannot
-jump.
-
-The quadrilateral inequality says the same when both ends move: the
-distance between them changes by at most the sum of the two moves
-(\cref{metric-spaces:fig:quad}). The
-polygon inequality says that a path through several points is never
-shorter than the direct distance between its ends.
-\end{intuition}
+or farther (\cref{metric-spaces:fig:reverse}, right).
 
 \begin{figure}[H]
 \noindent
@@ -330,6 +337,21 @@ the circle about $c$ through $b$ (dashed) meets the ray from $c$ through
 $a$ at $b'$, within $r$ of $a$.}
 \label{metric-spaces:fig:reverse}
 \end{figure}
+\end{keeptogether}
+
+Moving a point by
+at most $r$ thus changes its distance to $c$ by at most $r$. This is the form
+used later, with $r$ the radius of a ball:
+\[ d(a,b)\le r \quad\Longrightarrow\quad d(a,c)-r\;\le\; d(b,c)\;\le\; d(a,c)+r . \]
+A small move gives a small change: the distance to a fixed point cannot
+jump.
+
+The quadrilateral inequality says the same when both ends move: the
+distance between them changes by at most the sum of the two moves
+(\cref{metric-spaces:fig:quad}). The
+polygon inequality says that a path through several points is never
+shorter than the direct distance between its ends.
+\end{intuition}
 
 The quadrilateral inequality has the same ball-radius form. Let $a'$ be
 within $r$ of $a$ and $b'$ within $s$ of $b$. Moving $a$ to $a'$ changes
@@ -396,7 +418,9 @@ We return to the axioms. By \cref{metric-spaces:prop:nonneg}, \ref{metric-spaces
 replaced by ``$d(a,b)=0$ if and only if $a=b$''. Neither half of this
 condition can be dropped. Without the ``only if'' half, distinct points may be at distance
 $0$, as for the pseudometric of \cref{metric-spaces:ex:non-metrics}~(c). Without the ``if'' half, that is, keeping only ``$d(a,b)=0$
-implies $a=b$'', the value $d(a,a)=0$ is lost. On a non-empty set $X$,
+implies $a=b$'', the value $d(a,a)=0$ is lost.
+\phantomsection\label{metric-spaces:par:constant-one}%
+On a non-empty set $X$,
 put $d(a,b)=1$ for all $a,b\in X$, including $a=b$. Since $d$ never
 vanishes, ``$d(a,b)=0$ implies $a=b$'' holds trivially; $d$ is symmetric
 because it is constant; and the triangle inequality reads $1\le1+1$. Yet
