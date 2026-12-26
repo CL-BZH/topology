@@ -45,7 +45,7 @@ limit is $0$.
 
 \begin{essthm}[2]{Monotone sequences; limsup and liminf}{convergence:prop:monotone}
 A non-decreasing real sequence bounded above converges to the supremum of its
-terms (dually for non-increasing). For a real sequence $(x_n)$, with
+terms; a non-increasing one bounded below converges to the infimum. For a real sequence $(x_n)$, with
 $s_m=\sup_{n\ge m}x_n$ and $i_m=\inf_{n\ge m}x_n$, $\limsup x_n=\inf_ms_m$ and
 $\liminf x_n=\sup_m i_m$ (\bk{convergence:def:limsup}); a real sequence
 converges to $L\in\R$ if and only if $\liminf x_n=\limsup x_n=L$
@@ -64,8 +64,8 @@ Let $(X,d)$ be a metric space, $A\subset X$ and $x\in X$.
         has a tail in $A$.
   \item $A$ is closed if and only if it contains the limit of every
         sequence of its points that converges in $X$.
-  \item $A$ is dense in $X$ if and only if every point of $X$ is a limit
-        of points of $A$.
+  \item $A$ is dense in $X$ if and only if every point of $X$ is the limit
+        of a sequence of points of $A$.
 \end{tight}
 \inwords{``$x$ can be approximated by points of $A$'' has three equivalent
 forms: $\dist(x,A)=0$, every ball about $x$ meets $A$, some sequence in $A$
@@ -146,8 +146,8 @@ $\R^2$ with the Euclidean metric.
 Let $(x_n)$ be a sequence in a metric space $(X,d)$.
 If $\sum_nd(x_n,x_{n+1})<\infty$, then $(x_n)$ is Cauchy; if moreover
 $x_n\to x$, then $d(x_n,x)\le\sum_{k\ge n}d(x_k,x_{k+1})$. In particular,
-if $d(x_n,x_{n+1})\le Cq^n$ with $0\le q<1$, then $d(x_n,x)\le
-\frac{Cq^n}{1-q}$.
+if $d(x_n,x_{n+1})\le Cq^n$ for every $n$, with $C\ge0$ and $0\le q<1$, then
+$(x_n)$ is Cauchy, and if $x_n\to x$, then $d(x_n,x)\le\frac{Cq^n}{1-q}$.
 \end{essthm}
 
 \begin{essex}[3]{Cauchy sequences depend on the metric}{convergence:ex:cauchy-metric}

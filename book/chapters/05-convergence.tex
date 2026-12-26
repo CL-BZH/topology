@@ -7,8 +7,9 @@
 A sequence converges to $x$ when its terms end up, and stay, as close to
 $x$ as we like. Sequences give a second language for everything in
 \cref{ch:closure-interior,ch:open-closed}: a point is in the closure of $A$
-exactly when it is the limit of a sequence of points of $A$, and a set is
-closed exactly when it contains the limits of its convergent sequences. In
+exactly when it is the limit of a sequence of points of $A$, and $A$ is
+closed exactly when it contains the limit of every sequence of its points
+that converges in the whole space. In
 metric spaces this language is complete: open sets, closures, continuity and
 compactness can all be tested with sequences. (In general topological spaces
 it is not, and \cref{ch:convergence-nets} replaces sequences by nets.) The
@@ -47,6 +48,13 @@ A sequence $(x_n)$ in $X$ \emph{converges} to $x\in X$, written
 $x_n\to x$, if for every $\eps>0$ there is $N\in\N$ such that
 $d(x_n,x)<\eps$ for all $n\ge N$.
 \end{definition}
+
+A property of the index $n$ holds \emph{for all large $n$} if there is
+$N\in\N$ such that the property holds for every $n\ge N$. So $x_n\to x$ means
+that, for every $\eps>0$, $d(x_n,x)<\eps$ for all large $n$. If one property
+holds for all $n\ge N_1$ and a second one for all $n\ge N_2$, both hold for
+all $n\ge\max\{N_1,N_2\}$: two properties (or any finite number) that each
+hold for all large $n$ hold together for all large $n$.
 
 \begin{proposition}[Criteria for convergence]
 \label{convergence:prop:criteria}
@@ -135,7 +143,9 @@ ball.
 \caption{A sequence converging to $x$ in $\R^2$, with
 $d(x_n,x)=1.2\,n^{-0.7}$. For $\eps=0.4$ the terms $x_1,\dots,x_4$ lie
 outside the ball $\ball x\eps$ and every term from $x_5$ on lies inside it:
-the tail $T_5$ is in the ball. A smaller $\eps$ needs a later index.}
+the tail $T_5$ is in the ball. A smaller $\eps$ may need a later index: for
+$\eps=0.2$ the first tail in the ball is $T_{13}$. The grey curve only shows
+the order of the terms.}
 \label{convergence:fig:convergence}
 \end{figure}
 
@@ -169,26 +179,27 @@ $(x_n)$ lies in $\ball yr$, and $(x_n)$ does not converge to $y$.
 \end{minipage}\hfill
 \begin{minipage}[c]{0.42\linewidth}
 \centering
-\begin{tikzpicture}[scale=0.72,>=Stealth]
+\begin{tikzpicture}[>=Stealth]
   \coordinate (x) at (0,0);
   \coordinate (y) at (4,0);
-  \fill[bookdef!12] (x) circle (1.6);
-  \draw[bookdef,dashed,thick] (x) circle (1.6);
-  \fill[bookexample!14] (y) circle (1.6);
-  \draw[bookexample,dashed,thick] (y) circle (1.6);
-  \fill[bookpitfall] (x) circle (1.3pt) node[below=2pt,font=\small] {$x$};
-  \fill[bookpitfall] (y) circle (1.3pt) node[below=2pt,font=\small] {$y$};
-  \draw[|<->|,gray] (0,1.85) -- (4,1.85)
+  \fill[bookdef!12] (x) circle (1);
+  \draw[bookdef,dashed,thick] (x) circle (1);
+  \fill[bookexample!14] (y) circle (1);
+  \draw[bookexample,dashed,thick] (y) circle (1);
+  \fill[bookpitfall] (x) circle (1.2pt) node[below=2pt,font=\small] {$x$};
+  \fill[bookpitfall] (y) circle (1.2pt) node[below=2pt,font=\small] {$y$};
+  \draw[|<->|,gray] (0,1.25) -- (4,1.25)
     node[midway,above=1pt,black,font=\small] {$d(x,y)=4r$};
-  \draw[->,bookdef] (x) -- (135:1.6)
-    node[midway,above right=-1pt,font=\small] {$r$};
-  \draw[->,bookexample] (y) -- ($(y)+(50:1.6)$)
-    node[midway,left=1pt,font=\small] {$r$};
-  \foreach \p in {(0.5,-0.9),(-0.45,-0.7),(0.7,0.6),(0.35,-0.3),(0.3,0.25),
-                  (-0.5,-0.05),(-0.95,-0.5),(0.95,-0.15),(0.1,1.0)}
-    \fill[bookaccent] \p circle (1.3pt);
-  \node[bookdef,font=\small] at (0,-1.95) {a tail of $(x_n)$};
-  \node[bookexample,font=\small] at (4,-1.95) {no term of that tail};
+  \draw[->,bookdef] (x) -- (135:1)
+    node[midway,above right=-2pt,font=\small] {$r$};
+  \draw[->,bookexample] (y) -- ($(y)+(50:1)$)
+    node[midway,above left=-2pt,font=\small] {$r$};
+  \foreach \p in {(0.31,-0.60),(-0.30,-0.50),(0.50,0.38),(0.32,-0.24),
+                  (0.22,0.15),(-0.32,-0.05),(-0.62,-0.31),(0.66,-0.09),
+                  (0.12,0.66)}
+    \fill[bookaccent] \p circle (1pt);
+  \node[bookdef,font=\small] at (0,-1.3) {a tail of $(x_n)$};
+  \node[bookexample,font=\small] at (4,-1.3) {no term of that tail};
 \end{tikzpicture}
 \caption{The disjoint balls $\ball xr$ and $\ball yr$, with
 $r=\frac14d(x,y)$.}
@@ -203,7 +214,13 @@ sequences, with the same limits.
 \end{corollary}
 
 \begin{proof}
-Criterion (iv) of \cref{convergence:prop:criteria} uses only open sets.
+Let $d$ and $e$ be two metrics on $X$ with the same open sets, let $(x_n)$ be
+a sequence in $X$ and $x\in X$. By \cref{convergence:prop:criteria}~(iv),
+$x_n\to x$ for $d$ if and only if every $d$-open set containing $x$ contains a
+tail of $(x_n)$, and $x_n\to x$ for $e$ if and only if every $e$-open set
+containing $x$ contains a tail of $(x_n)$. The $d$-open sets are the
+$e$-open sets, so the two conditions are the same; hence $x_n\to x$ for $d$
+if and only if $x_n\to x$ for $e$.
 \end{proof}
 
 \begin{example}[Convergence in some spaces]
@@ -212,9 +229,11 @@ Criterion (iv) of \cref{convergence:prop:criteria} uses only open sets.
 \begin{enumerate}[label=(\alph*)]
   \item In $\R$, $\frac1n\to0$: given $\eps>0$, take $N>\frac1\eps$; for
         $n\ge N$, $\abs{\frac1n-0}=\frac1n\le\frac1N<\eps$.
-  \item In a discrete space, $\ball x1=\{x\}$, so $x_n\to x$ exactly when
-        $x_n=x$ for all large $n$: only eventually constant sequences
-        converge.
+  \item In a discrete metric space, $\ball x1=\{x\}$, so $x_n\to x$ exactly
+        when $x_n=x$ for all large $n$: if $x_n\to x$, a tail lies in
+        $\ball x1=\{x\}$; and if $x_n=x$ for all large $n$, then
+        $d(x_n,x)=0<\eps$ for all large $n$, whatever $\eps>0$. Only
+        eventually constant sequences converge.
   \item In $\R^n$ with any $d_p$, $x^{(k)}\to x$ if and only if each
         coordinate converges: $x^{(k)}_i\to x_i$ for $i=1,\dots,n$
         (\cref{convergence:thm:product} below).
@@ -222,42 +241,57 @@ Criterion (iv) of \cref{convergence:prop:criteria} uses only open sets.
         $\sup_{t\in S}\abs{f_k(t)-f(t)}\to0$: the convergence is
         \emph{uniform}. On $S=[0,1]$, the functions $f_k(t)=t^k$ converge at
         each point to the function $f$ equal to $0$ on $[0,1)$ and to $1$ at
-        $1$. But for each fixed $k$, $t^k\to1$ as $t\to1$ with $t<1$, so
-        $\sup_{0\le t<1}t^k=1$, and
+        $1$. But for each fixed $k$, $t^k<1$ for $0\le t<1$ and $t^k\to1$ as
+        $t\to1$ with $t<1$, so $\sup_{0\le t<1}t^k=1$, and
         \[
           d_\infty(f_k,f)=\sup_{t\in[0,1]}\abs{f_k(t)-f(t)}
           \ge\sup_{0\le t<1}\abs{t^k-0}=1 .
         \]
         The distances $d_\infty(f_k,f)$ do not tend to $0$: the functions
-        $f_k$ do not converge to $f$ in $\Bnd[0,1]$
-        (\cref{convergence:fig:powers}).
-        \Cref{ch:boundedness} studies this.
+        $f_k$ do not converge to $f$ in $\Bnd[0,1]$. Nor do they converge to any other
+        $g\in\Bnd[0,1]$: if $d_\infty(f_k,g)\to0$, then for each $t$,
+        $\abs{f_k(t)-g(t)}\le d_\infty(f_k,g)\to0$, so $g(t)$ is the limit
+        $f(t)$ of $f_k(t)$ in $\R$ (\cref{convergence:thm:unique}), and
+        $g=f$, which is excluded. So $(f_k)$ has no limit in $\Bnd[0,1]$.
+        \Cref{ch:boundedness} studies uniform convergence.
   \item In $\Cont[0,1]$ with the integral metric $d_1$
         (\cref{metric-spaces:prop:integral-metric}), the same $f_k(t)=t^k$
-        converge to $0$: $d_1(f_k,0)=\int_0^1t^k\,dt=\frac1{k+1}$. The choice
-        of metric decides which sequences converge.
+        converge to $0$: $d_1(f_k,0)=\int_0^1t^k\,dt=\frac1{k+1}\to0$. With the
+        supremum metric they have no limit in $\Cont[0,1]$: a continuous
+        function on $[0,1]$ is bounded, so a limit in $\Cont[0,1]$ would be a
+        limit in $\Bnd[0,1]$, and by (d) there is none. The choice of metric
+        decides which sequences converge. \Cref{convergence:fig:powers} shows
+        the functions $f_k$ and the function $f$ of (d).
 \end{enumerate}
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=7.5cm,height=3.7cm,xmin=0,xmax=1.05,ymin=-0.05,ymax=1.12,
+\begin{axis}[width=10.5cm,height=4.9cm,xmin=0,xmax=1.09,ymin=-0.05,ymax=1.12,
   axis lines=left,xtick={0,0.5,1},ytick={0,0.5,1},tick label style={font=\small},
-  clip=false,legend pos=north west,legend style={font=\scriptsize,draw=none}]
-  \addplot[thick,bookaccent!42,domain=0:1,samples=150] {x^1}; \addlegendentry{$k=1$}
-  \addplot[thick,bookaccent!44,domain=0:1,samples=150] {x^2}; \addlegendentry{$k=2$}
-  \addplot[thick,bookaccent!50,domain=0:1,samples=150] {x^5}; \addlegendentry{$k=5$}
-  \addplot[thick,bookaccent!60,domain=0:1,samples=150] {x^10}; \addlegendentry{$k=10$}
-  \addplot[thick,bookaccent!100,domain=0:1,samples=150] {x^30}; \addlegendentry{$k=30$}
+  clip=false]
+  \addplot[thick,bookaccent!45,domain=0:1,samples=150] {x^1};
+  \addplot[thick,bookaccent!55,domain=0:1,samples=150] {x^2};
+  \addplot[thick,bookaccent!70,domain=0:1,samples=150] {x^5};
+  \addplot[thick,bookaccent!85,domain=0:1,samples=150] {x^10};
+  \addplot[thick,bookaccent!100,domain=0:1,samples=150] {x^30};
+  \node[font=\scriptsize,anchor=south east] at (axis cs:0.5,0.5) {$k=1$};
+  \node[font=\scriptsize,anchor=south east] at (axis cs:0.64,0.40) {$2$};
+  \node[font=\scriptsize,anchor=south east] at (axis cs:0.795,0.30) {$5$};
+  \node[font=\scriptsize,anchor=south east] at (axis cs:0.88,0.25) {$10$};
+  \node[font=\scriptsize,anchor=west] at (axis cs:1.01,0.3) {$30$};
+  \draw[gray,thin] (axis cs:1.015,0.3) -- (axis cs:0.965,0.3);
   \draw[very thick,bookpitfall] (axis cs:0,0) -- (axis cs:0.995,0);
   \draw[bookpitfall,fill=white] (axis cs:1,0) circle (2pt);
   \fill[bookpitfall] (axis cs:1,1) circle (2pt);
-  \node[bookpitfall,font=\small,anchor=south] at (axis cs:0.3,0.01) {limit $f$};
+  \node[bookpitfall,font=\small,anchor=north] at (axis cs:0.25,-0.07)
+    {limit $f$};
 \end{axis}
 \end{tikzpicture}
-\caption{The functions $f_k(t)=t^k$ of (d) and (e) and their pointwise
-limit $f$ (red). Every $f_k$ climbs to $1$ just left of $1$: the largest
-gap $\sup_t\abs{f_k(t)-f(t)}$ stays $1$, while the area $\frac1{k+1}$ under
-$f_k$ tends to $0$.}
+\caption{The functions $f_k(t)=t^k$ of (d) and (e) for $k=1,2,5,10,30$ (blue)
+and their pointwise limit $f$ (red). Just left of $t=1$, where $f$ is $0$,
+every $f_k$ takes values as close to $1$ as we like: the supremum
+$\sup_t\abs{f_k(t)-f(t)}$ is $1$ for every $k$, while the area $\frac1{k+1}$
+under $f_k$ tends to $0$.}
 \label{convergence:fig:powers}
 \end{figure}
 \end{example}
@@ -283,11 +317,22 @@ $\abs{\dist(x_n,A)-\dist(x,A)}\le d(x_n,x)$ for every $n$, and
 $d(x_n,x)<\eps$ for all large $n$; hence $\dist(x_n,A)\to\dist(x,A)$.
 \end{proof}
 
-Both proofs use the same device, which serves throughout the book: to prove
-that a real sequence $(u_n)$ converges to $u$, find real numbers $v_n\ge0$
-with $\abs{u_n-u}\le v_n$ for all large $n$ and $v_n\to0$. Indeed, given
-$\eps>0$, $v_n<\eps$ for all large $n$, so $\abs{u_n-u}<\eps$ for all large
-$n$. We call this \emph{domination by a sequence tending to $0$}.
+Both proofs use the same device, which serves throughout the book.
+
+\begin{proposition*}[Domination by a sequence tending to $0$]
+\pagelabel{convergence:prop:domination}
+Let $(x_n)$ be a sequence in $X$ and $x\in X$. If there are real numbers
+$v_n\ge0$ with $v_n\to0$ and $d(x_n,x)\le v_n$ for all large $n$, then
+$x_n\to x$. In particular, a real sequence $(u_n)$ converges to $u\in\R$ as
+soon as $\abs{u_n-u}\le v_n$ for all large $n$, with $v_n\to0$.
+\end{proposition*}
+
+\begin{proof}
+Let $\eps>0$. Since $v_n\to0$ and $v_n\ge0$, $v_n=\abs{v_n-0}<\eps$ for all
+large $n$; hence $d(x_n,x)\le v_n<\eps$ for all large $n$. Therefore
+$x_n\to x$. The second statement is the case $X=\R$ with
+$d(a,b)=\abs{a-b}$.
+\end{proof}
 
 \begin{proposition}[Sums and scalar multiples]
 \label{convergence:prop:algebra}
@@ -389,11 +434,15 @@ $t\le x_n\le x_N<t+\eps$. Hence $x_n\to t$.
 \end{proof}
 
 Both hypotheses are needed: $x_n=n$ is non-decreasing and not bounded
-above, and $x_n=(-1)^n$ is bounded and not monotone; neither converges.
+above, and $x_n=(-1)^n$ is bounded and not monotone. Neither converges: in
+both cases $\abs{x_{n+1}-x_n}\ge1$ for every $n$, while $x_n\to x$ would give
+$\abs{x_{n+1}-x_n}\le\abs{x_{n+1}-x}+\abs{x-x_n}<\frac12+\frac12=1$ for all
+large $n$.
 
-Every real sequence has tails, and the tails have suprema and infima in the
-extended real line $[-\infty,\infty]$. As $m$ grows, the tails shrink, so
-their suprema decrease and their infima increase.
+The tails of a real sequence have suprema and infima in the extended real
+line $[-\infty,\infty]$. Since $T_{m+1}\subset T_m$, the suprema of the tails
+form a non-increasing sequence and their infima a non-decreasing one
+(\cref{distance:lem:inf}~(i)).
 
 \begin{definition}[Limit superior and inferior]
 \label{convergence:def:limsup}
@@ -407,18 +456,42 @@ We write $x_n\to\infty$ if for every $c\in\R$, $x_n>c$ for all large $n$,
 and $x_n\to-\infty$ if for every $c\in\R$, $x_n<c$ for all large $n$.
 \end{definition}
 
-For all $m,k$, with $j=\max\{m,k\}$, the tail from $j$ lies in the tails from
-$m$ and from $k$, so $i_m\le i_j\le s_j\le s_k$. So every $i_m$ is a lower
-bound of the $s_k$, hence $i_m\le\inf_ks_k$
-(\cref{distance:lem:inf}~(iii)), and then $\sup_mi_m\le\inf_ks_k$: always
-\[
-  i_m\le\liminf x_n\le\limsup x_n\le s_m\qquad\text{for every }m .
-\]
-If the sequence is bounded, say $a\le x_n\le b$ for all $n$, then
-$a\le i_m\le s_m\le b$ for every $m$, so $\liminf x_n$ and $\limsup x_n$
-are real numbers of $[a,b]$; and by \cref{convergence:prop:monotone} they
-are the limits of the monotone sequences $(i_m)$ (non-decreasing) and
-$(s_m)$ (non-increasing).
+The notation $x_n\to\infty$ does not say that $(x_n)$ converges: $\infty$ is
+not a point of $\R$, and such a sequence converges to no $x\in\R$, since
+$x_n>x+1$ for all large $n$. The same holds for $x_n\to-\infty$, where
+$x_n<x-1$ for all large $n$.
+
+\begin{proposition*}[Order of the limits inferior and superior]
+\pagelabel{convergence:prop:liminf-limsup}
+Let $(x_n)$ be a real sequence, and let $s_m$, $i_m$ be as in
+\cref{convergence:def:limsup}.
+\begin{enumerate}[label=(\roman*)]
+  \item For every $m$,
+        $i_m\le\liminf x_n\le\limsup x_n\le s_m$.
+  \item If $a,b\in\R$ and $a\le x_n\le b$ for all $n$, then $\liminf x_n$ and
+        $\limsup x_n$ are real numbers of $[a,b]$, and $i_m\to\liminf x_n$
+        and $s_m\to\limsup x_n$ as $m\to\infty$.
+\end{enumerate}
+\end{proposition*}
+
+\begin{proof}
+(i) For all $m,k$, with $j=\max\{m,k\}$, the tail $T_j$ is non-empty and lies
+in $T_m$ and in $T_k$, so $i_m\le i_j\le s_j\le s_k$
+(\cref{distance:lem:inf}~(i)). So, for each $m$, the number $i_m$ is a lower
+bound of the $s_k$, hence $i_m\le\inf_ks_k=\limsup x_n$
+(\cref{distance:lem:inf}~(iii)). Thus $\limsup x_n$ is an upper bound of the
+$i_m$, hence $\liminf x_n=\sup_mi_m\le\limsup x_n$. The two outer
+inequalities hold because $\liminf x_n=\sup_mi_m$ is an upper bound of the
+$i_m$ and $\limsup x_n=\inf_ms_m$ is a lower bound of the $s_m$.
+
+(ii) For every $m$, $a$ is a lower bound and $b$ an upper bound of $T_m$, so
+$a\le i_m\le s_m\le b$ (\cref{distance:lem:inf}~(iii)); with (i),
+$a\le i_1\le\liminf x_n\le\limsup x_n\le s_1\le b$. The sequence $(i_m)$ is
+real, non-decreasing and bounded above by $b$, and $(s_m)$ is real,
+non-increasing and bounded below by $a$; therefore, by
+\cref{convergence:prop:monotone}, $i_m\to\sup_mi_m=\liminf x_n$ and
+$s_m\to\inf_ms_m=\limsup x_n$.
+\end{proof}
 
 \begin{example}
 \label{convergence:ex:limsup}
@@ -474,8 +547,9 @@ Suppose $x_n\to L$ and let $\eps>0$. There is $N$ with
 $L-\eps<x_n<L+\eps$ for $n\ge N$: the number $L-\eps$ is a lower bound
 of the tail $T_N$ and $L+\eps$ is an upper bound, so
 $L-\eps\le i_N$ and $s_N\le L+\eps$ (\cref{distance:lem:inf}~(iii)). With
-the inequalities $i_N\le\liminf x_n\le\limsup x_n\le s_N$ established after
-\cref{convergence:def:limsup},
+the inequalities $i_N\le\liminf x_n\le\limsup x_n\le s_N$ of the proposition
+``Order of the limits inferior and superior''
+(p.~\pageref{convergence:prop:liminf-limsup}),
 \[
   L-\eps\le i_N\le\liminf x_n\le\limsup x_n\le s_N\le L+\eps .
 \]
@@ -493,8 +567,11 @@ $\abs{x_n-L}<\eps$. Hence $x_n\to L$.
 \begin{mlthread}[Reading training curves]
 A training loss $\ell_1,\ell_2,\dots$ computed on mini-batches fluctuates:
 it rarely converges in the sense of \cref{convergence:def:convergence}. What
-one reads off a curve is closer to $\limsup$ and $\liminf$: the band the
-loss eventually stays in. Results in stochastic optimization are often
+one reads off a curve is closer to $\limsup$ and $\liminf$. If the losses are
+bounded, then for every $\eps>0$ the loss eventually stays in the band
+$[\liminf\ell_n-\eps,\ \limsup\ell_n+\eps]$, because $i_m\to\liminf\ell_n$ and
+$s_m\to\limsup\ell_n$. The margin $\eps$ cannot be dropped: the
+sequence of \cref{convergence:ex:limsup} has no term in $[-1,1]$. Results in stochastic optimization are often
 stated this way, for instance $\liminf_k\norm{\nabla L(\theta_k)}=0$:
 the gradient comes arbitrarily close to $0$ infinitely often, which is
 weaker than $\nabla L(\theta_k)\to0$.
@@ -575,8 +652,9 @@ $(x,y)\in F$. The coordinates converge: $x_k\to x$ and $y_k\to y$
 (\cref{convergence:thm:product} below). Hence $x_ky_k\to xy$
 (\cref{convergence:prop:algebra}). Since $x_k\ge0$ and $x_ky_k\ge1$ for
 every $k$, the limits satisfy $x\ge0$ and $xy\ge1$
-(\cref{convergence:lem:inequalities}); so $(x,y)\in F$. Compare the direct
-proof with balls of \cref{open-closed:exr:classify}.
+(\cref{convergence:lem:inequalities}); so $(x,y)\in F$. No radius had to be
+computed; compare with \cref{open-closed:exr:classify}, where one shows that
+$\{(x,y):xy>1\}$ is open by finding a radius for each of its points.
 
 With strict inequalities the argument breaks down exactly where
 \cref{convergence:lem:inequalities} stops: the set
@@ -639,10 +717,12 @@ $\mu_p(x^{(n)},x)\to0$: $x^{(n)}\to x$.
 For instance, in $\R^2$, $(\frac1n,\frac{n}{n+1})\to(0,1)$ because
 $\frac1n\to0$ and $\frac n{n+1}=1-\frac1{n+1}\to1$; and
 $(\frac1n,(-1)^n)$ does not converge, because its second coordinate does
-not. The number $k$ of factors must be finite: the proof adds $k$
-distances.
+not. The proof uses that the number $k$ of factors is finite: a sum of $k$
+distances tends to $0$ when each of them does.
 
-For the supremum metric on infinitely many coordinates this fails: see
+For the supremum metric on infinitely many coordinates one direction fails:
+convergence still implies the convergence of each coordinate, but the
+coordinates may all converge while the sequence does not. See
 \cref{convergence:exr:sequence-space}.
 
 % =====================================================================
@@ -653,7 +733,7 @@ For the supremum metric on infinitely many coordinates this fails: see
 \begin{definition}[Subsequence, cluster point]
 \label{convergence:def:subsequence}
 A \emph{subsequence} of $(x_n)$ is a sequence $(x_{n_k})_{k\in\N}$ with
-$n_1<n_2<\cdots$. A point $z$ is a \emph{cluster point} of $(x_n)$ if some
+$n_1<n_2<\cdots$. A point $z\in X$ is a \emph{cluster point} of $(x_n)$ if some
 subsequence converges to $z$.
 \end{definition}
 
@@ -664,11 +744,23 @@ order. Since the indices increase strictly,
   n_k\ge k\qquad\text{for every }k\in\N
 \]
 (by induction: $n_1\ge1$, and $n_{k+1}>n_k\ge k$ gives $n_{k+1}\ge k+1$).
-Hence a subsequence of a sequence converging to $x$ converges to $x$: given
-$\eps>0$, choose $N$ with $d(x_n,x)<\eps$ for all $n\ge N$; for $k\ge N$,
-$n_k\ge k\ge N$, so $d(x_{n_k},x)<\eps$. A convergent sequence therefore has
-exactly one cluster point, its limit.
 
+\begin{proposition*}[Subsequences of a convergent sequence]
+\pagelabel{convergence:prop:subsequence}
+If $x_n\to x$ in $X$, then every subsequence of $(x_n)$ converges to $x$, and
+$x$ is the only cluster point of $(x_n)$.
+\end{proposition*}
+
+\begin{proof}
+Let $(x_{n_k})$ be a subsequence and $\eps>0$. Choose $N$ with
+$d(x_n,x)<\eps$ for all $n\ge N$. For $k\ge N$, $n_k\ge k\ge N$, so
+$d(x_{n_k},x)<\eps$. Hence $x_{n_k}\to x$ as $k\to\infty$.
+
+The sequence is a subsequence of itself ($n_k=k$), so $x$ is a cluster point.
+If $z$ is a cluster point, some subsequence converges to $z$; the same
+subsequence converges to $x$ by the first part; therefore, by
+\cref{convergence:thm:unique}, $z=x$.
+\end{proof}
 
 \begin{theorem}[Cluster points]
 \label{convergence:thm:cluster}
@@ -741,10 +833,11 @@ cluster points is closed.
 
 \begin{pitfall}[Indices, not values]
 ``Infinitely many terms'' counts indices: the constant sequence
-$x_n=z$ has only one value, yet $z$ is a cluster point. Conversely, a
-cluster point need not be an accumulation point of the set of values
-$\{x_n:n\in\N\}$, and an accumulation point of the set of values is always a
-cluster point (\cref{convergence:exr:cluster-acc}).
+$x_n=z$ has only one value, yet $z$ is a cluster point. The set of values
+$\{x_n:n\in\N\}=\{z\}$ is finite and has no accumulation point: a cluster
+point need not be an accumulation point of the set of values. In the other
+direction there is no such difficulty: an accumulation point of the set of
+values is always a cluster point (\cref{convergence:exr:cluster-acc}).
 \end{pitfall}
 
 \begin{theorem}[Bolzano--Weierstrass]
@@ -758,9 +851,11 @@ subsequence.
 
 \begin{proof}
 \emph{Step 1: $\limsup x_n$ is a cluster point.} Let $L=\limsup x_n$, a real
-number since the sequence is bounded, and $s_m=\sup_{n\ge m}x_n$, which
-decreases to $L$. Let $r>0$ and $m\in\N$. Since $\inf_ks_k=L<L+r$ and the
-$s_k$ decrease, there is $k\ge m$ with $s_k<L+r$. Since $s_k\ge L$ and $s_k$
+number since the sequence is bounded, and $s_m=\sup_{n\ge m}x_n$; by the
+proposition ``Order of the limits inferior and superior''
+(p.~\pageref{convergence:prop:liminf-limsup}), the non-increasing sequence
+$(s_m)$ tends to $L=\inf_ms_m$. Let $r>0$ and $m\in\N$. Since $\inf_ks_k=L<L+r$ and
+$(s_k)$ is non-increasing, there is $k\ge m$ with $s_k<L+r$. Since $s_k\ge L$ and $s_k$
 is the supremum of the tail $T_k$, there is $n\ge k$ with
 $x_n>s_k-r\ge L-r$; and $x_n\le s_k<L+r$. So $\ball Lr$ contains some $x_n$
 with $n\ge m$. As $m$ is arbitrary, it contains $x_n$ for infinitely many
@@ -792,14 +887,17 @@ $\abs{a_i}\le\norm a_\infty\le\norm a_p$ for $a\in\R^n$
 \]
 so each coordinate sequence $(x^{(k)}_i)_k$ is a bounded real sequence:
 its terms lie in $[x^{(1)}_i-D,\,x^{(1)}_i+D]$. Let
-$N_0=\N$. Given an infinite set $N_{i-1}\subset\N$, the $i$-th coordinates
-$x^{(k)}_i$, $k\in N_{i-1}$ in increasing order, form a bounded real
+$J_0=\N$. For $i=1,\dots,n$ in turn, given an infinite set
+$J_{i-1}\subset\N$, the $i$-th coordinates
+$x^{(k)}_i$, $k\in J_{i-1}$ in increasing order, form a bounded real
 sequence, which has a convergent subsequence by Steps~1--3; let
-$N_i\subset N_{i-1}$ be its (infinite) set of indices. Along $N_n$, listed
-in increasing order, the $i$-th coordinates converge for every $i\le n$,
-because $N_n\subset N_i$ and a subsequence of a convergent sequence
-converges to the same limit. So the subsequence $(x^{(k)})_{k\in N_n}$
-converges (\cref{convergence:thm:product}).
+$J_i\subset J_{i-1}$ be its (infinite) set of indices and $x_i$ its limit.
+For every $i\le n$, $J_n\subset J_i$, so $(x_i^{(k)})_{k\in J_n}$, with the
+indices in increasing order, is a subsequence of $(x_i^{(k)})_{k\in J_i}$ and
+converges to $x_i$ as well (proposition ``Subsequences of a convergent
+sequence'', p.~\pageref{convergence:prop:subsequence}). Therefore, by
+\cref{convergence:thm:product}, the subsequence $(x^{(k)})_{k\in J_n}$
+converges to $(x_1,\dots,x_n)$ for $d_p$.
 \end{proof}
 
 % =====================================================================
@@ -819,9 +917,10 @@ A sequence is Cauchy if and only if $\diam T_N\to0$ as $N\to\infty$.
 \end{lemma}
 
 \begin{proof}
-If $(x_n)$ is Cauchy and $\eps>0$, choose $N$ as in the definition. For
-$N'\ge N$, all pairs of points of $T_{N'}$ are at distance less than $\eps$,
-so $\diam T_{N'}\le\eps$. Hence $\diam T_N\to0$. Conversely, if
+If $(x_n)$ is Cauchy and $\eps>0$, choose $N$ with $d(x_m,x_n)<\frac\eps2$
+for all $m,n\ge N$. For $N'\ge N$, any two points of $T_{N'}$ are at distance
+less than $\frac\eps2$, so $\diam T_{N'}\le\frac\eps2<\eps$. Hence
+$\diam T_N\to0$. Conversely, if
 $\diam T_N\to0$ and $\eps>0$, choose $N$ with $\diam T_N<\eps$; for $m,n\ge
 N$, $x_m,x_n\in T_N$, so $d(x_m,x_n)\le\diam T_N<\eps$.
 \end{proof}
@@ -888,13 +987,14 @@ Let $(x_n)$ be a Cauchy sequence in $\R$. By
 \cref{convergence:thm:bolzano}, $(x_n)$ has a convergent subsequence; and
 then, by \cref{convergence:prop:cauchy}~(iii), $(x_n)$ converges.
 
-Let $(x_n)$ be a Cauchy sequence in $\R^n$ for a metric $d_p$. The three
-steps are the same: $(x_n)$ is bounded for $d_p$
-(\cref{convergence:prop:cauchy}~(ii)), so it has a subsequence that
-converges for $d_p$ (last part of \cref{convergence:thm:bolzano}), so it
-converges (\cref{convergence:prop:cauchy}~(iii)). Finally, $\C$ with
-$d(z,w)=\abs{z-w}$ is $\R^2$ with the Euclidean metric $d_2$
-(\cref{metric-spaces:ex:real-line}).
+Let $(x^{(k)})$ be a Cauchy sequence in $\R^n$ for a metric $d_p$. The three
+steps are the same: by \cref{convergence:prop:cauchy}~(ii), $(x^{(k)})$ is
+bounded for $d_p$; therefore, by the last part of
+\cref{convergence:thm:bolzano}, $(x^{(k)})$ has a subsequence that converges
+for $d_p$; and then, by \cref{convergence:prop:cauchy}~(iii), $(x^{(k)})$
+converges for $d_p$. Finally, $\C$, with each $z=x+iy$ identified with
+$(x,y)$, is $\R^2$, and $d(z,w)=\abs{z-w}$ is the Euclidean metric $d_2$
+(\cref{metric-spaces:ex:real-line}); so the case $n=2$ applies.
 \end{proof}
 
 The hidden ingredient is the existence of suprema in $\R$, used in the
@@ -920,8 +1020,10 @@ and without a limit in $(0,1]$.
 \label{convergence:ex:cauchy-metric}
 On $X=(0,\infty)$ consider the Euclidean metric $d(a,b)=\abs{a-b}$ and
 $e(a,b)=\abs{\frac1a-\frac1b}$, which is a metric because $a\mapsto\frac1a$
-is injective on $X$ (\cref{metric-spaces:prop:pullback}). So $e(a,b)$ is
-the Euclidean distance between the inverses of $a$ and $b$
+is injective on $X$ (\cref{metric-spaces:prop:pullback}).
+
+\begin{keeptogether}
+So $e(a,b)$ is the Euclidean distance between the inverses of $a$ and $b$
 (\cref{convergence:fig:cauchy-metric}).
 
 \begin{figure}[H]
@@ -966,6 +1068,7 @@ labelled below the lines) do the opposite. The left end (white dot) is not
 a point of $(0,\infty)$.}
 \label{convergence:fig:cauchy-metric}
 \end{figure}
+\end{keeptogether}
 
 \emph{The two metrics have the same convergent sequences, with the same
 limits.} Let $a_n,a\in X$. Suppose $\abs{a_n-a}\to0$. Then
@@ -999,10 +1102,10 @@ bounded (\cref{convergence:prop:cauchy}).
 \end{example}
 
 
-So, unlike convergence, being Cauchy is not a topological property
-(\cref{continuity:def:topological-property}). It
-depends on the metric through the sizes of balls; \cref{ch:equivalent-metrics}
-identifies the comparisons of metrics that preserve it.
+So, unlike convergence (\cref{convergence:cor:same-topology}), being Cauchy is
+not decided by the open sets alone. It depends on the metric through the sizes
+of balls; \cref{ch:equivalent-metrics} gives a comparison of metrics that
+preserves it, uniform equivalence.
 
 \begin{proposition}[Cauchy sequences in subspaces and products]
 \label{convergence:prop:cauchy-sub-prod}
@@ -1044,9 +1147,12 @@ Cauchy in $(0,1]$ without converging there.
 \label{convergence:prop:summable}
 Let $(x_n)$ be a sequence in a metric space with
 $\sum_{n=1}^\infty d(x_n,x_{n+1})<\infty$. Then $(x_n)$ is Cauchy. If
-moreover $x_n\to x$, then $d(x_n,x)\le\sum_{k\ge n}d(x_k,x_{k+1})$; in
-particular, if $d(x_n,x_{n+1})\le Cq^n$ with $0\le q<1$, then
-$d(x_n,x)\le\frac{Cq^n}{1-q}$.
+moreover $x_n\to x$, then $d(x_n,x)\le\sum_{k\ge n}d(x_k,x_{k+1})$ for every
+$n$.
+
+In particular, if there are real numbers $C\ge0$ and $0\le q<1$ with
+$d(x_n,x_{n+1})\le Cq^n$ for every $n$, then $(x_n)$ is Cauchy; and if
+moreover $x_n\to x$, then $d(x_n,x)\le\frac{Cq^n}{1-q}$ for every $n$.
 \end{proposition}
 
 \begin{proof}
@@ -1066,10 +1172,15 @@ r_N<\eps$ for $n>m\ge N$, as $r_m$ decreases with $m$. So $(x_n)$ is Cauchy.
 If $x_n\to x$, then for $m>n$, $d(x_n,x)\le d(x_n,x_m)+d(x_m,x)\le
 r_n+d(x_m,x)$. Letting $m\to\infty$ gives $d(x_n,x)\le r_n$
 (\cref{convergence:lem:inequalities}, since $d(x_m,x)\to0$ as
-$m\to\infty$). If $\delta_k\le Cq^k$ with $0\le q<1$, then, by the sum
-of a geometric series,
+$m\to\infty$).
+
+Suppose now that $\delta_k\le Cq^k$ for every $k$, with $C\ge0$ and
+$0\le q<1$. The geometric series $\sum_kCq^k$ converges, so, by comparison,
+$\sum_k\delta_k<\infty$, and the first two statements apply: $(x_n)$ is
+Cauchy, and if $x_n\to x$, then
 \[
-  r_n\le\sum_{k\ge n}Cq^k=Cq^n\sum_{j\ge0}q^j=\frac{Cq^n}{1-q} .
+  d(x_n,x)\le r_n\le\sum_{k\ge n}Cq^k=Cq^n\sum_{j\ge0}q^j=\frac{Cq^n}{1-q} .
+\qedhere
 \]
 \end{proof}
 
@@ -1086,9 +1197,10 @@ tending to $0$, but
 $x_{2n}-x_n=\frac1{n+1}+\dots+\frac1{2n}\ge n\cdot\frac1{2n}=\frac12$ for
 every $n$ ($n$ terms, each at least $\frac1{2n}$). So for every $N$ there
 are indices $m,n\ge N$ (namely $N$ and $2N$) with
-$\abs{x_m-x_n}\ge\frac12$: the sequence is not Cauchy. What does suffice is
-that the steps be
-\emph{summable}: $\sum_nd(x_n,x_{n+1})<\infty$
+$\abs{x_m-x_n}\ge\frac12$: the sequence is not Cauchy. It even tends to
+$\infty$: adding the inequality for $n=1,2,4,\dots,2^{k-1}$ gives
+$x_{2^k}\ge x_1+\frac k2=1+\frac k2$, and $(x_n)$ is increasing. What does
+suffice is that the steps be \emph{summable}: $\sum_nd(x_n,x_{n+1})<\infty$
 (\cref{convergence:prop:summable}).
 \end{pitfall}
 
@@ -1097,12 +1209,15 @@ Iterative algorithms (gradient descent, expectation--maximization, power
 iteration) are usually stopped when $\norm{\theta_{k+1}-\theta_k}$ falls
 below a tolerance. The pitfall ``Small steps are not enough''
 (p.~\pageref{convergence:pit:small-steps}) shows that this does not certify
-that
-the iterates converge, nor that $\theta_k$ is close to a limit. What
-convergence proofs establish instead is a summable bound, typically
-$\norm{\theta_{k+1}-\theta_k}\le Cq^k$ with $q<1$, from which the Cauchy
-property and an explicit error bound follow
-(\cref{convergence:prop:summable}). \Cref{ch:fixed-points-baire} obtains such
+that the iterates converge. Nor does it certify, when they converge, that
+$\theta_k$ is close to the limit: let $\theta_k=1+\frac12+\dots+\frac1k$ for
+$k\le10^6$ and $\theta_k=\theta_{10^6}$ afterwards. At $k=1000$ the step is
+$\frac1{1001}<10^{-3}$, but $\theta_{1000}\approx7.49$ is far from the limit
+$\theta_{10^6}\approx14.39$. A bound that holds for every $k$ and is summable
+does certify both, for instance $\norm{\theta_{k+1}-\theta_k}\le Cq^k$ with
+$0\le q<1$: the Cauchy property and an explicit error bound follow
+(\cref{convergence:prop:summable}), and in $\R^n$ a Cauchy sequence converges
+(\cref{convergence:thm:R-complete}). \Cref{ch:fixed-points-baire} obtains such
 bounds for contractions.
 \end{mlthread}
 
@@ -1116,7 +1231,9 @@ superior and inferior Section~6.3 (Theorem~6.3.4), subspaces and products
 Sections~6.4 and~6.5, closure and interior Section~6.6, cluster points
 Theorem~6.7.2, and Cauchy sequences Sections~6.8--6.10. He defines Cauchy
 sequences with balls (Definition~6.8.1: for each $r$, some ball of radius $r$
-contains a tail), which is equivalent to ours. His Section~6.11, which makes a
+contains a tail), which is equivalent to ours: two points of a ball of radius
+$\frac\eps2$ are at distance less than $\eps$, and if $d(x_m,x_n)<r$ for all
+$m,n\ge N$, then $T_N\subset\ball{x_N}r$. His Section~6.11, which makes a
 Cauchy sequence converge by adding a point, belongs with
 \cref{ch:completeness}.
 
@@ -1136,11 +1253,12 @@ there; see \cref{ch:convergence-nets}.
   \item $x_n\to x$ iff $d(x_n,x)\to0$ iff every open set containing $x$
         contains a tail. Limits are unique; metrics with the same topology
         have the same convergent sequences.
-  \item $\limsup x_n=\inf_m\sup_{n\ge m}x_n$; a real sequence converges to
-        $L$ iff $\liminf=\limsup=L$.
+  \item $\limsup x_n=\inf_m\sup_{n\ge m}x_n$ and
+        $\liminf x_n=\sup_m\inf_{n\ge m}x_n$; a real sequence converges to
+        $L\in\R$ iff $\liminf x_n=\limsup x_n=L$.
   \item $x\in\cl A$ iff some sequence in $A$ converges to $x$; $A$ is closed
-        iff it contains the limits of its convergent sequences. Convergence
-        in products is coordinatewise.
+        iff it contains the limit of every sequence of its points that
+        converges in $X$. Convergence in finite products is coordinatewise.
   \item Cluster points are the points of $\bigcap_m\cl{T_m}$; a bounded real
         sequence has $\limsup$ and $\liminf$ as its extreme cluster points
         (Bolzano--Weierstrass).

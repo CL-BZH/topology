@@ -3,9 +3,10 @@
 
 % ---------------------------------------------------------------------
 \solution{convergence:exr:subsub}
-If $x_n\to x$, every subsequence converges to $x$ (remark after
-Definition~\ref*{book-convergence:def:subsequence}), and a sequence is a
-subsequence of itself ($n_k=k$); so every subsequence has a further
+If $x_n\to x$, every subsequence converges to $x$ (proposition ``Subsequences
+of a convergent sequence'',
+p.~\pageref*{book-convergence:prop:subsequence} of the book), and a sequence
+is a subsequence of itself ($n_k=k$); so every subsequence has a further
 subsequence converging to $x$, namely itself.
 
 Conversely, suppose that $(x_n)$ does not converge to $x$. Negating
@@ -43,12 +44,14 @@ does not converge, since $\limsup x_n=1\ne-1=\liminf x_n$
 % ---------------------------------------------------------------------
 \solution{convergence:exr:rationals}
 The set of cluster points is $[0,1]$. Let $z\in[0,1]$ and $r>0$. The
-interval $(z-r,z+r)\cap[0,1]$ contains infinitely many rational numbers, each
+interval $(z-r,z+r)\cap[0,1]$ has positive length, because $z\in[0,1]$ and
+$r>0$; so it contains infinitely many rational numbers, each
 of which is a value $q_n$ for at least one index $n$; distinct values come
 from distinct indices, so infinitely many indices have $q_n\in\ball zr$.
 By Theorem~\ref*{book-convergence:thm:cluster}, $z$ is a cluster point. A
 point $z\notin[0,1]$ has $\dist(z,[0,1])>0$, and the ball of that radius
-contains no term, so it is not a cluster point. By
+contains no term, so it is not a cluster point. The sequence is bounded,
+since its terms lie in $[0,1]$; therefore, by
 Theorem~\ref*{book-convergence:thm:bolzano}, $\limsup q_n=1$ and
 $\liminf q_n=0$, the largest and the smallest cluster points.
 
@@ -70,8 +73,11 @@ these $x_n$ equal $z$: the value $z$ is taken infinitely often.
 \solution{convergence:exr:sequence-space}
 The $i$-th coordinate of $e^{(m)}$ is $1$ if $m=i$ and $0$ otherwise, so for
 $m>i$ it is $0$: each coordinate sequence tends to $0$. But
-$d_\infty(e^{(m)},e^{(k)})=1$ for $m\ne k$, so no subsequence is Cauchy, and
-none converges (Proposition~\ref*{book-convergence:prop:cauchy}~(i)).
+$d_\infty(e^{(m)},e^{(k)})=1$ for $m\ne k$: the $m$-th coordinates are $1$ and
+$0$, and no coordinate of the difference is larger than $1$ in absolute value.
+Two different terms of a subsequence are thus always at distance $1$, so no
+subsequence is Cauchy, and none converges
+(Proposition~\ref*{book-convergence:prop:cauchy}~(i)).
 
 Conversely, if $a^{(m)}\to a$ in $\ell^\infty$, then for each $i$,
 $\abs{a^{(m)}_i-a_i}\le d_\infty(a^{(m)},a)\to0$.
