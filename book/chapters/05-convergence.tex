@@ -536,6 +536,24 @@ converge.}
 \label{convergence:fig:limsup}
 \end{figure}
 
+\begin{pitfall}[The terms need not end up between the two limits]
+\pagelabel{convergence:pit:between}
+Let $(x_n)$ be a bounded sequence and $\eps>0$. Since
+$i_m\to\liminf x_n$ and $s_m\to\limsup x_n$
+(p.~\pageref{convergence:prop:liminf-limsup}), there is an index $m$ with
+$i_m\ge\liminf x_n-\eps$ and $s_m\le\limsup x_n+\eps$; therefore, for every
+$n\ge m$,
+\[
+  \liminf x_n-\eps\le i_m\le x_n\le s_m\le\limsup x_n+\eps .
+\]
+The margin $\eps$ cannot be dropped. In \cref{convergence:ex:limsup} the two
+limits are $-1$ and $1$, but $\abs{x_n}=1+\frac1n>1$ for every $n$: no term is
+in $[-1,1]$. With the margin $\eps=0.1$, all the terms with $n\ge10$ are in
+$[-1.1,1.1]$. The two limits are limits of suprema and infima of tails, not
+bounds of a tail. Even a convergent sequence shows this: $x_n=\frac1n$ has
+$\liminf x_n=\limsup x_n=0$, and no term is $0$.
+\end{pitfall}
+
 \begin{theorem}[Convergence and limsup, liminf]
 \label{convergence:thm:limsup}
 A real sequence converges to $L\in\R$ if and only if
@@ -569,9 +587,9 @@ A training loss $\ell_1,\ell_2,\dots$ computed on mini-batches fluctuates:
 it rarely converges in the sense of \cref{convergence:def:convergence}. What
 one reads off a curve is closer to $\limsup$ and $\liminf$. If the losses are
 bounded, then for every $\eps>0$ the loss eventually stays in the band
-$[\liminf\ell_n-\eps,\ \limsup\ell_n+\eps]$, because $i_m\to\liminf\ell_n$ and
-$s_m\to\limsup\ell_n$. The margin $\eps$ cannot be dropped: the
-sequence of \cref{convergence:ex:limsup} has no term in $[-1,1]$. Results in stochastic optimization are often
+$[\liminf\ell_n-\eps,\ \limsup\ell_n+\eps]$, but not always in the band
+without the margin $\eps$ (p.~\pageref{convergence:pit:between}).
+Results in stochastic optimization are often
 stated this way, for instance $\liminf_k\norm{\nabla L(\theta_k)}=0$:
 the gradient comes arbitrarily close to $0$ infinitely often, which is
 weaker than $\nabla L(\theta_k)\to0$.

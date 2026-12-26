@@ -50,7 +50,9 @@ $s_m=\sup_{n\ge m}x_n$ and $i_m=\inf_{n\ge m}x_n$, $\limsup x_n=\inf_ms_m$ and
 $\liminf x_n=\sup_m i_m$ (\bk{convergence:def:limsup}); a real sequence
 converges to $L\in\R$ if and only if $\liminf x_n=\limsup x_n=L$
 (\bk{convergence:thm:limsup}). Example: $(-1)^n(1+\frac1n)$ has $\limsup=1$,
-$\liminf=-1$.
+$\liminf=-1$, and yet no term is in $[-1,1]$: a bounded sequence ends up in
+$[\liminf x_n-\varepsilon,\limsup x_n+\varepsilon]$ for every $\varepsilon>0$,
+not always in $[\liminf x_n,\limsup x_n]$.
 \end{essthm}
 
 \esssection{Sequences and the topology}
