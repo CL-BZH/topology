@@ -30,12 +30,12 @@ finite subfamily covers $K$, so $K$ is not compact.
 % ---------------------------------------------------------------------
 \solution{compactness:exr:intersections}
 In a Hausdorff space compact sets are closed
-(Proposition~\ref*{book-compactness:prop:separate}), so an intersection of
-compact sets is closed, and it is a closed subset of any one of them, hence
+(Proposition~\ref*{book-compactness:prop:separate}), so the intersection of a
+non-empty family of compact sets is closed, and it is a closed subset of any one of them, hence
 compact (Proposition~\ref*{book-compactness:prop:basic}).
 
-In the line with two origins, let $q\colon\R\times\{0,1\}\to X$ be the quotient
-map, $A=q([-1,1]\times\{0\})$ and $B=q([-1,1]\times\{1\})$. They are compact,
+Let $X$ be the line with two origins, $q\colon\R\times\{0,1\}\to X$ the
+quotient map, $A=q([-1,1]\times\{0\})$ and $B=q([-1,1]\times\{1\})$. They are compact,
 as continuous images of compact sets. Their intersection is
 $q\bigl(([-1,1]\setminus\{0\})\times\{0\}\bigr)$, which lies in the open set
 $U_0=q(\R\times\{0\})$; by the solution of
@@ -50,7 +50,8 @@ $O_N$ ($N$ the largest index), which misses the point $\frac1N$.
 \solution{compactness:exr:sorgenfrey}
 In the Sorgenfrey line, $[x,\infty)$ and $(-\infty,x-\frac1n)$ are open, and
 together they cover $\R$. If $K$ is compact and $x\in K$, finitely many of
-them cover $K$, so $K\subset[x,\infty)\cup(-\infty,x-\frac1N)$ for some $N$:
+them cover $K$, so $K\subset[x,\infty)\cup(-\infty,x-\frac1N)$, where $N$ is
+the largest index $n$ used ($N=1$ if none is):
 with $\eps_x=\frac1N$, $K\cap(x-\eps_x,x)=\varnothing$. The intervals
 $I_x=(x-\eps_x,x)$, $x\in K$, are pairwise disjoint: if $x<y$ in $K$ and
 $z\in I_x\cap I_y$, then $y-\eps_y<z<x<y$, so $x\in K\cap I_y$, which is
@@ -69,12 +70,14 @@ continuous, so $\tau'\subset\tau$.
 
 % ---------------------------------------------------------------------
 \solution{compactness:exr:tube}
-(a) For each $y\in Y$, $(x,y)\in W$, so there are open $U_y\ni x$ and
+(a) If $Y=\varnothing$, take $U=X$; let $Y$ be non-empty. For each $y\in Y$,
+$(x,y)\in W$, so there are open $U_y\ni x$ and
 $V_y\ni y$ with $U_y\times V_y\subset W$. Finitely many $V_{y_1},\dots,
 V_{y_n}$ cover $Y$; then $U=\bigcap_jU_{y_j}$ is an open neighbourhood of $x$
 with $U\times Y\subset\bigcup_jU_{y_j}\times V_{y_j}\subset W$.
 
-If $F\subset X\times Y$ is closed and $x\notin\pi(F)$, then $\{x\}\times Y$
+Let $\pi\colon X\times Y\to X$ be the projection. If $F\subset X\times Y$ is
+closed and $x\notin\pi(F)$, then $\{x\}\times Y$
 lies in the open set $W=(X\times Y)\setminus F$, so some $U\times Y\subset W$:
 $U$ is a neighbourhood of $x$ disjoint from $\pi(F)$. So $\pi(F)$ is closed.
 
@@ -89,7 +92,10 @@ disjoint open $V\ni y$ and $V'\ni f(x)$; then $f^{-1}(V')\times V$ is a
 neighbourhood of $(x,y)$ disjoint from $G$, so $G$ is closed. Conversely, if
 $G$ is closed and $C\subset Y$ is closed, then
 $f^{-1}(C)=\pi\bigl(G\cap(X\times C)\bigr)$ is the projection of a closed set,
-hence closed by (a). (This direction does not use the Hausdorff property.)
+hence closed by (a). (This direction does not use the Hausdorff property. It
+does use that $Y$ is compact: $f\colon\R\to\R$ with $f(t)=\frac1t$ for $t\ne0$
+and $f(0)=0$ is not continuous, and its graph
+$\{(t,u):tu=1\}\cup\{(0,0)\}$ is closed in $\R^2$.)
 
 % ---------------------------------------------------------------------
 \solution{compactness:exr:unique-cluster}
