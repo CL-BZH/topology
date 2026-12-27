@@ -118,9 +118,9 @@ $\ball xr$ meets $A$ and that every $\ball xr$ meets $A^c$.
   \addplot[name path=lo,draw=none,domain=0:1,samples=80]
     {0.5+0.3*sin(deg(2*pi*x))+0.25*x-0.25};
   \addplot[bookdef!18] fill between[of=up and lo];
-  \addplot[bookdef,dashed,domain=0:1,samples=80]
+  \addplot[bookdef,domain=0:1,samples=80]
     {0.5+0.3*sin(deg(2*pi*x))+0.25*x+0.25};
-  \addplot[bookdef,dashed,domain=0:1,samples=80]
+  \addplot[bookdef,domain=0:1,samples=80]
     {0.5+0.3*sin(deg(2*pi*x))+0.25*x-0.25};
   \addplot[very thick,bookaccent,domain=0:1,samples=80]
     {0.5+0.3*sin(deg(2*pi*x))+0.25*x};
@@ -136,8 +136,8 @@ $\ball xr$ meets $A$ and that every $\ball xr$ meets $A^c$.
 \end{tikzpicture}
 \caption{A closed ball $\cball fr$ in $\Bnd([0,1])$ with the supremum metric
 (\cref{open-closed:ex:balls}~(d)): the functions $g$ whose graphs stay in the
-band of half-width $r$ around the graph of $f$ (shaded, between the dashed
-curves $f-r$ and $f+r$).}
+band of half-width $r$ around the graph of $f$ (shaded, between the green
+curves $f-r$ and $f+r$, which $g$ may touch).}
 \label{open-closed:fig:sup-ball}
 \end{figure}
 
@@ -226,7 +226,7 @@ xr$ is open (\cref{open-closed:fig:ball-open}).
 \begin{tikzpicture}[scale=1.15,>=Stealth]
   \fill[bookaccent!10] (0,0) circle (1.5);
   \draw[thick,bookaccent,dashed] (0,0) circle (1.5);
-  \fill (0,0) circle (1.2pt) node[below left] {$x$};
+  \fill (0,0) circle (1.2pt) node[left=1pt] {$x$};
   \coordinate (y) at (0.75,0.55);
   \fill (y) circle (1.2pt);
   \pgfmathsetmacro{\dxy}{sqrt(0.75^2+0.55^2)}
@@ -234,10 +234,11 @@ xr$ is open (\cref{open-closed:fig:ball-open}).
   \fill[bookdef!25] (y) circle (\s);
   \draw[thick,bookdef,dashed] (y) circle (\s);
   \fill (y) circle (1.2pt) node[above left=-1pt] {$y$};
-  \draw (0,0) -- node[pos=0.2,below right=-1pt,font=\small] {$d(x,y)$} (y);
+  \draw (0,0) -- (y);
+  \node[font=\small] at (0.5,-0.24) {$d(x,y)$};
   \draw[->,bookdef] (y) -- ++(36.25:\s) node[pos=1,above right=-1pt,font=\small] {$s$};
   \draw[->,bookaccent] (0,0) -- (-120:1.5) node[midway,left,font=\small] {$r$};
-  \node[bookaccent] at (-0.65,0.3) {$\ball xr$};
+  \node[bookaccent] at (-0.65,0.45) {$\ball xr$};
 \end{tikzpicture}
 \caption{Why an open ball is open (\cref{open-closed:thm:balls-open}~(i)):
 for $y\in\ball xr$, the ball about $y$ of radius $s=r-d(x,y)$ stays inside
@@ -522,6 +523,8 @@ $\frac12\notin[0,\frac12)$.
 \centering
 \begin{tikzpicture}[x=5cm,y=1cm]
   \draw[thick] (-1.25,0) -- (1.3,0) node[right] {$\R$};
+  \foreach \x/\l in {-1/-1,0/0,0.5/\frac12,1/1}
+    \draw (\x,-0.06) -- (\x,0.06);
   \draw[line width=4pt,gray!40] (0,0) -- (1,0);
   \node[gray,below=13pt,font=\small] at (0.8,0) {$Z=[0,1]$};
   \draw[line width=1.6pt,bookexample] (-1,0.35) -- (0.5,0.35);
@@ -531,9 +534,7 @@ $\frac12\notin[0,\frac12)$.
   \draw[line width=3pt,bookaccent] (0,0) -- (0.5,0);
   \fill[bookaccent] (0,0) circle (2.4pt);
   \draw[bookaccent,fill=white,thick] (0.5,0) circle (2.4pt);
-  \node[bookaccent,below=13pt,font=\small] at (0.25,0) {$U\cap Z=[0,\frac12)$};
-  \foreach \x/\l in {-1/-1,0/0,0.5/\frac12,1/1}
-    \draw (\x,-0.06) -- (\x,0.06);
+  \node[bookaccent,below=13pt,font=\small] at (0.22,0) {$U\cap Z=[0,\frac12)$};
   \foreach \x/\l in {-1/-1,0/0,0.5/\frac12,1/1}
     \node[below,font=\small] at (\x,-0.06) {$\l$};
 \end{tikzpicture}
@@ -637,13 +638,13 @@ $F_i$ is closed.
   \coordinate (x) at (-0.45,-0.4);
   \fill[bookdef!30] (-0.7,-0.6) rectangle (-0.2,-0.2);
   \draw[thick,bookdef,dashed] (-0.7,-0.6) rectangle (-0.2,-0.2);
-  \fill (x) circle (1pt) node[right=1pt,font=\small] {$x$};
+  \fill (x) circle (1pt) node[right,inner sep=2pt,font=\small] {$x$};
   \draw[bookdef,thin] (-0.7,-0.5) -- (-1.3,-0.85) node[left,font=\small]
     {$\ball{x_1}{r_1}\times\ball{x_2}{r_2}$};
   % the three points showing that D is not a product
   \draw[bookpitfall,thin,densely dotted] (0.9,0) -- (0.9,0.9) -- (0,0.9);
-  \fill[bookpitfall] (0.9,0) circle (1.2pt)
-    node[below right=1pt,font=\small] {$(0.9,0)$};
+  \fill[bookpitfall] (0.9,0) circle (1.2pt);
+  \node[bookpitfall,anchor=north west,font=\small] at (1,-0.02) {$(0.9,0)$};
   \fill[bookpitfall] (0,0.9) circle (1.2pt);
   \node[bookpitfall,anchor=south east,font=\small] at (-0.04,0.98) {$(0,0.9)$};
   \draw[bookpitfall,fill=white,thick] (0.9,0.9) circle (1.2pt)
@@ -652,7 +653,8 @@ $F_i$ is closed.
 \caption{Left: the chain of balls in the proof of
 \cref{open-closed:thm:product}, for $\R^2=\R\times\R$ ($n=2$): the square
 $B_{\mu_\infty}(x;\frac r2)$ lies in the diamond $B_{\mu_1}(x;r)$, which lies
-in the disc $B_{\mu_2}(x;r)$, which lies in the square $B_{\mu_\infty}(x;r)$.
+in the disc $B_{\mu_2}(x;r)$, which lies in the square $B_{\mu_\infty}(x;r)$
+(boundaries not included).
 Right: the open unit disc $D$ of $\R^2$ (the dashed circle is not part of
 it). A point $x$ of $D$ has an open rectangle
 $\ball{x_1}{r_1}\times\ball{x_2}{r_2}$ inside $D$ (green), but $D$ is not a
@@ -762,9 +764,14 @@ proves the version with $\diam F_n\to0$ in every complete metric space, and
 \label{open-closed:sec:normed}
 % =====================================================================
 
-In a general metric space, the closure of an open ball can be smaller than
-the closed ball: in a discrete space with at least two points,
-$\ball x1=\{x\}$ is closed, while $\cball x1=X$. In normed spaces, balls behave as in the plane.
+In every metric space, $\cl{\ball xr}\subset\cball xr$, because the closed
+ball is a closed set containing $\ball xr$
+(\cref{open-closed:thm:balls-open}); hence
+$\bd\ball xr=\cl{\ball xr}\setminus\ball xr\subset S(x;r)$. Both inclusions
+can be strict: in a discrete space with at least two points,
+$\ball x1=\{x\}$ is closed and has empty boundary, while $\cball x1=X$ and
+$S(x;1)=X\setminus\{x\}\ne\varnothing$. In normed spaces, balls behave as in
+the plane.
 
 \begin{theorem}[Balls in a normed space]
 \label{open-closed:thm:normed-balls}
@@ -805,8 +812,8 @@ $\interior{\cball xr}=\ball xr$.
   \foreach \t in {0.55,0.75,0.9} {\fill[bookdef] (30:{1.3*\t}) circle (1.1pt);}
   \foreach \t in {1.15,1.35,1.55} {\fill[bookpitfall] (30:{1.3*\t}) circle (1.1pt);}
   \fill (y) circle (1.5pt);
-  \node[above left,font=\small] at (y) {$y$};
-  \node[bookdef,font=\small] at (-28:0.6) {$y_t,\ t<1$};
+  \node[font=\small] at (1.37,0.44) {$y$};
+  \node[bookdef,font=\small] at (0.7,-0.12) {$y_t,\ t<1$};
   \node[bookpitfall,font=\small,anchor=west] at (40:1.95) {$y_t,\ t>1$};
   \node[bookaccent,anchor=south east] at (135:1.35) {$S(x;r)$};
 \end{tikzpicture}
@@ -876,8 +883,8 @@ superspace (Theorem~4.6.2), and his Cantor intersection theorem
 (Theorem~4.7.1) adds a point to a space in which a nest of sets with
 arbitrarily small diameters has empty intersection. The book proves the
 version for closed bounded subsets of $\R$ here and his general form in
-\cref{ch:completeness}. Balls come only in his Chapter~5: their openness and
-closedness (Theorem~5.1.7), closure and interior with balls (5.2.1), open
+\cref{ch:completeness}. Balls come only in his Chapter~5: their openness,
+their closedness and their boundaries (Theorem~5.1.7), closure and interior with balls (5.2.1), open
 sets as unions of balls (5.2.2), balls of subspaces and of $\mu_\infty$
 (5.3.1, 5.3.4), and convexity in normed spaces (5.4.3). He writes $\flat[a;r)$ and
 $\flat[a;r]$ for the open and closed balls.
