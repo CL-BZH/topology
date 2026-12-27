@@ -98,6 +98,10 @@ Summing, $\ell(\gamma)\ge\sum_i\norm{\gamma'(t_i)}(t_i-t_{i-1})-
 $\norm{\gamma'}$, which tends to $\int_a^b\norm{\gamma'}$ as the mesh tends to
 $0$. As $\eps$ is arbitrary, $\ell(\gamma)\ge\int_a^b\norm{\gamma'}$.
 
+For example, for $\gamma(t)=(\cos t,\sin t)$ on $[a,b]$, $\norm{\gamma'(t)}=
+\sqrt{\sin^2t+\cos^2t}=1$, so $\ell(\gamma)=b-a$: on the unit circle, the length
+of an arc is its angle.
+
 % ---------------------------------------------------------------------
 \solution{function-spaces:exr:even}
 Let $f$ be even and continuous on $[-1,1]$, $\eps>0$, and $g(u)=f(\sqrt u)$ on
@@ -141,5 +145,8 @@ Hausdorff, it is normal (Theorem~\ref*{book-separation:thm:normal}), and
 its one-point sets are closed; so Urysohn's lemma
 (Theorem~\ref*{book-separation:thm:urysohn}) gives $f\in\Cont(K)$ with
 $f(x_1)=0$, $f(x_2)=1$. The function $(x,y)\mapsto f(x)\cdot1$ takes the
-values $0$ and $1$ at the two points.
-Stone--Weierstrass gives density.
+values $0$ and $1$ at the two points. So the given functions form a subalgebra
+of $\Cont(K\times L)$ that contains the constants and separates points;
+therefore, by the Stone--Weierstrass theorem
+(Theorem~\ref*{book-function-spaces:thm:stone-weierstrass}), they are dense in
+$\Cont(K\times L)$.
