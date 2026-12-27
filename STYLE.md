@@ -81,12 +81,10 @@ McCluskey & McMaster, whose sections are not numbered.
 
 | Environment | Use | Look |
 |---|---|---|
-| `theorem`, `proposition`, `lemma`, `corollary` | results that are proved | blue left bar |
+| `theorem`, `proposition`, `lemma`, `corollary` | results that are proved. A result that is stated and proved is always in a box, never in a run-in paragraph | blue left bar |
 | `definition` | definitions | green left bar |
 | `example` | worked examples with numbers | orange left bar |
-| `example*` (with a title) | an example or counterexample added without renumbering what follows | orange left bar, unnumbered |
 | `remark` | side comments | unboxed |
-| `proposition*` (with a title) | a result added later, stated and proved like the others, without a number. A result that is stated and proved is always in a box, never in a run-in paragraph | blue left bar, unnumbered |
 | `remark*` (with a title) | a side comment added without renumbering | unboxed, unnumbered |
 | `intuition` | what a definition or result says, in words | blue box "In words" |
 | `keyidea` | the one thing to remember from a section | purple box |
@@ -98,10 +96,12 @@ McCluskey & McMaster, whose sections are not numbered.
 
 ## Unnumbered items and how to cite them
 
-New counterexamples, contrasts and warnings go in unnumbered boxes
-(`pitfall`, `example*`, `proposition*`, `remark*`, a titled `intuition` or
-`keyidea`), so
-that existing results keep their numbers. An unnumbered item that is cited
+Every proposition and every example has a number and a label, and is cited by
+its number. Other books cite these numbers: when a new result changes them,
+the citations of this book in the other books are updated too.
+
+Warnings and comments go in unnumbered boxes (`pitfall`, `remark*`, a titled
+`intuition` or `keyidea`). An unnumbered item that is cited
 gets a title and a label, and is cited by title and page, never by position
 ("the pitfall below", "the remark after Theorem 3"):
 
@@ -115,9 +115,7 @@ the pitfall ``A cover that is not a base''
 
 A paragraph of running text that is cited gets a run-in title in italics,
 `\phantomsection\label{slug:par:name}%` and `\emph{Title.}`. Label kinds:
-`pit` (pitfall), `ex` (example), `prop` (proposition), `rem` (remark), `box`
-(In words), `key`
-(key idea), `par` (titled paragraph or list item). The solutions and the
+`pit` (pitfall), `rem` (remark), `box` (In words), `key` (key idea), `par` (titled paragraph or list item). The solutions and the
 guides cite them with `p.~\pageref*{book-...} of the book`.
 
 ## Figures on the page of their text
