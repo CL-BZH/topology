@@ -149,8 +149,19 @@ After a change, check that no page is left more than about a third blank.
 | $\operatorname{diam} A$ | `\diam` | diameter |
 | $\overline A$, $A^\circ$, $\partial A$ | `\cl{A}`, `\interior{A}`, `\bd A` | closure, interior, boundary |
 | $\mathcal N(x)$ | `\nbhd` | neighbourhoods of $x$ |
-| $\mathcal B(X)$, $C(X)$ | `\Bnd`, `\Cont` | bounded functions, continuous functions |
+| $\mathcal B(X)$, $C(X)$ | `\Bnd`, `\Cont` | bounded functions, continuous functions ($\mathcal B$ alone is a base) |
 | $\mathcal P(X)$ | `\Pow` | power set |
+
+The complete list, with the place where each sign is introduced, is the page
+"Notation" of the book (`book/frontmatter/notation.tex`): a new sign that is
+used in more than one section goes there too. Rules:
+
+- A prime marks a second object of the same kind ($a$ and $a'$, two bases, two
+  norms); it is the derivative only after the name of a function of one real
+  variable. The two uses never meet in one argument.
+- `\log` is the natural logarithm; another base is an index.
+- $\mathbb N$ starts at $1$.
+- `if and only if` is written out in sentences; `\iff` is for formulas.
 
 Where the three books use other symbols, Chapter 1 (for metric notions) and
 Chapter 13 (for topological ones) give the translation once.
