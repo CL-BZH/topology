@@ -26,9 +26,9 @@ member of $\mathcal U$.
 For a metric space $X$, the following are equivalent:
 \begin{tight}
   \item $X$ is compact;
-  \item every family of closed sets with the finite intersection property
-        (all finite subfamilies have non-empty intersection) has non-empty
-        intersection;
+  \item every non-empty family of closed sets with the finite intersection
+        property (any finitely many of its members have non-empty
+        intersection) has non-empty intersection;
   \item $X$ is sequentially compact;
   \item $X$ is complete and totally bounded.
 \end{tight}
@@ -60,8 +60,9 @@ discrete space (bounded, not totally bounded) are not.
 
 \begin{essthm}[3]{Compact subsets}{metric-compactness:prop:subsets}
 A compact subset of a metric space is closed and bounded; a closed subset
-of a compact metric space is compact; finite unions and arbitrary
-intersections of compact subsets of a metric space are compact; a finite
+of a compact metric space is compact; finite unions of compact subsets of a
+metric space, and intersections of arbitrary non-empty families of them, are
+compact; a finite
 product of non-empty metric spaces with any product metric $\mu_p$
 is compact if and only if each factor is.
 \end{essthm}
@@ -99,7 +100,7 @@ Let $X$ be a compact metric space and $Y$ a metric space.
   \item In a metric space $Y$, a compact $K$ and a closed $F$ disjoint from
         it have $\dist(K,F)>0$; if $K\ne\varnothing$, $\dist(y,K)$ is
         attained at a point of $K$, for every $y\in Y$.
-  \item $\Cont(X,Y)=\Cont_b(X,Y)$, and $\Cont(X)$ with the supremum norm is a
+  \item If $X\ne\varnothing$, then $\Cont(X,Y)=\Cont_b(X,Y)$, and $\Cont(X)$ with the supremum norm is a
         Banach space.
 \end{tight}
 \end{essthm}
@@ -130,7 +131,7 @@ if there are $c,C>0$ with $c\norm x\le\norm x'\le C\norm x$ for all $x\in V$.
 On a finite-dimensional vector space all norms are equivalent. Hence every
 finite-dimensional normed space is complete and proper, every
 finite-dimensional subspace of a normed space is closed, and every linear
-map from a finite-dimensional normed space is continuous.
+map from a finite-dimensional normed space to a normed space is continuous.
 \end{essthm}
 
 \begin{essproof}[3]{Compare with $\norm\cdot_\infty$}{metric-compactness:thm:norms}

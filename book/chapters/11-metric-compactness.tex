@@ -5,8 +5,8 @@
 
 \begin{chapterintro}
 Compactness is the property that makes infinite sets behave like finite
-ones. A continuous real function on a finite set has a largest value; on a
-compact set it does too. A sequence in a finite set repeats some value
+ones. A real function on a non-empty finite set has a largest value; a
+continuous real function on a non-empty compact set has one too. A sequence in a finite set repeats some value
 infinitely often; in a compact set it has a convergent subsequence. Two
 definitions compete: every open cover has a finite subcover (the
 topological definition, used in Part~II), and every sequence has a
@@ -58,8 +58,8 @@ subsequence converging in $\R$ (Bolzano--Weierstrass,
 $[0,1]$ is closed: $[0,1]$ is sequentially compact. The main theorem of this
 section says that the two notions are the same in every metric space.
 
-A family of sets has the \emph{finite intersection property} if every finite
-subfamily has non-empty intersection. For example, the intervals
+A non-empty family of sets has the \emph{finite intersection property} if the
+intersection of any finite number, at least one, of its members is non-empty. For example, the intervals
 $(0,\frac1n]$, $n\in\N$, have this property (finitely many of them intersect
 in the smallest one), although their total intersection is empty. Taking
 complements turns covers into intersections, and this property is what
@@ -72,8 +72,8 @@ around the points of the space.
 
 \begin{lemma}[Lebesgue number]
 \label{metric-compactness:lem:lebesgue}
-Let $X$ be sequentially compact and $\mathcal U$ an open cover. There is
-$r>0$, a \emph{Lebesgue number} of $\mathcal U$, such that every ball
+Let $X$ be a sequentially compact metric space and $\mathcal U$ an open cover
+of $X$. There is $r>0$, a \emph{Lebesgue number} of $\mathcal U$, such that every ball
 $\ball xr$ lies in some member of $\mathcal U$.
 \end{lemma}
 
@@ -94,12 +94,18 @@ $\ball{x_k}{\frac1k}\subset\ball x\eps\subset U$, which contradicts the
 choice of $x_k$.
 \end{proof}
 
-Sequential compactness is needed. The cover of $(0,1]$ by the sets
+Sequential compactness cannot be dropped. The cover of $(0,1]$ by the sets
 $(\frac1n,1]$, $n\ge2$, has no Lebesgue number: for every $r\in(0,1)$, the
-ball of $(0,1]$ of centre $\frac r2$ and radius $r$ is $(0,\frac{3r}2)$,
-which contains points smaller than $\frac1n$ for every $n$, so it lies in
-none of the sets $(\frac1n,1]$. \Cref{metric-compactness:fig:lebesgue}
-shows an open cover of a rectangle of the plane and a radius $r$ that is a
+ball of $(0,1]$ of centre $\frac r2$ and radius $r$ is
+$(0,1]\cap(0,\frac{3r}2)$, which contains points smaller than $\frac1n$ for
+every $n$, so it lies in none of the sets $(\frac1n,1]$; and for $r\ge1$ the
+ball of centre $\frac12$ and radius $r$ is all of $(0,1]$. The hypothesis is
+sufficient, not necessary: in an infinite discrete space every ball of radius
+$1$ is a single point, so $1$ is a Lebesgue number of every open cover,
+although the space is not sequentially compact.
+
+\Needspace{17\baselineskip}
+\Cref{metric-compactness:fig:lebesgue} shows an open cover of a rectangle of the plane and a radius $r$ that is a
 Lebesgue number of this cover.
 
 \begin{figure}[H]
@@ -108,23 +114,23 @@ Lebesgue number of this cover.
   \fill[gray!8] (0,0) rectangle (4,2.5);
   \draw[thick] (0,0) rectangle (4,2.5);
   \node[font=\small,anchor=north east] at (4,2.5) {$X$};
-  \draw[bookaccent,thick,fill=bookaccent,fill opacity=0.08] (0.6,0.6) circle
-  (1.15);
-  \draw[bookdef,thick,fill=bookdef,fill opacity=0.08] (1.9,1.7) circle (1.15);
-  \draw[bookexample,thick,fill=bookexample,fill opacity=0.08] (3.3,0.8) circle
+  % tools/figure_data.py checks that r = 0.28 is a Lebesgue number
+  \draw[bookaccent,thick,fill=bookaccent,fill opacity=0.08] (0.55,0.6) circle
+  (1.25);
+  \draw[bookdef,thick,fill=bookdef,fill opacity=0.08] (2,1.85) circle (1.25);
+  \draw[bookexample,thick,fill=bookexample,fill opacity=0.08] (3.35,0.65)
+  circle (1.25);
+  \draw[bookkey,thick,fill=bookkey,fill opacity=0.08] (0.6,1.95) circle (1.2);
+  \draw[bookpitfall,thick,fill=bookpitfall,fill opacity=0.08] (3.4,1.95) circle
   (1.2);
-  \draw[bookkey,thick,fill=bookkey,fill opacity=0.08] (0.7,2.2) circle (0.95);
-  \draw[bookpitfall,thick,fill=bookpitfall,fill opacity=0.08] (3.4,2.3) circle
-  (0.8);
   \draw[bookaccent!60!black,thick,fill=bookaccent!40,fill opacity=0.08]
-  (1.9,0.2) circle (0.9);
+  (1.95,0.55) circle (1.2);
   \foreach \c in {(1.25,1.05),(2.6,0.45),(3.55,1.9),(0.35,1.7)} {
     \fill[black] \c circle (0.9pt); \draw[very thick] \c circle (0.28);}
   \draw[<->] (1.25,1.05) -- ++(0.28,0) node[right,font=\scriptsize] {$r$};
 \end{tikzpicture}
 \caption{A Lebesgue number (\cref{metric-compactness:lem:lebesgue}). The open
-discs (coloured) cover the rectangle $X$. For a small enough radius $r$,
-every ball of radius $r$ about a point of $X$ (four are drawn, in black) lies
+discs (coloured) cover the rectangle $X$. For the radius $r$ drawn, every ball of radius $r$ about a point of $X$ (four are drawn, in black) lies
 entirely inside one of the discs, wherever its centre is, even near the
 places where the discs overlap.}
 \label{metric-compactness:fig:lebesgue}
@@ -146,14 +152,15 @@ For a metric space $X$, the following are equivalent:
 We prove (i)$\Rightarrow$(ii)$\Rightarrow$(iii), then
 (iii)$\Leftrightarrow$(iv), and finally (iii)$\Rightarrow$(i).
 
-(i)$\Rightarrow$(ii): We prove the contrapositive of (ii): a family
+(i)$\Rightarrow$(ii): We prove (ii) by contraposition: a non-empty family
 $(F_i)_{i\in I}$ of closed sets with empty intersection does not have the
 finite intersection property. The complements $X\setminus F_i$ are open, and
 \[
   \bigcup_{i\in I}(X\setminus F_i)=X\setminus\bigcap_{i\in I}F_i=X ,
 \]
 so they form an open cover of $X$. By (i) there is a finite subcover
-$X\setminus F_{i_1},\dots,X\setminus F_{i_k}$; taking complements again,
+$X\setminus F_{i_1},\dots,X\setminus F_{i_k}$, with $k\ge1$ (if $X=\varnothing$,
+take any one of the sets); taking complements again,
 $F_{i_1}\cap\dots\cap F_{i_k}=\varnothing$: a finite subfamily has empty
 intersection.
 
@@ -228,18 +235,18 @@ metric to one with the same open sets.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=9cm,y=0.55cm]
-\foreach \n in {2,...,9} {
+\foreach \n in {2,...,6} {
   \draw[line width=2.2pt,bookaccent] ({1/\n},-\n) -- (1,-\n);
   \draw[bookaccent,fill=white,thick] ({1/\n},-\n) circle (2.4pt);
   \fill[bookaccent] (1,-\n) circle (2.4pt);
   \node[left,font=\small] at (-0.03,-\n) {$(\frac1{\n},1]$};}
-  \node[left,font=\small] at (-0.03,-10.4) {$\vdots$};
-  \draw[line width=2.2pt,bookdef] (0,-12) -- (1,-12);
-  \draw[bookdef,fill=white,thick] (0,-12) circle (2.6pt);
-  \fill[bookdef] (1,-12) circle (2.4pt);
-  \node[left,font=\small,bookdef] at (-0.03,-12) {$(0,1]$};
-  \draw[dashed,bookpitfall] (0,-1) -- (0,-13) node[below,font=\small] {$0$};
-  \draw[dashed] (1,-1) -- (1,-13) node[below,font=\small] {$1$};
+  \node[left,font=\small] at (-0.03,-7.2) {$\vdots$};
+  \draw[line width=2.2pt,bookdef] (0,-8.8) -- (1,-8.8);
+  \draw[bookdef,fill=white,thick] (0,-8.8) circle (2.6pt);
+  \fill[bookdef] (1,-8.8) circle (2.4pt);
+  \node[left,font=\small,bookdef] at (-0.03,-8.8) {$(0,1]$};
+  \draw[dashed,bookpitfall] (0,-1.3) -- (0,-9.5) node[below,font=\small] {$0$};
+  \draw[dashed] (1,-1.3) -- (1,-9.5) node[below,font=\small] {$1$};
 \end{tikzpicture}
 \caption{The open cover of $(0,1]$ by the sets $(\frac1n,1]$, $n\ge2$
 (\cref{metric-compactness:ex:compact}~(c)). They increase, so finitely many
@@ -278,8 +285,8 @@ corresponding traces form a finite subcover.
 \begin{enumerate}[label=(\roman*)]
   \item A compact subset of a metric space is closed and bounded.
   \item A closed subset of a compact space is compact.
-  \item Finite unions and arbitrary intersections of compact subsets are
-        compact.
+  \item Finite unions of compact subsets, and intersections of arbitrary
+        non-empty families of compact subsets, are compact.
   \item A product $X_1\times\dots\times X_k$ of non-empty spaces, with any
         $\mu_p$, is compact if and only if each $X_i$ is.
 \end{enumerate}
@@ -333,11 +340,14 @@ subsequence $(x^{(n_l)})_l$ converges in the product; therefore, by
 in $X_i$.
 \end{proof}
 
-Statement (i) has no converse in general
+In (iv), ``non-empty'' is used for the second implication only, where it
+cannot be dropped: $\R\times\varnothing=\varnothing$ is compact and $\R$ is
+not. Statement (i) has no converse in general
 (see the pitfall ``Closed and bounded is not compact in general'',
-p.~\pageref{metric-compactness:pit:closed-bounded}), and in (iii) the union
-must be finite: $\R$ is the
-union of the compact sets $[-n,n]$.
+p.~\pageref{metric-compactness:pit:closed-bounded}), and in (iii) the word
+``finite'' cannot be dropped: $\R$ is the union of the compact sets $[-n,n]$,
+$n\in\N$. The intersection of the empty family, which is $X$ by convention, is
+compact only if $X$ is.
 
 \begin{theorem}[Heine--Borel]
 \label{metric-compactness:thm:heine-borel}
@@ -418,21 +428,25 @@ hypothesis is used. On the non-compact interval $(0,1)$, the continuous
 function $x\mapsto x$ is bounded and has neither a largest nor a smallest
 value; on $(0,1]$, $x\mapsto\frac1x$ is continuous and unbounded; on $\R$,
 $\arctan$ is continuous and bounded and does not attain its supremum
-$\frac\pi2$. And on the compact interval $[0,1]$, the discontinuous function
-equal to $x$ on $[0,1)$ and to $0$ at $1$ has supremum $1$, not attained.
+$\frac\pi2$. On the compact interval $[0,1]$, the discontinuous function
+equal to $x$ on $[0,1)$ and to $0$ at $1$ has supremum $1$, not attained. And
+on the empty space, which is compact, there is no point at which an extreme
+value could be attained.
 
 \begin{corollary}[More consequences]
 \label{metric-compactness:cor:consequences}
 Let $X$ be compact.
 \begin{enumerate}[label=(\roman*)]
-  \item Every continuous map from $X$ is uniformly continuous
-        (\cref{uniform-continuity:thm:heine-cantor}).
-  \item A continuous bijection $f\colon X\to Y$ is a homeomorphism.
+  \item Every continuous map from $X$ to a metric space is uniformly
+        continuous (\cref{uniform-continuity:thm:heine-cantor}).
+  \item A continuous bijection $f\colon X\to Y$ onto a metric space $Y$ is a
+        homeomorphism.
   \item Let $Y$ be a metric space. If $K\subset Y$ is compact and
         $F\subset Y$ is closed and disjoint from $K$, then $\dist(K,F)>0$;
         and, if $K\ne\varnothing$, $\dist(y,K)$ is attained at some point
         of $K$, for every $y\in Y$.
-  \item $\Cont(X,Y)=\Cont_b(X,Y)$: continuous maps on $X$ are bounded, and
+  \item If $X\ne\varnothing$ and $Y$ is a metric space, then
+        $\Cont(X,Y)=\Cont_b(X,Y)$: continuous maps on $X$ are bounded; and
         $\Cont(X)$ with the supremum norm is a Banach space.
 \end{enumerate}
 \end{corollary}
@@ -460,18 +474,20 @@ the compact set $K$, at some $k_0\in K$, so $m=\varphi(k_0)>0$. Hence, by
 \[
   \dist(K,F)=\inf_{k\in K}\dist(k,F)=m>0 .
 \]
-For the second statement, fix $y\in Y$; the function $k\mapsto d(y,k)$ is
-continuous on the non-empty compact set $K$, so it attains its minimum,
-which is $\inf_{k\in K}d(y,k)=\dist(y,K)$.
+For the second statement, fix $y\in Y$. The function $k\mapsto d(y,k)$ is
+continuous on the non-empty compact set $K$
+(\cref{convergence:prop:metric-continuous}); therefore, by
+\cref{metric-compactness:cor:extreme}, it attains its minimum, which is $\inf_{k\in K}d(y,k)=\dist(y,K)$.
 
 (iv) Let $f\colon X\to Y$ be continuous. Then $f(X)$ is compact
 (\cref{metric-compactness:thm:image}), hence bounded
 (\cref{metric-compactness:prop:subsets}~(i)): $f$ is bounded. So
 $\Cont(X,Y)=\Cont_b(X,Y)$, and for $Y=\R$ this space is complete for the
-supremum norm (\cref{completeness:thm:functions}).
+supremum norm (\cref{completeness:thm:functions}~(ii), since $X\ne\varnothing$
+and $\R$ is complete).
 \end{proof}
 
-Compactness is needed in each statement.
+Compactness cannot be dropped in any of the statements.
 \begin{itemize}
   \item For (i): $x\mapsto x^2$ is continuous and not uniformly continuous
         on $\R$ (\cref{uniform-continuity:ex:uniform}).
@@ -483,7 +499,12 @@ Compactness is needed in each statement.
         distance is $0$: the points $(t,\frac1t)\in H$ and $(t,0)\in L$ are
         at distance $\frac1t$, which tends to $0$ as $t\to\infty$
         (\cref{metric-compactness:fig:hyperbola}). The infimum $0$ is not
-        attained, since the sets are disjoint.
+        attained, since the sets are disjoint. That $F$ is closed cannot be
+        dropped either: for $K=\{0\}$ and $F=(0,1]$ in $\R$, $\dist(K,F)=0$.
+        And $\dist(0,(0,1])=0$ is not attained at a point of $(0,1]$, which
+        is not compact.
+  \item For (iv): the function $x\mapsto x$ is continuous and not bounded on
+        $\R$.
 \end{itemize}
 
 \begin{figure}[H]
@@ -520,14 +541,20 @@ compact; if one of them were, the distance would be positive
 \begin{mlthread}[Existence of optimal models]
 ``A continuous loss on a compact set attains its minimum'' is the most
 common existence argument in machine learning theory. If the parameters are
-constrained to a closed ball of $\R^n$ (weight decay as a hard constraint,
-or a box), the minimum of a continuous training loss exists by
-\cref{metric-compactness:cor:extreme}. Without a constraint, the
-argument needs \emph{coercivity}, $\mathcal L(\theta)\to\infty$ as
-$\norm\theta\to\infty$: then the minimum over $\R^n$ is the minimum over a
-large closed ball. Logistic regression on linearly separable data is the
-standard example where coercivity fails and no minimizer exists: the loss
-decreases forever as $\norm\theta\to\infty$.
+constrained to a closed ball of $\R^n$ (weight decay as a hard constraint)
+or to a closed box, the minimum of a continuous training loss $\mathcal L$
+exists by \cref{metric-compactness:cor:extreme}. Without a constraint, a
+sufficient condition is \emph{coercivity}, $\mathcal L(\theta)\to\infty$ as
+$\norm\theta\to\infty$: there is $R>0$ with $\mathcal L(\theta)>\mathcal L(0)$
+whenever $\norm\theta>R$, so the minimum of $\mathcal L$ over the compact ball
+$\cball0R$, which is at most $\mathcal L(0)$, is the minimum over $\R^n$.
+Coercivity is not necessary (a constant loss has minimizers), but without it
+there may be no minimizer. Logistic regression is the standard example, for
+data $x_i\in\R^n$, $y_i\in\{-1,1\}$ that are separated by some $\theta_0$, that
+is, $y_i\inner{\theta_0}{x_i}>0$ for every $i$. The loss
+$\mathcal L(\theta)=\sum_i\log(1+e^{-y_i\inner\theta{x_i}})$ is positive
+everywhere, and $\mathcal L(t\theta_0)\to0$ as $t\to\infty$: its infimum $0$ is
+not attained.
 \end{mlthread}
 
 % =====================================================================
@@ -546,10 +573,10 @@ For a metric space $X$, the following are equivalent:
 \begin{enumerate}[label=(\roman*)]
   \item $X$ is proper;
   \item every closed bounded subset of $X$ is compact;
-  \item every bounded sequence has a convergent subsequence;
+  \item every bounded sequence in $X$ has a subsequence converging in $X$;
   \item $X$ is complete and every bounded subset is totally bounded.
 \end{enumerate}
-$\R^n$ and its closed subsets are proper.
+$\R^n$ (with any $d_p$) and its closed subsets are proper.
 \end{proposition}
 
 \begin{proof}
@@ -596,7 +623,7 @@ this space is not compact.
 \label{metric-compactness:thm:nearest}
 Let $X$ be proper and $A\subset X$ closed and non-empty. Every $x\in X$ has a
 nearest point in $A$: some $a\in A$ has $d(x,a)=\dist(x,A)$. In particular,
-this holds for closed subsets of $\R^n$.
+this holds for non-empty closed subsets of $\R^n$ (with any $d_p$).
 \end{theorem}
 
 \begin{proof}
@@ -614,6 +641,10 @@ inequality holds for the points of $A$ outside $K$: if $a\in A\setminus K$,
 then $a\notin\cball x{r+1}$, so $d(x,a)>r+1\ge d(x,a_0)$. Hence
 $d(x,a_0)\le d(x,a)$ for every $a\in A$, and $d(x,a_0)=\dist(x,A)$.
 \end{proof}
+
+\Needspace{18\baselineskip}
+\Cref{metric-compactness:fig:nearest} shows the compact set $K$ of the proof in
+the plane.
 
 \begin{figure}[H]
 \centering
@@ -646,7 +677,8 @@ $d(x,\cdot)$ attains its minimum on $K$ at a nearest point $a$.}
 
 A nearest point need not be unique: every point of the unit circle of
 $\R^2$ is a nearest point of the circle to the origin.
-In Euclidean $\R^n$, if $A$ is moreover convex, the nearest point is unique
+In Euclidean $\R^n$, if $A$ is closed, non-empty and convex, the nearest point
+is unique
 (\cref{metric-compactness:exr:convex}). This is the projection $P_A$ used
 by projected gradient descent, $\theta_{k+1}=P_A(\theta_k-\eta
 \nabla\mathcal L(\theta_k))$, to keep iterates in a constraint set $A$.
@@ -666,12 +698,25 @@ $X$ is \emph{locally compact} if every point has a compact closed ball
 $\cball xr$, $r>0$, around it.
 \end{definition}
 
-Equivalently, every point $x$ has an open neighbourhood with compact closure.
-If $\cball xr$ is compact, $\ball xr$ is such a neighbourhood: its closure is
-a closed subset of $\cball xr$, hence compact
-(\cref{metric-compactness:prop:subsets}). Conversely, if $U\ni x$ is open
-with $\cl U$ compact, choose $\ball x{2r}\subset U$; then $\cball xr\subset
-\cl U$ is closed in a compact set, hence compact.
+\begin{proposition*}[Local compactness by open neighbourhoods]
+\pagelabel{metric-compactness:prop:local}
+A metric space $X$ is locally compact if and only if every point $x\in X$
+lies in an open set $U$ whose closure $\cl U$ is compact.
+\end{proposition*}
+
+\begin{proof}
+Suppose that $\cball xr$ is compact, with $r>0$. The set $U=\ball xr$ is open
+and contains $x$. The closed set $\cball xr$ contains $\ball xr$, so it
+contains $\cl U$; thus $\cl U$ is a closed subset of the compact set
+$\cball xr$, and, by \cref{metric-compactness:prop:subsets}~(ii), $\cl U$ is
+compact.
+
+Conversely, let $U$ be open with $x\in U$ and $\cl U$ compact. There is $r>0$
+with $\ball x{2r}\subset U$. Then
+$\cball xr\subset\ball x{2r}\subset U\subset\cl U$, so $\cball xr$ is a closed
+subset of the compact set $\cl U$; therefore, by
+\cref{metric-compactness:prop:subsets}~(ii), $\cball xr$ is compact.
+\end{proof}
 
 Proper spaces are locally compact; so are open subsets of $\R^n$ (take a
 small closed ball inside) and discrete spaces (the ball $\cball x{\frac12}$
@@ -695,24 +740,48 @@ Two norms on a vector space are \emph{equivalent} if there are constants
 $c,C>0$ with $c\norm x\le\norm x'\le C\norm x$ for all $x$.
 \end{definition}
 
-The two inequalities are used in the form
+\begin{proposition*}[What equivalent norms share]
+\pagelabel{metric-compactness:prop:equivalent-norms}
+Equivalence is an equivalence relation on the set of norms of a vector space
+$V$. Two equivalent norms on $V$ have the same open sets, the same bounded
+sets, the same Cauchy sequences, and the same convergent sequences with the
+same limits. Hence, if $V$ is complete, or proper, for one of them, it is so
+for the other; and a map from $V$ to a metric space that is continuous for one
+of them is continuous for the other.
+\end{proposition*}
+
+\begin{proof}
+\emph{Equivalence relation.} It is reflexive ($c=C=1$) and symmetric: if
+$c\norm x\le\norm x'\le C\norm x$ for all $x$, then
+$\frac1C\norm x'\le\norm x\le\frac1c\norm x'$ for all $x$. It is transitive:
+if moreover $c_1\norm x'\le\norm x''\le C_1\norm x'$ for all $x$, then
+$c_1c\norm x\le\norm x''\le C_1C\norm x$ for all $x$.
+
+\emph{Open sets.} The inequalities, applied to $x-y$, compare the two
+distances:
 \[
-  c\norm{x-y}\le\norm{x-y}'\le C\norm{x-y}\qquad\text{for all }x,y,
+  c\norm{x-y}\le\norm{x-y}'\le C\norm{x-y}\qquad\text{for all }x,y\in V .
 \]
-which compares the two distances. In terms of balls, with $B$ and $B'$ the
-balls of the two norms: $B(x;\frac rC)\subset B'(x;r)$ and
-$B'(x;cr)\subset B(x;r)$. So equivalent norms have the same open sets
-(\cref{open-closed:prop:same-topology}). They also have the same bounded
-sets, the same Cauchy sequences and the same convergent sequences, with the
-same limits: for instance, if $\norm{x_n-x}\to0$ then
-$\norm{x_n-x}'\le C\norm{x_n-x}\to0$, and conversely
-$\norm{x_n-x}\le\frac1c\norm{x_n-x}'$. Hence a space is complete for one
-norm if and only if it is complete for the other, and a linear map is
-continuous for one if and only if it is for the other, continuity being
-tested by sequences (\cref{continuity:thm:global}~(vi)). Equivalence of
-norms is an equivalence relation: it is reflexive ($c=C=1$), symmetric
-($\frac1C\norm x'\le\norm x\le\frac1c\norm x'$) and transitive (multiply the
-constants). On $\R^n$, the $p$-norms are equivalent to each other
+Let $B$ and $B'$ be the balls of $\norm\cdot$ and $\norm\cdot'$. If
+$\norm{x-y}<\frac rC$, then $\norm{x-y}'<r$; if $\norm{x-y}'<cr$, then
+$\norm{x-y}<r$. So $B(x;\frac rC)\subset B'(x;r)$ and
+$B'(x;cr)\subset B(x;r)$ for all $x\in V$ and $r>0$; therefore, by
+\cref{open-closed:prop:same-topology}, the two norms have the same open sets.
+
+\emph{Bounded sets and sequences.} By the same two inequalities, a set of
+diameter at most $D$ for $\norm\cdot$ has diameter at most $CD$ for
+$\norm\cdot'$; if $\norm{x_n-x}\to0$, then
+$\norm{x_n-x}'\le C\norm{x_n-x}\to0$; and if $\norm{x_m-x_n}<\frac\eps C$ for
+all $m,n\ge N$, then $\norm{x_m-x_n}'<\eps$ for these $m,n$. Since equivalence
+is symmetric, the converse statements hold too.
+
+\emph{Consequences.} Completeness is a statement about Cauchy and convergent
+sequences. By \cref{metric-compactness:prop:proper}~(iii), being proper is a
+statement about bounded and convergent sequences. By
+\cref{continuity:thm:global}~(ii), continuity is a statement about open sets.
+\end{proof}
+
+On $\R^n$, the $p$-norms are equivalent to each other
 (\cref{metric-spaces:prop:norm-comparison}); the next theorem says much
 more.
 
@@ -721,19 +790,21 @@ more.
 On a finite-dimensional vector space, all norms are equivalent. Consequently
 every finite-dimensional normed space is complete and proper, every
 finite-dimensional subspace of a normed space is closed, and every linear map
-from a finite-dimensional normed space is continuous.
+from a finite-dimensional normed space to a normed space is continuous.
 \end{theorem}
 
 \begin{proof}
 \emph{Step 1: reduction.} If the space $V$ is $\{0\}$, it has only one norm
-and there is nothing to prove; let its dimension be $n\ge1$. Choose a basis
+and is a single point, for which all the statements hold; let its dimension
+be $n\ge1$. Choose a basis
 $v_1,\dots,v_n$ of $V$; the map
 $\varphi\colon\K^n\to V$, $\varphi(x)=\sum_ix_iv_i$, is a linear bijection.
 If $N$ is a norm on $V$, then $x\mapsto N(\varphi(x))$ is a norm on $\K^n$,
 and two norms $N,N'$ on $V$ satisfy $cN\le N'\le CN$ on $V$ if and only if
-the corresponding norms on $\K^n$ satisfy the same inequalities. So we may
-assume $V=\K^n$. Since equivalence of norms is an equivalence relation, it
-suffices to show that every norm $\norm\cdot$ on $\K^n$ is equivalent to
+the corresponding norms on $\K^n$ satisfy the same inequalities, because every
+$v\in V$ is some $\varphi(x)$. So, for the equivalence of the norms, we may
+assume $V=\K^n$. Since equivalence of norms is an equivalence relation
+(p.~\pageref{metric-compactness:prop:equivalent-norms}), it suffices to show that every norm $\norm\cdot$ on $\K^n$ is equivalent to
 $\norm\cdot_\infty$: we look for constants $m,M>0$ with
 \[
   m\norm x_\infty\le\norm x\le M\norm x_\infty\qquad\text{for all }x\in\K^n .
@@ -753,7 +824,8 @@ $x\mapsto\norm x$ is $M$-Lipschitz, hence continuous, on the metric space
 $(\K^n,\norm\cdot_\infty)$.
 
 \emph{Step 3: the lower bound.} Let $S=\{x\in\K^n:\norm x_\infty=1\}$, the
-unit sphere of $\norm\cdot_\infty$. It is closed and bounded in
+unit sphere of $\norm\cdot_\infty$. It contains $e_1$, and it is closed and
+bounded in
 $(\K^n,\norm\cdot_\infty)$, hence compact: for $\K=\R$ by the Heine--Borel
 theorem; for $\K=\C$, $S$ is a closed subset of the product of $n$ closed
 unit discs of $\C=\R^2$, which is compact by
@@ -770,19 +842,37 @@ belongs to $S$, so
 and this inequality also holds for $x=0$
 (\cref{metric-compactness:fig:norms}).
 
-\emph{Step 4: consequences.} $(\K^n,\norm\cdot_\infty)$ is complete
-(\cref{convergence:thm:R-complete}) and proper (Heine--Borel); for $\K=\C$,
-argue coordinatewise as in Step~3, viewing $\C^n$ as a product of $n$
-Euclidean planes (\cref{convergence:prop:cauchy-sub-prod,%
-metric-compactness:prop:subsets}). These
-properties pass to equivalent norms, which have the same Cauchy sequences,
-convergent sequences and bounded sets. A finite-dimensional subspace of a
-normed space is complete for the restricted norm, hence closed
-(\cref{completeness:thm:subsets}). A linear map $T$ from $\K^n$ is continuous
-for $\norm\cdot_\infty$ (\cref{continuity:ex:linear}), hence for every
-equivalent
-norm.
+\emph{Step 4: complete and proper.} For $\K=\R$, $(\R^n,\norm\cdot_\infty)$ is
+complete (\cref{convergence:thm:R-complete}) and proper
+(\cref{metric-compactness:prop:proper}). For $\K=\C$, view
+$(\C^n,\norm\cdot_\infty)$ as a product of $n$ Euclidean planes: a Cauchy
+sequence of $\C^n$ has Cauchy coordinate sequences
+(\cref{convergence:prop:cauchy-sub-prod}~(ii)), which converge in $\C$, so the
+sequence converges (\cref{convergence:thm:product}); and a closed ball
+$\cball ar$ of $\C^n$ is the product of the $n$ closed discs
+$\cball{a_i}r$ of $\C$, which are compact, so the ball is compact
+(\cref{metric-compactness:prop:subsets}~(iv)). By Steps~2 and~3 and the
+proposition ``What equivalent norms share''
+(p.~\pageref{metric-compactness:prop:equivalent-norms}), $\K^n$ is complete
+and proper for every norm. Now let $N$ be a norm on $V$, and let $\varphi$ be
+the map of Step~1. Since $N(\varphi(x)-\varphi(y))=N(\varphi(x-y))$, $\varphi$
+is an isometry from $\K^n$, with the norm $x\mapsto N(\varphi(x))$, onto
+$(V,N)$; therefore $(V,N)$ is complete and proper.
+
+\emph{Step 5: subspaces and linear maps.} A finite-dimensional subspace $W$ of
+a normed space is, with the restricted norm, a finite-dimensional normed
+space, hence complete by Step~4; therefore, by
+\cref{completeness:thm:subsets}~(i), $W$ is closed. Let $T$ be a linear map
+from $(V,N)$ to a normed space. The map $T\circ\varphi$ is linear on $\K^n$,
+hence continuous for $\norm\cdot_\infty$ (\cref{continuity:ex:linear}~(a)),
+and also for the equivalent norm $x\mapsto N(\varphi(x))$, for which
+$\varphi^{-1}$ is an isometry. Hence $T=(T\circ\varphi)\circ\varphi^{-1}$ is
+continuous, as a composition of continuous maps.
 \end{proof}
+
+\Needspace{21\baselineskip}
+\Cref{metric-compactness:fig:norms} shows the constants $m$ and $M$ for the norm
+$\norm\cdot_1$ of $\R^2$.
 
 \begin{figure}[H]
 \centering
@@ -821,9 +911,15 @@ not equivalent; $\Cont[0,1]$ is complete for the first and not for the
 second (\cref{completeness:ex:complete}~(e)). The polynomials form a
 subspace of $(\Cont[0,1],\norm\cdot_\infty)$ that is not closed
 (\cref{completeness:exr:d1}), and differentiation is a linear map on the
-polynomials that is not continuous (\cref{continuity:ex:linear}~(b)). What
-breaks in the proof is Step~3: the unit sphere is no longer compact, as
-Riesz's theorem below shows.
+polynomials that is not continuous (\cref{continuity:ex:linear}~(b)). Two
+steps of the proof break. Step~2 uses a finite basis: on the polynomials,
+$\norm p=\norm p_\infty+\norm{p'}_\infty$ is a norm for which no inequality
+$\norm p\le M\norm p_\infty$ holds, since $p(x)=x^k$ has $\norm p_\infty=1$ and
+$\norm p=1+k$. Step~3 uses the compactness of the unit sphere: for
+$\norm\cdot_1$ on $\Cont[0,1]$ the bound of Step~2 holds, with $M=1$, but the
+unit sphere of $\norm\cdot_\infty$ is not compact (see the proof of Riesz's
+theorem below), and on this sphere $\norm\cdot_1$ has the infimum $0$, not
+attained.
 
 The lemma that prepares Riesz's theorem says that, outside a closed proper
 subspace $W$, there are unit vectors that are almost as far from $W$ as a
@@ -858,6 +954,9 @@ using $\norm{z-w'}\ge\dist(z,W)=\delta$ and then
 $\norm{z-w}\le\frac\delta\theta$. As $u\in W$ is arbitrary,
 $\dist(x,W)\ge\theta$.
 \end{proof}
+
+\Needspace{17\baselineskip}
+\Cref{metric-compactness:fig:riesz} shows the construction of $x$ in the plane.
 
 \begin{figure}[H]
 \centering
@@ -975,11 +1074,11 @@ via the ``tapioca lemma'' 4.17, their version of the Lebesgue number.
         (Heine--Borel). Closed subsets, finite unions and finite products of
         compact sets are compact.
   \item Continuous images of compact sets are compact; continuous real
-        functions on compact sets attain their extremes and are uniformly
-        continuous; continuous bijections from compact spaces are
-        homeomorphisms.
-  \item In a proper space (closed balls compact), such as $\R^n$, closed sets
-        have nearest points.
+        functions on non-empty compact sets attain their extremes; continuous
+        maps between metric spaces are uniformly continuous if the domain is
+        compact, and homeomorphisms if they are moreover bijective.
+  \item In a proper space (closed balls compact), such as $\R^n$, every point
+        has a nearest point in each non-empty closed set.
   \item All norms on a finite-dimensional space are equivalent; a normed
         space is finite-dimensional iff its closed unit ball is compact.
 \end{itemize}
@@ -1018,7 +1117,8 @@ parallelogram law.}
 
 \begin{exercise}[Nested compact sets]
 \label{metric-compactness:exr:nested}
-Let $K_1\supset K_2\supset\cdots$ be non-empty compact sets. Show that
+Let $K_1\supset K_2\supset\cdots$ be non-empty compact subsets of a metric
+space. Show that
 $K=\bigcap_nK_n$ is non-empty and compact, and that if $U$ is open and
 contains $K$, then $K_n\subset U$ for some $n$.
 \end{exercise}

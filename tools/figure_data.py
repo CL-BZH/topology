@@ -176,6 +176,21 @@ def _():
 
 
 # ----------------------------------------------------------------- Part II
+@fig('metric-compactness:fig:lebesgue')
+def _():
+    # discs (centre, radius) and the radius r of the figure; r is a Lebesgue
+    # number: every point of [0,4] x [0,2.5] is at distance at least r from
+    # the outside of one of the discs that contain it (grid of step 1/200,
+    # a function that is 1-Lipschitz, so the margin 0.01 suffices)
+    D = [(0.55, 0.6, 1.25), (2, 1.85, 1.25), (3.35, 0.65, 1.25),
+         (0.6, 1.95, 1.2), (3.4, 1.95, 1.2), (1.95, 0.55, 1.2)]
+    r = 0.28
+    x, y = np.meshgrid(np.linspace(0, 4, 801), np.linspace(0, 2.5, 501))
+    depth = np.max([R - np.hypot(x - a, y - b) for a, b, R in D], axis=0)
+    assert depth.min() >= r + 0.01, depth.min()
+    return [r]
+
+
 @fig('metric-compactness:fig:nearest')
 def _():
     t = np.linspace(0, 2 * math.pi, 2000001)

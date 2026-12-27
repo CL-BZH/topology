@@ -32,8 +32,11 @@ and it lies in $[0,1]\times[-1,1]$; compact.
 
 % ---------------------------------------------------------------------
 \solution{metric-compactness:exr:distance}
-$K\times L$ is compact (Proposition~\ref*{book-metric-compactness:prop:subsets}~(iv)),
-and $(k,l)\mapsto d(k,l)$ is continuous on it
+$K\times L$, with the metric $\mu_\infty$, is compact
+(Proposition~\ref*{book-metric-compactness:prop:subsets}~(iv)). The function
+$(k,l)\mapsto d(k,l)$ is continuous on it: if $(k_n,l_n)\to(k,l)$, then
+$k_n\to k$ and $l_n\to l$
+(Theorem~\ref*{book-convergence:thm:product}), so $d(k_n,l_n)\to d(k,l)$
 (Proposition~\ref*{book-convergence:prop:metric-continuous}). By
 Corollary~\ref*{book-metric-compactness:cor:extreme} it attains its minimum, which is
 $\dist(K,L)$, and on $K\times K$ its maximum, which is $\diam K$.
@@ -48,19 +51,23 @@ so
 \[
   \norm{x-m}^2=r^2-\tfrac14\norm{a-b}^2 .
 \]
-Since $\norm{x-m}\ge r$, $\norm{a-b}=0$.
+Since $m\in A$, $\norm{x-m}\ge r$; so $\frac14\norm{a-b}^2\le0$, that is, $a=b$.
 
 % ---------------------------------------------------------------------
 \solution{metric-compactness:exr:nested}
-The $K_n$ are closed subsets of the compact space $K_1$, and any finite
-subfamily has intersection equal to the smallest member, which is non-empty.
+The $K_n$ are closed in the metric space
+(Proposition~\ref*{book-metric-compactness:prop:subsets}~(i)), hence closed
+subsets of the compact space $K_1$, and the intersection of finitely many of
+them is the smallest one, which is non-empty.
 By Theorem~\ref*{book-metric-compactness:thm:equivalent}~(ii), $K$ is non-empty; it
 is closed in $K_1$, hence compact.
 
 If $U\supset K$ is open, the sets $K_n\setminus U$ are closed in $K_1$,
-decreasing, with intersection $K\setminus U=\varnothing$. By the finite
-intersection property again, they cannot all be non-empty: some
-$K_n\setminus U$ is empty, that is, $K_n\subset U$.
+decreasing, with intersection $K\setminus U=\varnothing$. If they were all
+non-empty, they would have the finite intersection property (finitely many of
+them intersect in the smallest one), and their intersection would be non-empty
+by Theorem~\ref*{book-metric-compactness:thm:equivalent}~(ii), a
+contradiction. So some $K_n\setminus U$ is empty, that is, $K_n\subset U$.
 
 % ---------------------------------------------------------------------
 \solution{metric-compactness:exr:isometry}
@@ -90,5 +97,6 @@ Cauchy, and the unit sphere is not compact.
 A compact space is totally bounded, hence separable
 (Exercise~\ref*{book-boundedness:exr:separable}). If $X=\bigcup_kK_k$ with each
 $K_k$ compact, each $K_k$ has a countable dense subset $D_k$, and
-$\bigcup_kD_k$ is a countable dense subset of $X$. For $\R^n$, take
-$K_k=\cball0k$.
+$D=\bigcup_kD_k$ is countable. It is dense: a point $x\in X$ lies in some
+$K_k$, and every ball about $x$ contains a point of $D_k\subset D$. For $\R^n$,
+take $K_k=\cball0k$, compact by Heine--Borel, for $k\in\N$.
