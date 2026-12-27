@@ -4,15 +4,15 @@
 \chaptersubtitle{Open sets without a metric}
 
 \begin{chapterintro}
-Part~I kept finding that the important notions depend only on the open
+Part~I kept finding that several important notions depend only on the open
 sets: convergence, closure, continuity and compactness are the same for any
 two metrics with the same topology. General topology takes this seriously:
 it starts from a family of subsets declared open, subject to three axioms,
 and forgets the metric altogether. Some spaces need this freedom. The
 topology of pointwise convergence of functions, the weak topologies of
 functional analysis, the Zariski topology of algebraic geometry and the
-topology of convergence in distribution in probability are not defined by a
-natural metric, and some cannot be defined by any. The price is that
+topology of convergence in distribution in probability are not defined
+through a metric, and some of them cannot be induced by any metric. The price is that
 familiar facts can fail: limits of sequences need not be unique, and
 sequences need not detect closure. Part~II identifies which properties
 survive, adds conditions (separation, countability) that restore the others,
@@ -57,21 +57,28 @@ When the topology is clear, we write $X$ for the space. In (T2) the union
 is over any family $(U_i)_{i\in I}$ of members of $\topo$, with an index set
 $I$ of any size (finite, countable or uncountable): the axiom says
 $\bigcup_{i\in I}U_i\in\topo$. In (T3) the family is finite: for
-$U_1,\dots,U_n\in\topo$, the axiom says $U_1\cap\dots\cap U_n\in\topo$.
+$U_1,\dots,U_n\in\topo$, the axiom says $U_1\cap\dots\cap U_n\in\topo$. The
+set $X$ may be empty; its only topology is then
+$\{\varnothing\}=\Pow(\varnothing)$.
 
-\phantomsection\label{topological-spaces:par:two-sets}%
-\emph{Two sets are enough for (T3).} Axiom (T3) is equivalent to its case
-$n=2$: the intersection of two open sets is open. The case $n=2$ is part of
-(T3). Conversely, suppose that the
+\begin{proposition*}[Two sets are enough for (T3)]
+\pagelabel{topological-spaces:par:two-sets}
+A family $\topo$ of subsets of $X$ satisfies (T3) if and only if
+$U\cap V\in\topo$ for all $U,V\in\topo$.
+\end{proposition*}
+
+\begin{proof}
+The condition is the case $n=2$ of (T3). Conversely, suppose that the
 intersection of two members of $\topo$ is always in $\topo$, and let
-$U_1,\dots,U_n\in\topo$. For $n=1$ there is nothing to prove. If the
+$U_1,\dots,U_n\in\topo$. For $n=1$, the intersection is
+$U_1\in\topo$. Let $n\ge2$. If the
 intersection of any $n-1$ members is in $\topo$, then
 \[
   U_1\cap\dots\cap U_n=(U_1\cap\dots\cap U_{n-1})\cap U_n
 \]
 is the intersection of two members of $\topo$; hence
-$U_1\cap\dots\cap U_n\in\topo$, and (T3) follows by induction on $n$. So, to
-check (T3), it is enough to take two open sets.
+$U_1\cap\dots\cap U_n\in\topo$, and (T3) follows by induction on $n$.
+\end{proof}
 
 \begin{intuition}
 The three axioms are exactly the three properties of the open sets of a
@@ -138,7 +145,7 @@ Let $X$ be a set.
         $p=1$.
   \item \emph{Right rays.} On $\R$, let $\topo_{\mathrm{ray}}$ consist of
         the rays $(a,\infty)$, $a\in\R$, together with $\varnothing$ and
-        $\R$. (T3): $(a,\infty)\cap(b,\infty)=(\max\{a,b\},\infty)$, and an
+        $\R$, so (T1) holds. (T3): $(a,\infty)\cap(b,\infty)=(\max\{a,b\},\infty)$, and an
         intersection with $\varnothing$ or $\R$ gives $\varnothing$ or the
         other set. (T2): empty members do not change a union, and a union
         with $\R$ is $\R$; so let $(a_i,\infty)$, $i\in I$, be rays with
@@ -220,12 +227,12 @@ convergence} ($f_n(x)\to f(x)$ for every $x$) is convergence for a topology
 that no metric induces (\cref{ch:products}). On probability distributions,
 \emph{convergence in distribution}, $\int g\,dP_n\to\int g\,dP$ for every
 bounded continuous $g$, is convergence for the weak topology; on nice spaces
-it happens to be metrizable (by the Lévy--Prokhorov metric on a separable metric space, or the
-Wasserstein metric on a compact one),
-but it is defined, and best understood, by its open sets. Results such as
+it happens to be metrizable (by the Lévy--Prokhorov metric on a separable
+metric space, or the Wasserstein metric on a compact one), but its
+definition uses no metric on the set of distributions. Results such as
 ``the empirical distribution converges to the true one'' or ``a GAN
-generator converges to the data distribution'' are statements about these
-topologies.
+generator converges to the data distribution'', when they mean convergence
+in distribution, are statements about this topology.
 \end{mlthread}
 
 % =====================================================================
@@ -246,40 +253,68 @@ sets contained in $A$, and the \emph{boundary} is $\bd A=\cl A\setminus
 
 The closed sets satisfy three rules, obtained from (T1)--(T3) by taking
 complements.
+
+\begin{proposition*}[Rules for closed sets]
+\pagelabel{topological-spaces:prop:closed-sets}
+\leavevmode
 \begin{enumerate}[label=(C\arabic*)]
-  \item $\varnothing$ and $X$ are closed, because
-        $X\setminus\varnothing=X$ and $X\setminus X=\varnothing$ are open.
-  \item Every intersection of closed sets is closed: if the sets $F_i$,
-        $i\in I$, are closed, then by De Morgan's law
-        $X\setminus\bigcap_{i\in I}F_i=\bigcup_{i\in I}(X\setminus F_i)$ is a
-        union of open sets, so it is open by (T2).
-  \item Every union of finitely many closed sets is closed: if $F$ and $G$
-        are closed, then $X\setminus(F\cup G)=(X\setminus F)\cap(X\setminus
-        G)$ is an intersection of two open sets, so it is open by (T3);
-        induction gives finitely many sets.
+  \item $\varnothing$ and $X$ are closed.
+  \item Every intersection of closed sets is closed.
+  \item Every union of finitely many closed sets is closed.
 \end{enumerate}
+\end{proposition*}
 
-\phantomsection\label{topological-spaces:par:smallest-largest}%
-\emph{Smallest closed set, largest open set.} The closure $\cl A$ is the
-\emph{smallest closed set containing $A$}. The
-family of closed sets containing $A$ is not empty, since $X$ belongs to it;
-the intersection $\cl A$ of this family is closed by (C2); $\cl A$ contains
-$A$, because every set of the family does; and if $F$ is closed and
+\begin{proof}
+(C1): $X\setminus\varnothing=X$ and $X\setminus X=\varnothing$ are open by
+(T1). (C2): if the sets $F_i$, $i\in I$, are closed, then by De Morgan's law
+$X\setminus\bigcap_{i\in I}F_i=\bigcup_{i\in I}(X\setminus F_i)$ is a union
+of open sets, so it is open by (T2). (C3): if $F_1,\dots,F_n$ are closed,
+then $X\setminus(F_1\cup\dots\cup F_n)=(X\setminus
+F_1)\cap\dots\cap(X\setminus F_n)$ is an intersection of finitely many open
+sets, so it is open by (T3).
+\end{proof}
+
+\begin{proposition*}[Smallest closed set, largest open set]
+\pagelabel{topological-spaces:par:smallest-largest}
+Let $A\subset X$. The closure $\cl A$ is the \emph{smallest closed set
+containing $A$}: $\cl A$ is closed, $A\subset\cl A$, and $\cl A\subset F$ for
+every closed set $F$ with $A\subset F$. The interior $\interior A$ is the
+\emph{largest open set contained in $A$}: $\interior A$ is open,
+$\interior A\subset A$, and $U\subset\interior A$ for every open set $U$ with
+$U\subset A$.
+\end{proposition*}
+
+\begin{proof}
+The family of closed sets containing $A$ is not empty, since $X$ belongs to
+it; the intersection $\cl A$ of this family is closed by (C2); $\cl A$
+contains $A$, because every set of the family does; and if $F$ is closed and
 $A\subset F$, then $F$ is one of the sets intersected, so $\cl A\subset F$.
-In the same way $\interior A$ is the \emph{largest open set contained in
-$A$}: the union $\interior A$ is open by (T2); it is contained in $A$,
-because every set of the union is; and if $U$ is open and $U\subset A$, then
-$U$ is one of the sets of the union, so $U\subset\interior A$.
 
-These definitions agree with those of \cref{ch:closure-interior} when the
-topology is induced by a metric $d$. There, the closure
-$\{x:\dist(x,A)=0\}$ was shown to be the smallest closed set containing $A$
-and the interior $\{x:\dist(x,X\setminus A)>0\}$ the largest open set
-contained in $A$ (\cref{open-closed:thm:balls-open}~(ii) and~(iii)), and a
-smallest or largest set is unique. The boundary of
+The union $\interior A$ is open by (T2); it is contained in $A$, because
+every set of the union is; and if $U$ is open and $U\subset A$, then $U$ is
+one of the sets of the union, so $U\subset\interior A$.
+\end{proof}
+
+\begin{proposition*}[Agreement with the metric definitions]
+\pagelabel{topological-spaces:prop:metric-case}
+If $\topo$ is induced by a metric $d$ on $X$, then the closed sets, closures,
+interiors and boundaries of $(X,\topo)$ are those of the metric space
+$(X,d)$, defined in \cref{ch:closure-interior,ch:open-closed}.
+\end{proposition*}
+
+\begin{proof}
+A set is closed in the metric space $(X,d)$ if and only if its complement is
+open (\cref{open-closed:thm:criteria}~(iii)): the closed sets are the same.
+In $(X,d)$, the closure $\{x:\dist(x,A)=0\}$ is the smallest closed set
+containing $A$ and the interior $\{x:\dist(x,X\setminus A)>0\}$ the largest
+open set contained in $A$ (\cref{open-closed:thm:balls-open}~(iii)
+and~(ii)). By the previous proposition, so are $\cl A$ and $\interior A$ in
+$(X,\topo)$, and a smallest or largest set is unique; therefore the closures
+and the interiors are the same. The boundary of
 \cref{closure-interior:def:cl-int} is the set of points $x$ with
 $\dist(x,A)=0$ and $\dist(x,X\setminus A)=0$, that is, the points of the
 closure that are not in the interior: again $\cl A\setminus\interior A$.
+\end{proof}
 
 \begin{pitfall}[Closed is not the opposite of open]
 A set can be both open and closed ($\varnothing$ and $X$ always are), or
@@ -306,15 +341,22 @@ containing $x$ is a neighbourhood of $x$ (take $U=N$); it is called an
 neighbourhood of $0$ is $X$, while $1$ has the neighbourhoods $\{1\}$ and
 $X$.
 
-\phantomsection\label{topological-spaces:par:open-nbhd}%
-\emph{Open sets through neighbourhoods.} A set $A$ is open if and only if
-it is a neighbourhood of each of its points. If $A$ is open, then for each
+\begin{proposition*}[Open sets through neighbourhoods]
+\pagelabel{topological-spaces:par:open-nbhd}
+A set $A\subset X$ is open if and only if $A$ is a neighbourhood of each of
+its points.
+\end{proposition*}
+
+\begin{proof}
+If $A$ is open, then for each
 $x\in A$ the open set $U=A$ satisfies
 $x\in U\subset A$, so $A\in\nbhd(x)$. Conversely, suppose that for each
 $x\in A$ there is an open set $U_x$ with $x\in U_x\subset A$. Then
 $A\subset\bigcup_{x\in A}U_x$ because each $x$ lies in $U_x$, and
 $\bigcup_{x\in A}U_x\subset A$ because each $U_x$ does; hence
 $A=\bigcup_{x\in A}U_x$ is a union of open sets, and $A$ is open by (T2).
+(For $A=\varnothing$, both conditions hold.)
+\end{proof}
 
 \begin{proposition}[Closure and interior by neighbourhoods]
 \label{topological-spaces:prop:closure}
@@ -329,6 +371,7 @@ Let $A\subset X$ and $x\in X$.
 \end{enumerate}
 \end{proposition}
 
+\Needspace{13\baselineskip}
 \Cref{topological-spaces:fig:closure} illustrates (i), (ii) and (iii) in the
 plane.
 
@@ -432,7 +475,7 @@ Let $A,B\subset X$.
 \end{proposition}
 
 \begin{proof}
-(i) That $\cl A$ is closed and contains $A$ was shown in the paragraph
+(i) That $\cl A$ is closed and contains $A$ was shown in the proposition
 ``Smallest closed set, largest open set''
 (p.~\pageref{topological-spaces:par:smallest-largest}). If $A$ is closed, then $A$ is a
 closed set containing $A$, so $\cl A\subset A$; with $A\subset\cl A$ this
@@ -451,7 +494,7 @@ A\cup B$ and $B\subset A\cup B$ give, by (ii), $\cl A\subset\cl{A\cup B}$
 and $\cl B\subset\cl{A\cup B}$; hence $\cl A\cup\cl B\subset\cl{A\cup B}$.
 
 (iv) That $\interior A$ is open and contained in $A$ was shown in the same
-paragraph (p.~\pageref{topological-spaces:par:smallest-largest}). If $A$ is open, then $A$ is an open
+proposition (p.~\pageref{topological-spaces:par:smallest-largest}). If $A$ is open, then $A$ is an open
 set contained in $A$, so $A\subset\interior A$; with $\interior A\subset A$
 this gives $\interior A=A$. Conversely, if $\interior A=A$, then $A$ is
 open because $\interior A$ is. The set $\interior A$ is open; thus, by this
@@ -475,9 +518,10 @@ is closed.
 \end{proof}
 
 \begin{pitfall}[Closure and intersections, interior and unions]
-Rules (iii) and (iv) do not extend to the other operation. From (ii),
-$\cl{A\cap B}\subset\cl A\cap\cl B$ and
-$\interior A\cup\interior B\subset\interior{(A\cup B)}$, and both inclusions
+Rules (iii) and (iv) do not extend to the other operation. Since $A\cap B$
+is contained in $A$ and in $B$, and $A\cup B$ contains $A$ and $B$, (ii) and
+its dual in (iv) give $\cl{A\cap B}\subset\cl A\cap\cl B$ and
+$\interior A\cup\interior B\subset\interior{(A\cup B)}$; both inclusions
 can be strict. In $\R$, take $A=(0,1)$ and $B=(1,2)$: then
 $\cl{A\cap B}=\cl\varnothing=\varnothing$, while
 $\cl A\cap\cl B=[0,1]\cap[1,2]=\{1\}$. Take $A=[0,1]$ and $B=[1,2]$: then
@@ -537,27 +581,38 @@ smaller).
 \end{definition}
 
 The words are used in the wide sense: a topology is finer and coarser than
-itself. Two topologies need not be comparable. Let
-$\topo_1\subset\topo_2$, and write $\operatorname{Cl}_1$,
-$\operatorname{Cl}_2$ and $\operatorname{Int}_1$, $\operatorname{Int}_2$ for
-closures and interiors in $(X,\topo_1)$ and $(X,\topo_2)$. The finer
+itself. Two topologies need not be comparable. The finer
 topology $\topo_2$ has more open sets, hence more closed sets (the
 complement of a member of $\topo_1$ is the complement of a member of
-$\topo_2$), and for every $A\subset X$
+$\topo_2$).
+
+\begin{proposition*}[Closures and interiors in a finer topology]
+\pagelabel{topological-spaces:prop:finer-closure}
+Let $\topo_1\subset\topo_2$ be topologies on $X$, and write
+$\operatorname{Cl}_1$, $\operatorname{Cl}_2$ and $\operatorname{Int}_1$,
+$\operatorname{Int}_2$ for closures and interiors in $(X,\topo_1)$ and
+$(X,\topo_2)$. For every $A\subset X$,
 \[
   \operatorname{Cl}_2A\subset\operatorname{Cl}_1A
   \qquad\text{and}\qquad
-  \operatorname{Int}_1A\subset\operatorname{Int}_2A.
+  \operatorname{Int}_1A\subset\operatorname{Int}_2A,
 \]
+and if $A$ is dense for $\topo_2$, then $A$ is dense for $\topo_1$.
+\end{proposition*}
+
+\begin{proof}
 The set $\operatorname{Cl}_1A$ is $\topo_1$-closed, hence
 $\topo_2$-closed, and contains $A$; so it contains the smallest
 $\topo_2$-closed set containing $A$, which is $\operatorname{Cl}_2A$. The
 set $\operatorname{Int}_1A$ is $\topo_1$-open, hence $\topo_2$-open, and
-contained in $A$; so it is contained in the largest such set,
-$\operatorname{Int}_2A$. In particular a set that is dense for $\topo_2$ is
-dense for $\topo_1$: if $\operatorname{Cl}_2A=X$, then
-$\operatorname{Cl}_1A=X$. A finer topology has smaller closures, larger
-interiors and fewer dense sets.
+contained in $A$; so it is contained in the largest $\topo_2$-open set
+contained in $A$, which is $\operatorname{Int}_2A$. If
+$\operatorname{Cl}_2A=X$, then $X\subset\operatorname{Cl}_1A$, so
+$\operatorname{Cl}_1A=X$.
+\end{proof}
+
+So a finer topology has smaller closures, larger interiors and fewer dense
+sets, again in the wide sense: some of them, or all, can stay the same.
 
 On any set $X$, the discrete topology is the finest (it contains every
 family of subsets) and the indiscrete the coarsest (every topology contains
@@ -608,8 +663,8 @@ $(0,1)$ if and only if $a\ge1$, and the smallest of these is
 $(-\infty,1]$: $\cl A=(-\infty,1]$. For the usual topology, $\cl A=[0,1]$
 (\cref{closure-interior:ex:intervals}). For the discrete topology, every
 set is closed, so $\cl A=A=(0,1)$. Along each chain of
-\cref{topological-spaces:fig:compare}, the closure shrinks as the topology
-gets finer: $\R\supset\R\supset[0,1]\supset(0,1)$ through the cofinite
+\cref{topological-spaces:fig:compare}, the closure shrinks or stays the same
+as the topology gets finer: $\R\supset\R\supset[0,1]\supset(0,1)$ through the cofinite
 topology, and $\R\supset(-\infty,1]\supset[0,1]\supset(0,1)$ through the
 right rays.
 
@@ -653,7 +708,8 @@ means that the closure continues without end in that direction.}
 
 \begin{proposition}[Intersections of topologies]
 \label{topological-spaces:prop:intersection}
-Any intersection of topologies on $X$ is a topology. Hence, for every family
+The intersection of any non-empty family of topologies on $X$ is a topology
+on $X$. Hence, for every family
 $\mathcal S$ of subsets of $X$, there is a coarsest topology containing
 $\mathcal S$, the intersection of all topologies containing it; it is the
 topology \emph{generated} by $\mathcal S$.
@@ -735,6 +791,7 @@ keep denoting the closure and the interior in $X$. When $\topo$ is induced
 by a metric $d$, the subspace topology $\topo_A$ is the topology induced by
 the restriction of $d$ to $A$ (\cref{open-closed:thm:subspace}~(i)).
 
+\Needspace{25\baselineskip}
 ``Open'' is always relative to a space
 (\cref{topological-spaces:fig:subspace}). In $X=\R$ with $A=[0,2]$, the set
 $[0,1)=(-1,1)\cap A$ is open in $A$, but it is not open in $\R$, since it
@@ -788,8 +845,9 @@ give further examples in $\Q$ and in $[0,1]$.
 that belong to the set, hollow dots end points that do not. Right: in the
 plane, a closed rectangle $A$ (blue, with its edges) and an open disc $U$
 (dashed green circle, not part of $U$); the trace $U\cap A$ (orange)
-contains the thick orange part of the edges of $A$, so it is not open in the
-plane, but it is open in $A$.}
+contains the thick orange part of the edges of $A$ (without its two end
+points, which lie on the circle), so it is not open in the plane, but it is
+open in $A$.}
 \label{topological-spaces:fig:subspace}
 \end{figure}
 
@@ -846,14 +904,17 @@ $\operatorname{Cl}_AS=\cl S\cap A=[0,1]\cap(0,2)=(0,1]$: the point $0$ of
 $\cl S$ is lost because it is not in $A$. Likewise the closure of
 $\Q\cap(0,1)$ in the subspace $\Q$ is $[0,1]\cap\Q$.
 
-\begin{pitfall}[When $A$ is neither open nor closed]
-In (iii) the hypothesis on $A$ cannot be dropped. For $A=[0,2]$, which is
+\begin{pitfall}[Open or closed in $A$, but not in $X$]
+In \cref{topological-spaces:prop:subspace}~(iii) the hypothesis on $A$ cannot
+be dropped: $A$ itself is always open and closed in $A$, so the statement on
+open (closed) sets fails whenever $A$ is not open (closed) in $X$. For
+$A=[0,2]$, which is
 not open in $\R$, the set $[0,1)$ is open in $A$ and not open in $\R$
 (\cref{topological-spaces:fig:subspace}). For $A=(0,2)$, which is not closed
 in $\R$, the set $(0,1]=[-1,1]\cap A$ is closed in $A$ and not closed in
 $\R$. Interiors do not behave like closures in (ii):
-$\operatorname{Int}_AS\supset\interior S\cap A$, with strict inclusion in
-general (\cref{topological-spaces:exr:subspace-interior}).
+$\operatorname{Int}_AS\supset\interior S\cap A$, and the inclusion can be
+strict (\cref{topological-spaces:exr:subspace-interior}).
 \end{pitfall}
 
 % =====================================================================
@@ -876,14 +937,14 @@ do $\min\{d,1\}$ and $\frac d{1+d}$ (\cref{open-closed:ex:same-topology}).
 
 \begin{proposition}
 \label{topological-spaces:prop:metrizable-hausdorff}
-Metrizable spaces are Hausdorff, and their one-point sets are closed.
-Subspaces of metrizable spaces are metrizable.
+Metrizable spaces are Hausdorff. In every Hausdorff space, and so in every
+metrizable space, the one-point sets are closed. Subspaces of metrizable
+spaces are metrizable.
 \end{proposition}
 
 \begin{proof}
-Let $d$ be a metric inducing the topology of $X$.
-
-\emph{Hausdorff.} Let $x\ne y$ and $r=\frac12d(x,y)>0$. The balls $\ball
+\emph{Metrizable spaces are Hausdorff.} Let $d$ be a metric inducing the
+topology of $X$. Let $x\ne y$ and $r=\frac12d(x,y)>0$. The balls $\ball
 xr$ and $\ball yr$ are open (\cref{open-closed:thm:balls-open}~(i)) and
 contain $x$ and $y$. They are disjoint: if a point $z$ were in both, the
 triangle inequality would give
@@ -910,24 +971,25 @@ distance $d(x,y)=2r$.}
 \label{topological-spaces:fig:hausdorff}
 \end{figure}
 
-\emph{One-point sets.} Let $x\in X$. For each $y\ne x$, the previous step
-gives an open set $V_y$ with $y\in V_y$ and $x\notin V_y$. Then
+\emph{One-point sets.} Let $X$ be a Hausdorff space and $x\in X$. For each
+$y\ne x$ there are disjoint open sets $U_y$ and $V_y$ with $x\in U_y$ and
+$y\in V_y$; so $x\notin V_y$. Then
 $X\setminus\{x\}=\bigcup_{y\ne x}V_y$: each $y\ne x$ lies in $V_y$, and no
 $V_y$ contains $x$. So $X\setminus\{x\}$ is open by (T2), and $\{x\}$ is
-closed. This step used only the Hausdorff property: in every Hausdorff
-space, one-point sets are closed.
+closed.
 
-\emph{Subspaces.} Let $A\subset X$, and let $d_A$ be the restriction of $d$
+\emph{Subspaces.} Let $d$ be a metric inducing the topology of $X$, let
+$A\subset X$, and let $d_A$ be the restriction of $d$
 to $A\times A$, a metric on $A$. By \cref{open-closed:thm:subspace}~(i), the
 open sets of the metric space $(A,d_A)$ are the sets $U\cap A$ with $U$
 open in $(X,d)$, that is, the members of $\topo_A$. Thus $d_A$ induces
 $\topo_A$, and $(A,\topo_A)$ is metrizable.
 \end{proof}
 
-
 By contraposition, a space that is not Hausdorff, or in which some
 one-point set is not closed, is not metrizable: no metric at all induces
-its topology. This is the usual way to prove non-metrizability.
+its topology. This is the simplest way to prove non-metrizability; it says
+nothing about a Hausdorff space, which can be metrizable or not.
 
 \begin{example}[Non-metrizable spaces]
 \label{topological-spaces:ex:non-metrizable}
@@ -1003,8 +1065,8 @@ with examples (2.2), neighbourhoods (2.3), closed sets (2.7), closure (2.10,
 Proposition~2.11), subspaces (2.15--2.20), and hereditary properties (2.21).
 
 \textbf{Ó Searcóid.} His Sections~4.3--4.4: the topology of a metric space
-and of a subspace; his Note~4.5.3 and Question~4.3.5 already observe that
-the metric cannot be recovered from the topology.
+and of a subspace; his Question~4.3.5 already observes that the metric cannot be
+recovered from the topology of a space with more than one point.
 \end{sources}
 
 \begin{chaptersummary}
@@ -1049,10 +1111,11 @@ closure of $\{0\}$, in the topology of right rays?
 \begin{exercise}[Unions of topologies]
 \label{topological-spaces:exr:union}
 On $X=\{a,b,c\}$, find two topologies, neither of which contains the other,
-whose union is a topology. Then find two topologies on $X$, different from
-the pair $\{\varnothing,\{a\},X\}$, $\{\varnothing,\{b\},X\}$ of the text,
-whose union is not closed under intersections, and determine the topology
-generated by their union.
+whose union is a topology. Then find two topologies on $X$ whose union is
+not closed under intersections, and determine the topology
+generated by their union. (The union of $\{\varnothing,\{a\},X\}$ and
+$\{\varnothing,\{b\},X\}$ in the text is closed under intersections and not
+under unions.)
 \end{exercise}
 
 \begin{exercise}[Kuratowski's closure axioms]

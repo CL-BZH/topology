@@ -66,7 +66,8 @@ dense. In the Sierpiński space, $\cl{\{1\}}=\{0,1\}$ and $\cl{\{0\}}=
 \begin{essdef}[2]{Finer, coarser, generated topology}{topological-spaces:def:finer}
 If $\topo_1\subset\topo_2$ are topologies on a set $X$, then $\topo_2$ is
 finer (stronger, larger) and $\topo_1$ coarser; the finer topology has
-smaller closures, larger interiors and fewer dense sets. Any intersection of topologies
+smaller closures, larger interiors and fewer dense sets, all in the wide
+sense (they can stay the same). The intersection of a non-empty family of topologies
 on $X$ is a topology, so every family $\mathcal S$ of subsets of $X$ generates
 a coarsest topology containing it (\bk{topological-spaces:prop:intersection}).
 A union of topologies need not be a topology: on $\{a,b,c\}$, the union
@@ -89,7 +90,7 @@ in $X$; for $S\subset A$, the closure of $S$ in $A$ is $\cl S\cap A$; if $A$
 is open (closed) in $X$, the open (closed) sets of $A$ are the open (closed)
 sets of $X$ contained in $A$; for $B\subset A\subset X$, the topology of
 $B$ as a subspace of $A$ is its topology as a subspace of $X$. For
-interiors, only $\operatorname{Int}_AS\supset\interior S\cap A$ holds
+interiors, only $\operatorname{Int}_AS\supset\interior S\cap A$ holds in general
 (\exr{topological-spaces:exr:subspace-interior}).
 \end{essthm}
 
