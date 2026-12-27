@@ -31,8 +31,9 @@ $f(x_n)\to f(x)$, so $y=f(x)$ and $(x,y)$ is in the graph.
 
 \emph{Converse.} The graph of $f(x)=\frac1x$, $f(0)=0$, is the union of the
 hyperbola $\{(x,y):xy=1\}$, closed as the preimage of $\{1\}$ under the
-continuous map $(x,y)\mapsto xy$, and the point $(0,0)$. It is closed, but
-$f$ is not continuous at $0$.
+continuous map $(x,y)\mapsto xy$, and the point $(0,0)$. It is closed, as a
+union of two closed sets, but $f$ is not continuous at $0$: $\frac1n\to0$,
+while $f(\frac1n)=n$ does not converge to $f(0)=0$.
 
 % ---------------------------------------------------------------------
 \solution{continuity:exr:evaluation}
@@ -40,7 +41,7 @@ The map is linear and $\abs{f(0)}\le\norm f_\infty$, so it is continuous
 for the supremum norm (Theorem~\ref*{book-continuity:thm:linear}). For
 $\norm\cdot_1$, let $f_n(t)=\max\{1-nt,0\}$. Then
 $\norm{f_n}_1=\int_0^{1/n}(1-nt)\,dt=\frac1{2n}\to0$, so $f_n\to0$, but
-$f_n(0)=1\not\to0$.
+$f_n(0)=1\not\to0$: the map is not continuous at the function $0$.
 
 % ---------------------------------------------------------------------
 \solution{continuity:exr:projection}

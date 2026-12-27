@@ -14,8 +14,9 @@ tools that make continuity easy to check in practice: compositions, maps into
 products, algebraic operations, gluing maps defined on pieces, and uniform
 limits. A neural network is a composition of affine maps and continuous
 activation functions, so these tools show at once that it is continuous; a
-classifier that returns the label of the largest output is not, and the
-places where it jumps are where adversarial examples live.
+classifier that returns the label of the largest output is not, unless it
+always returns the same label, and adversarial examples are found close to the
+places where it jumps.
 
 You will learn:
 \begin{itemize}
@@ -49,7 +50,7 @@ $d(x,z)<\delta$.
 
 \begin{theorem}[Criteria for continuity at a point]
 \label{continuity:thm:local}
-The following are equivalent:
+Let $z\in X$. The following are equivalent:
 \begin{enumerate}[label=(\roman*)]
   \item $f$ is continuous at $z$;
   \item for every $\eps>0$ there is $\delta>0$ with
@@ -127,7 +128,8 @@ in $\ball{f(z)}\eps$. So (iv) fails.
 \begin{intuition}
 Whatever tolerance $\eps$ is demanded on the output, some tolerance
 $\delta$ on the input guarantees it. The $\delta$ may depend on $\eps$ and
-on the point $z$; when one $\delta$ works for all points, the map is
+on the point $z$; when, for each $\eps$, one $\delta$ works for all points $z$,
+the map is
 \emph{uniformly} continuous (\cref{ch:uniform-continuity}).
 \end{intuition}
 
@@ -136,18 +138,21 @@ on the point $z$; when one $\delta$ works for all points, the map is
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item A map is continuous at every isolated point $z$ of $X$
-        (\cref{distance:def:isolated}): the other points of $X$ are at
-        distance at least $\delta=\dist(z,X\setminus\{z\})>0$ from $z$, so
-        $\ball z\delta=\{z\}$, and for every $\eps>0$ the only $x$ with
-        $d(x,z)<\delta$ is $x=z$, for which $e(f(x),f(z))=0<\eps$. In
-        particular every map from a discrete space, or from the subspace
-        $\N$ of $\R$ (where $\ball n1=\{n\}$), is continuous at every
-        point.
+        (\cref{distance:def:isolated}): since $\dist(z,X\setminus\{z\})>0$,
+        there is a real $\delta$ with
+        $0<\delta\le\dist(z,X\setminus\{z\})$ (this distance is $+\infty$ if
+        $z$ is the only point of $X$). The other points of $X$ are at
+        distance at least $\delta$ from $z$, so $\ball z\delta=\{z\}$, and for
+        every $\eps>0$ the only $x$ with $d(x,z)<\delta$ is $x=z$, for which
+        $e(f(x),f(z))=0<\eps$. In particular every map from a discrete space,
+        or from the subspace $\N$ of $\R$ (where $\ball n1=\{n\}$), is
+        continuous at every point.
   \item A map that does not increase distances,
         $e(f(x),f(z))\le d(x,z)$ for all $x,z$, is continuous at every
         point: take $\delta=\eps$. This covers $x\mapsto d(x,a)$ (by the
         reverse triangle inequality $\abs{d(x,a)-d(z,a)}\le d(x,z)$),
-        $x\mapsto\dist(x,A)$ (\cref{distance:thm:lipschitz}), a norm
+        $x\mapsto\dist(x,A)$ for $A\ne\varnothing$
+        (\cref{distance:thm:lipschitz}), a norm
         ($\abs{\norm x-\norm z}\le\norm{x-z}$), and a projection
         $\pi_i\colon X_1\times\dots\times X_k\to X_i$ with a metric $\mu_p$
         ($d_i(x_i,z_i)\le\mu_p(x,z)$, \cref{metric-spaces:thm:product}).
@@ -174,7 +179,9 @@ on the point $z$; when one $\delta$ works for all points, the map is
         $\alpha$ is. Yet for $\alpha=0$ each partial map $x\mapsto f(x,y)$
         ($y$ fixed) and $y\mapsto f(x,y)$ ($x$ fixed) is continuous on
         $\R$: for $y\ne0$ it is a quotient with denominator
-        $x^2+y^2>0$, and for $y=0$ it is the zero function. Continuity in
+        $x^2+y^2>0$ (\cref{continuity:prop:algebra}~(ii), whose proof does not use
+        this example), and for $y=0$ it is the zero function; the case of $x$ fixed
+        is the same, because $f(x,y)=f(y,x)$. Continuity in
         each variable separately does not give continuity.
   \item A jump. Let $h\colon\R\to\R$ be $0$ on $(-\infty,0)$ and $1$ on
         $[0,\infty)$. At $z=0$ the definition fails for $\eps=\frac12$:
@@ -187,10 +194,10 @@ on the point $z$; when one $\delta$ works for all points, the map is
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=1.4]
+\begin{tikzpicture}[scale=1.15]
   \draw[thick,black!30] (0,0) -- (1.900,0.000);
   \draw[thick,black!30] (0,0) -- (-1.900,-0.000);
-  \node[font=\scriptsize,anchor=south west] at (1.950,0.020) {$0$};
+  \node[font=\scriptsize,anchor=north west] at (1.900,-0.020) {$0$};
   \draw[thick,bookpitfall!62] (0,0) -- (1.843,0.461);
   \draw[thick,bookpitfall!62] (0,0) -- (-1.843,-0.461);
   \node[font=\scriptsize,anchor=west] at (1.940,0.485) {$0.24$};
@@ -217,11 +224,11 @@ on the point $z$; when one $\delta$ works for all points, the map is
   \fill[white] (0,0) circle (2pt); \draw (0,0) circle (2pt);
 \end{tikzpicture}
 \caption{The function $f(x,y)=\frac{xy}{x^2+y^2}$ of
-\cref{continuity:ex:local}~(d) is constant on each line $y=mx$ through the
-origin (origin removed), with value $\frac m{1+m^2}$, written at the right end of
-the line: $0$ on the axes, $\frac12$ on the diagonal $y=x$, $-\frac12$ on
-$y=-x$. Every disc about $0$ meets all these lines, so no value at $0$ makes
-$f$ continuous there.}
+\cref{continuity:ex:local}~(d) is constant on each line through the origin
+(origin removed): its value is $0$ on both axes and $\frac m{1+m^2}$ on the
+line $y=mx$ (written, rounded, at its right end), for instance $\frac12$ on
+$y=x$ and $-\frac12$ on $y=-x$. Every disc about $0$ meets all these lines,
+so no value at $0$ makes $f$ continuous there.}
 \label{continuity:fig:xy}
 \end{figure}
 
@@ -239,20 +246,25 @@ In \cref{continuity:def:limit}, there is at most one such $y$.
 \end{lemma}
 
 \begin{proof}
-Suppose $y$ and $y'$ are both limits and let $\eps>0$. There are
-$\delta,\delta'>0$ such that $e(f(x),y)<\eps$ when $0<d(x,z)<\delta$ and
-$e(f(x),y')<\eps$ when $0<d(x,z)<\delta'$ ($x\in A$). Since $z$ is an
-accumulation point of $A$, there is $x\in A$ with
-$0<d(x,z)<\min\{\delta,\delta'\}$; then $e(y,y')\le
-e(y,f(x))+e(f(x),y')<2\eps$. As $\eps$ is arbitrary, $y=y'$.
+Suppose $y_1$ and $y_2$ are both limits and let $\eps>0$. There are
+$\delta_1,\delta_2>0$ such that, for $x\in A$, $e(f(x),y_1)<\eps$ when
+$0<d(x,z)<\delta_1$ and $e(f(x),y_2)<\eps$ when $0<d(x,z)<\delta_2$. Since $z$
+is an accumulation point of $A$, there is $x\in A$ with
+$0<d(x,z)<\min\{\delta_1,\delta_2\}$; then
+$e(y_1,y_2)\le e(y_1,f(x))+e(f(x),y_2)<2\eps$. As $\eps$ is arbitrary,
+$e(y_1,y_2)=0$, that is, $y_1=y_2$.
 \end{proof}
 
 The hypothesis that $z$ is an accumulation point is what produces $x$: if $z$
-were isolated in $A$, the condition would be vacuous and every $y$ would be a
-``limit''. The limit does not depend on $f(z)$, which need not even be defined. Comparing
-the definitions: if $z\in A$ is an accumulation point of $A$, then $f$ is
-continuous at $z$ if and only if $\lim_{x\to z}f(x)=f(z)$; if $z$ is an
-isolated point of $A$, $f$ is continuous at $z$ in any case.
+were not one, then, for $\delta$ small enough, no $x\in A$ would satisfy
+$0<d(x,z)<\delta$, the condition would be vacuous, and every $y$ would be a
+``limit''. The limit does not depend on $f(z)$, which need not even be
+defined. Now let $z\in A$. If $z$ is an accumulation point of $A$, then
+$f\colon A\to Y$ is continuous at $z$ if and only if
+$\lim_{x\to z}f(x)=f(z)$: for $y=f(z)$, the conditions of
+\cref{continuity:def:local,continuity:def:limit} differ only at the point
+$x=z$, where $e(f(z),f(z))=0<\eps$. If $z$ is an isolated point of $A$, $f$ is
+continuous at $z$ in any case (\cref{continuity:ex:local}~(a)).
 
 For instance, let $A=\R\setminus\{1\}$ and $f(x)=\frac{x^2-1}{x-1}$ on
 $A$. The point $z=1$ is an accumulation point of $A$ that is not in $A$.
@@ -314,9 +326,10 @@ $f^{-1}(Y\setminus S)=X\setminus f^{-1}(S)$, because
 $f(x)\notin S$ means $x\notin f^{-1}(S)$. Suppose (ii) and let $F$ be
 closed in $Y$. Then $Y\setminus F$ is open, so
 $X\setminus f^{-1}(F)=f^{-1}(Y\setminus F)$ is open, and $f^{-1}(F)$ is
-closed (\cref{open-closed:thm:criteria}~(iii)). The proof of
-(iii)$\Rightarrow$(ii) is the same with ``open'' and ``closed''
-exchanged.
+closed (\cref{open-closed:thm:criteria}~(iii)). Conversely, suppose (iii) and
+let $V$ be open in $Y$. Then $Y\setminus V$ is closed, so
+$X\setminus f^{-1}(V)=f^{-1}(Y\setminus V)$ is closed, and $f^{-1}(V)$ is
+open.
 
 (vi)$\Rightarrow$(v): let $A\subset X$ and $x\in\cl A$. Some sequence
 $(a_n)$ of points of $A$ converges to $x$
@@ -356,6 +369,8 @@ $\{c\}$. For instance, the unit sphere $\{x:\norm x=1\}$ of a normed space is
 closed, and the set of $(x,y)\in\R^2$ with $xy>1$ is open, once we know that
 $(x,y)\mapsto xy$ is continuous (\cref{continuity:prop:algebra}).
 Compare the direct proofs of \cref{open-closed:exr:classify}.
+
+\begin{keeptogether}
 \Cref{continuity:fig:preimage} shows the case $g(x)=x^3-x$ on $\R$ and
 $c=0$: since $g(x)=x(x-1)(x+1)$,
 \[
@@ -387,6 +402,9 @@ below the axis. It is the open set $(-\infty,-1)\cup(0,1)$; the three
 white dots $-1,0,1$, where $g=0$, do not belong to it.}
 \label{continuity:fig:preimage}
 \end{figure}
+\end{keeptogether}
+
+\medskip
 For a discontinuous function the conclusion can fail, and this is how
 criterion (ii) detects a jump: for the step function $h$ of
 \cref{continuity:ex:local}~(e), $\{h>\frac12\}=[0,\infty)$ is not open,
@@ -431,15 +449,19 @@ subspace $Y_0$ and in $Y$.
 \end{proof}
 
 \begin{pitfall}[Continuity of a restriction]
-The continuity of $f|_S$ says nothing about the continuity of $f$ at the
-points of $S$. The restriction of $\ind_\Q$ to $\Q$ is the constant $1$,
+The continuity of $f|_S$ does not imply in general that $f$ is continuous at
+the points of $S$. The restriction of $\ind_\Q$ to $\Q$ is the constant $1$,
 which is continuous on the space $\Q$; but $\ind_\Q\colon\R\to\R$ is
 continuous at no point, in particular at no point of $\Q$
 (\cref{continuity:ex:local}~(c)). The restriction only sees the points of
 $S$: sequences of irrationals converging to a rational are sequences of
-$\R$, not of $\Q$. The gluing theorem below
-(\cref{continuity:thm:gluing}) says when continuous restrictions do add
-up to a continuous map.
+$\R$, not of $\Q$. When $S$ is open in $X$, the implication does hold: for
+$z\in S$ and an open set $V\ni f(z)$, the set $U=(f|_S)^{-1}(V)$ is open in
+$S$, hence in $X$ (\cref{open-closed:thm:subspace}~(iii)), it contains $z$, and
+$f(U)\subset V$; so $f$ is continuous at $z$
+(\cref{continuity:thm:local}~(iii)). The gluing theorem
+(\cref{continuity:thm:gluing}) says when continuous restrictions add up to a
+continuous map.
 \end{pitfall}
 
 \begin{proposition}[Maps into products]
@@ -530,8 +552,8 @@ and coordinates by finitely many sums and products, so it is continuous by
 \end{proof}
 
 The elementary functions of calculus ($\exp$, $\log$, $\sin$, $\cos$, roots,
-\dots) are continuous on their domains (they are differentiable:
-\realanbook{}, Chapter~10); we use this freely.
+\dots) are continuous on their domains (\realanbook{}, Chapter~6 for the
+roots and Chapter~10 for the others); we use this freely.
 
 \begin{theorem}[Gluing]
 \label{continuity:thm:gluing}
@@ -570,7 +592,7 @@ a gluing that the theorem covers and one that fails.
 
 \begin{figure}[H]
 \noindent
-\begin{tikzpicture}[scale=1.1,>=Stealth]
+\begin{tikzpicture}[scale=1.0,>=Stealth]
   \draw[->,gray] (-2.2,0) -- (2.3,0) node[below,black,font=\small] {$x$};
   \draw[->,gray] (0,-0.4) -- (0,2.1);
   \draw[very thick,bookaccent] (-2.1,0) -- (0,0);
@@ -580,7 +602,7 @@ a gluing that the theorem covers and one that fails.
   \node[bookdef,font=\small,anchor=west] at (1.25,1.0) {$x$ on $[0,\infty)$};
   \node[font=\small] at (0,-0.75) {two closed pieces: continuous};
 \end{tikzpicture}\hfill
-\begin{tikzpicture}[scale=1.1,>=Stealth]
+\begin{tikzpicture}[scale=1.0,>=Stealth]
   \draw[->,gray] (-2.2,0) -- (2.3,0) node[below,black,font=\small] {$x$};
   \draw[->,gray] (0,-0.4) -- (0,2.1);
   \draw[very thick,bookaccent] (-2.1,0) -- (0,0);
@@ -623,15 +645,19 @@ the second is not open; the glued map jumps at $0$
 \begin{mlthread}[Networks are continuous, classifiers are not]
 A feed-forward network $x\mapsto W_L\sigma(W_{L-1}\cdots\sigma(W_1x+b_1)
 \cdots)+b_L$ is a composition of affine maps $\R^m\to\R^n$, which are
-continuous (\cref{continuity:prop:algebra}~(iii)), and of the activation
+continuous (each component is a polynomial of degree at most $1$:
+\cref{continuity:prop:algebra}~(iii) and \cref{continuity:prop:product}), and
+of the activation
 $\sigma$ applied coordinatewise, which is continuous when $\sigma$ is
 (\cref{continuity:prop:product}). So the network is continuous. The
 \emph{classifier} that outputs the index of the largest output coordinate
-is not: it takes finitely many values, and a map from $\R^m$ to a finite
-discrete set is continuous only if it is constant
-(\cref{ch:connectedness}). Near a decision boundary, arbitrarily small
-input perturbations change the label; this is the geometric fact behind
-adversarial examples.
+(the smallest such index, if there are several) is not, unless it always
+returns the same label: it takes finitely many values, and a map from $\R^m$ to
+a finite discrete set is continuous only if it is constant
+(\cref{ch:connectedness}). At a point where the classifier is discontinuous,
+arbitrarily small input perturbations change the label; an input close to such
+a point can be misclassified after a small change, which is what adversarial
+examples exploit.
 \end{mlthread}
 
 % =====================================================================
@@ -710,9 +736,9 @@ information near $0$ into information everywhere, by rescaling $x$.
 \end{enumerate}
 \end{example}
 
-Infinite-dimensional spaces thus carry discontinuous linear maps; the study
-of the continuous ones is the subject of the companion book on functional
-analysis.
+So a linear map on an infinite-dimensional normed space can be discontinuous;
+the study of the continuous ones is the subject of the companion book on
+functional analysis.
 
 % =====================================================================
 \section{Open maps, closed maps and homeomorphisms}
@@ -727,18 +753,26 @@ $f$ is \emph{open} if $f(U)$ is open for every open $U\subset X$, and
 continuous; $X$ and $Y$ are then \emph{homeomorphic}.
 \end{definition}
 
-\phantomsection\label{continuity:par:open-closed-bijection}%
-\emph{Open or closed continuous bijections.} A continuous bijection $f$ is
-a homeomorphism if and only if $f$ is open, if and only if $f$ is closed.
-To see this, let $g=f^{-1}\colon Y\to X$.
+\begin{proposition*}[Open or closed continuous bijections]
+\pagelabel{continuity:par:open-closed-bijection}
+For a continuous bijection $f\colon X\to Y$, the following are equivalent: $f$
+is a homeomorphism; $f$ is open; $f$ is closed.
+\end{proposition*}
+
+\begin{proof}
+Let $g=f^{-1}\colon Y\to X$; since $f$ is a continuous bijection, $f$ is a
+homeomorphism if and only if $g$ is continuous.
 For $U\subset X$, the preimage of $U$ under $g$ is
 $g^{-1}(U)=\{y\in Y:f^{-1}(y)\in U\}=f(U)$. By
 \cref{continuity:thm:global}~(ii), $g$ is continuous if and only if
 $g^{-1}(U)=f(U)$ is open for every open $U\subset X$, that is, if and only
 if $f$ is open; and by \cref{continuity:thm:global}~(iii), if and only if
 $g^{-1}(F)=f(F)$ is closed for every closed $F\subset X$, that is, if and
-only if $f$ is closed. (For maps that are not bijective, ``open'' and
-``closed'' are different conditions: \cref{continuity:ex:homeo}~(b).)
+only if $f$ is closed.
+\end{proof}
+
+A map that is not bijective can be open without being closed: see
+\cref{continuity:ex:homeo}~(b).
 
 \begin{example}
 \label{continuity:ex:homeo}
@@ -820,19 +854,19 @@ maps) is topological, because a homeomorphism matches the open sets of $X$
 with those of $Y$. A property stated with distances may not be, and the way to
 show this is to find two homeomorphic spaces, one with the property and one
 without. By \cref{continuity:ex:homeo}~(a), boundedness is not topological.
-Nor is being Cauchy: the same homeomorphism $x\mapsto\frac x{1-\abs x}$ sends
-the Cauchy sequence $(1-\frac1n)$ of $(-1,1)$ to $(n-1)$, which is not
-Cauchy in $\R$. Hence completeness (\cref{ch:completeness}) is not
-topological either: $\R$ is complete and $(-1,1)$ is not. Compactness,
-connectedness and separability are topological; for general topological
-spaces such properties are called topological invariants
-(\cref{continuous-maps:def:homeomorphism}).
+Nor do homeomorphisms preserve Cauchy sequences: the same homeomorphism
+$x\mapsto\frac x{1-\abs x}$ sends the Cauchy sequence $(1-\frac1n)$ of $(-1,1)$
+to $(n-1)$, which is not Cauchy in $\R$. Completeness (every Cauchy sequence
+converges, \cref{ch:completeness}) is not topological either: $\R$ is complete
+and $(-1,1)$ is not. Compactness, connectedness and separability are
+topological; for general topological spaces such properties are called
+topological invariants (\cref{continuous-maps:def:homeomorphism}).
 
 Two metrics on the same set with the same open sets are a special case: the
-identity is then a homeomorphism. So a property that differs for two such
-metrics, as boundedness and being Cauchy do in
-\cref{boundedness:ex:metric,convergence:ex:cauchy-metric}, is not
-topological.
+identity is then a homeomorphism, since the open sets are the same. So a property that holds for one of two such
+metrics and not for the other is not topological, for instance boundedness
+(\cref{boundedness:ex:metric}); nor are Cauchy sequences preserved by such a
+change of metric (\cref{convergence:ex:cauchy-metric}).
 
 % =====================================================================
 \section{Uniform limits and spaces of continuous functions}
@@ -872,14 +906,14 @@ $\abs{f(x)-f_n(x)}=x^n$ close to $1$.
 
 \begin{definition}[Bounded continuous functions]
 \label{continuity:def:cb}
-$\Cont_b(X,Y)$ is the set of bounded continuous maps $X\to Y$, a subspace
-of $\Bnd(X,Y)$ with the supremum metric. We write $\Cont_b(X)$ for
-$\Cont_b(X,\R)$.
+For $X\ne\varnothing$, $\Cont_b(X,Y)$ is the set of bounded continuous maps
+$X\to Y$, a subspace of $\Bnd(X,Y)$ with the supremum metric. We write
+$\Cont_b(X)$ for $\Cont_b(X,\R)$.
 \end{definition}
 
 \begin{corollary}
 \label{continuity:cor:cb-closed}
-$\Cont_b(X,Y)$ is closed in $\Bnd(X,Y)$.
+For $X\ne\varnothing$, $\Cont_b(X,Y)$ is closed in $\Bnd(X,Y)$.
 \end{corollary}
 
 \begin{proof}
@@ -895,7 +929,9 @@ $\Bnd(X,Y)$.
 \end{proof}
 
 The space $\Bnd(X,Y)$ does not depend on the metric $d$ of $X$, while
-$\Cont_b(X,Y)$ does; the corollary holds for every choice of $d$.
+$\Cont_b(X,Y)$ depends on the open sets of $(X,d)$: with the discrete metric on
+$\R$ every bounded function is in $\Cont_b(\R)$, with the Euclidean metric
+$\ind_\Q$ is not. The corollary holds for every choice of $d$.
 
 \begin{proposition}[Separating closed sets]
 \label{continuity:prop:urysohn}
@@ -927,7 +963,9 @@ and only if $a(x)=a(x)+b(x)$, that is, $b(x)=0$, that is, $x\in\cl B=B$.
 where $u=0$, and the second contains $B$, where $u=1$.
 \end{proof}
 
-In the language of \cref{ch:separation}, metric spaces are \emph{normal}.
+In the language of \cref{ch:separation}, metric spaces are \emph{normal}: any
+two disjoint closed sets lie in disjoint open sets (if one of them is empty,
+take $\varnothing$ and $X$).
 The distance $\dist(A,B)$ may be $0$, as for the disjoint closed sets $\N$
 and $\{n+\frac1n:n\ge2\}$ of $\R$, which contain the points $n$ and
 $n+\frac1n$ at distance $\frac1n$; the function $u$ separates them anyway.
@@ -995,11 +1033,13 @@ criteria in Lemma~3.2.
         continuous; maps glued from continuous pieces are continuous when
         the pieces are finitely many and closed, or open.
   \item A linear map between normed spaces is continuous iff
-        $\norm{Tx}\le C\norm x$. All linear maps on $\K^n$ are; differentiation
-        on polynomials with the supremum norm is not.
-  \item Homeomorphisms preserve topological properties but not metric ones.
+        there is $C$ with $\norm{Tx}\le C\norm x$ for all $x$. All linear maps
+        on $\K^n$ are; differentiation on polynomials on $[0,1]$ with the
+        supremum norm is not.
+  \item Homeomorphisms preserve topological properties, but need not preserve
+        metric ones, such as boundedness and completeness.
   \item Uniform limits of continuous maps are continuous; $\Cont_b(X,Y)$ is
-        closed in $\Bnd(X,Y)$. Disjoint closed sets are separated by a
+        closed in $\Bnd(X,Y)$. Disjoint non-empty closed sets are separated by a
         continuous function.
 \end{itemize}
 \end{chaptersummary}
