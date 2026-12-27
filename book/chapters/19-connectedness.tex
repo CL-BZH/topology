@@ -134,11 +134,11 @@ lemma allows us to work with the open sets of the larger space.
 
 \begin{lemma}[Connected subsets]
 \label{connectedness:lem:subsets}
-A subset $S\subset X$ is disconnected iff there are open sets $U,V$ of $X$
-with $S\subset U\cup V$, $S\cap U\cap V=\varnothing$, and $S\cap U$, $S\cap V$
-non-empty. Whether $S$ is connected does not depend on the space in which it
-sits: if $S\subset Y\subset X$, then $S$ is connected as a subset of the
-subspace $Y$ if and only if $S$ is connected as a subset of $X$.
+A subset $S\subset X$ is disconnected if and only if there are open sets $U,V$
+of $X$ with $S\subset U\cup V$, $S\cap U\cap V=\varnothing$, and $S\cap U$,
+$S\cap V$ non-empty. Whether $S$ is connected does not depend on the space in
+which it sits: if $S\subset Y\subset X$, then $S$ is connected as a subset of
+the subspace $Y$ if and only if $S$ is connected as a subset of $X$.
 \end{lemma}
 
 \begin{proof}
@@ -1763,8 +1763,8 @@ and fixed point theorems (4.36--4.37) and closures (4.38).
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item $X$ is connected iff it has no non-trivial clopen subset, iff every
-        continuous map to $\{0,1\}$ is constant.
+  \item $X$ is connected if and only if it has no non-trivial clopen subset, if
+        and only if every continuous map to $\{0,1\}$ is constant.
   \item The connected subsets of $\R$ are the intervals; hence the
         intermediate value theorem, fixed points in $[0,1]$, and
         non-homeomorphy results by removing points.
