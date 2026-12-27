@@ -100,9 +100,18 @@ Let $X$ be a compact metric space and $Y$ a metric space.
   \item In a metric space $Y$, a compact $K$ and a closed $F$ disjoint from
         it have $\dist(K,F)>0$; if $K\ne\varnothing$, $\dist(y,K)$ is
         attained at a point of $K$, for every $y\in Y$.
-  \item If $X\ne\varnothing$, then $\Cont(X,Y)=\Cont_b(X,Y)$, and $\Cont(X)$ with the supremum norm is a
-        Banach space.
+  \item If $X\ne\varnothing$, then $\Cont(X,Y)=\Cont_b(X,Y)$, and $\Cont(X)$
+        with the supremum norm is a Banach space.
 \end{tight}
+\end{essthm}
+
+\begin{essthm}[1]{Maps that shrink distances on a compact space}{metric-compactness:sec:continuous}
+Let $X$ be a non-empty compact metric space and $f\colon X\to X$ a map with
+$d(f(x),f(y))<d(x,y)$ for all $x\ne y$. Then $f$ has exactly one fixed point, and
+the iterates $f^n(x_0)$ converge to it from every $x_0\in X$. The fixed point is
+the point where $x\mapsto d(x,f(x))$ attains its minimum. On the complete space
+$\R$, $f(x)=\sqrt{x^2+1}$ satisfies the inequality and has no fixed point
+(p.~\pageref*{book-metric-compactness:prop:shrinking}).
 \end{essthm}
 
 \begin{essdef}[2]{Proper and locally compact spaces}{metric-compactness:def:proper}

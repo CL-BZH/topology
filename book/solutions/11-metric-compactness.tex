@@ -7,7 +7,7 @@ Let $K=\{x\}\cup\{x_n:n\in\N\}$ and $\mathcal U$ a cover of $K$ by open
 sets of the ambient space
 (Lemma~\ref*{book-metric-compactness:lem:ambient}). Some $U_0\in\mathcal U$
 contains $x$. Since $U_0$ is open, there is $\eps>0$ with
-$\ball x\eps\subset U_0$, and since $x_n\to x$, there is $N$ with
+$\ball x\eps\subset U_0$, and since $x_n\to x$, there is $N\in\N$ with
 $x_n\in\ball x\eps\subset U_0$ for all $n\ge N$. Each of the finitely many
 remaining points $x_1,\dots,x_{N-1}$ lies in some member of $\mathcal U$,
 say $x_i\in U_i$. Then $U_0,U_1,\dots,U_{N-1}$ cover $K$: a finite
@@ -17,7 +17,8 @@ subfamily of $\mathcal U$ covers $K$, so $K$ is compact.
 \solution{metric-compactness:exr:which}
 By Heine--Borel we check closedness and boundedness.
 \emph{Ellipse}: compact; it is $\{g=1\}$ for the continuous
-$g(x,y)=2x^2+y^2$, hence closed, and it lies in $\cball01$.
+$g(x,y)=2x^2+y^2$, hence closed, and it is bounded: on it
+$x^2+y^2\le2x^2+y^2=1$, so it lies in $\cball01$.
 \emph{$\{xy\le1\}$}: closed (the preimage of $(-\infty,1]$ under the
 continuous function $(x,y)\mapsto xy$) but unbounded (it contains the axis
 $y=0$); not compact.
@@ -38,20 +39,30 @@ $(k,l)\mapsto d(k,l)$ is continuous on it: if $(k_n,l_n)\to(k,l)$, then
 $k_n\to k$ and $l_n\to l$
 (Theorem~\ref*{book-convergence:thm:product}), so $d(k_n,l_n)\to d(k,l)$
 (Proposition~\ref*{book-convergence:prop:metric-continuous}). By
-Corollary~\ref*{book-metric-compactness:cor:extreme} it attains its minimum, which is
-$\dist(K,L)$, and on $K\times K$ its maximum, which is $\diam K$.
+Corollary~\ref*{book-metric-compactness:cor:extreme} there is
+$(k_0,l_0)\in K\times L$ with
+\[
+  d(k_0,l_0)=\min_{(k,l)\in K\times L}d(k,l)
+  =\inf\{d(k,l):k\in K,\ l\in L\}=\dist(K,L) .
+\]
+For $L=K$, the same corollary, applied to the maximum of $d$ on $K\times K$,
+gives $(k_1,k_2)\in K\times K$ with
+$d(k_1,k_2)=\sup\{d(k,l):k,l\in K\}=\diam K$.
 
 % ---------------------------------------------------------------------
 \solution{metric-compactness:exr:convex}
 A nearest point exists (Theorem~\ref*{book-metric-compactness:thm:nearest}). Let
 $a,b\in A$ both be at distance $r=\dist(x,A)$ from $x$, and $m=\frac{a+b}2$,
-which lies in $A$ by convexity. The parallelogram law applied to $x-a$ and
-$x-b$ gives $\norm{2x-a-b}^2+\norm{b-a}^2=2\norm{x-a}^2+2\norm{x-b}^2=4r^2$,
-so
+which lies in $A$ by convexity. The parallelogram law
+$\norm{u+v}^2+\norm{u-v}^2=2\norm u^2+2\norm v^2$, applied to $u=x-a$ and
+$v=x-b$, with $u+v=2x-a-b=2(x-m)$ and $u-v=b-a$, gives
 \[
+  4\norm{x-m}^2+\norm{b-a}^2=2\norm{x-a}^2+2\norm{x-b}^2=4r^2,
+  \qquad\text{so}\qquad
   \norm{x-m}^2=r^2-\tfrac14\norm{a-b}^2 .
 \]
 Since $m\in A$, $\norm{x-m}\ge r$; so $\frac14\norm{a-b}^2\le0$, that is, $a=b$.
+In words: if there were two nearest points, their midpoint would be nearer.
 
 % ---------------------------------------------------------------------
 \solution{metric-compactness:exr:nested}
@@ -75,7 +86,8 @@ $f$ is $1$-Lipschitz, hence continuous, so $f(X)$ is compact
 (Theorem~\ref*{book-metric-compactness:thm:image}), hence closed. Suppose
 that $x\notin f(X)$, and let $\eps=\dist(x,f(X))$, which is positive
 because $f(X)$ is closed and does not contain $x$. Put
-$x_0=x$ and $x_n=f^n(x)$. For $m<n$, since $f^m$ preserves distances,
+$x_0=x$ and $x_n=f^n(x)$. The map $f^m$ preserves distances, as a composition of
+$m$ maps that do. So, for $m<n$,
 \[
   d(x_m,x_n)=d\bigl(x,f^{n-m}(x)\bigr)\ge\eps ,
 \]
@@ -87,10 +99,18 @@ hence no convergent subsequence, contradicting the compactness of $X$
 % ---------------------------------------------------------------------
 \solution{metric-compactness:exr:sphere}
 For $n\ge1$, let $f_n$ be the tent function supported on
-$[\frac1{n+1},\frac1n]$, equal to $1$ at the midpoint and linear on each half.
-Each has norm $1$, and for $m\ne n$ the supports overlap at most at an end
-point, where both vanish; so $\norm{f_m-f_n}_\infty=1$. No subsequence is
-Cauchy, and the unit sphere is not compact.
+$[\frac1{n+1},\frac1n]$, equal to $1$ at the midpoint $c_n$ of this interval,
+linear on each half, and $0$ elsewhere. It is continuous, and
+$\norm{f_n}_\infty=1$. Let $m\ne n$. The two supports have at most an end point
+in common, and there both functions vanish; so at each $t\in[0,1]$ at least one
+of the numbers $f_m(t),f_n(t)$ is $0$, and both lie in $[0,1]$. Hence
+$\abs{f_m(t)-f_n(t)}\le1$, with equality at $t=c_n$:
+\[
+  \norm{f_m-f_n}_\infty=1 .
+\]
+So no subsequence of $(f_n)$ is Cauchy, and none converges. The unit sphere is
+not sequentially compact; therefore, by
+Theorem~\ref*{book-metric-compactness:thm:equivalent}, it is not compact.
 
 % ---------------------------------------------------------------------
 \solution{metric-compactness:exr:separable}
