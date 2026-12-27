@@ -431,7 +431,7 @@ if every neighbourhood of $x$ contains a member of $\mathcal B_x$.
 \end{definition}
 
 A neighbourhood base does at the single point $x$ what a base does
-everywhere. Its members need not be open.
+everywhere. Its members can be open sets, but they do not have to be.
 \begin{itemize}
   \item \phantomsection\label{bases-neighbourhoods:par:nbhd-metric}%
         \emph{Metric spaces.} $\{\ball x{\frac1n}:n\in\N\}$ is a
@@ -440,10 +440,13 @@ everywhere. Its members need not be open.
         $U$ with $x\in U\subset N$, then $r>0$ with $\ball xr\subset U$, and
         for $n>\frac1r$, $\ball x{\frac1n}\subset\ball xr\subset N$. The
         closed balls $\cball x{\frac1n}$ also form a neighbourhood base at
-        $x$, although they need not be open: $\cball x{\frac1n}$ contains
+        $x$: $\cball x{\frac1n}$ contains
         $\ball x{\frac1n}$, so it is a neighbourhood of $x$; and for
         $n>\frac1r$, $\cball x{\frac1n}\subset\ball xr\subset N$, because
-        $d(x,y)\le\frac1n<r$ for $y\in\cball x{\frac1n}$.
+        $d(x,y)\le\frac1n<r$ for $y\in\cball x{\frac1n}$. This holds whether
+        these closed balls are open or not. A closed ball can be open: in a
+        discrete space, every set is open. It can also fail to be open: in
+        $\R$, the closed ball $[x-\frac1n,x+\frac1n]$ is not.
   \item \phantomsection\label{bases-neighbourhoods:par:nbhd-from-base}%
         \emph{From a base.} If $\mathcal B$ is a base of the topology, the
         members of $\mathcal B$ containing $x$ form a neighbourhood base at
