@@ -6,7 +6,8 @@
 \emph{$K=\{\frac1n:n\in\N\}\cup\{0\}$ in $\R$: closed, not open.} Let
 $x\notin K$. If $x<0$ or $x>1$, then $\dist(x,K)\ge\dist(x,[0,1])>0$.
 Otherwise $0<x\le1$ and $x\ne\frac1n$ for every $n$; with
-$n=\lfloor\frac1x\rfloor\ge1$, $n\le\frac1x<n+1$ and $\frac1x\ne n$, so
+$n=\lfloor\frac1x\rfloor\ge1$ (the largest integer $\le\frac1x$),
+$n\le\frac1x<n+1$ and $\frac1x\ne n$, so
 $\frac1{n+1}<x<\frac1n$, and the points of $K$ closest
 to $x$ on either side are $\frac1{n+1}$ and $\frac1n$; so
 $\dist(x,K)=\min\{x-\frac1{n+1},\frac1n-x\}>0$. Hence $K^c$ is open and $K$
@@ -14,7 +15,9 @@ is closed (Theorem~\ref*{book-open-closed:thm:criteria}). It is not open:
 $1\in K$, and the points $1+t$, $0<t<1$, are not in $K$.
 
 \emph{$H=\{(x,y):xy>1\}$ in $\R^2$: open, not closed.} Let $(a,b)\in H$ and
-$\delta=ab-1>0$. Choose $0<s\le1$ with $s(\abs a+\abs b+1)<\delta$. If
+$\delta=ab-1>0$. We look for $s>0$ such that the open square of half-side $s$
+about $(a,b)$ lies in $H$; the computation below shows how small $s$ has to be.
+Choose $0<s\le1$ with $s(\abs a+\abs b+1)<\delta$. If
 $\abs{x-a}<s$ and $\abs{y-b}<s$, then $\abs y<\abs b+1$ and
 \[
   \abs{xy-ab}=\abs{(x-a)y+a(y-b)}\le s(\abs b+1)+\abs a\,s<\delta,
@@ -26,7 +29,8 @@ points $(1+t,1+t)$, $t>0$, lie in $H$, since $(1+t)^2>1$, at Euclidean
 distance $\sqrt2\,t$ from $(1,1)$, so $(1,1)\in\cl H$.
 
 \emph{The parabola $P$: closed, not open.} Let $(a,b)\notin P$, so
-$\delta=\abs{b-a^2}>0$, and choose $0<s\le1$ with $s(2\abs a+2)\le\delta$.
+$\delta=\abs{b-a^2}>0$. We look for a square of half-side $s$ about $(a,b)$
+that misses $P$. Choose $0<s\le1$ with $s(2\abs a+2)\le\delta$.
 Suppose some $(x,x^2)\in P$ had $\abs{x-a}<s$ and $\abs{x^2-b}<s$. Then
 $\abs{x+a}\le2\abs a+1$, so
 \[
@@ -42,6 +46,10 @@ in $Z$, and $[0,1]\cap Z$, closed in $Z$, because $1\notin Z$
 
 % ---------------------------------------------------------------------
 \solution{open-closed:exr:open-R}
+An example first: for $U=(0,1)\cup(1,3)$, $I_x=(0,1)$ for every $x\in(0,1)$,
+and $I_x=(1,3)$ for every $x\in(1,3)$. The interval $I_x$ is the largest
+interval contained in $U$ that contains $x$; this is proved in (b).
+
 Fix $x\in U$ and $\eps>0$ with $(x-\eps,x+\eps)\subset U$. Let
 $A=\{a<x:(a,x]\subset U\}$ and $B=\{b>x:[x,b)\subset U\}$; they contain
 $x-\eps$ and $x+\eps$, so $a_x=\inf A<x<b_x=\sup B$. If $a\in A$ and
@@ -67,7 +75,8 @@ finite), $y<b_z$. Finally $z\in I_z$. So $J\subset(a_z,b_z)=I_z$.
 
 Now suppose $z\in I_x\cap I_y$. Applying the claim to $J=I_x$ gives
 $I_x\subset I_z$, so $x\in I_z$; applying it to $J=I_z$ and the point $x$
-gives $I_z\subset I_x$. So $I_x=I_z$, and likewise $I_y=I_z$.
+gives $I_z\subset I_x$. So $I_x=I_z$. The same two inclusions with $y$ in
+place of $x$ give $I_y=I_z$. Therefore $I_x=I_y$.
 
 (c) Each $x\in U$ lies in $I_x\subset U$, so $U=\bigcup_{x\in U}I_x$, and by
 (b) two of these intervals are equal or disjoint. Each of them is a
@@ -83,8 +92,9 @@ $d(x,z)\le\max\{d(x,y),d(y,z)\}<r$, so $\ball yr\subset\ball xr$. Since
 $d(y,x)<r$, the point $x$ lies in $\ball yr$; what we have just shown, with
 $x$ and $y$ exchanged, gives $\ball xr\subset\ball yr$.
 
-Let $\ball xr$ and $\ball ys$ meet at $z$, with $r\le s$. Then
-$\ball xr=\ball zr\subset\ball zs=\ball ys$.
+Let $\ball xr$ and $\ball ys$ meet at $z$, with $r\le s$. By the first part,
+$z$ is a centre of each of the two balls, so
+$\ball xr=\ball zr\subset\ball zs=\ball ys$: one ball contains the other.
 
 Finally let $w\notin\ball xr$. If $\ball wr$ met $\ball xr$ at some $z$, both
 balls would equal $\ball zr$, and $w$ would lie in $\ball xr$. So

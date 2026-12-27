@@ -55,6 +55,9 @@ are
 \end{gather*}
 \end{definition}
 
+\Needspace{3\baselineskip}
+The open ball is the set of ``the points at distance less than $r$ from $x$'',
+which came back in many arguments of \cref{ch:closure-interior}.
 The centre belongs to both balls, and $\ball xr\subset\cball xr\subset
 \ball xs$ whenever $r<s$. The descriptions of
 \cref{closure-interior:sec:definitions} read as follows with balls.
@@ -141,6 +144,26 @@ curves $f-r$ and $f+r$, which $g$ may touch).}
 \label{open-closed:fig:sup-ball}
 \end{figure}
 
+\Needspace{4\baselineskip}
+In $\R$ the ball $(x-r,x+r)$ determines its centre, the midpoint of the
+interval, and its radius, half of the length. In a general metric space it
+determines neither.
+
+\begin{example*}[A ball with two centres and two radii]
+\pagelabel{open-closed:ex:three-points-balls}
+In the space $X=\{u,v,w\}$ of the example ``A metric on three points''
+(p.~\pageref{metric-spaces:ex:three-points}), $d(u,v)=2$, $d(v,w)=3$ and
+$d(u,w)=4$. Then
+\[
+  \ball u3=\{u,v\},\qquad\ball u4=\{u,v\},\qquad\ball v3=\{u,v\},
+  \qquad\cball v3=X .
+\]
+The first two balls are the same set with two radii, since no point is at a
+distance between $3$ (included) and $4$ (excluded) from $u$; the first and the
+third are the same set with two centres. So ``the ball $\{u,v\}$'' has no
+well-defined centre: one writes the centre and the radius.
+\end{example*}
+
 \begin{mlthread}[Adversarial perturbations live in balls]
 A classifier is \emph{robust at $x$ with radius $\eps$} if it gives the
 same label to every point of a ball $\ball x\eps$. Which ball depends on the
@@ -161,6 +184,11 @@ with no larger radius, since the factor $\sqrt n$ cannot be made smaller.
 \section{Open and closed sets}
 \label{open-closed:sec:open-closed}
 % =====================================================================
+
+In \cref{ch:closure-interior}, some sets were equal to their interior, such as
+the interval $(a,b)$, and some were equal to their closure, such as the
+interval $[a,b]$, the finite sets and the Cantor set. These two properties are
+the subject of the chapter.
 
 \begin{definition}[Open set, closed set]
 \label{open-closed:def:open-closed}
@@ -185,16 +213,31 @@ Let $S\subset X$.
 
 \begin{proof}
 (i) Since $\interior S\subset S$, $S$ is open exactly when
-$S\subset\interior S$, that is, when every point of $S$ is interior. The
-three conditions say this in the words of
-\cref{open-closed:prop:balls-cl-int}~(ii), of
-\cref{closure-interior:thm:basic}~(iii) ($\interior S=S\setminus\bd S$)
-and of the definition of the interior.
-(ii) Since $S\subset\cl S$, $S$ is closed exactly when $\cl S\subset S$, and
-$\cl S=\{x:\dist(x,S)=0\}=S\cup\bd S=S\cup\operatorname{acc}(S)$
-(\cref{closure-interior:thm:basic}).
-(iii) By (i) and (ii), and $\bd S=\bd(S^c)$: $S$ is open iff
-$S\cap\bd S=\varnothing$ iff $\bd(S^c)\subset S^c$ iff $S^c$ is closed.
+$S\subset\interior S$, that is, when every point of $S$ is an interior point.
+A point $x\in S$ is an interior point if and only if
+\begin{itemize}
+  \item some open ball $\ball xr$ is contained in $S$
+        (\cref{open-closed:prop:balls-cl-int}~(ii));
+  \item $x\notin\bd S$, because $\interior S=S\setminus\bd S$
+        (\cref{closure-interior:thm:basic}~(iii));
+  \item $\dist(x,S^c)>0$, by the definition of the interior.
+\end{itemize}
+Each of the three criteria asks one of these conditions for every $x\in S$.
+
+(ii) Since $S\subset\cl S$, $S$ is closed exactly when $\cl S\subset S$. By
+definition and by \cref{closure-interior:thm:basic}~(iii) and~(vi),
+\[
+  \cl S=\{x\in X:\dist(x,S)=0\}=S\cup\bd S=S\cup\operatorname{acc}(S) .
+\]
+With the first expression, $\cl S\subset S$ says that every point at distance
+$0$ from $S$ belongs to $S$; with the second, that $\bd S\subset S$; with the
+third, that $\operatorname{acc}(S)\subset S$.
+
+(iii) By (i), $S$ is open if and only if $S\cap\bd S=\varnothing$, that is,
+$\bd S\subset S^c$. Since $\bd S=\bd(S^c)$
+(\cref{closure-interior:thm:basic}~(iv)), this says that
+$\bd(S^c)\subset S^c$, which by (ii) means that $S^c$ is closed.
+
 (iv) By (i) and (ii), $S$ is both open and closed exactly when
 $S\cap\bd S=\varnothing$ and $\bd S\subset S$. If both hold, then
 $\bd S=S\cap\bd S=\varnothing$; and if $\bd S=\varnothing$, both hold.
@@ -218,7 +261,7 @@ $\bd S=S\cap\bd S=\varnothing$; and if $\bd S=\varnothing$, both hold.
 \begin{proof}
 (i) Let $y\in\ball xr$ and $s=r-d(x,y)>0$. For $z\in\ball ys$, the triangle
 inequality gives $d(x,z)\le d(x,y)+d(y,z)<d(x,y)+s=r$, so
-$\ball ys\subset\ball xr$; by \cref{open-closed:thm:criteria}~(i), $\ball
+$\ball ys\subset\ball xr$; therefore, by \cref{open-closed:thm:criteria}~(i), $\ball
 xr$ is open (\cref{open-closed:fig:ball-open}).
 
 \begin{figure}[H]
@@ -248,26 +291,40 @@ $\ball xr$. The dashed circles are not part of the open balls.}
 
 For the closed ball, let $y\notin\cball xr$, so $d(x,y)>r$, and
 $s=d(x,y)-r>0$. For $z\in\ball ys$, the reverse triangle inequality gives
-$d(x,z)\ge d(x,y)-d(y,z)>r$, so $\ball ys$ lies in the complement of
-$\cball xr$: the complement is open and the closed ball is closed. For
-the sphere $S(x;r)$, let $y\notin S(x;r)$, so $s=\abs{d(x,y)-r}>0$. For
-$z\in\ball ys$, $\abs{d(x,z)-d(x,y)}\le d(y,z)<s$ by the reverse
-triangle inequality (\cref{metric-spaces:prop:triangle-consequences}), so
+$d(x,z)\ge d(x,y)-d(y,z)>d(x,y)-s=r$, so $\ball ys$ lies in the complement of
+$\cball xr$. So the complement is open; therefore, by
+\cref{open-closed:thm:criteria}~(iii), the closed ball is closed.
+
+For the sphere $S(x;r)$, let $y\notin S(x;r)$, so $s=\abs{d(x,y)-r}>0$. For
+$z\in\ball ys$, the reverse
+triangle inequality (\cref{metric-spaces:prop:triangle-consequences}) gives
+$\abs{d(x,z)-d(x,y)}\le d(y,z)<s$, so
 $d(x,z)$ lies strictly between $d(x,y)-s$ and $d(x,y)+s$. One of these two
 numbers is $r$, because $s=\abs{d(x,y)-r}$; hence $d(x,z)\ne r$. So
 $\ball ys$ lies in the complement of the sphere, which is open, and the
 sphere is closed.
 
+
 (ii) $\interior{(\interior A)}=\interior A$
 (\cref{closure-interior:thm:idempotent}), so $\interior A$ is open; and
 $\interior A\subset A\subset\cl A$
 (\cref{closure-interior:thm:basic}~(i)). If $U$ is open and $U\subset A$,
-monotonicity gives $U=\interior U\subset\interior A$.
-(iii) $\cl{\cl A}=\cl A$, so $\cl A$ is closed; if $F$ is closed and
-$A\subset F$, then $\cl A\subset\cl F=F$. (iv) $\cl{\bd A}=\bd A$
-(\cref{closure-interior:thm:idempotent}).
+monotonicity (\cref{closure-interior:prop:monotone}) gives
+$U=\interior U\subset\interior A$.
+
+(iii) $\cl{\cl A}=\cl A$ (\cref{closure-interior:thm:idempotent}), so $\cl A$ is
+closed, and it contains $A$. If $F$ is closed and
+$A\subset F$, monotonicity gives $\cl A\subset\cl F=F$.
+
+(iv) $\cl{\bd A}=\bd A$ (\cref{closure-interior:thm:idempotent}~(iii)), so
+$\bd A$ is closed.
 \end{proof}
 
+For example, let $A=[0,1)\cup\{2\}$ in $\R$. The largest open set contained in
+$A$ is $\interior A=(0,1)$, and the smallest closed set containing $A$ is
+$\cl A=[0,1]\cup\{2\}$. The useful form of (ii) is this: to show that a set
+$U\subset A$ is contained in $\interior A$, it is enough to show that $U$ is
+open.
 
 \begin{intuition}
 To decide whether a set is open, look at each of its points and ask: is
@@ -291,8 +348,10 @@ everything it can approximate.
         same holds for $(-\infty,a)$ and $(-\infty,a]$. $\Z$ is closed: a
         point $x\notin\Z$ is at distance at least
         $\min\{x-\lfloor x\rfloor,\lfloor x\rfloor+1-x\}>0$ from every
-        integer. $[0,1)$ and $\Q$ are neither, since they contain some but
-        not all of their boundary points.
+        integer, where $\lfloor x\rfloor$ is the largest integer $\le x$.
+        $[0,1)$ and $\Q$ are neither, since they contain some but
+        not all of their boundary points: $\bd[0,1)=\{0,1\}$, with
+        $0\in[0,1)$ and $1\notin[0,1)$; and $\bd\Q=\R$.
   \item In every metric space, $\varnothing$ and $X$ are both open and
         closed (their boundaries are empty). In a discrete space, every set
         is both.
@@ -322,6 +381,10 @@ true is that a set is open if and only if its \emph{complement} is closed.
 \label{open-closed:sec:topology}
 % =====================================================================
 
+Which operations on open sets give open sets again? If a point has room to move
+in one of the sets, it has the same room in their union. In an intersection it
+must have room in all the sets at once.
+
 \begin{theorem}[Unions and intersections of open and closed sets]
 \label{open-closed:thm:topology}
 Let $X$ be a metric space.
@@ -335,16 +398,58 @@ Let $X$ be a metric space.
 \end{theorem}
 
 \begin{proof}
-(i) Their boundaries are empty.
+(i) Their boundaries are empty (\cref{closure-interior:ex:finite}~(a)), so they
+are open by \cref{open-closed:thm:criteria}~(iv).
+
 (ii) The union of no sets is $\varnothing$, open by (i). Let $\mathcal U$ be
 a non-empty collection of open sets and
 $x\in\bigcup\mathcal U$, say $x\in U\in\mathcal U$. There is $r>0$ with
-$\ball xr\subset U\subset\bigcup\mathcal U$.
-(iii) Let $U_1,\dots,U_k$ be open and $x\in U_1\cap\dots\cap U_k$. For each
+$\ball xr\subset U\subset\bigcup\mathcal U$. So every point of the union is the
+centre of a ball contained in the union; therefore the union is open.
+
+(iii) Let $U_1,\dots,U_k$ be open and $x\in U_1\cap\dots\cap U_k$
+($k\ge1$). For each
 $i$ there is $r_i>0$ with $\ball x{r_i}\subset U_i$. Let
 $r=\min\{r_1,\dots,r_k\}>0$; then $\ball xr\subset\ball x{r_i}\subset U_i$
-for every $i$. (The minimum of finitely many positive numbers is positive;
+for every $i$, so $\ball xr\subset U_1\cap\dots\cap U_k$
+(\cref{open-closed:fig:intersection}). Therefore the intersection is open.
+(The minimum of finitely many positive numbers is positive;
 this is where finiteness is used.)
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.5,>=Stealth]
+  % U_1: centre (0,0), radius 1.5; U_2: centre (1.7,0), radius 1.4
+  \fill[bookaccent!10] (0,0) circle (1.5);
+  \fill[bookexample!12] (1.7,0) circle (1.4);
+  \begin{scope}
+    \clip (0,0) circle (1.5);
+    \fill[bookdef!18] (1.7,0) circle (1.4);
+  \end{scope}
+  \draw[thick,bookaccent,dashed] (0,0) circle (1.5);
+  \draw[thick,bookexample,dashed] (1.7,0) circle (1.4);
+  \node[bookaccent] at (-0.75,0.5) {$U_1$};
+  \node[bookexample] at (2.45,0.5) {$U_2$};
+  % x and the largest discs about x in U_1 and in U_2
+  \coordinate (x) at (0.75,0.2);
+  \pgfmathsetmacro{\ra}{1.5-sqrt(0.75^2+0.2^2)}
+  \pgfmathsetmacro{\rb}{1.4-sqrt(0.95^2+0.2^2)}
+  \draw[bookaccent] (x) circle (\ra);
+  \draw[bookexample,thick] (x) circle (\rb);
+  \draw[->,bookaccent] (x) -- ++(270:\ra)
+    node[pos=0.8,right=-1pt,font=\small] {$r_1$};
+  \draw[->,bookexample] (x) -- ++(80:\rb)
+    node[pos=0.55,right=-1pt,font=\small] {$r_2$};
+  \fill (x) circle (1pt) node[left=1pt,font=\small] {$x$};
+\end{tikzpicture}
+\caption{The proof of \cref{open-closed:thm:topology}~(iii) for two open discs
+$U_1$ (blue) and $U_2$ (orange) of $\R^2$. The disc of radius $r_1$ about $x$
+lies in $U_1$ but not in $U_2$; the disc of radius $r_2$ lies in $U_2$. Here
+$r=\min\{r_1,r_2\}=r_2$, and the disc of radius $r$ lies in both sets, hence in
+the intersection (green).}
+\label{open-closed:fig:intersection}
+\end{figure}
+
 (iv) Take complements in (i)--(iii), using
 \cref{open-closed:thm:criteria}~(iii) (a set is closed exactly when its
 complement is open) and De Morgan's laws. The sets $\varnothing=X^c$ and
@@ -378,6 +483,12 @@ The collection of open subsets of a metric space $(X,d)$ is the
 \emph{topology} of $X$, or the topology \emph{determined by} $d$.
 \end{definition}
 
+For example, in a discrete space and in a finite metric space every subset is
+its own interior (\cref{closure-interior:ex:finite}~(b) and~(d)), so the
+topology consists of all the subsets of $X$. In particular, on a finite set all
+metrics determine the same topology. On an infinite set there are more
+possibilities: in $\R$, the set $\{0\}$ is not open.
+
 \begin{proposition}[Open sets are unions of balls]
 \label{open-closed:prop:union-balls}
 A subset $U$ of $X$ is open if and only if it is a union of open balls.
@@ -391,9 +502,15 @@ $U=\bigcup_{x\in U}\ball x{r_x}$, since each $x$ lies in its own ball and
 each ball lies in $U$. (For $U=\varnothing$, this is the union of no balls.)
 \end{proof}
 
+In $\R$, the open sets are thus the unions of open intervals
+$(x-r,x+r)$. \Cref{open-closed:exr:open-R} shows that these intervals can be
+replaced by pairwise disjoint open intervals.
+
 Two metrics on the same set can have the same open sets. Many properties
 studied later (convergence, continuity, compactness, connectedness) depend
-only on the topology, so they are the same for both metrics.
+only on the topology, so they are the same for both metrics. To compare the
+open sets of two metrics, it is enough to compare their balls: inside each ball
+of one metric, one looks for a ball of the other with the same centre.
 
 \begin{proposition}[Comparing topologies through balls]
 \label{open-closed:prop:same-topology}
@@ -406,6 +523,8 @@ holds both ways, $d$ and $e$ determine the same topology.
 \begin{proof}
 Let $U$ be $d$-open and $x\in U$. There is $r>0$ with $B_d(x;r)\subset U$,
 and then $s>0$ with $B_e(x;s)\subset B_d(x;r)\subset U$. So $U$ is $e$-open.
+If the hypothesis also holds with $d$ and $e$ exchanged, every $e$-open set is
+$d$-open too, so the two metrics have the same open sets.
 \end{proof}
 
 \begin{example}[Same topology, different metrics]
@@ -419,8 +538,10 @@ Let $d$ be a metric on $X$, $e=\min\{d,1\}$ and $f=\frac d{1+d}$
         $B_d(x;s)=B_e(x;s)\subset B_e(x;r)$. Therefore
         \cref{open-closed:prop:same-topology} applies both ways: $e$ and $d$
         have the same topology.
-  \item For $0<r<1$, $f(x,y)<r$ means $d<r(1+d)$, that is,
-        $d(x,y)<\frac r{1-r}$. So $B_f(x;r)=B_d(x;\frac r{1-r})$; for
+  \item For $0<r<1$ and $t=d(x,y)$, $f(x,y)<r$ means $t<r(1+t)$, that is,
+        $(1-r)t<r$, or $t<\frac r{1-r}$. So
+        $B_f(x;r)=B_d(x;\frac r{1-r})$: for example,
+        $B_f(x;\frac12)=B_d(x;1)$. For
         $r\ge1$, $B_f(x;r)=X$ since $f<1$. Conversely, for $\rho>0$ the
         number $r=\frac\rho{1+\rho}$ lies in $(0,1)$ and
         $\frac r{1-r}=\rho$, so $B_d(x;\rho)=B_f(x;\frac\rho{1+\rho})$.
@@ -431,7 +552,8 @@ Let $d$ be a metric on $X$, $e=\min\{d,1\}$ and $f=\frac d{1+d}$
 \end{enumerate}
 On the other hand, the discrete metric and the Euclidean metric on $\R$ do
 not have the same topology: $\{0\}$ is open for the first and not for the
-second. \Cref{ch:equivalent-metrics} studies these comparisons
+second. The condition on the balls fails there: the discrete ball of radius $1$
+about $0$ is $\{0\}$, and contains no interval $(-s,s)$ with $s>0$. \Cref{ch:equivalent-metrics} studies these comparisons
 systematically.
 \end{example}
 
@@ -439,6 +561,11 @@ systematically.
 \section{Subspaces and products}
 \label{open-closed:sec:subspaces-products}
 % =====================================================================
+
+Let $Z$ be a subset of $X$ with the induced metric. Is there a way to recognize
+the open sets of the space $Z$ from those of $X$? For a set $A\subset X$, the
+set $A\cap Z$ is called the \emph{trace} of $A$ on $Z$. The answer is that the
+open sets of $Z$ are the traces of the open sets of $X$.
 
 \begin{theorem}[Open and closed sets of a subspace]
 \label{open-closed:thm:subspace}
@@ -466,9 +593,11 @@ $U=\bigcup_{z\in V}\ball z{r_z}$, open in $X$. Then
 $U\cap Z=\bigcup_{z\in V}B_Z(z;r_z)$, which contains every $z\in V$ and is
 contained in $V$: so $U\cap Z=V$.
 
-(ii) By (i) and complements: $E$ is closed in $Z$ iff $Z\setminus E$ is
-open in $Z$ iff $Z\setminus E=U\cap Z$ with $U$ open in $X$ iff
-$E=(X\setminus U)\cap Z$.
+(ii) The set $E$ is closed in $Z$ if and only if $Z\setminus E$ is open in $Z$
+(\cref{open-closed:thm:criteria}~(iii) in the space $Z$), that is, by (i),
+$Z\setminus E=U\cap Z$ for some open set $U$ of $X$. This equality is
+equivalent to $E=Z\setminus(U\cap Z)=(X\setminus U)\cap Z$. And the sets
+$F=X\setminus U$ with $U$ open in $X$ are exactly the closed sets of $X$.
 
 (iii) If $Z$ is open in $X$ and $V=U\cap Z$ with $U$ open in $X$, then $V$
 is an intersection of two open sets of $X$, so it is open in $X$; and an
@@ -555,9 +684,11 @@ $(0,1)$ is closed in itself and open in $\R$. Always say \emph{open in $X$}
 when more than one space is in view.
 \end{pitfall}
 
-For a product $X_1\times\dots\times X_n$, all the product metrics $\mu_p$ of
+We turn to products. For $X_1\times\dots\times X_n$, all the product metrics
+$\mu_p$ of
 \cref{metric-spaces:thm:product} define the same open sets, and these are
-described by products of balls.
+described by products of balls. So, to show that a set is open in $\R^2$, we may
+look for a small rectangle around each of its points instead of a disc.
 
 \begin{theorem}[The product topology]
 \label{open-closed:thm:product}
@@ -572,7 +703,12 @@ of open sets are open, and products of closed sets are closed.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: the balls of $\mu_\infty$ are products of balls.} The condition $\mu_\infty(x,y)<r$ means
+The metric $\mu_\infty$ is the simplest one here, because its balls are
+products of balls (Step~1). We show that the other metrics $\mu_p$ have the same
+open sets (Step~2), then work with $\mu_\infty$ only.
+
+\emph{Step 1: the balls of $\mu_\infty$ are products of balls.}
+The condition $\mu_\infty(x,y)<r$ means
 that $\max_id_i(x_i,y_i)<r$, that is, that $d_i(x_i,y_i)<r$ for every $i$. So
 \[
   B_{\mu_\infty}(x;r)=\ball{x_1}r\times\dots\times\ball{x_n}r .
@@ -682,9 +818,12 @@ union of open rectangles.
 \label{open-closed:sec:nests}
 % =====================================================================
 
-A decreasing sequence of non-empty sets can have empty intersection: the
-intervals $(0,\frac1n)$, the half-lines $[n,\infty)$. For closed and bounded
-subsets of $\R$ this cannot happen.
+A decreasing sequence of non-empty sets can have empty intersection. The
+intervals $(0,\frac1n)$ have no common point, since $x>0$ is not in
+$(0,\frac1n)$ as soon as $\frac1n\le x$; nor have the half-lines $[n,\infty)$,
+since $x$ is not in $[n,\infty)$ as soon as $n>x$. In the first case the
+missing point is $0$, which is not in the sets; in the second case the sets
+escape to infinity. For closed and bounded subsets of $\R$ neither can happen.
 
 \begin{theorem}[Cantor's intersection theorem in $\R$]
 \label{open-closed:thm:cantor-intersection}
@@ -694,19 +833,26 @@ $\diam F_n\to0$, the intersection has exactly one point.
 \end{theorem}
 
 \begin{proof}
-For each $n$, let $a_n=\inf F_n$, a real number since $F_n$ is non-empty and
+The idea is to follow the smallest point $a_n$ of $F_n$. When $n$ grows, the
+sets shrink, so $a_n$ can only stay where it is or move to the right; the
+supremum of the $a_n$ is the common point that we look for.
+
+\emph{The points $a_n$.} For each $n$, let $a_n=\inf F_n$, a real number since
+$F_n$ is non-empty and
 bounded. By \cref{distance:prop:dist-sup}, $\dist(a_n,F_n)=0$, and since
 $F_n$ is closed, $a_n\in F_n$. Since $F_{n+1}\subset F_n$, we have
-$a_{n+1}\ge a_n$ (\cref{distance:lem:inf}), and every $a_n$ lies in
+$a_{n+1}\ge a_n$ (\cref{distance:lem:inf}~(i)), and every $a_n$ lies in
 $F_1$, so $a_n\le\sup F_1$. Let $a=\sup_na_n$, a real number.
 
-Fix $m$. For $n\ge m$, $a_n\in F_n\subset F_m$. Given $\eps>0$, there is $k$
-with $a_k>a-\eps$, and then $a_n>a-\eps$ for all $n\ge k$ since the
-sequence does not decrease; taking $n\ge\max\{k,m\}$, the point $a_n\in F_m$
-satisfies $a-\eps<a_n\le a$. So $\dist(a,F_m)=0$, and $a\in F_m$ because
+\emph{The point $a$ lies in every $F_m$.} Fix $m$ and $\eps>0$. By the
+approximation property (\cref{distance:lem:inf}~(ii)), there is $k$
+with $a_k>a-\eps$. Let $n=\max\{k,m\}$. Since $n\ge k$, we have
+$a-\eps<a_k\le a_n\le a$; since $n\ge m$, we have $a_n\in F_n\subset F_m$. So the
+point $a_n$ of $F_m$ is at distance less than $\eps$ from $a$. This holds for
+every $\eps>0$, so $\dist(a,F_m)=0$, and $a\in F_m$ because
 $F_m$ is closed. As $m$ is arbitrary, $a\in\bigcap_nF_n$.
 
-If $\diam F_n\to0$ and $b,c$ both lie in the intersection, then
+\emph{Uniqueness.} If $\diam F_n\to0$ and $b,c$ both lie in the intersection, then
 $b,c\in F_n$ and so $\abs{b-c}\le\diam F_n$ for every $n$. The left-hand
 side does not depend on $n$ and the right-hand side tends to $0$; hence
 $\abs{b-c}=0$, that is, $b=c$.
@@ -737,6 +883,25 @@ $F_m$.}
 \label{open-closed:fig:cantor-intersection}
 \end{figure}
 
+\begin{example*}[Two decreasing sequences]
+\pagelabel{open-closed:ex:nests}
+The decimals of $\sqrt2=1.41421\dots$ give the intervals
+\[
+  F_1=[1.4,\,1.5],\quad F_2=[1.41,\,1.42],\quad F_3=[1.414,\,1.415],\ \dots
+\]
+where $F_n$ is the interval of length $10^{-n}$ that starts at the first $n$
+decimals of $\sqrt2$.
+They are non-empty, closed, bounded and decreasing, and $\diam F_n=10^{-n}\to0$;
+so their intersection has exactly one point. This point is $\sqrt2$, which lies
+in every $F_n$.
+
+The stages $I_0\supset I_1\supset\cdots$ of the Cantor set
+(\cref{closure-interior:lem:cantor-stages}) are non-empty, bounded, and closed
+as finite unions of closed intervals, so the theorem applies to them as well.
+But $\diam I_n=1$ for every $n$, since $0$ and $1$ lie in $I_n\subset[0,1]$, and
+the intersection $K$ has more than one point: it contains $0$ and $1$.
+\end{example*}
+
 \begin{example}[Each hypothesis is needed]
 \label{open-closed:ex:cantor-hypotheses}
 \leavevmode
@@ -764,10 +929,15 @@ proves the version with $\diam F_n\to0$ in every complete metric space, and
 \label{open-closed:sec:normed}
 % =====================================================================
 
+Is the closure of the open ball the closed ball? Is its boundary the sphere?
+Is its diameter $2r$? In $\R^2$ the drawing says yes to the three questions; in
+a general metric space each answer can be no.
+
 In every metric space, $\cl{\ball xr}\subset\cball xr$, because the closed
 ball is a closed set containing $\ball xr$
-(\cref{open-closed:thm:balls-open}); hence
-$\bd\ball xr=\cl{\ball xr}\setminus\ball xr\subset S(x;r)$. Both inclusions
+(\cref{open-closed:thm:balls-open}). Since the open ball is its own interior,
+$\bd\ball xr=\cl{\ball xr}\setminus\ball xr\subset
+\cball xr\setminus\ball xr=S(x;r)$. Both inclusions
 can be strict: in a discrete space with at least two points,
 $\ball x1=\{x\}$ is closed and has empty boundary, while $\cball x1=X$ and
 $S(x;1)=X\setminus\{x\}\ne\varnothing$. In normed spaces, balls behave as in
@@ -787,16 +957,24 @@ Let $V$ be a normed space with $V\ne\{0\}$, $x\in V$ and $r>0$. Then
 \end{theorem}
 
 \begin{proof}
+For (i), we move a point $y$ of the sphere along the line through $x$ and $y$: a
+little towards $x$ to enter the open ball, a little away from $x$ to leave the
+closed ball.
+
 (i) \emph{Closure.} Since $\cball xr$ is closed and contains $\ball xr$,
 $\cl{\ball xr}\subset\cball xr$. Conversely, let $y\in S(x;r)$. For
-$0<t<1$, the point $y_t=x+t(y-x)$ satisfies $\norm{y_t-x}=tr<r$, so
-$y_t\in\ball xr$, and $\norm{y-y_t}=(1-t)r$, which is as small as we like.
-So $y\in\cl{\ball xr}$, and $\cl{\ball xr}=\cball xr$
+$0<t<1$, the point $y_t=x+t(y-x)$ satisfies $\norm{y_t-x}=t\norm{y-x}=tr<r$, so
+$y_t\in\ball xr$, and $\norm{y-y_t}=\norm{(1-t)(y-x)}=(1-t)r$, which is as small
+as we like when $t$ is close to $1$.
+So $y\in\cl{\ball xr}$. Therefore
+$\cball xr=\ball xr\cup S(x;r)\subset\cl{\ball xr}$, and
+$\cl{\ball xr}=\cball xr$
 (\cref{open-closed:fig:normed-balls}).
 
 \emph{Interior.} $\ball xr\subset\interior{\cball xr}$ because the open ball is
 open and is contained in $\cball xr$. Conversely, $\interior{\cball xr}\subset\cball xr$, and for
-$y\in S(x;r)$, the points $y_t$ with $t>1$ have $\norm{y_t-x}=tr>r$ and
+$y\in S(x;r)$, the points $y_t$ with $t>1$ (red in
+\cref{open-closed:fig:normed-balls}) have $\norm{y_t-x}=tr>r$ and
 $\norm{y-y_t}=(t-1)r$, which is as small as we like: these points of the
 complement come arbitrarily close to $y$, so $y\notin\interior{\cball xr}$. Hence
 $\interior{\cball xr}=\ball xr$.
@@ -826,8 +1004,12 @@ is not an interior point of the closed ball.}
 \label{open-closed:fig:normed-balls}
 \end{figure}
 
-\emph{Boundaries.} By \cref{closure-interior:thm:basic}~(iii), $\bd\ball xr=\cl{\ball xr}\setminus\ball xr=S(x;r)$, and
-$\bd\cball xr=\cball xr\setminus\ball xr=S(x;r)$.
+\emph{Boundaries.} The boundary is the closure without the interior
+(\cref{closure-interior:thm:basic}~(iii)). The open ball has closure $\cball xr$
+and interior $\ball xr$, and so has the closed ball; therefore
+\[
+  \bd\ball xr=\bd\cball xr=\cball xr\setminus\ball xr=S(x;r).
+\]
 
 (ii) For $y,z\in\cball xr$, the triangle inequality gives
 $\norm{y-z}\le\norm{y-x}+\norm{x-z}\le2r$; so
@@ -849,7 +1031,7 @@ $\norm{y-x}<r$ and $\norm{z-x}<r$, then
   \le\max\{\norm{y-x},\norm{z-x}\}<r .
 \end{align*}
 If instead $\norm{y-x}\le r$ and $\norm{z-x}\le r$, the last inequality is
-$\le r$: closed balls are convex too.
+$\le r$, so closed balls are convex.
 \end{proof}
 
 The hypothesis $V\ne\{0\}$ is used only in (ii), to choose $u\ne0$. For
@@ -936,6 +1118,9 @@ Decide whether each set is open, closed, both or neither, in the space
 indicated: $\{\frac1n:n\in\N\}\cup\{0\}$ in $\R$; $\{(x,y):xy>1\}$ in
 $\R^2$; the parabola $\{(x,x^2):x\in\R\}$ in $\R^2$; $[0,1)$ in the
 subspace $[0,1)\cup[2,3]$ of $\R$.
+\hint{for the two subsets of $\R^2$, look for a small square around the point
+(\cref{open-closed:thm:product}); for the last set, use
+\cref{open-closed:thm:subspace}.}
 \end{exercise}
 
 \begin{exercise}[Open subsets of $\R$]
@@ -950,7 +1135,8 @@ Let $U$ be an open subset of $\R$. For $x\in U$, let $a_x=\inf\{a:(a,x]
   \item Deduce that $U$ is a union of pairwise disjoint open intervals, and
         that there are countably many of them.
 \end{enumerate}
-\hint{(c) each interval contains a rational number.}
+\hint{for (b), show first that every interval $J$ with $x\in J\subset U$ is
+contained in $I_x$; for (c), each interval contains a rational number.}
 \end{exercise}
 
 \begin{exercise}[Balls in an ultrametric space]
@@ -960,6 +1146,7 @@ Show that every point of an open ball is a centre of it: if
 $y\in\ball xr$, then $\ball yr=\ball xr$. Deduce that two open balls are
 either disjoint or one contains the other, and that every open ball is also
 closed.
+\hint{for $z\in\ball yr$, bound $d(x,z)$ with the ultrametric inequality.}
 \end{exercise}
 
 \begin{exercise}[Two topologies on subsets of $\R$]
@@ -967,6 +1154,8 @@ closed.
 Show that every subset of $\N$ is open in the subspace $\N$ of $\R$, so that
 its topology is that of the discrete metric. Show that this is false for the
 subspace $\{0\}\cup\{\frac1n:n\in\N\}$.
+\hint{compute the ball of radius $\frac12$ about $n$ in $\N$; in the second
+space, look at the point $0$.}
 \end{exercise}
 
 \begin{exercise}[Shrinking diameters]
@@ -975,12 +1164,15 @@ Let $F_1\supset F_2\supset\cdots$ be non-empty subsets of a metric space with
 $\diam F_n\to0$. Show that $\bigcap_nF_n$ has at most one point. Give an
 example in the subspace $(0,1)$ of $\R$, with sets closed in $(0,1)$, where
 it is empty. Why is there no such example with closed subsets of $\R$?
+\hint{for the example, let the sets shrink towards the missing point $0$.}
 \end{exercise}
 
 \begin{exercise}[The boundary of an open set]
 \label{open-closed:exr:bd-open}
 Show that the boundary of an open set, and that of a closed set, has empty
 interior. Is this true of every set?
+\hint{let $U$ be open. A ball contained in $\bd U$ would be centred at a point
+of $\bd U$: what does it meet?}
 \end{exercise}
 
 \begin{exercise}[Balls in $\Z$]
@@ -997,4 +1189,5 @@ B_2(x;\sqrt n\,\eps)$, where $B_p$ denotes a ball for $d_p$, and that the
 factor $\sqrt n$ cannot be replaced by a smaller number. For $n=784$ and
 $\eps=0.1$, what is the supremum of the Euclidean lengths of the
 perturbations allowed by the open $d_\infty$-ball?
+\hint{for the factor, move all the coordinates by the same amount.}
 \end{exercise}
