@@ -373,7 +373,8 @@ From $x_0=(0,0)$:
 The errors $\norm{x_k-x^*}_\infty$ are $1$, $\frac12$, $\frac18$,
 $\frac1{16}$ for $k=0,1,2,3$: each is at most half the previous one, as the
 inequality $\norm{x_k-x^*}_\infty\le q\norm{x_{k-1}-x^*}_\infty$ promises
-(p.~\pageref{fixed-points-baire:prop:error}).
+(proposition ``Each iteration multiplies the error by at most $k$'',
+p.~\pageref{fixed-points-baire:prop:error}).
 \Cref{fixed-points-baire:fig:linear} shows the iterates.
 
 \begin{figure}[H]
@@ -504,10 +505,11 @@ the square of the previous one.}
 \end{figure}
 
 The proof gives the rate $\abs{x_n-x^*}\le2^{-n}\abs{x_0-x^*}\le2^{-n}r$
-(p.~\pageref{fixed-points-baire:prop:error}). The convergence is in
-fact much faster: since $N'(x^*)=0$, the contraction constant of $N$ on
-smaller and smaller intervals around $x^*$ tends to $0$. For $f(x)=x^2-2$
-and $x^*=\sqrt2$ this can be computed:
+(proposition ``Each iteration multiplies the error by at most $k$'',
+p.~\pageref{fixed-points-baire:prop:error}). The convergence is in fact much
+faster: since $N'(x^*)=0$, the contraction constant of $N$ on smaller and
+smaller intervals around $x^*$ tends to $0$. For $f(x)=x^2-2$ and $x^*=\sqrt2$
+this can be computed:
 \[
   x_{n+1}=x_n-\frac{x_n^2-2}{2x_n}=\frac{x_n^2+2}{2x_n},\qquad
   x_{n+1}-\sqrt2=\frac{x_n^2-2\sqrt2\,x_n+2}{2x_n}
@@ -958,10 +960,11 @@ $I_j=H^j([0,1])\to K$ (see also \cref{boundedness:exr:hausdorff-limit}).
 The second fact is that the starting set does not matter: from $A=\{0\}$, the iterates
 $H(A)=\{0,\frac23\}$, $H^2(A)=\{0,\frac29,\frac23,\frac89\}$, \dots\ are
 finite sets, and they converge to the same $K$
-(\cref{fixed-points-baire:fig:cantor-iterates}). The error bound of
-p.~\pageref{fixed-points-baire:prop:error} gives the speed:
-$h(\{0\},K)=\sup_{x\in K}\abs x=1$, because $0\in K\subset[0,1]$ and $1\in K$; so
-$h(H^j(\{0\}),K)\le3^{-j}$.
+(\cref{fixed-points-baire:fig:cantor-iterates}). The proposition ``Each
+iteration multiplies the error by at most $k$''
+(p.~\pageref{fixed-points-baire:prop:error}) gives the speed:
+$h(\{0\},K)=\sup_{x\in K}\abs x=1$, because $0\in K\subset[0,1]$ and $1\in K$;
+so $h(H^j(\{0\}),K)\le3^{-j}$.
 
 \begin{figure}[H]
 \noindent
@@ -1727,12 +1730,13 @@ A finite list $U_1,\dots,U_m$ or $F_1,\dots,F_m$ is included: repeat its last
 set. Statements (i) and (iii) say the same thing in two languages: (i) in terms
 of large sets, the dense open sets, (iii) in terms of small sets, the nowhere
 dense sets; the closed nowhere dense sets are exactly the complements of the
-dense open sets (p.~\pageref{fixed-points-baire:prop:elementary}). Statement
-(ii) says that a non-empty complete space is not meagre in itself: it is the
-last part of (iii), in the form that is used most often. For example, in $\R$
-with the open dense sets $U_n=\R\setminus\{q_n\}$, where $q_1,q_2,\dots$ are the
-rationals, (i) says that the irrationals are dense; and by (ii), if $\R$ is covered
-by closed sets $F_1,F_2,\dots$, one of them contains an interval.
+dense open sets (proposition ``Elementary facts on nowhere dense and meagre
+sets'', p.~\pageref{fixed-points-baire:prop:elementary}). Statement (ii) says
+that a non-empty complete space is not meagre in itself: it is the last part of
+(iii), in the form that is used most often. For example, in $\R$ with the open
+dense sets $U_n=\R\setminus\{q_n\}$, where $q_1,q_2,\dots$ are the rationals,
+(i) says that the irrationals are dense; and by (ii), if $\R$ is covered by
+closed sets $F_1,F_2,\dots$, one of them contains an interval.
 
 \emph{Where completeness is used.} For finitely many dense open sets no
 completeness is needed. Let $W$ be a non-empty open set. Then $W$ meets the dense
@@ -1819,9 +1823,10 @@ $n\ge1$, $x\in C_{n+1}\subset U_{n+1}$. So $x\in W\cap\bigcap_nU_n$. As $W$
 was an arbitrary non-empty open set, $\bigcap_nU_n$ is dense.
 
 (ii) Suppose, to the contrary, that every $F_n$ has empty interior. Then
-each $U_n=X\setminus F_n$ is open, and dense by the elementary fact~(iii)
-(p.~\pageref{fixed-points-baire:prop:elementary}).
-By~(i), $\bigcap_nU_n$ is dense. But
+each $U_n=X\setminus F_n$ is open, and dense by (iii) of the proposition
+``Elementary facts on nowhere dense and meagre sets''
+(p.~\pageref{fixed-points-baire:prop:elementary}). By~(i), $\bigcap_nU_n$ is
+dense. But
 \[
   \bigcap_nU_n=X\setminus\bigcup_nF_n=X\setminus X=\varnothing,
 \]

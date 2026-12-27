@@ -29,7 +29,8 @@ You will learn:
   \item homeomorphic, uniformly equivalent and bi-Lipschitz equivalent
         spaces, and spaces homeomorphic to complete spaces.
 \end{itemize}
-\prerequisites{\cref{ch:uniform-continuity,ch:metric-compactness}.}
+\prerequisites{\cref{ch:uniform-continuity,ch:metric-compactness}; Baire's
+theorem (\cref{fixed-points-baire:thm:baire}) for the last section.}
 \end{chapterintro}
 
 Throughout, $d$ and $e$ are metrics on the same set $X$, and $\id$ denotes
@@ -702,9 +703,10 @@ $\dist(z,X\setminus U)\ge\frac1M>0$. So $z\notin X\setminus U$, that is,
 $z\in U$. Thus $x_n\to z$ in $(U,d)$, and therefore in $(U,e)$, because the
 two metrics have the same convergent sequences by Step~2
 (\cref{equivalent-metrics:thm:compare}). So $(U,e)$ is complete, and $e$ is
-topologically equivalent to $d$ on $U$; therefore, by the preceding
-proposition (p.~\pageref{equivalent-metrics:prop:change-metric}), $U$ is
-completely metrizable.
+topologically equivalent to $d$ on $U$; therefore, by the proposition ``Complete
+metrizability by a change of metric''
+(p.~\pageref{equivalent-metrics:prop:change-metric}), $U$ is completely
+metrizable.
 \end{proof}
 
 \Needspace{12\baselineskip}
@@ -773,10 +775,11 @@ space. The space $\Q$, with the usual metric, is not completely metrizable.
 
 \begin{proof}
 Let $(X,d)$ be completely metrizable, and let $e$ be a complete metric on $X$
-with the same open sets (p.~\pageref{equivalent-metrics:prop:change-metric}).
-Baire's theorem holds in $(X,e)$. Its three statements use only the notions of
-open, closed, dense and meagre sets and of interior, which are defined from
-the open sets alone; therefore they hold in $(X,d)$ too.
+with the same open sets (proposition ``Complete metrizability by a change of
+metric'', p.~\pageref{equivalent-metrics:prop:change-metric}). Baire's theorem
+holds in $(X,e)$. Its three statements use only the notions of open, closed,
+dense and meagre sets and of interior, which are defined from the open sets
+alone; therefore they hold in $(X,d)$ too.
 
 The set $\Q$ is the union of the countably many sets $\{q\}$, $q\in\Q$. Each
 $\{q\}$ is closed in $\Q$ and has empty interior in $\Q$, since every ball of
@@ -862,9 +865,9 @@ topology.
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item $d$ is topologically stronger than $e$ iff the identity
-        $(X,d)\to(X,e)$ is continuous; uniformly or Lipschitz stronger iff it
-        is uniformly continuous or Lipschitz.
+  \item $d$ is topologically stronger than $e$ if and only if the identity
+        $(X,d)\to(X,e)$ is continuous; uniformly or Lipschitz stronger if and
+        only if it is uniformly continuous or Lipschitz.
   \item Topological equivalence preserves everything defined by open sets;
         uniform equivalence adds Cauchy sequences, completeness and total
         boundedness; Lipschitz equivalence adds boundedness.

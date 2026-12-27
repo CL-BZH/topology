@@ -36,6 +36,8 @@ You will learn:
 \label{completeness:sec:complete}
 % =====================================================================
 
+Throughout, $(X,d)$ is a metric space.
+
 To prove $x_n\to x$ with the definition, one must already know the limit $x$.
 The Cauchy condition speaks only of the terms, and can be checked without a
 candidate for the limit. But when is it enough? The decimal approximations
@@ -950,7 +952,9 @@ approximation in $\Cont[0,1]$.
 Recall from \cref{boundedness:sec:hausdorff} the space $\mathcal F(X)$ of
 non-empty closed bounded subsets of a metric space $X$ and its Hausdorff
 metric $h$ (\cref{boundedness:def:hausdorff}). We use $h$ through the
-following form of its definition: for $A,B\in\mathcal F(X)$ and $r\ge0$,
+proposition ``The Hausdorff distance by neighbourhoods''
+(p.~\pageref{boundedness:prop:neighbourhoods}), written with distances: for
+$A,B\in\mathcal F(X)$ and $r\ge0$,
 \begin{equation}
 \label{completeness:eq:hausdorff}
   h(A,B)\le r\iff\dist(a,B)\le r\text{ for every }a\in A
@@ -1490,13 +1494,16 @@ Cauchy sequences appear in both only inside a solution.
         and closed subsets of complete spaces are complete; $\Q$, $(0,1)$ and
         $(\Cont[0,1],d_1)$ are not. Completeness is not preserved by
         homeomorphisms.
-  \item A complete subspace is closed in every superspace, and conversely.
-  \item Cantor: $X$ is complete iff nested non-empty closed sets with
+  \item A complete space is closed in every metric space of which it is a
+  subspace, and conversely.
+  \item Cantor: $X$ is complete if and only if nested non-empty closed sets with
         diameters tending to $0$ meet in a point.
   \item $\Bnd(S,Y)$ and $\Cont_b(X,Y)$ are complete when $Y$ is ($S$, $X$
         non-empty). A normed
-        space is a Banach space iff absolutely convergent series converge.
-  \item $\mathcal F(X)$ with the Hausdorff metric is complete iff $X$ is.
+        space is a Banach space if and only if absolutely convergent series
+        converge.
+  \item $\mathcal F(X)$ with the Hausdorff metric is complete if and only if $X$
+        is.
   \item Uniformly continuous maps into complete spaces extend uniquely
         from dense subsets; every space has a completion, unique up to
         isometry.

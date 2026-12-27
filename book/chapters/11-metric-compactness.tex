@@ -31,7 +31,8 @@ You will learn:
   \item the equivalence of norms in finite dimension, and Riesz's theorem:
         the closed unit ball is compact only in finite dimension.
 \end{itemize}
-\prerequisites{\cref{ch:boundedness,ch:completeness}.}
+\prerequisites{\cref{ch:boundedness,ch:completeness};
+\cref{ch:fixed-points-baire} (contractions) for one comparison.}
 \end{chapterintro}
 
 % =====================================================================
@@ -568,9 +569,10 @@ Let $X$ be compact.
         $F\subset Y$ is closed and disjoint from $K$, then $\dist(K,F)>0$;
         and, if $K\ne\varnothing$, $\dist(y,K)$ is attained at some point
         of $K$, for every $y\in Y$.
-  \item If $X\ne\varnothing$ and $Y$ is a metric space, then
-        $\Cont(X,Y)=\Cont_b(X,Y)$: continuous maps on $X$ are bounded; and
-        $\Cont(X)$ with the supremum norm is a Banach space.
+  \item Let $\Cont(X,Y)$ be the set of continuous maps $X\to Y$, and
+  $\Cont(X)=\Cont(X,\R)$. If $X\ne\varnothing$ and $Y$ is a metric space, then
+  $\Cont(X,Y)=\Cont_b(X,Y)$: continuous maps on $X$ are bounded; and $\Cont(X)$
+  with the supremum norm is a Banach space.
 \end{enumerate}
 \end{corollary}
 
@@ -1095,9 +1097,10 @@ and two norms $N,N'$ on $V$ satisfy $cN\le N'\le CN$ on $V$ if and only if
 the corresponding norms on $\K^n$ satisfy the same inequalities, because every
 $v\in V$ is some $\varphi(x)$. So, for the equivalence of the norms, we may
 assume $V=\K^n$. Since equivalence of norms is an equivalence relation
-(p.~\pageref{metric-compactness:prop:equivalent-norms}), it suffices to show
-that every norm $\norm\cdot$ on $\K^n$ is equivalent to
-$\norm\cdot_\infty$: we look for constants $m,M>0$ with
+(proposition ``What equivalent norms share'',
+p.~\pageref{metric-compactness:prop:equivalent-norms}), it suffices to show that
+every norm $\norm\cdot$ on $\K^n$ is equivalent to $\norm\cdot_\infty$: we look
+for constants $m,M>0$ with
 \[
   m\norm x_\infty\le\norm x\le M\norm x_\infty\qquad\text{for all }x\in\K^n .
 \]
@@ -1368,8 +1371,8 @@ intersections, nests, sequences, complete and totally bounded, continuous
 image of the Cantor set, extreme values). Compact subsets are 12.2,
 continuity 12.3 (with the inverse of a continuous injection, 12.3.2), unions
 and intersections 12.4, products 12.5, nearest points 12.6 (closed bounded
-sets compact iff nearest-point property, completing his 7.11--7.13), local
-compactness 12.7, and finite-dimensional normed spaces 12.10, with Riesz's
+sets compact if and only if nearest-point property, completing his 7.11--7.13),
+local compactness 12.7, and finite-dimensional normed spaces 12.10, with Riesz's
 lemma 12.10.1. His proof that finite-dimensional spaces are proper is his
 Q\,7.23, by induction. His Sections~12.8--12.9 (Arzelà--Ascoli, paths of
 minimum length) are in \cref{ch:function-spaces}; Section~12.11 proves
@@ -1384,11 +1387,11 @@ which he solves with the same function $\varphi$.
 
 \textbf{McCluskey \& McMaster.} Their Chapter~4 defines sequential
 compactness (Definition~4.1) and compactness (4.11), proves that subsets of
-$\R$ are sequentially compact iff closed and bounded (4.6), and that a
-metrizable space is compact iff it is sequentially compact (Theorem~4.18),
-via the ``tapioca lemma'' 4.17: a sequentially compact metric space is covered
-by finitely many balls of radius $\delta$, for each $\delta>0$, that is, it is
-totally bounded. They do not use a Lebesgue number.
+$\R$ are sequentially compact if and only if closed and bounded (4.6), and that
+a metrizable space is compact if and only if it is sequentially compact
+(Theorem~4.18), via the ``tapioca lemma'' 4.17: a sequentially compact metric
+space is covered by finitely many balls of radius $\delta$, for each $\delta>0$,
+that is, it is totally bounded. They do not use a Lebesgue number.
 \end{sources}
 
 \begin{chaptersummary}
@@ -1409,7 +1412,8 @@ totally bounded. They do not use a Lebesgue number.
   \item In a proper space (closed balls compact), such as $\R^n$, every point
         has a nearest point in each non-empty closed set.
   \item All norms on a finite-dimensional space are equivalent; a normed
-        space is finite-dimensional iff its closed unit ball is compact.
+        space is finite-dimensional if and only if its closed unit ball is
+        compact.
 \end{itemize}
 \end{chaptersummary}
 
