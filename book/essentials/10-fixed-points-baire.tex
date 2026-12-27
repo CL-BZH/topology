@@ -1,8 +1,8 @@
 % Essentials of Chapter 10: Fixed Points and Baire's Theorem
 \esschapter{ch:fixed-points-baire}{Contractions and Baire's
 Theorem}{Completeness has two great consequences: a contraction of a
-complete space has a unique fixed point, reached by iteration; and a
-complete space is not a countable union of nowhere dense sets.}
+non-empty complete space has a unique fixed point, reached by iteration; and a
+non-empty complete space is not a countable union of nowhere dense sets.}
 
 \esssection{Banach's fixed-point theorem}
 
@@ -13,8 +13,9 @@ $x^*$. For every $x_0\in X$, the iterates $x_{n+1}=f(x_n)$ converge to
 $x^*$, with
 \[
   d(x_n,x^*)\le\frac{k^n}{1-k}\,d(x_0,x_1)\ \text{(a priori)},\qquad
-  d(x_n,x^*)\le\frac k{1-k}\,d(x_{n-1},x_n)\ \text{(a posteriori)}.
+  d(x_n,x^*)\le\frac k{1-k}\,d(x_{n-1},x_n)\ \text{(a posteriori)},
 \]
+the first for $n\ge0$, the second for $n\ge1$.
 Each iteration multiplies the error by at most $k$:
 $d(x_n,x^*)\le k\,d(x_{n-1},x^*)$, so $d(x_n,x^*)\le k^nd(x_0,x^*)$.
 \end{essthm}
@@ -31,36 +32,36 @@ in Step~1 gives the a priori bound; applying it from $x_{n-1}$ gives the a
 posteriori bound.
 \end{essproof}
 
-\begin{essthm}[2]{Iterates of a contraction}{fixed-points-baire:cor:power}
+\begin{essthm}[2]{When an iterate is a contraction}{fixed-points-baire:cor:power}
 If $X$ is a complete and non-empty metric space and $f\colon X\to X$ has an
-iterate $f^m$ that is a contraction, then $f$ has a unique fixed point, and
-$f^n(x)$ converges to it for every $x$.
+iterate $f^m$, $m\ge1$, that is a contraction, then $f$ has a unique fixed
+point, and $f^n(x)$ converges to it for every $x$.
 \end{essthm}
 
 \begin{essthm}[2]{Newton's method converges locally}{fixed-points-baire:thm:newton}
-Let $f$ be a real function of a real variable, twice continuously
-differentiable near $x^*\in\R$, with $f(x^*)=0$ and $f'(x^*)\ne0$. There is
+Let $f$ be a real function, twice continuously differentiable on an open
+interval that contains $x^*$, with $f(x^*)=0$ and $f'(x^*)\ne0$. There is
 $r>0$ such that for every $x_0\in[x^*-r,x^*+r]$ the Newton iterates
 $x_{n+1}=x_n-\frac{f(x_n)} {f'(x_n)}$ stay in this interval and converge to
 $x^*$.
 \end{essthm}
 
 \begin{essthm}[2]{The Bellman equation}{fixed-points-baire:thm:bellman}
-For finite sets $S$ (states) and $A$ (actions), a reward $r\colon S\times
-A\to\R$, transition probabilities $P(s'\mid s,a)\ge0$ with $\sum_{s'}P(s'\mid
-s,a)=1$, and $0\le\gamma<1$, the operator
+For non-empty finite sets $S$ (states) and $A$ (actions), a reward $r\colon
+S\times A\to\R$, transition probabilities $P(s'\mid s,a)\ge0$ with
+$\sum_{s'}P(s'\mid s,a)=1$, and $0\le\gamma<1$, the operator
 $(TV)(s)=\max_a\bigl(r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)V(s')\bigr)$ is a
 $\gamma$-contraction of $(\R^S,\norm\cdot_\infty)$. Its unique fixed point
-$V^*$ is the optimal value function, and value iteration $V_{k+1}=TV_k$ from
-any $V_0\in\R^S$ satisfies
+$V^*$ is called the optimal value function, and value iteration $V_{k+1}=TV_k$
+from any $V_0\in\R^S$ satisfies
 $\norm{V_k-V^*}_\infty\le\gamma^k\norm{V_0-V^*}_\infty$.
 \end{essthm}
 
 \begin{essthm}[2]{Picard--Lindelöf}{fixed-points-baire:thm:picard}
-Let $F\colon[0,T]\times\R^n\to\R^n$ be continuous and $L$-Lipschitz in the
-second variable for a $p$-norm: $\norm{F(t,y)-F(t,z)}\le L\norm{y-z}$. For
-every $y_0\in\R^n$, $y'=F(t,y)$, $y(0)=y_0$ has exactly one solution
-$y\in\Cont^1([0,T],\R^n)$.
+Let $T>0$ and let $F\colon[0,T]\times\R^n\to\R^n$ be continuous and
+$L$-Lipschitz in the second variable for a $p$-norm: $\norm{F(t,y)-F(t,z)}\le
+L\norm{y-z}$. For every $y_0\in\R^n$, $y'=F(t,y)$, $y(0)=y_0$ has exactly one
+solution $y\in\Cont^1([0,T],\R^n)$.
 \end{essthm}
 
 \begin{essproof}[2]{Picard--Lindelöf}{fixed-points-baire:thm:picard}
@@ -70,15 +71,16 @@ second variable, and $y_0\in\R^n$; the problem is $y'=F(t,y)$, $y(0)=y_0$.
 only if $y(t)=y_0+\int_0^tF(s,y(s))\,ds$. \emph{Step 2.} On
 $E=\Cont([0,T],\R^n)$ take $\Phi(y)(t)=y_0+\int_0^t F(s,y(s))\,ds$ and the
 weighted norm $\norm y_\lambda=\sup_te^{-\lambda t} \norm{y(t)}$,
-$\lambda=2L$; it is equivalent to the supremum norm, so $E$ is complete.
+$\lambda=2L$ ($\lambda=1$ if $L=0$); it is equivalent to the supremum norm, so
+$E$ is complete.
 \emph{Step 3.} $\Phi$ is a $\frac12$-contraction for $\norm\cdot_\lambda$;
 apply Banach's theorem. (Without a global Lipschitz constant, $y'=y^2$
 explodes in finite time: \exr{fixed-points-baire:exr:blowup}.)
 \end{essproof}
 
 \begin{essthm}[1]{Hutchinson: fractals as fixed points}{fixed-points-baire:thm:hutchinson}
-For contractions $f_1,\dots,f_m$ of $\R^n$ with constants $k_i<1$, the map
-$H(A)=\cl{f_1(A)\cup\dots\cup f_m(A)}$ is a contraction of the space
+For contractions $f_1,\dots,f_m$ ($m\ge1$) of $\R^n$ with constants $k_i<1$,
+the map $H(A)=\cl{f_1(A)\cup\dots\cup f_m(A)}$ is a contraction of the space
 $\mathcal F(\R^n)$ of non-empty closed bounded subsets of $\R^n$
 with the Hausdorff metric, with constant $\max_ik_i$; its fixed point is
 the unique non-empty closed bounded $K$ with $K=\cl{f_1(K)\cup\dots\cup
@@ -119,7 +121,7 @@ in every $U_n$.
 \begin{essthm}[2]{Consequences}{fixed-points-baire:cor:uncountable}
 \begin{tight}
   \item A non-empty complete metric space without isolated points is
-        uncountable: $\R$, $\R^n$ and the Cantor set are uncountable.
+        uncountable: $\R$, $\R^n$ ($n\ge1$) and the Cantor set are uncountable.
   \item $\Q$ is not a $G_\delta$ in $\R$; the set of points of continuity of
         any $f\colon\R\to\R$ is a $G_\delta$, so no function is continuous
         exactly at the rationals (\bk{fixed-points-baire:prop:gdelta}).
@@ -130,9 +132,10 @@ in every $U_n$.
 \end{essthm}
 
 \begin{essthm}[2]{Uniform boundedness principle}{fixed-points-baire:thm:ubp}
-Let $V$ be a Banach space, $W$ a normed space and $\mathcal A$ a family of
-bounded linear maps $V\to W$ with $\sup_{T\in\mathcal A}\norm{Tx}<\infty$
-for every $x\in V$. Then $\sup_{T\in\mathcal A}\norm T<\infty$.
+Let $V$ be a Banach space, $W$ a normed space and $\mathcal A$ a non-empty
+family of bounded linear maps $V\to W$ with $\sup_{T\in\mathcal
+A}\norm{Tx}<\infty$ for every $x\in V$. Then $\sup_{T\in\mathcal A}\norm
+T<\infty$.
 \end{essthm}
 
 \begin{essmethod}[3]{apply Banach's fixed-point theorem}

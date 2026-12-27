@@ -102,7 +102,7 @@ CHAPTERS = [
       "are those closed in every superspace"],
      "4.6--4.7, 10.1--10.9, 10.12", "---", "---"),
     (10, "fixed-points-baire", "Contractions and Baire's Theorem",
-     "Two theorems that only complete spaces allow",
+     "Two theorems about complete spaces",
      ["Banach's fixed-point theorem, with the error estimates",
       "applications: Newton's method, integral equations, the Bellman "
       "operator of reinforcement learning",

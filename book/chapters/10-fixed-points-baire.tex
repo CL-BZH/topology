@@ -1,22 +1,22 @@
 % Chapter 10: Contractions and Baire's Theorem
 \chapter{Contractions and Baire's Theorem}
 \label{ch:fixed-points-baire}
-\chaptersubtitle{Two theorems that only complete spaces allow}
+\chaptersubtitle{Two theorems about complete spaces}
 
 \begin{chapterintro}
 Two theorems turn completeness into a working tool. Banach's fixed-point
-theorem says that a contraction of a complete space has exactly one fixed
-point, and that iterating the map from any starting point converges to it,
+theorem says that a contraction of a non-empty complete space has exactly one
+fixed point, and that iterating the map from any starting point converges to it,
 with an explicit error bound. It is the abstract form of countless
 algorithms: solving linear systems by iteration, Newton's method, Picard's
 construction of solutions of differential equations, the value iteration of
 reinforcement learning, and the drawing of fractals. Baire's theorem says
-that a complete space cannot be a countable union of ``thin'' sets, closed
-sets with empty interior. It is an existence theorem of a new kind: it shows
-that objects with a property exist by showing that the objects without it
-form a thin set. With it we show that most continuous functions are
-nowhere differentiable, and we prove the uniform boundedness principle of
-functional analysis.
+that a non-empty complete space cannot be a countable union of ``thin'' sets,
+closed sets with empty interior. It is an existence theorem of a new kind: it
+shows that objects with a property exist by showing that the objects without
+it are covered by countably many thin sets. With it we show that most
+continuous functions, in this sense, are nowhere differentiable, and we prove
+the uniform boundedness principle of functional analysis.
 
 You will learn:
 \begin{itemize}
@@ -61,8 +61,10 @@ $x^*$, and
   d(x_n,x^*)\le\frac{k^n}{1-k}\,d(x_0,x_1)
   \quad\text{(a priori)},\qquad
   d(x_n,x^*)\le\frac k{1-k}\,d(x_{n-1},x_n)
-  \quad\text{(a posteriori)}.
+  \quad\text{(a posteriori)},
 \]
+the first for every $n\ge0$ (with $k^0=1$, also when $k=0$), the second for
+every $n\ge1$.
 \end{theorem}
 
 \begin{proof}
@@ -78,7 +80,7 @@ $(x_{n+1})$ also converges to $x^*$. By uniqueness of limits, $f(x^*)=x^*$.
 at most one fixed point. So $x^*$ is the only one, and the limit of the
 iterates is the same point $x^*$ for every starting point $x_0$.
 
-\emph{A priori bound.} Fix $n$ and let $p\to\infty$
+\emph{A priori bound.} Fix $n\ge0$ and let $p\to\infty$
 in~\eqref{fixed-points-baire:eq:iterates}. The left side
 $d(x_n,x_{n+p})$ tends to $d(x_n,x^*)$
 (\cref{convergence:prop:metric-continuous}), and the right side does not
@@ -98,17 +100,31 @@ this sequence, at the index $1$, reads
 
 \begin{intuition}
 The two bounds answer two different questions. The \emph{a priori} bound
-uses only the first step $d(x_0,x_1)$: before iterating, it tells how many
-iterations are enough for a given accuracy. The \emph{a posteriori} bound
-uses the last step $d(x_{n-1},x_n)$, which a program has at hand: it tells
-when to stop. A third inequality, often the most convenient, compares the
-errors themselves: since $x^*=f(x^*)$ and $x_n=f(x_{n-1})$,
-\[
-  d(x_n,x^*)=d\bigl(f(x_{n-1}),f(x^*)\bigr)\le k\,d(x_{n-1},x^*),
-  \qquad\text{so}\qquad d(x_n,x^*)\le k^n\,d(x_0,x^*)
-\]
-by induction on $n$: each iteration multiplies the error by at most $k$.
+uses only the first step $d(x_0,x_1)$: as soon as $x_1$ is computed, it tells
+how many iterations are enough for a given accuracy. The \emph{a posteriori}
+bound uses the last step $d(x_{n-1},x_n)$, which a program has at hand: it
+tells when to stop. A third inequality compares the errors themselves: each
+iteration multiplies the error by at most $k$.
 \end{intuition}
+
+\begin{proposition*}[Each iteration multiplies the error by at most $k$]
+\pagelabel{fixed-points-baire:prop:error}
+In the situation of \cref{fixed-points-baire:thm:banach},
+\[
+  d(x_n,x^*)\le k\,d(x_{n-1},x^*)\quad(n\ge1),\qquad
+  d(x_n,x^*)\le k^n\,d(x_0,x^*)\quad(n\ge0).
+\]
+\end{proposition*}
+
+\begin{proof}
+Let $n\ge1$. Since $x^*=f(x^*)$ and $x_n=f(x_{n-1})$,
+\[
+  d(x_n,x^*)=d\bigl(f(x_{n-1}),f(x^*)\bigr)\le k\,d(x_{n-1},x^*).
+\]
+The second inequality is an equality for $n=0$; if it holds for $n-1$, then
+$d(x_n,x^*)\le k\,d(x_{n-1},x^*)\le k\cdot k^{n-1}d(x_0,x^*)
+=k^n\,d(x_0,x^*)$.
+\end{proof}
 
 \begin{example*}[The bounds can be attained]
 On the complete space $\R$, let $f(x)=\frac x2+1$. Then
@@ -127,10 +143,12 @@ $n\ge11$ ($2^{-10}=\frac1{1024}$).
 \end{example*}
 
 \begin{keyidea}
-Three hypotheses, three roles. The \emph{contraction constant $k<1$} makes the
+Three ingredients, three roles. The \emph{contraction constant $k<1$} makes the
 iterates Cauchy with a geometric rate; \emph{completeness} provides the
 limit; \emph{continuity} (automatic for a contraction) makes the limit a
-fixed point. Remove completeness or the bound $k<1$ and the theorem fails.
+fixed point. (The space must also be non-empty, to have a starting point: the
+empty space has no point, hence no fixed point.) Remove completeness or the
+bound $k<1$ and the theorem fails.
 \begin{itemize}
   \item \emph{No completeness.} $f(x)=\frac x2$ is a contraction of $(0,1]$
         with $k=\frac12$, and has no fixed point there: $\frac x2=x$ only
@@ -148,11 +166,11 @@ fixed point. Remove completeness or the bound $k<1$ and the theorem fails.
 \end{itemize}
 \end{keyidea}
 
-\begin{corollary}[Iterates of a contraction]
+\begin{corollary}[When an iterate is a contraction]
 \label{fixed-points-baire:cor:power}
-If $X$ is complete and non-empty and some iterate $f^m$ is a contraction, then
-$f$ has a
-unique fixed point, and $f^n(x)$ converges to it for every $x$.
+Let $X$ be a non-empty complete metric space and $f\colon X\to X$ a map, not
+assumed continuous. If some iterate $f^m$, $m\ge1$, is a contraction, then $f$
+has a unique fixed point, and $f^n(x)$ converges to it for every $x\in X$.
 \end{corollary}
 
 \begin{proof}
@@ -181,11 +199,12 @@ For example, $\cos\colon\R\to\R$ is not a contraction: it is $1$-Lipschitz
 since $\abs{\cos'}=\abs{\sin}\le1$, and no constant $k<1$ works since
 $\sup\abs{\cos'}=1$ (\cref{uniform-continuity:thm:mvt}~(i)). But
 $g=\cos\circ\cos$ is a contraction of $\R$: by the chain rule
-$g'(x)=\sin(\cos x)\sin x$, and $\abs{\cos x}\le1$ gives
-$\abs{\sin(\cos x)}\le\sin1$, so $\abs{g'}\le\sin1\approx0.841<1$. By the
-corollary, $\cos$ has exactly one fixed point in $\R$, and the iterates
-$\cos^n(x)$ converge to it from every real $x$; the fixed point is
-$0.739\ldots$ (\cref{uniform-continuity:fig:cobweb}).
+$g'(x)=\sin(\cos x)\sin x$; since $\sin$ is odd and increasing on $[-1,1]$,
+$\abs{\cos x}\le1$ gives $\abs{\sin(\cos x)}\le\sin1$, so
+$\abs{g'}\le\sin1\approx0.841<1$. By the corollary, $\cos$ has exactly one
+fixed point in $\R$, and the iterates $x_{n+1}=\cos x_n$ converge to it from
+every real $x_0$; the fixed point is $0.739\ldots$
+(\cref{uniform-continuity:fig:cobweb}).
 
 % =====================================================================
 \section{Applications of the fixed-point theorem}
@@ -193,8 +212,8 @@ $0.739\ldots$ (\cref{uniform-continuity:fig:cobweb}).
 % =====================================================================
 
 To apply Banach's theorem to a problem, one writes the problem as a
-fixed-point equation $x=g(x)$, chooses a complete space that $g$ maps into
-itself, and proves that $g$ is a contraction there. The five applications
+fixed-point equation $x=g(x)$, chooses a non-empty complete space that $g$ maps
+into itself, and proves that $g$ is a contraction there. The five applications
 of this section all follow this pattern; only the space changes: $\R^n$, an
 interval of $\R$, a space of value functions, a space of continuous
 functions, a space of sets.
@@ -209,11 +228,24 @@ corresponding operator norm (\cref{uniform-continuity:prop:operator-norm}),
 \[
   \norm{g(x)-g(y)}_p=\norm{B(x-y)}_p\le\norm B\,\norm{x-y}_p .
 \]
-If $\norm B<1$, $g$ is a contraction of the complete space
-$(\R^n,\norm\cdot_p)$ (\cref{convergence:thm:R-complete}); therefore, by
-\cref{fixed-points-baire:thm:banach}, the system has exactly one solution
-$x^*$, and the iteration $x_{k+1}=Bx_k+c$ converges to $x^*$ from every
-$x_0$. For the $\infty$-norm there is a simple sufficient condition: if
+
+\begin{proposition*}[Linear systems solved by iteration]
+\pagelabel{fixed-points-baire:prop:linear}
+Let $A$ be a real $n\times n$ matrix, $B=I-A$ and $c\in\R^n$. If $\norm B<1$
+for the operator norm of one of the $p$-norms, then the system $Ax=c$ has
+exactly one solution $x^*$, and the iteration $x_{k+1}=Bx_k+c$ converges to
+$x^*$ from every $x_0\in\R^n$.
+\end{proposition*}
+
+\begin{proof}
+By the inequality above, $g$ is a contraction of the complete space
+$(\R^n,\norm\cdot_p)$ (\cref{convergence:thm:R-complete}) with constant
+$\norm B$; therefore, by \cref{fixed-points-baire:thm:banach}, $g$ has exactly
+one fixed point $x^*$, and the iterates $x_{k+1}=g(x_k)$ converge to $x^*$ from
+every $x_0$. The fixed points of $g$ are the solutions of $Ax=c$.
+\end{proof}
+
+For the $\infty$-norm there is a simple sufficient condition: if
 every row of $B$ has absolute sum $\sum_j\abs{B_{ij}}\le q$ with $q<1$, then
 for every $x$ and every $i$,
 \[
@@ -248,14 +280,16 @@ From $x_0=(0,0)$:
 \end{align*}
 The errors $\norm{x_k-x^*}_\infty$ are $1$, $\frac12$, $\frac18$,
 $\frac1{16}$ for $k=0,1,2,3$: each is at most half the previous one, as the
-inequality $\norm{x_k-x^*}_\infty\le q\norm{x_{k-1}-x^*}_\infty$ promises.
+inequality $\norm{x_k-x^*}_\infty\le q\norm{x_{k-1}-x^*}_\infty$ promises
+(p.~\pageref{fixed-points-baire:prop:error}).
 \Cref{fixed-points-baire:exr:linear} treats a variant of the iteration that
 applies to more matrices.
 \end{example*}
 
 \begin{theorem}[Newton's method converges locally]
 \label{fixed-points-baire:thm:newton}
-Let $f$ be twice continuously differentiable near $x^*$, with $f(x^*)=0$
+Let $f$ be a real function, twice continuously differentiable on an open
+interval that contains $x^*$, with $f(x^*)=0$
 and $f'(x^*)\ne0$. Then there is $r>0$ such that, for every
 $x_0\in[x^*-r,x^*+r]$, the Newton iterates
 $x_{n+1}=N(x_n)$, $N(x)=x-\frac{f(x)}{f'(x)}$, stay in this interval and
@@ -264,7 +298,8 @@ converge to $x^*$.
 
 \begin{proof}
 \emph{Step 1: the Newton map.} Since $f'$ is continuous and $f'(x^*)\ne0$,
-there is an interval $J$ about $x^*$ on which $f'\ne0$. On $J$, $N$ is defined,
+there is an open interval $J\ni x^*$ on which $f$ is twice continuously
+differentiable and $f'\ne0$. On $J$, $N$ is defined,
 and by the quotient rule it is continuously differentiable with
 \[
   N'(x)=1-\frac{f'(x)^2-f(x)f''(x)}{f'(x)^2}=\frac{f(x)f''(x)}{f'(x)^2};
@@ -291,6 +326,10 @@ the iterates from any $x_0\in I$ stay in $I$ and converge to the unique fixed
 point of $N$ in $I$, which is $x^*$.
 \end{proof}
 
+\Needspace{18\baselineskip}
+\Cref{fixed-points-baire:fig:newton} shows the iteration for $f(x)=x^2-2$ and
+$x^*=\sqrt2$.
+
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
@@ -311,9 +350,8 @@ point of $N$ in $I$, which is $x^*$.
 \caption{Newton's method (\cref{fixed-points-baire:thm:newton}) for
 $f(x)=x^2-2$, from $x_0=2.5$: the tangent at $(x_n,f(x_n))$ meets the axis at
 $x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}$. The iterates are $2.5$, $1.65$,
-$1.4311$, $1.41431$, while $\sqrt2=1.41421\ldots$: the error is roughly squared
-at
-each step.}
+$1.4311$, $1.41431$, while $\sqrt2=1.41421\ldots$: each error is at most half
+the square of the previous one.}
 \label{fixed-points-baire:fig:newton}
 \end{figure}
 
@@ -336,26 +374,30 @@ $x_3=1.41431\ldots$, with errors $1.09$, $0.24$, $0.017$, $0.0001$
 The theorem needs $x_0$ close to $x^*$; far from $x^*$ the Newton map need
 not be a contraction, and the iterates can diverge. For $f(x)=\arctan x$,
 whose only zero is $x^*=0$, $N(x)=x-(1+x^2)\arctan x$. From $x_0=2$:
-$x_1=2-5\arctan2=-3.54\ldots$, $x_2=13.95\ldots$, and the iterates move
-away from $0$ with alternating signs. The hypothesis $f'(x^*)\ne0$ matters
-too: without it $N$ may not be defined at $x^*$, and when $N$ extends, the
-convergence is slower. For $f(x)=x^2$, $N(x)=x-\frac{x^2}{2x}=\frac x2$: the
+$x_1=2-5\arctan2=-3.53\ldots$, $x_2=13.95\ldots$, and the iterates move
+away from $0$ with alternating signs. Indeed, for $x\ge2$,
+$\frac{1+x^2}x\ge x\ge2$ and $\arctan x\ge\arctan2>1.1$, so
+$(1+x^2)\arctan x\ge2.2\,x$ and $N(x)\le-1.2\,x$; since $N$ is odd, each step
+changes the sign and multiplies the distance to $0$ by at least $1.2$. The
+hypothesis $f'(x^*)\ne0$ matters too: without it $N$ is not defined at $x^*$,
+and when $N$ extends continuously to $x^*$, the convergence can be slower.
+For $f(x)=x^2$, $N(x)=x-\frac{x^2}{2x}=\frac x2$: the
 error is only halved at each step.
 \end{pitfall}
 
 \begin{theorem}[The Bellman equation]
 \label{fixed-points-baire:thm:bellman}
-Let $S$ and $A$ be finite sets (states and actions), $r\colon S\times
+Let $S$ and $A$ be non-empty finite sets (states and actions), $r\colon S\times
 A\to\R$ a reward, $P(s'\mid s,a)\ge0$ transition probabilities with
-$\sum_{s'}P(s'\mid s,a)=1$, and $0\le\gamma<1$. The Bellman operator on
-$\R^S$ with the norm $\norm\cdot_\infty$,
+$\sum_{s'}P(s'\mid s,a)=1$ for all $s$, $a$, and $0\le\gamma<1$. The Bellman
+operator on $\R^S$ with the norm $\norm\cdot_\infty$,
 \[
   (TV)(s)=\max_{a\in A}\Bigl(r(s,a)+\gamma\sum_{s'\in S}
   P(s'\mid s,a)\,V(s')\Bigr),
 \]
 is a contraction with constant $\gamma$. Consequently it has a unique fixed
-point $V^*$, the optimal value function, and value iteration $V_{k+1}=TV_k$
-converges to $V^*$ from any $V_0$, with
+point $V^*$, called the optimal value function, and value iteration
+$V_{k+1}=TV_k$ converges to $V^*$ from any $V_0$, with
 $\norm{V_k-V^*}_\infty\le\gamma^k\norm{V_0-V^*}_\infty$.
 \end{theorem}
 
@@ -365,7 +407,9 @@ $\norm V_\infty=\max_{s\in S}\abs{V(s)}$. The number $(TV)(s)$ is the best
 that can be obtained from the state $s$ by choosing one action $a$,
 receiving the reward $r(s,a)$, and then receiving the values $V(s')$ of the
 next state, averaged with the probabilities $P(s'\mid s,a)$ and discounted
-by $\gamma$.
+by $\gamma$. The name of $V^*$ comes from a fact that we do not use: $V^*(s)$
+is the largest expected total discounted reward that can be obtained from $s$
+(M.~L.~Puterman, \emph{Markov Decision Processes}, Wiley, 1994, Chapter~6).
 
 \begin{proof}
 \emph{Step 1: a maximum is $1$-Lipschitz.} Let $(u_a)_{a\in A}$ and
@@ -420,24 +464,29 @@ $\gamma$ at each step, and it takes $22$ steps to divide it by $10$
 
 \begin{mlthread}[Value iteration and Q-learning]
 \Cref{fixed-points-baire:thm:bellman} is the mathematical core of dynamic
-programming in reinforcement learning. The same argument applies to the
-operator on action values,
-$(TQ)(s,a)=r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)\max_{a'}Q(s',a')$, whose fixed
-point is the optimal $Q^*$; Q-learning is a stochastic approximation of its
-iteration. The discount $\gamma$ is the contraction constant: the closer it
-is to $1$, the slower the geometric convergence, roughly
-$\frac1{1-\gamma}$ iterations per factor $e$ of accuracy. The stopping rule
+programming in reinforcement learning. The operator on action values
+$Q\in\R^{S\times A}$,
+$(TQ)(s,a)=r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)\max_{a'}Q(s',a')$, is a
+$\gamma$-contraction too, since
+$\abs{\max_{a'}Q(s',a')-\max_{a'}W(s',a')}\le\norm{Q-W}_\infty$ for all
+$Q,W\in\R^{S\times A}$ by~\eqref{fixed-points-baire:eq:max}. Its fixed
+point is the optimal $Q^*$; Q-learning is a stochastic approximation of the
+iteration of this operator. The discount $\gamma$ is the contraction constant:
+the closer $\gamma$ is to $1$, the slower the decrease of the error bound
+$\gamma^k\norm{V_0-V^*}_\infty$, which takes roughly $\frac1{1-\gamma}$
+iterations to be divided by $e$. The stopping rule
 of \cref{fixed-points-baire:exr:bellman-stop} comes from the a posteriori
 bound. With function approximation (a neural network for $Q$), the composed
-update is in general no longer a contraction for any norm, which is one
+update need no longer be a contraction for any norm, which is one
 reason deep Q-learning can diverge.
 \end{mlthread}
 
 \begin{theorem}[Picard--Lindelöf]
 \label{fixed-points-baire:thm:picard}
-Let $F\colon[0,T]\times\R^n\to\R^n$ be continuous and $L$-Lipschitz in the
-second variable: $\norm{F(t,y)-F(t,z)}\le L\norm{y-z}$, for one of the
-$p$-norms of $\R^n$ (any norm would do, by
+Let $T>0$, $L\ge0$, and let $F\colon[0,T]\times\R^n\to\R^n$ be continuous and
+$L$-Lipschitz in the second variable:
+$\norm{F(t,y)-F(t,z)}\le L\norm{y-z}$ for all $t\in[0,T]$ and $y,z\in\R^n$,
+for one of the $p$-norms of $\R^n$ (any norm would do, by
 \cref{metric-compactness:thm:norms}). For every
 $y_0\in\R^n$, the problem $y'(t)=F(t,y(t))$, $y(0)=y_0$, has exactly one
 solution $y\in\Cont^1([0,T],\R^n)$.
@@ -445,9 +494,10 @@ solution $y\in\Cont^1([0,T],\R^n)$.
 
 \begin{proof}
 \emph{Step 1: an integral equation.} A continuous $y$ solves the problem if and
-only if $y(t)=y_0+\int_0^tF(s,y(s))\,ds$ for all $t$. Indeed, if $y$ is a
-$\Cont^1$
-solution, integrating $y'(s)=F(s,y(s))$ from $0$ to $t$ gives the equation
+only if $y(t)=y_0+\int_0^tF(s,y(s))\,ds$ for all $t$. Indeed, let $y$ be a
+solution, that is, a differentiable function with $y'(t)=F(t,y(t))$ and
+$y(0)=y_0$. Then $y$ is continuous, so $y'$ is continuous too, and integrating
+$y'(s)=F(s,y(s))$ from $0$ to $t$ gives the equation
 (fundamental theorem of calculus, coordinatewise). Conversely, if $y$ is
 continuous and satisfies the equation, the integrand $s\mapsto F(s,y(s))$ is
 continuous, so the right-hand side is $\Cont^1$ with derivative $F(t,y(t))$,
@@ -518,25 +568,26 @@ therefore, by Step~1, the problem has exactly one solution.
 With the plain supremum norm the same computation gives
 $\norm{\Phi(y)(t)-\Phi(z)(t)}\le\int_0^tL\norm{y-z}_\infty\,ds
 =Lt\norm{y-z}_\infty$, hence
-$\norm{\Phi(y)-\Phi(z)}_\infty\le LT\norm{y-z}_\infty$: a contraction only
-when $T<\frac1L$, that is, on a short time interval. The weight
-$e^{-\lambda t}$ tolerates a difference between $y$ and $z$ that grows like
-$e^{\lambda t}$, which is what solutions of differential equations do; with
-it, $\Phi$ is a contraction on the whole interval $[0,T]$, however long.
+$\norm{\Phi(y)-\Phi(z)}_\infty\le LT\norm{y-z}_\infty$: this proves that
+$\Phi$ is a contraction only when $LT<1$, that is, on a short time interval.
+The weight $e^{-\lambda t}$ tolerates a difference between $y$ and $z$ that
+grows like $e^{\lambda t}$, and the difference of two solutions of a
+differential equation can grow exponentially; with the weight, $\Phi$ is a
+contraction on the whole interval $[0,T]$, however long.
 The theorem is about the space $E$, not about the norm: the fixed point
 does not depend on which of the two norms is used to find it.
 \end{intuition}
 
-The iterates $y_{k+1}=\Phi(y_k)$ are \emph{Picard's successive
+The iterates $u_{k+1}=\Phi(u_k)$ are \emph{Picard's successive
 approximations}; by Banach's theorem they converge to the solution, for
-$\norm\cdot_\lambda$ and hence uniformly, from any continuous $y_0$. For
-the problem $y'=y$, $y(0)=1$ on $[0,1]$ (so $F(t,y)=y$ and $L=1$), the map
-is $\Phi(y)(t)=1+\int_0^ty(s)\,ds$, and starting from the constant function
-$y_0=1$:
+$\norm\cdot_\lambda$ and hence uniformly, from any starting function
+$u_0\in E$. For the problem $y'=y$, $y(0)=1$ on $[0,1]$ (so $F(t,y)=y$ and
+$L=1$), the map is $\Phi(y)(t)=1+\int_0^ty(s)\,ds$, and starting from the
+constant function $u_0=1$:
 \begin{align*}
-  y_1(t)&=1+\int_0^t1\,ds=1+t,\qquad
-  y_2(t)=1+\int_0^t(1+s)\,ds=1+t+\frac{t^2}2,\\
-  y_3(t)&=1+\int_0^t\Bigl(1+s+\frac{s^2}2\Bigr)ds
+  u_1(t)&=1+\int_0^t1\,ds=1+t,\qquad
+  u_2(t)=1+\int_0^t(1+s)\,ds=1+t+\frac{t^2}2,\\
+  u_3(t)&=1+\int_0^t\Bigl(1+s+\frac{s^2}2\Bigr)ds
         =1+t+\frac{t^2}2+\frac{t^3}6 .
 \end{align*}
 These are the partial sums of the exponential series, and the solution is
@@ -549,27 +600,29 @@ $e^t$ (\cref{fixed-points-baire:fig:picard}).
   axis lines=left,xtick={0,0.5,1},ytick={1,2,2.718},yticklabels={$1$,$2$,$e$},
   tick label style={font=\small},
   legend style={font=\scriptsize,draw=none,at={(0.02,0.98)},anchor=north west}]
-  \addplot[thick,bookexample,domain=0:1] {1}; \addlegendentry{$y_0=1$}
-  \addplot[thick,bookdef,domain=0:1] {1+x}; \addlegendentry{$y_1=1+t$}
-  \addplot[thick,bookpitfall,domain=0:1] {1+x+x^2/2}; \addlegendentry{$y_2$}
-  \addplot[thick,bookkey,domain=0:1] {1+x+x^2/2+x^3/6}; \addlegendentry{$y_3$}
+  \addplot[thick,bookexample,domain=0:1] {1}; \addlegendentry{$u_0=1$}
+  \addplot[thick,bookdef,domain=0:1] {1+x}; \addlegendentry{$u_1=1+t$}
+  \addplot[thick,bookpitfall,domain=0:1] {1+x+x^2/2}; \addlegendentry{$u_2$}
+  \addplot[thick,bookkey,domain=0:1] {1+x+x^2/2+x^3/6}; \addlegendentry{$u_3$}
   \addplot[very thick,bookaccent,dashed,domain=0:1,samples=60] {exp(x)};
   \addlegendentry{$e^t$}
 \end{axis}
 \end{tikzpicture}
 \caption{Picard's successive approximations for $y'=y$, $y(0)=1$ on $[0,1]$
-(\cref{fixed-points-baire:thm:picard}). Starting from $y_0=1$, the map
-$\Phi(y)(t)=1+\int_0^ty(s)\,ds$ gives $y_1=1+t$, $y_2=1+t+\frac{t^2}2$,
-$y_3=1+t+\frac{t^2}2+\frac{t^3}6$: the partial sums of the exponential series,
+(\cref{fixed-points-baire:thm:picard}). Starting from $u_0=1$, the map
+$\Phi(y)(t)=1+\int_0^ty(s)\,ds$ gives $u_1=1+t$, $u_2=1+t+\frac{t^2}2$,
+$u_3=1+t+\frac{t^2}2+\frac{t^3}6$: the partial sums of the exponential series,
 which converge uniformly to the solution $e^t$ (dashed).}
 \label{fixed-points-baire:fig:picard}
 \end{figure}
 
 A neural ODE defines a network layer as the time-$T$ flow of
 $y'=F_\theta(t,y)$ with $F_\theta$ a network; the theorem guarantees that the
-layer is well defined when $F_\theta$ is Lipschitz, which it is for the usual
-activations (\cref{uniform-continuity:exr:network}). Without a global
-Lipschitz constant, solutions can explode in finite time
+layer is well defined when $F_\theta$ is continuous, and Lipschitz in $y$ with
+a constant that does not depend on $t$. This holds for a network with input
+$(t,y)$ made of affine maps and $1$-Lipschitz activations, such as
+$\max\{x,0\}$ or $\tanh$ (\cref{uniform-continuity:exr:network}). Without a
+global Lipschitz constant, solutions can explode in finite time
 (\cref{fixed-points-baire:exr:blowup}).
 
 \paragraph{Fractals as fixed points.} Let $f_1,\dots,f_m$ be contractions of
@@ -582,9 +635,11 @@ $\mathcal F(\R^n)$ of non-empty closed bounded sets with the Hausdorff metric
 
 \begin{theorem}[Hutchinson]
 \label{fixed-points-baire:thm:hutchinson}
-$H$ is a contraction of $\mathcal F(\R^n)$ with constant $\max_ik_i$. So
-there is a unique non-empty closed bounded set $K$ with
-$K=\cl{f_1(K)\cup\dots\cup f_m(K)}$, and $H^j(A)\to K$ for every $A$.
+Let $f_1,\dots,f_m$, $m\ge1$, be contractions of $\R^n$ with constants
+$k_i<1$. The map $H(A)=\cl{f_1(A)\cup\dots\cup f_m(A)}$ is a contraction of
+$\mathcal F(\R^n)$ with constant $\max_ik_i$. So there is a unique non-empty
+closed bounded set $K$ with $K=\cl{f_1(K)\cup\dots\cup f_m(K)}$, and $H^j(A)\to
+K$ for every $A\in\mathcal F(\R^n)$.
 \end{theorem}
 
 \begin{proof}
@@ -648,16 +703,18 @@ construction of the Cantor set $K=\bigcap_jI_j$
 
 \emph{The iterates of $[0,1]$ are the stages $I_j$.} We claim that, for
 every $j\ge0$, the intervals of $I_{j+1}$ are exactly the intervals $f_1(J)$
-and $f_2(J)$, for $J$ an interval of $I_j$. For $j=0$:
+and $f_2(J)$, where $J$ runs through all the intervals of $I_j$. For $j=0$:
 $f_1([0,1])=[0,\frac13]$ and $f_2([0,1])=[\frac23,1]$ are the two intervals
-of $I_1$. Suppose the claim holds for $j-1$, so that every interval of $I_j$
-is $f_i(J)$ for an interval $J$ of $I_{j-1}$ and $i\in\{1,2\}$. The
+of $I_1$. Suppose the claim holds for $j-1$: the intervals of $I_j$ are
+the $f_i(J)$, for all intervals $J$ of $I_{j-1}$ and $i\in\{1,2\}$. The
 intervals of $I_{j+1}$ are the first and last thirds of the intervals of
 $I_j$. An affine increasing map sends the first and last thirds of an
 interval onto the first and last thirds of the image; so the first and last
 thirds of $f_i(J)$ are the images under $f_i$ of the first and last thirds
-of $J$, which are intervals of $I_j$. This proves the claim for $j$. Taking
-unions, $f_1(I_j)\cup f_2(I_j)=I_{j+1}$, a finite union of closed intervals,
+of $J$. When $J$ runs through all the intervals of $I_{j-1}$, these thirds of
+$J$ run through all the intervals of $I_j$. This proves the claim for $j$.
+Taking unions, $f_1(I_j)\cup f_2(I_j)=I_{j+1}$, a finite union of closed
+intervals,
 hence a closed set; so $H(I_j)=I_{j+1}$, and $H^j([0,1])=I_j$ for every $j$.
 
 \emph{The Cantor set is the fixed point.} $K$ is non-empty, closed and
@@ -1232,23 +1289,38 @@ nowhere dense sets.
 \end{definition}
 
 In words: $A$ is nowhere dense when no ball of $X$ lies in the closure of
-$A$, that is, when $A$ is not dense in any ball. We shall use three
-elementary facts.
-\begin{itemize}
-  \item A subset of a nowhere dense set is nowhere dense: if $B\subset A$,
-        then $\cl B\subset\cl A$, and $\interior{(\cl B)}\subset
-        \interior{(\cl A)}=\varnothing$. So a subset $B$ of a meagre set
-        $\bigcup_nA_n$ is meagre: $B=\bigcup_n(B\cap A_n)$, and each
-        $B\cap A_n$ is nowhere dense.
-  \item A countable union of meagre sets is meagre, because a countable
-        union of countable families is countable
-        (\cref{sets:prop:countable}~(ii)).
-  \item A closed set $F$ is nowhere dense if and only if its complement
-        $X\setminus F$ is (open and) dense. Indeed, $F=\cl F$, and
-        $X\setminus\interior F=\cl{(X\setminus F)}$
-        (\cref{closure-interior:thm:basic}~(v)); so $\interior F=\varnothing$
-        if and only if $\cl{(X\setminus F)}=X$.
-\end{itemize}
+$A$, that is, when $A\cap\ball xr$ is not dense in $\ball xr$, for any ball.
+We shall use three elementary facts.
+
+\begin{proposition*}[Elementary facts on nowhere dense and meagre sets]
+\pagelabel{fixed-points-baire:prop:elementary}
+Let $X$ be a metric space.
+\begin{enumerate}[label=(\roman*)]
+  \item A subset of a nowhere dense set is nowhere dense, and a subset of a
+        meagre set is meagre.
+  \item A countable union of meagre sets is meagre.
+  \item A closed set $F\subset X$ is nowhere dense if and only if the open set
+        $X\setminus F$ is dense.
+\end{enumerate}
+\end{proposition*}
+
+\begin{proof}
+(i) If $A$ is nowhere dense and $B\subset A$,
+then $\cl B\subset\cl A$, and $\interior{(\cl B)}\subset
+\interior{(\cl A)}=\varnothing$: $B$ is nowhere dense. If $B$ is a subset of a
+meagre set $\bigcup_nA_n$, with each $A_n$ nowhere dense, then
+$B=\bigcup_n(B\cap A_n)$, and each $B\cap A_n$ is nowhere dense as a subset of
+$A_n$; so $B$ is meagre.
+
+(ii) Write each of the countably many meagre sets as a countable union of
+nowhere dense sets. A countable union of countable families is countable
+(\cref{sets:prop:countable}~(ii)); so the union of the meagre sets is a
+countable union of nowhere dense sets.
+
+(iii) We have $\cl F=F$, and $X\setminus\interior F=\cl{(X\setminus F)}$
+(\cref{closure-interior:thm:basic}~(v)); so $\interior F=\varnothing$ if and
+only if $\cl{(X\setminus F)}=X$.
+\end{proof}
 
 \begin{example*}[Nowhere dense and meagre sets]
 \leavevmode
@@ -1285,10 +1357,13 @@ Let $X$ be a complete metric space.
 \end{enumerate}
 \end{theorem}
 
-The three statements say the same thing in three languages: (i) in terms
-of large sets (dense open sets), (ii) and (iii) in terms of small sets
-(closed sets with empty interior, nowhere dense sets), which are the
-complements of the large ones.
+A finite list $U_1,\dots,U_m$ or $F_1,\dots,F_m$ is included: repeat its last
+set. Statements (i) and (iii) say the same thing in two languages: (i) in terms
+of large sets, the dense open sets, (iii) in terms of small sets, the nowhere
+dense sets; the closed nowhere dense sets are exactly the complements of the
+dense open sets (p.~\pageref{fixed-points-baire:prop:elementary}). Statement
+(ii) says that a non-empty complete space is not meagre in itself: it is the
+last part of (iii), in the form that is used most often.
 
 \begin{proof}
 We use repeatedly that a set $D$ is dense in $X$ if and only if $D$ meets
@@ -1346,7 +1421,9 @@ $\cball{x_1}{r_1}\subset\ball{x_1}\rho\subset W\cap U_1$ and $0<r_1<1$.
 \emph{The next balls.} Suppose $x_n$ and $r_n>0$ have been chosen. The
 open ball $\ball{x_n}{r_n}$ is a non-empty open set and $U_{n+1}$ is open
 and dense, so $\ball{x_n}{r_n}\cap U_{n+1}$ is open and non-empty. As for
-the first ball, it contains a closed ball:
+the first ball, choose $x_{n+1}$ and $\rho>0$ with
+$\ball{x_{n+1}}\rho\subset\ball{x_n}{r_n}\cap U_{n+1}$, and put
+$r_{n+1}=\min\{\frac\rho2,\frac1{n+2}\}$. Then
 \[
   \cball{x_{n+1}}{r_{n+1}}\subset\ball{x_n}{r_n}\cap U_{n+1},\qquad
   0<r_{n+1}<\tfrac1{n+1}.
@@ -1362,7 +1439,8 @@ $n\ge1$, $x\in F_{n+1}\subset U_{n+1}$. So $x\in W\cap\bigcap_nU_n$. As $W$
 was an arbitrary non-empty open set, $\bigcap_nU_n$ is dense.
 
 (ii) Suppose, to the contrary, that every $F_n$ has empty interior. Then
-each $U_n=X\setminus F_n$ is open, and dense by the third fact above.
+each $U_n=X\setminus F_n$ is open, and dense by the elementary fact~(iii)
+(p.~\pageref{fixed-points-baire:prop:elementary}).
 By~(i), $\bigcap_nU_n$ is dense. But
 \[
   \bigcap_nU_n=X\setminus\bigcup_nF_n=X\setminus X=\varnothing,
@@ -1372,7 +1450,8 @@ contradiction shows that some $F_n$ has non-empty interior.
 
 (iii) Let $A$ be meagre, $A=\bigcup_nA_n$ with each $A_n$ nowhere dense. The
 closed sets $\cl{A_n}$ have empty interior, so the sets
-$U_n=X\setminus\cl{A_n}$ are open and dense (third fact above). By~(i),
+$U_n=X\setminus\cl{A_n}$ are open and dense (elementary fact~(iii) again).
+By~(i),
 $D=\bigcap_nU_n$ is dense. No point of $D$ lies in $A$: a point of $A$ lies
 in some $A_n\subset\cl{A_n}$, hence not in $U_n$. So $D\subset X\setminus A$.
 If $A$ contained a non-empty open set $W$, then $W$ would not meet $D$,
@@ -1382,12 +1461,12 @@ meagre.
 \end{proof}
 
 \begin{intuition}
-A complete space cannot be exhausted by countably many thin pieces. A
-property that holds outside a meagre set is called \emph{generic}: the
-theorem guarantees that generic properties are satisfied by a dense set of
-points. Meagre sets are small in the sense of topology, as null sets are
-small in the sense of measure; the two notions are different, since $\R$ is
-the union of a meagre set and a null set
+A non-empty complete space cannot be exhausted by countably many thin pieces.
+A property that holds outside a meagre set is called \emph{generic}: the
+theorem guarantees that, in a complete space, a generic property is satisfied
+by a dense set of points. Meagre sets are small in the sense of topology, as
+null sets are small in the sense of measure; the two notions are different,
+since $\R$ is the union of a meagre set and a null set
 (\cref{fixed-points-baire:exr:meagre-null}).
 \end{intuition}
 
@@ -1402,9 +1481,24 @@ with empty interior; this union is uncountable, and there is no
 contradiction with (ii).
 
 \emph{Open sets in (i).} $\Q$ and $\R\setminus\Q$ are both dense in $\R$,
-and their intersection is empty. Two dense sets need not meet; two dense
-\emph{open} sets do, and so do countably many.
+and their intersection is empty. Two dense sets need not meet; in a non-empty
+complete space, two dense \emph{open} sets do, and so do countably many.
+
+\emph{Closed sets in (ii).} $\R=\Q\cup(\R\setminus\Q)$ is a union of two sets
+with empty interior; neither set is closed.
 \end{pitfall}
+
+\begin{example*}[In a single space, (ii) is weaker than (i)]
+\pagelabel{fixed-points-baire:ex:weaker}
+Let $X=(\Q\cap[0,1])\cup\{2\}$, a subspace of $\R$; $X$ is not complete, since
+$X$ is not closed in $\R$ (\cref{completeness:thm:subsets}~(i)). The conclusion
+of (ii) holds in $X$: if $X=\bigcup_nF_n$, the point $2$ lies in some $F_n$, and
+$\{2\}=\ball21$ is open in $X$, so $F_n$ has non-empty interior. The conclusion
+of (i) fails: for $q\in\Q\cap[0,1]$, the set $U_q=X\setminus\{q\}$ is open, and
+dense because every ball about $q$ contains other rationals of $[0,1]$; but the
+intersection of these countably many sets is $\{2\}$, which is not dense
+in $X$.
+\end{example*}
 
 % =====================================================================
 \section{Applications of Baire's theorem}
@@ -1414,7 +1508,7 @@ and their intersection is empty. Two dense sets need not meet; two dense
 \begin{corollary}[Uncountability]
 \label{fixed-points-baire:cor:uncountable}
 A non-empty complete metric space without isolated points is uncountable.
-In particular $\R$, $\R^n$ and the Cantor set are uncountable.
+In particular $\R$, $\R^n$ ($n\ge1$) and the Cantor set are uncountable.
 \end{corollary}
 
 \begin{proof}
@@ -1427,19 +1521,22 @@ $\{x_n\}$ is open: there is $r>0$ with $\ball{x_n}r=\{x_n\}$, that is, $x_n$
 is an isolated point of $X$. So a countable non-empty complete space has an
 isolated point, which is the contrapositive of the statement.
 
-In $\R$ and $\R^n$ every ball contains infinitely many points, so there are
-no isolated points, and these spaces are complete. The Cantor set is closed
-in $\R$, hence complete (\cref{completeness:thm:subsets}~(ii)), and has no
+In $\R$ and $\R^n$, $n\ge1$, every ball contains infinitely many points, so
+there are no isolated points, and these spaces are complete. The Cantor set
+contains $0$, is closed in $\R$, hence complete
+(\cref{completeness:thm:subsets}~(ii)), and has no
 isolated points, because each of its points is an accumulation point of the
 Cantor set (\cref{closure-interior:prop:cantor}).
 \end{proof}
 
 Completeness cannot be dropped: $\Q$ is non-empty, has no isolated points,
-and is countable.
+and is countable. Neither can the absence of isolated points: $\Z$ is non-empty,
+complete and countable, and each of its points is isolated.
 
 \begin{definition}[$G_\delta$ sets]
 \label{fixed-points-baire:def:gdelta}
-A set is a $G_\delta$ if it is a countable intersection of open sets.
+A subset of a metric space $X$ is a $G_\delta$ (of $X$) if it is a countable
+intersection of open sets of $X$.
 \end{definition}
 
 Every closed set of a metric space is a $G_\delta$
@@ -1604,6 +1701,20 @@ $0\le s\le L\cdot\frac\eps{2L}=\frac\eps2$. Let $g=p+s$. Then
   =\eps .
 \]
 
+\emph{(c) $g\notin E_n$.} Let $x\in[0,1]$. The functions $p$ and $s$ have
+finitely many break points in $[0,1]$, so there is $h_0>0$ such that one of
+the intervals $[x,x+h_0]$, $[x-h_0,x]$ lies in $[0,1]$ and contains no break
+point of $p$ or of $s$, except possibly its end point $x$. On this interval
+$p$ is linear with a slope $m$, $\abs m\le M$, and $s$ is linear with slope
+$\pm L$; so $g$ is linear with slope $m\pm L$, and
+$\abs{m\pm L}\ge L-\abs m\ge L-M>n$. Hence, for every $y\ne x$ in this
+interval,
+\[
+  \abs{g(y)-g(x)}=\abs{m\pm L}\,\abs{y-x}>n\abs{y-x},
+\]
+and~\eqref{fixed-points-baire:eq:En} fails at $x$. As $x$ is arbitrary,
+$g\notin E_n$.
+
 \Needspace{21\baselineskip}
 \Cref{fixed-points-baire:fig:sawtooth} shows $f$, $p$ and $g=p+s$ in an
 example.
@@ -1646,27 +1757,13 @@ example.
 \cref{fixed-points-baire:thm:nowhere}, with $\eps=0.3$. The continuous
 function $f$ (blue) is first replaced by the piecewise linear function $p$
 (green, dashed) that agrees with $f$ at $0,\frac14,\frac12,\frac34,1$; the
-slopes of $p$ are at most $M=1.35$ in absolute value. Adding a sawtooth $s$
+slopes of $p$ are at most $1.35$ in absolute value. Adding a sawtooth $s$
 of height $\frac\eps2=0.15$ and slopes $\pm6$ gives $g=p+s$ (red). The graph
 of $g$ stays between the dotted curves $f-\eps$ and $f+\eps$, and every
 piece of $g$ has a slope of absolute value at least $6-1.35=4.65$: so $g$ is
 within $\eps$ of $f$ and $g\notin E_4$.}
 \label{fixed-points-baire:fig:sawtooth}
 \end{figure}
-
-\emph{(c) $g\notin E_n$.} Let $x\in[0,1]$. The functions $p$ and $s$ have
-finitely many break points in $[0,1]$, so there is $h_0>0$ such that one of
-the intervals $[x,x+h_0]$, $[x-h_0,x]$ lies in $[0,1]$ and contains no break
-point of $p$ or of $s$, except possibly its end point $x$. On this interval
-$p$ is linear with a slope $m$, $\abs m\le M$, and $s$ is linear with slope
-$\pm L$; so $g$ is linear with slope $m\pm L$, and
-$\abs{m\pm L}\ge L-\abs m\ge L-M>n$. Hence, for every $y\ne x$ in this
-interval,
-\[
-  \abs{g(y)-g(x)}=\abs{m\pm L}\,\abs{y-x}>n\abs{y-x},
-\]
-and~\eqref{fixed-points-baire:eq:En} fails at $x$. As $x$ is arbitrary,
-$g\notin E_n$.
 
 \emph{Step 4: Baire's theorem.} By Steps~2 and~3, each $E_n$ is closed with
 empty interior, that is, nowhere dense; so $\bigcup_nE_n$ is meagre. By
@@ -1684,23 +1781,24 @@ The proof shows existence without exhibiting an example; Weierstrass's
 function $\sum_k2^{-k}\cos(3^kx)$ (\cref{completeness:exr:mtest}) is an
 explicit one, with a harder proof (G.~H.~Hardy, ``Weierstrass's
 non-differentiable function'', \emph{Trans.\ Amer.\ Math.\ Soc.}\ 17,
-1916). Generic continuous functions are as rough
-as possible; smoothness is the exception.
+1916). A generic continuous function has a derivative at no point: smoothness
+is the exception.
 
 \begin{theorem}[Uniform boundedness principle]
 \label{fixed-points-baire:thm:ubp}
-Let $V$ be a Banach space, $W$ a normed space, and $\mathcal A$ a family of
-bounded linear maps $V\to W$ such that $\sup_{T\in\mathcal A}\norm{Tx}<\infty$
-for every $x\in V$. Then $\sup_{T\in\mathcal A}\norm T<\infty$.
+Let $V$ be a Banach space, $W$ a normed space, and $\mathcal A$ a non-empty
+family of bounded linear maps $V\to W$ such that $\sup_{T\in\mathcal
+A}\norm{Tx}<\infty$ for every $x\in V$. Then $\sup_{T\in\mathcal A}\norm
+T<\infty$.
 \end{theorem}
 
 Here a linear map $T$ is \emph{bounded} when its operator norm
-$\norm T=\sup_{x\ne0}\frac{\norm{Tx}}{\norm x}$ is finite, which is the same
-as $T$ being continuous
+$\norm T=\sup_{x\ne0}\frac{\norm{Tx}}{\norm x}$ is finite (and $\norm T=0$ if
+$V=\{0\}$), which is the same as $T$ being continuous
 (\cref{uniform-continuity:def:operator-norm,%
-uniform-continuity:prop:operator-norm}). The hypothesis bounds the numbers
-$\norm{Tx}$, $T\in\mathcal A$, for each $x$ separately, by a constant that
-may depend on $x$; the conclusion gives one constant $C$ with
+uniform-continuity:prop:operator-norm,continuity:thm:linear}). The hypothesis
+bounds the numbers $\norm{Tx}$, $T\in\mathcal A$, for each $x$ separately, by a
+constant that may depend on $x$; the conclusion gives one constant $C$ with
 $\norm{Tx}\le C\norm x$ for all $T$ and all $x$ at once.
 
 \begin{proof}
@@ -1744,15 +1842,18 @@ boundedness. This is one of the pillars of functional analysis; the companion
 book uses it, for example, to show that the Fourier series of some
 continuous functions diverge.
 
-Completeness of $V$ cannot be dropped. Let $V$ be the space of real
-sequences $x=(x_1,x_2,\dots)$ with only finitely many non-zero terms, with
-the norm $\norm x_\infty=\max_i\abs{x_i}$, and let $T_n\colon V\to\R$,
+\begin{example*}[Completeness of $V$ cannot be dropped]
+\pagelabel{fixed-points-baire:ex:ubp-incomplete}
+Let $V$ be the space of real sequences $x=(x_1,x_2,\dots)$ with only finitely
+many non-zero terms, with the norm $\norm x_\infty=\max_i\abs{x_i}$, and let
+$T_n\colon V\to\R$,
 $T_n(x)=n\,x_n$. Each $T_n$ is linear and bounded, with $\norm{T_n}=n$:
 $\abs{T_nx}\le n\norm x_\infty$, with equality for the sequence whose only
 non-zero term is $x_n=1$. For a fixed $x\in V$, $x_n=0$ for all large $n$,
 so $\sup_n\abs{T_nx}$ is the maximum of finitely many numbers, and is
 finite. So the family $\{T_n\}$ is pointwise bounded, while
 $\sup_n\norm{T_n}=\infty$. By the theorem, $V$ cannot be complete.
+\end{example*}
 
 % =====================================================================
 \begin{sources}
@@ -1771,7 +1872,8 @@ theorems.
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item Banach: a contraction of a complete space has a unique fixed point,
+  \item Banach: a contraction of a non-empty complete space has a unique fixed
+        point,
         the limit of the iterates from any start, with error at most
         $\frac{k^n}{1-k}d(x_0,x_1)$ and $\frac k{1-k}d(x_{n-1},x_n)$.
   \item It solves linear systems by iteration, proves local convergence of
@@ -1781,11 +1883,11 @@ theorems.
   \item Baire: in a complete space, countable intersections of dense open
         sets are dense; a countable union of closed sets with empty interior
         has empty interior.
-  \item Consequences: complete spaces without isolated points are
-        uncountable; $\Q$ is not a $G_\delta$; continuity sets are
-        $G_\delta$; most continuous functions are nowhere differentiable;
-        pointwise bounded families of bounded linear maps on a Banach space
-        are uniformly bounded.
+  \item Consequences: non-empty complete spaces without isolated points are
+        uncountable; $\Q$ is not a $G_\delta$ of $\R$; the set of continuity
+        points of any $f\colon\R\to\R$ is a $G_\delta$; most continuous
+        functions are nowhere differentiable; pointwise bounded families of
+        bounded linear maps on a Banach space are uniformly bounded.
 \end{itemize}
 \end{chaptersummary}
 
@@ -1833,15 +1935,17 @@ $c_3$ and the midpoints of the sides of the triangle.
 \label{fixed-points-baire:exr:meagre-null}
 Enumerate the rationals as $q_1,q_2,\dots$ and let
 $U_k=\bigcup_n(q_n-2^{-n-k},q_n+2^{-n-k})$. Show that $G=\bigcap_kU_k$ is a
-dense $G_\delta$ whose complement is meagre, and that $G$ is contained in
-open sets of total length $2^{1-k}$ for every $k$. So $\R$ is the union of
-the meagre set $\R\setminus G$ and the set $G$ of measure zero.
+dense $G_\delta$ whose complement is meagre, and that, for every $k$, $G$ is
+contained in a union of open intervals whose lengths add up to $2^{1-k}$. So
+$\R$ is the union of the meagre set $\R\setminus G$ and the set $G$ of measure
+zero.
 \end{exercise}
 
-\begin{exercise}[Baire spaces that are not complete]
+\begin{exercise}[Baire's theorem in an open subset]
 \label{fixed-points-baire:exr:open-baire}
 Show that the conclusion (i) of Baire's theorem holds in every open subset
-of a complete space, for instance in $(0,1)$ or in $\R\setminus\Z$.
+of a complete space, for instance in $(0,1)$ or in $\R\setminus\Z$, which are
+not complete for the usual distance.
 \hint{argue directly with closed balls, as in the proof of Baire's theorem, but
 inside the open set (or use \cref{equivalent-metrics:prop:open-complete}).}
 \end{exercise}
