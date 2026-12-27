@@ -356,11 +356,17 @@ def _():
 
 
 def tietze_data():
-    xs = np.linspace(-3, 3, 1201)
-    inA = (xs <= -0.8) | (xs >= 0.6)
+    # fine grid (step 2.5e-5): the distances to P and Q are those to grid points
+    xs = np.linspace(-3, 3, 240001)
+    inA = (xs <= -0.8 + 1e-9) | (xs >= 0.6 - 1e-9)
     f = lambda x: np.where(x < 0, 0.9 * np.sin(2.2 * x + 0.4), 0.8 * np.cos(1.7 * x))
     fA = f(xs)
-    dist = lambda x, S: np.min(np.abs(x[:, None] - S[None, :]), axis=1)
+
+    def dist(x, S):     # S sorted
+        k = np.searchsorted(S, x)
+        return np.minimum(np.abs(x - S[np.maximum(k - 1, 0)]),
+                          np.abs(x - S[np.minimum(k, len(S) - 1)]))
+
     g, c, S, parts = fA.copy(), 1.0, np.zeros_like(xs), []
     for n in range(8):
         P, Q = xs[inA & (g <= -c / 3)], xs[inA & (g >= c / 3)]
@@ -384,7 +390,8 @@ def tietze_data():
 @fig('separation:fig:tietze')
 def _():
     xs, inA, fA, parts = tietze_data()
-    out = list(xs) + list(fA) + list(parts[0]) + list(parts[1]) + list(parts[7])
+    # every 0.03, the points that are plotted
+    out = [v for a in (xs, fA, parts[0], parts[1], parts[7]) for v in a[::1200]]
     return out + [-0.8, 0.6, 0.9 * math.sin(2.2 * -0.8 + 0.4)]
 
 
