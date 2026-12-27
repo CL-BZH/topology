@@ -15,11 +15,14 @@ Each interval of the family has non-empty interior, so contains a rational;
 choosing one for each interval gives a map into $\Q$, injective because the
 intervals are disjoint. So the family is countable.
 
-Let $f$ be increasing. At every $x$ the one-sided limits $f(x^-)\le f(x)\le
-f(x^+)$ exist, and $f$ is discontinuous at $x$ iff $f(x^-)<f(x^+)$. For $x<y$,
-$f(x^+)\le f(\frac{x+y}2)\le f(y^-)$, so the intervals $(f(x^-),f(x^+))$
-attached to the discontinuities are pairwise disjoint and non-degenerate, hence
-countably many.
+Let $f$ be increasing. At every $x$ the one-sided limits
+$f(x^-)=\sup_{t<x}f(t)$ and $f(x^+)=\inf_{t>x}f(t)$ exist, they satisfy
+$f(x^-)\le f(x)\le f(x^+)$, and $f$ is discontinuous at $x$ iff
+$f(x^-)<f(x^+)$. For $x<y$, $f(x^+)\le f(\frac{x+y}2)\le f(y^-)$, so the
+intervals $(f(x^-),f(x^+))$ attached to the discontinuities are non-degenerate, and those of two different
+discontinuities are disjoint. By the first part, these intervals form a
+countable family; each of them belongs to only one discontinuity, so the set of
+discontinuities is countable.
 
 % ---------------------------------------------------------------------
 \solution{sets:exr:algebraic}
@@ -27,19 +30,22 @@ The polynomials of degree at most $n$ with integer coefficients correspond to
 $\Z^{n+1}$, which is countable (Proposition~\ref*{book-sets:prop:countable});
 so the set of all such polynomials is a countable union of countable sets,
 hence countable. Each non-zero polynomial has finitely many roots, so the set
-of algebraic numbers is a countable union of finite sets, hence countable.
+of real algebraic numbers is a countable union of finite sets, hence countable.
 Since $\R$ is uncountable (Proposition~\ref*{book-sets:prop:continuum}), some
-real numbers are not algebraic.
+real numbers are not algebraic, that is, they are transcendental.
 
 % ---------------------------------------------------------------------
 \solution{sets:exr:zorn}
 Let $\mathcal F_0$ be such a family, and let $P$ be the set of families of
 pairwise disjoint non-empty open sets containing $\mathcal F_0$, ordered by
-inclusion. $P$ is non-empty. If $\mathcal C\subset P$ is a chain, its union
-contains $\mathcal F_0$ and is pairwise disjoint: two of its members belong to
+inclusion. $P$ is non-empty, since $\mathcal F_0\in P$. If $\mathcal C\subset
+P$ is a non-empty chain, its union contains $\mathcal F_0$, its members are
+non-empty open sets, and they are pairwise disjoint: two of them belong to
 families $\mathcal F_1,\mathcal F_2\in\mathcal C$, one of which contains the
 other, so they belong to a common family. So the union is an upper bound in
-$P$, and Zorn's lemma gives a maximal element.
+$P$, and Zorn's lemma gives a maximal element $\mathcal M$ of $P$. A larger
+family of pairwise disjoint non-empty open sets would contain $\mathcal F_0$,
+hence belong to $P$; so $\mathcal M$ is maximal among all such families.
 
 If $D$ is countable and dense, each member of a disjoint family of non-empty
 open sets contains a point of $D$, and different members contain different
