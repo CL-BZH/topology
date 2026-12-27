@@ -63,7 +63,8 @@ Let $x$ be a point of a topological space $X$; a neighbourhood of $x$ is a set
 containing an open set that contains $x$. A family $\mathcal B_x$ of
 neighbourhoods of $x$ is a neighbourhood base at $x$ if every neighbourhood of
 $x$ contains a member of $\mathcal B_x$. In a metric space, the balls $\ball
-x{\frac1n}$, or $\cball x{\frac1n}$, form one.
+x{\frac1n}$, or $\cball x{\frac1n}$, form one. For $A\subset X$:
+$x\in\cl A$ if and only if every member of $\mathcal B_x$ meets $A$.
 \end{essdef}
 
 \begin{essthm}[1]{Topologies from neighbourhoods}{bases-neighbourhoods:thm:nbhd}
@@ -103,7 +104,7 @@ $d(x,q)<\frac1n$; then $x\in\ball q{\frac1n}\subset\ball xr$.
 $\R^n$, its subspaces and compact metric spaces are second countable. An
 uncountable discrete space is metrizable and not separable; so is
 $\ell^\infty$, while $\Cont[0,1]$ with the supremum norm is separable. An
-uncountable cofinite space is separable and not first countable.
+uncountable cofinite space is separable and Lindelöf, and not first countable.
 \end{essex}
 
 \begin{essthm}[2]{The Sorgenfrey line}{bases-neighbourhoods:thm:sorgenfrey}
@@ -166,5 +167,8 @@ $\mathcal B$ is uncountable.
         metric spaces.
   \item \exr{bases-neighbourhoods:exr:equivalent}: squares and discs
         generate the same topology on $\R^2$.
+  \item \exr{bases-neighbourhoods:exr:particular}: an uncountable set $X$ in
+        which the non-empty open sets are the sets containing a point $p$ is
+        separable, and its subspace $X\setminus\{p\}$ is not.
 \end{tight}
 \end{essexercises}

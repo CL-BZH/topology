@@ -12,7 +12,9 @@ $\R^2$ (Example~\ref*{book-open-closed:ex:open-closed}~(c)), and a finite
 intersection of open sets is open.
 
 \emph{Pointwise form.} Let $U$ be open and $x=(x_1,x_2)\in U$. There is
-$r>0$ with $\ball xr\subset U$. Put $s=\frac r2$ and
+$r>0$ with $\ball xr\subset U$. We look for an open square centred at $x$ inside
+this disc. If the square has the side $2s$, its corners are at distance
+$s\sqrt2$ from $x$; the value $s=\frac r2$ is small enough. Put
 \[
   Q=\{y:y_1>x_1-s\}\cap\{y:y_1<x_1+s\}\cap\{y:y_2>x_2-s\}\cap\{y:y_2<x_2+s\},
 \]
@@ -113,7 +115,7 @@ The open sets are $\varnothing$ and the sets containing $p$.
 \emph{Neighbourhood bases.} Let $x\in X$ and $W_x=\{x,p\}$ (so
 $W_p=\{p\}$). The set $W_x$ is open, because it contains $p$, and it
 contains $x$. Every open set $U$ containing $x$ is non-empty, so $p\in U$,
-and $W_x\subset U$. So every neighbourhood of $x$, which contains an open
+and $W_x\subset U$: the set $W_x$ is the smallest open set containing $x$. So every neighbourhood of $x$, which contains an open
 set containing $x$, contains $W_x$: the family $\{W_x\}$, with one member,
 is a neighbourhood base at $x$. In particular $X$ is always first countable.
 
@@ -130,6 +132,24 @@ if $X$ is countable.
 
 \emph{Separable.} Always: $\{p\}$ is dense
 (Example~\ref*{book-topological-spaces:ex:closure}~(c)).
+
+\emph{Lindelöf.} If $X$ is countable, then $X$ is second countable, hence
+Lindelöf (Proposition~\ref*{book-bases-neighbourhoods:prop:second}). Let $X$ be
+uncountable. The family $\mathcal B_0$ is an open cover of $X$. A point $x\ne p$
+lies in $W_x$ and in no other member $W_y=\{y,p\}$; so every subcover of
+$\mathcal B_0$ contains all the sets $W_x$ with $x\ne p$, and there are
+uncountably many of them. Hence $X$ is not Lindelöf. The space is Lindelöf if and
+only if $X$ is countable.
+
+\emph{The subspace $A=X\setminus\{p\}$.} Let $S\subset A$. The set $S\cup\{p\}$
+contains $p$, so it is open in $X$, and
+\[
+  (S\cup\{p\})\cap A=S ,
+\]
+because $p\notin A$. So every subset of $A$ is open in $A$: the subspace $A$ is
+discrete. If $X$ is uncountable, $A$ is an uncountable discrete space; therefore,
+by Example~\ref*{book-bases-neighbourhoods:ex:countability}~(b), $A$ is not
+separable, although $X$ is separable.
 
 For uncountable $X$ this is another space that is separable and first
 countable without being second countable; hence it is not metrizable
@@ -153,13 +173,25 @@ first part, $X$ is not separable.
 \solution{bases-neighbourhoods:exr:equivalent}
 Write $\norm\cdot$ for the Euclidean norm, and let $\mathcal B$ be the
 family of open discs $\ball yr$ and $\mathcal B'$ the family of open squares
-$(a,a+r)\times(b,b+r)$, $r>0$. Both are bases of topologies: $\mathcal B$ is
-a base of the usual topology $\topo$, and $\mathcal B'$ satisfies (B1) and
-(B2) of Theorem~\ref*{book-bases-neighbourhoods:thm:base} (a point
-$x=(x_1,x_2)$ of the intersection of two squares lies in the square of side
-$2s$ centred at $x$, where $s>0$ is the smallest of the distances from
-$x_1$ to the end points $a$, $a+r$ of the two squares and from $x_2$ to their
-end points $b$, $b+r$, and this square lies in both). We apply
+$(a,a+r)\times(b,b+r)$, $r>0$. The family $\mathcal B$ is
+a base of the usual topology $\topo$.
+
+\emph{The squares are a base of a topology.} We verify (B1) and
+(B2) of Theorem~\ref*{book-bases-neighbourhoods:thm:base}. (B1): a point
+$x=(x_1,x_2)$ lies in the square
+$(x_1-1,x_1+1)\times(x_2-1,x_2+1)$. (B2): let $x$ lie in two squares
+$(a,a+r)\times(b,b+r)$ and $(a',a'+r')\times(b',b'+r')$, and let $s$ be the
+smallest of the eight positive numbers
+\[
+  x_1-a,\ a+r-x_1,\ x_2-b,\ b+r-x_2,\quad
+  x_1-a',\ a'+r'-x_1,\ x_2-b',\ b'+r'-x_2 .
+\]
+Then $a\le x_1-s<x_1+s\le a+r$ and $b\le x_2-s<x_2+s\le b+r$, so the square
+$(x_1-s,x_1+s)\times(x_2-s,x_2+s)$ lies in the first square; the last four numbers
+give in the same way $a'\le x_1-s<x_1+s\le a'+r'$ and
+$b'\le x_2-s<x_2+s\le b'+r'$, so it lies in the second one.
+
+We apply
 Proposition~\ref*{book-bases-neighbourhoods:prop:compare} in both
 directions.
 
@@ -168,7 +200,8 @@ directions.
   \rho=\min\{x_1-a,\ a+r-x_1,\ x_2-b,\ b+r-x_2\}>0 .
 \]
 If $\norm{y-x}<\rho$, then $\abs{y_1-x_1}<\rho$ and $\abs{y_2-x_2}<\rho$,
-so $a\le x_1-\rho<y_1<x_1+\rho\le a+r$ and likewise $b<y_2<b+r$. Hence
+so $a\le x_1-\rho<y_1<x_1+\rho\le a+r$ and
+$b\le x_2-\rho<y_2<x_2+\rho\le b+r$. Hence
 $x\in\ball x\rho\subset Q$.
 
 \emph{A square inside each disc.} Let $x\in\ball yr$ and
@@ -188,7 +221,9 @@ topologies contains the other: the squares generate the usual topology.
 
 \emph{Rational squares.} Let $\mathcal B''$ be the family of squares with
 $a,b,r\in\Q$; its members are open in the usual topology. Let $U$ be open
-and $x\in U$, and choose $\delta>0$ with $\ball x\delta\subset U$. Choose a
+and $x\in U$, and choose $\delta>0$ with $\ball x\delta\subset U$. A square of side
+$r$ that contains $x$ lies within distance $r\sqrt2$ of $x$, and
+$\sqrt2<2$; so we choose a
 rational $r$ with $0<r<\frac\delta2$ and rationals $a\in(x_1-r,x_1)$,
 $b\in(x_2-r,x_2)$. Then $a<x_1<a+r$ and $b<x_2<b+r$, so $x$ lies in
 $Q=(a,a+r)\times(b,b+r)$. For $z\in Q$, $\abs{z_1-x_1}<r$ and
