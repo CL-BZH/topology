@@ -10,23 +10,35 @@ $d(a,b)\le d(a,c)+d(c,b)$ and $e(a,b)\le e(a,c)+e(c,b)$ gives that of
 $d+e$.
 
 \emph{Maximum.} Write $m=\max\{d,e\}$. Then $m(a,b)\ge0$, and $m(a,b)=0$ if
-and only if $d(a,b)=e(a,b)=0$, that is, $a=b$. Symmetry is clear. For the
-triangle inequality,
-\[
-  d(a,b)\le d(a,c)+d(c,b)\le m(a,c)+m(c,b),
-\]
-and in the same way $e(a,b)\le m(a,c)+m(c,b)$; the larger of $d(a,b)$ and
-$e(a,b)$ is therefore also at most $m(a,c)+m(c,b)$.
+and only if $d(a,b)=e(a,b)=0$, that is, $a=b$. Symmetry:
+$m(b,a)=\max\{d(b,a),e(b,a)\}=\max\{d(a,b),e(a,b)\}=m(a,b)$. For the
+triangle inequality, both $d$ and $e$ are at most $m$, so
+\begin{align*}
+  d(a,b)&\le d(a,c)+d(c,b)\le m(a,c)+m(c,b),\\
+  e(a,b)&\le e(a,c)+e(c,b)\le m(a,c)+m(c,b).
+\end{align*}
+The larger of $d(a,b)$ and $e(a,b)$, which is $m(a,b)$, is therefore also at
+most $m(a,c)+m(c,b)$.
 
 \emph{Multiple.} $\lambda d(a,b)\ge0$ with equality if and only if
-$d(a,b)=0$, because $\lambda>0$; symmetry is clear; multiplying the
+$d(a,b)=0$, that is, $a=b$, because $\lambda>0$; symmetry:
+$\lambda d(b,a)=\lambda d(a,b)$; multiplying the
 triangle inequality of $d$ by $\lambda>0$ gives that of $\lambda d$.
 
 \emph{Minimum.} The two functions of the statement are metrics: they come
-from the norms $\abs{x_1}+2\abs{x_2}$ and $2\abs{x_1}+\abs{x_2}$ (each is
-non-negative, vanishes only at $0$, is homogeneous, and satisfies the
-triangle inequality coordinate by coordinate). Let $a=(0,0)$, $c=(1,0)$,
-$b=(1,1)$ and $m=\min\{d,e\}$. Then
+from two norms on $\R^2$, $N(x)=\abs{x_1}+2\abs{x_2}$ and
+$N'(x)=2\abs{x_1}+\abs{x_2}$
+(Proposition~\ref*{book-metric-spaces:prop:norm-metric}).
+We check the first. $N(x)\ge0$, and a sum of two non-negative terms is $0$ only
+if both are, that is, $x_1=x_2=0$;
+$N(\lambda x)=\abs\lambda\abs{x_1}+2\abs\lambda\abs{x_2}=\abs\lambda N(x)$; and
+\[
+  N(x+y)=\abs{x_1+y_1}+2\abs{x_2+y_2}
+  \le\abs{x_1}+\abs{y_1}+2\abs{x_2}+2\abs{y_2}=N(x)+N(y).
+\]
+For $N'$, exchange the two coordinates. Let $a=(0,0)$, $c=(1,0)$,
+$b=(1,1)$ and $m=\min\{d,e\}$. The differences of coordinates are $1,0$ between
+$a$ and $c$, $0,1$ between $c$ and $b$, and $1,1$ between $a$ and $b$. Then
 \[
   m(a,c)=\min\{1,2\}=1,\qquad m(c,b)=\min\{2,1\}=1,\qquad
   m(a,b)=\min\{1+2,\,2+1\}=3,
@@ -77,7 +89,8 @@ non-zero. The metric pulled back from the Euclidean metric of $\R$ is
   \abs{f(m)-f(n)}=\Bigl|\frac1m-\frac1n\Bigr|,\qquad
   \abs{f(n)-f(\infty)}=\frac1n,\qquad\abs{f(\infty)-f(\infty)}=0,
 \]
-which is $d$. By Proposition~\ref*{book-metric-spaces:prop:pullback}, $d$ is a metric.
+which is $d$. By Proposition~\ref*{book-metric-spaces:prop:pullback}, $d$ is a
+metric.
 
 The points at distance less than $\frac1{100}$ from $\infty$ are $\infty$
 itself and the integers $n$ with $\frac1n<\frac1{100}$, that is,
@@ -88,7 +101,8 @@ $n\ge101$.
 Let $f\colon\mathcal I\to\R\times\R$, $f([a,b])=(a,b)$. It is well defined
 and injective, because a closed bounded interval determines its end
 points: $a$ is its least element and $b$ its greatest. Give $\R\times\R$ the
-product metric $\mu_\infty$ of Theorem~\ref*{book-metric-spaces:thm:product} (each
+product metric $\mu_\infty$ of Theorem~\ref*{book-metric-spaces:thm:product}
+(each
 factor with its Euclidean metric). Then
 \[
   \mu_\infty\bigl(f([a,b]),f([r,s])\bigr)=\max\{\abs{a-r},\abs{b-s}\}
@@ -118,11 +132,11 @@ $d(a,b)=d(c,b)=\max\{d(a,c),d(c,b)\}$.
 \emph{(b)} The exponent $k$ is well defined: if
 $p^k\frac rs=p^l\frac uv$ with $k<l$ and $r,s,u,v$ not divisible by $p$,
 then $rv=p^{l-k}us$, so $p$ divides $rv$; since $p$ is prime, it divides
-$r$ or $v$, a contradiction. By symmetry $k>l$ is impossible too.
+$r$ or $v$, a contradiction. Exchanging the two fractions excludes $k>l$ too.
 
 Now let $x,y\in\Q$. If $x=0$, $y=0$ or $x+y=0$, the inequality
-$\abs{x+y}_p\le\max\{\abs x_p,\abs y_p\}$ is clear (the left-hand side is
-then $\abs y_p$, $\abs x_p$ or $0$). Otherwise write $x=p^k\frac rs$ and
+$\abs{x+y}_p\le\max\{\abs x_p,\abs y_p\}$ holds, because the left-hand side is
+then $\abs y_p$, $\abs x_p$ or $0$. Otherwise write $x=p^k\frac rs$ and
 $y=p^l\frac uv$ as in the statement, with, say, $k\le l$. Then
 \[
   x+y=p^k\,\frac{rv+p^{l-k}us}{sv}.
@@ -166,7 +180,9 @@ $b,c\in\R^2$.
 
 \emph{Positivity.} If $a,b$ are aligned, $\rho(a,b)=\norm{a-b}_2$, which is
 $\ge0$ and is $0$ only for $a=b$. If they are not aligned, neither is $0$,
-and $\rho(a,b)=\norm a_2+\norm b_2>0$. \emph{Symmetry} is clear.
+and $\rho(a,b)=\norm a_2+\norm b_2>0$. \emph{Symmetry:} $a$ and $b$ are aligned
+if and only if $b$ and $a$ are, and neither $\norm{a-b}_2$ nor
+$\norm a_2+\norm b_2$ changes when $a$ and $b$ are exchanged.
 
 \emph{Triangle inequality.} Let $a,b,c\in\R^2$; we show
 $\rho(a,b)\le\rho(a,c)+\rho(c,b)$. If $a,b$ are aligned,
@@ -175,11 +191,13 @@ Suppose now $a,b$ are not aligned, so $\rho(a,b)=\norm a_2+\norm b_2$.
 \begin{itemize}
   \item If $c$ is not aligned with $a$:
         $\rho(a,c)=\norm a_2+\norm c_2$ and
-        $\rho(c,b)\ge\norm{c-b}_2\ge\norm b_2-\norm c_2$, so the sum is at
+        $\rho(c,b)\ge\norm{c-b}_2\ge\norm b_2-\norm c_2$. In the sum
+        $\rho(a,c)+\rho(c,b)$ the terms $\norm c_2$ cancel, and the sum is at
         least $\norm a_2+\norm b_2$.
-  \item If $c$ is aligned with $a$ but not with $b$: in the same way,
+  \item If $c$ is aligned with $a$ but not with $b$:
         $\rho(c,b)=\norm c_2+\norm b_2$ and
-        $\rho(a,c)\ge\norm a_2-\norm c_2$.
+        $\rho(a,c)=\norm{a-c}_2\ge\norm a_2-\norm c_2$. The terms $\norm c_2$
+        cancel again, and $\rho(a,c)+\rho(c,b)\ge\norm a_2+\norm b_2$.
   \item If $c$ is aligned with both: then $c=0$ (otherwise $a$ and $b$
         would be aligned), and $\rho(a,0)+\rho(0,b)=\norm a_2+\norm b_2$.
 \end{itemize}
@@ -218,11 +236,15 @@ $\sqrt n=\sqrt n\cdot1$ and $n=\sqrt n\cdot\sqrt n$.
 
 % ---------------------------------------------------------------------
 \solution{metric-spaces:exr:parallelogram}
-\emph{(a)} As in the proof of Corollary~\ref*{book-metric-spaces:cor:inner-norm},
+\emph{(a)} As in the proof of
+Corollary~\ref*{book-metric-spaces:cor:inner-norm},
 $\norm{u+v}^2=\norm u^2+2\operatorname{Re}\inner uv+\norm v^2$. Replacing
 $v$ by $-v$, and using $\inner u{-v}=-\inner uv$,
 $\norm{u-v}^2=\norm u^2-2\operatorname{Re}\inner uv+\norm v^2$. Adding
-gives $2\norm u^2+2\norm v^2$.
+gives $\norm{u+v}^2+\norm{u-v}^2=2\norm u^2+2\norm v^2$. (In a parallelogram
+with
+sides $u$ and $v$, the diagonals are $u+v$ and $u-v$: the squares of the two
+diagonals add up to the squares of the four sides.)
 
 \emph{(b)} Let $u=(1,0)$ and $v=(0,1)$, so $u+v=(1,1)$ and $u-v=(1,-1)$.
 For $\norm\cdot_1$: the left-hand side is $2^2+2^2=8$ and the right-hand
@@ -245,7 +267,8 @@ $L(u,v)$ edits takes $u$ to $v$, so $\bigl|\abs v-\abs u\bigr|\le L(u,v)$.
 \solution{metric-spaces:exr:pseudo-point}
 Let $\mathrm{ev}\colon\Cont[0,1]\to\R$, $\mathrm{ev}(f)=f(0)$. Then
 $d(f,g)=\abs{\mathrm{ev}(f)-\mathrm{ev}(g)}$, so by
-Proposition~\ref*{book-metric-spaces:prop:pullback} $d$ is non-negative, symmetric and
+Proposition~\ref*{book-metric-spaces:prop:pullback} $d$ is non-negative,
+symmetric and
 satisfies the triangle inequality; and $d(f,f)=0$. So $d$ is a pseudometric.
 It is not a metric: the zero function and $x\mapsto x$ are distinct but both
 vanish at $0$, so their distance is $0$.
