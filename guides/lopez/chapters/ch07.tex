@@ -17,6 +17,8 @@ López & Topic & The book \\
 7.2 & continuity into and out of products &
   Theorem~\bookref{products:thm:universal} \\
 7.3 & infinite products; box topology &
+  Definition~\bookref{products:def:product} \\
+ & &
   Proposition~\bookref{products:prop:base},
   Example~\bookref{products:ex:box} \\
 \bottomrule
@@ -33,12 +35,21 @@ detail (Sections~7.1--7.2) before stating the general definition
 universal property, from which the results for two factors follow.
 
 \paragraph{Topological groups.} His worked exercises end with topological
-groups (Exercises~7.26--7.28); the book meets them as a source of quotient
-spaces (Example~\bookref{quotients:ex:groups}).
+groups (Exercises~7.26--7.29). The book does not define them; it studies the
+quotient of a space by a group of homeomorphisms
+(Example~\bookref{quotients:ex:groups}).
 
-\paragraph{What the book adds.} Countable products of metric spaces are
-metrizable, $\R^{[0,1]}$ is not first countable, and the Sorgenfrey plane
-(\bookch{ch:products}).
+\paragraph{Results in his worked exercises.} Three results of the book are among
+his worked exercises: a countable product of metric spaces is metrizable (his
+7.18, the book's Theorem~\bookref{products:thm:countable-metric}); the diagonal
+map $\R\to\R^\N$ is not continuous for the box topology (his 7.9, the book's
+Example~\bookref{products:ex:box}); on a set of functions, the product topology
+is that of pointwise convergence (his 7.20). He writes $\R^\omega$ for $\R^\N$.
+
+\paragraph{What the book adds.} $\R^{[0,1]}$ is not first countable, so
+pointwise convergence on $[0,1]$ is not given by a metric
+(Theorem~\bookref{products:thm:not-metrizable}); the properties of the
+Sorgenfrey plane (Theorem~\bookref{products:thm:sorgenfrey-plane}).
 
 % =====================================================================
 \section{Points to watch}
@@ -46,9 +57,10 @@ metrizable, $\R^{[0,1]}$ is not first countable, and the Sorgenfrey plane
 
 \begin{pitfall}[Products of closed maps]
 Products of open maps are open, but products of closed maps need not be
-closed (Exercise~7.5.5): the projection $\R\times\R\to\R$ is
-$\mathrm{id}\times c$ with $c$ constant, and it maps the closed hyperbola
-$xy=1$ onto $\R\setminus\{0\}$.
+closed (Exercise~7.5.5). Let $c\colon\R\to\{0\}$ be the constant map. The maps
+$\mathrm{id}_\R$ and $c$ are closed, but $\mathrm{id}_\R\times c$, that is,
+$(x,y)\mapsto(x,0)$, maps the closed hyperbola $xy=1$ onto
+$(\R\setminus\{0\})\times\{0\}$, which is not closed in $\R\times\{0\}$.
 \end{pitfall}
 
 % =====================================================================
@@ -66,8 +78,10 @@ set is $X\times Y$ or misses $(p,q)$: the product topology is contained in
 the excluded point topology for $(p,q)$. It is strictly smaller when $X$ has a
 point $x\ne p$ and $Y$ a point $y\ne q$: $\{(p,y)\}$ misses $(p,q)$, but a
 product-open set containing $(p,y)$ contains some $O_1\times O_2$ with $p\in
-O_1$, so $O_1=X$ and the set contains $(x,y)$. If $X=\{p\}$ or $Y=\{q\}$,
-the two topologies coincide.
+O_1$, so $O_1=X$ and the set contains $(x,y)$. If $X=\{p\}$, the two topologies
+coincide: the product-open sets are the sets $\{p\}\times O$ with $O$ open in
+$Y$, that is, $X\times Y$ and the sets that miss $(p,q)$. The case $Y=\{q\}$ is
+this one with the factors exchanged.
 
 \begin{lexercise}{7.5.2}{Sections}
 For $A\subset X_1\times X_2$ open (closed), show that every section
@@ -82,42 +96,69 @@ $\{(x,0):x\ne0\}$ has sections $\{0\}$ or $\varnothing$, all closed, but is not
 closed.
 
 \begin{lexercise}{7.5.3}{Productive properties}
-Are $T_0$, $T_1$, $T_2$, first and second countability productive?
+Are $T_0$, $T_1$, $T_2$, first and second countability productive? (A space is
+$T_0$ if, of any two distinct points, at least one has a neighbourhood that does
+not contain the other; it is $T_1$ if its singletons are closed; $T_2$ means
+Hausdorff.)
 \end{lexercise}
 \solutionhead
-For two (or finitely many) factors, all are. If $(x_1,x_2)\ne(y_1,y_2)$, say
-$x_1\ne y_1$: an open set $U$ of $X_1$ that contains one of them and not the
-other gives $U\times X_2$ ($T_0$); singletons $\{x_1\}\times\{x_2\}$ are
-products of closed sets ($T_1$); disjoint $U\ni x_1$, $V\ni y_1$ give the
-disjoint $U\times X_2$, $V\times X_2$ ($T_2$). Products of countable
-neighbourhood bases, and of countable bases, are countable and are bases of
-the product. For arbitrary products, $T_0$, $T_1$ and $T_2$ remain
-productive by the same arguments, but the countability axioms survive only
-countable products: $\R^{[0,1]}$ is not first countable
-(\bookch{ch:products}).
+\emph{Two factors} (and, by induction, finitely many): all are productive. Let
+$(x_1,x_2)\ne(y_1,y_2)$, say $x_1\ne y_1$; the case $x_2\ne y_2$ is the same
+with the factors exchanged. $T_0$: an open set $U$ of $X_1$ that contains
+exactly one of $x_1$, $y_1$ gives the open set $U\times X_2$, which contains
+exactly one of the two points. $T_1$: $\{(x_1,x_2)\}=\{x_1\}\times\{x_2\}$ is a
+product of closed sets, hence closed. $T_2$: disjoint open sets $U\ni x_1$,
+$V\ni y_1$ give the disjoint open sets $U\times X_2$ and $V\times X_2$.
+\emph{Countability}: if $\beta_1$, $\beta_2$ are countable neighbourhood bases
+of $x_1$, $x_2$, the products $B_1\times B_2$, $B_i\in\beta_i$, form a countable
+neighbourhood base of $(x_1,x_2)$; if $\beta_1$, $\beta_2$ are countable bases,
+these products form a countable basis (Proposition~7.1.2).
+
+\emph{Infinitely many factors.} $T_0$, $T_1$ and $T_2$ are still productive: two
+distinct points $x$, $y$ differ in some coordinate $i$, and we use the sets
+$p_i^{-1}(U)$ and $p_i^{-1}(V)$ instead of $U\times X_2$ and $V\times X_2$; and
+$\{x\}=\bigcap_ip_i^{-1}(\{x_i\})$ is closed if all $\{x_i\}$ are. First and
+second countability pass to countable products. If $\beta_n$ is a countable
+neighbourhood base of $x_n$ in $X_n$ for every $n\in\N$, the finite
+intersections of sets $p_n^{-1}(B)$, $n\in\N$, $B\in\beta_n$, form a
+neighbourhood base of $(x_n)$, and there are countably many of them. If
+$\beta_n$ is instead a countable basis of $X_n$, these finite intersections form
+a countable basis of the product
+(Exercise~\bookref{products:exr:second-countable} of the book). They do not pass
+to uncountable products: $\R^{[0,1]}$ is not first countable
+(Theorem~\bookref{products:thm:not-metrizable}), and hence not second countable.
 
 \begin{lexercise}{7.5.4}{Maps indexed by a finite discrete set}
 For $X=\{x_1,\dots,x_n\}$ discrete and continuous $f_i\colon Y\to Y$, show that
-$\phi(x_i,y)=f_i(y)$ is continuous.
+$\phi\colon X\times Y\to Y$, $\phi(x_i,y)=f_i(y)$, is continuous.
 \end{lexercise}
 \solutionhead
 The sets $\{x_i\}\times Y$ are open and cover $X\times Y$, and on each of them
-$\phi=f_i\circ\pi_Y$ is continuous; apply the pasting lemma.
+$\phi=f_i\circ p_Y$ is continuous, where $p_Y(x,y)=y$; so $\phi$ is continuous
+by the pasting lemma for open sets (5.5.13).
 
 \begin{lexercise}{7.5.5}{Products of open and of closed maps}
 If $f_1$, $f_2$ are open, show that $f_1\times f_2$ is open. Is the converse
 true? Same questions with ``closed''.
 \end{lexercise}
 \solutionhead
-$(f_1\times f_2)(O_1\times O_2)=f_1(O_1)\times f_2(O_2)$, and images commute
-with unions, so open maps give an open product. Conversely (with non-empty
-spaces) $f_1(O_1)=\pi_1\bigl((f_1\times f_2)(O_1\times X_2)\bigr)$, and
-projections are open. For closed maps the first statement fails: the
-identity of $\R$ and the constant map $\R\to\{0\}$ are closed, but their
-product is essentially the projection $\R^2\to\R$, which maps the closed
-hyperbola $xy=1$ onto the non-closed set $\R\setminus\{0\}$. The converse
-holds: $f_1(F)\times f_2(X_2)=(f_1\times f_2)(F\times X_2)$ is closed, and a
-section of a closed set is closed (7.5.2), so $f_1(F)$ is closed.
+Let $f_i\colon X_i\to Y_i$, with non-empty spaces.
+
+\emph{Open maps.} $(f_1\times f_2)(O_1\times O_2)=f_1(O_1)\times f_2(O_2)$ is
+open if $f_1$, $f_2$ are open; an open set of $X_1\times X_2$ is a union of sets
+$O_1\times O_2$, and the image of a union is the union of the images. So
+$f_1\times f_2$ is open. The converse is true: if $f_1\times f_2$ is open and
+$O_1\subset X_1$ is open, then $f_1(O_1)=p_1\bigl((f_1\times f_2)(O_1\times
+X_2)\bigr)$ is open, because the projection $p_1\colon Y_1\times Y_2\to Y_1$ is
+open. For $f_2$, exchange the factors.
+
+\emph{Closed maps.} The first statement fails: see the pitfall ``Products of
+closed maps'' of this chapter. The converse is true: if $f_1\times f_2$ is
+closed and $F\subset X_1$ is closed, then $(f_1\times f_2)(F\times
+X_2)=f_1(F)\times f_2(X_2)$ is closed in $Y_1\times Y_2$. For a point $y_2\in
+f_2(X_2)$, the section $\{y_1:(y_1,y_2)\in f_1(F)\times f_2(X_2)\}$ is $f_1(F)$,
+and a section of a closed set is closed (7.5.2). So $f_1(F)$ is closed. For
+$f_2$, exchange the factors.
 
 \begin{lexercise}{7.5.6}{Included point topologies}
 For the included point topology on $X$ (point $p$), are the projections of
@@ -125,14 +166,20 @@ $X\times X$ closed? Is $f(x,y)=x$ for $x,y\ne p$, $f(x,y)=p$ otherwise,
 continuous?
 \end{lexercise}
 \solutionhead
-Every basic set containing $(x,y)$ contains $\{x,p\}\times\{y,p\}$. So $U$
-is open iff $(x,y)\in U$ implies $(x,p),(p,y),(p,p)\in U$, and a set $C$ is
-closed iff it is the whole space or $(p,p)\notin C$ and $C$ contains $\{x\}
-\times X$ whenever it contains $(x,p)$, and $X\times\{y\}$ whenever it
-contains $(p,y)$. \emph{Projections.} If a closed $C$ contains a point
-$(p,y)$, it contains $X\times\{y\}$ and $\pi_1(C)=X$; otherwise
-$p\notin\pi_1(C)$ and $\pi_1(C)$ is closed. So $\pi_1$ (and $\pi_2$) are
-closed. \emph{The map $f$.} Let $O\ni p$ be open. If $(x,y)\in f^{-1}(O)$,
+The set $\{x,p\}\times\{y,p\}$ is open and is contained in every basic set
+that contains $(x,y)$. So a set $U$ is open iff
+\[
+  (x,y)\in U\quad\text{implies}\quad(x,p),(p,y),(p,p)\in U .
+\]
+Let $C$ be closed. Applying this to $U=(X\times X)\setminus C$: if one of the
+points $(x,p)$, $(p,y)$, $(p,p)$ is in $C$, then $(x,y)\in C$. In particular, if
+$(p,y)\in C$, then $(x,y)\in C$ for every $x\in X$, that is,
+$X\times\{y\}\subset C$. \emph{Projections.} The closed sets of $X$ are $X$ and
+the sets that do not contain $p$. Let $C$ be closed. If $C$ contains a point
+$(p,y)$, it contains $X\times\{y\}$, so $p_1(C)=X$ is closed. Otherwise
+$p\notin p_1(C)$, and $p_1(C)$ is closed. So $p_1$ is closed, and so is $p_2$,
+by exchanging the factors. \emph{The map $f$.} Let $O$ be open and non-empty, so
+$p\in O$. If $(x,y)\in f^{-1}(O)$,
 then $(x,p)$, $(p,y)$, $(p,p)$ have a coordinate $p$ and are mapped to $p\in
 O$; so $f^{-1}(O)$ is open, and $f$ is continuous.
 
@@ -141,12 +188,14 @@ Is $\cl{\prod_iA_i}=\prod_i\cl{A_i}$ for the product and for the box
 topology?
 \end{lexercise}
 \solutionhead
-Yes for both. $\prod\cl{A_i}=\bigcap_i\pi_i^{-1}(\cl{A_i})$ is closed in the
-product topology, hence in the finer box topology, and contains $\prod A_i$.
+Yes for both. $\prod\cl{A_i}=\bigcap_ip_i^{-1}(\cl{A_i})$ is closed in the
+product topology, hence in the finer box topology, and contains $\prod A_i$; so
+it contains $\cl{\prod A_i}$ for both topologies.
 Conversely, if $x\in\prod\cl{A_i}$ and $\prod U_i$ is a basic box
 neighbourhood of $x$ (this covers the product topology too), each $U_i$ meets
-$A_i$, and choosing a point in each $U_i\cap A_i$ gives a point of
-$\prod U_i\cap\prod A_i$.
+$A_i$, and choosing a point in each $U_i\cap A_i$ (by the axiom of choice, if
+there are infinitely many factors) gives a point of $\prod U_i\cap\prod A_i$. So
+$x\in\cl{\prod A_i}$ for both topologies.
 
 \begin{lexercise}{7.5.8}{Punctured space}
 Show that $\R^n\setminus\{0\}\cong S^{n-1}\times(0,\infty)$.
@@ -185,9 +234,11 @@ Show that the graph $F_1$ of $\exp$ and $F_2=\R\times\{0\}$ are closed in
 $\R^2$, but $F_1+F_2$ is not.
 \end{lexercise}
 \solutionhead
-$F_1$ is the zero set of $(x,y)\mapsto y-e^x$, $F_2$ that of $(x,y)\mapsto y$.
-$F_1+F_2=\{(x+t,e^x)\}$ is the open upper half-plane: $(x,0)$ is the limit
-of $(x,e^{-n})\in F_1+F_2$ but is not in it.
+$F_1$ is the zero set of the continuous function $(x,y)\mapsto y-e^x$, and $F_2$
+that of $(x,y)\mapsto y$; so both are closed.
+$F_1+F_2=\{(x+t,e^x):x,t\in\R\}$ is the open upper half-plane: $(a,b)$ with
+$b>0$ is obtained for $x=\log b$, $t=a-\log b$. The point $(a,0)$ is the limit
+of the points $(a,\frac1n)\in F_1+F_2$, but it is not in $F_1+F_2$.
 
 \begin{lexercise}{7.5.13}{Unions of Hausdorff subspaces}
 Using that $Y$ is Hausdorff iff its diagonal is closed (Exercise~7.25), show
@@ -195,7 +246,9 @@ that the union of two closed Hausdorff subspaces is Hausdorff, and that
 ``closed'' cannot be replaced by ``open''.
 \end{lexercise}
 \solutionhead
-Let $X=A\cup B$. The diagonal of $X$ is $\Delta_A\cup\Delta_B$. $\Delta_A$ is
+Let $X=A\cup B$ with $A$, $B$ closed and Hausdorff, and let $\Delta_A$,
+$\Delta_B$ be their diagonals. The diagonal of $X$ is $\Delta_A\cup\Delta_B$.
+Since $A$ is Hausdorff, $\Delta_A$ is
 closed in $A\times A$, which is closed in $X\times X$; so $\Delta_A$ is
 closed in $X\times X$, and so is $\Delta_B$. Their union is closed, and $X$ is
 Hausdorff. The line with two origins is the union of two open subspaces

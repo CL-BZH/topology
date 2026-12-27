@@ -12,7 +12,8 @@
 López & Topic & The book \\
 \midrule
 2.1 & topologies, examples, closed sets &
-  Definition~\bookref{topological-spaces:def:topology},
+  Definitions~\bookref{topological-spaces:def:topology},
+  \bookref{topological-spaces:def:closure},
   Example~\bookref{topological-spaces:ex:topologies} \\
  & comparing topologies &
   Definition~\bookref{topological-spaces:def:finer} \\
@@ -52,9 +53,13 @@ framework.
 family of sets is a basis of \emph{some} topology, and he uses it to build
 many topologies on $\R$: the Sorgenfrey topology and four order topologies
 (Example~2.12). The book's Theorem~\bookref{bases-neighbourhoods:thm:base}
-is the same criterion; its examples are fewer (the order topology of a totally
-ordered set, and the topology of right rays). His Theorem~2.2.5 (comparison of topologies
-through their bases) is the book's
+is the same criterion; the book applies it to the Sorgenfrey topology and to the
+order topology of a totally ordered set
+(Example~\bookref{bases-neighbourhoods:ex:bases}~(d) and~(e)). The topology
+of right rays of the book
+(Example~\bookref{topological-spaces:ex:topologies}~(f)) is his \emph{strictly}
+right order topology $\tau_{sr}$, not his $\tau_r$. His Theorem~2.2.5
+(comparison of topologies through their bases) is the book's
 Proposition~\bookref{bases-neighbourhoods:prop:compare}.
 
 \paragraph{Many small examples.} The included and excluded point topologies,
@@ -78,8 +83,8 @@ always contains $X$, even if no subbasic set equals $X$
 \end{pitfall}
 
 \begin{pitfall}[Exercise 2.7.9]
-The family should be $\{\varnothing,\R^2\}\cup\{H_a:a\in\R\}$: the sets $H_a$
-are subsets of the plane.
+The family should be $\{\varnothing,\R^2\}\cup\{H_a:a\in\R\}$, not
+$\{\varnothing,\R\}\cup\{H_a:a\in\R\}$: the sets $H_a$ are subsets of the plane.
 \end{pitfall}
 
 % =====================================================================
@@ -113,8 +118,17 @@ Recall that the intersection of two open sets is open.
         \]
   \item \emph{Three open singletons}: the discrete topology (one).
 \end{itemize}
-Each family listed is closed under unions and intersections, as one checks
-directly. In total there are $1+3+3+6+3+3+3+6+1=29$ topologies, of nine
+Conversely, each family listed is a topology: the union and the intersection
+of any two of its members are again in the list. In
+$\{\varnothing,\{a\},\{b\},\{a,b\},\{a,c\},X\}$, for instance, the pairs in
+which neither set contains the other give
+\begin{align*}
+  \{a\}\cap\{b\}&=\varnothing, & \{b\}\cap\{a,c\}&=\varnothing, &
+  \{a,b\}\cap\{a,c\}&=\{a\},\\
+  \{a\}\cup\{b\}&=\{a,b\}, & \{b\}\cup\{a,c\}&=X, &
+  \{a,b\}\cup\{a,c\}&=X .
+\end{align*}
+In total there are $1+3+3+6+3+3+3+6+1=29$ topologies, of nine
 types up to renaming the points.
 
 \begin{lexercise}{2.7.2}{A clopen pair}
@@ -126,24 +140,32 @@ Then $A$ and $B=\{c,d\}$ are both open. For such a topology $\tau$, every
 open $O$ is $(O\cap A)\cup(O\cap B)$ with $O\cap A$ and $O\cap B$ open; so
 $\tau$ is determined by $\tau_A=\{O\in\tau:O\subset A\}$ and $\tau_B$, which are
 topologies on $A$ and $B$, and $\tau=\{U\cup V:U\in\tau_A,V\in\tau_B\}$.
-Conversely, any topologies $\tau_A$ on $A$ and $\tau_B$ on $B$ give a topology
-in this way, in which $A$ and $B$ are open. A two-point set $\{p,q\}$ has four
-topologies: trivial, $\{\varnothing,\{p\},\{p,q\}\}$,
+Conversely, let $\tau_A$ and $\tau_B$ be any topologies on $A$ and on $B$. The
+sets $U\cup V$ with $U\in\tau_A$, $V\in\tau_B$ form a topology on $X$: because
+$A$ and $B$ are disjoint,
+$(U\cup V)\cap(U'\cup V')=(U\cap U')\cup(V\cap V')$ and
+$\bigcup_i(U_i\cup V_i)=\bigcup_iU_i\cup\bigcup_iV_i$. The sets
+$A=A\cup\varnothing$ and $B=\varnothing\cup B$ are open in it. A two-point set
+$\{p,q\}$ has four topologies: trivial, $\{\varnothing,\{p\},\{p,q\}\}$,
 $\{\varnothing,\{q\},\{p,q\}\}$ and discrete. So there are $4\times4=16$
 topologies.
 
 \begin{lexercise}{2.7.3}{Small bases for $\tau_r$ and $\tau_{sr}$}
-Find bases as small as possible for the right order topology and the
-strictly right order topology on $\R$.
+Find, if possible, bases of smallest cardinality (López says
+\emph{efficient}) for the right order topology and the strictly right order
+topology on $\R$.
 \end{lexercise}
 \solutionhead
 $\tau_{sr}$ has the countable basis $\{(q,\infty):q\in\Q\}$, since
-$(a,\infty)=\bigcup_{q>a,\,q\in\Q}(q,\infty)$. For $\tau_r$, every basis
+$(a,\infty)=\bigcup_{q>a,\,q\in\Q}(q,\infty)$. No basis is finite: a finite
+family of sets has finitely many unions, and $\tau_{sr}$ has infinitely many
+open sets. So this countable basis is efficient. For $\tau_r$, every basis
 contains every $[a,\infty)$: a basis must contain a set $B$ with
 $a\in B\subset[a,\infty)$, and the only open set of $\tau_r$ with this
 property is $[a,\infty)$ (the open sets are $\varnothing$, $\R$, $[b,\infty)$
-and $(b,\infty)$). So $\beta_r$ is the smallest basis, and $\tau_r$ has no
-countable basis.
+and $(b,\infty)$). So $\beta_r=\{[a,\infty):a\in\R\}$, which is contained in
+every basis, is efficient; it is uncountable, and $\tau_r$ has no countable
+basis.
 
 \begin{lexercise}{2.7.4}{Combining two bases}
 Let $\beta_1$, $\beta_2$ be bases of the same topology. Are $\beta_1\cap
@@ -164,16 +186,23 @@ O_2$ with $O_1$ open in $\R^n$ and $O_2$ open in $\R^m$ form a basis of the
 Euclidean topology of $\R^{n+m}$.
 \end{lexercise}
 \solutionhead
-\emph{Members are open.} Let $y\in O_1\times\dots\times O_n$ and choose
+We use the balls, which form a basis of the Euclidean topology
+(Theorem~2.3.4). \emph{Members are open.} Let $y\in O_1\times\dots\times O_n$
+and choose
 $r_i>0$ with $(y_i-r_i,y_i+r_i)\subset O_i$. For $r=\min_ir_i$, a point $z$ with
 $\norm{z-y}<r$ has $\abs{z_i-y_i}<r_i$, so the ball $B_r(y)$ lies in the
 product. \emph{Every open set is a union of members.} If $B_r(x)\subset O$,
 the cube $\prod_i(x_i-\frac r{\sqrt n},x_i+\frac r{\sqrt n})$ contains $x$ and
-lies in $B_r(x)$. The second statement is proved in the same way: a product
-$O_1\times O_2$ contains $B_{\min(r_1,r_2)}(y)$ when $B_{r_i}(y_i)\subset O_i$,
-since $\norm{z_i-y_i}\le\norm{z-y}$; and $B_r(x)\supset B_{r/\sqrt2}(x_1)\times
-B_{r/\sqrt2}(x_2)$. The book proves this in general for products
-(\bookch{ch:products}).
+lies in $B_r(x)$, since $\sum_i(z_i-x_i)^2<n\cdot\frac{r^2}n=r^2$ for $z$ in the
+cube.
+
+For the second statement, write the points of $\R^{n+m}$ as $y=(y_1,y_2)$ with
+$y_1\in\R^n$, $y_2\in\R^m$. If $y\in O_1\times O_2$ and $B_{r_i}(y_i)\subset
+O_i$, then $B_{\min(r_1,r_2)}(y)\subset O_1\times O_2$, since
+$\norm{z_i-y_i}\le\norm{z-y}$. If $B_r(x)\subset O$, then
+$B_{r/\sqrt2}(x_1)\times B_{r/\sqrt2}(x_2)\subset B_r(x)$, since
+$\norm{z-x}^2=\norm{z_1-x_1}^2+\norm{z_2-x_2}^2<\frac{r^2}2+\frac{r^2}2$. In the
+book this is a case of Proposition~\bookref{products:prop:metric}.
 
 \begin{lexercise}{2.7.6}{The final topology}
 For $f\colon X\to Y$ with $X$ a space, show that $\tau(f)=\{O'\subset
@@ -184,8 +213,8 @@ $f^{-1}(\varnothing)=\varnothing$ and $f^{-1}(Y)=X$ are open, and preimages
 commute with unions and intersections
 (Proposition~\bookref{sets:prop:preimages}), so unions and finite
 intersections of members of $\tau(f)$ are in $\tau(f)$. When $f$ is a
-bijection, $\tau(f)=\{f(O):O\in\tau\}$. This is the quotient topology of the
-book (\bookch{ch:quotients}) when $f$ is onto.
+bijection, $\tau(f)=\{f(O):O\in\tau\}$. When $f$ is onto, $\tau(f)$ is the
+quotient topology of the book (Definition~\bookref{quotients:def:quotient}).
 
 \begin{lexercise}{2.7.7}{The initial topology}
 For $f\colon X\to Y$ with $Y$ a space, show that $\tau'_f=\{f^{-1}(O'):O'\in
@@ -201,8 +230,10 @@ with $V\in\tau'$, then $O'=f(f^{-1}(O'))=f(f^{-1}(V))=V$. If $f$ is not onto,
 it can fail: for $f$ from a one-point space to $Y=\{a,b\}$ with the trivial
 topology, $\tau'_f$ is $\{\varnothing,X\}$ and $\tau'_f(f)$ is the discrete
 topology of $Y$. For the inclusion $i\colon A\to X$,
-$i^{-1}(O)=O\cap A$, so $\tau'_i$ is the relative topology. This is the
-initial topology of the book (Definition~\bookref{continuous-maps:def:initial}).
+$i^{-1}(O)=O\cap A$, so the initial topology of $i$ is the relative topology.
+The book defines the initial topology of a family of maps
+(Definition~\bookref{continuous-maps:def:initial}); for one map it is
+$\tau'_f$.
 
 \begin{lexercise}{2.7.8}{Rational end points}
 Show that the open intervals with rational end points form a basis of the
@@ -211,11 +242,12 @@ points do not form a basis of the Sorgenfrey topology. Same question with
 irrational end points.
 \end{lexercise}
 \solutionhead
-If $x\in O$ open, $(x-\eps,x+\eps)\subset O$ for some $\eps$, and rationals
-$a\in(x-\eps,x)$, $b\in(x,x+\eps)$ give $x\in(a,b)\subset O$. For an
-irrational $x$, the Sorgenfrey open set $[x,x+1)$ contains no $[a,b)$ with
-$a$ rational and $x\in[a,b)$: that would need $a\le x$ and $a\ge x$. The
-irrationals are dense too, so intervals $(a,b)$ with irrational end points
+If $O$ is open and $x\in O$, then $(x-\eps,x+\eps)\subset O$ for some $\eps>0$,
+and rationals $a\in(x-\eps,x)$, $b\in(x,x+\eps)$ give $x\in(a,b)\subset O$. For
+an irrational $x$, no interval $[a,b)$ with $a$ rational satisfies
+$x\in[a,b)\subset[x,x+1)$: this would need $a\le x$ and $a\ge x$, that is,
+$a=x$. So the Sorgenfrey open set $[x,x+1)$ is not a union of such intervals.
+The irrationals are dense too, so intervals $(a,b)$ with irrational end points
 form a basis of the Euclidean topology, and intervals $[a,b)$ with
 irrational end points do not form a basis of the Sorgenfrey topology (take
 $x$ rational).
@@ -257,9 +289,10 @@ If $A=\varnothing$, every set contains $A$ and the family is $\{X\}$, which
 does not contain $\varnothing$: no. If $A=\{p\}$, the family is
 $\{O:p\notin O\}\cup\{X\}$, the excluded point topology: unions and
 intersections of sets missing $p$ miss $p$. If $A=X$ (with at least two
-points), the family is all subsets: the discrete topology. Otherwise $A$ has
-two points $a\ne b$ and $A\ne X$; then $A\setminus\{a\}$ and $\{a\}$ are in the
-family but their union $A$ is not. So it is a topology exactly when $A$ is a
+points), the family is all subsets: the discrete topology. Otherwise $A$ has at
+least two points and $A\ne X$; for $a\in A$, the sets $A\setminus\{a\}$ and
+$\{a\}$ do not contain $A$, so they are in the family, but their union $A$ is
+not. So it is a topology exactly when $A$ is a
 single point or $A=X$.
 
 \begin{lexercise}{2.7.12}{Symmetric closed intervals}
@@ -269,7 +302,8 @@ Is $\{\varnothing,\R\}\cup\{[-a,a]:a>1\}$ a basis? Find the topology.
 It covers $\R$, and $[-a,a]\cap[-b,b]=[-c,c]$ with $c=\min(a,b)>1$, so it is
 a basis (Theorem~2.2.3). A union of sets $[-a_i,a_i]$ is $[-s,s]$ if
 $s=\sup a_i$ is attained, $(-s,s)$ if not, and $\R$ if the $a_i$ are
-unbounded. The topology is
+unbounded; and every $(-s,s)$ with $s>1$ is such a union, of the sets $[-a,a]$
+with $1<a<s$. The topology is
 $\{\varnothing,\R\}\cup\{[-a,a]:a>1\}\cup\{(-a,a):a>1\}$.
 
 \begin{lexercise}{2.7.13}{Topologies from rays}
@@ -279,19 +313,23 @@ $\{(a,\infty):a>0\}$, (iii) $\{(a,\infty)\}\cup\{(-\infty,b)\}$.
 \solutionhead
 (i) Finite intersections are rays $(a,\infty)$ (and $\R$, the empty
 intersection), and unions of rays are rays, $\R$ or $\varnothing$: the
-topology is $\tau_{sr}=\{\varnothing,\R\}\cup\{(a,\infty):a\in\R\}$. (ii) In
-the same way, $\{\varnothing,\R\}\cup\{(a,\infty):a\ge0\}$; the ray
-$(0,\infty)=\bigcup_n(\frac1n,\infty)$ appears, and $\R$ is open only through
+topology is $\tau_{sr}=\{\varnothing,\R\}\cup\{(a,\infty):a\in\R\}$. (ii) The
+finite intersections are $\R$ and the rays $(a,\infty)$ with $a>0$. A union of
+rays $(a_i,\infty)$, $a_i>0$, is $(a,\infty)$ with $a=\inf a_i\ge0$, and $a=0$
+occurs: $(0,\infty)=\bigcup_n(\frac1n,\infty)$. So the topology is
+$\{\varnothing,\R\}\cup\{(a,\infty):a\ge0\}$, where $\R$ is open only through
 the convention on the empty intersection. (iii) Finite intersections give the
-bounded open intervals, rays, $\R$ and $\varnothing$; their unions are the
-Euclidean open sets.
+bounded open intervals, the open rays, $\R$ and $\varnothing$. These sets are
+Euclidean open and contain the basis of bounded open intervals; so their unions
+are the Euclidean open sets.
 
 \begin{lexercise}{2.7.14}{The topology of a subbasis}
 Show that the topology with subbasis $\mathscr S$ is the smallest topology in
 which the members of $\mathscr S$ are open.
 \end{lexercise}
 \solutionhead
-It contains $\mathscr S$. A topology containing $\mathscr S$ contains the
+The topology with subbasis $\mathscr S$ contains $\mathscr S$. Any topology
+containing $\mathscr S$ contains the
 finite intersections of its members and all unions of those, that is, every
 set of the topology generated by $\mathscr S$. This is the book's
 Proposition~\bookref{bases-neighbourhoods:prop:subbase}.
@@ -302,8 +340,10 @@ Find the topology with subbasis $\{P_a:a\in\R\}$, $P_a=\{(x,y):x\ge a\}$.
 \solutionhead
 $P_a\cap P_b=P_{\max(a,b)}$, so the finite intersections are the $P_a$ and
 $\R^2$. A union of sets $P_{a_i}$ is $P_a$ if $a=\inf a_i$ is attained,
-$\{x>a\}$ if it is not, and $\R^2$ if the $a_i$ are unbounded below. So the
-topology is $\{\varnothing,\R^2\}\cup\{P_a\}\cup\{\{x>a\}\}$: the sets
+$\{x>a\}$ if it is not (each $a\in\R$ occurs: take $a_i=a+\frac1i$), and $\R^2$
+if the $a_i$ are unbounded below. So the
+topology is $\{\varnothing,\R^2\}\cup\{P_a:a\in\R\}\cup\{\{x>a\}:a\in\R\}$: the
+sets
 $\pi^{-1}(O)$, $O\in\tau_r$, for the projection $\pi(x,y)=x$.
 
 \begin{lexercise}{2.7.16}{Integer and rational points}

@@ -20,7 +20,8 @@ López & Topic & The book \\
   Theorem~\bookref{continuous-maps:thm:convex},
   Proposition~\bookref{continuous-maps:prop:stereographic} \\
 6.4 & embeddings; open and closed maps &
-  Definition~\bookref{continuous-maps:def:embedding},
+  Definitions~\bookref{continuous-maps:def:embedding},
+  \bookref{continuous-maps:def:open-map},
   Example~\bookref{continuous-maps:ex:embeddings} \\
 \bottomrule
 \end{tabular}
@@ -32,18 +33,21 @@ López & Topic & The book \\
 
 \paragraph{Explicit homeomorphisms.} Section~6.3 and many exercises build
 homeomorphisms by formulas: affine maps, radial maps, graphs over domains.
-The book proves the general statement that every compact convex body in
-$\R^n$ is homeomorphic to a closed ball, through its gauge
-(Theorem~\bookref{continuous-maps:thm:convex}), and builds the
-stereographic projection.
+The book proves the general statement that every compact convex set of
+$\R^n$ with $0$ in its interior is homeomorphic to a closed ball, through its
+gauge (Theorem~\bookref{continuous-maps:thm:convex}). Both build the
+stereographic projection (his Example~6.20, the book's
+Proposition~\bookref{continuous-maps:prop:stereographic}).
 
 \paragraph{Intervals before connectedness.} His Theorem~6.1.9 classifies
 intervals up to homeomorphism using the intermediate value theorem of
 calculus; the book does it in \bookch{ch:connectedness} by removing points.
 
 \paragraph{Invariance of dimension.} His Theorem~6.1.6 ($\R^n\cong\R^m$ only
-if $n=m$) is stated without a general proof, as in the book, which proves
-the case $m=1$ (Proposition~\bookref{connectedness:prop:removing}).
+if $n=m$) is stated without a general proof. He proves it when one of the
+dimensions is $1$ (Theorem~8.2.2) or $2$ (Example~11.8, with the fundamental
+group); the book proves the case of dimension $1$
+(Proposition~\bookref{connectedness:prop:removing}).
 
 % =====================================================================
 \section{Points to watch}
@@ -54,6 +58,14 @@ A continuous bijection need not be a homeomorphism (Exercise~6.6.14 below).
 It is one when the domain is compact and the target Hausdorff
 (Theorem~\bookref{compactness:thm:closed-map}), which is how most of the
 homeomorphisms between compact sets in this chapter can be checked.
+\end{pitfall}
+
+\Needspace{8\baselineskip}
+\begin{pitfall}[Theorem 6.1.7: the tangent]
+At the end of the proof a homeomorphism $\R\to(-\frac\pi2,\frac\pi2)$ is given
+as $f(x)=\tan x$ with $f^{-1}(x)=\arctan x$. The two are exchanged: $\arctan$
+maps $\R$ onto $(-\frac\pi2,\frac\pi2)$, and $\tan$, restricted to this
+interval, is its inverse.
 \end{pitfall}
 
 % =====================================================================
@@ -67,8 +79,12 @@ $\operatorname{int}f(A)=f(\operatorname{int}A)$; or (2)
 $\operatorname{ext}f(A)=f(\operatorname{ext}A)$; or (3) $\bd f(A)=f(\bd A)$.
 \end{lexercise}
 \solutionhead
-A homeomorphism carries open sets, closed sets and hence interiors, closures,
-exteriors and boundaries to the same of the image. Conversely:
+Let $f$ be a homeomorphism. The open sets of $Y$ contained in $f(A)$ are the
+images of the open sets of $X$ contained in $A$; taking their unions,
+$\operatorname{int}f(A)=f(\operatorname{int}A)$, which is (1). Since
+$f(X\setminus A)=Y\setminus f(A)$, (1) for $X\setminus A$ is (2) for $A$. The
+boundary is what remains when the interior and the exterior are removed, so (3)
+follows. Conversely:
 
 (1) For $O$ open, $f(O)=f(\operatorname{int}O)=\operatorname{int}f(O)$, so
 $f$ is open and $f^{-1}$ is continuous. For $V$ open in $Y$ and
@@ -104,8 +120,9 @@ Show that metrizability is a topological invariant.
 \solutionhead
 Let $h\colon X\to Y$ be a homeomorphism and $d$ a metric inducing the
 topology of $Y$. Then $d_h(x,x')=d(h(x),h(x'))$ is a metric on $X$, and its
-balls are $h^{-1}(B_r(h(x)))$; since $h$ maps a basis of $X$ to a basis of
-$Y$ and conversely, $d_h$ induces the topology of $X$.
+balls are the sets $h^{-1}(B_r(h(x)))$. The balls $B_r(y)$ form a basis of $Y$,
+and $h^{-1}$ is a homeomorphism; so their preimages form a basis of the topology
+of $X$ (Theorem~6.1.3). Hence $d_h$ induces the topology of $X$.
 
 \begin{lexercise}{6.6.4}{Trivial and cofinite topologies are rigid}
 If $Y$ is homeomorphic to a trivial space, its topology is trivial; same for
@@ -174,32 +191,50 @@ An increasing affine map $x\mapsto\alpha x+\beta$ ($\alpha>0$) maps each
 $[u,v)$ onto a half-open interval, so it is a homeomorphism of the Sorgenfrey
 line and maps $(a,b)$ onto $(c,d)$, $[a,b)$ onto $[c,d)$, and so on.
 
-Much more is true. The sets $[n,n+1)$, $n\in\Z$, are open and closed and
-partition $\R$; the sets $[a_n,a_{n+1})$, for an increasing sequence
-$(a_n)_{n\in\Z}$ with limits $0$ and $1$, partition $(0,1)$; and
-$[1-2^{-n},1-2^{-n-1})$, $n\ge0$, partition $[0,1)$. Each piece is a
-Sorgenfrey copy of $[0,1)$. Matching the pieces by a bijection of the index
-sets and the pieces by affine maps gives a bijection that is a homeomorphism
-on each open piece, hence a homeomorphism. So $\R$, $(0,1)$, $[0,1)$ and
-also the rays $(a,\infty)$, $[a,\infty)$, $(-\infty,b)$ are all
-homeomorphic. An interval with a largest element $b$ is different: $b$ is
-isolated in it, since $[b,b+1)$ meets it only in $b$, while the intervals
-above have no isolated point. The intervals $(a,b]$, $[a,b]$ and
-$(-\infty,b]$ are the disjoint union of an interval of the first kind and an
-isolated point, so they are homeomorphic to each other and not to the
-others. In particular $[0,\infty)$ is not homeomorphic to $(-\infty,0]$.
+\emph{Intervals without a largest element.} These intervals are $\R$, $(a,b)$,
+$[a,b)$, $(a,\infty)$, $[a,\infty)$ and $(-\infty,b)$, with $a<b$. They are all
+homeomorphic. We cut each of them into countably many pieces $[u,v)$, with
+$u<v$:
+\begin{itemize}
+  \item an interval $I$ with a smallest element $a$: take $c_0=a$ and a strictly
+        increasing sequence $(c_n)_{n\ge0}$ whose limit is $\sup I$ (possibly
+        $\infty$); then $I=\bigcup_{n\ge0}[c_n,c_{n+1})$. For instance,
+        $[0,1)=\bigcup_{n\ge0}[1-2^{-n},1-2^{-n-1})$;
+  \item an interval $I$ without a smallest element: take a strictly increasing
+        family $(c_n)_{n\in\Z}$ with $c_n\to\sup I$ for $n\to\infty$ and
+        $c_n\to\inf I$ for $n\to-\infty$; then
+        $I=\bigcup_{n\in\Z}[c_n,c_{n+1})$. For instance,
+        $\R=\bigcup_{n\in\Z}[n,n+1)$.
+\end{itemize}
+The pieces are pairwise disjoint and open. Given two of these intervals, match
+their pieces one to one, which is possible since both have countably infinitely
+many, and map each piece onto its partner by an increasing affine map. The
+result is a bijection which is continuous on each open piece, and so is its
+inverse; by the pasting lemma (5.5.13), it is a homeomorphism.
+
+\emph{Intervals with a largest element $b$.} In $(a,b]$, $[a,b]$ (with $a<b$)
+and $(-\infty,b]$, the point $b$ is isolated: $[b,b+1)$ meets the interval only
+in $b$. The intervals of the first kind have no isolated point: if $x$ is a
+point of one of them, every $[x,x+\eps)$ contains other points of the interval.
+So an interval of the first kind is not homeomorphic to one of the second. The
+three intervals of the second kind are homeomorphic to each other: each is the
+union of two disjoint open sets, $\{b\}$ and an interval of the first kind, and
+we use the pasting lemma again. The remaining intervals, $\{b\}$ and
+$\varnothing$, have one point and none. In particular $[0,\infty)$ is not
+homeomorphic to $(-\infty,0]$.
 
 \begin{lexercise}{6.6.10}{Regions between two graphs}
 If $f<g$ are continuous on $\R$, show that $\{f(x)\le y\le g(x)\}\cong\R\times
 [0,1]$.
 \end{lexercise}
 \solutionhead
-$(x,t)\mapsto(x,(1-t)f(x)+tg(x))$ is continuous with continuous inverse
+The map $(x,t)\mapsto(x,(1-t)f(x)+tg(x))$ from $\R\times[0,1]$ onto the region
+is continuous with continuous inverse
 $(x,y)\mapsto\bigl(x,\frac{y-f(x)}{g(x)-f(x)}\bigr)$.
 
 \begin{lexercise}{6.6.11}{The circle and the segment}
-Show that $S^1$ has the property that every continuous real function attains
-a maximum, but is not homeomorphic to $[0,1]$.
+Show that $S^1$ has the property $\mathscr M$ of Example~6.9 (every continuous
+real function attains a maximum), but is not homeomorphic to $[0,1]$.
 \end{lexercise}
 \solutionhead
 A continuous $f$ on $S^1$ gives the continuous $t\mapsto f(\cos t,\sin t)$ on
@@ -235,6 +270,9 @@ open, and that $f|_{[0,2\pi)}$ is a continuous bijection onto $S^1$ but not a
 homeomorphism.
 \end{lexercise}
 \solutionhead
+$f$ is continuous, since its coordinates are, and every point of $S^1$ is
+$f(t)$ for exactly one $t\in[0,2\pi)$: so $f|_{[0,2\pi)}$ is a continuous
+bijection onto $S^1$. The map
 $f|_{[0,2\pi]}$ is closed, as a continuous map from a compact space to a
 Hausdorff one (Theorem~\bookref{compactness:thm:closed-map}). It is not open:
 $[0,\pi)$ is open in $[0,2\pi]$, but its image contains $(1,0)$ and no point
@@ -256,9 +294,10 @@ Show that the inclusion $A\hookrightarrow X$ is open (closed) iff $A$ is
 open (closed).
 \end{lexercise}
 \solutionhead
-The image of $A$ itself is $A$. Conversely, the open sets of $A$ are the
-sets $U\cap A$ with $U$ open in $X$, which are open in $X$ when $A$ is open;
-likewise for closed sets.
+The set $A$ is open and closed in the space $A$, and its image is $A$. So if the
+inclusion is open (closed), $A$ is open (closed) in $X$. Conversely, the open
+(closed) sets of $A$ are the sets $U\cap A$ with $U$ open (closed) in $X$; if
+$A$ is open (closed) in $X$, these intersections are open (closed) in $X$.
 
 \begin{lexercise}{6.6.17}{An embedding with non-open image}
 With the topology $\tau(\beta_{sr})$ of rays $(a,\infty)$ on $\R$, show that
@@ -301,8 +340,10 @@ $S^1_1(-1,0)\cup S^1_2(3,0)\cong S^1_3(-4,0)\cup S^1_4(6,0)$ and
 $S^1_1(-1,0)\cup S^1_1(1,0)\cong S^1_2(-2,0)\cup S^1_2(2,0)$.
 \end{lexercise}
 \solutionhead
-In the first pair, the circles are disjoint (distance between centres $4>3$
-and $10>7$), hence open and closed in their unions; map each circle onto the
+In the first statement, the two circles of each union are disjoint: the distance
+between their centres is greater than the sum of their radii, $4>1+2$ and
+$10>3+4$. So they are open and closed in their union; map each circle onto the
 corresponding one by a similarity $p\mapsto a'+\frac{r'}r(p-a)$ and use the
-pasting lemma. In the second, both unions are figure eights touching at the
-origin, and $p\mapsto2p$ maps the first onto the second.
+pasting lemma. In the second, $p\mapsto2p$ is a homeomorphism of $\R^2$, and it
+maps the circle of centre $a$ and radius $1$ onto the circle of centre $2a$ and
+radius $2$; so it maps the first union onto the second.

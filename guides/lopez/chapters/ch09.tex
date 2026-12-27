@@ -23,6 +23,9 @@ López & Topic & The book \\
 9.2 & Heine--Borel; Bolzano--Weierstrass &
   Theorem~\bookref{metric-compactness:thm:heine-borel},
   Theorem~\bookref{convergence:thm:bolzano} \\
+9.3 & Alexandroff compactification (9.26, 9.27) &
+  Definition~\bookref{compactness:def:alexandroff},
+  Theorem~\bookref{compactness:thm:alexandroff} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -36,18 +39,28 @@ His Chapter~9 covers the topological half of the book's
 % =====================================================================
 
 \paragraph{$[0,1]$ is compact by connectedness.} His Theorem~9.1.4 proves
-that closed bounded intervals are compact with an argument modelled on the
-connectedness of intervals; Exercise~9.4.11 asks for the direct supremum
-argument. The book obtains it in \bookch{ch:metric-compactness} from
-sequential compactness and total boundedness.
+that $[0,1]$ is compact from its connectedness: for a given open cover, the set
+of the $x\in[0,1]$ such that $[0,x]$ is covered by finitely many members is
+non-empty, open and closed in $[0,1]$, so it is $[0,1]$. Exercise~9.4.11 asks
+for a proof without connectedness. The book obtains the result in
+\bookch{ch:metric-compactness} from the Heine--Borel theorem, whose proof there
+uses completeness and total boundedness.
 
 \paragraph{Only finite products.} His Tychonoff theorem (9.1.7) is for two
-factors, by the tube argument. The book proves the general theorem with
+factors, and by induction for finitely many, by the tube argument. The book
+proves the general theorem with
 ultrafilters (Theorem~\bookref{compactness:thm:tychonoff}).
+
+\paragraph{One-point compactification.} He defines it, under the name of
+Alexandroff compactification, for non-compact spaces (Exercise~9.26) and
+identifies that of $\R$ with $S^1$ (Exercise~9.27). The book adds when it is
+Hausdorff and that it is the only compact Hausdorff space obtained from $X$ by
+adding one point (Theorem~\bookref{compactness:thm:alexandroff}~(ii)
+and~(iii)); (ii) uses local compactness, which López does not treat.
 
 \paragraph{What the book adds.} Compactness by nets and ultrafilters, a
 compact space with a sequence that has no convergent subsequence, local
-compactness and the one-point compactification, and, in metric spaces, the
+compactness, and, in metric spaces, the
 equivalence with completeness plus total boundedness.
 
 % =====================================================================
@@ -65,6 +78,12 @@ $f^{-1}(\{\frac12\})$ is a single point. What compactness gives is that
 this.
 \end{pitfall}
 
+\begin{pitfall}[Theorem 9.1.6]
+``If $f$ is one-to-one (resp.\ injective) then $f$ is a homeomorphism (resp.\
+embedding)'': here ``one-to-one'' means \emph{bijective}, while in most books it
+means injective.
+\end{pitfall}
+
 % =====================================================================
 \section{Exercises}
 % =====================================================================
@@ -75,18 +94,21 @@ with $A\cup B$ compact.
 \end{lexercise}
 \solutionhead
 In the line with two origins, the two copies of $[-1,1]$ are compact and
-their intersection is homeomorphic to $[-1,1]\setminus\{0\}$
+their intersection is homeomorphic to $[-1,1]\setminus\{0\}$, which is not
+compact because it is not closed in $\R$
 (Exercise~\bookref{compactness:exr:intersections}). In $\R$, $[0,1)$ and
-$(0,1]$ are not compact, and their union $[0,1]$ is.
+$(0,1]$ are not closed, hence not compact, and their union $[0,1]$ is compact.
 
 \begin{lexercise}{9.4.2}{Distance to a compact set}
-If $A$ is compact, show that $d(a,B)=d(A,B)$ for some $a\in A$, and that
+For non-empty subsets $A$, $B$ of a metric space with $A$ compact, show that
+$d(a,B)=d(A,B)$ for some $a\in A$, and that
 $d(A,B)>0$ if moreover $B$ is closed and disjoint from $A$.
 \end{lexercise}
 \solutionhead
-$a\mapsto d(a,B)$ is $1$-Lipschitz, so it attains its minimum on $A$, and
-$\min_{a}d(a,B)=d(A,B)$ by 4.6.7. If $B$ is closed and $a\notin B$, then
-$d(a,B)>0$.
+The function $x\mapsto d(x,B)$ is continuous (Exercise~5.11), so it attains its
+minimum on the compact $A$ at some $a\in A$, and
+$d(a,B)=\min_{x\in A}d(x,B)=d(A,B)$ by 4.6.7. If moreover $B$ is closed and
+disjoint from $A$, then $a\notin B=\cl B$, so $d(A,B)=d(a,B)>0$.
 
 \begin{lexercise}{9.4.3}{Compact sets for initial segments}
 Find the compact subsets of $\R$ for the topology
@@ -98,7 +120,9 @@ If $K$ contains a negative number, every open cover of $K$ contains $\R$
 $K\subset[0,\infty)$ has a largest element $s$, a member of the cover
 containing $s$ is $\R$ or $[0,a)$ with $a>s$, and contains $K$: $K$ is
 compact. If $K\subset[0,\infty)$ is non-empty without a largest element, the
-sets $[0,t)$ with $t<\sup K$ cover $K$ without finite subcover. So $K$ is
+sets $[0,t)$ with $0<t<\sup K$ cover $K$: a point $x\in K$ is not the largest
+one, so $x<\sup K$, and $x\in[0,t)$ for $x<t<\sup K$. Finitely many of them have
+union $[0,t_0)$ with $t_0<\sup K$, which does not contain $K$. So $K$ is
 compact iff it is empty, contains a negative number, or has a largest
 element.
 
@@ -116,33 +140,36 @@ compact. The compact sets are the finite sets and the sets containing $0$.
 In a Hausdorff space, show that the derived set of a compact set is compact.
 \end{lexercise}
 \solutionhead
-In a $T_1$ space the derived set $A'$ is closed: if $x\in\cl{A'}$ and $U$ is
-an open neighbourhood of $x$, $U$ contains some $y\in A'$; if $y=x$ we are
-done, and otherwise $U\setminus\{x\}$ is an open neighbourhood of $y$, so it
-contains a point of $A$ other than $x$. And $A'\subset\cl A=A$, since compact
-sets of a Hausdorff space are closed. So $A'$ is a closed subset of the
-compact $A$.
+\emph{$A'$ is closed.} Let $x\in\cl{A'}$. If $x\in A'$, there is nothing to
+prove. Otherwise let $U$ be an open neighbourhood of $x$. It contains some $y\in
+A'$, and $y\ne x$. Singletons are closed in a Hausdorff space, so
+$U\setminus\{x\}$ is an open neighbourhood of $y$, and it contains a point of
+$A$, which is not $x$. As $U$ is arbitrary, $x\in A'$. \emph{$A'$ is compact.}
+We have $A'\subset\cl A=A$, since compact sets of a Hausdorff space are closed.
+So $A'$ is a closed subset of the compact $A$.
 
 \begin{lexercise}{9.4.6}{Closures and interiors of compact sets}
-Find sets $A$ with: (1) $A$ not compact, $\cl A$ compact; (2) $A$ compact,
-$\cl A$ not compact; (3) $A$ not compact, $\interior A$ compact; (4) $A$
-compact, $\interior A$ not compact.
+Find spaces and subsets $A$ with: (1) $A$ not compact, $\cl A$ compact; (2) $A$
+compact, $\cl A$ not compact; (3) $A$ not compact, $\interior A$ compact; (4)
+$A$ compact, $\interior A$ not compact.
 \end{lexercise}
 \solutionhead
 (1) $(0,1)$ in $\R$. (2) In $\R$ with the included point topology for $0$,
 $\{0\}$ is compact, and its closure is $\R$ (every closed set other than $\R$
 misses $0$), which is not compact (the cover by the sets $\{0,x\}$ has no
-finite subcover). In a Hausdorff space this cannot happen. (3) $\Q\subset\R$,
-with empty interior. (4) $[0,1]$, with interior $(0,1)$.
+finite subcover). In a Hausdorff space this cannot happen, since a compact set
+is closed. (3) $\Q$ in $\R$, which is not closed and has empty interior. (4)
+$[0,1]$ in $\R$, with interior $(0,1)$.
 
 \begin{lexercise}{9.4.7}{Swapping rationals and irrationals}
 Show that no continuous $f\colon[0,1]\to\R$ maps rationals to irrationals
 and irrationals to rationals.
 \end{lexercise}
 \solutionhead
-The image would be an interval (connectedness) contained in
-$f([0,1]\cap\Q)\cup\Q$, a countable set; so $f$ would be constant, with value
-both irrational ($f(0)$) and rational ($f(\frac{\sqrt2}2)$).
+The image of such an $f$ would be an interval (connectedness) contained in
+$f([0,1]\cap\Q)\cup\Q$, a countable set. An interval with more than one point is
+uncountable; so $f$ would be constant, although $f(0)$ is irrational and
+$f(\frac{\sqrt2}2)$ is rational: a contradiction.
 
 \begin{lexercise}{9.4.8}{Closed maps of the line into a compact space
 (corrected)}
@@ -157,23 +184,35 @@ $f^{-1}(\{x\})$ meets every $[n,\infty)$, so it is unbounded, hence infinite.
 is false.)
 
 \begin{lexercise}{9.4.9}{Uniform continuity on compact spaces}
-If $X$ is a compact metric space, show that every continuous $f\colon X\to Y$
-is uniformly continuous.
+If $(X,d)$ is a compact metric space, show that every continuous $f\colon X\to
+Y$ into a metric space $(Y,e)$ is uniformly continuous.
 \end{lexercise}
 \solutionhead
 This is the Heine--Cantor theorem
-(Theorem~\bookref{uniform-continuity:thm:heine-cantor}): if not, there are
-$\eps>0$ and $x_n,z_n$ with $d(x_n,z_n)\to0$ and $e(f(x_n),f(z_n))\ge\eps$; a
-subsequence $x_{n_k}\to x$, then $z_{n_k}\to x$, and continuity at $x$ gives
-$e(f(x_{n_k}),f(z_{n_k}))\to0$.
+(Theorem~\bookref{uniform-continuity:thm:heine-cantor}). Suppose that $f$ is not
+uniformly continuous. By 5.5.7 there are
+$\eps>0$ and $x_n,z_n\in X$ with $d(x_n,z_n)\to0$ and
+$e(f(x_n),f(z_n))\ge\eps$ for all $n$. Since $X$ is compact, a subsequence
+$(x_{n_k})$ converges to some $x\in X$
+(Theorem~\bookref{metric-compactness:thm:equivalent} of the book). Then
+$d(z_{n_k},x)\le d(z_{n_k},x_{n_k})+d(x_{n_k},x)\to0$, and the continuity of $f$
+at $x$ gives $e(f(x_{n_k}),f(z_{n_k}))\le
+e(f(x_{n_k}),f(x))+e(f(x),f(z_{n_k}))\to0$: a contradiction.
 
 \begin{lexercise}{9.4.10}{No compact neighbourhoods in the Sorgenfrey line}
 Show that no point of the Sorgenfrey line has a compact neighbourhood.
 \end{lexercise}
 \solutionhead
-Compact subsets of the Sorgenfrey line are countable, while a neighbourhood
-contains an uncountable $[x,x+\eps)$
-(Exercise~\bookref{compactness:exr:sorgenfrey}).
+We show that a compact subset $K$ of the Sorgenfrey line is countable; a
+neighbourhood of $x$ contains some $[x,x+\eps)$, which is uncountable, so it is
+not compact. Let $x\in K$. The open sets $[x,\infty)$ and $(-\infty,x-\frac1n)$,
+$n\in\N$, cover $K$ (they cover $\R$); finitely many of them suffice, so there
+is $\eps_x>0$ with $K\cap(x-\eps_x,x)=\varnothing$. For $x<y$ in $K$, the point
+$x$ is not in $(y-\eps_y,y)$, so $x\le y-\eps_y$, and the intervals
+$(x-\eps_x,x)$ and $(y-\eps_y,y)$ are disjoint. Choose a rational in each
+interval $(x-\eps_x,x)$, $x\in K$: different points give different rationals, so
+$K$ is countable. (This is Exercise~\bookref{compactness:exr:sorgenfrey} of the
+book.)
 
 \begin{lexercise}{9.4.11}{$[0,1]$ is compact, by suprema}
 Let $\{O_i\}$ be a cover of $[0,1]$ by open sets of $\R$ and $A$ the set of
@@ -196,15 +235,17 @@ $D^2=B_r(0)\cup O$ for some $r<1$.
 \end{lexercise}
 \solutionhead
 $K=D^2\setminus O$ is closed in the compact $D^2$, hence compact, and misses
-$S^1$. If $K=\varnothing$ any $r$ works; otherwise the norm attains on $K$ a
-maximum $\rho<1$, and any $r\in(\rho,1)$ works.
+$S^1$. If $K=\varnothing$ any $r\in(0,1)$ works. Otherwise the norm attains on
+$K$ a maximum $\rho$, and $\rho<1$ because $K$ misses $S^1$. For $r\in(\rho,1)$,
+the ball $B_r(0)$ contains $K$; so $D^2=K\cup O\subset B_r(0)\cup O\subset D^2$.
 
 \begin{lexercise}{9.4.13}{The Hawaiian earring}
 Show that $H=\bigcup_nA_n$, $A_n$ the circle of centre $(\frac1n,0)$ and
 radius $\frac1n$, is compact and connected.
 \end{lexercise}
 \solutionhead
-$H$ is bounded. It is closed: if $p_k\in A_{n_k}$ and $p_k\to p$, either
+$H$ is bounded: the points of $A_n$ are at distance at most $\frac2n\le2$ from
+the origin. It is closed: if $p_k\in A_{n_k}$ and $p_k\to p$, either
 infinitely many $n_k$ are equal, and $p$ is in that (closed) circle, or
 $n_k\to\infty$ along a subsequence, and $\abs{p_k}\le\frac2{n_k}\to0$ gives
 $p=0\in H$. So $H$ is compact (Heine--Borel). The circles are connected and
@@ -215,8 +256,10 @@ For continuous $f$ on a compact Hausdorff $X\ne\varnothing$, let $X_1=X$ and
 $X_{n+1}=f(X_n)$. Show that $A=\bigcap_nX_n\ne\varnothing$ and $f(A)=A$.
 \end{lexercise}
 \solutionhead
-The $X_n$ are compact, hence closed, non-empty, and decreasing ($X_2\subset
-X_1$, and $X_{n+1}=f(X_n)\subset f(X_{n-1})=X_n$); so $A\ne\varnothing$. Then
+The $X_n$ are compact (images of compact sets), hence closed, and non-empty.
+They are decreasing: $X_2\subset X_1$, and if $X_n\subset X_{n-1}$, then
+$X_{n+1}=f(X_n)\subset f(X_{n-1})=X_n$. So $A\ne\varnothing$ (his
+Theorem~9.1.3~(ii)). Then
 $f(A)\subset\bigcap_nf(X_n)=\bigcap_nX_{n+1}=A$. Conversely, let $y\in A$. The
 sets $f^{-1}(\{y\})\cap X_n$ are closed ($\{y\}$ is closed), decreasing and
 non-empty (as $y\in X_{n+1}=f(X_n)$), so they have a common point $x$; then
@@ -227,16 +270,29 @@ If $X$, $Y$ are compact Hausdorff and $X\setminus\{x\}\cong Y\setminus\{y\}$,
 show that $X\cong Y$.
 \end{lexercise}
 \solutionhead
-Let $Z=X\setminus\{x\}$. By the uniqueness of the one-point compactification
-(Theorem~\bookref{compactness:thm:alexandroff}~(iii)), both $X$ and $Y$ are
-homeomorphic to $Z^*$.
+Let $h\colon X\setminus\{x\}\to Y\setminus\{y\}$ be a homeomorphism, and extend
+it to a bijection $H\colon X\to Y$ by $H(x)=y$. We show that $H$ is continuous;
+then $H$ is a homeomorphism by Theorem~9.1.6. Let $O\subset Y$ be open.
+\begin{itemize}
+  \item If $y\notin O$, then $H^{-1}(O)=h^{-1}(O)$ is open in
+        $X\setminus\{x\}$, which is open in $X$; so $H^{-1}(O)$ is open.
+  \item If $y\in O$, then $K=Y\setminus O$ is closed in $Y$, hence compact, and
+        contained in $Y\setminus\{y\}$. So $H^{-1}(K)=h^{-1}(K)$ is compact,
+        hence closed in the Hausdorff space $X$, and $H^{-1}(O)=X\setminus
+        H^{-1}(K)$ is open.
+\end{itemize}
+(In the book: both $X$ and $Y$ are the one-point compactification of
+$X\setminus\{x\}$, Theorem~\bookref{compactness:thm:alexandroff}~(iii).)
 
 \begin{lexercise}{9.4.16}{Compactness by maxima}
-Show that $A\subset\R$ is compact iff every continuous real function on $A$
-has a maximum.
+Show that a non-empty $A\subset\R$ is compact iff every continuous real function
+on $A$ has a maximum. (The empty set is compact, and the function on it has no
+maximum.)
 \end{lexercise}
 \solutionhead
-Continuous functions on compact sets attain their maximum. If $A$ is not
-compact, it is unbounded or not closed. If it is unbounded above (below),
-$x\mapsto x$ ($x\mapsto-x$) has no maximum. If $p\in\cl A\setminus A$, then
-$x\mapsto-\abs{x-p}$ is continuous on $A$, with supremum $0$ not attained.
+Continuous functions on non-empty compact sets attain their maximum
+(Example~9.7). If $A$ is not
+compact, it is unbounded or not closed (Heine--Borel). If it is unbounded above
+(below), $x\mapsto x$ ($x\mapsto-x$) has no maximum. If $p\in\cl A\setminus A$,
+then $x\mapsto-\abs{x-p}$ is continuous on $A$, and its supremum $0$ is not
+attained, since $p\notin A$.

@@ -43,8 +43,8 @@ uses continuity to show that sets such as spheres and half-spaces are closed
 or open, as the book does in Example~\bookref{continuity:ex:inequalities}.
 
 \paragraph{What is not here.} Uniform continuity appears only in
-exercises (his worked Exercise~5.18 and Exercises~5.5.7 and~9.4.9); the book has a chapter on it
-(\bookch{ch:uniform-continuity}).
+exercises (his worked Exercise~5.18 and Exercises~5.5.7 and~9.4.9); the book has
+a chapter on it (\bookch{ch:uniform-continuity}).
 
 % =====================================================================
 \section{Points to watch}
@@ -57,6 +57,7 @@ map \emph{and} of the topologies on both sides: making the domain finer, or
 the codomain coarser, can only help.
 \end{pitfall}
 
+\Needspace{12\baselineskip}
 % =====================================================================
 \section{Exercises}
 % =====================================================================
@@ -65,13 +66,20 @@ the codomain coarser, can only help.
 Is $x\mapsto x^3$ continuous from $(\R,\tau_S)$ to itself? And $\sin$?
 \end{lexercise}
 \solutionhead
-$x^3$ is an increasing bijection of $\R$, and the preimage of $[a,b)$ is
-$[\sqrt[3]a,\sqrt[3]b)$: it is continuous (in fact a homeomorphism). $\sin$ is
-not: the preimage of $[1,2)$ is $\{\frac\pi2+2k\pi\}$, which is not open.
-More precisely, $\sin$ is continuous at $x$ for $\tau_S$ iff for every
-$\eps>0$ there is $\delta>0$ with $\sin x\le\sin z<\sin x+\eps$ for
-$x\le z<x+\delta$, that is, iff $\sin$ is non-decreasing on some
-$[x,x+\delta)$: exactly at the points of $\bigcup_k[-\frac\pi2+2k\pi,
+The map $x\mapsto x^3$ is an increasing bijection of $\R$, and the preimage of
+$[a,b)$ is $[\sqrt[3]a,\sqrt[3]b)$: the map is continuous. (It is even a
+homeomorphism, since the image of $[a,b)$ is $[a^3,b^3)$.) The function $\sin$
+is not continuous: the preimage of $[1,2)$ is $\{\frac\pi2+2k\pi:k\in\Z\}$,
+which is not open.
+
+At which points is $\sin$ continuous? It is continuous at $x$ for $\tau_S$ iff
+for every $\eps>0$ there is $\delta>0$ with $\sin x\le\sin z<\sin x+\eps$ for
+$x\le z<x+\delta$. The second inequality always holds for small $\delta$, since
+$\sin$ is continuous in the usual sense. The first one holds for small $\delta$
+if $x\in[-\frac\pi2+2k\pi,\frac\pi2+2k\pi)$ for some $k\in\Z$, because $\sin$
+increases on this interval; it fails for every $\delta$ if
+$x\in[\frac\pi2+2k\pi,\frac{3\pi}2+2k\pi)$, because $\sin$ decreases there. So
+the points of continuity are those of $\bigcup_{k\in\Z}[-\frac\pi2+2k\pi,
 \frac\pi2+2k\pi)$.
 
 \begin{lexercise}{5.5.2}{Maps between two Sierpiński spaces}
@@ -97,10 +105,41 @@ order topologies), and the Euclidean one, are invariant under translations:
 $O$ is open iff $O+c$ is, since translations map each basis to itself. So
 $f$ is a homeomorphism of each of them, and $f$ is continuous from $\tau_1$ to
 $\tau_2$ iff the identity is, that is, iff $\tau_2\subset\tau_1$. With the
-same topology on both sides, $f$ is always continuous. With different ones,
-use the comparisons of Examples~2.13 and~2.18: for instance $\tau_{sr}\subset\tau_r
-\subset\tau_S$ and $\tau_{sr}\subset\tau_u\subset\tau_S$, while $\tau_u$ and
-$\tau_r$ are not comparable.
+same topology on both sides, $f$ is always continuous. With different ones, $f$
+is continuous exactly in the cases of this table:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+topology of the domain & coarser topologies: $f$ is continuous into them \\
+\midrule
+$\tau_D$ & all the others \\
+$\tau_S$ & $\tau_u$, $\tau_r$, $\tau_{sr}$, $\tau_{sl}$ \\
+$\tau_{Sl}$ & $\tau_u$, $\tau_l$, $\tau_{sl}$, $\tau_{sr}$ \\
+$\tau_u$ & $\tau_{sr}$, $\tau_{sl}$ \\
+$\tau_r$ & $\tau_{sr}$ \\
+$\tau_l$ & $\tau_{sl}$ \\
+$\tau_{sr}$, $\tau_{sl}$ & none \\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{The inclusions of the table.} $[a,\infty)=\bigcup_n[a,a+n)\in\tau_S$, and
+$(a,b)=\bigcup_{a<c<b}[c,b)\in\tau_S$; so $\tau_r\subset\tau_S$ and
+$\tau_u\subset\tau_S$. The rays $(a,\infty)$ and $(-\infty,a)$ are Euclidean
+open, and $(a,\infty)\in\tau_r$. The inclusions with $l$ follow by the
+reflection $x\mapsto-x$. \emph{There are no others.} In each line, a topology
+that is missing contains a set that is not open for the topology of the domain:
+\begin{itemize}
+  \item $(-\infty,0]$ is in $\tau_l\cap\tau_{Sl}\cap\tau_D$, and it is not in
+        $\tau_S$, nor in the coarser $\tau_u$, $\tau_r$, $\tau_{sr}$,
+        $\tau_{sl}$, because it contains no $[0,b)$ with $b>0$;
+  \item by reflection, $[0,\infty)$ is in $\tau_r\cap\tau_S\cap\tau_D$, and not
+        in $\tau_{Sl}$, $\tau_u$, $\tau_l$, $\tau_{sl}$, $\tau_{sr}$;
+  \item $(0,1)$ is in $\tau_u\cap\tau_S\cap\tau_{Sl}\cap\tau_D$, and not in
+        $\tau_r$, $\tau_{sr}$, $\tau_l$,
+        $\tau_{sl}$, whose non-empty open sets are unbounded;
+  \item $(-\infty,0)\in\tau_{sl}$ is not in $\tau_r$ or $\tau_{sr}$, and
+        $(0,\infty)\in\tau_{sr}$ is not in $\tau_l$ or $\tau_{sl}$.
+\end{itemize}
 
 \begin{lexercise}{5.5.4}{Squares and successors on $\N$}
 For the topologies $\tau=\{\varnothing,\N\}\cup\{A_n\}$, $A_n=\{1,\dots,n\}$,
@@ -111,11 +150,13 @@ Exercise~2.2, study the continuity of $f(x)=x^2$ and $g(x)=x+1$.
 For $\tau$ on both sides: $f^{-1}(A_n)=\{x:x^2\le n\}=A_{\lfloor\sqrt
 n\rfloor}$ and $g^{-1}(A_n)=A_{n-1}$ (empty for $n=1$): both continuous. For
 $\tau'$ on both sides: $f^{-1}(B_n)=B_{\lceil\sqrt n\rceil}$ and
-$g^{-1}(B_n)=B_{n-1}$ ($\N$ for $n=1$): both continuous. With $\tau$ on one
-side and $\tau'$ on the other, neither is continuous: the open sets of $\tau'$
-other than $\varnothing$ are infinite and those of $\tau$ other than $\N$ are
-finite, while $f^{-1}(A_1)=g^{-1}(A_2)=\{1\}$ and $f^{-1}(B_2)=B_2$,
-$g^{-1}(B_3)=B_2$.
+$g^{-1}(B_n)=B_{n-1}$ ($\N$ for $n=1$): both continuous. (Here
+$\lfloor s\rfloor$ is the largest integer $\le s$ and $\lceil s\rceil$ the
+smallest integer $\ge s$.) From $\tau'$ to $\tau$, neither is continuous:
+$A_1$ and $A_2$ are in $\tau$, but $f^{-1}(A_1)=g^{-1}(A_2)=\{1\}$ is not in
+$\tau'$, whose non-empty members are infinite. From $\tau$ to $\tau'$, neither
+is continuous: $B_2$ and $B_3$ are in $\tau'$, but $f^{-1}(B_2)=g^{-1}(B_3)=B_2$
+is not in $\tau$, whose members other than $\N$ are finite.
 
 \begin{lexercise}{5.5.5}{A projection from the included point topology}
 On $\R^2$ with the topology whose non-empty open sets are those containing
@@ -129,12 +170,14 @@ $y$-axis.
 
 \begin{lexercise}{5.5.6}{Projections of product bases}
 Show that the projections $(\R^2,\tau(\beta_1\times\beta_2))\to(\R,
-\tau(\beta_i))$ are continuous, for the bases $\beta_i$ of Exercise~2.1.
+\tau(\beta_i))$, $i=1,2$, are continuous, for the bases $\beta_i$ of
+Exercise~2.1.
 \end{lexercise}
 \solutionhead
 It suffices to pull back basic sets (Proposition~5.1.2). For $B\in\beta_1$,
 $p_1^{-1}(B)=B\times\R=\bigcup_{C\in\beta_2}B\times C$, a union of basic sets,
-since the members of $\beta_2$ cover $\R$. Similarly for $p_2$.
+since the members of $\beta_2$ cover $\R$. For $B\in\beta_2$,
+$p_2^{-1}(B)=\R\times B=\bigcup_{C\in\beta_1}C\times B$.
 
 \begin{lexercise}{5.5.7}{Uniform continuity by sequences}
 Show that $f\colon X\to Y$ between metric spaces is uniformly continuous iff
@@ -148,8 +191,9 @@ are $\eps>0$ and points $x_n$, $z_n$ with
 \[
   d(x_n,z_n)<\tfrac1n\quad\text{and}\quad d'(f(x_n),f(z_n))\ge\eps,
 \]
-a pair of sequences violating the condition. (This is
-Proposition~\bookref{uniform-continuity:prop:sequential} of the book.)
+a pair of sequences violating the condition. (The book states this test for maps
+that are \emph{not} uniformly continuous:
+Proposition~\bookref{uniform-continuity:prop:sequential}.)
 
 \begin{lexercise}{5.5.8}{Open sets as preimages}
 In a metric space, show that $O$ is open iff $O=f^{-1}(G)$ for some
@@ -157,7 +201,8 @@ continuous $f\colon X\to\R$ and open $G\subset\R$.
 \end{lexercise}
 \solutionhead
 Preimages of open sets under continuous maps are open. Conversely, if
-$O=X$ take $f=0$, $G=\R$; otherwise $f(x)=d(x,X\setminus O)$ is continuous
+$O=X$ take $f=0$, $G=\R$; otherwise $X\setminus O\ne\varnothing$, the function
+$f(x)=d(x,X\setminus O)$ is continuous
 (Exercise~5.11), and $f(x)>0$ iff $x\notin\cl{X\setminus O}=X\setminus O$; so
 $O=f^{-1}((0,\infty))$.
 
@@ -167,11 +212,12 @@ is closed, and find a non-metrizable space where this fails.
 \end{lexercise}
 \solutionhead
 The argument needs only the Hausdorff property. If $f(x)\ne x$, choose
-disjoint open $U\ni x$ and $V\ni f(x)$. On the neighbourhood $U\cap
-f^{-1}(V)$ of $x$, $f(z)\in V$ and $z\in U$, so $f(z)\ne z$. In the
-Sierpiński space $\{a,b\}$ with open sets $\varnothing,\{a\},X$, the constant
-map to $a$ is continuous and its fixed points form $\{a\}$, which is not
-closed.
+disjoint open $U\ni x$ and $V\ni f(x)$. For $z$ in the neighbourhood
+$U\cap f^{-1}(V)$ of $x$, we have $z\in U$ and $f(z)\in V$, so $f(z)\ne z$.
+Hence $\{x:f(x)\ne x\}$ is open. In the
+Sierpiński space $X=\{a,b\}$ with open sets $\varnothing,\{a\},X$, the constant
+map to $a$ is continuous, and its only fixed point is $a$; the set $\{a\}$ is
+not closed, since its complement $\{b\}$ is not open.
 
 \begin{lexercise}{5.5.10}{Indicator of the rationals}
 For the distance of 4.6.4, show that $f=\ind_\Q\colon(\R,d)\to(\R,d)$ is
@@ -180,8 +226,9 @@ continuous at $0$.
 \solutionhead
 For $r<1$, $B_r(0)=\{x\in\Q:\abs x<r\}$, since irrational points are at
 distance more than $1$ from $0$. On this ball $f=1=f(0)$. So $f$ is continuous
-at $0$. (In the same way, $B_r(x)\subset x+\Q$ for $r<1$, and $f$ is constant
-on $x+\Q$: $f$ is continuous everywhere.)
+at $0$. (It is even continuous at every $x\in\R$: for $r<1$, $B_r(x)\subset
+x+\Q$, and $x+\Q$ consists of rationals only or of irrationals only, so $f$ is
+constant on it.)
 
 \begin{lexercise}{5.5.11}{A map of a four-point space}
 On $X=\{a,b,c,d\}$ with open sets $\varnothing$, $X$, $\{a\}$, $\{b\}$,
@@ -215,9 +262,11 @@ counterexample with infinitely many closed sets.
 \end{lexercise}
 \solutionhead
 For $O$ open, $f^{-1}(O)=\bigcup_i(f|_{A_i})^{-1}(O)$, and each set in the
-union is open in $A_i$, hence in $X$ since $A_i$ is open. For finitely many
-closed $A_i$, argue with closed sets: $f^{-1}(F)$ is a finite union of sets
-closed in $A_i$, hence in $X$. With the closed sets $\{x\}$, $x\in\R$, every
+union is open in $A_i$, hence in $X$ since $A_i$ is open. Now let the $A_i$ be
+finitely many closed sets, and let $F\subset Y$ be closed. Then
+$f^{-1}(F)=\bigcup_i(f|_{A_i})^{-1}(F)$, a finite union; each of its members is
+closed in $A_i$, hence in $X$ since $A_i$ is closed. So $f^{-1}(F)$ is closed.
+With the closed sets $\{x\}$, $x\in\R$, every
 map has continuous restrictions, but the indicator of $(0,\infty)$ is not
 continuous. (The book's
 Proposition~\bookref{continuous-maps:prop:building}.)
@@ -226,7 +275,10 @@ Proposition~\bookref{continuous-maps:prop:building}.)
 Study the continuity of $\ind_A\colon X\to\R$.
 \end{lexercise}
 \solutionhead
-$\ind_A$ is continuous at $x$ iff it is constant near $x$, that is, iff
+$\ind_A$ takes only the values $0$ and $1$. If it is continuous at $x$, it is
+within $\frac12$ of $\ind_A(x)$, hence equal to $\ind_A(x)$, on a neighbourhood
+of $x$; conversely, a map that is constant on a neighbourhood of $x$ is
+continuous at $x$. So $\ind_A$ is continuous at $x$ iff
 $x\in\interior A$ or $x\in\interior{(X\setminus A)}$. So its points of
 discontinuity are exactly the points of $\bd A$, and $\ind_A$ is continuous
 iff $A$ is open and closed.
@@ -242,9 +294,12 @@ $\bd f^{-1}(B)\subset f^{-1}(\bd B)$.
 $f^{-1}(B)$. Conversely, for $B$ open, (i) gives $f^{-1}(B)\subset
 \operatorname{int}f^{-1}(B)$, so $f^{-1}(B)$ is open. (ii) is (i) for
 $Y\setminus B$, since $\operatorname{ext}B=\operatorname{int}(Y\setminus B)$
-and $f^{-1}(Y\setminus B)=X\setminus f^{-1}(B)$. (iii) If $f$ is continuous,
+and $f^{-1}(Y\setminus B)=X\setminus f^{-1}(B)$; and $Y\setminus B$ runs over
+all the subsets of $Y$ when $B$ does. (iii) If $f$ is continuous,
 $f^{-1}(\cl B)$ is closed and contains $f^{-1}(B)$, so $\cl{f^{-1}(B)}\subset
-f^{-1}(\cl B)$, and likewise for $Y\setminus B$; intersecting,
+f^{-1}(\cl B)$. For $Y\setminus B$ this reads $\cl{X\setminus f^{-1}(B)}\subset
+f^{-1}(\cl{Y\setminus B})$. Since $\bd S=\cl S\cap\cl{X\setminus S}$,
+intersecting the two inclusions gives
 $\bd f^{-1}(B)\subset f^{-1}(\bd B)$. Conversely, if $B$ is closed then
 $\bd B\subset B$, and (iii) gives $\bd f^{-1}(B)\subset f^{-1}(B)$: the set
 $f^{-1}(B)$ contains its boundary, so it is closed.
@@ -261,8 +316,8 @@ continuous, each of its open sets has open traces, hence belongs to the sum
 topology.
 
 \begin{lexercise}{5.5.17}{Continuous self-maps of $(\N,\tau)$}
-For $\tau=\{\varnothing,\N\}\cup\{A_n\}$, find the continuous maps
-$(\N,\tau)\to(\N,\tau)$.
+For $\tau=\{\varnothing,\N\}\cup\{A_n:n\in\N\}$, $A_n=\{1,\dots,n\}$, find the
+continuous maps $(\N,\tau)\to(\N,\tau)$.
 \end{lexercise}
 \solutionhead
 The open sets are the initial segments of $\N$ (with $\varnothing$ and $\N$).
@@ -277,7 +332,7 @@ Show that a proper affine subspace of $\R^n$, the sphere $S^n\subset
 \end{lexercise}
 \solutionhead
 In each case, every point $x$ of the set has points outside it arbitrarily
-close: $x+tv$ with $v$ orthogonal to the direction of the affine subspace;
+close: $x+tv$ with $v\ne0$ orthogonal to the direction of the affine subspace;
 $(1+t)x$ for the sphere; $((1+t)x_1,(1+t)x_2,x_3)$ for the cylinder
 $\{x_1^2+x_2^2=1\}$; with $t\ne0$ small.
 
@@ -285,7 +340,8 @@ $\{x_1^2+x_2^2=1\}$; with $t\ne0$ small.
 Show that the region bounded by a polygon in the plane is open.
 \end{lexercise}
 \solutionhead
-For a convex polygon, the open region is a finite intersection of open
+The region does not include the polygon itself.
+For a convex polygon, the region is a finite intersection of open
 half-planes $\{\ell_i>0\}$ with $\ell_i$ affine, hence open. In general, the
 polygon $P$ is compact, so $\R^2\setminus P$ is open, and the region bounded
 by $P$ is a component of it (the bounded one); components of open subsets of

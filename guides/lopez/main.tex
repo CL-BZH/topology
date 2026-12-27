@@ -18,8 +18,9 @@
 % A suggested exercise of López solved in full, restated in our words:
 %   \begin{lexercise}{2.7.1}{Topologies on three points} ... \end{lexercise}
 %   \solutionhead ...
+% (the statement stays on the page where its solution begins)
 \newtcolorbox{lexercise}[2]{bookbox=bookdef,
-  title={#1\ifstrempty{#2}{}{\ (#2)}}}
+  title={#1\ifstrempty{#2}{}{\ (#2)}}, after={\par\nobreak\vskip4pt}}
 \newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
 
 \renewcommand{\theequation}{\thechapter.\arabic{equation}}
@@ -64,10 +65,15 @@ book}. For each chapter of López it has four parts.
 for the Euclidean (usual) topology, $\tau_D$, $\tau_T$, $\tau_{CF}$ for the
 discrete, trivial (indiscrete) and cofinite topologies, $\tau_S$ for the
 Sorgenfrey topology, $\tau_r$ and $\tau_{sr}$ for the right order topology
-(basis $[a,\infty)$) and the strictly right order topology (basis
-$(a,\infty)$), $\tau_l$, $\tau_{sl}$ for their left analogues, $\mathscr
-U_x$ for the neighbourhoods of $x$, $\tau_{|A}$ for the relative topology,
-and ``basis'' where the book says ``base''.
+(basis: the rays $[a,\infty)$, $a\in\R$) and the strictly right order topology
+(basis: the rays $(a,\infty)$), $\tau_l$, $\tau_{sl}$ for their left analogues,
+$\tau_{Sl}$ for the left Sorgenfrey topology (basis: the intervals $(a,b]$),
+$\mathscr U_x$ for the neighbourhoods of $x$, $\tau_{|A}$ for the relative
+topology, $B_r(x)$ for the open ball, and ``basis'' where the book says
+``base''. The exterior of $A$ is $\operatorname{ext}A=\operatorname{int}
+(X\setminus A)$; his $\operatorname{Bd}(A)$ is the boundary $\bd A$ of the book,
+and $A'$ is the set of accumulation points of $A$. As in the book, $\N$ starts
+at $1$.
 
 \tableofcontents
 
