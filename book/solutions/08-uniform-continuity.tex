@@ -3,19 +3,26 @@
 
 % ---------------------------------------------------------------------
 \solution{uniform-continuity:exr:which}
-\emph{$x\sin x$ on $\R$: not uniformly continuous.} Let $x_n=2\pi n$ and
+\emph{$x\sin x$ on $\R$: not uniformly continuous.} Near $2\pi n$ the slope
+of the function is close to $2\pi n$, so a step $\frac1n$ changes the value by
+about $2\pi$. Let $x_n=2\pi n$ and
 $y_n=2\pi n+\frac1n$. Then $x_n\sin x_n=0$ and
-$y_n\sin y_n=(2\pi n+\frac1n)\sin\frac1n\to2\pi$, since $n\sin\frac1n\to1$.
+$y_n\sin y_n=(2\pi n+\frac1n)\sin\frac1n
+=2\pi\cdot n\sin\frac1n+\frac1n\sin\frac1n\to2\pi$, since
+$n\sin\frac1n=\frac{\sin(1/n)}{1/n}\to1$ and $\frac1n\sin\frac1n\to0$.
 So $\abs{y_n\sin y_n-x_n\sin x_n}\ge1$ for all $n$ from some $N$ on, while
 $y_n-x_n\to0$. Apply
 Proposition~\ref*{book-uniform-continuity:prop:sequential} with $\eps=1$
-to the sequences $(x_n)_{n\ge N}$, $(y_n)_{n\ge N}$. Hence it is not Lipschitz
-either.
+to the sequences $(x_n)_{n\ge N}$, $(y_n)_{n\ge N}$: the function is not
+uniformly continuous. It is not Lipschitz either, because Lipschitz maps are
+uniformly continuous
+(p.~\pageref*{book-uniform-continuity:prop:lipschitz-uniform} of the book).
 
 \emph{$\sin(x^2)$ on $\R$: not uniformly continuous.} Let
 $x_n=\sqrt{2\pi n}$ and $y_n=\sqrt{2\pi n+\frac\pi2}$. Then
-$y_n-x_n=\frac{\pi/2}{y_n+x_n}\to0$, while $\sin(y_n^2)-\sin(x_n^2)=1$.
-Hence it is not Lipschitz either.
+$y_n-x_n=\frac{y_n^2-x_n^2}{y_n+x_n}=\frac{\pi/2}{y_n+x_n}\to0$, while
+$\sin(y_n^2)-\sin(x_n^2)=\sin(2\pi n+\frac\pi2)-\sin(2\pi n)=1$. By the same
+proposition the function is not uniformly continuous, hence not Lipschitz.
 
 \emph{$\frac{\sin x}x$ on $(0,\infty)$: Lipschitz.} Its derivative is
 $g'(x)=\frac{x\cos x-\sin x}{x^2}$. For $x\ge1$,
@@ -23,51 +30,70 @@ $\abs{g'(x)}\le\frac{x+1}{x^2}\le2$. For $0<x<1$, write
 $x\cos x-\sin x=\int_0^x(\cos t-t\sin t-\cos t)\,dt=-\int_0^xt\sin t\,dt$,
 whose absolute value is at most $\int_0^xt\,dt=\frac{x^2}2$; so
 $\abs{g'(x)}\le\frac12$. So $g'$ is bounded and $g$ is Lipschitz
-(Theorem~\ref*{book-uniform-continuity:thm:mvt}).
+(Theorem~\ref*{book-uniform-continuity:thm:mvt}~(i)), hence uniformly
+continuous.
 
 \emph{$x\log x$ on $(0,1]$: uniformly continuous, not Lipschitz.} Setting
 $h(0)=0$ extends $h(x)=x\log x$ to a continuous function on $[0,1]$ (since
 $x\log x\to0$ as $x\to0^+$), which is uniformly continuous by
 Theorem~\ref*{book-uniform-continuity:thm:heine-cantor}; so is its
-restriction. Its derivative $\log x+1$ is unbounded on $(0,1]$, so it is not
-Lipschitz.
+restriction. Its derivative $\log x+1$ tends to $-\infty$ as $x\to0$, so it is unbounded on
+$(0,1]$; therefore, by
+Theorem~\ref*{book-uniform-continuity:thm:mvt}~(i), $h$ is not Lipschitz.
 
 % ---------------------------------------------------------------------
 \solution{uniform-continuity:exr:periodic}
-Let $p>0$ be a period and $\eps>0$. By
+Let $p>0$ be a period: $f(x+p)=f(x)$ for all $x$. Let $\eps>0$. By
 Theorem~\ref*{book-uniform-continuity:thm:heine-cantor}, $f$ is uniformly
-continuous on $[0,2p]$; let $\delta\in(0,p]$ work there. Let
-$\abs{x-y}<\delta$, say $x\le y$. Translating both by the same multiple of
-$p$ does not change $f(x)$ and $f(y)$, so we may assume $x\in[0,p)$; then
-$y<x+\delta\le2p$, so $x,y\in[0,2p]$ and $\abs{f(x)-f(y)}<\eps$.
+continuous on $[0,2p]$: there is $\delta>0$ with $\abs{f(u)-f(v)}<\eps$ for all
+$u,v\in[0,2p]$ with $\abs{u-v}<\delta$, and we may take $\delta\le p$.
+
+Let $x\le y$ in $\R$ with $y-x<\delta$. There is $m\in\Z$ with
+$mp\le x<(m+1)p$. Put $u=x-mp$ and $v=y-mp$. Then $0\le u<p$ and
+$u\le v<u+\delta<2p$, so $u,v\in[0,2p]$ and $\abs{u-v}=\abs{x-y}<\delta$. Since
+$p$ is a period, $f(x)=f(u)$ and $f(y)=f(v)$, so
+$\abs{f(x)-f(y)}=\abs{f(u)-f(v)}<\eps$. (We work on $[0,2p]$ and not on $[0,p]$
+because two close points can lie on the two sides of a multiple of $p$.)
 
 % ---------------------------------------------------------------------
 \solution{uniform-continuity:exr:uniform-limit}
 Let $f_n\to f$ uniformly, each $f_n$ uniformly continuous, and $\eps>0$.
-Choose $n$ with $e(f_n(x),f(x))<\frac\eps3$ for all $x$, and $\delta$ for
-$f_n$ and $\frac\eps3$. If $d(x,y)<\delta$, then
+By uniform convergence there is $n$ with $e(f_n(x),f(x))<\frac\eps3$ for all
+$x$. This $f_n$ is uniformly continuous: there is $\delta>0$ with
+$e(f_n(x),f_n(y))<\frac\eps3$ whenever $d(x,y)<\delta$. If $d(x,y)<\delta$, then
 \[
   e(f(x),f(y))\le e(f(x),f_n(x))+e(f_n(x),f_n(y))+e(f_n(y),f(y))<\eps .
 \]
 
 If each $f_n$ is $L$-Lipschitz, then for all $x,y$ and $n$,
-$e(f(x),f(y))\le e(f(x),f_n(x))+L\,d(x,y)+e(f_n(y),f(y))$, and the outer
-terms tend to $0$. So $e(f(x),f(y))\le L\,d(x,y)$. This argument uses only
+$e(f(x),f(y))\le e(f(x),f_n(x))+L\,d(x,y)+e(f_n(y),f(y))$, and the first
+and the last term tend to $0$ as $n\to\infty$. Weak inequalities pass to the
+limit (Lemma~\ref*{book-convergence:lem:inequalities}); therefore
+$e(f(x),f(y))\le L\,d(x,y)$. This argument uses only
 pointwise convergence (at the two points $x$ and $y$): a pointwise limit of
 $L$-Lipschitz maps is $L$-Lipschitz.
 
 % ---------------------------------------------------------------------
 \solution{uniform-continuity:exr:matrix}
 \emph{$\norm\cdot_\infty$.} Let $R=\max_i\sum_j\abs{a_{ij}}$. For every $x$,
-$\abs{(Ax)_i}\le\sum_j\abs{a_{ij}}\abs{x_j}\le R\norm x_\infty$, so
-$\norm A\le R$. If $i$ attains the maximum, let $x_j=\operatorname{sign}a_{ij}$
+$\abs{(Ax)_i}\le\sum_j\abs{a_{ij}}\abs{x_j}\le R\norm x_\infty$ for each
+$i$, so $\norm{Ax}_\infty\le R\norm x_\infty$ and $\norm A\le R$. If $i$ attains the maximum, let $x_j=\operatorname{sign}a_{ij}$
 (with $\operatorname{sign}0=0$); then $\norm x_\infty\le1$ and
-$(Ax)_i=\sum_j\abs{a_{ij}}=R$, so $\norm A\ge R$ (if $A=0$ both are $0$).
+$(Ax)_i=\sum_ja_{ij}\operatorname{sign}a_{ij}=\sum_j\abs{a_{ij}}=R$, so
+$\norm{Ax}_\infty\ge R$ and
+$\norm A=\sup_{\norm x_\infty\le1}\norm{Ax}_\infty\ge R$
+(Proposition~\ref*{book-uniform-continuity:prop:operator-norm}~(ii)).
 
 \emph{$\norm\cdot_1$.} Let $K=\max_j\sum_i\abs{a_{ij}}$. Then
 $\norm{Ax}_1\le\sum_i\sum_j\abs{a_{ij}}\abs{x_j}=\sum_j\abs{x_j}
-\sum_i\abs{a_{ij}}\le K\norm x_1$. If $j$ attains the maximum, the unit
-vector $e_j$ gives $\norm{Ae_j}_1=\sum_i\abs{a_{ij}}=K$.
+\sum_i\abs{a_{ij}}\le K\norm x_1$, so $\norm A\le K$. If $j$ attains the
+maximum, the basis vector $e_j$ has $\norm{e_j}_1=1$, and $Ae_j$ is the $j$-th
+column of $A$: $\norm{Ae_j}_1=\sum_i\abs{a_{ij}}=K$, so $\norm A\ge K$.
+
+For instance, for $A=\begin{pmatrix}1&-2\\3&2\end{pmatrix}$ the first norm is
+$\max\{1+2,3+2\}=5$ (largest row sum), reached at $x=(1,1)$ with $Ax=(-1,5)$;
+the second is $\max\{1+3,2+2\}=4$ (largest column sum), reached at $e_1$ with
+$Ae_1=(1,3)$.
 
 % ---------------------------------------------------------------------
 \solution{uniform-continuity:exr:holder}
@@ -100,9 +126,13 @@ The affine map $x\mapsto W_ix+b_i$ is $\norm{W_i}$-Lipschitz:
 \[
   \norm{(W_ix+b_i)-(W_iy+b_i)}_2=\norm{W_i(x-y)}_2\le\norm{W_i}\norm{x-y}_2 .
 \]
-The coordinatewise map $u\mapsto(\sigma(u_1),\dots,\sigma(u_m))$ is
-$1$-Lipschitz, since
-$\sum_l\abs{\sigma(u_l)-\sigma(v_l)}^2\le\sum_l\abs{u_l-v_l}^2$.
+This uses $\norm{Wv}_2\le\norm W\norm v_2$
+(Proposition~\ref*{book-uniform-continuity:prop:operator-norm}~(i)). Applying
+$\sigma$ to each coordinate is a $1$-Lipschitz map: for vectors $u$ and $v$ of
+the same size,
+\[
+  \sum_l\abs{\sigma(u_l)-\sigma(v_l)}^2\le\sum_l\abs{u_l-v_l}^2 .
+\]
 $F$ is a composition of these maps, so by
 Proposition~\ref*{book-uniform-continuity:prop:operations}~(i) its Lipschitz
 constant is at most the product $\norm{W_k}\cdot1\cdot\norm{W_{k-1}}\cdots
@@ -110,7 +140,8 @@ constant is at most the product $\norm{W_k}\cdot1\cdot\norm{W_{k-1}}\cdots
 
 % ---------------------------------------------------------------------
 \solution{uniform-continuity:exr:mcshane}
-\emph{$F$ is real-valued.} Fix $a_0\in A$. For $a\in A$, $f(a)\ge
+\emph{$F$ is real-valued.} The infimum must not be $-\infty$. Fix $a_0\in A$. For $a\in A$, since $f$ is $L$-Lipschitz and by the triangle inequality,
+$f(a)\ge
 f(a_0)-L\,d(a,a_0)\ge f(a_0)-L\,d(a,x)-L\,d(x,a_0)$, so
 $f(a)+L\,d(x,a)\ge f(a_0)-L\,d(x,a_0)$. Hence $F(x)\ge f(a_0)-L\,d(x,a_0)>
 -\infty$, and $F(x)\le f(a_0)+L\,d(x,a_0)<\infty$.
@@ -121,4 +152,10 @@ so $F(x)=f(x)$.
 
 \emph{$F$ is $L$-Lipschitz.} For $x,y\in X$ and $a\in A$,
 $f(a)+L\,d(x,a)\le f(a)+L\,d(y,a)+L\,d(x,y)$. Taking the infimum over $a$,
-$F(x)\le F(y)+L\,d(x,y)$; by symmetry, $\abs{F(x)-F(y)}\le L\,d(x,y)$.
+$F(x)\le F(y)+L\,d(x,y)$. This holds for all $x,y\in X$, so also with $x$ and
+$y$ exchanged: $F(y)\le F(x)+L\,d(x,y)$. The two inequalities give
+$\abs{F(x)-F(y)}\le L\,d(x,y)$.
+
+For instance, let $X=\R$, $A=\{0,2\}$, $f(0)=f(2)=0$ and $L=1$. Then
+$F(x)=\min\{\abs x,\abs{x-2}\}$, which is $0$ on $A$ and $1$ at $x=1$, with
+slope $1$ or $-1$ between these points and outside $[0,2]$.
