@@ -463,7 +463,7 @@ have it.
   \draw[dashed,bookexample] (0.4,0.3333) -- (12.6,0.3333) node[right,font=\scriptsize] {$\frac13$};
 \end{tikzpicture}
 \caption{The box $\prod_n(-\frac1n,\frac1n)$ of \cref{products:ex:box} (vertical
-bars, one per coordinate) and the point $x^{(3)}=(\frac13,\frac13,\dots)$ (dots). Each
+bars, one per coordinate, end points not included) and the point $x^{(3)}=(\frac13,\frac13,\dots)$ (dots). Each
 coordinate $\frac13$ is small, but from $n=3$ on it lies outside the bar
 $(-\frac1n,\frac1n)$; the same happens for every $x^{(k)}$ from $n=k$ on. So no
 $x^{(k)}$ is in the box, and $x^{(k)}\not\to0$ in the box topology, although
@@ -735,7 +735,7 @@ neighbourhood of $\mathbf1$ meets $A$; hence $\mathbf1\in\cl A$.
   \draw[->,gray] (-0.03,0) -- (1.08,0) node[right,font=\small,black] {$t$};
   \draw[->,gray] (0,-0.25) -- (0,1.45);
   \node[font=\scriptsize,left] at (0,1) {$1$};
-  \node[font=\scriptsize,left] at (0,0) {$0$};
+  \node[font=\scriptsize,below left] at (0,0) {$0$};
   \draw[thick,bookaccent] (0,1) -- (1,1);
   \node[bookaccent,font=\small,right] at (1.0,1) {$\mathbf 1$};
   \draw[very thick,bookexample] (0,0) -- (1,0);
@@ -797,13 +797,30 @@ $F\ge F_0$; hence it converges to $1$.
 A stochastic process indexed by $S$, for example a Gaussian process prior
 over regression functions $f\colon\R^d\to\R$, is a random element of the
 product $\R^S$. Kolmogorov's extension theorem builds its distribution on
-$\R^S$ from consistent finite-dimensional marginals, using exactly the product
-structure: the basic sets of the product topology restrict finitely many
-coordinates. The price is that events like ``$f$ is continuous'' involve
-uncountably many coordinates and are not even measurable in this
-construction. To work with continuous functions one has to show, under
-conditions on the process, that it has a continuous version, living in the much
-smaller space $\Cont(\R^d)$.
+$\R^S$ from consistent finite-dimensional marginals (O.~Kallenberg,
+\emph{Foundations of Modern Probability}, 3rd edition, Springer,
+Theorem~8.23). As in the product topology, the building blocks restrict
+finitely many coordinates: probabilities are defined for the sets obtained
+from the sets $\{f:f(s)\in B\}$, with $s\in S$ and $B\subset\R$ a Borel set,
+by complements and countable unions. Each set obtained in this way restricts
+only countably many coordinates. The price, for $S=\R^d$, is that the event
+``$f$ is continuous'' is not one of these sets. Indeed, take a set that
+restricts only countably many coordinates and contains a continuous function
+$f$: changing the value of $f$ at one other coordinate gives a function that
+is still in the set and is not continuous. So this event has no probability in
+the construction.
+
+To work with continuous functions one has to show, under conditions on the
+process $X$, that it has a continuous version: a process $Y$ with continuous
+paths and $Y_s=X_s$ with probability $1$, for each $s\in\R^d$. It is
+enough that $\mathbb E\bigl[\abs{X_s-X_t}^a\bigr]\le C\norm{s-t}^{d+b}$ for all
+$s,t\in\R^d$ (Euclidean norm), with constants $a,b,C>0$ (same book, Theorem~4.23). For
+instance, let $X$ be the centred Gaussian process with covariance
+$\exp(-\frac12\norm{s-t}^2)$. The variance of $X_s-X_t$ is
+$v=2-2\exp(-\frac12\norm{s-t}^2)\le\norm{s-t}^2$, and
+$\mathbb E\bigl[(X_s-X_t)^{2m}\bigr]=C_mv^m\le C_m\norm{s-t}^{2m}$ with
+$C_m=1\cdot3\cdots(2m-1)$. An integer $m>\frac d2$ gives the condition with
+$a=2m$ and $b=2m-d$.
 \end{mlthread}
 
 % =====================================================================
@@ -860,16 +877,16 @@ a basic open set of $S$ containing the point $(x,-x)$ of $L$
 \begin{tikzpicture}[scale=1.1]
   \draw[->,gray] (-2.4,0) -- (2.9,0);
   \draw[->,gray] (0,-2.0) -- (0,2.3);
-  \fill[bookdef!20] (-1.5,1.5) rectangle (-0.6,2.4); \draw[bookdef] (-0.6,1.5) -- (-0.6,2.4) -- (-1.5,2.4); \draw[thick,bookdef] (-1.5,2.4) -- (-1.5,1.5) -- (-0.6,1.5); \fill[bookpitfall] (-1.5,1.5) circle (1.6pt);
-  \fill[bookdef!20] (-0.4,0.4) rectangle (0.5,1.3); \draw[bookdef] (0.5,0.4) -- (0.5,1.3) -- (-0.4,1.3); \draw[thick,bookdef] (-0.4,1.3) -- (-0.4,0.4) -- (0.5,0.4); \fill[bookpitfall] (-0.4,0.4) circle (1.6pt);
-  \fill[bookdef!20] (0.7,-0.7) rectangle (1.6,0.2); \draw[bookdef] (1.6,-0.7) -- (1.6,0.2) -- (0.7,0.2); \draw[thick,bookdef] (0.7,0.2) -- (0.7,-0.7) -- (1.6,-0.7); \fill[bookpitfall] (0.7,-0.7) circle (1.6pt);
-  \fill[bookdef!20] (1.6,-1.6) rectangle (2.5,-0.7); \draw[bookdef] (2.5,-1.6) -- (2.5,-0.7) -- (1.6,-0.7); \draw[thick,bookdef] (1.6,-0.7) -- (1.6,-1.6) -- (2.5,-1.6); \fill[bookpitfall] (1.6,-1.6) circle (1.6pt);
+  \fill[bookdef!20] (-1.5,1.5) rectangle (-0.6,2.4); \draw[bookdef,densely dashed] (-0.6,1.5) -- (-0.6,2.4) -- (-1.5,2.4); \draw[thick,bookdef] (-1.5,2.4) -- (-1.5,1.5) -- (-0.6,1.5); \fill[bookpitfall] (-1.5,1.5) circle (1.6pt);
+  \fill[bookdef!20] (-0.4,0.4) rectangle (0.5,1.3); \draw[bookdef,densely dashed] (0.5,0.4) -- (0.5,1.3) -- (-0.4,1.3); \draw[thick,bookdef] (-0.4,1.3) -- (-0.4,0.4) -- (0.5,0.4); \fill[bookpitfall] (-0.4,0.4) circle (1.6pt);
+  \fill[bookdef!20] (0.7,-0.7) rectangle (1.6,0.2); \draw[bookdef,densely dashed] (1.6,-0.7) -- (1.6,0.2) -- (0.7,0.2); \draw[thick,bookdef] (0.7,0.2) -- (0.7,-0.7) -- (1.6,-0.7); \fill[bookpitfall] (0.7,-0.7) circle (1.6pt);
+  \fill[bookdef!20] (1.6,-1.6) rectangle (2.5,-0.7); \draw[bookdef,densely dashed] (2.5,-1.6) -- (2.5,-0.7) -- (1.6,-0.7); \draw[thick,bookdef] (1.6,-0.7) -- (1.6,-1.6) -- (2.5,-1.6); \fill[bookpitfall] (1.6,-1.6) circle (1.6pt);
   \draw[thick,bookpitfall] (-2.0,2.0) -- (2.0,-2.0) node[below right,font=\small] {$L$};
 \end{tikzpicture}
 \caption{The antidiagonal $L=\{(x,-x)\}$ in the Sorgenfrey plane
 (\cref{products:thm:sorgenfrey-plane}). A basic open set
-$[x,x+1)\times[-x,-x+1)$ (shaded, drawn smaller for clarity; thick edges belong
-to it, thin ones do not) has
+$[x,x+1)\times[-x,-x+1)$ (green, drawn smaller for clarity; the solid edges
+belong to it, without their far end points, and the dashed ones do not) has
 its corner $(x,-x)$ on $L$ and no other point of $L$, since $L$ goes down to the
 right while the square goes up and to the right from its corner. So every point
 of $L$ is isolated in $L$.}
@@ -949,18 +966,30 @@ of $L$, and the half-open square $U_x$ touches $L$ only at its corner.
 % =====================================================================
 \begin{sources}
 \textbf{López.} His Chapter~7: the product of two spaces (Definition~7.1.1),
-Euclidean spaces (Theorem~7.1.3), products of metric spaces (7.1.4),
-subspaces of products (7.1.5), continuity into products (Section~7.2, with
-Corollaries~7.2.2--7.2.4), and infinite products with the box topology
-(Section~7.3, Definitions~7.3.2--7.3.5).
+its bases, interiors and closures (Proposition~7.1.2), Euclidean spaces
+(Theorem~7.1.3), products of two metric spaces (Theorem~7.1.4), subspaces of
+products (Theorem~7.1.5), projections and continuity into products
+(Theorem~7.2.1, Corollary~7.2.2), products of maps (Corollary~7.2.4), and
+infinite products with the box topology (Section~7.3, Definitions~7.3.2,
+7.3.3 and~7.3.5). Among his worked exercises: the diagonal map and the box
+topology (7.9, 7.10), interiors of infinite products (7.11), the
+antidiagonal of the Sorgenfrey plane (7.14), countable products of metric
+spaces (7.18) and pointwise convergence (7.20).
 
-\textbf{McCluskey \& McMaster.} Their Chapter~5: bases (5.1--5.12),
-finite products (Definitions~5.14--5.19), product theorems (5.24--5.29), and
-infinite products (Definitions~5.31--5.34).
+\textbf{McCluskey \& McMaster.} Their Chapter~5: bases (5.1--5.7), finite
+products (Definitions~5.14 and~5.17, Theorem~5.19), closures of products
+(Lemma~5.26), separable products (Proposition~5.27), and infinite products
+(Definitions~5.31 and~5.32, Theorem~5.34). Their ``open box'' restricts finitely
+many coordinates: it is a basic set of the product topology, not of the box
+topology. The Sorgenfrey plane is in their Essential Exercise~75.
 
-\textbf{Ó Searcóid.} Finite products of metric spaces with conserving metrics
-(his 4.5); his Note~8.8.6 states that the product topology is the smallest
-making the projections continuous, and warns about infinite products.
+\textbf{Ó Searcóid.} Finite products of metric spaces: their topology
+(Theorem~4.5.1, Definition~4.5.2), coordinatewise convergence
+(Theorem~6.5.1), continuity into a product (Theorem~8.8.2) and slices
+(Example~8.8.5). His Question~6.5.2 shows that the supremum metric on
+$[0,1]^\N$ does not give coordinatewise convergence. His Note~8.8.6 states
+that the product topology is the smallest making the projections continuous,
+and warns about infinite products.
 \end{sources}
 
 \begin{chaptersummary}
