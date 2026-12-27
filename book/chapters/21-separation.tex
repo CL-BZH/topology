@@ -483,11 +483,11 @@ spaces are normal. Every product of compact Hausdorff spaces is compact
 (\cref{products:prop:properties}~(ii)); by part~(ii), it is normal.
 
 For normal spaces in general, part (iv) covers only the \emph{closed} subspaces,
-and other subspaces can fail to be normal: \cref{separation:ex:not-hereditary} finds
-one in a cube $[0,1]^I$. The standard example is the ``deleted
-Tychonoff plank'' inside a compact Hausdorff space
-(Steen and Seebach, \emph{Counterexamples in Topology}, Counterexamples~86
-and~87). The product of two normal spaces can also fail to be normal: this is
+and other subspaces can fail to be normal: in \cref{separation:ex:not-hereditary},
+one point is removed from a product of two compact spaces. The classical
+example is the ``deleted Tychonoff plank'' (Steen and Seebach,
+\emph{Counterexamples in Topology}, Counterexamples~86 and~87), which has the
+same form and uses spaces of ordinal numbers. The product of two normal spaces can also fail to be normal: this is
 \cref{separation:thm:sorgenfrey-plane} below. By contrast, the Hausdorff
 property and regularity pass to all subspaces and all products
 (\cref{products:prop:properties}~(ii) and its proof,
@@ -606,15 +606,95 @@ Therefore $S$ is completely regular.
 More generally, products of completely regular spaces are completely
 regular (\cref{separation:exr:cube}).
 
-\begin{example}[A normal space with a subspace that is not normal]
+\Needspace{30\baselineskip}
+\begin{example}[Normal spaces with a subspace that is not normal]
 \label{separation:ex:not-hereditary}
-The Sorgenfrey plane $S$ is completely regular, so, by
-\cref{separation:exr:cube}, $S$ is homeomorphic to a subspace $S'$ of a cube
-$[0,1]^I$. The cube is compact (\cref{compactness:thm:tychonoff}) and
-Hausdorff (\cref{products:prop:properties}~(ii)); therefore, by
-\cref{separation:thm:normal}~(ii), $[0,1]^I$ is normal. The subspace $S'$ is
-not normal, because $S$ is not (\cref{separation:thm:sorgenfrey-plane}). By
-\cref{separation:thm:normal}~(iv), $S'$ is not closed in the cube.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{A plank without its corner.} Let $D$ be an uncountable set with
+        the discrete topology, for instance the set $\R$, and let
+        $D^*=D\cup\{p\}$ and $\N^*=\N\cup\{q\}$ be the one-point
+        compactifications of $D$ and of $\N$
+        (\cref{compactness:def:alexandroff}). A set containing $p$ is open in
+        $D^*$ if and only if its complement in $D^*$ is finite, and in the same
+        way for $q$ and $\N^*$. The spaces $D^*$ and $\N^*$ are compact and
+        Hausdorff (\cref{compactness:thm:alexandroff}); so the product
+        $T=D^*\times\N^*$ is compact (\cref{compactness:thm:tychonoff}) and
+        Hausdorff (\cref{products:prop:properties}~(ii)), and therefore, by
+        \cref{separation:thm:normal}~(ii), $T$ is normal.
+
+        Remove the corner: let $T_0=T\setminus\{(p,q)\}$. The two edges that met
+        in the corner are
+        \[
+          A=\{p\}\times\N=T_0\cap(\{p\}\times\N^*)
+          \qquad\text{and}\qquad
+          B=D\times\{q\}=T_0\cap(D^*\times\{q\}) .
+        \]
+        They are closed in $T_0$ and disjoint (\cref{separation:fig:plank}). We
+        show that open sets cannot separate them.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.72cm,y=0.9cm]
+  \def\rows{0/1,1.15/2,1.95/3,2.5/4,2.88/5}
+  % points of U in the rows (blue), points outside U (hollow)
+  \foreach \y/\n in \rows {
+    \foreach \x in {1,...,9} {\fill[bookaccent] (\x,\y) circle (2.1pt);}
+    \node[font=\small,bookaccent] at (10,\y) {$\cdots$};
+    \fill[bookdef] (11.2,\y) circle (2.2pt);
+  }
+  \foreach \x/\y in {2/0,5/0,7/1.15,1/1.95,3/1.95,8/2.5,4/2.88}
+    {\filldraw[fill=white,draw=black!70] (\x,\y) circle (2.2pt);}
+  \foreach \x in {1,...,9} {\node[font=\scriptsize,black!60] at (\x,3.28) {$\vdots$};
+    \fill[bookpitfall] (\x,3.75) circle (2.2pt);}
+  \node[font=\small,bookpitfall] at (10,3.75) {$\cdots$};
+  \node[font=\scriptsize,black!60] at (11.2,3.28) {$\vdots$};
+  \draw[black!70,thick] (11.2,3.75) circle (2.6pt);
+  \draw[bookexample,thick,rounded corners=3pt] (5.72,-0.3) rectangle (6.28,4.02);
+  \node[font=\small,bookexample] at (6,-0.58) {$x$};
+  \node[font=\small,anchor=east] at (0.35,0) {$1$};
+  \node[font=\small,anchor=east] at (0.35,1.15) {$2$};
+  \node[font=\small,anchor=east] at (0.35,1.95) {$3$};
+  \node[font=\small,anchor=east] at (0.35,3.75) {$q$};
+  \node[font=\small] at (11.2,-0.38) {$p$};
+  \node[font=\small,bookpitfall] at (3,4.15) {$B=D\times\{q\}$};
+  \node[font=\small,bookdef,anchor=west] at (11.55,1.15) {$A=\{p\}\times\N$};
+  \node[font=\small,black!70,anchor=west] at (11.55,3.75) {$(p,q)$ removed};
+\end{tikzpicture}
+\caption{The space $T_0$ of \cref{separation:ex:not-hereditary}~(a), with a few
+points of $D$ from left to right. An open set $U\supset A$ contains every row
+except finitely many points (points of $U$ blue, exceptions hollow). Only
+countably many columns have an exception; the column of $x$ (orange) has none.}
+\label{separation:fig:plank}
+\end{figure}
+
+        Let $U\supset A$ and
+        $V\supset B$ be open in $T_0$; they are open in $T$, because $T_0$ is
+        open in $T$.
+        \begin{itemize}
+          \item \emph{Row $n$.} The point $(p,n)$ is in $U$; so there is an open
+                set $W_n\ni p$ of $D^*$ with $W_n\times\{n\}\subset U$. The set
+                $F_n=D\setminus W_n$ is finite: except for finitely many points,
+                the whole row $n$ is in $U$.
+          \item \emph{One column in $U$.} The set $\bigcup_{n\in\N}F_n$ is
+                countable, and $D$ is uncountable; so there is a point $x\in D$
+                that is in no $F_n$. Then $(x,n)\in U$ for every $n\in\N$.
+          \item \emph{The top of this column.} The point $(x,q)$ is in $V$; so
+                $(x,n)\in V$ for all $n$ except finitely many. For such an $n$,
+                $(x,n)\in U\cap V$.
+        \end{itemize}
+        So $U\cap V\ne\varnothing$, and $T_0$ is not normal. The
+        uncountability of $D$ is essential: for $D=\N$, the space $T_0$ is a
+        subspace of the product $\N^*\times\N^*$ of two metrizable spaces
+        (\cref{compactness:ex:alexandroff}~(b)); hence $T_0$ is metrizable, and
+        therefore normal.
+  \item \emph{The Sorgenfrey plane in a cube.} The Sorgenfrey plane $S$ is
+        completely regular, so, by \cref{separation:exr:cube}, $S$ is
+        homeomorphic to a subspace $S'$ of a cube $[0,1]^I$. The cube is compact
+        and Hausdorff, hence normal, like $T$ in (a). The subspace $S'$ is not
+        normal, because $S$ is not (\cref{separation:thm:sorgenfrey-plane}).
+\end{enumerate}
+By \cref{separation:thm:normal}~(iv), $T_0$ is not closed in $T$, nor $S'$ in
+the cube.
 \end{example}
 
 % =====================================================================
