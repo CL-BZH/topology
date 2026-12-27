@@ -177,9 +177,9 @@ studied in \cref{continuous-maps:sec:homeomorphisms}.
   \draw[very thick,bookdef] (0,-0.55) -- (2.3,-0.55);
   \draw[thick,bookdef,fill=white] (0,-0.55) circle (2.2pt);
   \node[bookdef,font=\small,anchor=west] at (2.35,-0.55) {$\{f>\frac12\}=(0,\infty)$};
-  \draw[very thick,bookpitfall] (-2.2,-0.9) -- (0,-0.9);
-  \fill[bookpitfall] (0,-0.9) circle (2.2pt);
-  \node[bookpitfall,font=\small,anchor=west] at (2.35,-0.9) {$\{f<\frac12\}=(-\infty,0]$};
+  \draw[very thick,bookpitfall] (-2.2,-1.05) -- (0,-1.05);
+  \fill[bookpitfall] (0,-1.05) circle (2.2pt);
+  \node[bookpitfall,font=\small,anchor=west] at (2.35,-1.05) {$\{f<\frac12\}=(-\infty,0]$};
 \end{tikzpicture}
 \caption{The graph (blue) of $f=\ind_{(0,\infty)}$, with $f(0)=0$ (filled
 dot) and the level $a=\frac12$ (dashed orange). The set $\{f>\frac12\}$
@@ -313,7 +313,8 @@ $F\subset X$.
 Let $f\colon X\to Y$ be a bijection between topological spaces. Then
 $f^{-1}$ is continuous iff $f$ is open, and $f$ is open iff it is closed.
 So $f$ is a homeomorphism iff, for every $U\subset X$, $f(U)$ is open
-exactly when $U$ is open, and a continuous bijection is a homeomorphism iff it is open, iff it is closed.
+exactly when $U$ is open, and a continuous bijection is a homeomorphism iff it
+is open, iff it is closed.
 \end{proposition}
 
 \begin{proof}
@@ -528,15 +529,26 @@ $(0,1)$. Hollow dots are points that do not belong to the set.}
 \end{figure}
 
 \begin{mlthread}[Normalizing flows and topology]
-A normalizing flow is an invertible network $T\colon\R^n\to\R^n$, a
-diffeomorphism and in particular a homeomorphism, that pushes a simple
-distribution (a Gaussian) to the data distribution. Topological invariants
-then constrain what can be represented exactly: the image of $\R^n$ is
-homeomorphic to $\R^n$, so it is connected, and $T$ cannot map the
-Gaussian's support onto a data set supported on two separate components.
-In practice flows approximate such targets by squeezing mass into thin
-bridges, with very large Lipschitz constants. Augmenting the dimension or
-using mixtures of flows are ways around the obstruction.
+A normalizing flow models data as $T(Z)$, with $Z$ a standard Gaussian vector
+of $\R^n$ and $T\colon\R^n\to\R^n$ a diffeomorphism, in particular a
+homeomorphism. Let $A,B\subset\R^n$ be disjoint closed sets, for instance two
+separate groups of data, such that $T(Z)$ lies in $A$ and in $B$ with positive
+probabilities. The image $T(\R^n)$ is connected
+(\cref{connectedness:thm:image}) and meets $A$ and $B$, so it is not contained
+in $A\cup B$. Therefore the open set $G=\R^n\setminus(A\cup B)$ has a non-empty
+open preimage, and $T(Z)$ lies in the gap $G$ with positive probability. Only
+the continuity of $T$ was used: adding coordinates to $Z$ and projecting after
+the flow does not remove the obstruction.
+
+The gap can have a small probability, at a price. Let $n=1$, let $T$ be
+increasing, and let $T(Z)$ lie in $(-\infty,-1]$, $(-1,1)$, $[1,\infty)$ with
+probabilities $0.495$, $0.01$, $0.495$. Then $T$ maps onto $(-1,1)$ the interval
+$(-v,v)$ that contains $Z$ with probability $0.01$. Here $v\approx0.0125$ and
+$T(v)-T(-v)=2$, so the Lipschitz constant of $T$ is at least
+$\frac2{2v}\approx80$. A mixture of two flows avoids the price: taking
+$\frac12Z-3$ or $\frac12Z+3$ at random, with probability $\frac12$ each, leaves
+$(-1,1)$ a probability of about $3\cdot10^{-5}$, and both maps have Lipschitz
+constant $\frac12$.
 \end{mlthread}
 
 % =====================================================================
@@ -587,7 +599,7 @@ including $x=0$: $0\in tK$ for every $t>0$, so $\mu(0)=0$.
     \draw[thick,bookaccent] (0,0) circle (1);
     \fill (0,0) circle (1.1pt) node[below left,font=\small] {$0$};
     \draw[dashed] (0,0) -- (25:2.0);
-    \fill (25:{0.75/1.1304}) circle (1.3pt) node[below=1pt,font=\small] {$h(x)$};
+    \fill (25:{0.75/1.1304}) circle (1.3pt) node[above left,font=\small,inner sep=2pt] {$h(x)$};
     \fill[bookpitfall] (25:1) circle (1.4pt);
   \end{scope}
   \draw[->,thick] (2.0,-0.6) to[bend right=20] node[below,font=\small] {$h$} (3.0,-0.6);
@@ -726,6 +738,7 @@ So $\sigma$ is a continuous bijection from $S^n\setminus\{N\}$ onto $\R^n$
 with continuous inverse $\tau$.
 \end{proof}
 
+\Needspace{18\baselineskip}
 Geometrically, $\sigma(x)$ is the point where the line through $N$ and $x$
 meets the hyperplane $x_{n+1}=0$
 (\cref{continuous-maps:fig:stereographic}): the point $N+t(x-N)$ of this
@@ -743,9 +756,9 @@ infinity: this is the one-point compactification of \cref{ch:compactness}.
   % x at angle -40 deg; sigma = cos/(1-sin)
   \pgfmathsetmacro{\c}{cos(-40)} \pgfmathsetmacro{\s}{sin(-40)}
   \pgfmathsetmacro{\y}{\c/(1-\s)}
-  \draw[bookpitfall] (0,1) -- (\y,0);
+  \draw[bookpitfall] (0,1) -- (\c,\s);
   \fill[bookpitfall] (\c,\s) circle (1.4pt) node[below right,font=\small] {$x$};
-  \fill[bookpitfall] (\y,0) circle (1.4pt) node[below,font=\small] {$\sigma(x)$};
+  \fill[bookpitfall] (\y,0) circle (1.4pt) node[below left,font=\small] {$\sigma(x)$};
   \pgfmathsetmacro{\cc}{cos(60)} \pgfmathsetmacro{\ss}{sin(60)}
   \pgfmathsetmacro{\yy}{\cc/(1-\ss)}
   \draw[bookdef] (0,1) -- (\yy,0);
@@ -789,21 +802,21 @@ of $Y$.
   \item $t\mapsto(\cos t,\sin t)$ from $[0,2\pi)$ onto the circle is a
         continuous injection and not an embedding: its inverse is not
         continuous at the point $(1,0)$ (\cref{continuity:ex:homeo}~(c)).
-  \item The ``figure eight'' $t\mapsto(\sin2t,\sin t)$ on $(-\pi,\pi)$ is a
+  \item \begin{keeptogether}
+        The ``figure eight'' $t\mapsto(\sin2t,\sin t)$ on $(-\pi,\pi)$ is a
         continuous injection into $\R^2$ and not an embedding
         (\cref{continuous-maps:fig:eight,continuous-maps:exr:eight}).
-\end{enumerate}
-\end{example}
-
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=6.5cm,height=6.5cm,xmin=-1.2,xmax=1.2,ymin=-1.2,ymax=1.2,
-  axis lines=middle,axis equal image,xtick={-1,1},ytick={-1,1},tick label style={font=\scriptsize}]
+  axis lines=middle,axis equal image,xtick={-1,1},ytick=\empty,tick label style={font=\scriptsize}]
   \addplot[thick,bookaccent] coordinates {(0.0400,-0.0200) (0.0712,-0.0356) (0.1023,-0.0512) (0.1333,-0.0668) (0.1641,-0.0823) (0.1948,-0.0979) (0.2253,-0.1134) (0.2556,-0.1289) (0.2857,-0.1444) (0.3155,-0.1598) (0.3449,-0.1752) (0.3741,-0.1905) (0.4028,-0.2058) (0.4312,-0.2211) (0.4591,-0.2363) (0.4866,-0.2514) (0.5137,-0.2665) (0.5402,-0.2815) (0.5662,-0.2964) (0.5916,-0.3113) (0.6165,-0.3261) (0.6408,-0.3408) (0.6644,-0.3554) (0.6874,-0.3700) (0.7098,-0.3844) (0.7314,-0.3988) (0.7523,-0.4131) (0.7725,-0.4272) (0.7920,-0.4413) (0.8107,-0.4552) (0.8285,-0.4691) (0.8456,-0.4828) (0.8619,-0.4964) (0.8773,-0.5099) (0.8918,-0.5233) (0.9055,-0.5365) (0.9183,-0.5496) (0.9302,-0.5626) (0.9412,-0.5754) (0.9513,-0.5881) (0.9605,-0.6007) (0.9687,-0.6131) (0.9760,-0.6253) (0.9823,-0.6374) (0.9877,-0.6494) (0.9921,-0.6612) (0.9955,-0.6728) (0.9980,-0.6842) (0.9995,-0.6955) (1.0000,-0.7067) (0.9996,-0.7176) (0.9981,-0.7284) (0.9957,-0.7390) (0.9924,-0.7494) (0.9880,-0.7597) (0.9827,-0.7697) (0.9765,-0.7796) (0.9693,-0.7893) (0.9611,-0.7988) (0.9520,-0.8081) (0.9420,-0.8172) (0.9311,-0.8261) (0.9193,-0.8348) (0.9065,-0.8433) (0.8929,-0.8515) (0.8784,-0.8596) (0.8631,-0.8675) (0.8469,-0.8751) (0.8299,-0.8826) (0.8121,-0.8898) (0.7935,-0.8968) (0.7741,-0.9036) (0.7539,-0.9102) (0.7331,-0.9166) (0.7115,-0.9227) (0.6892,-0.9286) (0.6663,-0.9343) (0.6427,-0.9397) (0.6184,-0.9449) (0.5936,-0.9499) (0.5682,-0.9547) (0.5422,-0.9592) (0.5158,-0.9635) (0.4888,-0.9676) (0.4613,-0.9714) (0.4334,-0.9750) (0.4050,-0.9783) (0.3763,-0.9815) (0.3472,-0.9843) (0.3178,-0.9870) (0.2880,-0.9893) (0.2580,-0.9915) (0.2277,-0.9934) (0.1972,-0.9951) (0.1665,-0.9965) (0.1357,-0.9977) (0.1047,-0.9986) (0.0736,-0.9993) (0.0424,-0.9998) (0.0112,-1.0000) (-0.0200,-1.0000) (-0.0512,-0.9997) (-0.0823,-0.9992) (-0.1134,-0.9984) (-0.1444,-0.9974) (-0.1752,-0.9961) (-0.2058,-0.9946) (-0.2363,-0.9929) (-0.2665,-0.9909) (-0.2964,-0.9887) (-0.3261,-0.9862) (-0.3554,-0.9835) (-0.3844,-0.9806) (-0.4131,-0.9774) (-0.4413,-0.9740) (-0.4691,-0.9704) (-0.4964,-0.9665) (-0.5233,-0.9623) (-0.5496,-0.9580) (-0.5754,-0.9534) (-0.6007,-0.9486) (-0.6253,-0.9435) (-0.6494,-0.9382) (-0.6728,-0.9327) (-0.6955,-0.9270) (-0.7176,-0.9210) (-0.7390,-0.9148) (-0.7597,-0.9084) (-0.7796,-0.9017) (-0.7988,-0.8949) (-0.8172,-0.8878) (-0.8348,-0.8805) (-0.8515,-0.8730) (-0.8675,-0.8653) (-0.8826,-0.8574) (-0.8968,-0.8492) (-0.9102,-0.8409) (-0.9227,-0.8323) (-0.9343,-0.8236) (-0.9449,-0.8146) (-0.9547,-0.8055) (-0.9635,-0.7961) (-0.9714,-0.7866) (-0.9783,-0.7769) (-0.9843,-0.7669) (-0.9893,-0.7568) (-0.9934,-0.7465) (-0.9965,-0.7361) (-0.9986,-0.7254) (-0.9998,-0.7146) (-1.0000,-0.7036) (-0.9992,-0.6924) (-0.9974,-0.6810) (-0.9946,-0.6695) (-0.9909,-0.6579) (-0.9862,-0.6460) (-0.9806,-0.6340) (-0.9740,-0.6219) (-0.9665,-0.6096) (-0.9580,-0.5971) (-0.9486,-0.5845) (-0.9382,-0.5718) (-0.9270,-0.5589) (-0.9148,-0.5459) (-0.9017,-0.5328) (-0.8878,-0.5195) (-0.8730,-0.5061) (-0.8574,-0.4926) (-0.8409,-0.4789) (-0.8236,-0.4652) (-0.8055,-0.4513) (-0.7866,-0.4373) (-0.7669,-0.4232) (-0.7465,-0.4091) (-0.7254,-0.3948) (-0.7036,-0.3804) (-0.6810,-0.3659) (-0.6579,-0.3513) (-0.6340,-0.3367) (-0.6096,-0.3219) (-0.5845,-0.3071) (-0.5589,-0.2922) (-0.5328,-0.2773) (-0.5061,-0.2622) (-0.4789,-0.2471) (-0.4513,-0.2320) (-0.4232,-0.2168) (-0.3948,-0.2015) (-0.3659,-0.1862) (-0.3367,-0.1708) (-0.3071,-0.1554) (-0.2773,-0.1400) (-0.2471,-0.1245) (-0.2168,-0.1090) (-0.1862,-0.0935) (-0.1554,-0.0780) (-0.1245,-0.0624) (-0.0935,-0.0468) (-0.0624,-0.0312) (-0.0312,-0.0156) (0.0000,0.0000) (0.0312,0.0156) (0.0624,0.0312) (0.0935,0.0468) (0.1245,0.0624) (0.1554,0.0780) (0.1862,0.0935) (0.2168,0.1090) (0.2471,0.1245) (0.2773,0.1400) (0.3071,0.1554) (0.3367,0.1708) (0.3659,0.1862) (0.3948,0.2015) (0.4232,0.2168) (0.4513,0.2320) (0.4789,0.2471) (0.5061,0.2622) (0.5328,0.2773) (0.5589,0.2922) (0.5845,0.3071) (0.6096,0.3219) (0.6340,0.3367) (0.6579,0.3513) (0.6810,0.3659) (0.7036,0.3804) (0.7254,0.3948) (0.7465,0.4091) (0.7669,0.4232) (0.7866,0.4373) (0.8055,0.4513) (0.8236,0.4652) (0.8409,0.4789) (0.8574,0.4926) (0.8730,0.5061) (0.8878,0.5195) (0.9017,0.5328) (0.9148,0.5459) (0.9270,0.5589) (0.9382,0.5718) (0.9486,0.5845) (0.9580,0.5971) (0.9665,0.6096) (0.9740,0.6219) (0.9806,0.6340) (0.9862,0.6460) (0.9909,0.6579) (0.9946,0.6695) (0.9974,0.6810) (0.9992,0.6924) (1.0000,0.7036) (0.9998,0.7146) (0.9986,0.7254) (0.9965,0.7361) (0.9934,0.7465) (0.9893,0.7568) (0.9843,0.7669) (0.9783,0.7769) (0.9714,0.7866) (0.9635,0.7961) (0.9547,0.8055) (0.9449,0.8146) (0.9343,0.8236) (0.9227,0.8323) (0.9102,0.8409) (0.8968,0.8492) (0.8826,0.8574) (0.8675,0.8653) (0.8515,0.8730) (0.8348,0.8805) (0.8172,0.8878) (0.7988,0.8949) (0.7796,0.9017) (0.7597,0.9084) (0.7390,0.9148) (0.7176,0.9210) (0.6955,0.9270) (0.6728,0.9327) (0.6494,0.9382) (0.6253,0.9435) (0.6007,0.9486) (0.5754,0.9534) (0.5496,0.9580) (0.5233,0.9623) (0.4964,0.9665) (0.4691,0.9704) (0.4413,0.9740) (0.4131,0.9774) (0.3844,0.9806) (0.3554,0.9835) (0.3261,0.9862) (0.2964,0.9887) (0.2665,0.9909) (0.2363,0.9929) (0.2058,0.9946) (0.1752,0.9961) (0.1444,0.9974) (0.1134,0.9984) (0.0823,0.9992) (0.0512,0.9997) (0.0200,1.0000) (-0.0112,1.0000) (-0.0424,0.9998) (-0.0736,0.9993) (-0.1047,0.9986) (-0.1357,0.9977) (-0.1665,0.9965) (-0.1972,0.9951) (-0.2277,0.9934) (-0.2580,0.9915) (-0.2880,0.9893) (-0.3178,0.9870) (-0.3472,0.9843) (-0.3763,0.9815) (-0.4050,0.9783) (-0.4334,0.9750) (-0.4613,0.9714) (-0.4888,0.9676) (-0.5158,0.9635) (-0.5422,0.9592) (-0.5682,0.9547) (-0.5936,0.9499) (-0.6184,0.9449) (-0.6427,0.9397) (-0.6663,0.9343) (-0.6892,0.9286) (-0.7115,0.9227) (-0.7331,0.9166) (-0.7539,0.9102) (-0.7741,0.9036) (-0.7935,0.8968) (-0.8121,0.8898) (-0.8299,0.8826) (-0.8469,0.8751) (-0.8631,0.8675) (-0.8784,0.8596) (-0.8929,0.8515) (-0.9065,0.8433) (-0.9193,0.8348) (-0.9311,0.8261) (-0.9420,0.8172) (-0.9520,0.8081) (-0.9611,0.7988) (-0.9693,0.7893) (-0.9765,0.7796) (-0.9827,0.7697) (-0.9880,0.7597) (-0.9924,0.7494) (-0.9957,0.7390) (-0.9981,0.7284) (-0.9996,0.7176) (-1.0000,0.7067) (-0.9995,0.6955) (-0.9980,0.6842) (-0.9955,0.6728) (-0.9921,0.6612) (-0.9877,0.6494) (-0.9823,0.6374) (-0.9760,0.6253) (-0.9687,0.6131) (-0.9605,0.6007) (-0.9513,0.5881) (-0.9412,0.5754) (-0.9302,0.5626) (-0.9183,0.5496) (-0.9055,0.5365) (-0.8918,0.5233) (-0.8773,0.5099) (-0.8619,0.4964) (-0.8456,0.4828) (-0.8285,0.4691) (-0.8107,0.4552) (-0.7920,0.4413) (-0.7725,0.4272) (-0.7523,0.4131) (-0.7314,0.3988) (-0.7098,0.3844) (-0.6874,0.3700) (-0.6644,0.3554) (-0.6408,0.3408) (-0.6165,0.3261) (-0.5916,0.3113) (-0.5662,0.2964) (-0.5402,0.2815) (-0.5137,0.2665) (-0.4866,0.2514) (-0.4591,0.2363) (-0.4312,0.2211) (-0.4028,0.2058) (-0.3741,0.1905) (-0.3449,0.1752) (-0.3155,0.1598) (-0.2857,0.1444) (-0.2556,0.1289) (-0.2253,0.1134) (-0.1948,0.0979) (-0.1641,0.0823) (-0.1333,0.0668) (-0.1023,0.0512) (-0.0712,0.0356) (-0.0400,0.0200)};
   \addplot[only marks,mark=*,mark size=1.6pt,bookpitfall] coordinates {(-0.2955,0.1494) (0.2955,-0.1494)};
   \node[bookpitfall,font=\scriptsize,anchor=south] at (axis cs:-0.3,0.2) {$t\approx\pi$};
-  \node[bookpitfall,font=\scriptsize,anchor=north] at (axis cs:0.3,-0.2) {$t\approx-\pi$};
+  \node[bookpitfall,font=\scriptsize,anchor=north west,inner sep=1pt] at (axis cs:0.05,-0.28) {$t\approx-\pi$};
+  \node[font=\scriptsize,anchor=south west,inner sep=2pt] at (axis cs:0,1) {$1$};
+  \node[font=\scriptsize,anchor=north west,inner sep=2pt] at (axis cs:0,-1) {$-1$};
   \draw[thin] (axis cs:0,0) -- (axis cs:0.06,0.3);
   \node[font=\scriptsize,anchor=south west,inner sep=1pt] at (axis cs:0.05,0.3) {$t=0$};
 \end{axis}
@@ -815,6 +828,9 @@ also approach the origin. So $\gamma(t)\to\gamma(0)$ without $t\to0$: the invers
 of $\gamma$ is not continuous, and $\gamma$ is not an embedding.}
 \label{continuous-maps:fig:eight}
 \end{figure}
+        \end{keeptogether}
+\end{enumerate}
+\end{example}
 
 \begin{proposition*}[Open or closed continuous injections are embeddings]
 \pagelabel{continuous-maps:prop:open-injection}
@@ -929,6 +945,7 @@ initial topology, generated by these sets, is the coarsest topology containing
 them.
 \end{proof}
 
+\Needspace{18\baselineskip}
 Continuity of a map \emph{into} $X$ is then tested through the $f_i$
 (\cref{continuous-maps:fig:initial}).
 
@@ -1041,17 +1058,24 @@ Proposition~5.2.2, the pasting lemma Theorem~5.2.5, Euclidean spaces
 Section~5.3. Homeomorphisms are his Chapter~6: Definition~6.1.1, criteria
 Theorems~6.1.2--6.1.3, open intervals Theorem~6.1.7, the classification of
 intervals Theorem~6.1.9, invariants Section~6.2, constructions in Euclidean
-spaces Section~6.3 (affine maps, radial maps, balls and $\R^n$
-Example~6.15, annuli and cylinders Example~6.18), embeddings and open maps
-Section~6.4 (Definitions~6.4.1, 6.4.3). His Theorem~6.1.6 states that $\R^m$
-and $\R^n$ are homeomorphic only if $m=n$, proved for small dimensions.
+spaces Section~6.3 (affine maps, balls and $\R^n$ Example~6.15, annuli and
+cylinders Example~6.18, a sphere without a point Example~6.20), embeddings and
+open maps Section~6.4 (Definitions~6.4.1, 6.4.3). His Theorem~6.1.6 states that
+$\R^m$ and $\R^n$ are homeomorphic only if $m=n$; he proves it when one of the
+dimensions is $1$ (Theorem~8.2.2) or $2$ (Example~11.8). Initial topologies are
+in his Exercise~2.7.7 (one map) and Section~7.4 (a family of maps, before
+Exercise~7.7).
 
-\textbf{McCluskey \& McMaster.} Continuity is Definition~3.1 with
-Lemma~3.2, homeomorphisms and open and closed maps follow in their
-Chapter~3.
+\textbf{McCluskey \& McMaster.} Their Chapter~3: continuity (Definition~3.1,
+with the criteria of Lemma~3.2), compositions and restrictions
+(Lemmas~3.4--3.6), homeomorphisms (Definition~3.8), open and closed maps
+(Definitions~3.12) and the bijective case (Proposition~3.14,
+Corollary~3.15).
 
-\textbf{Ó Searcóid.} Open and closed maps are his Section~8.4,
-homeomorphisms his Section~13.6.
+\textbf{Ó Searcóid.} For metric spaces: open and closed maps are his
+Section~8.4, where Question~8.4.2 gives maps with some of these properties and
+not the others, and homeomorphisms his Section~13.6 (Definition~13.6.1,
+Theorem~13.6.2).
 \end{sources}
 
 \begin{chaptersummary}
