@@ -72,7 +72,7 @@ Let $z\in X$. The following are equivalent:
   \fill[bookdef!20] (1.5,1.1) circle (0.55);
   \draw[bookdef,dashed] (1.5,1.1) circle (0.55);
   \fill (1.5,1.1) circle (1.4pt) node[below] {$z$};
-  \draw[->,bookdef] (1.5,1.1) -- ++(120:0.55) node[pos=0.55,left,font=\small] {$\delta$};
+  \draw[->,bookdef] (1.5,1.1) -- ++(25:0.55) node[pos=0.45,above,font=\small] {$\delta$};
   \begin{scope}[xshift=6.3cm]
     \draw[thick,gray] plot[smooth cycle,tension=0.8] coordinates
       {(0,0) (2.6,0.1) (3,1.6) (1.8,2.7) (-0.2,2.1)};
@@ -82,8 +82,8 @@ Let $z\in X$. The following are equivalent:
     \fill[bookdef!30] plot[smooth cycle,tension=0.9] coordinates
       {(1.0,1.0) (1.75,0.85) (2.0,1.45) (1.5,1.9) (0.95,1.6)};
     \fill (1.4,1.3) circle (1.4pt) node[below] {$f(z)$};
-    \draw[->,bookaccent] (1.4,1.3) -- ++(200:0.95) node[pos=0.6,below,font=\small] {$\eps$};
-    \draw[bookdef,thin] (1.8,1.0) -- (2.75,0.35) node[right,font=\small] {$f(\ball z\delta)$};
+    \draw[->,bookaccent] (1.4,1.3) -- ++(165:0.95) node[pos=0.68,above,font=\small] {$\eps$};
+    \draw[bookdef,thin] (1.8,1.0) -- (3.2,0.3) node[right=-1pt,font=\small] {$f(\ball z\delta)$};
   \end{scope}
   \draw[->,thick] (3.4,1.3) to[bend left=20] node[above] {$f$} (6.0,1.3);
 \end{tikzpicture}
@@ -619,7 +619,7 @@ at their common point $0$ (red dot); the glued map $\max\{0,x\}$ is
 continuous. Right: the pieces $(-\infty,0)$ and $[0,\infty)$ cover $\R$
 and each restriction is constant, but the first piece is not closed and
 the second is not open; the glued map jumps at $0$
-(\cref{continuity:ex:gluing}~(a) and~(c)).}
+(left: \cref{continuity:ex:gluing}~(c); right: \cref{continuity:ex:gluing}~(a)).}
 \label{continuity:fig:gluing}
 \end{figure}
 
@@ -807,9 +807,11 @@ A map that is not bijective can be open without being closed: see
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=6cm,height=4.6cm,xmin=-1.15,xmax=1.15,ymin=-6,ymax=6,
-  axis lines=middle,xtick={-1,1},ytick={-4,4},tick label style={font=\small},
+\begin{axis}[width=6cm,height=4.6cm,xmin=-1.4,xmax=1.4,ymin=-6,ymax=6,
+  axis lines=middle,xtick=\empty,ytick={-4,4},tick label style={font=\small},
   clip=true]
+  \node[font=\small,anchor=north east] at (axis cs:-1,0) {$-1$};
+  \node[font=\small,anchor=north west] at (axis cs:1,0) {$1$};
   \addplot[thick,bookaccent,domain=-0.86:0.86,samples=150] {x/(1-abs(x))};
   \draw[dashed,gray] (axis cs:-1,-6) -- (axis cs:-1,6);
   \draw[dashed,gray] (axis cs:1,-6) -- (axis cs:1,6);
@@ -1006,19 +1008,23 @@ sets (Definition~8.1.2) and lists the $\eps$--$\delta$, ball and sequence
 forms in Theorem~8.1.1; limits of functions are 8.2, global criteria
 Theorem~8.3.1, open and closed maps 8.4, compositions 8.5.1, restrictions
 8.6.1, unions 8.7.1 (each piece disjoint from the closure of the union of the
-others), maps into products 8.8.2, bounded continuous functions and their
-closedness 8.9.2--8.9.3, and the separation of closed sets by a continuous
-function Example~8.3.12. Linear maps are not treated in his chapter.
+others), maps into products 8.8.2, sums and products of real functions Example~8.8.4,
+bounded continuous functions 8.9.1, uniform limits 8.9.2 and closedness 8.9.3,
+and the separation of closed sets by a continuous function Example~8.3.12.
+Linear maps are in his Chapter~9 (Example~9.4.7), homeomorphisms in his
+Section~13.6.
 
 \textbf{López.} Continuity in topological spaces is his Chapter~5:
 Definition~5.1.1, the equivalences of Theorem~5.1.3, sequences
-(Proposition~5.1.5), the pasting lemma (Theorem~5.2.5), and continuity in
-Euclidean spaces (Section~5.3). Homeomorphisms and open maps are his
-Chapter~6.
+(Proposition~5.1.5), the pasting lemma (Theorem~5.2.5), continuity in
+Euclidean spaces (Section~5.3) and uniform limits of bounded continuous maps
+(Exercise~5.17). Homeomorphisms, topological invariants, and open and closed
+maps are in his Chapter~6 (Sections~6.1, 6.2 and~6.4).
 
-\textbf{McCluskey \& McMaster.} Metric continuity is Definition~1.13;
-topological continuity is Definition~3.1, with the closed-set and closure
-criteria in Lemma~3.2.
+\textbf{McCluskey \& McMaster.} Metric continuity is Definition~1.13, with the
+open-set and sequence criteria in Lemmas~1.14 and~1.15; topological continuity
+is Definition~3.1, with the closed-set and closure criteria in Lemma~3.2.
+Homeomorphisms and topological properties are Definition~3.8.
 \end{sources}
 
 \begin{chaptersummary}
