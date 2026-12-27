@@ -3,9 +3,15 @@
 
 % ---------------------------------------------------------------------
 \solution{boundedness:exr:two-limits}
-\emph{$f_n(x)=\frac x{1+nx^2}$ on $\R$: uniformly to $0$.} Since
-$1+nx^2\ge2\sqrt n\abs x$ (the inequality $(1-\sqrt n\abs x)^2\ge0$),
-$\abs{f_n(x)}\le\frac1{2\sqrt n}$ for every $x$, and $\frac1{2\sqrt n}\to0$.
+\emph{$f_n(x)=\frac x{1+nx^2}$ on $\R$: uniformly to $0$.} From
+$0\le(1-\sqrt n\abs x)^2=1-2\sqrt n\abs x+nx^2$ we get
+$1+nx^2\ge2\sqrt n\abs x$. So, for $x\ne0$,
+\[
+  \abs{f_n(x)}=\frac{\abs x}{1+nx^2}\le\frac{\abs x}{2\sqrt n\abs x}
+  =\frac1{2\sqrt n},
+\]
+and $f_n(0)=0$. Hence $\sup_{x\in\R}\abs{f_n(x)-0}\le\frac1{2\sqrt n}\to0$: the
+convergence to $0$ is uniform, and in particular pointwise.
 
 \emph{$g_n(x)=nxe^{-nx}$ on $[0,\infty)$: pointwise but not uniformly.}
 $g_n(0)=0$ for every $n$. For $t>0$, $e^t\ge1+t+\frac{t^2}2>\frac{t^2}2$,
@@ -18,41 +24,80 @@ so the suprema do not tend to $0$.
 
 % ---------------------------------------------------------------------
 \solution{boundedness:exr:products}
-For every $x$,
-$\abs{(f_n+g_n)(x)-(f+g)(x)}\le\sup\abs{f_n-f}+\sup\abs{g_n-g}$, and the
-right side tends to $0$.
+Write $\alpha_n=\sup_{x\in S}\abs{f_n(x)-f(x)}$ and
+$\beta_n=\sup_{x\in S}\abs{g_n(x)-g(x)}$; by hypothesis $\alpha_n\to0$ and
+$\beta_n\to0$.
 
-Suppose $\abs f\le M$ and $\abs g\le M'$ on $S$. For $n$ large,
-$\sup\abs{f_n-f}\le1$, so $\abs{f_n}\le M+1$, and
+\emph{Sums.} For every $x\in S$,
 \[
-  \abs{f_ng_n-fg}\le\abs{f_n}\,\abs{g_n-g}+\abs g\,\abs{f_n-f}
-  \le(M+1)\sup\abs{g_n-g}+M'\sup\abs{f_n-f}\to0 .
+  \abs{(f_n+g_n)(x)-(f+g)(x)}\le\abs{f_n(x)-f(x)}+\abs{g_n(x)-g(x)}
+  \le\alpha_n+\beta_n .
 \]
-Without boundedness: $f_n(x)=x$ converges uniformly to $f(x)=x$ (the
-distance is $0$), and $g_n=\frac1n$ to $0$; but $f_ng_n(x)=\frac xn$, whose
-pointwise limit is $0$, and $\sup_x\abs{\frac xn}=\infty$ for every $n$.
+So the supremum of the left side over $x\in S$ is at most $\alpha_n+\beta_n$,
+which tends to $0$: $f_n+g_n\to f+g$ uniformly.
+
+\emph{Products.} Suppose $\abs{f(x)}\le M$ and $\abs{g(x)}\le M'$ for every
+$x\in S$. For all large $n$, $\alpha_n\le1$, so
+$\abs{f_n(x)}\le\abs{f_n(x)-f(x)}+\abs{f(x)}\le1+M$. We subtract and add
+$f_n(x)g(x)$:
+\[
+  f_n(x)g_n(x)-f(x)g(x)
+  =f_n(x)\bigl(g_n(x)-g(x)\bigr)+g(x)\bigl(f_n(x)-f(x)\bigr),
+\]
+so, for all large $n$ and every $x\in S$,
+\[
+  \abs{f_n(x)g_n(x)-f(x)g(x)}\le(M+1)\beta_n+M'\alpha_n .
+\]
+The right side does not depend on $x$ and tends to $0$; hence $f_ng_n\to fg$
+uniformly.
+
+\emph{Without boundedness.} On $\R$, $f_n(x)=x$ converges uniformly to $f(x)=x$
+(all the distances are $0$), and $g_n(x)=\frac1n$ converges uniformly to $0$.
+But $f_n(x)g_n(x)=\frac xn$ has the pointwise limit $0$, the only possible
+uniform limit (Proposition~\ref*{book-boundedness:prop:uniform}~(i)), and
+$\sup_{x\in\R}\abs{\frac xn}=\infty$ for every $n$. So $(f_ng_n)$ does not
+converge uniformly. Here $f$ is not bounded.
 
 % ---------------------------------------------------------------------
 \solution{boundedness:exr:intervals}
-For $x\in\R$, $\dist(x,[c,d])=\max\{c-x,\,x-d,\,0\}$. For $x\in[a,b]$,
-$c-x\le c-a$ and $x-d\le b-d$, with equality at $x=a$ and $x=b$
-respectively; so $\sup_{x\in[a,b]}\dist(x,[c,d])=\max\{c-a,\,b-d,\,0\}$.
-Exchanging the roles, $\sup_{y\in[c,d]}\dist(y,[a,b])=\max\{a-c,\,d-b,\,0\}$.
-The larger of the two is
+\emph{Distance to an interval.} If $x<c$, the nearest point of $[c,d]$ is $c$,
+at distance $c-x$; if $x>d$, it is $d$, at distance $x-d$; if $c\le x\le d$,
+the distance is $0$. In the three cases
 \[
-  \max\{c-a,\ a-c,\ b-d,\ d-b,\ 0\}=\max\{\abs{a-c},\abs{b-d}\},
+  \dist(x,[c,d])=\max\{c-x,\,x-d,\,0\},
+\]
+because the numbers among $c-x$ and $x-d$ that are not the distance are $\le0$.
+
+\emph{From $[a,b]$ to $[c,d]$.} For $x\in[a,b]$, $c-x\le c-a$ and
+$x-d\le b-d$, so $\dist(x,[c,d])\le\max\{c-a,\,b-d,\,0\}$. This bound is
+reached: $\dist(a,[c,d])\ge c-a$, $\dist(b,[c,d])\ge b-d$, and all distances
+are $\ge0$. So
+\[
+  \sup_{x\in[a,b]}\dist(x,[c,d])=\max\{c-a,\,b-d,\,0\}.
+\]
+
+\emph{From $[c,d]$ to $[a,b]$.} The formula just proved holds for any two
+intervals; with $[a,b]$ and $[c,d]$ exchanged it gives
+$\sup_{y\in[c,d]}\dist(y,[a,b])=\max\{a-c,\,d-b,\,0\}$.
+
+\emph{Conclusion.} The Hausdorff distance is the larger of the two suprema:
+\[
+  h([a,b],[c,d])=\max\{c-a,\ a-c,\ b-d,\ d-b,\ 0\}
+  =\max\{\abs{a-c},\abs{b-d}\},
 \]
 since $\max\{t,-t\}=\abs t\ge0$.
 
 % ---------------------------------------------------------------------
 \solution{boundedness:exr:hausdorff-limit}
-$K$ and $I_k$ are non-empty, closed and bounded. Since $K\subset I_k$,
-$\dist(y,I_k)=0$ for $y\in K$. Let $x\in I_k$; it lies in one of the
-intervals $J$ of $I_k$, of length $3^{-k}$. The end points of $J$ belong to
-$K$ (Proposition~\ref*{book-closure-interior:prop:cantor}), and $x$ is within
-$\frac12\cdot3^{-k}$ of one of them. So $\dist(x,K)\le\frac12\cdot3^{-k}$
-for every $x\in I_k$. Both suprema in the definition of $h(I_k,K)$ are
-therefore at most $\frac12\cdot3^{-k}$, and
+$K$ and $I_k$ belong to $\mathcal F(\R)$: they are non-empty subsets of $[0,1]$,
+hence bounded; $I_k$ is closed, as a union of finitely many closed intervals,
+and $K=\bigcap_kI_k$ is closed, as an intersection of closed sets. Since
+$K\subset I_k$, $\dist(y,I_k)=0$ for $y\in K$. Let $x\in I_k$; it lies in one
+of the intervals $J$ of $I_k$, of length $3^{-k}$. The end points of $J$ belong
+to $K$ (Proposition~\ref*{book-closure-interior:prop:cantor}), and $x$ is
+within $\frac12\cdot3^{-k}$ of one of them. So
+$\dist(x,K)\le\frac12\cdot3^{-k}$ for every $x\in I_k$. Both suprema in the
+definition of $h(I_k,K)$ are therefore at most $\frac12\cdot3^{-k}$, and
 $h(I_k,K)\le\frac12\cdot3^{-k}\le3^{-k}\to0$.
 
 % ---------------------------------------------------------------------
@@ -62,14 +107,20 @@ whose midpoint is $\frac{2j-1}{2m}$, so $\abs{t-\frac{2j-1}{2m}}\le
 \frac1{2m}$. Given $x\in[0,1]^2$, choose such a midpoint for each
 coordinate; the grid point $g$ obtained satisfies $d_2(x,g)\le
 \sqrt{2\cdot\frac1{4m^2}}=\frac1{\sqrt2\,m}$, and $\frac1{\sqrt2\,m}<\eps$
-because $m>\frac1{\sqrt2\,\eps}$. For $\eps=0.1$, $\frac1{\sqrt2\,\eps}=
+because $m>\frac1{\sqrt2\,\eps}$. So the $m^2$ grid points form an $\eps$-net,
+and $N([0,1]^2,\eps)\le m^2$ for $d_2$.
+
+For $\eps=0.1$, $\frac1{\sqrt2\,\eps}=
 5\sqrt2\approx7.07$, so $m=8$ and $N\le64$ for $d_2$, against
-$N=6^2=36$ for $d_\infty$: the $d_2$-balls are smaller than the
-$d_\infty$-balls of the same radius.
+$N=6^2=36$ for $d_\infty$. More points are used for $d_2$ because the disc of
+radius $\eps$ is smaller than the square of side $2\eps$ with the same centre,
+which is the $d_\infty$-ball of radius $\eps$.
 
 % ---------------------------------------------------------------------
 \solution{boundedness:exr:hilbert-cube}
-Let $\eps>0$ and choose $N>\frac1\eps$. The set
+The idea: beyond some index $N$ all coordinates of all points of $Q$ are small,
+so only finitely many coordinates matter. Let $\eps>0$ and choose
+$N>\frac1\eps$. The set
 $Q_N=\{(x_1,\dots,x_N):\abs{x_n}\le\frac1n\}$ is bounded in $\R^N$, hence
 totally bounded for $d_\infty$
 (Proposition~\ref*{book-boundedness:prop:tb-operations}); let $F$ be an
@@ -79,23 +130,34 @@ $y\in F$ within $\eps$ of $(x_1,\dots,x_N)$; for $n>N$,
 $\abs{x_n-0}\le\frac1n<\eps$. So the extension of $y$ is within $\eps$ of
 $x$ (the supremum of finitely many numbers less than $\eps$ and of numbers at
 most $\frac1{N+1}<\eps$ is less than $\eps$), and $\tilde F$ is an $\eps$-net
-for $Q$.
+for $Q$. As $\eps$ is arbitrary, $Q$ is totally bounded.
+
+The unit ball of $\ell^\infty$ contains the sequences $e^{(m)}$ ($1$ in position
+$m$ and $0$ elsewhere), pairwise at distance $1$, and is not totally bounded
+(Example~\ref*{book-boundedness:ex:not-tb}~(b)). These sequences are not in $Q$
+for $m\ge2$, since their $m$-th coordinate $1$ is greater than $\frac1m$.
 
 % ---------------------------------------------------------------------
 \solution{boundedness:exr:separable}
 For each $k\in\N$ choose a $\frac1k$-net $F_k\subset X$ and let
 $D=\bigcup_kF_k$, a countable union of finite sets, hence countable. Given
 $x\in X$ and $\eps>0$, take $k>\frac1\eps$: some $y\in F_k$ has
-$d(x,y)<\frac1k<\eps$. So $D$ is dense.
+$d(x,y)<\frac1k<\eps$. So every ball $\ball x\eps$ contains a point of $D$;
+therefore $D$ is dense in $X$.
 
 % ---------------------------------------------------------------------
 \solution{boundedness:exr:unbounded}
-Fix $x_0\in X$. Since $X$ is unbounded, $d(\cdot,x_0)$ takes arbitrarily
-large values (otherwise $X$ would lie in a ball about $x_0$). Choose $x_1$
-arbitrary and, recursively, $x_{n+1}$ with
-$d(x_{n+1},x_0)\ge d(x_n,x_0)+1$. For $m>n$,
-$d(x_m,x_n)\ge d(x_m,x_0)-d(x_n,x_0)\ge m-n\ge1$, so no subsequence is
-Cauchy. Hence, if every sequence has a Cauchy subsequence, $X$ is bounded
-(this also follows from
+Fix $x_0\in X$. Since $X$ is unbounded, $X$ lies in no ball about $x_0$
+(Proposition~\ref*{book-boundedness:prop:criteria}): for every $R>0$ there is
+$x\in X$ with $d(x,x_0)\ge R$. Choose $x_1\in X$ arbitrary and, recursively,
+$x_{n+1}$ with $d(x_{n+1},x_0)\ge R=d(x_n,x_0)+1$. Let $m>n$. In the $m-n$ steps
+from $x_n$ to $x_m$ the distance to $x_0$ increases by at least $m-n$; with the
+reverse triangle inequality,
+\[
+  d(x_m,x_n)\ge d(x_m,x_0)-d(x_n,x_0)\ge m-n\ge1 .
+\]
+Any two different terms of a subsequence are thus at distance at least $1$, so
+no subsequence is Cauchy. Hence, if every sequence has a Cauchy subsequence,
+$X$ is bounded (this also follows from
 Theorem~\ref*{book-boundedness:thm:cauchy} and
 Proposition~\ref*{book-boundedness:prop:tb-bounded}).

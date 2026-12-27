@@ -42,7 +42,9 @@ You will learn:
 
 Throughout, $(X,d)$ is a metric space. Recall
 (\cref{distance:def:diameter}) that $A\subset X$ is bounded when
-$\diam A=\sup\{d(a,b):a,b\in A\}<\infty$; the empty set is bounded.
+$\diam A=\sup\{d(a,b):a,b\in A\}<\infty$; the empty set is bounded. This
+compares all pairs of points of $A$. It is enough to compare each point of $A$
+with one fixed point $z$:
 
 \begin{proposition}[Criteria for boundedness]
 \label{boundedness:prop:criteria}
@@ -62,8 +64,9 @@ inequality and the definition of the diameter give
 \[
   d(x,z)\le d(x,a)+d(a,z)\le\diam A+d(a,z) .
 \]
-With $r=\diam A+d(a,z)+1$, a real number because $A$ is bounded,
-$d(x,z)<r$ for every $x\in A$: $A\subset\ball zr$.
+Let $r=\diam A+d(a,z)+1$, a real number because $A$ is bounded (the $1$ is
+added because an open ball needs a strict inequality). Then $d(x,z)<r$ for
+every $x\in A$, that is, $A\subset\ball zr$.
 
 (ii)$\Rightarrow$(iii): an open ball about $z$ is a ball.
 
@@ -103,14 +106,17 @@ dashed circle, of centre $z$ and radius $\diam A+d(a,z)$.}
 \end{figure}
 
 The centre is free: a bounded set lies in a ball about \emph{any} point,
-provided the radius is large enough. This is used to give several bounded sets
-balls with a common centre.
+provided the radius is large enough. For $A=[0,1]$ in $\R$ and $z=5$, the proof
+with $a=0$ gives the radius $1+5+1=7$, and indeed $[0,1]\subset(-2,12)$; every
+radius greater than $5$ would do. The freedom of the centre is used to give
+several bounded sets balls with a common centre.
 
 \begin{proposition}[Operations]
 \label{boundedness:prop:operations}
 Subsets, closures and finite unions of bounded sets are bounded. A set
-$S\subset X_1\times\dots\times X_k$, with any metric $\mu_p$, is bounded if
-and only if each projection $\pi_i(S)$ is bounded. Convergent and Cauchy
+$S\subset X_1\times\dots\times X_k$, with any of the product metrics $\mu_p$ of
+\cref{metric-spaces:thm:product}, is bounded if and only if each projection
+$\pi_i(S)=\{a_i:a\in S\}$ is bounded. Convergent and Cauchy
 sequences are bounded.
 \end{proposition}
 
@@ -119,7 +125,7 @@ sequences are bounded.
 (\cref{distance:prop:diam-monotone}); so $B$ is bounded when $A$ is.
 
 \emph{Closures.} $\diam\cl A=\diam A$
-(\cref{closure-interior:prop:dist-closure}).
+(\cref{closure-interior:prop:dist-closure}); so $\cl A$ is bounded when $A$ is.
 
 \emph{Finite unions.} Let $A_1,\dots,A_m$ be bounded. Empty sets do not
 change the union, and if all the $A_i$ are empty, the union is empty, hence
@@ -150,7 +156,10 @@ is Cauchy (\cref{convergence:prop:cauchy}~(i) and~(ii)).
 \end{proof}
 
 ``Finite'' cannot be dropped: in $\R$ each set $\{n\}$, $n\in\N$, is
-bounded, and their union $\N$ is not.
+bounded, and their union $\N$ is not. For products, \emph{every} projection must
+be bounded: the subset $\{(x,\frac1x):x\ge1\}$ of $\R^2$ has the projections
+$[1,\infty)$ and $(0,1]$; the second is bounded, the first is not, and the set
+is unbounded.
 
 \begin{example}[Boundedness depends on the metric]
 \label{boundedness:ex:metric}
@@ -171,12 +180,17 @@ bounded, and their union $\N$ is not.
         metrics have the same open sets
         (\cref{convergence:ex:cauchy-metric}).
 \end{enumerate}
-So boundedness is not a topological property
-(\cref{continuity:def:topological-property}), and ``closed and bounded'' can
-mean different things for two metrics with the same topology: with $d$ the
-Euclidean metric, the set $\R$ is closed in the space $\R$ for $d$ and for
-$\min\{d,1\}$, but bounded only for $\min\{d,1\}$.
+So the open sets alone do not decide which sets are bounded: boundedness is not
+a \emph{topological} property (\cref{continuity:def:topological-property}). And
+``closed and bounded'' can mean different things for two metrics with the same
+topology: with $d$ the Euclidean metric, the set $\R$ is closed in the space
+$\R$ for $d$ and for $\min\{d,1\}$, but bounded only for $\min\{d,1\}$.
 \end{example}
+
+We now turn to maps with values in a metric space. To compare two maps $f$ and
+$g$ we take, as for real functions in \cref{metric-spaces:def:sup-metric}, the
+supremum of the distances between their values. The supremum is a real number
+when both maps are bounded in the following sense.
 
 \begin{definition}[Bounded functions]
 \label{boundedness:def:bounded-functions}
@@ -230,6 +244,24 @@ $d_\infty(f,g)\le d_\infty(f,h)+d_\infty(h,g)$
 (\cref{distance:lem:inf}~(iii)).
 \end{proof}
 
+\begin{example*}[Two walkers]
+\pagelabel{boundedness:ex:walkers}
+Let $S=[0,1]$, a time interval, and $Y=\R^2$ with the Euclidean metric. The maps
+$f(t)=(t,0)$ and $g(t)=(1-t,0)$ describe two walkers on the same segment, in
+opposite directions. Both maps are bounded, since their common image, the
+segment, has diameter $1$. At the time $t$ the walkers are at distance
+$\abs{t-(1-t)}=\abs{2t-1}\le1$, with equality for $t=0$; so $d_\infty(f,g)=1$.
+The images are the same set, but $d_\infty$ compares the two positions
+\emph{at the same time}.
+
+If the metric of $Y$ is discrete, every map $S\to Y$ is bounded, and
+$d_\infty(f,g)=1$ as soon as $f$ and $g$ differ at one point: the metric
+$d_\infty$ is then the discrete metric of $\Bnd(S,Y)$.
+\end{example*}
+
+A bounded real function has a supremum. Is this supremum one of its values? The
+next result gives a sufficient condition on the set of values.
+
 \begin{proposition}[Attaining bounds]
 \label{boundedness:prop:attain}
 Let $S$ be a non-empty set. If $f\colon S\to\R$ is bounded and $f(S)$ is
@@ -241,7 +273,9 @@ The set $f(S)\subset\R$ is non-empty and bounded, so $M=\sup f(S)$ is a
 real number. By \cref{distance:prop:dist-sup}, $\dist(M,f(S))=0$, that is,
 $M\in\cl{f(S)}$. Since $f(S)$ is closed, $\cl{f(S)}=f(S)$; therefore
 $M\in f(S)$: there is $x_0\in S$ with $f(x_0)=M\ge f(x)$ for every
-$x\in S$. In the same way $\inf f(S)\in f(S)$ is the smallest value.
+$x\in S$. For the smallest value, let $m=\inf f(S)$. The same proposition gives
+$\dist(m,f(S))=0$, so $m\in\cl{f(S)}=f(S)$: there is $x_1\in S$ with
+$f(x_1)=m\le f(x)$ for every $x\in S$.
 \end{proof}
 
 Without closedness the conclusion can fail: $f(x)=x$ on $S=(0,1)$ is
@@ -256,6 +290,12 @@ a compact set.
 \section{Uniform and pointwise convergence}
 \label{boundedness:sec:uniform}
 % =====================================================================
+
+When do functions $f_n$ approach a function $f$? We can watch one point $x$ at a
+time and ask that the numbers $f_n(x)$ converge to $f(x)$; or we can look at all
+points together and ask that the supremum of the gaps between $f_n$ and $f$ tend
+to $0$. The functions $t^k$ of \cref{convergence:ex:spaces}~(d) pass the first
+test and fail the second one, so the two notions need two names.
 
 \begin{definition}[Pointwise and uniform convergence]
 \label{boundedness:def:uniform}
@@ -287,6 +327,16 @@ $N$ with this last property, then
 $\sup_{x\in S}e(f_n(x),f(x))\le\eps$ for all $n\ge N$
 (\cref{distance:lem:inf}~(iii)); as $\eps$ is arbitrary, the suprema tend to
 $0$, and the convergence is uniform.
+
+On a \emph{finite} set $S$ the two notions agree: if $f_n\to f$ pointwise and
+$\eps>0$, each of the finitely many points $x$ has its own $N$, and the largest
+of these numbers works for every $x$. On an infinite set there may be no largest
+one.
+
+The maps themselves need not be bounded. On $S=\R$ the functions
+$f_n(x)=x+\frac1n$ converge uniformly to $f(x)=x$, because
+$\sup_{x\in\R}\abs{f_n(x)-f(x)}=\frac1n\to0$. \Cref{boundedness:fig:band} shows
+what uniform convergence means for the graphs of real functions.
 
 \begin{figure}[H]
 \centering
@@ -366,6 +416,11 @@ if $f_n\to f$ in the metric space $(\Bnd(S,Y),d_\infty)$
 (\cref{convergence:prop:criteria}~(ii)).
 \end{proof}
 
+In (ii), pointwise convergence is not enough: on $[0,\infty)$ the function
+$f_n(x)=\min\{x,n\}$ is bounded, with values in $[0,n]$, and $f_n(x)=x$ as soon
+as $n\ge x$; so $(f_n)$ converges pointwise to $f(x)=x$, which is not bounded.
+By (ii), the convergence is not uniform.
+
 \begin{example}[Pointwise but not uniform]
 \label{boundedness:ex:pointwise}
 \leavevmode
@@ -379,30 +434,23 @@ if $f_n\to f$ in the metric space $(\Bnd(S,Y),d_\infty)$
         \[
           \sup_{x\in[0,1]}\abs{f_n(x)-f(x)}=\sup_{0\le x<1}x^n=1,
         \]
-        because $x^n\to1$ as $x\to1$ with $x<1$. On $[0,a]$ with $a<1$,
+        because $x^n<1$ for $0\le x<1$, while $x^n$ takes every value
+        $c\in(0,1)$, at $x=c^{1/n}$. On $[0,a]$ with $0<a<1$,
         the limit is the zero function and the convergence is uniform:
-        $\sup_{x\in[0,a]}\abs{x^n-0}=a^n\to0$. The same sequence of
+        $0\le x^n\le a^n$ for $0\le x\le a$, with equality on the right at
+        $x=a$, so $\sup_{x\in[0,a]}\abs{x^n-0}=a^n\to0$. The same sequence of
         formulas converges uniformly or not according to the set $S$.
-  \item On $[0,1]$, the ``moving bump'' $f_n(x)=\max\{0,1-\abs{nx-1}\}$ is
+  \item \begin{keeptogether}
+        On $[0,1]$, the ``moving bump'' $f_n(x)=\max\{0,1-\abs{nx-1}\}$ is
         a tent of height $1$ on $[0,\frac2n]$ for $n\ge2$
         (\cref{boundedness:fig:bumps}); for $n=1$ only its left half,
         $f_1(x)=x$, lies in $[0,1]$. The sequence converges pointwise to $0$:
         $f_n(0)=\max\{0,1-1\}=0$ for every $n$; and for $x>0$, as soon as
         $n\ge\frac2x$ we have $nx-1\ge1$, so $1-\abs{nx-1}\le0$ and
         $f_n(x)=0$. How long one must wait depends on $x$: at
-        $x=\frac1n$ the $n$-th tent is at its peak. Indeed
-        $\sup_x\abs{f_n(x)-0}=f_n(\frac1n)=1$ for every $n$, so the
-        convergence is not uniform.
-  \item On $(0,\infty)$, let $f_n(x)=\frac1{nx}$. For each $x>0$,
-        $\frac1{nx}\to0$ as $n\to\infty$: $(f_n)$ converges pointwise to
-        $0$. For each $n$, $f_n(\frac1{n^2})=n$, and more generally
-        $\frac1{nx}$ is as large as we like for $x$ close to $0$:
-        $\sup_{x>0}\abs{f_n(x)-0}=\infty$ for every $n$, so the
-        convergence is not uniform. On $[a,\infty)$ with $a>0$ it is
-        uniform: $\sup_{x\ge a}\frac1{nx}=\frac1{na}\to0$.
-\end{enumerate}
-\end{example}
-
+        $x=\frac1n$ the $n$-th tent is at its peak. Therefore
+        $\sup_x\abs{f_n(x)-0}=f_n(\frac1n)=1$ for every $n$; the suprema do
+        not tend to $0$, and the convergence is not uniform.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
@@ -427,6 +475,17 @@ $x$, so $f_n(x)\to0$; but each tent still reaches height $1$, so
 $\sup\abs{f_n-0}=1$ and the convergence is not uniform.}
 \label{boundedness:fig:bumps}
 \end{figure}
+        \end{keeptogether}
+  \item On $(0,\infty)$, let $f_n(x)=\frac1{nx}$. For each $x>0$,
+        $\frac1{nx}\to0$ as $n\to\infty$: $(f_n)$ converges pointwise to
+        $0$. Fix $n$. For every $k\in\N$, $f_n(\frac1{nk})=k$, so the values
+        of $f_n$ have no upper bound:
+        $\sup_{x>0}\abs{f_n(x)-0}=\infty$ for every $n$, so the
+        convergence is not uniform. On $[a,\infty)$ with $a>0$ it is
+        uniform: $\sup_{x\ge a}\frac1{nx}=\frac1{na}\to0$, the largest
+        value being taken at $x=a$.
+\end{enumerate}
+\end{example}
 
 \begin{pitfall}[Which limit?]
 To show that $(f_n)$ does not converge uniformly, it is enough to find its
@@ -443,6 +502,15 @@ The inclusions
 $c_0\subset c\subset\ell^\infty$ are strict: $(1,1,1,\dots)\in c\setminus
 c_0$ and $((-1)^n)\in\ell^\infty\setminus c$. All three carry the supremum
 norm $\norm x_\infty=\sup_n\abs{x_n}$.
+
+A sequence is a function on $S=\N$, so convergence in $\ell^\infty$ is uniform
+convergence, and pointwise convergence is convergence of each coordinate. Let
+$e^{(m)}$ be the sequence with $1$ in position $m$ and $0$ elsewhere. For each
+fixed $n$, the $n$-th coordinate of $e^{(m)}$ is $0$ for all $m>n$: each
+coordinate tends to $0$ as $m\to\infty$. But $\norm{e^{(m)}-0}_\infty=1$ for
+every $m$, so $(e^{(m)})$ does not converge to $0$ in $\ell^\infty$. In $\R^k$,
+where there are finitely many coordinates, this cannot happen
+(\cref{convergence:thm:product}).
 \end{example}
 
 % =====================================================================
@@ -457,9 +525,10 @@ measures the worst case: how far one must travel from a point of one set to
 reach the other. For $a\in A$, the number $\dist(a,B)$ says how short a trip
 from $a$ to $B$ can be, and $\sup_{a\in A}\dist(a,B)$ is the worst case over
 all starting points $a\in A$ (neither the infimum nor the supremum need be
-attained). This quantity is not symmetric in $A$ and $B$ (in \cref{boundedness:ex:hausdorff}~(a) below it
-is $1$ one way and $0$ the other way), so the definition takes the larger
-of the two.
+attained). This quantity is not symmetric in $A$ and $B$. For $A=\{0\}$ and
+$B=\{0,3\}$ in $\R$, it is $0$ from $A$ to $B$, since $0\in B$; from $B$ to $A$
+it is $3$, since the point $3$ of $B$ is at distance $3$ from $A$. So the
+definition takes the larger of the two quantities.
 
 \begin{definition}[Hausdorff distance]
 \label{boundedness:def:hausdorff}
@@ -484,15 +553,18 @@ Let $A,B,C\in\mathcal F(X)$.
   \dist(a,B)\le d(a,b_0)\le d(a,a_0)+d(a_0,b_0)\le\diam A+d(a_0,b_0),
 \]
 so $\sup_{a\in A}\dist(a,B)\le\diam A+d(a_0,b_0)<\infty$, since $A$ is
-bounded. In the same way
-$\sup_{b\in B}\dist(b,A)\le\diam B+d(a_0,b_0)<\infty$. So $h(A,B)$ is a
+bounded. For every $b\in B$,
+$\dist(b,A)\le d(b,a_0)\le d(b,b_0)+d(b_0,a_0)\le\diam B+d(a_0,b_0)$, so
+$\sup_{b\in B}\dist(b,A)\le\diam B+d(a_0,b_0)<\infty$, since $B$ is bounded. So
+$h(A,B)$ is a
 real number, and $h(A,B)\ge0$ because distances to sets are $\ge0$.
 
 \emph{Zero distance.} For $a\in A$, $\dist(a,A)=0$; so $h(A,A)=0$.
 Conversely, suppose $h(A,B)=0$. For every $a\in A$,
 $0\le\dist(a,B)\le h(A,B)=0$, so $a\in\cl B$
 (\cref{closure-interior:def:cl-int}), and $\cl B=B$ because $B$ is closed.
-Hence $A\subset B$. Exchanging the roles, $B\subset A$; so $A=B$. This is
+Hence $A\subset B$. For every $b\in B$, $0\le\dist(b,A)\le h(A,B)=0$, so
+$b\in\cl A=A$, because $A$ is closed; hence $B\subset A$, and $A=B$. This is
 where closedness is used.
 
 \emph{Symmetry.} The formula does not change when $A$ and $B$ are
@@ -521,6 +593,13 @@ $\{x\}\in\mathcal F(X)$. Moreover $\dist(x,\{y\})=d(x,y)=\dist(y,\{x\})$, so
 $h(\{x\},\{y\})=\max\{d(x,y),d(x,y)\}=d(x,y)$.
 \end{proof}
 
+So $x\mapsto\{x\}$ is an isometry of $X$ onto the subspace of the one-point sets
+of $\mathcal F(X)$: $h$ extends the distance between points to a distance
+between sets.
+
+The number $h(A,B)$ can also be found without computing any supremum: enlarge
+each of the two sets until it covers the other one.
+
 \begin{proposition*}[The Hausdorff distance by neighbourhoods]
 \pagelabel{boundedness:prop:neighbourhoods}
 For a non-empty set $A\subset X$ and $r\ge0$, let
@@ -545,6 +624,63 @@ larger of the two suprema, the equivalence follows. In particular the two
 inclusions hold for $r=h(A,B)$ and for no smaller $r$.
 \end{proof}
 
+\Needspace{26\baselineskip}
+\begin{example*}[Two segments]
+\pagelabel{boundedness:ex:segments}
+In $\R^2$ with the Euclidean metric, let $A=[0,3]\times\{0\}$ and
+$B=[0,2]\times\{1\}$ (\cref{boundedness:fig:neighbourhoods}).
+
+\emph{How far must $A$ be enlarged?} The point $(s,1)$ of $B$ is at distance $1$
+from $(s,0)\in A$, and no point of $A$ is nearer, since the second coordinates
+differ by $1$. So $B\subset A^r$ if and only if $r\ge1$.
+
+\emph{How far must $B$ be enlarged?} A point $(s,0)$ of $A$ with $s\le2$ is at
+distance $1$ from $B$. For $s>2$, the distance from $(s,0)$ to a point $(u,1)$
+of $B$ is $\sqrt{(s-u)^2+1}$, with $s-u\ge s-2>0$; it is smallest for $u=2$, so
+$\dist((s,0),B)=\sqrt{(s-2)^2+1}$. This number is largest for $s=3$, where it
+is $\sqrt2$. So $A\subset B^r$ if and only if $r\ge\sqrt2$.
+
+Both inclusions hold if and only if $r\ge\sqrt2$; therefore
+$h(A,B)=\sqrt2$.
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[scale=0.92,>=Stealth]
+  \fill[bookdef!12] (0,2.4142) -- (2,2.4142) arc (90:-90:1.4142)
+    -- (0,-0.4142) arc (270:90:1.4142);
+  \draw[bookdef,thick] (0,2.4142) -- (2,2.4142) arc (90:-90:1.4142)
+    -- (0,-0.4142) arc (270:90:1.4142);
+  \draw[very thick,bookaccent] (0,0) -- (3,0);
+  \draw[very thick,bookdef] (0,1) -- (2,1);
+  \draw[<->,bookpitfall] (2.03,0.97) -- (2.97,0.03)
+    node[midway,above right=-2pt,font=\small] {$\sqrt2$};
+  \node[bookaccent,above,font=\small] at (1,0) {$A$};
+  \node[bookdef,above,font=\small] at (1,1) {$B$};
+  \node[bookdef,font=\small] at (1,1.95) {$B^{\sqrt2}$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.92,>=Stealth]
+  \fill[bookaccent!12] (0,1.4142) -- (3,1.4142) arc (90:-90:1.4142)
+    -- (0,-1.4142) arc (270:90:1.4142);
+  \draw[bookaccent,thick] (0,1.4142) -- (3,1.4142) arc (90:-90:1.4142)
+    -- (0,-1.4142) arc (270:90:1.4142);
+  \draw[very thick,bookaccent] (0,0) -- (3,0);
+  \draw[very thick,bookdef] (0,1) -- (2,1);
+  \draw[<->,bookpitfall] (2,0.95) -- (2,0.05)
+    node[midway,right,font=\small] {$1$};
+  \node[bookaccent,below,font=\small] at (1,0) {$A$};
+  \node[bookdef,below,font=\small] at (1,1) {$B$};
+  \node[bookaccent,font=\small] at (1,-0.95) {$A^{\sqrt2}$};
+\end{tikzpicture}
+\caption{The segments $A$ (blue) and $B$ (green) and their closed
+neighbourhoods of radius $r=\sqrt2$ (shaded, edges included). Left:
+$A\subset B^{\sqrt2}$, and the end point $(3,0)$ of $A$ lies on the edge of
+$B^{\sqrt2}$, so a smaller radius is not enough. Right: $B\subset A^{\sqrt2}$;
+here the radius $1$ would be enough. Hence $h(A,B)=\sqrt2$.}
+\label{boundedness:fig:neighbourhoods}
+\end{figure}
+\end{example*}
+
+\Needspace{24\baselineskip}
 \begin{example}
 \label{boundedness:ex:hausdorff}
 \Cref{boundedness:fig:hausdorff} shows the two pairs of sets of this example.
@@ -587,7 +723,8 @@ the outer circle are at distance $1$ from $B$, the worst case, so
 $h(A,B)=1$, although the discs meet. Right: the grid
 $F_4=\{0,\frac14,\frac12,\frac34,1\}$ (red, drawn a little lower) and the
 interval $[0,1]$ (blue); the midpoint $\frac38$ of a grid interval (black dot)
-is at distance $\frac18$ from the grid, and no point of $[0,1]$ is further from the grid, so $h(F_4,[0,1])=\frac18$.}
+is at distance $\frac18$ from the grid, and no point of $[0,1]$ is further from
+the grid, so $h(F_4,[0,1])=\frac18$.}
 \label{boundedness:fig:hausdorff}
 \end{figure}
 
@@ -608,7 +745,9 @@ is at distance $\frac18$ from the grid, and no point of $[0,1]$ is further from 
         with equality when $\norm a=2$: $\sup_{a\in A}\dist(a,B)=1$.
 
         So $h(A,B)=\max\{1,0\}=1$, while $\dist(A,B)=0$ because the discs
-        have common points.
+        have common points. The neighbourhoods give the same value: by the
+        formula for $\dist(a,B)$, $B^r$ is the closed disc of radius $1+r$
+        about $0$, which contains $A$ if and only if $r\ge1$.
   \item In $\R$, let $F_n=\{\frac kn:k=0,\dots,n\}$
         (\cref{boundedness:fig:hausdorff}, right, for $n=4$). Since
         $F_n\subset[0,1]$, $\sup_{y\in F_n}\dist(y,[0,1])=0$. A point
@@ -621,14 +760,21 @@ is at distance $\frac18$ from the grid, and no point of $[0,1]$ is further from 
 \end{enumerate}
 \end{example}
 
+The Hausdorff distance compares sets, not the ways of running through them: the
+two walkers of the example ``Two walkers''
+(p.~\pageref{boundedness:ex:walkers}) have the same image, so the Hausdorff
+distance of their images is $0$, while $d_\infty(f,g)=1$.
+
+Boundedness makes $h$ finite: for $\{0\}$ and the unbounded set $[0,\infty)$,
+the supremum of $\dist(b,\{0\})=b$ over $b\in[0,\infty)$ is $+\infty$.
 Closedness is needed for $h$ to be a metric. In the proof of
 \cref{boundedness:thm:hausdorff} it is used only to get $A=B$ from
 $h(A,B)=0$: on all non-empty bounded sets the same formula is still finite,
-symmetric and satisfies the triangle inequality, but $h(A,\cl A)=0$ for every $A$:
-points of $A$ are in $\cl A$, and points of $\cl A$ are at distance $0$
+symmetric and satisfies the triangle inequality, but $h(A,\cl A)=0$ for every
+$A$: points of $A$ are in $\cl A$, and points of $\cl A$ are at distance $0$
 from $A$. For $A=(0,1)$ in $\R$ this gives $h((0,1),[0,1])=0$ with
-$(0,1)\ne[0,1]$. So on the set of all non-empty bounded subsets of $\R$, $h$
-is a pseudometric (\cref{metric-spaces:def:pseudometric}) and not a metric.
+$(0,1)\ne[0,1]$. So on the set of all non-empty bounded subsets of $\R$, $h$ is
+a pseudometric (\cref{metric-spaces:def:pseudometric}) and not a metric.
 
 \begin{mlthread}[Comparing point clouds and shapes]
 In 3D vision and shape matching, a predicted point cloud $A$ is compared with
@@ -649,6 +795,11 @@ $\{0\},\{2\}$.
 \label{boundedness:sec:totally-bounded}
 % =====================================================================
 
+An infinite discrete space is bounded: one ball of radius $2$ covers it. But
+balls of radius $\frac12$ are single points there, and finitely many of them do
+not cover the space. To exclude such spaces we ask for finitely many balls of
+\emph{every} radius, however small.
+
 \begin{definition}[Totally bounded set, $\eps$-net]
 \label{boundedness:def:totally-bounded}
 Let $S\subset X$ and $\eps>0$. A finite set $F\subset X$ is an
@@ -659,6 +810,15 @@ has an $\eps$-net, the smallest size of an $\eps$-net is the
 \emph{covering number} $N(S,\eps)$; it depends on the space $X$ in which the
 points of the nets are taken.
 \end{definition}
+
+A finite set $S$ is totally bounded: $F=S$ is an $\eps$-net for every $\eps>0$.
+For the interval $S=[0,1]$ of $\R$ and $\eps=\frac14$, the set
+$F=\{\frac16,\frac12,\frac56\}$ is an $\eps$-net: the intervals $[0,\frac13]$,
+$[\frac13,\frac23]$, $[\frac23,1]$ have these midpoints, so every point of
+$[0,1]$ is within $\frac16<\frac14$ of one of them. Two points are not enough:
+each ball of radius $\frac14$ contains at most one of the three points
+$0,\frac12,1$, which are at distance at least $\frac12$ from each other. So
+$N([0,1],\frac14)=3$.
 
 \Needspace{16\baselineskip}
 \Cref{boundedness:fig:eps-net} shows an $\eps$-net of a set of the plane.
@@ -705,14 +865,16 @@ Let $S\subset X$.
 \end{proposition*}
 
 \begin{proof}
-(i) Let $F$ be an $\eps$-net for $S$. For each $y\in F$ such that $\ball y\eps\cap S\ne\varnothing$, choose a point
-$s_y$ of that intersection. Let $x\in S$. There is $y\in F$ with
-$x\in\ball y\eps$; the ball $\ball y\eps$ meets $S$ (at $x$), so $s_y$ is
-defined, and
+(i) Let $F$ be an $\eps$-net for $S$. For each $y\in F$ such that $\ball
+y\eps\cap S\ne\varnothing$, choose a point $s_y$ of that intersection. Let
+$x\in S$. There is $y\in F$ with $x\in\ball y\eps$; the ball $\ball y\eps$
+meets $S$ (at $x$), so $s_y$ is defined, and
 \[
   d(x,s_y)\le d(x,y)+d(y,s_y)<\eps+\eps=2\eps .
 \]
-So the finitely many points $s_y$ form a $2\eps$-net for $S$ lying in $S$.
+So the finitely many points $s_y$ form a $2\eps$-net for $S$ lying in $S$. (For
+$S=\{-1,1\}$, $\eps=\frac32$ and $F=\{0\}$, we can choose $s_0=1$; the point $1$
+alone is a $3$-net for $S$, although it is not a $\frac32$-net.)
 
 (ii) A net with points of $S$ is in particular a net with points of $X$; so
 if the space $S$ is totally bounded, $S$ is a totally bounded subset of $X$.
@@ -737,6 +899,12 @@ bounded, and so is a subset of a bounded set
 The converse is true in $\R^n$ (\cref{boundedness:prop:tb-operations}) and
 false in general (\cref{boundedness:ex:not-tb}).
 
+Total boundedness is defined with coverings. The next theorem translates it into
+a property of sequences. The reason is a count: a sequence has infinitely many
+terms, and finitely many small balls cover $S$; so one of these balls contains
+infinitely many terms, which are close to each other. Repeating this with
+smaller and smaller balls will give a Cauchy subsequence.
+
 \begin{theorem}[Totally bounded means Cauchy subsequences]
 \label{boundedness:thm:cauchy}
 A set $S$ is totally bounded if and only if every sequence in $S$ has a
@@ -749,13 +917,14 @@ bounded and $(x_n)$ a sequence in $S$.
 
 \emph{Step 1: one refinement.} Let $\eps>0$ and let $I\subset\N$ be an
 infinite set of indices. We claim that there is an infinite set
-$J\subset I$ such that $d(x_m,x_n)<2\eps$ for all $m,n\in J$. Indeed, let
+$J\subset I$ such that $d(x_m,x_n)<2\eps$ for all $m,n\in J$. Let
 $\{y_1,\dots,y_q\}$ be an $\eps$-net for $S$. Every index $n\in I$ has
 $x_n$ in at least one of the $q$ balls $\ball{y_i}\eps$. If each ball
 contained $x_n$ for only finitely many $n\in I$, then $I$, a union of $q$
-finite sets, would be finite. So some ball $\ball{y_i}\eps$ contains $x_n$
-for infinitely many $n\in I$; let $J$ be the set of these indices. For
-$m,n\in J$, $d(x_m,x_n)\le d(x_m,y_i)+d(y_i,x_n)<2\eps$.
+finite sets, would be finite, which is not the case. So some ball
+$\ball{y_i}\eps$ contains $x_n$ for infinitely many $n\in I$; let $J$ be the
+set of these indices. For $m,n\in J$, $d(x_m,x_n)\le
+d(x_m,y_i)+d(y_i,x_n)<2\eps$.
 
 \emph{Step 2: a decreasing chain of index sets.} Apply Step~1 with $I=\N$
 and $\eps=\frac12$, and call the result $I_1$; then with $I=I_1$ and
@@ -834,6 +1003,28 @@ $\eps=r$ in \cref{convergence:def:cauchy}). So $(x_n)$ is a sequence in
 $S$ with no Cauchy subsequence.
 \end{proof}
 
+To show that a set is \emph{not} totally bounded, it is enough to find
+infinitely many of its points that stay apart.
+
+\begin{proposition*}[Separated sequences]
+\pagelabel{boundedness:prop:separated}
+A set $S\subset X$ is not totally bounded if and only if there are $r>0$ and a
+sequence $(x_n)$ in $S$ with $d(x_m,x_n)\ge r$ for all $m\ne n$.
+\end{proposition*}
+
+\begin{proof}
+If $S$ is not totally bounded, the second part of the proof of
+\cref{boundedness:thm:cauchy} constructs such an $r$ and such a sequence.
+Conversely, let $r$ and $(x_n)$ be as in the statement. Two terms of a
+subsequence of $(x_n)$ with different indices are at distance at least $r$, so
+no subsequence is Cauchy (\cref{convergence:def:cauchy} with $\eps=r$);
+therefore, by \cref{boundedness:thm:cauchy}, $S$ is not totally bounded.
+\end{proof}
+
+The next result, which has the same form as \cref{boundedness:prop:operations},
+builds totally bounded sets from others. Its last statement provides most of the
+examples.
+
 \begin{proposition}[Operations]
 \label{boundedness:prop:tb-operations}
 Subsets, closures and finite unions of totally bounded sets are totally
@@ -868,10 +1059,11 @@ $\mu_p(s,y)<\eps$, and then $d_i(t,y_i)=d_i(s_i,y_i)\le\mu_p(s,y)<\eps$.
 So the finite set $\pi_i(F)$ is an $\eps$-net for $\pi_i(S)$.
 
 Conversely, suppose each $\pi_i(S)$ is totally bounded, and let $F_i$ be
-an $\frac\eps k$-net for $\pi_i(S)$. The set $F_1\times\dots\times F_k$ is
-finite. For $s\in S$ and each $i$, $s_i\in\pi_i(S)$, so there is
-$y_i\in F_i$ with $d_i(s_i,y_i)<\frac\eps k$; the point
-$y=(y_1,\dots,y_k)$ of $F_1\times\dots\times F_k$ satisfies
+an $\frac\eps k$-net for $\pi_i(S)$ (the $k$ errors, one for each coordinate,
+will add up to less than $\eps$). The set $F_1\times\dots\times F_k$ is finite.
+For $s\in S$ and each $i$, $s_i\in\pi_i(S)$, so there is $y_i\in F_i$ with
+$d_i(s_i,y_i)<\frac\eps k$; the point $y=(y_1,\dots,y_k)$ of
+$F_1\times\dots\times F_k$ satisfies
 \[
   \mu_p(s,y)\le\sum_{i=1}^kd_i(s_i,y_i)<k\cdot\frac\eps k=\eps .
 \]
@@ -891,6 +1083,8 @@ $\R$, so each projection $\pi_i(S)$ is bounded
 $\R$; therefore, by the product part, $S$ is totally bounded.
 \end{proof}
 
+Outside $\R^n$, a bounded set need not be totally bounded.
+
 \begin{example}[Bounded but not totally bounded]
 \label{boundedness:ex:not-tb}
 \leavevmode
@@ -903,10 +1097,10 @@ $\R$; therefore, by the product part, $S$ is totally bounded.
         position $m$ and $0$ elsewhere
         (\cref{convergence:exr:sequence-space}). These points lie in the
         closed unit ball $\cball01$, since $d_\infty(e^{(m)},0)=1$, and
-        $d_\infty(e^{(m)},e^{(k)})=1$ for $m\ne k$: the sequence
-        $(e^{(m)})$ has no Cauchy subsequence. By
-        \cref{boundedness:thm:cauchy}, the unit ball of $\ell^\infty$,
-        which is bounded, is not totally bounded.
+        $d_\infty(e^{(m)},e^{(k)})=1$ for $m\ne k$. Therefore, by the
+        proposition ``Separated sequences''
+        (p.~\pageref{boundedness:prop:separated}) with $r=1$, the unit ball
+        of $\ell^\infty$, which is bounded, is not totally bounded.
   \item \begin{keeptogether}
         The same happens in $\Cont[0,1]$ with the supremum metric. Let
         $g_n$ be the tent of height $1$ over the interval
@@ -915,10 +1109,10 @@ $\R$; therefore, by the product part, $S$ is totally bounded.
         (\cref{boundedness:fig:tents}). Each $g_n$ is continuous with
         values in $[0,1]$, so $d_\infty(g_n,0)=1$. For $m\ne n$,
         $c_n\notin[\frac1{m+1},\frac1m]$, so $g_m(c_n)=0$ and
-        $\abs{g_n(c_n)-g_m(c_n)}=1$; hence $d_\infty(g_m,g_n)=1$. So $(g_n)$
-        is a sequence in the closed unit ball without Cauchy subsequence;
-        therefore, by \cref{boundedness:thm:cauchy}, the closed unit ball of
-        $\Cont[0,1]$ is not totally bounded.
+        $\abs{g_n(c_n)-g_m(c_n)}=1$; hence $d_\infty(g_m,g_n)=1$, since both
+        functions have their values in $[0,1]$. Thus, by the same proposition
+        with $r=1$, the closed unit ball of $\Cont[0,1]$ is not totally
+        bounded.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=8cm,y=1.15cm]
@@ -945,14 +1139,17 @@ vanish.}
         \end{keeptogether}
 \end{enumerate}
 In infinite-dimensional normed spaces, the unit ball is never totally
-bounded: it contains a sequence of unit vectors pairwise at distance at least
-$\frac12$ (the proof of \cref{metric-compactness:thm:riesz}).
+bounded: we shall construct in it a sequence of unit vectors pairwise at
+distance at least $\frac12$ (the proof of \cref{metric-compactness:thm:riesz}).
 \end{example}
 
 \begin{example}[Covering numbers of a cube]
 \label{boundedness:ex:cube}
 Let $Q=[0,1]^n$ in $\R^n$ with the metric $d_\infty$, let $\eps>0$,
-and let $m=\lfloor\frac1{2\eps}\rfloor+1$. Then $m>\frac1{2\eps}$, that is,
+and let $m=\lfloor\frac1{2\eps}\rfloor+1$, the smallest integer greater than
+$\frac1{2\eps}$. This number is found on the line: a ball of radius $\eps$ in
+$\R$ is an open interval of length $2\eps$, so we expect to need more than
+$\frac1{2\eps}$ of them to cover $[0,1]$. From $m>\frac1{2\eps}$ we get
 $\frac1{2m}<\eps$. We show that $N(Q,\eps)=m^n$.
 
 \begin{keeptogether}
@@ -1067,9 +1264,9 @@ different balls: $F$ has at least $m^n$ points.
 
 \emph{Numbers.} For $\eps=0.1$: $\frac1{2\eps}=5$ and $m=6$. In the plane
 ($n=2$) the net has $6^2=36$ points. For $n=100$ it has $6^{100}$ points,
-about $6.5\times10^{77}$ (since $100\log_{10}6\approx77.815$ and $10^{0.815}\approx6.53$).
+about $6.5\times10^{77}$ (since $100\log_{10}6\approx77.815$ and
+$10^{0.815}\approx6.53$).
 \end{example}
-
 
 \begin{keyidea}
 Total boundedness is the metric half of compactness. A totally bounded set in
@@ -1089,8 +1286,9 @@ $[0,1]^n$ with the metric $d_\infty$, \cref{boundedness:ex:cube} gives
 $\log N=n\log m\approx n\log\frac1{2\eps}$ for small $\eps$: linear in the
 number of parameters. The exponential growth of $N$ itself is one face of the
 \emph{curse of dimensionality}: covering $[0,1]^n$ at a fixed resolution
-$\eps\le\frac12$ requires $m^n\ge2^n$ points, exponentially many in $n$, so grid search and nearest-neighbour
-methods without structural assumptions scale badly with $n$.
+$\eps\le\frac12$ requires $m^n\ge2^n$ points, exponentially many in $n$, so
+grid search and nearest-neighbour methods without structural assumptions scale
+badly with $n$.
 \end{mlthread}
 
 % =====================================================================
@@ -1099,18 +1297,18 @@ methods without structural assumptions scale badly with $n$.
 (Theorem~7.1.1), products (7.2.1, for conserving metrics), the Hausdorff
 metric (Theorem~7.3.1, with the discs of Example~7.3.2), bounded functions
 (7.4.2), attainment of bounds (7.5.2), convergent and Cauchy sequences are
-bounded (7.6.1), uniform and pointwise convergence (7.7), total boundedness with three criteria (7.8.2), subspaces, unions and
-products (7.9--7.10). His Sections~7.11--7.13 characterize the spaces in
-which nearest points always exist; the book treats them in
-\cref{ch:metric-compactness}. He has no word for our $\eps$-nets: he covers the
-set by a finite collection of balls of a given radius, whose centres form the
-net.
+bounded (7.6.1), uniform and pointwise convergence (7.7), total boundedness
+with three criteria (7.8.2), subspaces, unions and products (7.9--7.10). His
+Sections~7.11--7.13 characterize the spaces in which nearest points always
+exist; the book treats them in \cref{ch:metric-compactness}. He has no word for
+our $\eps$-nets: he covers the set by a finite collection of balls of a given
+radius, whose centres form the net.
 
 \textbf{López.} Bounded metric spaces are Definition~4.1.3; the space
 $\Bnd(X,Y)$ with the supremum metric and uniform convergence are
-Exercise~4.29. He does not use total boundedness; the compact subsets of $\R^n$ (his Section~9.2), which
-the book obtains from it in \cref{ch:metric-compactness}, are found there
-with the Heine--Borel theorem.
+Exercise~4.29. He does not use total boundedness; the compact subsets of $\R^n$
+(his Section~9.2), which the book obtains from it in
+\cref{ch:metric-compactness}, are found there with the Heine--Borel theorem.
 
 \textbf{McCluskey \& McMaster.} Chapter~4 (``Sequential compactness'') recalls
 what a bounded subset of a metric space is and shows, with the metric
@@ -1130,7 +1328,9 @@ sequentially compact. Total boundedness and the Hausdorff metric do not appear.
         set lies in the closed $r$-neighbourhood of the other; it is a
         metric on non-empty closed bounded sets.
   \item Totally bounded: an $\eps$-net for every $\eps>0$. Equivalent: every
-        sequence in the set has a Cauchy subsequence. In $\R^n$, bounded and totally
+        sequence in the set has a Cauchy subsequence. Not totally bounded:
+        the set contains a sequence with $d(x_m,x_n)\ge r>0$ for all
+        $m\ne n$. In $\R^n$, bounded and totally
         bounded coincide; in infinite discrete spaces and in $\ell^\infty$
         they do not.
   \item The covering number of $([0,1]^n,d_\infty)$ is $m^n$ with
@@ -1144,8 +1344,11 @@ sequentially compact. Total boundedness and the Hausdorff metric do not appear.
 
 \begin{exercise}[Two uniform limits]
 \label{boundedness:exr:two-limits}
-Decide whether the convergence is uniform: $f_n(x)=\frac x{1+nx^2}$ on $\R$;
-$g_n(x)=nxe^{-nx}$ on $[0,\infty)$.
+Find the pointwise limit of each sequence, and decide whether the convergence
+is uniform: $f_n(x)=\frac x{1+nx^2}$ on $\R$; $g_n(x)=nxe^{-nx}$ on
+$[0,\infty)$.
+\hint{for $f_n$, show that $1+nx^2\ge2\sqrt n\abs x$; for $g_n$, compute
+$g_n(\frac1n)$.}
 \end{exercise}
 
 \begin{exercise}[Products of uniformly convergent sequences]
@@ -1154,6 +1357,7 @@ Let $f_n\to f$ and $g_n\to g$ uniformly on $S$, with real values. Show that
 $f_n+g_n\to f+g$ uniformly, and that $f_ng_n\to fg$ uniformly if $f$ and $g$
 are bounded. Show that boundedness cannot be dropped: take $S=\R$,
 $f_n(x)=x$ and $g_n(x)=\frac1n$.
+\hint{$f_ng_n-fg=f_n(g_n-g)+g(f_n-f)$.}
 \end{exercise}
 
 \begin{exercise}[Hausdorff distance between intervals]
@@ -1163,6 +1367,8 @@ that
 \[
   h([a,b],[c,d])=\max\{\abs{a-c},\abs{b-d}\}.
 \]
+\hint{write $\dist(x,[c,d])$ for $x<c$, for $c\le x\le d$ and for $x>d$, and
+take the supremum over $x\in[a,b]$.}
 \end{exercise}
 
 \begin{exercise}[Hausdorff limits]
@@ -1171,6 +1377,7 @@ Let $I_k$ be the $k$-th stage of the construction of the Cantor set $K$
 (\cref{closure-interior:def:cantor}), a union of $2^k$ closed intervals of
 length $3^{-k}$. Show that $h(I_k,K)\le3^{-k}$, so $I_k\to K$ in
 $\mathcal F(\R)$.
+\hint{the end points of the intervals of $I_k$ belong to $K$.}
 \end{exercise}
 
 \begin{exercise}[The square with the Euclidean metric]
@@ -1180,18 +1387,22 @@ $[0,1]^2$ whose coordinates are of the form $\frac{2j-1}{2m}$,
 $j=1,\dots,m$, form an $\eps$-net for $([0,1]^2,d_2)$, so that
 $N([0,1]^2,\eps)\le m^2$ for $d_2$. Compare with
 \cref{boundedness:ex:cube} for $\eps=0.1$.
+\hint{each coordinate of a point of the square is within $\frac1{2m}$ of a
+number $\frac{2j-1}{2m}$; what is then the largest possible Euclidean distance?}
 \end{exercise}
 
 \begin{exercise}[A compact-looking subset of $\ell^\infty$]
 \label{boundedness:exr:hilbert-cube}
 Show that $Q=\{x\in\ell^\infty:\abs{x_n}\le\frac1n\text{ for all }n\}$ is
 totally bounded, although the unit ball of $\ell^\infty$ is not.
-\hint{given $\eps$, the coordinates with $n>\frac1\eps$ are already small.}
+\hint{given $\eps$, the coordinates with $n>\frac1\eps$ are already small; the
+others form a point of a bounded subset of some $\R^N$.}
 \end{exercise}
 
 \begin{exercise}[Totally bounded spaces are separable]
 \label{boundedness:exr:separable}
 Show that a totally bounded metric space has a countable dense subset.
+\hint{take a $\frac1k$-net for each $k\in\N$.}
 \end{exercise}
 
 \begin{exercise}[Unbounded spaces]
@@ -1199,4 +1410,6 @@ Show that a totally bounded metric space has a countable dense subset.
 Show that an unbounded metric space contains a sequence with no Cauchy
 subsequence. Deduce that a metric space in which every sequence has a Cauchy
 subsequence is bounded.
+\hint{fix $x_0$ and choose the points $x_n$ one after the other, each one
+further from $x_0$ than the one before by at least $1$.}
 \end{exercise}
