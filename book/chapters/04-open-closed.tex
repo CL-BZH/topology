@@ -75,14 +75,12 @@ Let $A\subset X$ and $x\in X$.
 \end{proposition}
 
 \begin{proof}
-(i) $\ball xr$ meets $A$ exactly when some $a\in A$ has $d(x,a)<r$; this
-holds for every $r>0$ exactly when $\dist(x,A)=0$. (ii) $\ball xr\subset A$
-means that no point of $A^c$ is at distance less than $r$ from $x$, that is,
-$\dist(x,A^c)\ge r$. Some such $r>0$ exists exactly when
-$\dist(x,A^c)>0$ (if $A=X$, then $\dist(x,\varnothing)=+\infty$ and every
-$r>0$ works). (iii) By definition, $x\in\bd A$ means that $\dist(x,A)=0$ and
-$\dist(x,A^c)=0$; by (i) for $A$ and for $A^c$, this says that every
-$\ball xr$ meets $A$ and that every $\ball xr$ meets $A^c$.
+This is the proposition ``The definitions with radii''
+(p.~\pageref{closure-interior:prop:radii}), written with balls. (i) ``Some
+point $a\in A$ has $d(x,a)<r$'' says that $\ball xr$ meets $A$. (ii) ``Every
+point $y\in X$ with $d(x,y)<r$ lies in $A$'' says that $\ball xr\subset A$.
+(iii) ``There are a point of $A$ and a point of $A^c$ at distance less than $r$
+from $x$'' says that $\ball xr$ meets both $A$ and $A^c$.
 \end{proof}
 
 \begin{example}[Balls in some spaces]
@@ -529,7 +527,7 @@ $d$-open too, so the two metrics have the same open sets.
 
 \begin{example}[Same topology, different metrics]
 \label{open-closed:ex:same-topology}
-Let $d$ be a metric on $X$, $e=\min\{d,1\}$ and $f=\frac d{1+d}$
+Let $d$ be a metric on $X$, $e=\min\{d,1\}$ and $\sigma=\frac d{1+d}$
 (\cref{metric-spaces:ex:bounded-metrics}).
 \begin{enumerate}[label=(\alph*)]
   \item For $r\le1$, $B_e(x;r)=B_d(x;r)$, because $e(x,y)<r\le1$ exactly
@@ -538,15 +536,15 @@ Let $d$ be a metric on $X$, $e=\min\{d,1\}$ and $f=\frac d{1+d}$
         $B_d(x;s)=B_e(x;s)\subset B_e(x;r)$. Therefore
         \cref{open-closed:prop:same-topology} applies both ways: $e$ and $d$
         have the same topology.
-  \item For $0<r<1$ and $t=d(x,y)$, $f(x,y)<r$ means $t<r(1+t)$, that is,
+  \item For $0<r<1$ and $t=d(x,y)$, $\sigma(x,y)<r$ means $t<r(1+t)$, that is,
         $(1-r)t<r$, or $t<\frac r{1-r}$. So
-        $B_f(x;r)=B_d(x;\frac r{1-r})$: for example,
-        $B_f(x;\frac12)=B_d(x;1)$. For
-        $r\ge1$, $B_f(x;r)=X$ since $f<1$. Conversely, for $\rho>0$ the
+        $B_\sigma(x;r)=B_d(x;\frac r{1-r})$: for example,
+        $B_\sigma(x;\frac12)=B_d(x;1)$. For
+        $r\ge1$, $B_\sigma(x;r)=X$ since $\sigma<1$. Conversely, for $\rho>0$ the
         number $r=\frac\rho{1+\rho}$ lies in $(0,1)$ and
-        $\frac r{1-r}=\rho$, so $B_d(x;\rho)=B_f(x;\frac\rho{1+\rho})$.
-        Every $d$-ball about $x$ is thus an $f$-ball about $x$, and every
-        $f$-ball about $x$ is a $d$-ball about $x$ or all of $X$; so
+        $\frac r{1-r}=\rho$, so $B_d(x;\rho)=B_\sigma(x;\frac\rho{1+\rho})$.
+        Every $d$-ball about $x$ is thus a $\sigma$-ball about $x$, and every
+        $\sigma$-ball about $x$ is a $d$-ball about $x$ or all of $X$; so
         \cref{open-closed:prop:same-topology} applies both ways, and again
         the topologies agree.
 \end{enumerate}
@@ -1087,11 +1085,11 @@ two definitions agree.
 \begin{chaptersummary}
 \begin{itemize}
   \item $\ball xr=\{d(x,\cdot)<r\}$, $\cball xr=\{d(x,\cdot)\le r\}$;
-        $x\in\cl A$ iff every ball about $x$ meets $A$, and
-        $x\in\interior A$ iff some ball about $x$ lies in $A$.
-  \item $U$ is open iff $U=\interior U$ iff every point of $U$ has a ball
-        inside $U$; $F$ is closed iff $F=\cl F$ iff it contains its
-        boundary iff its complement is open.
+        $x\in\cl A$ if and only if every ball about $x$ meets $A$, and
+        $x\in\interior A$ if and only if some ball about $x$ lies in $A$.
+  \item $U$ is open when $U=\interior U$, equivalently when every point of $U$
+  has a ball inside $U$; $F$ is closed when $F=\cl F$, equivalently when $F$
+  contains its boundary, or when the complement of $F$ is open.
   \item Open balls are open, closed balls are closed; $\interior A$ is the
         largest open subset of $A$ and $\cl A$ the smallest closed set
         containing $A$.

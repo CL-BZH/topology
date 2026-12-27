@@ -36,9 +36,9 @@ $\beta_n\to0$.
 So the supremum of the left side over $x\in S$ is at most $\alpha_n+\beta_n$,
 which tends to $0$: $f_n+g_n\to f+g$ uniformly.
 
-\emph{Products.} Suppose $\abs{f(x)}\le M$ and $\abs{g(x)}\le M'$ for every
+\emph{Products.} Suppose $\abs{f(x)}\le M_1$ and $\abs{g(x)}\le M_2$ for every
 $x\in S$. For all large $n$, $\alpha_n\le1$, so
-$\abs{f_n(x)}\le\abs{f_n(x)-f(x)}+\abs{f(x)}\le1+M$. We subtract and add
+$\abs{f_n(x)}\le\abs{f_n(x)-f(x)}+\abs{f(x)}\le1+M_1$. We subtract and add
 $f_n(x)g(x)$:
 \[
   f_n(x)g_n(x)-f(x)g(x)
@@ -46,7 +46,7 @@ $f_n(x)g(x)$:
 \]
 so, for all large $n$ and every $x\in S$,
 \[
-  \abs{f_n(x)g_n(x)-f(x)g(x)}\le(M+1)\beta_n+M'\alpha_n .
+  \abs{f_n(x)g_n(x)-f(x)g(x)}\le(M_1+1)\beta_n+M_2\alpha_n .
 \]
 The right side does not depend on $x$ and tends to $0$; hence $f_ng_n\to fg$
 uniformly.

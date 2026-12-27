@@ -427,10 +427,10 @@ By (ii), the convergence is not uniform.
 \begin{enumerate}[label=(\alph*)]
   \item On $[0,1]$, let $f_n(x)=x^n$
         (\cref{convergence:ex:spaces}~(d) and
-        \cref{convergence:fig:powers}). For $0\le x<1$, $x^n\to0$, and
-        $f_n(1)=1$ for every $n$; so $(f_n)$ converges pointwise to the
-        function $f$ that is $0$ on $[0,1)$ and $1$ at $1$. The convergence
-        is not uniform: for every $n$,
+        \cref{convergence:fig:powers}). For $0\le x<1$, $x^n\to0$
+        (\cref{convergence:ex:spaces}~(a) with $q=x$), and $f_n(1)=1$ for every
+        $n$; so $(f_n)$ converges pointwise to the function $f$ that is $0$ on
+        $[0,1)$ and $1$ at $1$. The convergence is not uniform: for every $n$,
         \[
           \sup_{x\in[0,1]}\abs{f_n(x)-f(x)}=\sup_{0\le x<1}x^n=1,
         \]
@@ -1282,14 +1282,15 @@ Generalization bounds control the gap between training and test error
 uniformly over a class $\mathcal H$ of models. When $\mathcal H$ is
 infinite, a standard technique replaces it by an $\eps$-net for a suitable
 metric on $\mathcal H$: the bound then grows with $\log N(\mathcal H,\eps)$
-instead of with the number of models. For $n$ parameters in the box
-$[0,1]^n$ with the metric $d_\infty$, \cref{boundedness:ex:cube} gives
-$\log N=n\log m\approx n\log\frac1{2\eps}$ for small $\eps$: linear in the
-number of parameters. The exponential growth of $N$ itself is one face of the
-\emph{curse of dimensionality}: covering $[0,1]^n$ at a fixed resolution
-$\eps\le\frac12$ requires $m^n\ge2^n$ points, exponentially many in $n$, so
-grid search and nearest-neighbour methods without structural assumptions scale
-badly with $n$.
+instead of with the number of models. (In this book $\log$ is the natural
+logarithm, the inverse of $\exp$; another base is written as an index, as in
+$\log_{10}$.) For $n$ parameters in the box $[0,1]^n$ with the metric
+$d_\infty$, \cref{boundedness:ex:cube} gives $\log N=n\log m\approx
+n\log\frac1{2\eps}$ for small $\eps$: linear in the number of parameters. The
+exponential growth of $N$ itself is one face of the \emph{curse of
+dimensionality}: covering $[0,1]^n$ at a fixed resolution $\eps\le\frac12$
+requires $m^n\ge2^n$ points, exponentially many in $n$, so grid search and
+nearest-neighbour methods without structural assumptions scale badly with $n$.
 \end{mlthread}
 
 % =====================================================================

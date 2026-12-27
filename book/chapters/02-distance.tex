@@ -192,8 +192,9 @@ For example, $\inf\,(1,2)=1$: every $t\in(1,2)$ is $\ge1$, and for $\eps>0$ the
 number $t=1+\frac12\min\{\eps,1\}$ belongs to $(1,2)$ and is less than
 $1+\eps$. This infimum does not belong to the set. An infimum or a supremum
 that belongs to the set is said to be \emph{attained}; the infimum is then the
-minimum of the set, and the supremum its maximum. For $T=\{\frac1n:n\in\N\}$,
-$\sup T=1$ is attained (at $n=1$), and $\inf T=0$ is not.
+minimum of the set, and the supremum its maximum. For $T=\{\frac1n:n\in\N\}$ (in
+this book $\N=\{1,2,3,\dots\}$, without $0$), $\sup T=1$ is attained (at $n=1$),
+and $\inf T=0$ is not.
 
 % =====================================================================
 \section{Diameter}
@@ -1521,8 +1522,8 @@ letters equal to $1$, $0\le k\le n$. Which points are isolated?
 
 \begin{exercise}[Adding the points at distance zero]
 \label{distance:exr:closure-preview}
-For $A\subset X$, let $A'=\{y\in X:\dist(y,A)=0\}$. Show that
-$\dist(x,A')=\dist(x,A)$ for every $x\in X$.
+For $A\subset X$, let $E=\{y\in X:\dist(y,A)=0\}$. Show that
+$\dist(x,E)=\dist(x,A)$ for every $x\in X$.
 \hint{one inequality is monotonicity; for the other, use
 \cref{distance:thm:lipschitz}.}
 \end{exercise}

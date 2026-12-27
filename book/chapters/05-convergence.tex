@@ -642,10 +642,10 @@ converge.}
 \begin{pitfall}[The terms need not end up between the two limits]
 \pagelabel{convergence:pit:between}
 Let $(x_n)$ be a bounded sequence and $\eps>0$. Since
-$i_m\to\liminf x_n$ and $s_m\to\limsup x_n$
-(p.~\pageref{convergence:prop:liminf-limsup}), there is an index $m$ with
-$i_m\ge\liminf x_n-\eps$ and $s_m\le\limsup x_n+\eps$; therefore, for every
-$n\ge m$,
+$i_m\to\liminf x_n$ and $s_m\to\limsup x_n$ (proposition ``Order of the limits
+inferior and superior'', p.~\pageref{convergence:prop:liminf-limsup}), there is
+an index $m$ with $i_m\ge\liminf x_n-\eps$ and $s_m\le\limsup x_n+\eps$;
+therefore, for every $n\ge m$,
 \[
   \liminf x_n-\eps\le i_m\le x_n\le s_m\le\limsup x_n+\eps .
 \]
@@ -696,11 +696,11 @@ it rarely converges in the sense of \cref{convergence:def:convergence}. What
 one reads off a curve is closer to $\limsup$ and $\liminf$. If the losses are
 bounded, then for every $\eps>0$ the loss eventually stays in the band
 $[\liminf\ell_n-\eps,\ \limsup\ell_n+\eps]$, but not always in the band
-without the margin $\eps$ (p.~\pageref{convergence:pit:between}).
-Results in stochastic optimization are often
-stated this way, for instance $\liminf_k\norm{\nabla L(\theta_k)}=0$:
-the gradient comes arbitrarily close to $0$ infinitely often, which is
-weaker than $\nabla L(\theta_k)\to0$.
+without the margin $\eps$ (pitfall ``The terms need not end up between the two
+limits'', p.~\pageref{convergence:pit:between}). Results in stochastic
+optimization are often stated this way, for instance $\liminf_k\norm{\nabla
+L(\theta_k)}=0$: the gradient comes arbitrarily close to $0$ infinitely often,
+which is weaker than $\nabla L(\theta_k)\to0$.
 \end{mlthread}
 
 % =====================================================================
@@ -1548,19 +1548,20 @@ there; see \cref{ch:convergence-nets}.
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item $x_n\to x$ iff $d(x_n,x)\to0$ iff every open set containing $x$
-        contains a tail. Limits are unique; metrics with the same topology
-        have the same convergent sequences.
+  \item $x_n\to x$ means $d(x_n,x)\to0$, equivalently: every open set containing
+  $x$ contains a tail. Limits are unique; metrics with the same
+        topology have the same convergent sequences.
   \item Limits pass through distances, sums, products, quotients (if the limit
-        of the denominators is not $0$) and weak inequalities; strict inequalities
-        become weak ones.
+        of the denominators is not $0$) and weak inequalities; strict
+        inequalities become weak ones.
   \item $\limsup x_n=\inf_m\sup_{n\ge m}x_n$ and
         $\liminf x_n=\sup_m\inf_{n\ge m}x_n$; a real sequence converges to
-        $L\in\R$ iff $\liminf x_n=\limsup x_n=L$.
-  \item $x\in\cl A$ iff some sequence in $A$ converges to $x$; $A$ is closed
-        iff it contains the limit of every sequence of its points that
-        converges in $X$; $x\in\bd A$ iff a sequence in $A$ and a sequence in
-        $A^c$ converge to $x$. Convergence in finite products is coordinatewise.
+        $L\in\R$ if and only if $\liminf x_n=\limsup x_n=L$.
+  \item $x\in\cl A$ if and only if some sequence in $A$ converges to $x$; $A$ is
+        closed if and only if it contains the limit of every sequence of its
+        points that converges in $X$; $x\in\bd A$ if and only if a sequence in
+        $A$ and a sequence in $A^c$ converge to $x$. Convergence in finite
+        products is coordinatewise.
   \item Cluster points are the points of $\bigcap_m\cl{T_m}$; a bounded real
         sequence has $\limsup$ and $\liminf$ as its extreme cluster points
         (Bolzano--Weierstrass).

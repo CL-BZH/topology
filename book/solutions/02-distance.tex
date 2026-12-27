@@ -173,14 +173,14 @@ distinct words are at distance at least $1$.
 % ---------------------------------------------------------------------
 \solution{distance:exr:closure-preview}
 If $A=\varnothing$, then $\dist(y,A)=+\infty$ for every $y$, so
-$A'=\varnothing$, and both distances are $+\infty$. Let $A\ne\varnothing$.
-Every $a\in A$ has $\dist(a,A)=0$, so $A\subset A'$, and
+$E=\varnothing$, and both distances are $+\infty$. Let $A\ne\varnothing$.
+Every $a\in A$ has $\dist(a,A)=0$, so $A\subset E$, and
 Proposition~\ref*{book-distance:prop:dist-monotone} gives
-$\dist(x,A')\le\dist(x,A)$.
-Conversely, for $y\in A'$, Theorem~\ref*{book-distance:thm:lipschitz} gives
+$\dist(x,E)\le\dist(x,A)$.
+Conversely, for $y\in E$, Theorem~\ref*{book-distance:thm:lipschitz} gives
 \[
   \dist(x,A)\le\dist(y,A)+d(x,y)=d(x,y),
 \]
-since $\dist(y,A)=0$ by the definition of $A'$.
-So $\dist(x,A)$ is a lower bound of $\{d(x,y):y\in A'\}$, and
-$\dist(x,A)\le\dist(x,A')$.
+since $\dist(y,A)=0$ by the definition of $E$.
+So $\dist(x,A)$ is a lower bound of $\{d(x,y):y\in E\}$, and
+$\dist(x,A)\le\dist(x,E)$.

@@ -192,8 +192,8 @@ call distances.
 \end{example}
 
 The triangle inequality bounds a distance \emph{from above} by a sum.
-Rearranged, it also bounds the \emph{difference} of two distances, and
-this second form is used in many places in the rest of the book.
+Rearranged, it also bounds the \emph{difference} of two distances, a form used
+in the whole book. In (ii), $a'$ and $b'$ are points, not derivatives.
 
 \begin{proposition}[Consequences of the triangle inequality]
 \label{metric-spaces:prop:triangle-consequences}
@@ -515,10 +515,10 @@ Positivity: $\abs{x+iy}\ge0$, and it is $0$ only when $x^2+y^2=0$, that is,
 $x=y=0$; so $\abs{z-w}=0$ only for $z=w$. Symmetry:
 $\abs{-x-iy}=\sqrt{(-x)^2+(-y)^2}=\abs{x+iy}$. For the triangle
 inequality, let $u,v\in\C$. We use three facts about the modulus:
-$\abs{u}^2=u\bar u$; the real part of a complex number $z=x+iy$ satisfies
-$\operatorname{Re}z=x\le\abs x=\sqrt{x^2}\le\sqrt{x^2+y^2}=\abs z$; and
-$\abs{u\bar v}=\abs u\abs{\bar v}=\abs u\abs v$. Moreover
-$\bar uv=\overline{u\bar v}$, so
+$\abs{u}^2=u\bar u$, where $\bar u$ is the complex conjugate of $u$; the real
+part of a complex number $z=x+iy$ satisfies $\operatorname{Re}z=x\le\abs
+x=\sqrt{x^2}\le\sqrt{x^2+y^2}=\abs z$; and $\abs{u\bar v}=\abs u\abs{\bar
+v}=\abs u\abs v$. Moreover $\bar uv=\overline{u\bar v}$, so
 $u\bar v+\bar uv=2\operatorname{Re}(u\bar v)$. Therefore
 \[
   \abs{u+v}^2=(u+v)(\bar u+\bar v)
@@ -787,7 +787,7 @@ $d(a,b)\le d(a,c)+d(c,b)$, property (b) and then (c) give
 \label{metric-spaces:ex:bounded-metrics}
 Let $d$ be a metric on $X$.
 \begin{enumerate}[label=(\alph*)]
-  \item $\varphi(t)=\min\{t,1\}$ satisfies (a): $\min\{t,1\}=0$ iff
+  \item $\varphi(t)=\min\{t,1\}$ satisfies (a): $\min\{t,1\}=0$ if and only if
         $t=0$; and (b): if $s\le t$, then $\min\{s,1\}\le\min\{t,1\}$, as
         $\min\{s,1\}$ is at most $s\le t$ and at most $1$. For (c), let
         $s,t\ge0$. If
@@ -1564,7 +1564,7 @@ $\norm{\frac12u+\frac12v}\le\frac12\norm u+\frac12\norm v=1$.
 The $p$-norms are all within a factor $n$ of each other. So a vector of $\K^n$
 that is small for one of them is small for all; this is why the metrics $d_p$ on
 $\K^n$ will turn out to have the same convergent sequences
-(\cref{ch:metric-compactness}).
+(\cref{convergence:thm:product}).
 
 \begin{proposition}[Comparing the $p$-norms]
 \label{metric-spaces:prop:norm-comparison}
