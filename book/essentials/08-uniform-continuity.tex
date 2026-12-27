@@ -87,7 +87,7 @@ constant its operator norm (\bk{uniform-continuity:def:operator-norm}).
 \begin{essthm}[3]{Operator norm}{uniform-continuity:prop:operator-norm}
 For a linear map $T\colon V\to W$ between normed spaces with $V\ne\{0\}$,
 $\norm T=\sup_{x\ne0}\frac{\norm{Tx}}{\norm x}\in[0,\infty]$ (and $\norm
-T=0$ if $V=\{0\}$). It is finite iff $T$ is bounded, and then
+T=0$ if $V=\{0\}$). It is finite if and only if $T$ is bounded, and then
 $\norm{Tx}\le\norm T\norm x$; for $V\ne\{0\}$, $\norm T=\sup_{\norm
 x\le1}\norm{Tx}=\sup_{\norm x=1}\norm{Tx}=\operatorname{Lip}(T)$.
 \end{essthm}
@@ -112,7 +112,10 @@ uniformly continuous (Lipschitz) if and only if each component is, with
 $\max_i\operatorname{Lip}(f_i)\le\operatorname{Lip}(f)\le\sum_i
 \operatorname{Lip}(f_i)$. If $X=A_1\cup\dots\cup A_k$ with $\dist(A_i,A_j)>0$
 for $i\ne j$, a map $X\to Y$ uniformly continuous on each $A_i$ is uniformly
-continuous on $X$ (\bk{uniform-continuity:prop:unions}).
+continuous on $X$ (\bk{uniform-continuity:prop:unions}). Sums of uniformly
+continuous maps into a normed space are uniformly continuous, and so are
+products of bounded uniformly continuous functions with values in $\R$ or $\C$
+(p.~\pageref*{book-uniform-continuity:prop:sums}).
 \end{essthm}
 
 \begin{essdef}[3]{Contraction, fixed point}{uniform-continuity:def:contraction}

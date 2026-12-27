@@ -56,8 +56,9 @@ $F\subset X$.
 
 \begin{essthm}[3]{Open bijections}{continuous-maps:prop:open-bijection}
 For a bijection $f\colon X\to Y$ between topological spaces, $f^{-1}$ is
-continuous iff $f$ is open, and $f$ is open iff it is closed. A continuous
-bijection is a homeomorphism iff it is open, iff it is closed.
+continuous if and only if $f$ is open, and $f$ is open if and only if it is
+closed. A continuous bijection is a homeomorphism if and only if it is open, if
+and only if it is closed.
 \end{essthm}
 
 \begin{essex}[3]{Homeomorphisms}{continuous-maps:ex:homeomorphisms}
@@ -169,6 +170,10 @@ than the norm topology, strictly so in infinite dimension.
   \item \exr{continuous-maps:exr:lsc}: a supremum of continuous real functions
         on a topological space is lower semicontinuous, if it is finite at
         every point.
+  \item \exr{continuous-maps:exr:initial-metric}: the open sets of the initial
+        topology of one map $f\colon X\to Y$ are exactly the sets $f^{-1}(V)$,
+        $V$ open in $Y$; if $Y$ is Hausdorff, this topology is Hausdorff if
+        and only if $f$ is injective.
   \item \exr{continuous-maps:exr:invariants}: no two of $\R$, $\R$
         cofinite, the Sorgenfrey line, $\R$ discrete and $[0,1]$ are
         homeomorphic (\stars{2}).

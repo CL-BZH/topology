@@ -67,7 +67,10 @@ Let $(X,d)$ be a metric space. On the set $\mathcal F(X)$ of non-empty,
 closed, bounded subsets of $X$, $h(A,B)=\max\{\sup_{a\in
 A}\dist(a,B),\sup_{b\in B}\dist(b,A)\}$ is a metric with
 $h(\{x\},\{y\})=d(x,y)$ (\bk{boundedness:thm:hausdorff}). For the discs
-$\cball02$ and $\cball01$ of $\R^2$, $h=1$ (\bk{boundedness:ex:hausdorff}).
+$\cball02$ and $\cball01$ of $\R^2$, $h=1$ (\bk{boundedness:ex:hausdorff}). For
+$r\ge0$, $h(A,B)\le r$ if and only if $\dist(a,B)\le r$ for every $a\in A$ and
+$\dist(b,A)\le r$ for every $b\in B$
+(p.~\pageref*{book-boundedness:prop:neighbourhoods}).
 \end{essdef}
 
 \esssection{Totally bounded sets}
@@ -77,8 +80,9 @@ Let $(X,d)$ be a metric space. For $S\subset X$ and $\eps>0$, a finite
 $F\subset X$ is an $\eps$-net for $S$ if every point of $S$ is within $\eps$
 of a point of $F$. A subset $S$ of $X$ is totally bounded if it has an
 $\eps$-net for every $\eps>0$; the smallest size of an $\eps$-net is the
-covering number $N(S,\eps)$. A totally bounded set is bounded
-(\bk{boundedness:prop:tb-bounded}).
+covering number $N(S,\eps)$. The nets can then be chosen with their points in
+$S$ (p.~\pageref*{book-boundedness:prop:inner-nets}). A totally bounded set is
+bounded (\bk{boundedness:prop:tb-bounded}).
 \end{essdef}
 
 \begin{essthm}[3]{Totally bounded means Cauchy subsequences}{boundedness:thm:cauchy}
