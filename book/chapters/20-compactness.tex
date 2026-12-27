@@ -242,8 +242,8 @@ the same failure of compactness, seen through closed sets.
   \item \emph{A cofinite space is compact, and so is each of its subsets.}
         Let $X$ carry the cofinite topology
         (\cref{topological-spaces:ex:topologies}), let $S\subset X$ be
-        non-empty (the empty set is finite, hence compact by (a)), and let $\mathcal U$ be a family of open sets whose union
-        contains $S$. Choose $U_0\in\mathcal U$ containing a point of $S$.
+        non-empty (the empty set is finite, hence compact by (a)), and let
+        $\mathcal U$ be a family of open sets whose union contains $S$. Choose $U_0\in\mathcal U$ containing a point of $S$.
         As $U_0\ne\varnothing$ is open, $X\setminus U_0$ is finite, so
         $S\setminus U_0=\{s_1,\dots,s_m\}$ is finite. Choose
         $U_j\in\mathcal U$ containing $s_j$. Then $S\subset U_0\cup
@@ -368,23 +368,23 @@ of (i) constructs.
   \draw[dashed,bookaccent] (0,0.25) circle (1.0);
   \draw[dashed,bookaccent] (-0.25,-0.2) circle (1.1);
   \draw[dashed,bookaccent] (0.15,-0.1) circle (0.95);
-  \fill[bookdef!20] (3,0) ellipse (1.2 and 0.7);
-  \draw[bookdef,thick] (3,0) ellipse (1.2 and 0.7);
-  \foreach \c in {2.2,3,3.8} {
-    \draw[bookpitfall] (\c,0) circle (0.85);
+  \fill[bookdef!20] (3,0) ellipse (1.2 and 0.55);
+  \draw[bookdef,thick] (3,0) ellipse (1.2 and 0.55);
+  \foreach \c in {2.15,3,3.85} {
+    \draw[bookpitfall] (\c,0) circle (0.7);
     \fill[bookpitfall] (\c,0) circle (1.2pt);
   }
-  \node[bookpitfall,font=\small,anchor=north,fill=bookdef!20,inner sep=0.6pt] at
-  (2.2,-0.13) {$y_1$};
-  \node[bookpitfall,font=\small,anchor=north,fill=bookdef!20,inner sep=0.6pt] at
-  (3,-0.13) {$y_2$};
-  \node[bookpitfall,font=\small,anchor=north,fill=bookdef!20,inner sep=0.6pt] at
-  (3.8,-0.13) {$y_3$};
-  \node[bookpitfall,font=\small] at (3,1.12) {$V_{y_2}$};
-  \node[bookpitfall,font=\small] at (4.85,0.55) {$V_{y_3}$};
-  \node[bookdef,font=\small] at (3,-0.98) {$K$};
+  \node[bookpitfall,font=\scriptsize,anchor=north,inner sep=0pt] at (2.15,-0.08)
+  {$y_1$};
+  \node[bookpitfall,font=\scriptsize,anchor=north,inner sep=0pt] at (3,-0.08)
+  {$y_2$};
+  \node[bookpitfall,font=\scriptsize,anchor=north,inner sep=0pt] at (3.85,-0.08)
+  {$y_3$};
+  \node[bookpitfall,font=\small] at (3,0.95) {$V_{y_2}$};
+  \node[bookpitfall,font=\small] at (4.72,0.5) {$V_{y_3}$};
+  \node[bookdef,font=\small] at (3,-0.92) {$K$};
   \fill (0,0) circle (1.4pt) node[below,font=\small] {$x$};
-  \node[bookaccent,font=\small] at (-0.3,0.55) {$U$};
+  \node[bookaccent,font=\small] at (0,0.5) {$U$};
   \node[bookaccent,font=\small,anchor=east] at (-1.36,-0.2) {$U_{y_2}$};
 \end{tikzpicture}
 \caption{\Cref{compactness:prop:separate}~(i): for each $y\in K$, $x$ and $y$
@@ -859,13 +859,41 @@ metric space every sequence has a convergent subsequence
 \begin{pitfall}[Sequences test neither direction]
 A space in which every sequence has a convergent subsequence is called
 \emph{sequentially compact}. \Cref{compactness:ex:no-subsequence} is a
-compact space that is not sequentially compact. Conversely there are
-sequentially compact spaces that are not compact: the space of countable
-ordinals with its order topology is one (Steen and Seebach,
-\emph{Counterexamples in Topology}, Example~42); we do not use it. For
+compact space that is not sequentially compact. Conversely, the next example
+is a sequentially compact space that is not compact. For
 metrizable spaces the two notions agree
 (\cref{metric-compactness:thm:equivalent}).
 \end{pitfall}
+
+\begin{example*}[A sequentially compact space that is not compact]
+\pagelabel{compactness:ex:sequentially-compact}
+Let $Y=\{0,1\}^\R$ be the product of copies of the discrete space $\{0,1\}$,
+one for each $t\in\R$, and let $Z$ be the subspace of the functions
+$x\colon\R\to\{0,1\}$ for which the set $\{t:x(t)=1\}$ is countable.
+
+\emph{$Z$ is sequentially compact.} Let $(x_n)_{n\in\N}$ be a sequence in $Z$.
+The set $T=\N\cup\bigcup_n\{t:x_n(t)=1\}$ is a countable union of countable
+sets; therefore, by \cref{sets:prop:countable}~(ii), $T$ is countable. The space
+$\{0,1\}^T$ is compact by Tychonoff's theorem
+(\cref{compactness:thm:tychonoff} below, whose proof does not use this
+example) and metrizable, as a countable product of metrizable spaces
+(\cref{products:thm:countable-metric}); therefore, by
+\cref{metric-compactness:thm:equivalent}, there are $n_1<n_2<\cdots$ and
+$z\in\{0,1\}^T$ with $x_{n_k}(t)\to z(t)$ for every $t\in T$. Let $x(t)=z(t)$
+for $t\in T$ and $x(t)=0$ for $t\notin T$; then $x\in Z$. For $t\notin T$ we
+have $x_{n_k}(t)=0=x(t)$ for every $k$. So $x_{n_k}(t)\to x(t)$ for every
+$t\in\R$; therefore, by \cref{products:thm:universal}, $x_{n_k}\to x$ in $Y$,
+hence in the subspace $Z$.
+
+\emph{$Z$ is not compact.} Let $e\in Y$ be the constant function $1$. As $\R$
+is uncountable (\cref{sets:prop:continuum}), $e\notin Z$. A basic open set of
+$Y$ that contains $e$ constrains only finitely many coordinates
+$t_1,\dots,t_m$, so it contains the function equal to $1$ at $t_1,\dots,t_m$
+and to $0$ elsewhere, which is in $Z$. Thus $e\in\cl Z\setminus Z$: the set $Z$
+is not closed in $Y$. The space $Y$ is Hausdorff, as a product of Hausdorff
+spaces (\cref{products:prop:properties}~(ii)); therefore, by
+\cref{compactness:prop:separate}~(i), $Z$ is not compact.
+\end{example*}
 
 \paragraph{Ultrafilters.} Filters give a second description of compactness,
 which is the one that proves Tychonoff's theorem. Recall from
@@ -1229,10 +1257,30 @@ A space is \emph{locally compact} if every point has a compact
 neighbourhood.
 \end{definition}
 
-Some authors ask instead that every point have a neighbourhood base of
-compact sets. For Hausdorff spaces the two definitions agree (Munkres,
-\emph{Topology}, 2nd ed., Theorem~29.2); we do not use this. For a metric
-space the definition agrees with \cref{metric-compactness:def:local}, which
+Some authors ask for more: that every neighbourhood of every point contain a
+compact neighbourhood of that point. For Hausdorff spaces the two definitions
+agree, by the next proposition.
+
+\begin{proposition*}[Small compact neighbourhoods]
+\pagelabel{compactness:prop:small-compact}
+Let $X$ be a locally compact Hausdorff space, $x\in X$ and $N$ a neighbourhood
+of $x$. Then $N$ contains a compact neighbourhood of $x$.
+\end{proposition*}
+
+\begin{proof}
+Let $K$ be a compact neighbourhood of $x$. Then $K\cap N$ is a neighbourhood of
+$x$, so there is an open set $O$ with $x\in O\subset K\cap N$. The set
+$K\setminus O$ is closed in $K$; therefore, by \cref{compactness:prop:basic}~(i),
+$K\setminus O$ is compact. It does not contain $x$; therefore, by
+\cref{compactness:prop:separate}~(i), there are disjoint open sets $U\ni x$ and
+$V\supset K\setminus O$. Let $C=K\setminus V$. The set $C$ is closed in $K$,
+hence compact (\cref{compactness:prop:basic}~(i)). A point of $K$ that is not in
+$V$ is in $O$; so $C\subset O\subset N$. Finally $U\cap O$ is an open set that
+contains $x$, and $U\cap O\subset C$, because $O\subset K$ and
+$U\cap V=\varnothing$. So $C$ is a compact neighbourhood of $x$ contained in $N$.
+\end{proof}
+
+For a metric space \cref{compactness:def:local} agrees with \cref{metric-compactness:def:local}, which
 asked for a compact closed ball around each point:
 
 \begin{proposition*}[Local compactness of metric spaces]
@@ -1565,9 +1613,11 @@ notion this book does not treat).
 % =====================================================================
 \begin{sources}
 \textbf{Ó Searcóid.} His Chapter~12 treats compact metric spaces (the
-book's \cref{ch:metric-compactness}); the open-cover arguments of 12.2--12.5
-(compact subsets, continuity, unions and intersections, finite products) are
-the ones that hold in every topological space.
+book's \cref{ch:metric-compactness}); his open-cover arguments for compact subsets
+(12.2.2) and for continuous images (12.3.1) hold in every topological space.
+Closed subsets (12.2.3), unions and intersections (12.4) and finite products
+(12.5) are proved there with completeness, total boundedness and sequences;
+these proofs hold for metric spaces only.
 
 \textbf{López.} His Chapter~9: compact spaces (Definition~9.1.1,
 Proposition~9.1.2 on subsets, Theorem~9.1.3 with closed sets and bases),
