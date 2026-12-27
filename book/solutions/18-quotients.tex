@@ -3,64 +3,130 @@
 
 % ---------------------------------------------------------------------
 \solution{quotients:exr:collapse}
-This is Example~\ref*{book-quotients:ex:identifications}~(e); we give the
-details. Write the points of $\R^{n+1}$ as $(w,z)$ with $w\in\R^n$ and
-$z\in\R$, and define $\phi\colon D^n\to\R^{n+1}$ by
+In both parts we look for a continuous surjection $f$ from a compact metric space
+$X$ onto a metric space that identifies exactly the points to be glued. Then
+Theorem~\ref*{book-quotients:thm:induced} says that $X/{\sim_f}$ is homeomorphic to
+the image of $f$.
+
+\emph{(a)} Let $f\colon[0,3]\to[0,2]$ be defined by
 \[
-  \phi(x)=\Bigl(\sin(\pi\norm x)\frac x{\norm x},\ \cos(\pi\norm x)\Bigr)
-  \quad(x\ne0),\qquad\phi(0)=(0,1).
+  f(x)=x\ \text{ on }[0,1],\qquad f(x)=1\ \text{ on }[1,2],\qquad
+  f(x)=x-1\ \text{ on }[2,3].
 \]
+The formulas agree at the common points: $f(1)=1$ and $f(2)=1$. Each formula is
+continuous on a closed interval; so $f$ is continuous by gluing
+(Proposition~\ref*{book-continuous-maps:prop:building}~(iii)). The image of
+$[0,1]$ is $[0,1]$ and the image of $[2,3]$ is $[1,2]$, so $f$ is onto $[0,2]$.
 
-\emph{$\phi$ maps into $S^n$.} For $x\ne0$, the vector $\frac x{\norm x}$
-has norm $1$, so
-$\norm{\phi(x)}^2=\sin^2(\pi\norm x)+\cos^2(\pi\norm x)=1$; and
-$\norm{\phi(0)}=1$.
+\emph{Which points are identified.} We have $f(x)<1$ for $x\in[0,1)$, $f(x)=1$ for
+$x\in[1,2]$ and $f(x)>1$ for $x\in(2,3]$, and $f$ is injective on $[0,1)$ and on
+$(2,3]$. So $f(x)=f(x')$ with $x\ne x'$ if and only if $x,x'\in[1,2]$: the relation
+$\sim_f$ collapses $[1,2]$ to a point. The interval $[0,3]$ is a compact metric
+space; therefore, by Theorem~\ref*{book-quotients:thm:induced},
+$[0,3]/[1,2]\cong[0,2]$.
 
-\emph{$\phi$ is continuous.} On $D^n\setminus\{0\}$ it is built from
-continuous functions, with the non-vanishing denominator $\norm x$. At $0$:
-for $x\ne0$,
+\emph{(b)} Let $K_+=\{y\in\R^3:\norm y^2=y_3\}$ and
+$K_-=\{y\in\R^3:\norm y^2=-y_3\}$. Since
 \[
-  \Bigl\|\sin(\pi\norm x)\frac x{\norm x}\Bigr\|=\abs{\sin(\pi\norm x)}
-  \le\pi\norm x\to0
-  \qquad\text{and}\qquad\cos(\pi\norm x)\to\cos0=1
+  \norm y^2=\pm y_3\iff y_1^2+y_2^2+y_3^2\mp y_3=0
+  \iff y_1^2+y_2^2+\bigl(y_3\mp\tfrac12\bigr)^2=\tfrac14,
 \]
-as $x\to0$; so $\phi(x)\to(0,1)=\phi(0)$.
+these are the two spheres of radius $\frac12$ of the exercise. A common point $y$
+has $\norm y^2=y_3=-y_3$, so $y_3=0$ and $y=0$. Let $K=K_+\cup K_-$; a point $y$ is
+in $K$ if and only if $\norm y^2=\abs{y_3}$. Let
+\[
+  f\colon S^2\to\R^3,\qquad f(x)=\abs{x_3}\,x .
+\]
+The map $f$ is continuous, because its components $\abs{x_3}x_i$ are. Since
+$\norm x=1$,
+\begin{equation*}
+  \norm{f(x)}=\abs{x_3}.
+\end{equation*}
 
-\emph{$\phi$ is onto.} Let $(w,z)\in S^n$. Since $-1\le z\le1$, there is a
-unique $\theta\in[0,\pi]$ with $z=\cos\theta$, and then
-$\norm w=\sqrt{1-z^2}=\sin\theta$. If $\theta=0$, then $(w,z)=(0,1)=\phi(0)$.
-If $\theta=\pi$, then $(w,z)=(0,-1)=\phi(x)$ for any $x$ with $\norm x=1$.
-If $0<\theta<\pi$, then $w\ne0$; with $u=\frac w{\norm w}$ and
-$x=\frac\theta\pi u$ we get $\norm x=\frac\theta\pi$ and
-$\phi(x)=(\sin\theta\,u,\cos\theta)=(w,z)$.
+\emph{$f$ maps $S^2$ onto $K$.} The third coordinate of $f(x)$ is
+$\abs{x_3}x_3$, with absolute value $x_3^2=\norm{f(x)}^2$; so $f(x)\in K$. Let
+$y\in K$. If $y=0$, then $y=f(x)$ for every $x\in E$. If $y\ne0$, let
+$x=\frac y{\norm y}\in S^2$. Then
+$\abs{x_3}=\frac{\abs{y_3}}{\norm y}=\frac{\norm y^2}{\norm y}=\norm y$, and
+$f(x)=\norm y\,\frac y{\norm y}=y$.
 
-\emph{Which points are identified.} If $\norm x=1$, then
-$\phi(x)=(0,-1)$. If $\norm x<1$, the last coordinate
-$\cos(\pi\norm x)$ of $\phi(x)$ is $>-1$ and determines
-$\pi\norm x\in[0,\pi)$, because $\cos$ is injective on $[0,\pi]$; if
-moreover $x\ne0$, then $\sin(\pi\norm x)>0$ and the first $n$ coordinates
-determine the direction $\frac x{\norm x}$, hence $x$. So $\phi(x)=\phi(x')$
-with $x\ne x'$ if and only if $\norm x=\norm{x'}=1$: the relation
-$\sim_\phi$ is the collapsing of $S^{n-1}$ to a point.
+\emph{Which points are identified.} We have $f(x)=0$ if and only if $x_3=0$, that
+is, $x\in E$. If $f(x)=f(x')\ne0$, then $\abs{x_3}=\norm{f(x)}=\norm{f(x')}
+=\abs{x_3'}$ is not $0$, and
+\[
+  x=\frac{f(x)}{\abs{x_3}}=\frac{f(x')}{\abs{x_3'}}=x' .
+\]
+So $f$ identifies the points of $E$ with each other, and nothing else.
 
-\emph{Conclusion.} $D^n$ is closed and bounded in $\R^n$, hence a compact
-metric space, and $S^n$ is a metric space. By
-Theorem~\ref*{book-quotients:thm:induced}, $D^n/S^{n-1}\cong S^n$.
+\emph{Conclusion.} $S^2$ is closed and bounded in $\R^3$, hence a compact metric
+space, and $K$ is a metric space. Therefore, by
+Theorem~\ref*{book-quotients:thm:induced}, $S^2/E\cong K$.
+
+\begin{keeptogether}
+The drawing shows the
+sphere with its equator (red), and the two small spheres $K_+$ (blue) and $K_-$
+(green); the equator has become the point $0$ (red dot), where they touch.
+\begin{center}
+\begin{tikzpicture}[scale=1.2,>=Stealth,every node/.style={font=\small}]
+  \draw[thick,bookaccent] (1,0) arc (0:180:1);
+  \draw[thick,bookdef] (-1,0) arc (180:360:1);
+  \draw[densely dotted,thick,bookpitfall] (1,0) arc (0:180:1 and 0.25);
+  \draw[very thick,bookpitfall] (-1,0) arc (180:360:1 and 0.25);
+  \node[bookpitfall,right] at (1.02,0) {$E$};
+  \draw[->,gray] (1.6,0) -- node[above,black] {$f$} (2.4,0);
+  \begin{scope}[xshift=3.6cm]
+    \draw[thick,bookaccent] (0,0.5) circle (0.5);
+    \draw[thick,bookdef] (0,-0.5) circle (0.5);
+    \draw[gray,densely dotted] (0.5,0.5) arc (0:180:0.5 and 0.125);
+    \draw[gray] (-0.5,0.5) arc (180:360:0.5 and 0.125);
+    \draw[gray,densely dotted] (0.5,-0.5) arc (0:180:0.5 and 0.125);
+    \draw[gray] (-0.5,-0.5) arc (180:360:0.5 and 0.125);
+    \fill[bookpitfall] (0,0) circle (2pt);
+    \node[right] at (0.35,0) {$0$};
+    \node[bookaccent,right] at (0.5,0.6) {$K_+$};
+    \node[bookdef,right] at (0.5,-0.6) {$K_-$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{keeptogether}
 
 % ---------------------------------------------------------------------
 \solution{quotients:exr:rationals}
-Let $q\colon\R\to\R/\Q$ be the canonical projection, and let $V$ be a
-non-empty open set of $\R/\Q$. Then $W=q^{-1}(V)$ is a non-empty open
-subset of $\R$, and it is saturated: if $x\in W$ and $r\in\Q$, then
-$q(x+r)=q(x)\in V$, so $x+r\in W$.
+\emph{(a)} Let $q\colon\R\to\R/\Q$ be the canonical projection. If $x\sim x'$, then
+$r=x'-x\in\Q$ and $f(x')=f(x+r)=f(x)$. So $f$ is constant on the classes, which are
+the fibres of $q$. By the proposition ``Maps out of a quotient''
+(p.~\pageref*{book-quotients:par:maps-out} of the book), there is a continuous map
+$g\colon\R/\Q\to\R$ with $g\circ q=f$.
 
-Since $W$ is open and non-empty, it contains an interval $(a,b)$ with
-$a<b$. Let $z\in\R$. The interval $(z-b,z-a)$ contains a rational $r$.
-Then $a<z-r<b$, so $z-r\in W$, and $z=(z-r)+r\in W$ by saturation. Hence
-$W=\R$, and $V=q(q^{-1}(V))=q(\R)=\R/\Q$.
+Let $c=f(0)=g(q(0))$. The set $g^{-1}(\{c\})$ is closed in $\R/\Q$, as the preimage
+of a closed set under a continuous map, and it contains $q(0)$. The space $\R/\Q$
+is indiscrete, so its only closed sets are $\varnothing$ and $\R/\Q$; hence
+$g^{-1}(\{c\})=\R/\Q$. So $g$ is constant, and $f=g\circ q$ is constant, with the
+value $c$.
 
-So the only open sets of $\R/\Q$ are $\varnothing$ and $\R/\Q$: the
-quotient topology is indiscrete.
+\emph{(b)} Let now $q\colon\R\to Y$ be the canonical projection of the collapsing.
+The classes are $\Q$ and the one-point sets $\{x\}$ with $x$ irrational. We use
+that $q$ gives a correspondence between the saturated open sets of $\R$ and the
+open sets of $Y$ (proposition ``Open sets of a quotient'',
+p.~\pageref*{book-quotients:prop:saturated} of the book).
+
+\emph{The open sets of $Y$.} Let $V$ be a non-empty open set of $Y$. Then
+$U=q^{-1}(V)$ is a saturated open set of $\R$, non-empty because $q$ is
+surjective, and $V=q(U)$. A non-empty open set of $\R$ contains a rational number;
+since $U$ is saturated, $U$ contains the whole class $\Q$. Conversely, let $U$ be
+an open set of $\R$ with $\Q\subset U$. Then $U$ contains the class $\Q$, and the
+other classes have only one point; so $U$ is saturated, and $q(U)$ is open in $Y$.
+It is not empty.
+
+\emph{$Y$ is not Hausdorff.} By the first part, every non-empty open set of $Y$
+contains the point $q(0)$, the image of $\Q$. So two non-empty open sets of $Y$ are
+never disjoint, and no two distinct points of $Y$, for instance $q(0)$ and
+$q(\sqrt2)$, have disjoint neighbourhoods.
+
+\emph{$Y$ is not indiscrete.} The set $\R\setminus\{\sqrt2\}$ is open in $\R$ and
+contains $\Q$, because $\sqrt2$ is irrational. Hence its image
+$Y\setminus\{q(\sqrt2)\}$ is an open set of $Y$, different from $\varnothing$ and
+from $Y$. So the two ways to divide $\R$ by $\Q$ give different spaces.
 
 % ---------------------------------------------------------------------
 \solution{quotients:exr:two-origins}

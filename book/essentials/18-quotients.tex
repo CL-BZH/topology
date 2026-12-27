@@ -61,6 +61,9 @@ Each quotient space is homeomorphic to the image of the given map.
   \item Möbius band: $[0,1]^2$ with $(0,y)\sim(1,1-y)$, onto the surface
         swept in $\R^3$ by a segment of length $1$ that makes half a turn
         while its centre goes once around the unit circle.
+  \item Sphere: for $n\ge1$, the closed unit ball $D^n$ of $\R^n$ with its boundary
+        sphere $S^{n-1}$ collapsed to a point, onto $S^n$, by sending $x$ to the
+        point at angle $\pi\norm x$ from the north pole, in the direction of $x$.
 \end{tight}
 \end{essex}
 
@@ -115,10 +118,12 @@ Let $\sim$ be an equivalence relation on a topological space $X$.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{quotients:exr:collapse}: for $n\ge1$, the closed unit ball with its
-        boundary sphere collapsed to a point is a sphere,
-        $D^n/S^{n-1}\cong S^n$ (\stars{2}).
-  \item \exr{quotients:exr:rationals}: $\R/\Q$ is indiscrete.
+  \item \exr{quotients:exr:collapse}: the sphere $S^2$ with its equator collapsed
+        to a point is homeomorphic to two spheres that touch at one point
+        (\stars{2}).
+  \item \exr{quotients:exr:rationals}: a continuous function on $\R$ that has every
+        rational number as a period is constant; $\R$ with $\Q$ collapsed to one
+        point is not Hausdorff and not indiscrete.
   \item \exr{quotients:exr:two-origins}: every point of the line with
         two origins has a neighbourhood homeomorphic to $\R$, and the space
         is not Hausdorff.
