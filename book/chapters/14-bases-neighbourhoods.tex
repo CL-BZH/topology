@@ -92,9 +92,9 @@ open discs of the plane.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.3]
-  \draw[thick,bookaccent,fill=bookaccent,fill opacity=0.08] (0,0) circle (1.1);
-  \draw[thick,bookdef,fill=bookdef,fill opacity=0.08] (1.3,0.2) circle (1.0);
-  \draw[thick,bookpitfall,fill=bookpitfall,fill opacity=0.18] (0.7,0.1) circle
+  \draw[thick,dashed,bookaccent,fill=bookaccent,fill opacity=0.08] (0,0) circle (1.1);
+  \draw[thick,dashed,bookdef,fill=bookdef,fill opacity=0.08] (1.3,0.2) circle (1.0);
+  \draw[thick,dashed,bookpitfall,fill=bookpitfall,fill opacity=0.18] (0.7,0.1) circle
   (0.36);
   \fill (0.7,0.1) circle (1.2pt) node[below=0pt,font=\small] {$x$};
   \node[bookaccent,font=\small] at (-1.05,0.95) {$B_1$};
@@ -103,8 +103,9 @@ open discs of the plane.
 \end{tikzpicture}
 \caption{Condition (B2) of \cref{bases-neighbourhoods:thm:base}: every point
 $x$ of the intersection of two basic sets $B_1$ (blue) and $B_2$ (green) lies
-in a basic set $B_3$ (red) inside the intersection. For open discs in
-the plane this holds, so the intersection is a union of discs.}
+in a basic set $B_3$ (red) inside the intersection. For the open discs of
+the plane, drawn here (the dashed circles are not part of them), this holds,
+so the intersection is a union of discs.}
 \label{bases-neighbourhoods:fig:base}
 \end{figure}
 
@@ -439,7 +440,7 @@ everywhere. Its members need not be open.
         $U$ with $x\in U\subset N$, then $r>0$ with $\ball xr\subset U$, and
         for $n>\frac1r$, $\ball x{\frac1n}\subset\ball xr\subset N$. The
         closed balls $\cball x{\frac1n}$ also form a neighbourhood base at
-        $x$, although they are not open: $\cball x{\frac1n}$ contains
+        $x$, although they need not be open: $\cball x{\frac1n}$ contains
         $\ball x{\frac1n}$, so it is a neighbourhood of $x$; and for
         $n>\frac1r$, $\cball x{\frac1n}\subset\ball xr\subset N$, because
         $d(x,y)\le\frac1n<r$ for $y\in\cball x{\frac1n}$.
@@ -769,7 +770,8 @@ second countable even for metric spaces
 
 \begin{mlthread}[Separability in learning and probability]
 Separable completely metrizable spaces are called \emph{Polish}; $\R^n$, the
-space $\Cont[0,1]$, the sequence space $\R^\N$ and the spaces of probability
+space $\Cont[0,1]$, the sequence space $\R^\N$ and, with the weak topology
+(the topology of convergence in distribution), the spaces of probability
 measures on Polish spaces are Polish. They are the standard setting of
 modern probability: on them, Borel probability measures are determined by
 countably many values, conditional distributions exist, and the weak
@@ -779,8 +781,15 @@ continuous, every network is approximated, uniformly on bounded sets of
 inputs, by networks of the same architecture with rational weights; and a
 separable function space has a countable set
 of candidate models that is dense in it. Non-separable spaces of bounded
-functions with the supremum metric, such as $\ell^\infty$, are where measurability problems in empirical process theory
-come from.
+functions with the supremum metric are one source of measurability problems
+in empirical process theory. For instance, on $[0,1]$ the functions
+$\ind_{[t,1]}$, $0\le t\le1$, are at distance $1$ from one another. For any
+$A\subset[0,1]$, let $G_A$ be the union of the open balls of radius $\frac12$
+centred at the functions $\ind_{[t,1]}$ with $t\in A$: the set $G_A$ is open,
+and $\ind_{[t,1]}\in G_A$ if and only if $t\in A$. Let $X$ be uniformly
+distributed on $[0,1]$. The empirical distribution function of the single
+observation $X$ is $\ind_{[X,1]}$, and it lies in the open set $G_A$ exactly
+when $X\in A$; if $A$ is not measurable, this event has no probability.
 \end{mlthread}
 
 % =====================================================================
@@ -880,7 +889,8 @@ C_1\cup\mathcal C_2$ is a countable subcover of $\mathcal C$.
 \end{tikzpicture}
 \caption{A cover of part of the Sorgenfrey line by basic sets $[a,b)$, drawn
 at different heights (filled dot: the left end point belongs to the set;
-hollow dot: the right one does not). The open intervals $(a,b)$ cover
+hollow dot: the right one does not; the left end point of the first set lies
+outside the drawing). The open intervals $(a,b)$ cover
 every point of that part except $x$ and $y$ (red), which are left end points
 of members but lie in none of the open intervals. The intervals $(x,b)$ starting at such points
 are disjoint, so there are only countably many such points.}
@@ -907,16 +917,17 @@ Proposition~2.2.2, the criterion Theorem~2.2.3, equivalent bases
 Definition~2.2.4 and the Sorgenfrey topology in Example~2.12), subbases
 Section~2.4 (Definition~2.4.1, Proposition~2.4.2), neighbourhoods
 Section~3.1 (Definition~3.1.1, the axioms in Theorem~3.1.3), and
-neighbourhood bases Section~3.2 (Definition~3.2.1, Theorem~3.2.4). The
-countability axioms appear for metric spaces in his Section~4.2
-(Definition~4.2.5, Theorem~4.2.6).
+neighbourhood bases Section~3.2 (Definition~3.2.1, Theorem~3.2.4). First and
+second countability are defined in his Section~4.2, on metric spaces
+(Definition~4.2.5), where Theorem~4.2.6 treats the Euclidean spaces.
 
 \textbf{McCluskey \& McMaster.} Separability is in their Chapter~4, bases
 and second countability (``complete separability'') in Chapter~5, and first
 countability in Chapter~3 (Definition~3.24).
 
 \textbf{Ó Searcóid} works only with metric spaces; separability appears in
-his exercises Q\,4.26--4.30 and Q\,7.18--7.20.
+his exercises Q\,4.26--4.30, Q\,7.18--7.20 and Q\,12.9 (compact metric
+spaces are separable).
 \end{sources}
 
 \begin{chaptersummary}
