@@ -282,8 +282,13 @@ The errors $\norm{x_k-x^*}_\infty$ are $1$, $\frac12$, $\frac18$,
 $\frac1{16}$ for $k=0,1,2,3$: each is at most half the previous one, as the
 inequality $\norm{x_k-x^*}_\infty\le q\norm{x_{k-1}-x^*}_\infty$ promises
 (p.~\pageref{fixed-points-baire:prop:error}).
-\Cref{fixed-points-baire:exr:linear} treats a variant of the iteration that
-applies to more matrices.
+
+For the matrix $3I$ in place of $A$, the iteration is $x_{k+1}=-2x_k+c$: each
+step multiplies the error by $2$, and the iteration converges only if it starts
+at the solution. \Cref{fixed-points-baire:exr:linear} treats a variant that
+converges whenever each diagonal entry is larger, in absolute value, than the
+sum of the absolute values of the other entries of its row, as is the case for
+$3I$.
 \end{example*}
 
 \begin{theorem}[Newton's method converges locally]
@@ -1395,7 +1400,7 @@ in every $U_n$ (\cref{fixed-points-baire:fig:baire}).
   \draw[thick,gray,dashed] (-0.45,-1.2) .. controls (-0.1,-0.4) and (-0.1,0.6)
   .. (-0.75,1.6);
   \node[gray,font=\small,anchor=east] at (-1.7,0.75) {$\cl{A_1}$};
-  \node[gray,font=\small,anchor=south west] at (-0.22,-1.18) {$\cl{A_2}$};
+  \node[gray,font=\small,anchor=east] at (-0.45,-0.92) {$\cl{A_2}$};
   \draw[bookdef] (0.85,0.75) -- (1.55,1.25) node[right,font=\small]
   {$\cball{x_1}{r_1}$, misses $\cl{A_1}$};
   \draw[bookdef] (0.85,0.25) -- (1.55,0.55) node[right,font=\small]
@@ -1777,11 +1782,11 @@ nowhere-differentiable functions contain a dense set, hence form a dense
 set, and their complement is meagre.
 \end{proof}
 
-The proof shows existence without exhibiting an example; Weierstrass's
-function $\sum_k2^{-k}\cos(3^kx)$ (\cref{completeness:exr:mtest}) is an
-explicit one, with a harder proof (G.~H.~Hardy, ``Weierstrass's
-non-differentiable function'', \emph{Trans.\ Amer.\ Math.\ Soc.}\ 17,
-1916). A generic continuous function has a derivative at no point: smoothness
+The proof shows existence without exhibiting an example; the function
+$\sum_{k\ge1}2^{-k}\cos(3^kx)$ (\cref{completeness:exr:mtest}), of the type
+introduced by Weierstrass, is an explicit one, with a harder proof
+(G.~H.~Hardy, ``Weierstrass's non-differentiable function'', \emph{Trans.\
+Amer.\ Math.\ Soc.}\ 17, 1916). A generic continuous function has a derivative at no point: smoothness
 is the exception.
 
 \begin{theorem}[Uniform boundedness principle]
@@ -1862,8 +1867,10 @@ theorem is Theorem~10.10.3, with examples: derivatives less than $1$
 (10.10.4), the Cantor set as fixed point on the Hausdorff space (10.10.5),
 the cosine (10.10.6), Sierpiński's triangle and Barnsley's fern (10.10.7),
 and linear systems (10.10.8). Baire's theorem is Theorem~10.11.4, stated for
-dense open sets, with Example~10.11.7 (uncountability of $\R$). He mentions the
-open mapping consequence (10.11.8) without proof. Nowhere dense sets are his
+dense open sets, with Example~10.11.7 (uncountability of $\R$). He states
+without proof that, if a vector space is complete for each of two norms and the
+identity map is continuous from one norm to the other, it is continuous in the
+other direction too (10.11.8). Nowhere dense sets are his
 Q\,4.19.
 
 \textbf{López} and \textbf{McCluskey \& McMaster} do not treat these

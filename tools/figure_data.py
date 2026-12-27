@@ -164,6 +164,17 @@ def _():
     return out
 
 
+@fig('fixed-points-baire:fig:sawtooth')
+def _():
+    f = lambda x: 0.45 + 0.35 * np.sin(2 * np.pi * x) * np.exp(-x) + 0.25 * x
+    eps, L = 0.3, 6.0
+    knots = np.arange(5) / 4
+    t = np.arange(41) * eps / (2 * L)
+    s = L * np.abs(t - eps / L * np.round(t * L / eps))
+    g = np.interp(t, knots, f(knots)) + s
+    return list(knots) + list(f(knots)) + list(t) + list(g)
+
+
 # ----------------------------------------------------------------- Part II
 @fig('metric-compactness:fig:nearest')
 def _():
