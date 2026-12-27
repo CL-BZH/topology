@@ -84,14 +84,14 @@ distances between points of $A$, and $\diam A\le2r<\infty$
   \draw[bookdef,dashed,thick] (z) circle (3.887);
   \fill[bookaccent!15] (0,0) ellipse (1.2 and 0.6);
   \draw[bookaccent,thick] (0,0) ellipse (1.2 and 0.6);
-  \draw[bookaccent,thin] (-0.6,-0.5) -- (-1.5,-1.2) node[left=1pt] {$A$};
+  \draw[bookaccent,thin] (-0.5,-0.545) -- (-0.6,-1.25) node[below=-1pt] {$A$};
   \draw[gray] (x) -- (a) -- (z);
   \draw[bookpitfall,thick] (x) -- (z);
   \fill (x) circle (2pt) node[left=2pt,font=\small] {$x$};
   \fill (a) circle (2pt) node[below=2pt,font=\small] {$a$};
   \fill (z) circle (2pt) node[above left=1pt,font=\small] {$z$};
   \draw[->,bookdef] (z) -- ($(z)+(-25:3.887)$)
-    node[pos=0.47,below,sloped,font=\footnotesize] {$\diam A+d(a,z)$};
+    node[pos=0.46,above,sloped,font=\footnotesize] {$\diam A+d(a,z)$};
 \end{tikzpicture}
 \caption{Proof of \cref{boundedness:prop:criteria}, (i)$\Rightarrow$(ii).
 The set $A$ is shaded; $a$ is a fixed point of $A$, and $z$ is any point
@@ -572,9 +572,9 @@ inclusions hold for $r=h(A,B)$ and for no smaller $r$.
   \fill[bookpitfall] (0.7500,-0.35) circle (2pt);
   \fill[bookpitfall] (1.0000,-0.35) circle (2pt);
     \node[bookpitfall,left,font=\small] at (-0.02,-0.35) {$F_4$};
-    \draw[dashed] (0.25,-0.35) -- (0.25,0); \draw[dashed] (0.375,-0.2) --
-    (0.375,0.2);
-    \fill (0.375,0) circle (1.6pt);
+    \draw[densely dashed] (0.25,-0.35) -- (0.25,0.3);
+    \draw[densely dashed] (0.375,0) -- (0.375,0.3);
+    \fill (0.375,0) circle (2pt);
     \draw[<->,bookdef] (0.25,0.3) -- (0.375,0.3) node[midway,above,font=\small]
     {$\frac18$};
     \foreach \k/\l in {0/0,1/1} {\node[below,font=\small] at (\k,-0.45) {$\l$};}
@@ -585,9 +585,9 @@ inclusions hold for $r=h(A,B)$ and for no smaller $r$.
 the disc $B$ of radius $1$ inside the disc $A$ of radius $2$; the points of
 the outer circle are at distance $1$ from $B$, the worst case, so
 $h(A,B)=1$, although the discs meet. Right: the grid
-$F_4=\{0,\frac14,\frac12,\frac34,1\}$ and the interval $[0,1]$; the midpoint
-$\frac38$ of a grid interval is at distance $\frac18$ from the grid, and no
-point of $[0,1]$ is further from the grid, so $h(F_4,[0,1])=\frac18$.}
+$F_4=\{0,\frac14,\frac12,\frac34,1\}$ (red, drawn a little lower) and the
+interval $[0,1]$ (blue); the midpoint $\frac38$ of a grid interval (black dot)
+is at distance $\frac18$ from the grid, and no point of $[0,1]$ is further from the grid, so $h(F_4,[0,1])=\frac18$.}
 \label{boundedness:fig:hausdorff}
 \end{figure}
 
@@ -1067,7 +1067,7 @@ different balls: $F$ has at least $m^n$ points.
 
 \emph{Numbers.} For $\eps=0.1$: $\frac1{2\eps}=5$ and $m=6$. In the plane
 ($n=2$) the net has $6^2=36$ points. For $n=100$ it has $6^{100}$ points,
-about $6.5\times10^{77}$ (since $100\log_{10}6\approx77.8$).
+about $6.5\times10^{77}$ (since $100\log_{10}6\approx77.815$ and $10^{0.815}\approx6.53$).
 \end{example}
 
 
@@ -1098,20 +1098,24 @@ methods without structural assumptions scale badly with $n$.
 \textbf{Ó Searcóid.} His Chapter~7 (``Bounds''): criteria for boundedness
 (Theorem~7.1.1), products (7.2.1, for conserving metrics), the Hausdorff
 metric (Theorem~7.3.1, with the discs of Example~7.3.2), bounded functions
-(7.4.2), attainment of bounds (7.5.2), uniform and pointwise convergence
-(7.7), total boundedness with three criteria (7.8.2), subspaces, unions and
+(7.4.2), attainment of bounds (7.5.2), convergent and Cauchy sequences are
+bounded (7.6.1), uniform and pointwise convergence (7.7), total boundedness with three criteria (7.8.2), subspaces, unions and
 products (7.9--7.10). His Sections~7.11--7.13 characterize the spaces in
 which nearest points always exist; the book treats them in
-\cref{ch:metric-compactness}. He calls our $\eps$-nets ``finite collections
-of balls of radius $\eps$''.
+\cref{ch:metric-compactness}. He has no word for our $\eps$-nets: he covers the
+set by a finite collection of balls of a given radius, whose centres form the
+net.
 
-\textbf{López.} Bounded metric spaces are Definition~4.1.3. He does not
-use total boundedness; the compact subsets of $\R^n$ (his Section~9.2), which
+\textbf{López.} Bounded metric spaces are Definition~4.1.3; the space
+$\Bnd(X,Y)$ with the supremum metric and uniform convergence are
+Exercise~4.29. He does not use total boundedness; the compact subsets of $\R^n$ (his Section~9.2), which
 the book obtains from it in \cref{ch:metric-compactness}, are found there
 with the Heine--Borel theorem.
 
-\textbf{McCluskey \& McMaster.} Boundedness is a metric notion and does not
-appear in their topological treatment.
+\textbf{McCluskey \& McMaster.} Chapter~4 (``Sequential compactness'') recalls
+what a bounded subset of a metric space is and shows, with the metric
+$\min\{1,\abs{x-y}\}$ on $\R$, that a closed and bounded set need not be
+sequentially compact. Total boundedness and the Hausdorff metric do not appear.
 \end{sources}
 
 \begin{chaptersummary}
