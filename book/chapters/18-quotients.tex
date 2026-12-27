@@ -27,8 +27,8 @@ You will learn:
         quotients;
   \item what can go wrong: non-Hausdorff quotients.
 \end{itemize}
-\prerequisites{\cref{ch:continuous-maps}; \cref{ch:metric-compactness} for the
-compactness argument.}
+\prerequisites{\cref{ch:continuous-maps}; \cref{ch:products} for the cylinder
+and the tori; \cref{ch:metric-compactness} for the compactness argument.}
 \end{chapterintro}
 
 % =====================================================================
@@ -128,12 +128,12 @@ its preimage $\{0\}$ is closed in $\R$.
 
 \begin{theorem}[Universal property]
 \label{quotients:thm:universal}
-Let $q\colon X\to Y$ be a quotient map. A map $g\colon Y\to Z$ is continuous
-if and only if $g\circ q$ is continuous.
+Let $q\colon X\to Y$ be a quotient map and $Z$ a topological space. A map
+$g\colon Y\to Z$ is continuous if and only if $g\circ q$ is continuous.
 \end{theorem}
 
 \begin{proof}
-Let $Z$ be a space and $g\colon Y\to Z$ a map. A quotient map is
+A quotient map is
 continuous (\cref{quotients:prop:quotient-topology}~(ii)). So if $g$ is
 continuous, then $g\circ q$ is continuous, as a composition of continuous
 maps.
@@ -171,20 +171,28 @@ of the form $g\circ q$ exactly when $h$ is constant on the fibres of $q$.}
 \end{minipage}
 \end{figure}
 
-\phantomsection\label{quotients:par:maps-out}%
-\paragraph{Maps out of a quotient.} The theorem is mostly used in the
-following form. Let $q\colon X\to Y$ be a quotient map and $h\colon X\to Z$
-a continuous map that is \emph{constant on the fibres of $q$}:
+The theorem is mostly used in the following form.
+
+\begin{proposition*}[Maps out of a quotient]
+\pagelabel{quotients:par:maps-out}
+Let $q\colon X\to Y$ be a quotient map, $Z$ a topological space and $h\colon
+X\to Z$ a continuous map that is \emph{constant on the fibres of $q$}:
 \[
   q(x)=q(x')\quad\Longrightarrow\quad h(x)=h(x') .
 \]
 Then there is exactly one map $g\colon Y\to Z$ with $g\circ q=h$, and $g$
-is continuous. To define $g$ at a point $y\in Y$, choose $x\in X$ with
+is continuous.
+\end{proposition*}
+
+\begin{proof}
+To define $g$ at a point $y\in Y$, choose $x\in X$ with
 $q(x)=y$ ($q$ is surjective) and put $g(y)=h(x)$; the value does not depend
 on the choice of $x$, because $h$ is constant on the fibre $q^{-1}(\{y\})$.
 By construction $g(q(x))=h(x)$ for every $x$, and no other map has this
 property, since every point of $Y$ is some $q(x)$. Finally $g\circ q=h$ is
 continuous; therefore, by \cref{quotients:thm:universal}, $g$ is continuous.
+\end{proof}
+
 So \emph{a continuous map on $Y$ is the same thing as a continuous map on
 $X$ that is constant on the fibres of $q$}.
 
@@ -292,8 +300,12 @@ class of each of its points. Every preimage $q^{-1}(B)$, $B\subset
 X/{\sim}$, is saturated: a point equivalent to a point of $q^{-1}(B)$ has
 the same image under $q$, so it is in $q^{-1}(B)$.
 
-The open sets of the quotient correspond to the saturated open sets of
-$X$:
+The open sets of the quotient correspond to the saturated open sets of $X$.
+
+\begin{proposition*}[Open sets of a quotient]
+\pagelabel{quotients:prop:saturated}
+Let $q\colon X\to X/{\sim}$ be the canonical projection of an equivalence
+relation on a topological space $X$. Then
 \begin{equation}
 \label{quotients:eq:saturated}
   \text{for } U\subset X \text{ saturated:}\qquad
@@ -301,12 +313,16 @@ $X$:
   \iff U\text{ is open in }X,
 \end{equation}
 and every open set $V$ of $X/{\sim}$ is of the form $q(U)$ with $U$
-saturated and open, namely $U=q^{-1}(V)$. For the equivalence in
-\eqref{quotients:eq:saturated}: by the definition of the quotient topology,
+saturated and open, namely $U=q^{-1}(V)$.
+\end{proposition*}
+
+\begin{proof}
+By the definition of the quotient topology,
 $q(U)$ is open if and only if $q^{-1}(q(U))$ is open in $X$, and
 $q^{-1}(q(U))=U$ because $U$ is saturated. For the second statement,
 $q^{-1}(V)$ is open and saturated, and $q(q^{-1}(V))=V$ because $q$ is
 surjective.
+\end{proof}
 
 For an open set $U$ that is \emph{not} saturated, $q(U)$ is open if and
 only if the larger set $q^{-1}(q(U))$ is open, which can fail.
@@ -398,8 +414,8 @@ arc around the glued point. Hollow dots are excluded end points.}
 
 \begin{theorem}[Induced maps]
 \label{quotients:thm:induced}
-Let $f\colon X\to Y$ be a continuous surjection, and let $\sim_f$ identify
-points with the same image. Then $\bar f([x])=f(x)$ defines a continuous
+Let $f\colon X\to Y$ be a continuous surjection between topological spaces,
+and let $\sim_f$ identify points with the same image. Then $\bar f([x])=f(x)$ defines a continuous
 bijection $\bar f\colon X/{\sim_f}\to Y$, which is a homeomorphism if and only
 if $f$ is a quotient map. In particular, if $X$ is a compact metric space and
 $Y$ a metric space, $X/{\sim_f}\cong Y$.
@@ -487,12 +503,13 @@ and $\bar f$ is a continuous bijection that is not a homeomorphism.
 \begin{keyidea}
 To identify a gluing, find a continuous surjection from the original space
 onto a known space that identifies exactly the glued points. If the
-original space is compact and the target metric (or Hausdorff), the gluing
-\emph{is} the known space.
+original space is a compact metric space and the target a metric space, the
+gluing \emph{is} the known space, up to a homeomorphism.
 \end{keyidea}
 
-In the examples below, each map $f$ is continuous because its coordinates
-are sums and products of continuous functions of the coordinates, and its
+In (a)--(f) below, each map is continuous because its coordinates
+are sums and products of continuous functions of the coordinates (with one
+point to examine in (e)), and its
 domain $X$ is a closed and bounded subset of a Euclidean space, hence a
 compact metric space (\cref{metric-compactness:thm:heine-borel}). By
 \cref{quotients:thm:induced}, the quotient $X/{\sim_f}$ is then
@@ -585,7 +602,6 @@ opposite directions: $(0,y)\sim(1,1-y)$, a half twist.}
         $(0,0)\sim(1,0)\sim(1,1)\sim(0,1)$); and the one-point sets inside
         the square. So the quotient is homeomorphic to $S^1\times S^1$.
 
-        \tcbbreak % keeps this paragraph on the page of the figure of the torus
         The quotient is also homeomorphic to a torus of revolution in
         $\R^3$ (\cref{quotients:fig:torus}), the image of
         \[
@@ -687,7 +703,7 @@ Möbius band of the gluing diagram is homeomorphic to this surface.}
 
 \begin{example*}[Classical identifications, continued: spheres and
 projective spaces]
-Let $D^n=\{x\in\R^n:\norm x\le1\}$ be the closed unit ball and
+Let $n\ge1$, and let $D^n=\{x\in\R^n:\norm x\le1\}$ be the closed unit ball and
 $S^n=\{x\in\R^{n+1}:\norm x=1\}$ the unit sphere, for the Euclidean norm.
 \begin{enumerate}[label=(\alph*),start=5]
   \item \emph{Sphere.} The ball $D^n$ with its boundary $S^{n-1}$
@@ -701,14 +717,16 @@ $S^n=\{x\in\R^{n+1}:\norm x=1\}$ the unit sphere, for the Euclidean norm.
         \]
         The point $\phi(x)$ is on $S^n$, because
         $\sin^2(\pi\norm x)+\cos^2(\pi\norm x)=1$. The map $\phi$ is
-        continuous at $0$, because
+        continuous at every $x\ne0$, where the denominator $\norm x$ is not
+        $0$, and at $0$, because
         $\norm{\sin(\pi\norm x)\frac x{\norm x}}=\abs{\sin(\pi\norm x)}\to0$
         and $\cos(\pi\norm x)\to1$ as $x\to0$. It is onto: a point of $S^n$
         is $(\sin\theta\,v,\cos\theta)$ with $\theta\in[0,\pi]$ and
         $\norm v=1$, and it is the image of $\frac\theta\pi v$. If
         $\norm x<1$, the last coordinate $\cos(\pi\norm x)$ determines
         $\norm x$ ($\cos$ is injective on $[0,\pi]$), and then, for
-        $x\ne0$, the first $n$ coordinates determine $\frac x{\norm x}$;
+        $x\ne0$, the first $n$ coordinates determine $\frac x{\norm x}$,
+        because $\sin(\pi\norm x)>0$;
         so $\phi$ is injective on the open ball. And $\phi(x)$ is the
         south pole $(0,\dots,0,-1)$ exactly when $\cos(\pi\norm x)=-1$,
         that is, when $\norm x=1$. So $\phi$ identifies exactly the points
@@ -746,7 +764,8 @@ quotient is the \emph{orbit space} $X/G$.
 
 \emph{The circle as $\R/\Z$.} The group $\Z$ acts on $\R$ by the
 translations $t\mapsto t+n$; two real numbers are in the same orbit if and
-only if they differ by an integer. Let $p\colon\R\to S^1$, $p(t)=e^{2\pi
+only if they differ by an integer. (So $\R/\Z$ denotes here the orbit space,
+and not the space obtained by collapsing the subset $\Z$ to a point.) Let $p\colon\R\to S^1$, $p(t)=e^{2\pi
 it}$. The map $p$ is continuous and surjective, and by
 \eqref{quotients:eq:circle}, $p(t)=p(t')$ if and only if $t-t'\in\Z$: the
 relation $\sim_p$ is the orbit relation. The domain $\R$ is not compact, so
@@ -802,7 +821,7 @@ compact, and openness replaces the compactness argument.
       ({cos(deg(2*pi*\t))},{sin(deg(2*pi*\t))},{-0.9})};}
   \addplot3[only marks,mark=*,mark size=2pt,bookpitfall] coordinates
     {({cos(deg(2*pi*0.15))},{sin(deg(2*pi*0.15))},{-0.9})};
-  \node[bookaccent,font=\small] at (axis cs:1.2,0,2.4) {$\R$};
+  \node[bookaccent,font=\small,anchor=west] at (axis cs:1.35,0,2.1) {$\R$};
   \node[bookdef,font=\small] at (axis cs:1.35,0,-1.05) {$S^1$};
 \end{axis}
 \end{tikzpicture}
@@ -827,8 +846,8 @@ exactly the continuous $G$-invariant functions on $X$. Architectures are built
 accordingly: Deep Sets compute $\rho(\sum_i\phi(x_i))$, an invariant of the
 permutation group; angles are fed to networks as $(\cos\theta,\sin\theta)$,
 which is the homeomorphism $\R/2\pi\Z\cong S^1$ of
-\cref{quotients:ex:groups}, rather than as the number $\theta$, which is
-discontinuous on the circle.
+\cref{quotients:ex:groups}, rather than as the number $\theta\in[0,2\pi)$,
+which is discontinuous on the circle.
 \end{mlthread}
 
 % =====================================================================
@@ -920,7 +939,8 @@ here $\delta<\eps$.}
 
 \begin{proposition}
 \label{quotients:prop:hausdorff}
-If $X/{\sim}$ is Hausdorff, every class is closed in $X$. Let $f\colon X\to Y$
+Let $\sim$ be an equivalence relation on a topological space $X$. If
+$X/{\sim}$ is Hausdorff, every class is closed in $X$. Let $f\colon X\to Y$
 be continuous and constant on classes, with $Y$ Hausdorff. Then
 $\bar f([x])=f(x)$ is well defined, and continuous by
 \cref{quotients:thm:universal}; if $\bar f$ is injective, then $X/{\sim}$ is
@@ -939,7 +959,7 @@ preimage of a closed set under the continuous map $q$; hence the class is
 closed in $X$.
 
 \emph{The induced map.} The map $\bar f$ is well defined and continuous by
-the paragraph ``Maps out of a quotient''
+the proposition ``Maps out of a quotient''
 (p.~\pageref{quotients:par:maps-out}):
 $f$ is continuous and constant on the fibres of $q$, which are the classes.
 Assume that $\bar f$ is injective, and let $a\ne b$ in $X/{\sim}$. Then
@@ -959,7 +979,8 @@ class $(0,1)$. The condition is not sufficient: in the line with two
 origins every class has one or two points, so every class is closed, and
 the quotient is not Hausdorff. The second statement is the practical test:
 to prove that a quotient is Hausdorff, find a continuous map into a
-Hausdorff space that takes different values on different classes.
+Hausdorff space that is constant on each class and takes different values on
+different classes.
 
 % =====================================================================
 \begin{sources}
@@ -994,7 +1015,7 @@ spaces.
 
 \begin{exercise}[Collapsing the boundary of a disc]
 \label{quotients:exr:collapse}
-Show that $D^n/S^{n-1}\cong S^n$.
+Let $n\ge1$. Show that $D^n/S^{n-1}\cong S^n$.
 \hint{map $x\in D^n$ to the point of $S^n$ at angle $\pi\norm x$ from the
 north pole, in the direction of $x$.}
 \end{exercise}
@@ -1013,14 +1034,14 @@ $X/{\sim}$ is not Hausdorff.
 
 \begin{exercise}[Saturated open subsets]
 \label{quotients:exr:saturated}
-Let $q\colon X\to Y$ be a quotient map and $U\subset X$ open and saturated.
-Show that $q|_U\colon U\to q(U)$ is a quotient map.
+Let $q\colon X\to Y$ be a quotient map and $U\subset X$ open and saturated,
+that is, $U=q^{-1}(q(U))$. Show that $q|_U\colon U\to q(U)$ is a quotient map.
 \end{exercise}
 
 \begin{exercise}[The cone]
 \label{quotients:exr:cone}
-The cone on $X$ is $CX=(X\times[0,1])/(X\times\{1\})$. Show that $CS^{n-1}$
-is homeomorphic to $D^n$.
+The cone on a non-empty space $X$ is $CX=(X\times[0,1])/(X\times\{1\})$. Show
+that, for $n\ge1$, $CS^{n-1}$ is homeomorphic to $D^n$.
 \end{exercise}
 
 \begin{exercise}[Gluing two discs]

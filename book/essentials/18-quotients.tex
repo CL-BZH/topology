@@ -2,8 +2,8 @@
 \esschapter{ch:quotients}{Quotient Spaces}{Gluing points of a space gives a
 quotient, with the finest topology making the projection continuous. Maps
 out of a quotient are continuous when their composite with the projection
-is; and a continuous surjection from a compact metric space identifies the
-quotient with its image.}
+is; and a continuous surjection from a compact metric space onto a metric space
+identifies the quotient by its fibres with its image.}
 
 \esssection{Quotient topology and quotient maps}
 
@@ -105,7 +105,8 @@ Let $\sim$ be an equivalence relation on a topological space $X$.
         spaces, the induced map $\bar f\colon X/{\sim_f}\to Y$ is always a
         continuous bijection, but a homeomorphism only when $f$ is a
         quotient map: $t\mapsto(\cos t,\sin t)$ from $[0,2\pi)$ onto $S^1$ is
-        injective, so $\bar f=f$, a continuous bijection that is not a
+        injective, so $\bar f$ is $f$ with each point $t$ renamed $\{t\}$, a
+        continuous bijection that is not a
         homeomorphism (\bk{continuity:ex:homeo}).
   \item Quotients need not be Hausdorff even when every point looks like
         $\R$: the line with two origins.
@@ -114,14 +115,14 @@ Let $\sim$ be an equivalence relation on a topological space $X$.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{quotients:exr:collapse}: the closed unit ball with its
+  \item \exr{quotients:exr:collapse}: for $n\ge1$, the closed unit ball with its
         boundary sphere collapsed to a point is a sphere,
         $D^n/S^{n-1}\cong S^n$ (\stars{2}).
   \item \exr{quotients:exr:rationals}: $\R/\Q$ is indiscrete.
   \item \exr{quotients:exr:two-origins}: every point of the line with
         two origins has a neighbourhood homeomorphic to $\R$, and the space
         is not Hausdorff.
-  \item \exr{quotients:exr:cone}: the cone
+  \item \exr{quotients:exr:cone}: for $n\ge1$, the cone
         $(S^{n-1}\times[0,1])/(S^{n-1}\times\{1\})$ on $S^{n-1}$ is
         homeomorphic to $D^n$.
   \item \exr{quotients:exr:two-discs}: two discs glued along their boundary
