@@ -11,7 +11,9 @@ captions, positions of computed points).  Run
 The check extracts every number with at least three decimals from the
 figure environment with the given label and verifies that it agrees, to
 the printed precision, with a number produced by the generator.  Drawing
-constants (sizes, label offsets) are listed in the generator as such.
+constants (sizes, label offsets) are listed in the generator as such.  A
+figure without any such number is an error, unless its generator is marked
+assert_only: it then checks a property of the figure by an assertion.
 """
 import glob, math, os, re, sys
 import numpy as np
@@ -19,11 +21,14 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CH = os.path.join(ROOT, 'book', 'chapters')
 GEN = {}
+ASSERT_ONLY = set()     # figures with no number of three decimals to compare
 
 
-def fig(label):
+def fig(label, assert_only=False):
     def deco(f):
         GEN[label] = f
+        if assert_only:
+            ASSERT_ONLY.add(label)
         return f
     return deco
 
@@ -176,7 +181,7 @@ def _():
 
 
 # ----------------------------------------------------------------- Part II
-@fig('metric-compactness:fig:lebesgue')
+@fig('metric-compactness:fig:lebesgue', assert_only=True)
 def _():
     # discs (centre, radius) and the radius r of the figure; r is a Lebesgue
     # number: every point of [0,4] x [0,2.5] is at distance at least r from
@@ -425,6 +430,9 @@ def main():
     for label in GEN:
         n, bad = check(label)
         status = 'ok' if not bad else 'MISMATCH %s' % bad[:5]
+        if n == 0 and label not in ASSERT_ONLY:
+            status = 'NOTHING COMPARED (is it a figure environment?)'
+            ok = False
         if bad:
             ok = False
         print('%-42s %5d numbers  %s' % (label, n, status))
