@@ -41,12 +41,70 @@ Throughout, $(X,d)$ and $(Y,e)$ are metric spaces and $f\colon X\to Y$.
 \label{continuity:sec:local}
 % =====================================================================
 
+Suppose that we want $f(x)$ to be within a given distance $\eps$ of $f(z)$. Is
+it enough to take $x$ close to $z$? The map $f$ is continuous at $z$ when the
+answer is yes for every $\eps>0$, however small.
+
 \begin{definition}[Continuity at a point]
 \label{continuity:def:local}
 $f$ is \emph{continuous at} $z\in X$ if for every $\eps>0$ there is
 $\delta>0$ such that $e(f(x),f(z))<\eps$ for all $x\in X$ with
 $d(x,z)<\delta$.
 \end{definition}
+
+\Needspace{27\baselineskip}
+\begin{example*}[Finding $\delta$ for $f(x)=x^2$]
+\pagelabel{continuity:ex:square-delta}
+Let $f(x)=x^2$ on $\R$ and $z=1$, and let $\eps>0$. To find $\delta$, write the
+gap between the values with the factor $\abs{x-1}$, which we control:
+\[
+  \abs{f(x)-f(1)}=\abs{x^2-1}=\abs{x-1}\,\abs{x+1}.
+\]
+If $\abs{x-1}<1$, then $0<x<2$, so $\abs{x+1}<3$ and
+$\abs{f(x)-f(1)}\le3\abs{x-1}$. This is less than $\eps$ if also
+$\abs{x-1}<\frac\eps3$. So $\delta=\min\{1,\frac\eps3\}$ satisfies the
+definition, and $f$ is continuous at $1$. For $\eps=\frac34$ we get
+$\delta=\frac14$ (\cref{continuity:fig:square-delta}).
+
+The number $\delta$ depends on the point. At $z=10$, with the same
+$\eps=\frac34$, $\delta=\frac14$ is too large: $\abs{10.2-10}<\frac14$, but
+$10.2^2-10^2=104.04-100=4.04>\frac34$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[axis on top,width=8.6cm,height=5.4cm,xmin=0,xmax=1.72,ymin=0,ymax=2.35,
+  axis lines=left,xtick={0.75,1,1.25},
+  xticklabels={$\frac34$,$1$,$\frac54$},ytick={0.25,1,1.75},
+  yticklabels={$\frac14$,$1$,$\frac74$},tick label style={font=\small},
+  clip=false]
+  \fill[bookaccent!12] (axis cs:0,0.25) rectangle (axis cs:1.65,1.75);
+  \fill[bookdef!30] (axis cs:0.75,0) rectangle (axis cs:1.25,2.1);
+  \draw[bookaccent,dashed] (axis cs:0,0.25) -- (axis cs:1.65,0.25);
+  \draw[bookaccent,dashed] (axis cs:0,1.75) -- (axis cs:1.65,1.75);
+  \draw[bookdef,dashed] (axis cs:0.75,0) -- (axis cs:0.75,2.1);
+  \draw[bookdef,dashed] (axis cs:1.25,0) -- (axis cs:1.25,2.1);
+  \addplot[thick,gray,domain=0:1.5,samples=80] {x^2};
+  \addplot[very thick,bookpitfall,domain=0.75:1.25,samples=40] {x^2};
+  \fill (axis cs:1,1) circle (1.8pt);
+  \node[font=\small,anchor=west] at (axis cs:1.51,2.2) {$x^2$};
+  \draw[<->,bookaccent] (axis cs:0.3,1) -- (axis cs:0.3,1.75)
+    node[midway,right,font=\small] {$\eps$};
+  \draw[<->,bookdef] (axis cs:1,2.2) -- (axis cs:1.25,2.2)
+    node[midway,above,font=\small] {$\delta$};
+\end{axis}
+\end{tikzpicture}
+\caption{The function $x^2$ near $z=1$, with $\eps=\frac34$ and
+$\delta=\frac14$. Every $x$ in $(\frac34,\frac54)$ (green strip) has $x^2$ in
+$(\frac14,\frac74)$ (blue strip): the red part of the graph lies in the blue
+strip.}
+\label{continuity:fig:square-delta}
+\end{figure}
+\end{example*}
+
+The definition can be written with balls, with open sets or with sequences. Each
+form has its use: the one with sequences is often the quickest way to show that
+a map is \emph{not} continuous at a point.
 
 \begin{theorem}[Criteria for continuity at a point]
 \label{continuity:thm:local}
@@ -61,6 +119,7 @@ Let $z\in X$. The following are equivalent:
 \end{enumerate}
 \end{theorem}
 
+\Needspace{14\baselineskip}
 \Cref{continuity:fig:eps-delta} illustrates criterion (ii).
 
 \begin{figure}[H]
@@ -179,10 +238,11 @@ the map is
         $\alpha$ is. Yet for $\alpha=0$ each partial map $x\mapsto f(x,y)$
         ($y$ fixed) and $y\mapsto f(x,y)$ ($x$ fixed) is continuous on
         $\R$: for $y\ne0$ it is a quotient with denominator
-        $x^2+y^2>0$ (\cref{continuity:prop:algebra}~(ii), whose proof does not use
-        this example), and for $y=0$ it is the zero function; the case of $x$ fixed
-        is the same, because $f(x,y)=f(y,x)$. Continuity in
-        each variable separately does not give continuity.
+        $x^2+y^2>0$ (\cref{continuity:prop:algebra}~(ii), whose proof does not
+        use this example), and for $y=0$ it is the zero function. Since
+        $f(x,y)=f(y,x)$, the partial maps with $x$ fixed are the same
+        functions, hence continuous too. Continuity in each variable separately
+        does not give continuity.
   \item A jump. Let $h\colon\R\to\R$ be $0$ on $(-\infty,0)$ and $1$ on
         $[0,\infty)$. At $z=0$ the definition fails for $\eps=\frac12$:
         for every $\delta>0$ the point $x=-\frac\delta2$ has
@@ -232,6 +292,12 @@ so no value at $0$ makes $f$ continuous there.}
 \label{continuity:fig:xy}
 \end{figure}
 
+The quotient $\frac{x^2-1}{x-1}$ is not defined at $x=1$, but its values
+approach $2$ when $x$ approaches $1$. To speak of such a limit at $z$, we look
+at the points $x\ne z$ of the domain only, and the domain must have points
+$x\ne z$ as close to $z$ as we like: $z$ must be an accumulation point
+(\cref{distance:def:isolated}).
+
 \begin{definition}[Limit of a function]
 \label{continuity:def:limit}
 Let $A\subset X$, $f\colon A\to Y$, $z$ an accumulation point of $A$ and
@@ -259,12 +325,26 @@ The hypothesis that $z$ is an accumulation point is what produces $x$: if $z$
 were not one, then, for $\delta$ small enough, no $x\in A$ would satisfy
 $0<d(x,z)<\delta$, the condition would be vacuous, and every $y$ would be a
 ``limit''. The limit does not depend on $f(z)$, which need not even be
-defined. Now let $z\in A$. If $z$ is an accumulation point of $A$, then
-$f\colon A\to Y$ is continuous at $z$ if and only if
-$\lim_{x\to z}f(x)=f(z)$: for $y=f(z)$, the conditions of
-\cref{continuity:def:local,continuity:def:limit} differ only at the point
-$x=z$, where $e(f(z),f(z))=0<\eps$. If $z$ is an isolated point of $A$, $f$ is
-continuous at $z$ in any case (\cref{continuity:ex:local}~(a)).
+defined. When $f(z)$ is defined, comparing it with the limit decides the
+continuity at $z$.
+
+\begin{proposition*}[Continuity and limits]
+\pagelabel{continuity:prop:limit-continuity}
+Let $A\subset X$, $f\colon A\to Y$ and $z\in A$. If $z$ is an accumulation
+point of $A$, then $f$ is continuous at $z$ if and only if $\lim_{x\to
+z}f(x)=f(z)$. If $z$ is an isolated point of $A$, then $f$ is continuous at
+$z$.
+\end{proposition*}
+
+\begin{proof}
+Let $z$ be an accumulation point of $A$. By \cref{continuity:def:limit} with
+$y=f(z)$, $\lim_{x\to z}f(x)=f(z)$ means that for every $\eps>0$ there is
+$\delta>0$ with $e(f(x),f(z))<\eps$ for all $x\in A$ with $0<d(x,z)<\delta$.
+Continuity at $z$ asks the same for all $x\in A$ with $d(x,z)<\delta$. The only
+additional point is $x=z$, and there $e(f(z),f(z))=0<\eps$; so the two
+conditions are equivalent. The case of an isolated point is
+\cref{continuity:ex:local}~(a), applied to the space $A$.
+\end{proof}
 
 For instance, let $A=\R\setminus\{1\}$ and $f(x)=\frac{x^2-1}{x-1}$ on
 $A$. The point $z=1$ is an accumulation point of $A$ that is not in $A$.
@@ -272,6 +352,7 @@ For $x\in A$, $f(x)=x+1$, so $\abs{f(x)-2}=\abs{x-1}$; given $\eps>0$,
 $\delta=\eps$ gives $\abs{f(x)-2}<\eps$ whenever $0<\abs{x-1}<\delta$.
 Hence $\lim_{x\to1}f(x)=2$, although $f(1)$ is not defined. For the jump
 $h$ of \cref{continuity:ex:local}~(e), $\lim_{x\to0}h(x)$ does not exist:
+by the definition with $\eps=\frac12$,
 a limit $y$ would have to satisfy $\abs{0-y}<\frac12$ (values at points
 $x<0$ close to $0$) and $\abs{1-y}<\frac12$ (points $x>0$), which is
 impossible since $\abs{0-y}+\abs{1-y}\ge1$.
@@ -280,6 +361,13 @@ impossible since $\abs{0-y}+\abs{1-y}\ge1$.
 \section{Continuous maps}
 \label{continuity:sec:global}
 % =====================================================================
+
+Most of the maps that we use are continuous at every point. This can be said
+without naming points or distances, with the preimages
+$f^{-1}(S)=\{x\in X:f(x)\in S\}$ of the subsets $S$ of $Y$, which are defined
+for every map $f$, injective or not (\cref{sets:sec:maps}). For $f(x)=x^2$ on
+$\R$, the preimage of the open interval $(1,4)$ is $(-2,-1)\cup(1,2)$, an open
+set.
 
 \begin{theorem}[Criteria for continuity]
 \label{continuity:thm:global}
@@ -309,8 +397,9 @@ point $x$ of $X$.
 (i)$\Rightarrow$(ii): let $V\subset Y$ be open and $z\in f^{-1}(V)$, so
 that $f(z)\in V$. By \cref{continuity:thm:local}~(iii) there is an open
 set $U_z$ containing $z$ with $f(U_z)\subset V$, that is,
-$U_z\subset f^{-1}(V)$. Then $f^{-1}(V)$ is the union of the open sets
-$U_z$, $z\in f^{-1}(V)$; therefore, by \cref{open-closed:thm:topology},
+$U_z\subset f^{-1}(V)$. Each point $z$ of $f^{-1}(V)$ lies in its set $U_z$, and
+each $U_z$ lies in $f^{-1}(V)$; so $f^{-1}(V)$ is the union of the open sets
+$U_z$, $z\in f^{-1}(V)$. Therefore, by \cref{open-closed:thm:topology},
 $f^{-1}(V)$ is open.
 
 (ii)$\Rightarrow$(iv): an open ball is an open set.
@@ -349,8 +438,8 @@ $\cl A\subset f^{-1}(F)=A$. Hence $A=\cl A$ is closed.
 
 In (v) the inclusion can be strict: for $f=\exp\colon\R\to\R$ and $A=\R$,
 $f(\cl A)=(0,\infty)$ while $\cl{f(A)}=[0,\infty)$. Criterion (v) says that
-a continuous map sends points adherent to $A$ to points adherent to
-$f(A)$.
+a continuous map sends the points adherent to $A$, that is, the points of
+$\cl A$, to points adherent to $f(A)$.
 
 \begin{keyidea}
 Continuous maps pull open sets back to open sets and closed sets back to
@@ -423,6 +512,10 @@ not closed in $\R$. The criteria are about \emph{preimages}.
 \label{continuity:sec:building}
 % =====================================================================
 
+The number $\delta$ is seldom computed. Most maps are built from a few simple
+ones, by composing, adding, multiplying or gluing, and each of these operations
+preserves continuity.
+
 \begin{proposition}[Compositions and restrictions]
 \label{continuity:prop:composition}
 If $f\colon X\to Y$ and $g\colon Y\to Z$ are continuous, so is
@@ -455,14 +548,28 @@ which is continuous on the space $\Q$; but $\ind_\Q\colon\R\to\R$ is
 continuous at no point, in particular at no point of $\Q$
 (\cref{continuity:ex:local}~(c)). The restriction only sees the points of
 $S$: sequences of irrationals converging to a rational are sequences of
-$\R$, not of $\Q$. When $S$ is open in $X$, the implication does hold: for
-$z\in S$ and an open set $V\ni f(z)$, the set $U=(f|_S)^{-1}(V)$ is open in
-$S$, hence in $X$ (\cref{open-closed:thm:subspace}~(iii)), it contains $z$, and
-$f(U)\subset V$; so $f$ is continuous at $z$
-(\cref{continuity:thm:local}~(iii)). The gluing theorem
-(\cref{continuity:thm:gluing}) says when continuous restrictions add up to a
-continuous map.
+$\R$, not of $\Q$.
 \end{pitfall}
+
+When $S$ is open, the points of $X$ close to a point of $S$ are in $S$, and the
+difficulty disappears.
+
+\begin{proposition*}[Restriction to an open set]
+\pagelabel{continuity:prop:open-restriction}
+Let $S\subset X$ be open. If the restriction $f|_S$ is continuous, then $f$ is
+continuous at every point of $S$.
+\end{proposition*}
+
+\begin{proof}
+Let $z\in S$ and let $V$ be an open set containing $f(z)$. The set
+$U=(f|_S)^{-1}(V)$ is open in $S$; since $S$ is open in $X$, $U$ is open in $X$
+(\cref{open-closed:thm:subspace}~(iii)). Moreover $z\in U$ and $f(U)\subset V$;
+therefore, by \cref{continuity:thm:local}~(iii), $f$ is continuous at $z$.
+\end{proof}
+
+The gluing theorem (\cref{continuity:thm:gluing}) will say when continuous
+restrictions to several pieces add up to a continuous map. Before that, two
+results on maps with several components and on sums, products and quotients.
 
 \begin{proposition}[Maps into products]
 \label{continuity:prop:product}
@@ -508,27 +615,31 @@ Let $V$ be a normed space over $\K$.
 (i) We use the sequence criterion (\cref{continuity:thm:global}~(vi)).
 Let $(x_n,y_n)\to(x,y)$ in $V\times V$. Then $x_n\to x$ and $y_n\to y$ in
 $V$ (\cref{convergence:thm:product}), so $x_n+y_n\to x+y$
-(\cref{convergence:prop:algebra}): addition is continuous. In the same
-way, if $(\lambda_n,x_n)\to(\lambda,x)$ in $\K\times V$, then
-$\lambda_n\to\lambda$ and $x_n\to x$, so $\lambda_nx_n\to\lambda x$; and if
-$x_n\to x$ in $V$, then $\norm{x_n}\to\norm x$
-(\cref{convergence:prop:algebra} again).
+(\cref{convergence:prop:algebra}): addition is continuous.
+If $(\lambda_n,x_n)\to(\lambda,x)$ in $\K\times V$, then
+$\lambda_n\to\lambda$ and $x_n\to x$ (\cref{convergence:thm:product}), so
+$\lambda_nx_n\to\lambda x$ (\cref{convergence:prop:algebra}): scalar
+multiplication is continuous. The norm is continuous by
+\cref{continuity:ex:local}~(b).
 
 (ii) The map $x\mapsto(f(x),g(x))$ from $X$ to $V\times V$ is continuous
 because its components are (\cref{continuity:prop:product}), and $f+g$ is
 this map followed by addition; so $f+g$ is continuous
-(\cref{continuity:prop:composition}). Likewise $\lambda f$ is
-$x\mapsto(\lambda(x),f(x))$ followed by scalar multiplication. For
+(\cref{continuity:prop:composition}). The map $\lambda f$ is
+$x\mapsto(\lambda(x),f(x))$, continuous because its components are, followed by
+scalar multiplication; so $\lambda f$ is continuous. For
 $f,g\colon X\to\K$, the product $fg$ is the case $V=\K$ of $\lambda f$,
 and $\abs f$ is $f$ followed by the norm $\abs\cdot$ of $\K$. For real
-$f,g$, the function $f-g=f+(-1)g$ is continuous, hence so are
+$f,g$, the function $f-g=f+(-1)g$ is continuous (the constant $-1$ is a
+continuous function: any $\delta$ will do), hence so are
 \[
   \max\{f,g\}=\tfrac12\bigl(f+g+\abs{f-g}\bigr),\qquad
   \min\{f,g\}=\tfrac12\bigl(f+g-\abs{f-g}\bigr)
 \]
 (if $f(x)\ge g(x)$, then $\abs{f(x)-g(x)}=f(x)-g(x)$ and the first
-expression is $f(x)$, the second $g(x)$; if $f(x)<g(x)$ the roles are
-exchanged).
+expression is $f(x)$, the second $g(x)$; if $f(x)<g(x)$, then
+$\abs{f(x)-g(x)}=g(x)-f(x)$ and the first expression is $g(x)$, the second
+$f(x)$).
 
 For the quotient, we first show that $\iota(y)=\frac1y$ is continuous on
 $\K\setminus\{0\}$. Let $y_n\to y$ with $y_n,y\ne0$. For large $n$,
@@ -553,7 +664,14 @@ and coordinates by finitely many sums and products, so it is continuous by
 
 The elementary functions of calculus ($\exp$, $\log$, $\sin$, $\cos$, roots,
 \dots) are continuous on their domains (\realanbook{}, Chapter~6 for the
-roots and Chapter~10 for the others); we use this freely.
+roots and Chapter~10 for the others); we use this freely. For example,
+$(x,y)\mapsto\frac{e^{xy}}{1+x^2+y^2}$ is continuous on $\R^2$: the numerator is
+the polynomial $xy$ followed by $\exp$, and the denominator is a polynomial with
+values $\ge1$, so it does not vanish.
+
+Many functions are defined by cases, with one formula on each piece of the
+space. Continuity on each piece is not always enough. It is enough when the
+pieces are finitely many and closed, or when all the pieces are open.
 
 \begin{theorem}[Gluing]
 \label{continuity:thm:gluing}
@@ -584,6 +702,7 @@ sets of $X$, which is open, whatever the number of pieces. Hence $f$ is
 continuous (\cref{continuity:thm:global}~(ii)).
 \end{proof}
 
+\Needspace{18\baselineskip}
 The theorem is used to \emph{define} maps by cases: if $g_i\colon A_i\to Y$
 are continuous and $g_i=g_j$ on $A_i\cap A_j$ for all $i,j$, then
 $f(x)=g_i(x)$ for $x\in A_i$ is a well-defined map on $X$, with
@@ -619,7 +738,8 @@ at their common point $0$ (red dot); the glued map $\max\{0,x\}$ is
 continuous. Right: the pieces $(-\infty,0)$ and $[0,\infty)$ cover $\R$
 and each restriction is constant, but the first piece is not closed and
 the second is not open; the glued map jumps at $0$
-(left: \cref{continuity:ex:gluing}~(c); right: \cref{continuity:ex:gluing}~(a)).}
+(left: \cref{continuity:ex:gluing}~(c); right:
+\cref{continuity:ex:gluing}~(a)).}
 \label{continuity:fig:gluing}
 \end{figure}
 
@@ -628,17 +748,20 @@ the second is not open; the glued map jumps at $0$
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item $\R=(-\infty,0)\cup[0,\infty)$, with $f=0$ on the first piece and
-        $f=1$ on the second: both restrictions are continuous, but $f$ is
-        not. The first piece is open but not closed and the second closed
-        but not open, so neither case of the theorem applies.
+        $f=1$ on the second (\cref{continuity:fig:gluing}, right): both
+        restrictions are continuous, but $f$ is not. The first piece is open
+        but not closed and the second closed but not open, so neither case of
+        the theorem applies.
   \item Infinitely many closed pieces do not suffice: on $\R$, the pieces
         $\{x\}$, $x\in\R$, are closed and cover $\R$, and the restriction
         of any map to a one-point space is continuous. If the theorem held
         for these pieces, every map $\R\to\R$ would be continuous, and
         $\ind_\Q$ is not.
   \item The function $\operatorname{ReLU}(x)=\max\{0,x\}$ is continuous by
-        gluing $0$ on $(-\infty,0]$ and $x$ on $[0,\infty)$; it is also
-        $\max\{0,x\}$ in the sense of \cref{continuity:prop:algebra}.
+        gluing $0$ on $(-\infty,0]$ and $x$ on $[0,\infty)$, two closed
+        pieces (\cref{continuity:fig:gluing}, left). A second proof: it is the
+        maximum of two continuous functions
+        (\cref{continuity:prop:algebra}~(ii)).
 \end{enumerate}
 \end{example}
 
@@ -664,6 +787,9 @@ examples exploit.
 \section{Continuous linear maps}
 \label{continuity:sec:linear}
 % =====================================================================
+
+A linear map $\K^n\to\K^m$ has polynomial components, so it is continuous. In
+spaces of functions a linear map can be discontinuous; one inequality decides.
 
 \begin{theorem}[Continuity of linear maps]
 \label{continuity:thm:linear}
@@ -719,13 +845,20 @@ information near $0$ into information everywhere, by rescaling $x$.
           \le nM\norm x_\infty\le nM\norm x_p
         \]
         (\cref{metric-spaces:prop:norm-comparison}): $T$ is bounded, with
-        $C=nM$.
+        $C=nM$. For $T(x_1,x_2)=(x_1+2x_2,3x_2)$ on $\R^2$, with
+        $\norm\cdot_\infty$ on both sides, $Te_1=(1,0)$, $Te_2=(2,3)$ and
+        $M=3$, so $C=6$ will do. This is not the smallest constant:
+        $\abs{x_1+2x_2}\le3\norm x_\infty$ and $\abs{3x_2}\le3\norm x_\infty$,
+        so $C=3$ will do too.
   \item On the space of polynomial functions on $[0,1]$ with the supremum
-        norm, differentiation $D$ is linear and not continuous. For
+        norm $\norm p_\infty=\sup_{t\in[0,1]}\abs{p(t)}$ (proposition ``The
+        supremum norm and the integral norm'',
+        p.~\pageref{metric-spaces:prop:function-norms}), differentiation $D$
+        is linear and not continuous. For
         $p_n(t)=t^n$, $\norm{p_n}_\infty=1$, while $Dp_n(t)=nt^{n-1}$ has
-        $\norm{Dp_n}_\infty=n$. A constant $C$ with
-        $\norm{Dp}_\infty\le C\norm p_\infty$ for all $p$ would satisfy
-        $n\le C$ for every $n$; there is none.
+        $\norm{Dp_n}_\infty=n$; both suprema are reached at $t=1$. A constant
+        $C$ with $\norm{Dp}_\infty\le C\norm p_\infty$ for all $p$ would
+        satisfy $n\le C$ for every $n$; there is none.
   \item On $\Cont[0,1]$, the map $f\mapsto\int_0^1f$ is linear, and
         continuous for the supremum norm and for the norm
         $\norm f_1=\int_0^1\abs f$, since
@@ -744,6 +877,11 @@ functional analysis.
 \section{Open maps, closed maps and homeomorphisms}
 \label{continuity:sec:open-maps}
 % =====================================================================
+
+When are two spaces the same from the point of view of this chapter? They need
+not be isometric: continuity involves only the open sets. We ask for a bijection
+that is continuous in both directions. The continuity of the inverse is a
+condition on the \emph{images} of open sets, which gives two more definitions.
 
 \begin{definition}[Open map, closed map, homeomorphism]
 \label{continuity:def:homeomorphism}
@@ -778,15 +916,38 @@ A map that is not bijective can be open without being closed: see
 \label{continuity:ex:homeo}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item The map $\phi(x)=\frac x{1-\abs x}$ is a homeomorphism from
-        $(-1,1)$ onto $\R$, with inverse $\psi(y)=\frac y{1+\abs y}$.
-        Indeed, $\phi$ is continuous on $(-1,1)$ as a quotient of continuous
-        functions with non-vanishing denominator, and $\psi$ is continuous
-        on $\R$, with $\abs{\psi(y)}=\frac{\abs y}{1+\abs y}<1$. For
-        $x\in(-1,1)$, $1+\abs{\phi(x)}=\frac1{1-\abs x}$, so
-        $\psi(\phi(x))=\frac x{1-\abs x}\cdot(1-\abs x)=x$; for $y\in\R$,
-        $1-\abs{\psi(y)}=\frac1{1+\abs y}$, so $\phi(\psi(y))=y$. A bounded
-        space is homeomorphic to an unbounded one.
+  \item \begin{keeptogether}
+        The map $\phi(x)=\frac x{1-\abs x}$ is a homeomorphism from
+        $(-1,1)$ onto $\R$, with inverse $\psi(y)=\frac y{1+\abs y}$
+        (\cref{continuity:fig:stretch}).
+        The function $\phi$ is continuous on $(-1,1)$ as a quotient of
+        continuous functions with denominator $1-\abs x>0$, and $\psi$ is
+        continuous on $\R$, with denominator $1+\abs y\ge1$ and
+        $\abs{\psi(y)}=\frac{\abs y}{1+\abs y}<1$. For $x\in(-1,1)$,
+        $1+\abs{\phi(x)}=1+\frac{\abs x}{1-\abs x}=\frac1{1-\abs x}$, so
+        $\psi(\phi(x))=\frac x{1-\abs x}\cdot(1-\abs x)=x$. For $y\in\R$,
+        $1-\abs{\psi(y)}=1-\frac{\abs y}{1+\abs y}=\frac1{1+\abs y}$, so
+        $\phi(\psi(y))=\frac y{1+\abs y}\cdot(1+\abs y)=y$. So the bounded
+        space $(-1,1)$ is homeomorphic to the unbounded space $\R$.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=6cm,height=4.2cm,xmin=-1.4,xmax=1.4,ymin=-6,ymax=6,
+  axis lines=middle,xtick=\empty,ytick={-4,4},tick label style={font=\small},
+  clip=true]
+  \node[font=\small,anchor=north east] at (axis cs:-1,0) {$-1$};
+  \node[font=\small,anchor=north west] at (axis cs:1,0) {$1$};
+  \addplot[thick,bookaccent,domain=-0.86:0.86,samples=150] {x/(1-abs(x))};
+  \draw[dashed,gray] (axis cs:-1,-6) -- (axis cs:-1,6);
+  \draw[dashed,gray] (axis cs:1,-6) -- (axis cs:1,6);
+\end{axis}
+\end{tikzpicture}
+\caption{The homeomorphism $\phi(x)=\frac x{1-\abs x}$ of (a) stretches $(-1,1)$
+onto $\R$: near the dashed lines $x=-1$ and $x=1$, $\abs{\phi(x)}$ is as large
+as we like.}
+\label{continuity:fig:stretch}
+\end{figure}
+        \end{keeptogether}
   \item The projection $\pi_1\colon\R^2\to\R$, $\pi_1(x,y)=x$, is open
         (\cref{continuity:exr:projection}) but not closed: the hyperbola
         $H=\{(x,y):xy=1\}$ is closed in $\R^2$
@@ -797,7 +958,7 @@ A map that is not bijective can be open without being closed: see
   \item \begin{keeptogether}
         The map $f(t)=(\cos t,\sin t)$ from $[0,2\pi)$ onto the unit
         circle is a continuous bijection, but not a homeomorphism
-        (\cref{continuity:fig:homeo}, right). Let $t_n=2\pi-\frac1n$. By
+        (\cref{continuity:fig:homeo}). Let $t_n=2\pi-\frac1n$. By
         continuity of $\cos$ and $\sin$ on $\R$, the points
         $f(t_n)$ converge to $(\cos2\pi,\sin2\pi)=(1,0)=f(0)$. But
         $f^{-1}(f(t_n))=t_n$ does not converge to $f^{-1}(1,0)=0$:
@@ -806,17 +967,6 @@ A map that is not bijective can be open without being closed: see
         (\cref{continuity:thm:local}~(iv)).
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}
-\begin{axis}[width=6cm,height=4.6cm,xmin=-1.4,xmax=1.4,ymin=-6,ymax=6,
-  axis lines=middle,xtick=\empty,ytick={-4,4},tick label style={font=\small},
-  clip=true]
-  \node[font=\small,anchor=north east] at (axis cs:-1,0) {$-1$};
-  \node[font=\small,anchor=north west] at (axis cs:1,0) {$1$};
-  \addplot[thick,bookaccent,domain=-0.86:0.86,samples=150] {x/(1-abs(x))};
-  \draw[dashed,gray] (axis cs:-1,-6) -- (axis cs:-1,6);
-  \draw[dashed,gray] (axis cs:1,-6) -- (axis cs:1,6);
-\end{axis}
-\end{tikzpicture}\hfill
 \begin{tikzpicture}[scale=1.05,>=Stealth]
   \draw[thick] (0,-1.75) -- (3.1,-1.75);
   \fill[bookpitfall] (0,-1.75) circle (1.8pt) node[below,font=\small] {$0$};
@@ -827,8 +977,7 @@ A map that is not bijective can be open without being closed: see
   \foreach \t in {2.75,2.9,3.0} {\fill[bookaccent] ({1.55+cos(deg(\t*2*pi/3.1))},{sin(deg(\t*2*pi/3.1))}) circle (1.3pt);}
   \draw[->,gray] (2.9,-1.6) to[bend right=30] (2.5,-0.45);
 \end{tikzpicture}
-\caption{Left, for (a): $x\mapsto\frac x{1-\abs x}$ stretches $(-1,1)$ onto
-$\R$. Right, for (c): $t\mapsto(\cos t,\sin t)$ wraps $[0,2\pi)$ once
+\caption{The map $t\mapsto(\cos t,\sin t)$ of (c) wraps $[0,2\pi)$ once
 around the circle; the points $t$ close to $2\pi$ (blue) land next to
 $(1,0)$, the image of $0$ (red), although they are far from $0$.}
 \label{continuity:fig:homeo}
@@ -838,10 +987,11 @@ $(1,0)$, the image of $0$ (red), although they are far from $0$.}
 \end{example}
 
 
-A homeomorphism identifies the open
-sets of $X$ with those of $Y$, so it preserves everything defined from open
-sets: convergence of sequences, closures, continuity of maps, and the
-properties of \cref{ch:connectedness,ch:compactness}. It need not preserve
+If $f\colon X\to Y$ is a homeomorphism, a set $U\subset X$ is open if and only
+if $f(U)$ is open in $Y$. So $f$ identifies the open sets of $X$ with those of
+$Y$, and preserves everything defined from open sets: convergence of sequences,
+closures, continuity of maps, and the properties of
+\cref{ch:connectedness,ch:compactness}. A homeomorphism need not preserve
 distances, boundedness or Cauchy sequences.
 
 \begin{definition}[Topological property]
@@ -865,15 +1015,21 @@ topological; for general topological spaces such properties are called
 topological invariants (\cref{continuous-maps:def:homeomorphism}).
 
 Two metrics on the same set with the same open sets are a special case: the
-identity is then a homeomorphism, since the open sets are the same. So a property that holds for one of two such
-metrics and not for the other is not topological, for instance boundedness
-(\cref{boundedness:ex:metric}); nor are Cauchy sequences preserved by such a
-change of metric (\cref{convergence:ex:cauchy-metric}).
+identity is then a homeomorphism, since the open sets are the same. So a
+property that holds for one of two such metrics and not for the other is not
+topological, for instance boundedness (\cref{boundedness:ex:metric}); nor are
+Cauchy sequences preserved by such a change of metric
+(\cref{convergence:ex:cauchy-metric}).
 
 % =====================================================================
 \section{Uniform limits and spaces of continuous functions}
 \label{continuity:sec:uniform}
 % =====================================================================
+
+Is a limit of continuous maps continuous? For pointwise convergence the answer
+is no: the functions $t^n$ on $[0,1]$ converge pointwise to a function with a
+jump at $1$ (\cref{boundedness:ex:pointwise}~(a)). For uniform convergence
+(\cref{boundedness:def:uniform}) the answer is yes.
 
 \begin{theorem}[Uniform limits of continuous maps]
 \label{continuity:thm:uniform-limit}
@@ -882,8 +1038,41 @@ is continuous.
 \end{theorem}
 
 \begin{proof}
-Let $z\in X$ and $\eps>0$. By uniform convergence
-(\cref{boundedness:def:uniform}), there is an index $n$ with
+Let $z\in X$ and $\eps>0$. For a point $x$ close to $z$ we go from $f(x)$ to
+$f(z)$ in three steps, through $f_n(x)$ and $f_n(z)$
+(\cref{continuity:fig:eps-third}), and allow $\frac\eps3$ for each of them.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[declare function={
+    F(\t)=0.25+0.45*\t; G(\t)=F(\t)+0.14+0.04*sin(deg(10*\t));}]
+\begin{axis}[width=9.6cm,height=5.6cm,xmin=0,xmax=0.95,ymin=0.2,ymax=0.86,
+  axis lines=left,xtick={0.3,0.6},xticklabels={$z$,$x$},ytick=\empty,
+  tick label style={font=\small},clip=false]
+  \addplot[very thick,bookaccent,domain=0:0.9,samples=2] {F(x)}
+    node[pos=1,right,font=\small] {$f$};
+  \addplot[thick,bookexample,domain=0:0.9,samples=120] {G(x)}
+    node[pos=1,right,font=\small] {$f_n$};
+  \draw[gray,densely dotted] (axis cs:0.3,0.2) -- (axis cs:0.3,{F(0.3)});
+  \draw[gray,densely dotted] (axis cs:0.6,0.2) -- (axis cs:0.6,{F(0.6)});
+  \draw[gray,dashed] (axis cs:0.3,{G(0.6)}) -- (axis cs:0.6,{G(0.6)});
+  \draw[bookpitfall,thick,<->] (axis cs:0.6,{F(0.6)}) -- (axis cs:0.6,{G(0.6)})
+    node[midway,right,font=\small] {$1$};
+  \draw[bookdef,thick,<->] (axis cs:0.3,{G(0.3)}) -- (axis cs:0.3,{G(0.6)})
+    node[midway,left,font=\small] {$2$};
+  \draw[bookpitfall,thick,<->] (axis cs:0.3,{F(0.3)}) -- (axis cs:0.3,{G(0.3)})
+    node[midway,left,font=\small] {$3$};
+\end{axis}
+\end{tikzpicture}
+\caption{The three steps from $f(x)$ to $f(z)$, for real functions. Steps $1$
+and $3$ (red): the gap between $f$ (blue) and $f_n$ (orange), at $x$ and at $z$;
+both are less than $\frac\eps3$ because $f_n$ is close to $f$ at every point.
+Step $2$ (green): the change of $f_n$ between $x$ and $z$, less than
+$\frac\eps3$ because $f_n$ is continuous and $x$ is close to $z$.}
+\label{continuity:fig:eps-third}
+\end{figure}
+
+By uniform convergence, there is an index $n$ with
 $\sup_{x\in X}e(f_n(x),f(x))<\frac\eps3$; we fix this one $n$. The map
 $f_n$ is continuous at $z$, so there is $\delta>0$ with
 $e(f_n(x),f_n(z))<\frac\eps3$ whenever $d(x,z)<\delta$. For such $x$, the
@@ -899,12 +1088,10 @@ So $f$ is continuous at $z$.
 This is the ``$\frac\eps3$ argument''. The first and the third terms are
 small because $f_n$ is close to $f$ \emph{at every point at once}, in
 particular at the unknown point $x$; this is exactly what uniform
-convergence provides and pointwise convergence does not. Pointwise limits
-of continuous maps need not be continuous: the functions $t^n$ on $[0,1]$
-are continuous, and their pointwise limit is $0$ on $[0,1)$ and $1$ at
-$1$ (\cref{boundedness:ex:pointwise}~(a)). There the first term cannot be
-controlled: for a fixed $n$, the points $x<1$ close to $z=1$ have
-$\abs{f(x)-f_n(x)}=x^n$ close to $1$.
+convergence provides and pointwise convergence does not. For $f_n(t)=t^n$ on
+$[0,1]$, whose pointwise limit $f$ is $0$ on $[0,1)$ and $1$ at $1$, the first
+term cannot be controlled: for a fixed $n$, the points $x<1$ close to $z=1$
+have $\abs{f(x)-f_n(x)}=x^n$ close to $1$.
 
 \begin{definition}[Bounded continuous functions]
 \label{continuity:def:cb}
@@ -912,6 +1099,11 @@ For $X\ne\varnothing$, $\Cont_b(X,Y)$ is the set of bounded continuous maps
 $X\to Y$, a subspace of $\Bnd(X,Y)$ with the supremum metric. We write
 $\Cont_b(X)$ for $\Cont_b(X,\R)$.
 \end{definition}
+
+For instance $\sin\in\Cont_b(\R)$; the function $x\mapsto x$ is continuous on
+$\R$ and not bounded, and $\ind_\Q$ is bounded and not continuous, so neither
+is in $\Cont_b(\R)$. On $[0,1]$ every continuous function is bounded, so
+$\Cont_b([0,1])=\Cont[0,1]$.
 
 \begin{corollary}
 \label{continuity:cor:cb-closed}
@@ -934,6 +1126,10 @@ The space $\Bnd(X,Y)$ does not depend on the metric $d$ of $X$, while
 $\Cont_b(X,Y)$ depends on the open sets of $(X,d)$: with the discrete metric on
 $\R$ every bounded function is in $\Cont_b(\R)$, with the Euclidean metric
 $\ind_\Q$ is not. The corollary holds for every choice of $d$.
+
+Metric spaces have many continuous functions. For two disjoint closed sets $A$
+and $B$ there is one that is $0$ exactly on $A$ and $1$ exactly on $B$: it
+compares the distance to $A$ with the sum of the distances to $A$ and to $B$.
 
 \begin{proposition}[Separating closed sets]
 \label{continuity:prop:urysohn}
@@ -971,13 +1167,18 @@ take $\varnothing$ and $X$).
 The distance $\dist(A,B)$ may be $0$, as for the disjoint closed sets $\N$
 and $\{n+\frac1n:n\ge2\}$ of $\R$, which contain the points $n$ and
 $n+\frac1n$ at distance $\frac1n$; the function $u$ separates them anyway.
-Closedness is needed: for $A=(0,1)$ and $B=\{1\}$ in $\R$, disjoint but
-with $1\in\cl A$, the denominator vanishes at $x=1$, and no continuous
-$u$ can be $0$ on $A$ and $1$ at the point $1$, a limit of points of
-$A$.
+(Each of the two sets is closed: its points are pairwise at distance at least
+$\frac12$, so a sequence of its points that converges in $\R$, being Cauchy, is
+constant from some index on, and its limit is in the set.) Closedness is
+needed: for $A=(0,1)$ and $B=\{1\}$ in $\R$, disjoint but with $1\in\cl A$, the
+denominator vanishes at $x=1$, and no continuous $u$ can be $0$ on $A$ and $1$
+at the point $1$, a limit of points of $A$.
 
-\Needspace{12\baselineskip}
-\Cref{continuity:fig:urysohn} draws $u$ for two closed intervals of $\R$.
+\Needspace{15\baselineskip}
+\Cref{continuity:fig:urysohn} draws $u$ for the intervals $A=[-2,-1]$ and
+$B=[1,3]$ of $\R$. For instance, $\dist(0,A)=\dist(0,B)=1$ gives
+$u(0)=\frac1{1+1}=\frac12$, and $\dist(-3,A)=1$, $\dist(-3,B)=4$ give
+$u(-3)=\frac1{1+4}=\frac15$.
 
 \begin{figure}[H]
 \centering
@@ -1008,11 +1209,11 @@ sets (Definition~8.1.2) and lists the $\eps$--$\delta$, ball and sequence
 forms in Theorem~8.1.1; limits of functions are 8.2, global criteria
 Theorem~8.3.1, open and closed maps 8.4, compositions 8.5.1, restrictions
 8.6.1, unions 8.7.1 (each piece disjoint from the closure of the union of the
-others), maps into products 8.8.2, sums and products of real functions Example~8.8.4,
-bounded continuous functions 8.9.1, uniform limits 8.9.2 and closedness 8.9.3,
-and the separation of closed sets by a continuous function Example~8.3.12.
-Linear maps are in his Chapter~9 (Example~9.4.7), homeomorphisms in his
-Section~13.6.
+others), maps into products 8.8.2, sums and products of real functions
+Example~8.8.4, bounded continuous functions 8.9.1, uniform limits 8.9.2 and
+closedness 8.9.3, and the separation of closed sets by a continuous function
+Example~8.3.12. Linear maps are in his Chapter~9 (Example~9.4.7),
+homeomorphisms in his Section~13.6.
 
 \textbf{López.} Continuity in topological spaces is his Chapter~5:
 Definition~5.1.1, the equivalences of Theorem~5.1.3, sequences
@@ -1059,6 +1260,9 @@ Define $f\colon\R\to\R$ by $f(x)=0$ for irrational $x$ and
 $f(\frac pq)=\frac1q$ for $\frac pq$ in lowest terms with $q\ge1$. Show
 that $f$ is continuous at every irrational number and at no rational
 number.
+\hint{near a rational number there are irrational ones. Near an irrational
+number $z$, for a given $N$, only finitely many fractions have a denominator $q\le N$;
+keep away from them.}
 \end{exercise}
 
 \begin{exercise}[Equalizers and graphs]
@@ -1067,18 +1271,23 @@ Let $f,g\colon X\to Y$ be continuous. Show that $\{x:f(x)=g(x)\}$ is
 closed; deduce that two continuous maps that agree on a dense set are equal.
 Show that the graph $\{(x,f(x)):x\in X\}$ is closed in $X\times Y$, and that
 the converse fails: $f(x)=\frac1x$ for $x\ne0$, $f(0)=0$.
+\hint{take a convergent sequence of points of the set, and use the uniqueness of
+limits.}
 \end{exercise}
 
 \begin{exercise}[Evaluation at a point]
 \label{continuity:exr:evaluation}
 On $\Cont[0,1]$, show that $f\mapsto f(0)$ is continuous for the supremum
 norm and not for $\norm f_1=\int_0^1\abs f$.
+\hint{for $\norm\cdot_1$, consider $f_n(t)=\max\{1-nt,0\}$.}
 \end{exercise}
 
 \begin{exercise}[Projections are open]
 \label{continuity:exr:projection}
 Show that each projection $\pi_i\colon X_1\times\dots\times X_k\to X_i$
 (with a metric $\mu_p$) is an open map.
+\hint{an open set that contains $x$ contains a product of balls centred at the
+coordinates of $x$ (\cref{open-closed:thm:product}).}
 \end{exercise}
 
 \begin{exercise}[Closed sets are zero sets]
@@ -1086,6 +1295,7 @@ Show that each projection $\pi_i\colon X_1\times\dots\times X_k\to X_i$
 Let $F$ be a closed subset of $X$. Show that $F$ is the zero set of a
 continuous function $X\to[0,\infty)$, and that $F$ is the intersection of
 countably many open sets.
+\hint{for $F\ne\varnothing$, consider $x\mapsto\dist(x,F)$.}
 \end{exercise}
 
 \begin{exercise}[Continuity at a point for a uniform limit]
@@ -1093,4 +1303,6 @@ countably many open sets.
 Suppose $f_n\to f$ uniformly and each $f_n$ is continuous at $z$. Show that
 $f$ is continuous at $z$. Show that if $f_n\to f$ only pointwise this fails,
 even when every $f_n$ is continuous everywhere.
+\hint{at which points does the proof of \cref{continuity:thm:uniform-limit}
+use the continuity of $f_n$?}
 \end{exercise}
