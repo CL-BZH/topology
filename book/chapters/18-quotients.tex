@@ -346,7 +346,7 @@ projection (\cref{quotients:fig:saturated}).
 A neighbourhood of the glued point must contain points on both sides of
 it. That is what makes the glued interval a loop: the points
 $q(1-\frac1n)$ converge to $q(1)=q(0)$, because $q$ is continuous, although
-$1-\frac1n$ is far from $0$ in $[0,1]$.
+the distance from $1-\frac1n$ to $0$ in $[0,1]$ tends to $1$.
 \end{example*}
 
 \begin{figure}[H]
@@ -566,7 +566,8 @@ The gluings of the square treated in (b)--(d) are drawn in
   \end{scope}
 \end{tikzpicture}
 \caption{Gluing diagrams for \cref{quotients:ex:identifications}~(b)--(d).
-Edges with the same colour are identified, so that the arrows match. For the
+In each square, the two edges that carry arrows of the same colour are
+identified, so that the arrows match; the black edges are not glued. For the
 cylinder, $(0,y)\sim(1,y)$; for the torus, also $(x,0)\sim(x,1)$ (double
 arrows); for the Möbius band the arrows on the two vertical edges point in
 opposite directions: $(0,y)\sim(1,1-y)$, a half twist.}
@@ -643,7 +644,8 @@ ring; gluing the two horizontal sides closes the tube.}
 \begin{minipage}[t]{0.47\linewidth}
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=7.2cm,height=5.0cm,view={50}{40},axis lines=none,
+\begin{axis}[width=10.5cm,view={150}{35},axis lines=none,
+  unit vector ratio*=1 1 1,
   colormap={books}{color=(bookaccent!30) color=(bookaccent!80)}]
   \addplot3[surf,shader=faceted interp,faceted color=bookaccent!60,
     domain=0:1,y domain=-0.5:0.5,samples=60,samples y=8,z buffer=sort]
@@ -828,10 +830,10 @@ compact, and openness replaces the compactness argument.
 \end{minipage}\hfill
 \begin{minipage}[c]{0.5\linewidth}
 \caption{The quotient map $t\mapsto e^{2\pi it}$ of \cref{quotients:ex:groups},
-with the real line (blue) drawn as a helix above the circle (green) so that
-the map is the
-vertical projection. The points $0.15$, $1.15$ and $2.15$ (red), which differ by
-integers, lie above one another and are sent to the same point of $S^1$ (the
+with the real line (blue, the part $0\le t\le2.5$) drawn as a helix above the
+circle (green) so that the map is the vertical projection. The points $0.15$,
+$1.15$ and $2.15$ (red), which differ by integers, lie above one another and
+are sent to the same point of $S^1$ (the
 lowest red point): the circle is $\R/\Z$.}
 \label{quotients:fig:helix}
 \end{minipage}
@@ -844,10 +846,10 @@ prediction that ignores a group $G$ of symmetries is a function on the
 quotient $X/G$, and by \cref{quotients:thm:universal} the continuous ones are
 exactly the continuous $G$-invariant functions on $X$. Architectures are built
 accordingly: Deep Sets compute $\rho(\sum_i\phi(x_i))$, an invariant of the
-permutation group; angles are fed to networks as $(\cos\theta,\sin\theta)$,
-which is the homeomorphism $\R/2\pi\Z\cong S^1$ of
-\cref{quotients:ex:groups}, rather than as the number $\theta\in[0,2\pi)$,
-which is discontinuous on the circle.
+permutation group (M.~Zaheer et al., \emph{Deep Sets}, NeurIPS 2017); angles
+are fed to networks as $(\cos\theta,\sin\theta)$, which is the homeomorphism
+$\R/\Z\cong S^1$ of \cref{quotients:ex:groups} with $\theta=2\pi t$, not as
+the number $\theta\in[0,2\pi)$, which jumps at the point $(1,0)$ of the circle.
 \end{mlthread}
 
 % =====================================================================
@@ -931,9 +933,9 @@ $x\ne0$ (black line), and two origins $o_0=[(0,0)]$ (blue dot) and
 $o_1=[(0,1)]$ (green dot). The neighbourhood $V_0$ of $o_0$ (blue, drawn
 just above the line) consists of $o_0$ and the points with
 $0<\abs x<\eps$; the neighbourhood $V_1$ of $o_1$ (green, drawn just below
-the line) consists of $o_1$ and the points with $0<\abs x<\delta$. The two
-neighbourhoods share the points with $0<\abs x<\min\{\eps,\delta\}$,
-here $\delta<\eps$.}
+the line) consists of $o_1$ and the points with $0<\abs x<\delta$. Here
+$\delta<\eps$, and $V_0\cap V_1$ consists of the points with
+$0<\abs x<\delta$.}
 \label{quotients:fig:two-origins}
 \end{figure}
 
@@ -984,13 +986,19 @@ different classes.
 
 % =====================================================================
 \begin{sources}
-\textbf{López.} His Chapter~10: the quotient topology (Definition~10.1.1),
-Hausdorffness of quotients (Example~10.2), final topologies and
-identifications (Section~10.2, Definition~10.2.1 and Proposition~10.2.2),
-homeomorphisms from quotients (Theorem~10.3.1 and Corollary~10.3.2, for
-compact domains and Hausdorff targets), the circle, the torus, the Möbius
-strip and other examples (10.4--10.9), and maps between quotients
-(Section~10.4, Theorem~10.4.1).
+\textbf{López.} His Chapter~10: the quotient topology (Definition~10.1.1,
+Proposition~10.1.2), a condition for a Hausdorff quotient (Example~10.2),
+final topologies and identifications, his name for quotient maps
+(Definition~10.2.1 and Proposition~10.2.2), homeomorphisms from quotients
+(Theorem~10.3.1, and Corollary~10.3.2 for compact domains and Hausdorff
+targets), maps between quotients (Theorem~10.4.1). His examples: the circle
+from $[0,1]$ and from $\R$ (10.4, 10.5), the cylinder (10.6), $D^n$ with its
+boundary collapsed (10.8), the Möbius strip (10.9) and the torus (10.13, and
+Exercise~10.5 for $\R^2/\Z^2$). Among his worked exercises: the cone (10.8),
+projective spaces (10.14), two discs glued along their boundaries (10.21) and
+a collapsed open interval (10.32). In his Exercises~10.4 and~10.11, $\R/\Q$
+is $\R$ with the subset $\Q$ collapsed to a point, which is not the space
+$\R/\Q$ of this chapter.
 
 \textbf{McCluskey \& McMaster} and \textbf{Ó Searcóid} do not treat quotient
 spaces.
