@@ -29,38 +29,65 @@ $0$ between them and not in the set.
 
 % ---------------------------------------------------------------------
 \solution{connectedness:exr:interior}
-\emph{Disjoint sets with a connected union.} The sets $[0,1)$ and $[1,2]$
-are intervals, hence connected
-(Theorem~\ref*{book-connectedness:thm:intervals}); they are disjoint; and
-their union $[0,2]$ is an interval, hence connected.
+\emph{A point of $A$ in the closure of $B$ is enough.} Let $p\in A\cap\cl B$,
+and let $f\colon A\cup B\to\{0,1\}$ be continuous; we show that $f$ is constant
+and use criterion (iv) of Proposition~\ref*{book-connectedness:prop:criteria}.
+The restrictions of $f$ to $A$ and to $B$ are continuous, and $A$ and $B$ are
+connected; so $f$ has a constant value $\alpha$ on $A$ and a constant value
+$\beta$ on $B$. The set $\{\beta\}$ is closed in $\{0,1\}$; so $f^{-1}(\{\beta\})$
+is closed in $A\cup B$, and it contains $B$. Therefore it contains the closure
+of $B$ in the subspace $A\cup B$, which is $\cl B\cap(A\cup B)$
+(Proposition~\ref*{book-topological-spaces:prop:subspace}~(ii)). The point $p$ is
+in this closure, so $f(p)=\beta$; and $p\in A$, so $f(p)=\alpha$. Hence
+$\alpha=\beta$: the map $f$ is constant, and $A\cup B$ is connected.
+
+\emph{Disjoint sets with a connected union.} Let $A=[1,2]$ and $B=[0,1)$ in
+$\R$. They are intervals, hence connected
+(Theorem~\ref*{book-connectedness:thm:intervals}), and disjoint. The point $1$
+is in $A$ and in $\cl B=[0,1]$; therefore, by the first part, $A\cup B$ is
+connected. Indeed $A\cup B=[0,2]$ is an interval.
 
 \emph{Closures that meet, and a disconnected union.} In $\R^2$ let
 $A=\{(x,y):x<0\}$ and $B=\{(x,y):x>0\}$, the two open half-planes. Each is
-convex, hence connected. Their closures are $\{x\le0\}$ and $\{x\ge0\}$,
-which meet along the line $\{x=0\}$. But $A$ and $B$ are open, disjoint and
-non-empty, so they form a separation of
-$A\cup B=\R^2\setminus\{x=0\}$: the union is disconnected.
-
-So in Proposition~\ref*{book-connectedness:prop:unions}~(i) the hypothesis
-that the sets themselves meet cannot be replaced by the hypothesis that their
-closures meet. The first example shows that this hypothesis is sufficient, not
-necessary.
+convex, hence connected. Their closures are $\{(x,y):x\le0\}$ and
+$\{(x,y):x\ge0\}$, which meet along the line $x=0$. But $A$ and $B$ are open,
+disjoint and non-empty, so they form a separation of
+$A\cup B=\{(x,y):x\ne0\}$: the union is disconnected. This does not contradict
+the first part: no point of $A$ is in $\cl B$, and no point of $B$ is in
+$\cl A$.
 
 % ---------------------------------------------------------------------
 \solution{connectedness:exr:cofinite}
-\emph{Cofinite topology.} Let $X$ be infinite, with the cofinite topology,
-and let $U,V$ be non-empty open sets. Their complements are finite, so
+\emph{Connected subsets of an infinite cofinite space.} The empty set and the
+one-point subsets are connected, as in every space. Let $S\subset X$ have at
+least two points. The open sets of the subspace $S$ are the traces $S\cap U$,
+with $U=\varnothing$ or $X\setminus U$ finite.
+
+If $S$ is infinite, a non-empty open set $S\cap U$ of $S$ has the complement
+$S\setminus U\subset X\setminus U$ in $S$, which is finite. For two non-empty
+open sets $S\cap U$ and $S\cap V$ of $S$,
 \[
-  X\setminus(U\cap V)=(X\setminus U)\cup(X\setminus V)
+  S\setminus(U\cap V)=(S\setminus U)\cup(S\setminus V)
 \]
-is finite. Since $X$ is infinite, $U\cap V\ne\varnothing$. Two non-empty
-open sets are never disjoint, so $X$ has no separation: $X$ is connected.
+is finite. Since $S$ is infinite, $S\cap U\cap V\ne\varnothing$: two non-empty
+open sets of $S$ are never disjoint, so $S$ has no separation, and $S$ is
+connected.
+
+If $S$ is finite, with $x\in S$, the set $U=X\setminus(S\setminus\{x\})$ has the
+finite complement $S\setminus\{x\}$, so $U$ is open in $X$, and
+$S\cap U=\{x\}$. So every one-point subset of $S$ is open in $S$: the space $S$
+is discrete, and it has at least two points; therefore $S$ is disconnected
+(Example~\ref*{book-connectedness:ex:connected}~(a)).
+
+Hence the connected subsets of $X$ are the infinite subsets, the one-point
+subsets and $\varnothing$.
 
 \emph{Cocountable topology on $\R$.} The non-empty open sets are the sets
 with countable complement. For two of them, $U$ and $V$, the set
 $\R\setminus(U\cap V)=(\R\setminus U)\cup(\R\setminus V)$ is countable, and
-$\R$ is uncountable; so $U\cap V\ne\varnothing$, and there is no
-separation.
+$\R$ is uncountable; so $U\cap V\ne\varnothing$. Two non-empty open sets are
+never disjoint; hence there is no separation, and $\R$ with the cocountable
+topology is connected.
 
 \emph{The Sorgenfrey line is disconnected.} Let $a\in\R$. The sets
 \[
@@ -144,5 +171,21 @@ sets are connected; therefore, by ``Connected open pieces are the components''
 (p.~\pageref*{book-connectedness:prop:pieces} of the book), $G^+$ and $G^-$
 are the components of $\mathrm{GL}_2(\R)$: there are exactly two.
 
-For $n\times n$ matrices the same argument works once one knows that the
-rotation group $\mathrm{SO}(n)$ is path-connected.
+\emph{The path for the given matrix.} Let
+$A=\left(\begin{smallmatrix}0&-2\\1&1\end{smallmatrix}\right)$, with
+$\det A=2$. Its first column $(0,1)$ is a unit vector, equal to
+$(\cos\phi,\sin\phi)$ for $\phi=\frac\pi2$. So
+$Q=Q_{\pi/2}=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$, and
+\[
+  R=Q^{\mathsf T}A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+  \begin{pmatrix}0&-2\\1&1\end{pmatrix}=\begin{pmatrix}1&1\\0&2\end{pmatrix}.
+\]
+The first path is
+\[
+  \alpha(t)=Q\begin{pmatrix}1&1-t\\0&2-t\end{pmatrix}
+  =\begin{pmatrix}0&t-2\\1&1-t\end{pmatrix},\qquad\det\alpha(t)=2-t>0,
+\]
+from $A$ to $Q$, and the second one turns $Q=Q_{\pi/2}$ back to $Q_0=I$. It is not
+the path of the example ``The path for a $2\times2$ matrix''
+(p.~\pageref*{book-connectedness:ex:gl-path} of the book), but both stay in
+$G^+$.
