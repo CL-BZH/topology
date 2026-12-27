@@ -95,20 +95,21 @@ and every $\eps>0$, there is $\delta>0$, which may depend on $x$, such that
 \centering
 \begin{tikzpicture}[scale=1.6]
   \fill[bookaccent!10] (-1,-1) rectangle (1,1);
-  \draw[thick,bookaccent] (-1,-1) rectangle (1,1);
+  \draw[thick,dashed,bookaccent] (-1,-1) rectangle (1,1);
   \fill[bookdef!20] (0,0) circle (1);
-  \draw[thick,bookdef] (0,0) circle (1);
+  \draw[thick,dashed,bookdef] (0,0) circle (1);
   \fill (0,0) circle (1.1pt) node[below,font=\small] {$x$};
   \draw[->,bookdef] (0,0) -- (135:1) node[pos=0.6,above right=-2pt,font=\scriptsize] {$s$};
   \draw[->,bookaccent] (0,0) -- (1,0) node[pos=0.6,below,font=\scriptsize] {$r$};
   \node[bookaccent,font=\small,anchor=west] at (1.05,0.8) {$B_e(x;r)$};
-  \node[bookdef,font=\small,anchor=west] at (1.05,0.25) {$B_d(x;s)$};
+  \node[bookdef,font=\small] at (0,-0.6) {$B_d(x;s)$};
 \end{tikzpicture}
 \caption{Criterion (ii) of \cref{equivalent-metrics:thm:compare}, for $d=d_2$
 and $e=d_\infty$ on $\R^2$: the $e$-ball of radius $r$ about $x$ (a square)
 contains the $d$-ball about $x$ of radius $s=r$ (the inscribed disc). The
 square in turn lies in the disc of radius $\sqrt2\,r$, so each metric is
-stronger than the other.}
+stronger than the other. The balls are open: the dashed lines are not part of
+them.}
 \label{equivalent-metrics:fig:compare}
 \end{figure}
 
@@ -671,11 +672,21 @@ $y_1,\dots,y_N$ in a smaller $\R^k$, and a good embedding is one that is
 bi-Lipschitz on the data with constants close to $1$:
 $(1-\eps)\norm{x_i-x_j}\le\norm{y_i-y_j}\le(1+\eps)\norm{x_i-x_j}$ for all
 $i,j$, with $0<\eps<1$. The Johnson--Lindenstrauss lemma says that a suitable
-random linear map achieves this with high probability as soon as $k$ is of
-order $\frac{\log N}{\eps^2}$, whatever $n$ is. Distortion
-bounds of this kind are what make nearest-neighbour search and clustering in
-the reduced space meaningful: the bi-Lipschitz constants control how much
-neighbourhoods can change.
+random linear map, drawn independently of the $N\ge2$ points, achieves this with
+probability at least $1-\frac1N$ as soon as $k\ge\frac{24\log N}{\eps^2}$,
+whatever $n$ is. (\probabook{}, Theorem~6.3, proves the inequalities for the
+squares of the norms; taking square roots gives those above, since
+$1-\eps\le\sqrt{1-\eps}$ and $\sqrt{1+\eps}\le1+\eps$.) For $N=1000$ points and
+$\eps=\frac12$, $k=664$ dimensions are enough, even if $n$ is a million. Such
+bounds control nearest-neighbour search in the reduced space: if $y_j$ is a
+nearest neighbour of $y_i$ among the other points, then, for every $l\ne i$,
+\[
+  \norm{x_i-x_j}\le\frac{\norm{y_i-y_j}}{1-\eps}
+  \le\frac{\norm{y_i-y_l}}{1-\eps}
+  \le\frac{1+\eps}{1-\eps}\,\norm{x_i-x_l} ,
+\]
+so $x_j$ is at most $\frac{1+\eps}{1-\eps}$ times as far from $x_i$ as a true
+nearest neighbour of $x_i$ is.
 \end{mlthread}
 
 The following table summarizes which properties each of the three kinds of
@@ -708,10 +719,22 @@ criteria (Theorem~13.1.1), uniform equivalence (13.2, with his summary
 (13.4: all are Lipschitz equivalent, which justifies using only the $\mu_p$),
 norms (13.5, including the finite-dimensional case 13.5.4), and equivalent
 spaces (13.6, with completely metrizable spaces in 13.6.3--13.6.4 and two
-non-homeomorphic spaces with continuous bijections each way in 13.6.5).
+non-homeomorphic spaces with continuous bijections each way in 13.6.5). The
+complete metric that he gives for the irrational numbers in 13.1.13,
+$\abs{a-b}+\sum_n2^{-n}\bigl|\frac1{a-q_n}-\frac1{b-q_n}\bigr|$, where $(q_n)$
+enumerates $\Q$, needs a correction: the series diverges for some pairs $a,b$,
+because some irrational numbers $a$ satisfy $\abs{a-q_n}<2^{-n}$ for infinitely
+many $n$. With $\frac t{1+t}$ in place of each absolute value
+$t=\bigl|\frac1{a-q_n}-\frac1{b-q_n}\bigr|$, as in the solution of his
+Q\,13.2, the metric is complete and has the usual open sets.
 
-\textbf{López} and \textbf{McCluskey \& McMaster} compare topologies (finer
-and coarser) rather than metrics; see \cref{ch:topological-spaces}.
+\textbf{López.} Equivalent distances, in the sense of the same topology, are his
+Definition~4.2.3, with a criterion by balls in Theorem~4.2.4 and examples in his
+Exercises~4.3, 4.25 and~4.26 (the metric $\min\{d,1\}$).
+
+\textbf{McCluskey \& McMaster} have no section on equivalent metrics; their
+Note~4.5 uses the metric $\min\{1,\abs{x-y}\}$ on $\R$, which induces the usual
+topology.
 \end{sources}
 
 \begin{chaptersummary}
@@ -772,6 +795,7 @@ of them tends to $0$ for the other.
 \label{equivalent-metrics:exr:gdelta}
 Show that $\R\setminus\{0\}$ and the open unit disc are completely
 metrizable, and that the set of irrational numbers is not open in $\R$ but is
-a dense $G_\delta$. (In fact it is completely metrizable; this is a theorem of
-Alexandrov on $G_\delta$ subsets of complete spaces.)
+a dense $G_\delta$. (In fact it is completely metrizable: by a theorem of
+Alexandrov, every $G_\delta$ subset of a complete metric space is. Ó Searcóid
+proves this theorem in his Q\,13.2.)
 \end{exercise}
