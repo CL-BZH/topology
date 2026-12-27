@@ -17,11 +17,17 @@ would have a largest element, and $N$ could be taken beyond it). Listing
 these indices in increasing order, $n_1<n_2<\cdots$, gives a subsequence
 $(x_{n_k})$ with $d(x_{n_k},x)\ge\eps$ for every $k$. A further subsequence
 of $(x_{n_k})$ has all its terms at distance at least $\eps$ from $x$, so
-it does not converge to $x$. This proves the contrapositive of the
-converse.
+the further subsequence does not converge to $x$. Thus, if $(x_n)$ does not
+converge to $x$, some subsequence of $(x_n)$ has no further subsequence
+converging to $x$. Hence, if every subsequence has a further subsequence
+converging to $x$, then $x_n\to x$.
 
 % ---------------------------------------------------------------------
 \solution{convergence:exr:cesaro}
+The number $a_n-x$ is the mean of $x_1-x,\dots,x_n-x$. From some index on these
+differences are small; the first ones may be large, but they are a fixed finite
+number, and are divided by $n$.
+
 Let $\eps>0$ and choose $N$ with $\abs{x_k-x}<\eps$ for $k\ge N$. For
 $n\ge N$,
 \[
@@ -33,7 +39,9 @@ where $C=\sum_{k<N}\abs{x_k-x}$ does not depend on $n$: the sum was split
 into the terms with $k<N$ and the $n-N+1$ terms with $N\le k\le n$, each of
 which is less than $\eps$, and $\frac{n-N+1}n\le1$. For
 $n\ge\max\{N,\frac C\eps+1\}$, $\frac Cn<\eps$ and so
-$\abs{a_n-x}<2\eps$. As $\eps>0$ is arbitrary, $a_n\to x$.
+$\abs{a_n-x}<2\eps$. This holds for every $\eps>0$; applied to $\frac\eps2$ in
+place of $\eps$, it gives $\abs{a_n-x}<\eps$ for all large $n$. Hence
+$a_n\to x$.
 
 The converse fails: let $x_n=(-1)^n$. The sum $x_1+\dots+x_n$ is $0$ when
 $n$ is even (the terms cancel in pairs) and $-1$ when $n$ is odd, so $a_n$
@@ -43,14 +51,24 @@ does not converge, since $\limsup x_n=1\ne-1=\liminf x_n$
 
 % ---------------------------------------------------------------------
 \solution{convergence:exr:rationals}
-The set of cluster points is $[0,1]$. Let $z\in[0,1]$ and $r>0$. The
+The set of cluster points is $[0,1]$. We use
+Theorem~\ref*{book-convergence:thm:cluster}~(ii): $z$ is a cluster point if and
+only if every ball $\ball zr$ contains $q_n$ for infinitely many indices $n$.
+
+Let $z\in[0,1]$ and $r>0$. The
 interval $(z-r,z+r)\cap[0,1]$ has positive length, because $z\in[0,1]$ and
-$r>0$; so it contains infinitely many rational numbers, each
-of which is a value $q_n$ for at least one index $n$; distinct values come
-from distinct indices, so infinitely many indices have $q_n\in\ball zr$.
-By Theorem~\ref*{book-convergence:thm:cluster}, $z$ is a cluster point. A
-point $z\notin[0,1]$ has $\dist(z,[0,1])>0$, and the ball of that radius
-contains no term, so it is not a cluster point. The sequence is bounded,
+$r>0$. Any two different real numbers have a rational number between them, so
+this interval contains infinitely many rational numbers (cut it into as
+many pieces of positive length as we like: there is a rational number inside
+each piece). Each of them is a value $q_n$ for at least one index $n$, and
+distinct values come from distinct indices, so infinitely many indices have
+$q_n\in\ball zr$. Therefore $z$ is a cluster point.
+
+Let now $z\notin[0,1]$. Then $r=\dist(z,[0,1])$ is positive, because $[0,1]$ is
+closed, and every term has $\abs{q_n-z}\ge r$: the ball $\ball zr$ contains no
+term, and $z$ is not a cluster point.
+
+The sequence is bounded,
 since its terms lie in $[0,1]$; therefore, by
 Theorem~\ref*{book-convergence:thm:bolzano}, $\limsup q_n=1$ and
 $\liminf q_n=0$, the largest and the smallest cluster points.
@@ -64,15 +82,17 @@ different values have different indices, so infinitely many indices $n$ have
 $x_n\in\ball zr$; $z$ is a cluster point by
 Theorem~\ref*{book-convergence:thm:cluster}.
 
-Now let $z$ be a cluster point that is not an accumulation point of $V$:
-there is $r>0$ such that $\ball zr$ contains no point of $V$ other than
-(possibly) $z$. Since $\ball zr$ contains $x_n$ for infinitely many $n$, all
-these $x_n$ equal $z$: the value $z$ is taken infinitely often.
+Now let $z$ be a cluster point that is not an accumulation point of $V$. By
+Definition~\ref*{book-distance:def:isolated}, $\dist(z,V\setminus\{z\})>0$.
+Choose a real number $r$ with $0<r\le\dist(z,V\setminus\{z\})$: the ball
+$\ball zr$ contains no point of $V$ other than (possibly) $z$. Since $\ball zr$
+contains $x_n$ for infinitely many $n$, all these $x_n$ equal $z$: the value
+$z$ is taken infinitely often.
 
 % ---------------------------------------------------------------------
 \solution{convergence:exr:sequence-space}
 The $i$-th coordinate of $e^{(m)}$ is $1$ if $m=i$ and $0$ otherwise, so for
-$m>i$ it is $0$: each coordinate sequence tends to $0$. But
+$m>i$ it is $0$: each coordinate sequence tends to $0$. However,
 $d_\infty(e^{(m)},e^{(k)})=1$ for $m\ne k$: the $m$-th coordinates are $1$ and
 $0$, and no coordinate of the difference is larger than $1$ in absolute value.
 Two different terms of a subsequence are thus always at distance $1$, so no
@@ -80,13 +100,20 @@ subsequence is Cauchy, and none converges
 (Proposition~\ref*{book-convergence:prop:cauchy}~(i)).
 
 Conversely, if $a^{(m)}\to a$ in $\ell^\infty$, then for each $i$,
-$\abs{a^{(m)}_i-a_i}\le d_\infty(a^{(m)},a)\to0$.
+\[
+  \abs{a^{(m)}_i-a_i}\le\sup_{j\in\N}\abs{a^{(m)}_j-a_j}
+  =d_\infty(a^{(m)},a)\to0 ;
+\]
+hence $a^{(m)}_i\to a_i$ as $m\to\infty$, for each $i$.
 
 % ---------------------------------------------------------------------
 \solution{convergence:exr:other-limit}
 Let $f:\R\to\R$ swap $0$ and $1$ and fix every other point, and let
 $d(a,b)=\abs{f(a)-f(b)}$, a metric because $f$ is injective
-(Proposition~\ref*{book-metric-spaces:prop:pullback}). For $n\ge2$,
-$\frac1n\notin\{0,1\}$, so $d(\frac1n,1)=\abs{\frac1n-f(1)}=\frac1n\to0$.
+(Proposition~\ref*{book-metric-spaces:prop:pullback}). We have $f(1)=0$, and for
+$n\ge2$, $\frac1n\notin\{0,1\}$, so $f(\frac1n)=\frac1n$ and
+\[
+  d(\tfrac1n,1)=\abs{f(\tfrac1n)-f(1)}=\abs{\tfrac1n-0}=\tfrac1n\to0 .
+\]
 So $\frac1n\to1$ for $d$, and by uniqueness of limits it does not converge
 to $0$.
