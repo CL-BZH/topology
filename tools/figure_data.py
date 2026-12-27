@@ -141,6 +141,30 @@ def _():
     return out
 
 
+@fig('fixed-points-baire:fig:staircases')
+def _():
+    # iterates from 0 of x/2 + 1 (left) and of sqrt(x^2 + 1) (right)
+    out = [0.0]
+    for f, n in ((lambda x: x / 2 + 1, 7), (lambda x: math.sqrt(x * x + 1), 11)):
+        x = 0.0
+        for _ in range(n):
+            x = f(x)
+            out.append(x)
+    return out
+
+
+@fig('fixed-points-baire:fig:linear')
+def _():
+    # iterates of x -> Bx + c and corners of the squares of radius |x_k - x*|
+    x, out = np.zeros(2), []
+    for _ in range(4):
+        e = np.max(np.abs(x - 1))
+        out += [*x, 1 - e, 1 + e]
+        x = np.array([-x[1] / 2 + 3 / 2, -x[0] / 4 + 5 / 4])
+    # 0.022, 0.018, 0.0033, 0.0027: radii of the dots (drawing constants)
+    return out + [0.022, 0.018, 0.0033, 0.0027]
+
+
 @fig('fixed-points-baire:fig:newton')
 def _():
     f = lambda x: x * x - 2
@@ -149,6 +173,19 @@ def _():
     x2 = x1 - f(x1) / (2 * x1)
     x3 = x2 - f(x2) / (2 * x2)
     return [math.sqrt(2), x1, f(x1), 2 * x1, x2, x2, x3]
+
+
+@fig('fixed-points-baire:fig:cantor-iterates')
+def _():
+    # end points of the intervals of H^j([0,1]) and points of H^j({0}),
+    # j = 0, ..., 4, in units of 5.6 cm
+    a, out = [0.0, 1.0], []
+    p = [0.0]
+    for _ in range(5):
+        out += [5.6 * t for t in a + p]
+        a = [t / 3 for t in a] + [(t + 2) / 3 for t in a]
+        p = [t / 3 for t in p] + [(t + 2) / 3 for t in p]
+    return out
 
 
 @fig('fixed-points-baire:fig:sierpinski')
@@ -167,6 +204,32 @@ def _():
                 new.append(tuple(((a + c[0]) / 2, (b + c[1]) / 2) for (a, b) in t))
         tri = new
     return out
+
+
+@fig('fixed-points-baire:fig:nowhere-dense')
+def _():
+    # the interval (1/6, 1/5) misses {1/n} and lies in (0, 1/4); 0.665 is the
+    # end of the line of the left panel (slope 0.35), whose distance to the
+    # centre (-0.35, 0.62) of the small disc exceeds the radius 0.42;
+    # 0.0016 and 0.028 are the half-axes of the dots (drawing constants)
+    assert not any(1 / 6 < 1 / n < 1 / 5 for n in range(1, 100))
+    assert abs(0.35 * -0.35 - 0.62) / math.hypot(0.35, 1) > 0.42
+    assert math.hypot(0.35, 0.62) + 0.42 < 1.3
+    return [1 / 6, 1.9 * 0.35, -1.9 * 0.35, 0.0016, 0.028]
+
+
+@fig('fixed-points-baire:fig:cones', assert_only=True)
+def _():
+    # left: the graph stays in the cone of slope 2 at x = 1/2; right: the
+    # sawtooth of slopes 6 and -6 leaves the cone at x = 0.42 on both sides
+    t = np.linspace(0, 1, 2001)
+    f = 0.5 + 0.2 * np.sin(2 * np.pi * t)
+    assert np.all(np.abs(f - 0.5) <= 2 * np.abs(t - 0.5) + 1e-12)
+    g = lambda u: 0.35 + 6 * np.abs(u - 0.1 * np.round(10 * u))
+    assert abs(g(0.42) - 0.47) < 1e-12
+    for h in (0.03, -0.02):
+        assert abs(abs(g(0.42 + h) - 0.47) - 6 * abs(h)) < 1e-12
+    return [0.5, 0.42, 0.47]
 
 
 @fig('fixed-points-baire:fig:sawtooth')

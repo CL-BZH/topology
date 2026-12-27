@@ -10,10 +10,11 @@ constant $k$ (Theorem~\ref*{book-uniform-continuity:thm:mvt}). From $x_0=0$,
 $x_1=\cos0=1$, so $d(x_0,x_1)=1$ and the a priori bound of
 Theorem~\ref*{book-fixed-points-baire:thm:banach} is
 $\abs{x_n-x^*}\le\frac{k^n}{1-k}$. With $1-k\approx0.1585$, the condition
-$\frac{k^n}{1-k}<10^{-6}$ reads $k^n<1.585\cdot10^{-7}$, that is, since
-$\ln k<0$,
+$\frac{k^n}{1-k}<10^{-6}$ reads $k^n<1.585\cdot10^{-7}$. Taking logarithms,
+$n\log k<\log(1.585\cdot10^{-7})$, that is, since
+$\log k<0$ (natural logarithm),
 \[
-  n>\frac{\ln(1.585\cdot10^{-7})}{\ln k}
+  n>\frac{\log(1.585\cdot10^{-7})}{\log k}
   \approx\frac{-15.66}{-0.1726}\approx90.7 .
 \]
 So $n=91$ iterations are enough ($\frac{k^{91}}{1-k}\approx9.5\cdot10^{-7}$,
@@ -40,58 +41,120 @@ $Ax=c$ (in particular, $A$ is invertible).
 
 % ---------------------------------------------------------------------
 \solution{fixed-points-baire:exr:bellman-stop}
-The a posteriori bound of Theorem~\ref*{book-fixed-points-baire:thm:banach},
-with contraction constant $\gamma$, applied at step $k+1$, gives
-$\norm{V_{k+1}-V^*}_\infty\le\frac\gamma{1-\gamma}\norm{V_{k+1}-V_k}_\infty$.
-By hypothesis $\gamma\norm{V_{k+1}-V_k}_\infty\le\eps(1-\gamma)$; dividing by
-$1-\gamma>0$, the right-hand side is at most $\eps$.
+By Theorem~\ref*{book-fixed-points-baire:thm:bellman}, the $V_k$ are the iterates
+of the contraction $T$, whose constant is $\gamma$. The a posteriori bound of
+Theorem~\ref*{book-fixed-points-baire:thm:banach} bounds the error of an iterate by
+the last step; for the iterate $V_{k+1}$, which follows $V_k$, it reads
+\[
+  \norm{V_{k+1}-V^*}_\infty\le\frac\gamma{1-\gamma}\norm{V_{k+1}-V_k}_\infty
+  =\frac{\gamma\norm{V_{k+1}-V_k}_\infty}{1-\gamma}
+  \le\frac{\eps(1-\gamma)}{1-\gamma}=\eps ,
+\]
+where the last inequality is the hypothesis
+$\gamma\norm{V_{k+1}-V_k}_\infty\le\eps(1-\gamma)$, divided by $1-\gamma>0$. The
+rule uses only two successive iterates, which the program knows; the fixed point
+$V^*$ is not needed.
 
 % ---------------------------------------------------------------------
 \solution{fixed-points-baire:exr:blowup}
-For $y(t)=\frac1{1-t}$, $y'(t)=\frac1{(1-t)^2}=y(t)^2$ and $y(0)=1$.
+\emph{The function $\frac1{1-t}$ is a solution on $[0,1)$.} For
+$y(t)=\frac1{1-t}$, $y'(t)=\frac1{(1-t)^2}=y(t)^2$ and $y(0)=1$.
 
-Let $y$ be any solution on an interval $[0,T)$, $T>0$. Where $y>0$,
-$\frac d{dt}\frac1y=-\frac{y'}{y^2}=-1$. Let $t_1$ be the supremum of the
-$t\in[0,T)$ such that $y>0$ on $[0,t]$ (positive, since $y(0)=1$ and $y$ is
-continuous). On $[0,t_1)$, $\frac1y=1-t$, so $y=\frac1{1-t}$; if
-$t_1<\min\{1,T\}$, then $y(t_1)=\frac1{1-t_1}>0$ and $y$ stays positive a
-little beyond $t_1$, a contradiction. So $y(t)=\frac1{1-t}$ on
-$[0,\min\{1,T\})$. A solution on $[0,T]$ with $T\ge1$ would be continuous,
-hence bounded, on $[0,1]$, yet equal to $\frac1{1-t}$ on $[0,1)$, which is
-impossible. So there is no solution on $[0,T]$ for $T\ge1$. The hypothesis that
-fails for $F(t,y)=y^2$ is the global Lipschitz condition:
-$\abs{y^2-z^2}=\abs{y+z}\abs{y-z}$, and $\abs{y+z}$ is unbounded.
+\emph{There is no other solution.} Let $T>0$, let $y$ be a solution on $[0,T)$,
+and write $m=\min\{1,T\}$. We show that $y(t)=\frac1{1-t}$ for all $t\in[0,m)$.
+\begin{itemize}
+  \item \emph{As long as $y$ is positive.} Suppose $y>0$ on $[0,s)$, with
+        $0<s\le m$. On this interval
+        $\bigl(\frac1y\bigr)'=-\frac{y'}{y^2}=-\frac{y^2}{y^2}=-1$, and
+        $\frac1{y(0)}=1$; so $\frac1{y(t)}=1-t$, that is, $y(t)=\frac1{1-t}$ for
+        $t\in[0,s)$.
+  \item \emph{The solution stays positive on $[0,m)$.} Let $t_1$ be the supremum
+        of the numbers $s\in(0,m]$ such that $y>0$ on $[0,s)$; there are such
+        numbers because $y(0)=1$ and $y$ is continuous. Then $y>0$ on $[0,t_1)$,
+        so $y(t)=\frac1{1-t}$ there. Suppose $t_1<m$. Then $t_1<1$, and by
+        continuity $y(t_1)=\lim_{t\to t_1^-}\frac1{1-t}=\frac1{1-t_1}>0$; by
+        continuity again, $y>0$ on $[0,t_1+\eta)$ for some $\eta>0$, which
+        contradicts the choice of $t_1$. Therefore $t_1=m$.
+\end{itemize}
+
+\emph{No solution on $[0,T]$ for $T\ge1$.} Such a solution $y$ would be continuous
+on $[0,1]$, hence bounded there
+(Proposition~\ref*{book-uniform-continuity:prop:bounded}). But $m=1$, so
+$y(t)=\frac1{1-t}$ on $[0,1)$, and this function is not bounded: a contradiction.
+
+\emph{The hypothesis that fails.} It is the global Lipschitz condition for
+$F(t,y)=y^2$. We have $\abs{y^2-z^2}=\abs{y+z}\,\abs{y-z}$, and $\abs{y+z}$ is
+unbounded: for any $L\ge0$, the numbers $y=L+1$ and $z=0$ give
+$\abs{y^2-z^2}=(L+1)\abs{y-z}>L\abs{y-z}$.
 
 % ---------------------------------------------------------------------
 \solution{fixed-points-baire:exr:sierpinski}
-$\norm{f_i(x)-f_i(y)}=\frac12\norm{x-y}$, so each $f_i$ is a contraction with
-constant $\frac12$, and so is $H$
-(Theorem~\ref*{book-fixed-points-baire:thm:hutchinson}). Let $K$ be its fixed
-point. Since $f_i(K)\subset H(K)=K$, $K$ is invariant under each $f_i$. Take
-$x\in K$: the iterates $f_i^n(x)$ lie in $K$ and converge to the fixed point
-of $f_i$ (Banach), which is $c_i$ since $f_i(c_i)=c_i$. $K$ is closed, so
-$c_i\in K$. Then $f_i(c_j)=\frac12(c_i+c_j)\in K$: the midpoints of the sides
-are in $K$.
+For $x,y\in\R^2$, $f_i(x)-f_i(y)=\frac12(x-y)$, so
+$\norm{f_i(x)-f_i(y)}=\frac12\norm{x-y}$: each $f_i$ is a contraction with
+constant $\frac12$. Therefore, by
+Theorem~\ref*{book-fixed-points-baire:thm:hutchinson}, $H$ is a contraction with
+constant $\frac12$. Let $K$ be its fixed point. For each $i$,
+$f_i(K)\subset H(K)=K$: the map $f_i$ sends $K$ into itself.
+
+\emph{The vertices.} The set $K$ is not empty; let $x\in K$. The iterates
+$f_i^n(x)$ lie in $K$, and by Banach's theorem
+(Theorem~\ref*{book-fixed-points-baire:thm:banach}) they converge to the fixed
+point of $f_i$, which is $c_i$ since $f_i(c_i)=\frac12(c_i+c_i)=c_i$. The set $K$
+is closed; therefore $c_i\in K$.
+
+\emph{The midpoints.} For $i\ne j$, $c_j\in K$ gives
+$f_i(c_j)=\frac12(c_j+c_i)\in f_i(K)\subset K$: the midpoint of the side with end
+points $c_i$ and $c_j$ is in $K$.
 
 % ---------------------------------------------------------------------
 \solution{fixed-points-baire:exr:meagre-null}
-Each $U_k$ is open and contains $\Q$, so it is dense; $G=\bigcap_kU_k$ is a
-dense $G_\delta$ (Baire's theorem). Its complement is
-$\bigcup_k(\R\setminus U_k)$, a countable union of closed sets with empty
-interior (the complement of a dense open set), hence meagre. Finally, $G\subset
-U_k$, a union of intervals of lengths $2\cdot2^{-n-k}$, with total length
-$\sum_{n\ge1}2^{1-n-k}=2^{1-k}$. This number is as small as we like for large
-$k$; so $G$ has measure zero.
+\emph{$G$ is a dense $G_\delta$.} Each $U_k$ is open, as a union of open
+intervals, and contains $\Q$ (the interval with index $n$ contains $q_n$), so it
+is dense. Therefore $G=\bigcap_kU_k$ is a $G_\delta$, and it is dense by Baire's
+theorem (Theorem~\ref*{book-fixed-points-baire:thm:baire}~(i)) in the complete
+space $\R$. (Here this is also clear without Baire's theorem, since
+$\Q\subset G$.)
+
+\emph{The complement of $G$ is meagre.} We have
+$\R\setminus G=\bigcup_k(\R\setminus U_k)$. Each $\R\setminus U_k$ is closed, and
+its complement $U_k$ is dense; so $\R\setminus U_k$ is nowhere dense
+(elementary facts, p.~\pageref*{book-fixed-points-baire:prop:elementary} of the
+book). A countable union of nowhere dense sets is meagre.
+
+\emph{$G$ has measure zero.} For every $k$, $G\subset U_k$, a union of open
+intervals of lengths $2\cdot2^{-n-k}=2^{1-n-k}$, $n\ge1$. These lengths add up to
+\[
+  \sum_{n\ge1}2^{1-n-k}=2^{1-k}\sum_{n\ge1}2^{-n}=2^{1-k}.
+\]
+Given $\eps>0$, choose $k$ with $2^{1-k}\le\eps$: $G$ is covered by countably many
+intervals whose lengths add up to at most $\eps$. So $G$ has measure zero.
 
 % ---------------------------------------------------------------------
 \solution{fixed-points-baire:exr:open-baire}
-Let $U$ be open in the complete space $X$ (if $U=\varnothing$ there is nothing
-to prove), let $V_1,V_2,\dots$ be open and dense in $U$ (open in $U$ means open
-in $X$, since $U$ is open), and let $W$ be a non-empty open subset of $U$.
-Repeat the proof of Theorem~\ref*{book-fixed-points-baire:thm:baire}~(i):
-choose closed balls of $X$ with $\cball{x_1}{r_1}\subset W\cap V_1$ and
-$\cball{x_{n+1}}{r_{n+1}}\subset\ball{x_n}{r_n}\cap V_{n+1}$, $r_n<\frac1n$
-(possible because each of these open sets is non-empty, by density of $V_n$
-in $U$, and contains a closed ball of $X$ of small radius). Cantor's theorem
-in $X$ gives a common point $x$; it lies in $\cball{x_1}{r_1}\subset W\subset
-U$ and in every $V_n$. So $\bigcap_nV_n$ meets $W$, and is dense in $U$.
+Let $U$ be an open subset of the complete space $X$. If $U=\varnothing$ there is
+nothing to prove. A subset of $U$ that is open in $U$ is open in $X$, since $U$ is
+open. Let $V_1,V_2,\dots$ be open and dense in $U$, and let $W$ be a non-empty open
+subset of $U$. We look for a point of $W$ that lies in every $V_n$, with closed
+balls of $X$, as in the proof of
+Theorem~\ref*{book-fixed-points-baire:thm:baire}~(i).
+
+\emph{The first ball.} Since $V_1$ is dense in $U$, the open set $W\cap V_1$ is not
+empty. So there are $x_1$ and $0<r_1<1$ with $\cball{x_1}{r_1}\subset W\cap V_1$.
+
+\emph{The next balls.} Suppose that $\cball{x_n}{r_n}\subset W\subset U$ has been
+chosen. The ball $\ball{x_n}{r_n}$ is a non-empty open subset of $U$ and $V_{n+1}$
+is dense in $U$; so $\ball{x_n}{r_n}\cap V_{n+1}$ is open and non-empty, and there
+are $x_{n+1}$ and $0<r_{n+1}<\frac1{n+1}$ with
+$\cball{x_{n+1}}{r_{n+1}}\subset\ball{x_n}{r_n}\cap V_{n+1}$.
+
+\emph{The common point.} The closed balls $\cball{x_n}{r_n}$ of $X$ are non-empty,
+closed and decreasing, with diameters at most $2r_n<\frac2n\to0$. Since $X$ is
+complete, Cantor's intersection theorem
+(Theorem~\ref*{book-completeness:thm:cantor}) gives a point $x$ in all of them. It
+lies in $\cball{x_1}{r_1}\subset W\cap V_1$ and, for every $n\ge1$, in
+$\cball{x_{n+1}}{r_{n+1}}\subset V_{n+1}$. So $W$ meets $\bigcap_nV_n$, for every
+non-empty open subset $W$ of $U$; therefore $\bigcap_nV_n$ is dense in $U$.
+
+The space $U$ itself need not be complete. The proof works because all the closed
+balls lie in $W\subset U$, so their common point, given by the completeness of $X$,
+is a point of $U$.
