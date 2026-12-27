@@ -18,8 +18,9 @@
 % An exercise of O Searcoid solved in full, restated in our words:
 %   \begin{osexercise}{1.6}{Minimum of two metrics} ... \end{osexercise}
 %   \solutionhead ...
+% (the statement stays on the page where its solution begins)
 \newtcolorbox{osexercise}[2]{bookbox=bookdef,
-  title={Q\,#1\ifstrempty{#2}{}{\ (#2)}}}
+  title={Q\,#1\ifstrempty{#2}{}{\ (#2)}}, after={\par\nobreak\vskip4pt}}
 \newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
 
 % An exercise that Ó Searcóid solves himself (marked with a dagger in his

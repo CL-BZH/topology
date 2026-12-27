@@ -39,14 +39,17 @@ calls a space compact when it is bounded and has the nearest-point property
 (bounded sequences have convergent subsequences). With it, his
 Theorem~9.1.5 says that continuous maps on such spaces are uniformly
 continuous. The book's Theorem~\bookref{uniform-continuity:thm:heine-cantor}
-assumes directly that every sequence has a convergent subsequence, which is
-the same condition for bounded spaces; both prepare the real definition of
+assumes directly that every sequence of the set has a subsequence converging in
+the set, which is equivalent to his definition of compactness (a space in which
+every sequence has a convergent subsequence is bounded, by his Q\,7.21). Both
+prepare the real definition of
 compactness (his Chapter~12, the book's \bookch{ch:metric-compactness}).
 
 \paragraph{The Cantor set.} His Theorem~9.3.1 shows that a non-empty space
 is totally bounded exactly when it is a uniformly continuous bijective image
-of a subset of the Cantor set. It is a striking result, not used later; the
-book omits it.
+of a subset of the Cantor set. He uses this striking result in his 10.9.7, to
+show that every non-empty compact space is a continuous image of the Cantor
+set; the book omits both.
 
 \paragraph{What the book adds.} The operator norm as the Lipschitz constant
 of a linear map, and the mean value inequality in $\R^n$
@@ -78,7 +81,8 @@ the projections need not be uniformly continuous (his Q\,9.6).
 Searcóid.}
 
 \begin{osexercise}{9.2}{Distance to a set}
-Show that $x\mapsto\dist(x,C)$ is uniformly continuous.
+Show that $x\mapsto\dist(x,C)$ is uniformly continuous for every non-empty
+closed $C\subset X$.
 \end{osexercise}
 \solutionhead
 It is $1$-Lipschitz (Theorem~\bookref{distance:thm:lipschitz}), so
@@ -109,8 +113,8 @@ $S=\bigcup_{n\in\N}[n,n+n^{-2}]$.
 \end{osexercise}
 \solutionhead
 The pieces for $n=1,2$ form $[1,\frac94]$; for $n\ge2$ the gap between
-$[n,n+n^{-2}]$ and $[n+1,\dots]$ is $1-n^{-2}\ge\frac34$, and the gap after
-$\frac94$ is $\frac34$. So two points of $S$ at distance less than
+$[n,n+n^{-2}]$ and the next piece, which starts at $n+1$, is
+$1-n^{-2}\ge\frac34$. So two points of $S$ at distance less than
 $\frac34$ lie in the same piece (counting $[1,\frac94]$ as one).
 
 On a piece $[n,n+n^{-2}]$ with $n\ge2$, $\abs{x^2-y^2}=\abs{x+y}\abs{x-y}\le
@@ -121,8 +125,10 @@ $n\ge N$, then $\abs{x^2-y^2}\le\frac4n<\eps$. Otherwise $x,y\le N+1$ and
 $\abs{x^2-y^2}\le(2N+2)\abs{x-y}<\eps$.
 
 \ospointer{9.6 ($\dagger$)}{Some product metric makes a projection not
-uniformly continuous.}{Solved by Ó Searcóid;
-Example~\bookref{uniform-continuity:ex:fails}~(c) of the book.}
+uniformly continuous.}{Solved by Ó Searcóid, with the identity of $(0,\infty)$
+from the inverse metric $\abs{\frac1a-\frac1b}$ to the Euclidean one.
+Example~\bookref{uniform-continuity:ex:fails}~(c) of the book does the same in
+the other direction.}
 
 \begin{osexercise}{9.7}{Images and the nearest-point property}
 Show that a uniformly continuous image of a space with the nearest-point
@@ -172,8 +178,16 @@ Show that a uniform limit of uniformly continuous maps is uniformly
 continuous.
 \end{osexercise}
 \solutionhead
-Exercise~\bookref{uniform-continuity:exr:uniform-limit} of the book: the
-$\frac\eps3$ argument with one $\delta$ for all points.
+Let $f_n\to g$ uniformly, with each $f_n\colon X\to Y$ uniformly continuous, and
+let $\eps>0$. Choose $n$ with $\sup_xe(f_n(x),g(x))<\frac\eps3$, and then
+$\delta>0$ such that $d(x,z)<\delta$ implies $e(f_n(x),f_n(z))<\frac\eps3$. If
+$d(x,z)<\delta$, then
+\[
+  e(g(x),g(z))\le e(g(x),f_n(x))+e(f_n(x),f_n(z))+e(f_n(z),g(z))<\eps .
+\]
+The number $\delta$ depends on $n$ and $\eps$ only, not on the points $x,z$;
+therefore $g$ is uniformly continuous. (This is part of
+Exercise~\bookref{uniform-continuity:exr:uniform-limit} of the book.)
 
 \ospointer{9.13 ($\dagger$)}{A uniform limit of $k$-Lipschitz maps is
 $k$-Lipschitz.}{Solved by Ó Searcóid; the book's
@@ -188,5 +202,5 @@ $1$) but not a strong one.
 For $x,y\ge1$,
 $f(x)-f(y)=(x-y)\bigl(1-\frac1{xy}\bigr)$ and $0\le1-\frac1{xy}<1$, so
 $\abs{f(x)-f(y)}\le\abs{x-y}$. The factor $1-\frac1{xy}$ tends to $1$ as
-$x,y\to\infty$, so no constant $k<1$ works. Note also that $f$ has no fixed
+$x,y\to\infty$ with $x\ne y$, so no constant $k<1$ works. Note also that $f$ has no fixed
 point ($x+\frac1x=x$ is impossible), although $[1,\infty)$ is complete.

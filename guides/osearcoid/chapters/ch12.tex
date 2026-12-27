@@ -41,12 +41,13 @@
 
 \paragraph{The order of definitions.} He has used compactness since his
 Chapter~9 with a provisional definition (bounded, with the nearest-point
-property). His Theorem~12.1.3 lists ten equivalent criteria and adopts open
-covers as the standard definition. The book's
-Theorem~\bookref{metric-compactness:thm:equivalent} proves four of them, with
-the Lebesgue number lemma as the bridge from sequences to covers; his proof of
-(x)$\Rightarrow$(i) builds a similar function $u(x)=\sup_U\dist(x,U^c)$, whose
-positive minimum is a Lebesgue number.
+property). His Theorem~12.1.3 lists ten equivalent criteria, and he says that
+the one with open covers is the standard definition. The book's
+Theorem~\bookref{metric-compactness:thm:equivalent} treats four of them, with
+the Lebesgue number lemma as the bridge from sequences to covers. His proof of
+(x)$\Rightarrow$(i) uses the function $u(x)=\sup_U\dist(x,U^c)$, where $U$ runs
+over the open cover; every positive number smaller than the minimum of $u$ is a
+Lebesgue number of the cover.
 
 \paragraph{The nearest-point property.} His nearest-point property is the
 book's \emph{proper} space (closed balls compact); his Theorem~12.6.1 is the
@@ -67,6 +68,32 @@ on his 9.3.1 and 10.9.7; the book omits it.
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
+
+\begin{pitfall}[Theorem 12.1.3, (x)$\Rightarrow$(i): take half the radius]
+With $r>0$ the minimum of $u$, he says that every ball $\ball xr$ lies in some
+$U$ of the cover. The supremum that defines $u(x)$ need not be attained, so this
+is justified only for smaller radii: since $u(x)\ge r>\frac r2$, some $U$ has
+$\dist(x,U^c)>\frac r2$, hence $\ball x{\frac r2}\subset U$. Finitely many
+balls of radius $\frac r2$ cover $X$, and the proof ends as in the text. (If $X$
+itself belongs to the cover, $u$ takes the value $+\infty$; but then $\{X\}$ is
+a finite subcover.)
+\end{pitfall}
+
+\begin{pitfall}[Theorem 12.9.7: the last inequality]
+The path $g$ is defined by $g\circ\alpha=f$, where $\alpha(x)$ is the length of
+$f$ on $[0,x]$ divided by $L$. After proving that the length of $g$ on $[0,t]$ is
+at most $tL$, the proof announces the reverse inequality, but its last lines
+prove the first one again. For the reverse one, start from $f$. Let
+$\alpha(s)=t$ and let $0=b_1\le\dots\le b_n=s$. Put $a_i=\alpha(b_i)$; since
+$\alpha$ is non-decreasing, $0=a_1\le\dots\le a_n=t$, and
+\[
+  \sum_{i=1}^{n-1}d(f(b_i),f(b_{i+1}))=\sum_{i=1}^{n-1}d(g(a_i),g(a_{i+1}))
+  \le\text{length of $g$ on }[0,t].
+\]
+The supremum of the left-hand side over all such $(b_i)$ is the length of $f$ on
+$[0,s]$, which is $\alpha(s)L=tL$. Therefore the length of $g$ on $[0,t]$ is at
+least $tL$.
+\end{pitfall}
 
 \begin{pitfall}[Question 12.1.5: compactifications]
 He observes that most metric spaces cannot be embedded in compact
@@ -92,7 +119,7 @@ $\dist(A,B)>0$.
 \solutionhead
 $x\mapsto\dist(x,A)$ is continuous and positive on $B$ (a point at distance
 $0$ from the closed set $A$ would lie in $A$); on the compact $B$ it attains a
-positive minimum, which is $\dist(A,B)$ (if $B=\varnothing$ the distance is
+positive minimum, which is $\dist(A,B)$ (if $A$ or $B$ is empty, the distance is
 $+\infty$ by convention). This is
 Corollary~\bookref{metric-compactness:cor:consequences}~(iii).
 
@@ -104,9 +131,10 @@ Exercise~\bookref{metric-compactness:exr:sequence} of the book.}
 Which are compact: $2x^2+y^2=1$; $xy<1$; $e^x=\cos y$; the unit square?
 \end{osexercise}
 \solutionhead
-The ellipse and the square $[0,1]^2$ are closed and bounded, hence compact.
+The ellipse and the square $[0,1]^2$ are closed and bounded (on the ellipse,
+$x^2\le\frac12$ and $y^2\le1$), hence compact, by the Heine--Borel theorem.
 $\{xy<1\}$ is not closed ($(1,1)$ is a limit of points $(1,1-\frac1n)$ of
-the set) and not bounded. $\{e^x=\cos y\}$ is closed but contains
+the set) and not bounded (it contains the $x$-axis). $\{e^x=\cos y\}$ is closed but contains
 $(0,2\pi k)$ for all $k$, so it is unbounded. Compare
 Exercise~\bookref{metric-compactness:exr:which} of the book.
 
@@ -154,10 +182,11 @@ and only if every bounded subset of $X$ is totally bounded.
 \solutionhead
 Identify $X$ with a dense subset of its completion $\hat X$. If $\hat X$ is
 proper, a bounded $S\subset X$ is bounded in $\hat X$, hence totally bounded
-(Proposition~\bookref{metric-compactness:prop:proper}). Conversely, let
+(Proposition~\bookref{metric-compactness:prop:proper}~(iv)). Conversely, let
 $B\subset\hat X$ be bounded, say $B\subset\ball yR$ with $y\in\hat X$, and
-choose $x\in X$ with $d(x,y)<1$. Every point of $B$ is a limit of points of
-$X$ in $\ball x{R+2}$, so $B\subset\cl S$ with $S=X\cap\ball x{R+2}$, a bounded
+choose $x\in X$ with $d(x,y)<1$. A point $b\in B$ has $d(b,x)<R+1$, and it is a limit of
+points of $X$, which lie in $\ball x{R+2}$ as soon as they are at distance less
+than $1$ from $b$; so $B\subset\cl S$ with $S=X\cap\ball x{R+2}$, a bounded
 subset of $X$, hence totally bounded; so are $\cl S$ and $B$. Since $\hat X$
 is complete, it is proper by
 Proposition~\bookref{metric-compactness:prop:proper}~(iv).
@@ -169,8 +198,9 @@ Searcóid; Exercise~\bookref{metric-compactness:exr:separable} of the book.}
 Show that a countable union of compact subspaces is separable.
 \end{osexercise}
 \solutionhead
-Exercise~\bookref{metric-compactness:exr:separable} of the book: unite
-countable dense subsets of the pieces.
+Compact sets are totally bounded, so this is a special case of Q\,7.20: the
+union of countable dense subsets of the pieces is countable and dense
+(Exercise~\bookref{metric-compactness:exr:separable} of the book).
 
 \ospointer{12.11 ($\dagger$)}{Open and closed subspaces of locally compact
 spaces are locally compact.}{Solved by Ó Searcóid.}
@@ -194,13 +224,16 @@ Why must closed balls of a locally compact space be compact when the metric
 comes from a norm, but not in general?
 \end{osexercise}
 \solutionhead
-In a normed space, $x\mapsto a+tx$ ($t>0$) is a homeomorphism mapping
-$\cball0r$ onto $\cball a{tr}$. So if one closed ball is compact, all are.
-(By Riesz's theorem, this happens only in finite dimension.) Without the
-linear structure there is no such map: in an infinite discrete space, balls
-of radius less than $1$ are compact and the others are not.
+In a normed space, let $\cball cr$ be a compact closed ball, which exists by
+local compactness. For every $a$ and every $\rho>0$, the continuous map
+$x\mapsto a+\frac\rho r(x-c)$ sends $\cball cr$ onto $\cball a\rho$; therefore
+$\cball a\rho$ is compact. (By Riesz's theorem, this happens only in finite
+dimension.) Without the linear structure there is no such map: in an infinite
+set with the discrete metric, closed balls of radius less than $1$ are compact
+and the others are not.
 
-\ospointer{12.15 ($\dagger$)}{Length of a Lipschitz path.}{Solved by Ó
+\ospointer{12.15 ($\dagger$)}{A path $f$ with Lipschitz constant $k$ has length
+at most $kt$ on $[0,t]$.}{Solved by Ó
 Searcóid; see \bookch{ch:function-spaces}.}
 
 \ospointer{12.16 ($\dagger$)}{The minimizing path of 12.9.8 is
@@ -211,17 +244,19 @@ Show that the closed unit ball of $\Cont[0,1]$ is not compact, and deduce
 that $\Cont[0,1]$ is infinite-dimensional.
 \end{osexercise}
 \solutionhead
-Tents of height $1$ with disjoint supports are pairwise at distance $1$
-(Exercise~\bookref{metric-compactness:exr:sphere} of the book), so they have
-no Cauchy subsequence. By Riesz's theorem (or directly: in finite dimension
+Let $f_n$ be the tent of height $1$ that is $0$ outside
+$[\frac1{n+1},\frac1n]$. For $m\ne n$, at most one of $f_m(t)$, $f_n(t)$ is
+non-zero at each $t$, so $\norm{f_m-f_n}_\infty=1$
+(Exercise~\bookref{metric-compactness:exr:sphere} of the book). So $(f_n)$ has
+no convergent subsequence, and the closed unit ball is not compact. By Riesz's theorem (or directly: in finite dimension
 the closed unit ball is compact by
 Theorem~\bookref{metric-compactness:thm:norms}), the space is
 infinite-dimensional.
 
 \ospointer{12.18 ($\dagger$)}{A proper finite-dimensional subspace has a unit
-vector at distance exactly $1$.}{Solved by Ó Searcóid: Riesz's lemma with
-$\theta=1$, using that nearest points exist in finite-dimensional
-subspaces.}
+vector at distance exactly $1$ from it.}{Solved by Ó Searcóid: this is the
+conclusion of his Riesz lemma (12.10.1) with $\eps=0$, and it holds because
+nearest points exist in finite-dimensional subspaces.}
 
 \begin{osexercise}{12.19}{$p$-products}
 Show that $e(x,y)=\bigl(d_1(x_1,y_1)^p+d_2(x_2,y_2)^p\bigr)^{1/p}$ is a
@@ -233,8 +268,9 @@ Theorem~\bookref{metric-spaces:thm:product} of the book: the triangle
 inequality follows from that of each $d_i$ and Minkowski's inequality in
 $\R^2$.
 
-\ospointer{12.20 ($\dagger$)}{$\norm\cdot_p$ is not a norm for
-$0<p<1$.}{Solved by Ó Searcóid: its unit ball is not convex.}
+\ospointer{12.20 ($\dagger$)}{$\norm\cdot_p$ is not a norm on $\R^n$, $n\ge2$,
+for $0<p<1$.}{Solved by Ó Searcóid: $\norm{e_1}_p=\norm{e_2}_p=1$, but
+$\norm{e_1+e_2}_p=2^{1/p}>2$.}
 
 \begin{osexercise}{12.21}{Comparing $p$-norms}
 For $r,s\ge1$ and $a\in\R^n\setminus\{0\}$, show
@@ -261,12 +297,16 @@ $a_n=\frac1{\log(n+1)}$. For each $p$, $(\log(n+1))^p\le n$ for $n$ large
 (since $\frac{(\log(n+1))^p}n\to0$), so $a_n^p\ge\frac1n$ eventually and
 $\sum a_n^p=\infty$.
 
-\ospointer{12.24 ($\dagger$)}{A step in the proof of 12.11.1.}{Solved by Ó
+\ospointer{12.24 ($\dagger$)}{In the proof of 12.11.1, treat the case
+$\mathbb I\cap\mathbb J=\varnothing$, in which each coordinate is either
+constant along the segment or $0$ at the point $w$.}{Solved by Ó
 Searcóid.}
 
-\ospointer{12.25 ($\dagger$)}{$\ell^p$ is a vector space and $\norm\cdot_p$ a
-norm on it.}{Solved by Ó Searcóid: Minkowski in $\R^n$ and a limit.}
+\ospointer{12.25 ($\dagger$)}{For $1\le p<\infty$, $\ell^p$ is a vector space
+and $\norm\cdot_p$ a norm on it.}{Solved by Ó Searcóid: Minkowski in $\R^n$ and a limit.}
 
+% the last lines of this solution stay on the page
+\enlargethispage{2\baselineskip}
 \begin{osexercise}{12.26}{Strict inclusions of $\ell^p$ spaces}
 Find a sequence in every $\ell^p$, $p>1$, but not in $\ell^1$, and show that
 $\ell^r\subsetneq\ell^s$ for $1\le r<s<\infty$.

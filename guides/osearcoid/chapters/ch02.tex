@@ -47,7 +47,7 @@
 \paragraph{The same plan.} The book's Chapter~\bookref{ch:distance} follows
 Ó Searcóid's order and his conventions ($\sup\varnothing=-\infty$,
 $\inf\varnothing=+\infty$, so that $\diam\varnothing=-\infty$ and
-$\dist(x,\varnothing)=+\infty$). It adds four results: a proof of the
+$\dist(x,\varnothing)=+\infty$). Among the results that it adds are a proof of the
 distance to a hyperplane, which he quotes for a line in $\R^2$ in 2.2.4;
 the characterization of accumulation points by ``infinitely many points
 nearby''
@@ -68,7 +68,7 @@ on $X$; conversely, a pointlike function $u$ that never vanishes can be
 realised as the distance to a new point $w$ added to $X$, with
 $d(x,w)=u(x)$. Theorem~2.8.4 shows that $\R$ has the property, using only
 the completeness of $\R$. He later obtains the Bolzano--Weierstrass theorem
-from it (7.11.3), and shows in 12.6.1 that a metric space has the property
+from it (7.11.3 and 7.13.2), and shows in 12.6.1 that a metric space has the property
 if and only if all its closed bounded subsets are compact.
 The book takes the more common route: compactness first, nearest points as
 a consequence (\bookch{ch:metric-compactness}).
@@ -90,15 +90,17 @@ text says that this is ``easily verified'' to be a metric. Positivity uses
 $u(x)>0$, which is why the case $0\in u(X)$ is set aside first. The
 triangle inequalities that involve $w$ are, for $x,y\in X$:
 $d(x,y)\le u(x)+u(y)$ and $u(x)\le d(x,y)+u(y)$, which are the two
-inequalities in the definition of a pointlike function. The others are
-those of $d$ on $X$.
+inequalities in the definition of a pointlike function. (When $w$ is two
+or three of the three points, the inequality reads $0\le 2u(x)$,
+$u(x)\le u(x)$ or $0\le0$.) The others are those of $d$ on $X$.
 \end{pitfall}
 
 \begin{pitfall}[Theorem 2.8.4: the order of the quantifiers]
 In the proof, $a_r=\inf S_r$ does not increase when $r$ increases (the sets
 $S_r$ grow), so $w=\sup_{r>0}a_r$ is also the supremum over
-$r\in(0,\frac\eps2)$. The proof defines $w$ \emph{before} choosing $\eps$,
-because it concludes from ``$d(w,z)<t+\eps$ for every $\eps>0$'' that
+$r\in(0,\frac\eps2)$. The proof introduces $\eps$ and $w$ in the same
+sentence, but the formula for $w$ does not contain $\eps$. This matters:
+the proof concludes from ``$d(w,z)<t+\eps$ for every $\eps>0$'' that
 $d(w,z)\le t$, and this conclusion needs a single $w$ for all $\eps$
 (Q\,2.11 below).
 \end{pitfall}
@@ -136,20 +138,21 @@ that the supremum of $(0,1)$ is not at distance $0$ from $(0,1)$.}{Solved
 by Ó Searcóid, and the pitfall ``A supremum in a subspace''
 (p.~\pageref*{book-distance:pit:sup-subspace} of the book).}
 
-\begin{osexercise}{2.4}{Theorem 2.3.1 cannot be sharpened}
+\begin{osexercise}{2.4}{Theorem 2.3.1 needs the diameter of $B$}
 Find $x$ and non-empty sets $A\subset B$ with
 $\dist(x,A)>\dist(x,B)+\diam(B\setminus A)$.
 \end{osexercise}
 \solutionhead
 In $\R$, let $x=0$, $A=\{2\}$ and $B=\{1,2\}$. Then $\dist(x,A)=2$,
 $\dist(x,B)=1$ and $B\setminus A=\{1\}$ has diameter $0$; and $2>1+0$.
-Theorem~2.3.1 needs $\diam B$, here $1$, not the diameter of $B\setminus A$.
+With $\diam B=1$ in place of $\diam(B\setminus A)$, the inequality of
+Theorem~2.3.1 holds: $2\le1+1$.
 
 \ospointer{2.5 ($\dagger$)}{Show that
 $\operatorname{iso}(S)=S\setminus\operatorname{acc}(S)$.}{Theorem~\bookref{distance:thm:iso-acc}~(iii).}
 
 \begin{osexercise}{2.6}{Finite sets}
-Show that a finite set has no accumulation points.
+Show that a finite subset $F$ of $X$ has no accumulation points.
 \end{osexercise}
 \solutionhead
 Corollary~\bookref{distance:cor:finite}. Directly: for $z\in X$, the set
@@ -200,7 +203,7 @@ $d(w,z)<t+\eps$, established for every $\eps>0$. That deduction is valid
 only if $w$ is one and the same point for every $\eps$. A point defined
 after $\eps$, from $\eps$, would a priori depend on $\eps$: the argument
 would give, for each $\eps$, a point $w_\eps$ with $d(w_\eps,z)<t+\eps$,
-which is just the definition of $t$ as an infimum. So $w$ is defined first,
+which is just the definition of $t$ as an infimum. So $w$ is defined
 as $\sup_{r>0}a_r$, independently of $\eps$. Only then is it observed that,
 because $a_r$ does not increase with $r$, this same number is also the
 supremum over $r\in(0,\frac\eps2)$, which is what the estimate needs.

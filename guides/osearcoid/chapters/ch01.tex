@@ -82,13 +82,23 @@ inequality for angles between unit vectors). Read the example as an
 illustration, not as a result to rely on.
 \end{pitfall}
 
-\begin{pitfall}[Example 1.1.15: a case that the argument leaves implicit]
+\begin{pitfall}[Example 1.1.15: where the added $1$ goes]
 The function $d$ of 1.1.15 equals the Euclidean distance $e$, except that
-$1$ is added to the distance between the origin and any other point. The
-triangle inequality $d(a,b)\le d(a,c)+d(c,b)$ is checked in the text when
-$a$ or $b$ is the origin. When neither is, the argument is
-$d(a,b)=e(a,b)\le e(a,c)+e(c,b)\le d(a,c)+d(c,b)$, which uses that
-$d\ge e$ everywhere.
+$1$ is added to the distance between the origin $0$ and any other point; so
+$d\ge e$ everywhere. The text says that the triangle inequality
+$d(a,b)\le d(a,c)+d(c,b)$ comes from the one for $e$. In detail:
+
+\emph{Neither $a$ nor $b$ is the origin.} Then
+$d(a,b)=e(a,b)\le e(a,c)+e(c,b)\le d(a,c)+d(c,b)$, whether $c$ is the
+origin or not.
+
+\emph{$b=0$ and $a\ne0$.} For $c=0$, both sides are $d(a,0)$. For $c\ne0$,
+\[
+  d(a,0)=1+e(a,0)\le e(a,c)+\bigl(1+e(c,0)\bigr)=d(a,c)+d(c,0):
+\]
+the $1$ on the left is also on the right, because the path from $a$ through
+$c$ arrives at the origin too. The case $a=0$, $b\ne0$ is this one read
+backwards (symmetry), and for $a=b=0$ the left-hand side is $0$.
 \end{pitfall}
 
 \begin{pitfall}[Theorem 1.5.1: the first line carries the key fact]
@@ -175,12 +185,15 @@ $d$ a metric?
 \end{osexercise}
 \solutionhead
 Yes. $d(A,B)\ge0$, and $d(A,B)=0$ means $A\setminus B=B\setminus A=
-\varnothing$, that is, $A\subset B$ and $B\subset A$, so $A=B$. Symmetry is
-clear. For the triangle inequality, we show
+\varnothing$, that is, $A\subset B$ and $B\subset A$, so $A=B$. Symmetry
+holds because $A\mathbin\triangle B=B\mathbin\triangle A$. For the triangle
+inequality, we show
 $A\mathbin\triangle C\subset(A\mathbin\triangle B)\cup(B\mathbin\triangle C)$.
 Let $x\in A\setminus C$. If $x\in B$, then $x\in B\setminus C$; otherwise
-$x\in A\setminus B$. The case $x\in C\setminus A$ is symmetric. Counting
-elements, $d(A,C)\le d(A,B)+d(B,C)$. (If $S=\{1,\dots,n\}$ and each set is
+$x\in A\setminus B$. Let $x\in C\setminus A$. If $x\in B$, then
+$x\in B\setminus A$; otherwise $x\in C\setminus B$. A union of two finite
+sets has at most as many elements as the two sets together; therefore
+$d(A,C)\le d(A,B)+d(B,C)$. (If $S=\{1,\dots,n\}$ and each set is
 coded by the word of length $n$ whose $i$-th letter is $1$ if $i$ is in the
 set and $0$ otherwise, $d$ becomes the Hamming distance of
 Example~\bookref{metric-spaces:ex:hamming}.)
@@ -190,7 +203,7 @@ Find an ultrametric, $d(a,c)\le\max\{d(a,b),d(b,c)\}$, among the examples
 of the chapter.
 \end{osexercise}
 \solutionhead
-Two examples are ultrametrics. The $p$-adic metric of 1.1.16 is one; this
+Here are two. The $p$-adic metric of 1.1.16 is one; this
 is Exercise~\bookref{metric-spaces:exr:ultrametric}~(b) of the book. The
 discrete metric is another: if $a\ne c$, then $b$ differs from $a$ or from
 $c$, so $\max\{d(a,b),d(b,c)\}=1=d(a,c)$; if $a=c$, the left-hand side is
@@ -240,8 +253,10 @@ for $x<0$ and to $x^2$ for $x\ge0$
 
 \ospointer{1.16 ($\dagger$)}{For a metric $d$ and any real function $f$,
 show that $d(a,b)+\abs{f(a)-f(b)}$ is a metric.}{Solved by Ó Searcóid. It
-is the sum of a metric and a pseudometric; the argument for sums in
-Exercise~\bookref{metric-spaces:exr:sum-max} of the book applies.}
+is the sum of a metric and a pseudometric: symmetry and the triangle
+inequality are obtained as for the sum of two metrics in
+Exercise~\bookref{metric-spaces:exr:sum-max} of the book, and the sum is $0$
+only if $d(a,b)=0$, that is, $a=b$.}
 
 \ospointer{1.17 ($\dagger$)}{For $z\in X$ and $k>0$, show that
 $x\mapsto d(z,x)+k$ is pointlike.}{Solved by Ó Searcóid.}

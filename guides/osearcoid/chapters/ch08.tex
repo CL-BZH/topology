@@ -58,10 +58,11 @@ glues on finitely many closed pieces or on arbitrarily many open pieces,
 which covers the usual cases such as functions defined by different formulas
 on $[a,b]$ and $[b,c]$.
 
-\paragraph{What the book adds.} Continuous linear maps between normed spaces
-(Theorem~\bookref{continuity:thm:linear}) and homeomorphisms
-(Definition~\bookref{continuity:def:homeomorphism}), which he postpones to his
-Section~13.6.
+\paragraph{What the book treats earlier.} The book's chapter on continuity
+already contains the continuity of linear maps between normed spaces
+(Theorem~\bookref{continuity:thm:linear}; his 9.4.7 and 9.4.8) and
+homeomorphisms (Definition~\bookref{continuity:def:homeomorphism}; his
+Section~13.6).
 
 \paragraph{Convergence as continuity.} His Section~8.10 shows that a sequence
 $(x_n)$ converges to $x_\infty$ exactly when the map $n\mapsto x_n$,
@@ -82,8 +83,9 @@ Example~8.6.3 and Q\,8.20--8.21. Always say \emph{open into what}.
 
 \begin{pitfall}[Question 8.1.3]
 His discussion of the largest admissible $\delta$ for a given $\eps$ is an
-aside that prepares Lipschitz functions (his 9.5.1); nothing later depends
-on it.
+aside that prepares Lipschitz functions (his Section~9.5). You can skip it at
+first; its step function returns in his Example~9.4.9, and the largest
+admissible $\delta$ in his proof of Theorem~10.9.1.
 \end{pitfall}
 
 % =====================================================================
@@ -119,7 +121,8 @@ $f(\ball z\delta)=\{f(z)\}\subset\ball{f(z)}\eps$ for every $\eps>0$.
 balls are closed.}{Solved by Ó Searcóid.}
 
 \begin{osexercise}{8.6}{Distance to a set}
-Show that $x\mapsto\dist(x,A)$ is continuous.
+Show that $x\mapsto\dist(x,A)$ is continuous for every non-empty closed
+$A\subset X$.
 \end{osexercise}
 \solutionhead
 $\abs{\dist(x,A)-\dist(y,A)}\le d(x,y)$
@@ -139,17 +142,25 @@ onto $[0,1)$. With $a<b$:
   \item $[a,b)$: $x\mapsto a+(b-a)\abs{\psi(x)}$, and $(a,b]$:
         $x\mapsto b-(b-a)\abs{\psi(x)}$;
   \item $[a,\infty)$: $x\mapsto a+\abs x$, and $(a,\infty)$:
-        $x\mapsto a+e^x$; similarly $(-\infty,b]$ and $(-\infty,b)$;
+        $x\mapsto a+e^x$;
+  \item $(-\infty,b]$: $x\mapsto b-\abs x$, and $(-\infty,b)$:
+        $x\mapsto b-e^x$;
   \item $\R$: the identity; a one-point interval: a constant.
 \end{itemize}
-All are continuous by Proposition~\bookref{continuity:prop:algebra}.
+The sine and the exponential function are continuous (calculus); therefore all
+these maps are continuous, by
+Proposition~\bookref{continuity:prop:algebra}.
 
 \ospointer{8.8 ($\dagger$)}{Every continuous real function on a non-empty
 $S\subset\R$ has closed graph in $\R^2$ if and only if $S$ is closed.}{Solved
 by Ó Searcóid. His statement says ``closed range'', which is false
 ($\arctan$ on $\R$ has range $(-\frac\pi2,\frac\pi2)$); his solution proves
 the statement with ``closed graph'', given here. With ``closed range'' the
-right condition is that $S$ be compact.}
+right condition is that $S$ be compact. A continuous image of a compact set is
+compact, hence closed. If $S$ is not closed, take $a\in\cl S\setminus S$: the
+range of $x\mapsto\abs{x-a}$ does not contain its infimum $0$. If $S$ is
+unbounded, the range of $x\mapsto\frac1{1+\abs x}$ does not contain its infimum
+$0$.}
 
 \ospointer{8.9 ($\dagger$)}{The inverse of an injective open map is
 continuous.}{Solved by Ó Searcóid.}
@@ -183,8 +194,9 @@ by Ó Searcóid; Exercise~\bookref{continuity:exr:graph} of the book.}
 
 \ospointer{8.14 ($\dagger$)}{A metric on a finite product making the
 projections continuous has a topology containing the product
-topology.}{Solved by Ó Searcóid. In Part~II this is the definition of the
-product topology (\bookch{ch:products}).}
+topology.}{Solved by Ó Searcóid. In Part~II of the book, for any number of
+factors, the product topology is the smallest topology that makes all the
+projections continuous (\bookch{ch:products}).}
 
 \begin{osexercise}{8.15}{Nearest points in $\R$ depend continuously}
 Let $S\subset\R$ be closed and non-empty, and suppose every $a$ in a set $A$
@@ -194,22 +206,26 @@ continuous.
 \solutionhead
 Let $a_n\to a$ in $A$ and suppose $f(a_n)\not\to f(a)$. Then for some
 $\eps>0$ a subsequence satisfies $\abs{f(a_{n_k})-f(a)}\ge\eps$. Since
-$\abs{f(a_n)-a_n}=\dist(a_n,S)$ and $(a_n)$ is bounded, so is
-$(f(a_{n_k}))$; by Bolzano--Weierstrass a further subsequence converges, to
-some $s$, which lies in $S$ because $S$ is closed. Along it,
-$\abs{f(a_{n_k})-a_{n_k}}=\dist(a_{n_k},S)\to\dist(a,S)$
-(Proposition~\bookref{convergence:prop:metric-continuous}), so
+$\abs{f(a_n)}\le\abs{a_n}+\abs{f(a_n)-a_n}=\abs{a_n}+\dist(a_n,S)$, and both
+sequences on the right converge, to $\abs a$ and to $\dist(a,S)$
+(Proposition~\bookref{convergence:prop:metric-continuous}), the sequence
+$(f(a_{n_k}))$ is bounded. By the Bolzano--Weierstrass theorem
+(Theorem~\bookref{convergence:thm:bolzano}), a further subsequence
+converges to some $s$, which lies in $S$ because $S$ is closed. Along this
+subsequence, $\abs{f(a_{n_k})-a_{n_k}}$ tends to $\abs{s-a}$, and it is equal
+to $\dist(a_{n_k},S)$, which tends to $\dist(a,S)$. So
 $\abs{s-a}=\dist(a,S)$: $s$ is a nearest point to $a$, hence $s=f(a)$. This
 contradicts $\abs{f(a_{n_k})-f(a)}\ge\eps$ along the subsequence. The same
-argument works in $\R^n$.
+argument works in $\R^n$, and in every space whose bounded sequences have
+convergent subsequences.
 
 \begin{osexercise}{8.16}{Unique nearest points, discontinuous choice}
 Find $A$ and $S$ in a metric space $X$ such that each $a\in A$ has a unique
 nearest point $f(a)\in S$, but $f$ is not continuous.
 \end{osexercise}
 \solutionhead
-By the previous solution, $X$ must lack the Bolzano--Weierstrass property.
-Take $X=\ell^\infty$ with the supremum norm and the unit vectors $e_n$. Let
+By the previous solution, there is no such example with $S$ closed and $X$ a
+space whose bounded sequences have convergent subsequences. Take $X=\ell^\infty$ with the supremum norm and the unit vectors $e_n$. Let
 \[
   S=\{e_1\}\cup\{p_n:n\ge2\},\quad p_n=(1+\tfrac1{2n})e_n,\qquad
   A=\{0\}\cup\{a_n:n\ge2\},\quad a_n=\tfrac1ne_n .
@@ -223,18 +239,20 @@ uniquely. But $a_n\to0$ while $\norm{f(a_n)-f(0)}=\norm{p_n-e_1}\ge1$.
 Show that $f$ is open if and only if it maps open balls to open sets.
 \end{osexercise}
 \solutionhead
-Balls are open, so one direction is clear. Conversely, every open set is a
-union of open balls (Proposition~\bookref{open-closed:prop:union-balls}),
-and $f\bigl(\bigcup_iB_i\bigr)=\bigcup_if(B_i)$ is a union of open sets.
+Open balls are open sets, so an open map sends them to open sets. Conversely,
+suppose that $f(B)$ is open for every open ball $B$. Every open set $U$ is a
+union of open balls $B_i$ (Proposition~\bookref{open-closed:prop:union-balls}),
+so $f(U)=\bigcup_if(B_i)$ is a union of open sets; therefore $f(U)$ is open.
 
 \ospointer{8.18 ($\dagger$)}{An open surjection that is not closed, and a
 closed surjection that is not open.}{Solved by Ó Searcóid. For the first,
 see also Example~\bookref{continuity:ex:homeo}~(b) of the book.}
 
 \ospointer{8.19 ($\dagger$)}{A bijection is open if and only if it is
-closed.}{Solved by Ó Searcóid; the paragraph ``Open or closed continuous
-bijections'' (p.~\pageref*{book-continuity:par:open-closed-bijection} of
-the book).}
+closed.}{Solved by Ó Searcóid: for a bijection $f\colon X\to Y$,
+$f(X\setminus F)=Y\setminus f(F)$. The book uses this in the proposition ``Open
+or closed continuous bijections''
+(p.~\pageref*{book-continuity:par:open-closed-bijection}).}
 
 \begin{osexercise}{8.20}{Restrictions of injective open maps}
 Let $f\colon X\to Y$ be open and injective, and $S\subset X$. Show that
@@ -262,9 +280,13 @@ $f(S)$ for every open $U$ of $S$, and open in $Y$ if $f(S)$ is.
 Show that the natural projections of a finite product are open maps.
 \end{osexercise}
 \solutionhead
-Exercise~\bookref{continuity:exr:projection} of the book: an open set
-contains a product of balls about each of its points, and the projection of
-such a product is a ball.
+Let $U$ be open in $P=X_1\times\dots\times X_n$ and let $x\in U$. By
+Theorem~\bookref{open-closed:thm:product}, there are balls with
+$\ball{x_1}{r_1}\times\dots\times\ball{x_n}{r_n}\subset U$. The projection
+$\pi_i$ maps this product onto $\ball{x_i}{r_i}$ (no factor is empty, since the
+$j$-th one contains $x_j$), so $\ball{x_i}{r_i}\subset\pi_i(U)$. Every point of
+$\pi_i(U)$ is such an $x_i$; therefore $\pi_i(U)$ is open. (This is
+Exercise~\bookref{continuity:exr:projection} of the book.)
 
 \begin{osexercise}{8.23}{Differentiation is not continuous}
 Show that $f\mapsto f'$ from $\Cont^1[0,1]$ to $\Cont[0,1]$, both with the

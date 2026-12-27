@@ -49,11 +49,12 @@ $x_n\to z$ when every open set containing $z$ contains a tail; the familiar
 $\eps$--$N$ form is his ball criterion and the distance criterion 6.1.4. The
 book starts from $\eps$--$N$ and lists the others in
 Proposition~\bookref{convergence:prop:criteria}. His choice prepares
-Chapter~13 of the book, where open sets are all there is.
+\bookch{ch:topological-spaces} of the book, where open sets are all there is.
 
 \paragraph{The closure criteria.} His Theorem~6.1.2 adds two criteria with
-infinite sets $S$ of indices: $z$ is the only point in the closure of every
-set $\{x_n:n\in S\}$. These are elegant but rarely used; note that the
+infinite sets $S$ of indices: $x_n\to z$ if and only if $z$ lies in the
+closure of $\{x_n:n\in S\}$ for every such $S$, and $z$ is then the only point
+with this property. These are elegant but rarely used; note that the
 intersection of the closures of the \emph{tails} alone may be a single point
 without convergence (his Q\,6.1). In the book, that intersection is the set
 of cluster points (Theorem~\bookref{convergence:thm:cluster}).
@@ -63,7 +64,7 @@ $r>0$, some ball of radius $r$ contains a tail. The book's definition uses
 pairs of terms. They agree: a ball of radius $\frac\eps2$ containing a tail
 puts all pairs in the tail at distance less than $\eps$; conversely, if
 $d(x_m,x_n)<r$ for $m,n\ge N$, the ball $\ball{x_N}r$ contains the tail
-$T_N$.
+$\{x_n:n\ge N\}$.
 
 \paragraph{Completeness.} Ó Searcóid has defined complete spaces as those
 closed in every superspace (his 4.6.3). His Theorem~6.11.3 proves that this
@@ -108,8 +109,9 @@ without being equal, and the formula would no longer be a metric.
 % =====================================================================
 
 \ospointer{6.1 ($\dagger$)}{Find a divergent real sequence whose tails
-have closures intersecting in $\{0\}$.}{Solved by Ó Searcóid. Another
-example: $0,1,0,2,0,3,\dots$.}
+have closures intersecting in $\{0\}$.}{Solved by Ó Searcóid with
+$1,0,2,0,3,0,\dots$: the closure of a tail is $\{0,k,k+1,\dots\}$ for some
+$k$, and only $0$ lies in all of them.}
 
 \begin{osexercise}{6.2}{A recursive sequence}
 Let $x_1=0$, $x_{2n}=\frac12x_{2n-1}$ and $x_{2n+1}=x_{2n}+\frac12$. Find
@@ -155,15 +157,19 @@ $\frac{x_{n+1}}{x_n}=\frac{n^2}{2(n+1)^2}\to\frac12$. So the ratios have the
 two cluster points $\frac12$ and $2$, and $\liminf=\frac12$, $\limsup=2$. On
 the other hand $n^{-2/n}\le x_n^{1/n}\le2^{1/n}n^{-2/n}$, and
 $n^{1/n}\to1$, $2^{1/n}\to1$ (from calculus: their logarithms
-$\frac{\ln n}n$ and $\frac{\ln2}n$ tend to $0$). So $x_n^{1/n}\to1$, and
+$\frac{\log n}n$ and $\frac{\log2}n$ tend to $0$). So $x_n^{1/n}\to1$, and
 $\frac12<1<2$.
 
 \ospointer{6.6 ($\dagger$)}{Show that $x_n\to\infty$ if and only if
 $\liminf x_n=\infty$, and similarly for $-\infty$.}{Solved by Ó Searcóid.}
 
-\ospointer{6.7 ($\dagger$)}{Root test.}{Solved by Ó Searcóid.}
+\ospointer{6.7 ($\dagger$)}{(Root test.) Show that a series $\sum a_n$ of
+positive numbers converges if $\limsup a_n^{1/n}<1$ and does not converge if
+$\limsup a_n^{1/n}>1$.}{Solved by Ó Searcóid.}
 
-\ospointer{6.8 ($\dagger$)}{Ratio test.}{Solved by Ó Searcóid.}
+\ospointer{6.8 ($\dagger$)}{(Ratio test.) Show that a series $\sum a_n$ of
+positive numbers converges if $\limsup\frac{a_{n+1}}{a_n}<1$ and does not
+converge if $\liminf\frac{a_{n+1}}{a_n}>1$.}{Solved by Ó Searcóid.}
 
 \begin{osexercise}{6.9}{Powers of a complex number}
 For which $z\in\C$ does $(z^n)$ converge, and to what?

@@ -17,6 +17,7 @@
   Definition~\bookref{equivalent-metrics:def:uniform},
   Theorem~\bookref{equivalent-metrics:thm:preserve} \\
 13.3 & Lipschitz equivalence &
+  Definition~\bookref{equivalent-metrics:def:uniform},
   Theorem~\bookref{equivalent-metrics:thm:preserve} \\
 13.4 & conserving metrics &
   Example~\bookref{equivalent-metrics:ex:strict}~(c) \\
@@ -34,10 +35,13 @@
 % =====================================================================
 
 \paragraph{Seven criteria.} His Theorem~13.1.1 adds three criteria to the
-book's four: one with closed sets, and two with continuous maps: $d$ is stronger than $e$ iff every map \emph{out of} $X$
-continuous for $e$ is continuous for $d$, iff every map \emph{into} $X$
-continuous for $d$ is continuous for $e$. Each follows from the identity
-criterion by composition.
+book's four. One is about closed sets, and follows from the criterion with open
+sets by taking complements. Two are about continuous maps: $d$ is stronger than
+$e$ if and only if every map \emph{out of} $X$ continuous for $e$ is continuous
+for $d$; if and only if every map \emph{into} $X$ continuous for $d$ is
+continuous for $e$. Both follow from the criterion ``$\id\colon(X,d)\to(X,e)$ is
+continuous'': in one direction, compose the map with $\id$; in the other, apply
+the criterion to the map $\id$ itself.
 
 \paragraph{Conserving metrics, revealed.} His Section~13.4 explains why he
 worked with ``conserving'' metrics on products: they are all Lipschitz
@@ -96,11 +100,14 @@ sum $\sum_n2^{-n}\bigl|(a-q_n)^{-1}-(b-q_n)^{-1}\bigr|$ is infinite for some $a$
 and $b$. As in his solution of Q~13.2, replace each absolute value $t$ in the
 sum by $\frac t{1+t}$.}
 
-\ospointer{13.3 ($\dagger$)}{The pull-back metric is topologically stronger
-iff $f^{-1}$ is continuous.}{Solved by Ó Searcóid;
+\ospointer{13.3 ($\dagger$)}{For $f\colon X\to Y$ injective, $d$ a metric on $X$
+and $m$ a metric on $Y$, the pull-back metric $m(f(a),f(b))$ is topologically
+stronger than $d$ if and only if $f^{-1}\colon f(X)\to X$ is continuous.}{Solved by Ó Searcóid;
 Proposition~\bookref{equivalent-metrics:prop:pullback} of the book.}
 
-\ospointer{13.4 ($\dagger$)}{The same for uniform comparisons.}{Solved by Ó
+\ospointer{13.4 ($\dagger$)}{The pull-back metric is uniformly weaker than $d$ if
+and only if $f$ is uniformly continuous, and uniformly stronger if and only if
+$f^{-1}$ is.}{Solved by Ó
 Searcóid; Proposition~\bookref{equivalent-metrics:prop:pullback} of the book.}
 
 \begin{osexercise}{13.5}{The inverse metric on $[1,\infty)$}
@@ -115,7 +122,9 @@ second (Exercise~\bookref{equivalent-metrics:exr:inverse} of the book).
 they are not Lipschitz equivalent, but says nothing about uniform
 equivalence, which does not preserve boundedness.)
 
-\ospointer{13.6 ($\dagger$)}{The same for Lipschitz comparisons.}{Solved by
+\ospointer{13.6 ($\dagger$)}{The pull-back metric is Lipschitz weaker than $d$ if
+and only if $f$ is Lipschitz, and Lipschitz stronger if and only if $f^{-1}$
+is.}{Solved by
 Ó Searcóid; Proposition~\bookref{equivalent-metrics:prop:pullback} of the book.}
 
 \ospointer{13.7 ($\dagger$)}{Local compactness is preserved by topological
@@ -145,9 +154,12 @@ path of two segments avoiding the removed point
 $\R^n\setminus\{x\}$ homeomorphic to $\R\setminus\{h(x)\}$. So $\R$ is not
 homeomorphic to $\R^n$ for $n\ge2$. That $\R^2$ and $\R^3$ are not
 homeomorphic is true but needs more: removing a point leaves both connected.
-Removing a circle disconnects $\R^2$ (Jordan curve theorem) but not $\R^3$;
-the general statement, $\R^m$ and $\R^n$ are homeomorphic only if $m=n$, is
-Brouwer's invariance of domain, proved with algebraic topology.
+Removing a circle disconnects $\R^2$. A homeomorphism of $\R^2$ onto $\R^3$ would
+send the circle to a closed curve without self-intersections, and the complement
+of such a curve in $\R^3$ is connected; but this last fact, too, needs algebraic
+topology. The general statement, that $\R^m$ and $\R^n$ are homeomorphic only if
+$m=n$, is a consequence of Brouwer's invariance of domain, which is also proved
+with algebraic topology.
 
 \ospointer{13.10 ($\dagger$)}{Is every locally compact metric space
 homeomorphic to a complete one?}{Solved by Ó Searcóid: yes, since it is open
@@ -175,6 +187,7 @@ identity $(X,e)\to(X,d)$ is $1$-Lipschitz, which is what ``$e$ Lipschitz
 stronger than $d$'' means. The constant path gives $e(a,a)=0$. Reversing a
 path preserves its length, so $e$ is symmetric. Concatenating a path from $a$
 to $b$ with one from $b$ to $c$ gives a path from $a$ to $c$ whose length is
-the sum of the two lengths (refine partitions to contain the junction); so
-$e(a,c)\le e(a,b)+e(b,c)$. Paths and lengths are treated in
+the sum of the two lengths (Lemma~\bookref{function-spaces:lem:length}~(ii) and
+(iv) of the book); so $e(a,c)$ is at most this sum, and taking the infimum over the first
+path and then over the second one gives $e(a,c)\le e(a,b)+e(b,c)$. Paths and lengths are treated in
 \bookch{ch:function-spaces}.

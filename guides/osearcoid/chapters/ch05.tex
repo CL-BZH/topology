@@ -63,7 +63,9 @@ that the open unit ball of a norm must have (convex, symmetric under
 $x\mapsto-x$, meets every line through $0$ in a bounded open segment around
 $0$) and states that they suffice. The norm is then recovered as
 $\norm x=\inf\{t>0:x\in tU\}$, the \emph{Minkowski functional} of $U$. This
-returns in the companion book on functional analysis.
+returns in the companion book on functional analysis; the book uses the same
+construction, under the name of \emph{gauge}, in the proof of
+Theorem~\bookref{continuous-maps:thm:convex}.
 
 % =====================================================================
 \section{Points to watch}
@@ -92,11 +94,14 @@ $\abs{f-g}$ is attained (\bookch{ch:metric-compactness}); his functions are
 arbitrary. The closed ball, by contrast, is exactly the set of $g$ with
 $\abs{f(x)-g(x)}\le r$ for every $x$; the grey band of his figure pictures
 the closed ball. The book makes the same point in
-Example~\bookref{open-closed:ex:balls}~(d).
+Example~\bookref{open-closed:ex:balls}~(d). (His Example~5.4.6 uses the same
+description of the open ball; its conclusion, that the ball is convex, is
+true, by the argument given there for functions $g,h$ whose suprema are less
+than $r$.)
 \end{pitfall}
 
 \begin{pitfall}[A ball does not know its centre or radius]
-In a discrete space, every $\ball xr$ with $r\le1$ is $\{x\}$, and every ball
+For the discrete metric, every $\ball xr$ with $r\le1$ is $\{x\}$, and every ball
 with $r>1$ is the whole space (his Question~5.1.11). In $[0,1]\cup[7,9]$,
 the ball of radius $7$ about $8$ is $[7,9]$, of diameter $2$
 (Question~5.1.8). ``The radius of a ball'' means the radius used to write
@@ -116,12 +121,18 @@ Let $f(a)=a_1+a_3^2\sin(a_1+a_2)-a_3$, so that $S=\{f\ge0\}$. We show that
 the complement is open, using the metric $\mu_\infty$, which has the same open
 sets as the Euclidean metric (Theorem~\bookref{open-closed:thm:product}).
 Let $f(a)=-\delta<0$, and let $b$ satisfy $\abs{b_i-a_i}<s$ for each $i$, with
-$0<s\le1$. Using $\abs{\sin u-\sin v}\le\abs{u-v}$, $\abs{\sin}\le1$ and
-$\abs{b_3}\le\abs{a_3}+1$,
+$0<s\le1$. Add and subtract $a_3^2\sin(b_1+b_2)$:
+\begin{align*}
+  f(b)-f(a)={}&(b_1-a_1)+(b_3^2-a_3^2)\sin(b_1+b_2)\\
+  &+a_3^2\bigl(\sin(b_1+b_2)-\sin(a_1+a_2)\bigr)-(b_3-a_3).
+\end{align*}
+Here $\abs{b_3^2-a_3^2}=\abs{b_3-a_3}\,\abs{b_3+a_3}\le
+\abs{b_3-a_3}(2\abs{a_3}+1)$, because $\abs{b_3}\le\abs{a_3}+1$. With
+$\abs{\sin}\le1$ and $\abs{\sin u-\sin v}\le\abs{u-v}$,
 \begin{align*}
   \abs{f(b)-f(a)}
   &\le\abs{b_1-a_1}+\abs{b_3^2-a_3^2}
-     +a_3^2\abs{\sin(b_1+b_2)-\sin(a_1+a_2)}+\abs{b_3-a_3}\\
+     +a_3^2\abs{\sin(b_1+b_2)-\sin(a_1+a_2)}+\abs{b_3-a_3}\\*
   &<s+s(2\abs{a_3}+1)+2a_3^2s+s=s\,(2a_3^2+2\abs{a_3}+3).
 \end{align*}
 Choose $s\le1$ with $s(2a_3^2+2\abs{a_3}+3)\le\delta$. Then
@@ -206,7 +217,8 @@ so $\norm y_2<1$.
 The $d_\infty$-ball of radius $s$ about $x$ lies in the disc.
 
 \ospointer{5.9 ($\dagger$)}{Disjoint closed sets $E$, $F$ lie in disjoint
-open sets; must $\dist(E,F)>0$?}{Solved by Ó Searcóid (no: Q\,4.3). This is
+open sets; must $\dist(E,F)>0$?}{Solved by Ó Searcóid; the answer to the
+question is no, and Q\,4.3 gives a second counterexample. The first part is
 the \emph{normality} of metric spaces, \bookch{ch:separation}.}
 
 \ospointer{5.10 ($\dagger$)}{Show that
@@ -220,8 +232,10 @@ of it.
 \end{osexercise}
 \solutionhead
 Let $y\in\ball xr$. For $z\in\ball yr$,
-$d(x,z)\le\max\{d(x,y),d(y,z)\}<r$, so $\ball yr\subset\ball xr$; since
-$x\in\ball yr$, the same argument gives the reverse inclusion. More on this in
+$d(x,z)\le\max\{d(x,y),d(y,z)\}<r$, so $\ball yr\subset\ball xr$. Since
+$d(y,x)=d(x,y)<r$, we also have $x\in\ball yr$; exchanging $x$ and $y$ in the
+first part gives $\ball xr\subset\ball yr$. Therefore $\ball xr=\ball yr$: the
+point $y$ is a centre of the ball. More on this in
 Exercise~\bookref{open-closed:exr:ultrametric-balls} of the book.
 
 \begin{osexercise}{5.12}{The stretching metric has the same balls}

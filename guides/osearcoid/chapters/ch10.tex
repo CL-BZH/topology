@@ -56,8 +56,8 @@ same idea without the normalization at $x_0$ (which the book needs to make
 the functions bounded).
 
 \paragraph{The Hausdorff metric.} His proof of Theorem~10.7.2 (after C.-H.
-Chu) extracts a subsequence and defines the limit as a set of limits of
-sequences. The book's proof of
+Chu) extracts a subsequence $(A_{m_n})$ and defines the limit as the closure of
+the set of all limits of sequences $(a_n)$ with $a_n\in A_{m_n}$. The book's proof of
 Theorem~\bookref{completeness:thm:hausdorff} defines the limit as
 $\bigcap_n\cl{\bigcup_{k\ge n}A_k}$; the core estimate, chaining points along
 a fast Cauchy subsequence, is the same.
@@ -76,6 +76,12 @@ and the uniform boundedness principle.
 \section{Points to watch}
 % =====================================================================
 
+\begin{pitfall}[Example 10.6.3: a misprint]
+The interval printed there as $[1,\infty]$ is $[1,\infty)$: the Euclidean
+metric has no point at infinity. If $\infty$ belonged to the space with the
+inverse metric, the sequence $(n)$ would converge to it.
+\end{pitfall}
+
 \begin{pitfall}[Example 10.10.2 is not a consequence of Banach's theorem]
 That every continuous $f\colon[0,1]\to[0,1]$ has a fixed point follows from
 the intermediate value theorem applied to $f(x)-x$, not from Banach's
@@ -85,7 +91,8 @@ book's \bookch{ch:connectedness}.
 
 \begin{pitfall}[Q 10.13]
 He writes $x\mapsto x^2+x^{-1}$ and refers to Q\,9.14, whose function is
-$x\mapsto x+x^{-1}$. The point is the second one: a contraction with
+$x\mapsto x+x^{-1}$. The reference to Q\,9.14 suggests that he means the second
+function, which shows that a contraction with
 constant $1$ on a complete space may have no fixed point. The solution below
 covers both.
 \end{pitfall}
@@ -98,9 +105,17 @@ covers both.
 Show that $\Cont[0,1]$ with $d_1(f,g)=\int_0^1\abs{g-f}$ is not complete.
 \end{osexercise}
 \solutionhead
-Exercise~\bookref{completeness:exr:d1} of the book: the ramps $f_n$ that
-are $0$ on $[0,\frac12]$ and $1$ from $\frac12+\frac1n$ on form a Cauchy
-sequence whose only possible limit jumps at $\frac12$.
+This is Example~\bookref{completeness:ex:complete}~(e) of the book. For
+$n\ge2$ let $f_n$ be $0$ on $[0,\frac12]$, $1$ on $[\frac12+\frac1n,1]$ and
+affine in between. For $m>n$, $f_m$ and $f_n$ differ only on
+$[\frac12,\frac12+\frac1n]$, and there by at most $1$; so
+$d_1(f_m,f_n)\le\frac1n$, and the sequence is Cauchy. Suppose
+$d_1(f_n,f)\to0$ with $f$ continuous. Then
+$\int_0^{1/2}\abs f=\int_0^{1/2}\abs{f_n-f}\le d_1(f_n,f)\to0$, so $f=0$ on
+$[0,\frac12]$. For $\frac12<c<1$ and $n$ so large that
+$\frac12+\frac1n\le c$, $\int_c^1\abs{1-f}\le d_1(f_n,f)\to0$, so $f=1$ on
+$[c,1]$; since $c$ is arbitrary, $f=1$ on $(\frac12,1]$. Such an $f$ is not
+continuous at $\frac12$, a contradiction; therefore the space is not complete.
 
 \begin{osexercise}{10.2}{Convergent sequences}
 If $X$ is complete, show that the space $c(X)$ of convergent sequences in
@@ -142,16 +157,23 @@ the book.}
 Find a Lipschitz $f\colon\R\to\R$ with incomplete range.
 \end{osexercise}
 \solutionhead
-$\arctan$, which is $1$-Lipschitz with range $(-\frac\pi2,\frac\pi2)$
-(Exercise~\bookref{completeness:exr:images} of the book).
+$\arctan$ is $1$-Lipschitz, and its range $(-\frac\pi2,\frac\pi2)$ is not
+closed in $\R$; therefore the range is not complete
+(Theorem~\bookref{completeness:thm:subsets}~(i); see also
+Exercise~\bookref{completeness:exr:images} of the book).
 
-\ospointer{10.7 ($\dagger$)}{The induction in Tietze's theorem.}{Solved by Ó
+\ospointer{10.7 ($\dagger$)}{Write out the induction left to the reader in the
+proof of Tietze's theorem (10.9.4).}{Solved by Ó
 Searcóid. The book's proof in \bookch{ch:separation} is organized the same
 way.}
 
-\ospointer{10.8 ($\dagger$)}{Equivalent forms of the Baire property.}{Solved
+\ospointer{10.8 ($\dagger$)}{Show that the following are equivalent for a
+non-empty space: (i) countable intersections of open dense sets are dense;
+(ii) countable unions of closed nowhere dense sets have dense complement;
+(iii) countable unions of nowhere dense sets have empty interior; (iv) no
+non-empty countable union of nowhere dense sets is open.}{Solved
 by Ó Searcóid; compare Theorem~\bookref{fixed-points-baire:thm:baire} of the
-book, which proves (i) and (iii) for complete spaces.}
+book, whose parts (i) and (iii) are his (i) and (iii) for complete spaces.}
 
 \begin{osexercise}{10.9}{When $f\circ f$ is a contraction}
 If $X$ is complete and $f\circ f$ is a strong contraction, must $f$ have a
@@ -159,8 +181,11 @@ fixed point?
 \end{osexercise}
 \solutionhead
 Yes, if $X$ is not empty, and it is unique:
-Corollary~\bookref{fixed-points-baire:cor:power} of the book. If $x^*$ is the fixed point of $f\circ f$, then $f(x^*)$ is also a
-fixed point of $f\circ f$, so $f(x^*)=x^*$.
+Corollary~\bookref{fixed-points-baire:cor:power} of the book. By Banach's
+theorem, $f\circ f$ has exactly one fixed point $x^*$. Since
+$(f\circ f)(f(x^*))=f\bigl((f\circ f)(x^*)\bigr)=f(x^*)$, the point $f(x^*)$ is
+also a fixed point of $f\circ f$, so $f(x^*)=x^*$. And every fixed point of $f$
+is a fixed point of $f\circ f$, so $x^*$ is the only one.
 
 \ospointer{10.10 ($\dagger$)}{Every continuous $f\colon[0,1]\to[0,1]$ has a
 fixed point.}{Solved by Ó Searcóid; the intermediate value theorem
@@ -196,15 +221,17 @@ indeed fixed. (With the weighted norm of
 Theorem~\bookref{fixed-points-baire:thm:picard}, $r<1$ is not needed.)
 
 \begin{osexercise}{10.13}{No fixed point}
-Show that the function has no fixed point in $[1,\infty)$.
+Show that $x\mapsto x+x^{-1}$ has no fixed point in $[1,\infty)$, and that
+$x\mapsto x^2+x^{-1}$, the function that he prints, has none either.
 \end{osexercise}
 \solutionhead
 For $x+x^{-1}$ (his Q\,9.14): $x+\frac1x=x$ is impossible. For
 $x^2+x^{-1}$: $x^2+\frac1x=x$ means $x^3-x^2+1=0$, but
 $x^3-x^2+1=x^2(x-1)+1\ge1$ for $x\ge1$. In both cases $[1,\infty)$ is
 complete, so the first map, a contraction with constant $1$ in his sense,
-shows that Banach's theorem needs a constant less than $1$; the second is
-not a contraction at all.
+shows that Banach's theorem needs a constant less than $1$. The second is not
+a contraction at all: it sends the points $1$ and $2$, at distance $1$, to $2$
+and $\frac92$, at distance $\frac52$.
 
 \ospointer{10.14 ($\dagger$)}{The continuous extension of an isometry from a
 dense set is an isometry.}{Solved by Ó Searcóid;
@@ -224,9 +251,11 @@ and contains $V\times V$ densely) and on $\hat V$. The vector-space identities
 hold on $V$ and both sides are continuous, so they hold on $\hat V$ (two
 continuous maps that agree on a dense set are equal). Define
 $\norm x=\hat d(x,0)$. For $x,y\in V$, $\hat d(x,y)=\norm{x-y}$; both sides
-are continuous in $(x,y)$, so this holds on $\hat V$, and the properties of a
-norm pass to $\hat V$ in the same way. So $\hat V$ is a Banach space whose norm
-extends that of $V$.
+are continuous in $(x,y)$, so this holds on $\hat V$. In the same way
+$\norm{\lambda x}=\abs\lambda\norm x$ and $\norm{x+y}\le\norm x+\norm y$ pass
+from $V$ to $\hat V$ (for the inequality, take limits of sequences of $V$).
+Finally, $\norm x=\hat d(x,0)=0$ only for $x=0$, because $\hat d$ is a metric.
+So $\hat V$ is a Banach space whose norm extends that of $V$.
 
 \ospointer{10.16 ($\dagger$)}{Nearest points in closed convex subsets of
 $\ell^2$.}{Solved by Ó Searcóid. This is the projection theorem of Hilbert

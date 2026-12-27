@@ -51,10 +51,12 @@ and the description with balls, which he gives only in his Chapter~5.
 \paragraph{``Discrete metric space''.} For Ó Searcóid
 (Definition~4.3.7), a discrete metric space is one in which \emph{every
 subset is open}, whatever the metric: $\N$ with the metric of $\R$ is one
-(Example~4.3.8). In the book, ``discrete space'' means a set with the
-discrete metric ($d(x,y)=1$ for $x\ne y$), and Ó Searcóid's notion appears as
-``a space whose topology is that of the discrete metric''
-(Exercise~\bookref{open-closed:exr:discrete-topology}). Keep this in mind in
+(Example~4.3.8). In Part~I of the book, a ``discrete metric space'' is a set
+with the discrete metric ($d(x,y)=1$ for $x\ne y$), and Ó Searcóid's notion
+appears as ``a space whose topology is that of the discrete metric''
+(Exercise~\bookref{open-closed:exr:discrete-topology}). (From
+\bookch{ch:topological-spaces} on, where the topology alone counts, a discrete
+space is one in which every subset is open.) Keep this in mind in
 his Q\,4.9 and Q\,4.15.
 
 \paragraph{The subspace theorem.} To show that an open set $V$ of $Z$ is
@@ -62,7 +64,8 @@ the trace of an open set of $X$, his proof of Theorem~4.4.1 takes
 $U=\operatorname{Int}_X\bigl((X\setminus Z)\cup V\bigr)$. The book's proof
 of Theorem~\bookref{open-closed:thm:subspace} takes instead a union of balls
 of $X$ centred at the points of $V$. Both work; the union of balls is
-smaller (it can miss points of $X\setminus Z$ far from $V$).
+contained in his $U$, and it can miss points of $X\setminus Z$ far from
+$V$.
 
 \paragraph{Completeness from closure.} His Section~4.6 asks which spaces are
 closed in \emph{every} metric space that contains them, and \emph{defines}
@@ -92,6 +95,18 @@ If one factor is empty, so is the product, and statements about density in
 products fail: $\varnothing$ is dense in the empty product, but its
 projections are not dense in non-empty factors. Q\,4.23 and Q\,4.29 assume the
 spaces non-empty; assume it in Q\,4.24 too.
+\end{pitfall}
+
+\begin{pitfall}[Q 4.19: read ``open'' for ``closed'']
+The second part of Q\,4.19 says that a \emph{closed} dense subset has a nowhere
+dense complement. As it stands this is true but empty: a closed dense set $S$
+is $S=\cl S=X$, and its complement is $\varnothing$. The useful statement is
+about \emph{open} dense sets. If $S$ is open and dense, then $S^c$ is closed,
+so $\interior{(\cl{S^c})}=\interior{(S^c)}=(\cl S)^c=X^c=\varnothing$;
+therefore $S^c$ is nowhere dense. Openness is needed: $\Q$ is dense in $\R$,
+but its complement is not nowhere dense (Q\,4.21). At the end of his solution,
+read in the same way: a closed set is nowhere dense if and only if its
+complement is dense.
 \end{pitfall}
 
 \begin{pitfall}[Example 4.6.1 uses set theory]
@@ -126,12 +141,17 @@ Find two disjoint closed subsets of $\R$ whose distance is $0$.
 \solutionhead
 Let $A=\N$ and $B=\{n+\frac1n:n\ge2\}$. They are disjoint, since
 $n+\frac1n$ is not an integer for $n\ge2$, and
-$\dist(A,B)\le\abs{n-(n+\frac1n)}=\frac1n$ for every $n$, so
+$\dist(A,B)\le\abs{n-(n+\frac1n)}=\frac1n$ for every $n\ge2$, so
 $\dist(A,B)=0$.
 
 Both sets are closed. Two distinct points of $A$ are at distance at least
-$1$; two distinct points of $B$ are at distance at least
-$1-\frac1{n(n+1)}\ge\frac56$ (compute the gap between consecutive points).
+$1$. The gap between the points of $B$ with indices $n$ and $n+1$ is
+\[
+  \Bigl(n+1+\frac1{n+1}\Bigr)-\Bigl(n+\frac1n\Bigr)
+  =1-\frac1{n(n+1)}\ge1-\frac1{2\cdot3}=\frac56\qquad(n\ge2),
+\]
+so the points of $B$ increase with $n$, and two distinct points of $B$ are at
+distance at least $\frac56$.
 Now let $C$ be either set, and suppose $\dist(x,C)=0$. There is $c\in C$
 with $\abs{x-c}<\frac14$, and every other $c'\in C$ has
 $\abs{x-c'}\ge\abs{c-c'}-\abs{x-c}>\frac56-\frac14>\frac14$. So
@@ -151,9 +171,14 @@ $\norm y_2<1$: $R_x\subset U$. Since $x\in R_x$, $U=\bigcup_{x\in U}R_x$.
 Infinitely many rectangles are needed. A closed rectangle contained in the
 closed disc $D$ meets the unit circle at most at its four corners: any other
 point of the rectangle is the midpoint of a non-degenerate segment in the
-rectangle, hence in $D$, and the midpoint of two distinct points of $D$ has
-Euclidean norm less than $1$ (strict convexity of the Euclidean norm, from
-the parallelogram law). If $U$ were the union of finitely many open
+rectangle, hence in $D$, and the midpoint of two distinct points $a,b$ of
+$D$ has Euclidean norm less than $1$, since by the parallelogram law
+\[
+  \Bigl\|\frac{a+b}2\Bigr\|_2^2
+  =\frac{\norm a_2^2+\norm b_2^2}2-\frac{\norm{a-b}_2^2}4
+  \le1-\frac{\norm{a-b}_2^2}4<1 .
+\]
+If $U$ were the union of finitely many open
 rectangles $R_1,\dots,R_k$, then $D=\cl U=\cl{R_1}\cup\dots\cup\cl{R_k}$ (the
 closure of a finite union is the union of the closures), and the circle would
 consist of at most $4k$ points.
@@ -255,7 +280,8 @@ $\operatorname{iso}(X)$.
 \end{osexercise}
 \solutionhead
 ($X$ itself is dense, so the intersection is over a non-empty collection.)
-Let $x$ be isolated in $X$ and $r=\dist(x,X\setminus\{x\})>0$. Then
+Let $x$ be isolated in $X$, that is, $\dist(x,X\setminus\{x\})>0$, and let
+$r$ be a real number with $0<r\le\dist(x,X\setminus\{x\})$. Then
 $\ball xr=\{x\}$, so $\{x\}$ is a non-empty open set, and every dense set
 meets it (his Theorem~4.2.1~(iii)): $x$ lies in every dense set.
 
@@ -265,7 +291,8 @@ S$, $x$ is not in the intersection.
 
 \ospointer{4.19 ($\dagger$)}{A set is \emph{nowhere dense} if its closure
 has empty interior. Show that nowhere dense sets have dense complements, and
-that closed dense sets have nowhere dense complements.}{Solved by Ó
+that open dense sets have nowhere dense complements (he writes ``closed'': see
+the points to watch).}{Solved by Ó
 Searcóid. Nowhere dense sets return with Baire's theorem in
 \bookch{ch:fixed-points-baire}.}
 
@@ -273,8 +300,8 @@ Searcóid. Nowhere dense sets return with Baire's theorem in
 Show that $\N$ is nowhere dense in $\R$.
 \end{osexercise}
 \solutionhead
-$\N$ is closed (any two of its points are at distance at least $1$; argue as
-in Q\,4.3), so its closure is $\N$. An interior point $n$ would have an
+$\N$ is closed (it is the set $A$ of Q\,4.3), so its closure is $\N$. An
+interior point $n$ of $\N$ would have an
 interval $(n-r,n+r)\subset\N$, which is impossible since the interval
 contains non-integers. So $\interior{(\cl\N)}=\varnothing$.
 
@@ -286,7 +313,7 @@ nowhere dense.
 $\R\setminus\Q$ is dense in $\R$ (every interval contains irrationals, for
 instance $q+\frac{\sqrt2}n$ with $q$ rational in the interval and $n$
 large). So its closure is $\R$, whose interior is $\R\ne\varnothing$. The
-second part of Q\,4.19 does not apply, because $\Q$ is not closed.
+second part of Q\,4.19 does not apply, because $\Q$ is not open.
 
 \ospointer{4.22 ($\dagger$)}{No non-empty space has a dense nowhere dense
 subset.}{Solved by Ó Searcóid: the closure would be $X$, with interior $X$.}
@@ -302,9 +329,9 @@ product metric, show that the projections of a dense set $S$ are dense, and
 that the converse fails.
 \end{osexercise}
 \solutionhead
-All product metrics have the same open sets, so we may use $\mu_\infty$,
-whose open balls are products of balls with a common radius
-(Theorem~\bookref{open-closed:thm:product}). Let $a\in X_i$ and $\eps>0$.
+All product metrics have the same open sets
+(Theorem~\bookref{open-closed:thm:product}), and density depends only on the
+open sets (his Theorem~4.2.1~(iii)), so we may use $\mu_\infty$. Let $a\in X_i$ and $\eps>0$.
 Choose any $x\in P$ with $x_i=a$ (the factors are non-empty). The ball
 $B_{\mu_\infty}(x;\eps)$ is a non-empty open set, so it contains some
 $s\in S$, and then $\tau_i(a,s_i)\le\mu_\infty(x,s)<\eps$. So
@@ -359,8 +386,9 @@ each projection $\pi_i(D)$ is countable and, by Q\,4.24, dense in $X_i$.
 Show that every subspace of a separable space is separable.
 \end{osexercise}
 \solutionhead
-Let $\{d_1,d_2,\dots\}$ be dense in $X$ and $Z\subset X$ (if $Z$ is empty
-there is nothing to prove). For each pair $(n,k)$ of positive integers such
+Let $Z\subset X$; if $Z=\varnothing$, the empty set is a countable dense
+subset of $Z$. Otherwise $X\ne\varnothing$, and $X$ has a dense subset
+$\{d_1,d_2,\dots\}$ (with repetitions if it is finite). For each pair $(n,k)$ of positive integers such
 that $\ball{d_n}{\frac1k}$ meets $Z$, choose a point $z_{n,k}$ in
 $\ball{d_n}{\frac1k}\cap Z$. The set $C$ of these points is countable.
 

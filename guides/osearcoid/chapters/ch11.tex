@@ -65,11 +65,13 @@ other two for open subsets of normed spaces (Theorem~11.9.4). The book gives
 the same proof in Theorem~\bookref{connectedness:thm:open}, without a
 separate name.
 
-\paragraph{What the book adds.} Fixed points of maps of $[0,1]$, compact
-connected subsets of $\R$, the removal-of-points arguments ($\R\not\cong\R^n$,
-no continuous injection $\R^2\to\R$), arbitrary products, the two components
-of $\mathrm{GL}_n(\R)$, path components, and the connections with clustering
-and with the geometry of loss landscapes.
+\paragraph{What the book adds.} Compact connected subsets of $\R$, the
+removal-of-points arguments ($\R$ is not homeomorphic to $\R^n$ for $n\ge2$;
+the absence of a continuous injection $\R^2\to\R$ is his Q\,11.6), arbitrary
+products, the two components of $\mathrm{GL}_n(\R)$, path components, and the
+connections with clustering and with the geometry of loss landscapes. The
+fixed points of maps of $[0,1]$, in the same chapter of the book, are his
+Q\,10.10.
 
 % =====================================================================
 \section{Points to watch}
@@ -98,12 +100,14 @@ $\gamma\bigl((t^*-\delta,t^*+\delta)\cap[0,1]\bigr)$ is a connected subset of
 $B\cap C$ containing $p$ and, for large $n$ in the subsequence, the point
 $(\frac1n,1)$: a contradiction.
 
-The correct statement is the Hahn--Mazurkiewicz theorem: a Hausdorff space
-is the image of a path if and only if it is compact, connected, locally
+The correct statement is the Hahn--Mazurkiewicz theorem: a non-empty Hausdorff
+space is the image of a path if and only if it is compact, connected, locally
 connected and metrizable. His argument works when $S$ is \emph{uniformly
 locally path-connected} (for each $\eps>0$ there is $\delta>0$ such that
 points at distance less than $\delta$ are joined by a path of diameter less
-than $\eps$): then $\psi_n$ can be chosen with diameter tending to $0$.
+than $\eps$): since $\phi$ is uniformly continuous and $b_n-a_n\to0$, the
+distance between $\phi(a_n)$ and $\phi(b_n)$ tends to $0$, so $\psi_n$ can be
+chosen with diameter tending to $0$.
 Convex compact sets, such as the square, qualify, so the Peano curve itself
 is not in question.
 \end{pitfall}
@@ -163,9 +167,15 @@ Show that the interior of a connected subset of a metric space need not be
 connected.
 \end{osexercise}
 \solutionhead
-Two closed discs in $\R^2$ touching at one point: their union is connected,
-its interior is the disjoint union of two open discs. This is
-Exercise~\bookref{connectedness:exr:interior} of the book.
+In $\R^2$, let $A$ be the union of the closed discs $D_-$ and $D_+$ of radius
+$1$ centred at $(-1,0)$ and $(1,0)$. Both discs are convex, hence connected, and
+both contain the origin; therefore $A$ is connected. Its interior is the union
+of the two open discs, which are disjoint, non-empty and open: a separation. (A
+point $p$ of $A$ on the boundary circle of a disc is not interior. If $p$ is the
+origin, the points $(0,\eps)$ with $\eps>0$ are not in $A$; otherwise $p$ lies in
+only one of the two discs, at a positive distance from the other, and points
+outside the first disc are as close to $p$ as we like.) The details are in
+Example~\bookref{connectedness:ex:interior} of the book.
 
 \ospointer{11.4 ($\dagger$)}{If there are finitely many components, each is
 open and closed.}{Solved by Ó Searcóid;
@@ -195,8 +205,9 @@ disconnected.
 \solutionhead
 Its only subsets are $\varnothing$ and $X$, so no proper non-empty subset is
 open and closed: $X$ is connected. Its only component is therefore $X$
-itself, a singleton, so $X$ is totally disconnected. (The two notions are
-compatible exactly for spaces with at most one point.)
+itself, a singleton, so $X$ is totally disconnected. (A space with at least two
+points cannot be both: if it is connected, its only component is the whole
+space, which is not a singleton.)
 
 \ospointer{11.8 ($\dagger$)}{The topologist's sine curve over $(0,1]$ is
 connected but not pathwise connected.}{Solved by Ó Searcóid; see the pitfall
@@ -204,8 +215,11 @@ connected but not pathwise connected.}{Solved by Ó Searcóid; see the pitfall
 Example~\bookref{connectedness:ex:sine} of the book.}
 
 \ospointer{11.9 ($\dagger$)}{$\{(0,0)\}\cup\{x:0<x_2\le x_1^2\}$ is pathwise
-but not polygonally connected.}{Solved by Ó Searcóid: no segment of the set
-ends at the origin, while the parabola $x_2=x_1^2$ is a path in the set.}
+but not polygonally connected.}{Solved by Ó Searcóid. No segment of the set
+ends at the origin: on the segment from $(0,0)$ to a point $(a,b)$ of the set,
+the point $t(a,b)$ satisfies the second inequality only if $tb\le t^2a^2$, that
+is, $t\ge\frac b{a^2}>0$. But the origin is joined to the other points of the
+set by paths that follow the parabola $x_2=x_1^2$ and then a vertical segment.}
 
 \begin{osexercise}{11.10}{Chained convex sets}
 If $\mathcal C$ is a chained collection of convex subsets of a normed space

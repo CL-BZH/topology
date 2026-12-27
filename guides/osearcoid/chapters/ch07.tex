@@ -43,19 +43,22 @@ subsequences. The book defines total boundedness by $\eps$-nets with centres
 anywhere in $X$, notes that centres in $S$ cost a factor $2$ in the radius
 (so the internal and global criteria agree), and proves the Cauchy criterion
 as Theorem~\bookref{boundedness:thm:cauchy}. His proof of the Cauchy
-criterion nests infinite sets of indices whose diameters halve; the book's
-proof is the same idea with balls of radius $2^{-k}$. Both use repeated
+criterion takes a decreasing sequence of infinite sets of indices, such that
+the diameter of the corresponding set of terms is at least halved at each
+step; the book's proof is the same idea with balls of radius $2^{-k}$. Both use repeated
 choices, which he justifies explicitly with the axiom of dependent choice.
 
 \paragraph{The nearest-point problem.} His Sections~7.11--7.13 answer the
 question raised in his Chapter~2: in which spaces does every point of every
-superspace have a nearest point? His answer (Theorem~7.11.1) is: those in
+superspace have a nearest point in the space? His answer (Theorem~7.11.1) is: those in
 which bounded sequences have convergent subsequences, equivalently those
 that are complete and whose bounded sets are totally bounded. These spaces
 are sometimes called \emph{proper} or \emph{boundedly compact}. The book
-treats them in \bookch{ch:metric-compactness}, where they are exactly the
-spaces whose closed bounded sets are compact, and proves there that closed
-subsets of $\R^n$ have nearest points.
+calls them proper (Definition~\bookref{metric-compactness:def:proper}): they
+are exactly the spaces whose closed bounded sets are compact
+(Proposition~\bookref{metric-compactness:prop:proper}), and in a proper space
+every non-empty closed set has a point nearest to any given point of the space
+(Theorem~\bookref{metric-compactness:thm:nearest}).
 
 \paragraph{Products.} He proves the product results for conserving metrics,
 which include the book's $\mu_p$, and warns (Example~7.2.3) that a merely
@@ -68,15 +71,17 @@ which include the book's $\mu_p$, and warns (Example~7.2.3) that a merely
 \begin{pitfall}[Uniform convergence of unbounded functions]
 His Definition~7.7.6 allows unbounded functions: $f_n\to g$ uniformly when
 $\sup_xe(f_n(x),g(x))$ is finite and tends to $0$. So $f_n$ may be unbounded
-as long as it stays within a finite distance of $g$. The book's
-Definition~\bookref{boundedness:def:uniform} is the same. Note his Q\,7.9: if
+as long as it stays within a finite distance of $g$. In the book's
+Definition~\bookref{boundedness:def:uniform} the suprema need to be finite only
+from some $n$ on. Note his Q\,7.9: if
 the $f_n$ are unbounded, the limit cannot be bounded.
 \end{pitfall}
 
 \begin{pitfall}[Bounded does not mean totally bounded]
 In $\R^n$ the two agree (his 7.10.4); in an infinite discrete space or in
 $\ell^\infty$ they do not (his 7.8.6 and 7.10.1). Statements such as ``closed
-and bounded sets are compact'' are special to spaces like $\R^n$.
+and bounded sets are compact'' are special to spaces with the nearest-point
+property, such as $\R^n$.
 \end{pitfall}
 
 % =====================================================================
@@ -87,8 +92,8 @@ and bounded sets are compact'' are special to spaces like $\R^n$.
 Show that a finite union of bounded sets is bounded.
 \end{osexercise}
 \solutionhead
-Let $A_1,\dots,A_m$ be bounded and non-empty (empty ones may be dropped),
-and fix $z\in X$. By
+Empty sets do not change the union, and an empty union is bounded. So let
+$A_1,\dots,A_m$, $m\ge1$, be bounded and non-empty, and fix $z\in X$. By
 Proposition~\bookref{boundedness:prop:criteria}, $A_i\subset\ball z{r_i}$ for
 some $r_i$, so the union lies in $\ball z{\max_ir_i}$.
 
@@ -100,8 +105,8 @@ one-factor product $(0,\infty)$.}
 Show that the closure of a bounded set is bounded.
 \end{osexercise}
 \solutionhead
-$\diam\cl S=\diam S$
-(Proposition~\bookref{closure-interior:prop:dist-closure}).
+By Proposition~\bookref{closure-interior:prop:dist-closure},
+$\diam\cl S=\diam S<\infty$; therefore $\cl S$ is bounded.
 
 \ospointer{7.4 ($\dagger$)}{For the inverse metric on $(0,\infty)$, $\N$ is
 bounded and $\{\frac1n\}$ is not.}{Solved by Ó Searcóid;
@@ -192,7 +197,8 @@ Exercise~\bookref{boundedness:exr:products} of the book:
 $\sup\abs{(f_n+g_n)-(f+g)}\le\sup\abs{f_n-f}+\sup\abs{g_n-g}$.
 
 \ospointer{7.16 ($\dagger$)}{Products of uniformly convergent sequences need
-not converge uniformly.}{Solved by Ó Searcóid;
+not converge uniformly; must both sequences be unbounded for this to
+happen?}{Solved by Ó Searcóid (no: one is enough);
 Exercise~\bookref{boundedness:exr:products} of the book shows that
 boundedness of the limits suffices.}
 
@@ -201,8 +207,9 @@ Show that the closure of a totally bounded set is totally bounded.
 \end{osexercise}
 \solutionhead
 An $\eps$-net for $S$ is a $2\eps$-net for $\cl S$: each point of $\cl S$ is
-within $\eps$ of a point of $S$, which is within $\eps$ of a point of the net
-(Proposition~\bookref{boundedness:prop:tb-operations}).
+at distance less than $\eps$ from a point of $S$, which is at distance less
+than $\eps$ from a point of the net. Since $\eps>0$ is arbitrary, $\cl S$ is
+totally bounded (Proposition~\bookref{boundedness:prop:tb-operations}).
 
 \ospointer{7.18 ($\dagger$)}{$\ell^\infty$ is not separable.}{Solved by Ó
 Searcóid. The argument of his Q\,4.28 (guide, Chapter~\ref{os4}) applies
@@ -217,7 +224,8 @@ separable.
 \end{osexercise}
 \solutionhead
 Let $X=\bigcup_kA_k$ with each $A_k$ totally bounded (and non-empty). As a
-metric space, $A_k$ is totally bounded, hence separable
+metric space, $A_k$ is totally bounded (his internal criterion,
+7.8.2~(i)), hence separable
 (Exercise~\bookref{boundedness:exr:separable}): it has a countable dense
 subset $D_k$. Then $D=\bigcup_kD_k$ is countable. Given $x\in X$ and
 $\eps>0$, $x$ lies in some $A_k$, and some point of $D_k$ is within $\eps$ of
@@ -234,4 +242,5 @@ converges.}{Solved by Ó Searcóid.}
 
 \ospointer{7.23 ($\dagger$)}{Finite-dimensional normed spaces have the
 nearest-point property.}{Solved by Ó Searcóid; the book proves it through
-the equivalence of norms in \bookch{ch:equivalent-metrics}.}
+the equivalence of norms (these spaces are proper,
+Theorem~\bookref{metric-compactness:thm:norms}).}

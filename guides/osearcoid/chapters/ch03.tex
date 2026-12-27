@@ -17,7 +17,7 @@
 3.2 & sets with empty boundary &
   Example~\bookref{closure-interior:ex:relative}~(b), \bookch{ch:connectedness} \\
 3.3 & boundary inclusion; Cantor set &
-  Examples~\bookref{closure-interior:ex:finite},
+  Example~\bookref{closure-interior:ex:finite},
   Proposition~\bookref{closure-interior:prop:cantor} \\
 3.3.6 & $\bd(\bd S)\subset\bd S$ &
   Theorem~\bookref{closure-interior:thm:idempotent} \\
@@ -49,7 +49,7 @@ that the closure is $\{\dist(x,S)=0\}$ and the interior
 $\{\dist(x,S^c)>0\}$. The book takes these descriptions as definitions and
 derives his (Theorem~\bookref{closure-interior:thm:basic}~(iii)), so that
 the table of the ``In words'' box after
-Definition~\bookref{closure-interior:def:cl-int} carries every proof. The
+Definition~\bookref{closure-interior:def:cl-int} can be used from the start. The
 two routes give the same sets; only the order of the theorems changes.
 
 \paragraph{Sets with empty boundary.} His Section~3.2 opens the question
@@ -179,11 +179,11 @@ the boundary of $S$ to the boundaries of its projections.}{Solved by
 Ó Searcóid.}
 
 \begin{osexercise}{3.12}{Countable subsets of $\R$}
-Show that every countable subset of $\R$ has empty interior, and is
+Show that every countable subset $A$ of $\R$ has empty interior, and is
 therefore contained in its boundary.
 \end{osexercise}
 \solutionhead
-If $x$ were an interior point of a countable set $A$, there would be $r>0$
+If $x$ were an interior point of $A$, there would be $r>0$
 with $(x-r,x+r)\subset A$; but a non-trivial interval is uncountable. So
 $\interior A=\varnothing$, and
 $\bd A=\cl A\setminus\interior A=\cl A\supset A$
@@ -194,11 +194,13 @@ Find a metric space in which no non-empty countable subset has empty
 interior.
 \end{osexercise}
 \solutionhead
-Any discrete metric space, for instance $\N$ with the Euclidean metric of
-$\R$ (whose points are at distance at least $1$ from one another), or $\R$
-with the discrete metric. In such a space every set is its own interior
-(Example~\bookref{closure-interior:ex:finite}~(d)), so a non-empty set has
-non-empty interior, whether countable or not.
+Any space in which two distinct points are always at distance at least $1$:
+for instance $\R$ with the discrete metric, or $\N$ with the Euclidean metric
+of $\R$. In such a space let $S$ be a non-empty set and $x\in S$. Every point
+of $S^c$ is different from $x$, so $\dist(x,S^c)\ge1>0$ (it is $+\infty$ if
+$S^c=\varnothing$), and $x\in\interior S$. Therefore every non-empty set,
+countable or not, has non-empty interior. (For the discrete metric, this is
+Example~\bookref{closure-interior:ex:finite}~(d) of the book.)
 
 \ospointer{3.14}{Show that $\interior A\cup\bd A=\cl A$ and
 $\bd A=\cl A\cap\cl{A^c}$.}{Theorem~\bookref{closure-interior:thm:basic}~(iii)
@@ -231,8 +233,9 @@ Substituting, $\cl S=\operatorname{iso}(S)\cup\operatorname{acc}(S)$.
 
 \ospointer{3.18}{Show that $\dist(\cl A,\cl B)=\dist(A,B)$.}{Proposition~\bookref{closure-interior:prop:dist-closure}.}
 
-\ospointer{3.19 ($\dagger$)}{Compare $(\interior A)^c$ with the closure
-of the complement of $\cl A$.}{Solved by Ó Searcóid: they differ for $A=\Q$ in
-$\R$, where $(\interior\Q)^c=\R$ and $(\cl\Q)^c=\varnothing$. What does
+\ospointer{3.19 ($\dagger$)}{Must $(\interior A)^c$ be equal to the closure
+of the complement of $\cl A$?}{Solved by Ó Searcóid: no, for $A=\Q$ in
+$\R$, where $(\interior\Q)^c=\varnothing^c=\R$, while $(\cl\Q)^c=\varnothing$
+is its own closure. What does
 hold is $(\interior A)^c=\cl{A^c}$
 (Theorem~\bookref{closure-interior:thm:basic}~(v)).}
