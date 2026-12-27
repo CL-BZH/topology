@@ -29,7 +29,10 @@ You will learn:
   \item universal approximation by networks with exponential, cosine and
         ReLU activations.
 \end{itemize}
-\prerequisites{\cref{ch:completeness,ch:metric-compactness,ch:compactness}.}
+\prerequisites{\cref{ch:completeness,ch:metric-compactness,ch:compactness}; the
+intermediate value theorem (\cref{connectedness:cor:ivt}) and Urysohn's lemma
+(\cref{separation:thm:urysohn}) in one place each; quotient maps
+(\cref{ch:quotients}) for periodic functions.}
 \end{chapterintro}
 
 % =====================================================================
@@ -655,7 +658,7 @@ $\R^n$ that we already know. On $K=[0,1]$ there are infinitely many
 ``coordinates'' $f(x)$, and equicontinuity is what links the values at
 neighbouring points.
 
-\emph{Idea of the proof.} The two conditions are necessary because a relatively
+The two conditions are necessary because a relatively
 compact family is, up to $\eps$, a finite family. For the converse, let $(f_n)$
 be a sequence in $\mathcal F$. Condition (ii) gives a subsequence that converges
 at one point; a repeated extraction, followed by a \emph{diagonal} choice, gives
@@ -2621,7 +2624,7 @@ $\abs{\cos s-\cos t}<\eta$ whenever $\abs{s-t}<\eta$. Fix $j$, and choose
 nodes $\alpha_j=\tau_0<\tau_1<\dots<\tau_r<\tau_{r+1}=\beta_j$, equally
 spaced, with spacing less than $\eta$. Let $p_j$ be the continuous function
 on $[\alpha_j,\beta_j]$ that equals $\cos$ at the nodes and is affine
-between two consecutive nodes (\cref{function-spaces:fig:relu}). For $t$
+between two consecutive nodes. For $t$
 between $\tau_i$ and $\tau_{i+1}$, write $t=(1-\theta)\tau_i+\theta\tau_{i+1}$
 with $\theta\in[0,1]$; then $p_j(t)=(1-\theta)\cos\tau_i+\theta\cos\tau_{i+1}$,
 and
@@ -2629,8 +2632,11 @@ and
   \abs{p_j(t)-\cos t}\le(1-\theta)\abs{\cos\tau_i-\cos t}
   +\theta\abs{\cos\tau_{i+1}-\cos t}<(1-\theta)\eta+\theta\eta=\eta,
 \]
-because $\tau_i$ and $\tau_{i+1}$ are both within $\eta$ of $t$. So
-$\abs{p_j-\cos}<\eta$ on $[\alpha_j,\beta_j]$.
+because $\tau_i$ and $\tau_{i+1}$ are both within $\eta$ of $t$.
+
+\begin{keeptogether}
+So $\abs{p_j-\cos}<\eta$ on $[\alpha_j,\beta_j]$.
+\Cref{function-spaces:fig:relu} shows such an interpolant.
 
 \begin{figure}[H]
 \centering
@@ -2746,6 +2752,7 @@ largest error here is $0.0990$; it tends to $0$ as the number of equally
 spaced points tends to infinity.}
 \label{function-spaces:fig:relu}
 \end{figure}
+\end{keeptogether}
 
 \emph{Step 3: a piecewise linear function is a sum of ReLU units.} Let
 $\mu_i$ be the slope of $p_j$ on $[\tau_i,\tau_{i+1}]$, $i=0,\dots,r$.

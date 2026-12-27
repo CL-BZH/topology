@@ -29,7 +29,9 @@ You will learn:
   \item Tychonoff's theorem;
   \item local compactness and the one-point compactification.
 \end{itemize}
-\prerequisites{\cref{ch:metric-compactness,ch:convergence-nets,ch:products}.}
+\prerequisites{\cref{ch:metric-compactness,ch:convergence-nets,ch:products};
+quotient maps (\cref{ch:quotients}) for one statement; Zorn's lemma
+(\cref{sets:sec:zorn}).}
 \end{chapterintro}
 
 % =====================================================================
@@ -1380,7 +1382,7 @@ $\R$ is not.
         functions $I\to[-1,1]$ has a subnet that converges pointwise to a
         $1$-Lipschitz function. This is the source of many compactness
         theorems in analysis (for instance the Banach--Alaoglu theorem in
-        the companion book on functional analysis).
+        \funcanbook{}).
 \end{enumerate}
 \end{example}
 
@@ -1522,7 +1524,7 @@ In a metric space one can also ask for an open set $U\ni x$ whose closure is
 compact: this is the proposition ``Local compactness by open neighbourhoods''
 (p.~\pageref{metric-compactness:prop:local}).
 
-\begin{example*}[Locally compact spaces, and some that are not]
+\begin{example*}[Local compactness in topological spaces]
 \phantomsection\label{compactness:ex:local}%
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
@@ -1813,8 +1815,8 @@ set $\{1,2,3\}$ (blue points); its points are red.}
   \item $\Q^*$ is compact and not Hausdorff: compact by
         \cref{compactness:thm:alexandroff}~(i), and not Hausdorff by
         \cref{compactness:thm:alexandroff}~(ii), because $\Q$ is not locally
-        compact (example ``Locally compact spaces, and some that are
-        not''~(e), p.~\pageref{compactness:ex:local}).
+        compact (example ``Local compactness in topological spaces''~(e),
+        p.~\pageref{compactness:ex:local}).
   \item If $X$ is already compact, $X^*$ is $X$ with an isolated point
         added: $\{\infty\}=\{\infty\}\cup(X\setminus X)$ is open. For
         instance $[0,1]^*\cong[0,1]\cup\{2\}$, by

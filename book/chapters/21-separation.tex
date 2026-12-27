@@ -140,15 +140,16 @@ Hausdorff is that the open set around $x$ and the open set around $y$ are not
 asked to be disjoint.
 
 \paragraph{Why $T_1$ is part of the definitions.} Some authors do not
-include $T_1$ in ``regular'' and ``normal''. Without it the chain below
-would break. Let $X$ be an indiscrete space with at least two points. Its
+include $T_1$ in ``regular'' and ``normal''. (The property $T_1$ is not the
+axiom (T1) of a topology, which is written in parentheses.) Without it the chain
+below would break. Let $X$ be an indiscrete space with at least two points. Its
 closed sets are $\varnothing$ and $X$, so two disjoint closed sets are
 $\varnothing$ and a closed set $G$, which lie in the disjoint open sets
 $\varnothing$ and $X$; and a closed set $F$ with a point $x\notin F$ is
 $F=\varnothing$, again separated from $x$ by $\varnothing$ and $X$. So $X$
-satisfies the separation conditions of ``regular'' and ``normal'', although
-two distinct points of $X$ lie in no disjoint open sets. The condition
-$T_1$ is what allows a point to be used as a closed set.
+satisfies the separation conditions of ``regular'' and ``normal'', although two
+distinct points of $X$ lie in no disjoint open sets. The condition $T_1$ is what
+allows a point to be used as a closed set.
 
 \begin{proposition*}[The chain of axioms]
 \pagelabel{separation:prop:chain}
@@ -207,8 +208,9 @@ None of the implications can be reversed:
         contain $3$;
   \item the $K$-topology on $\R$ is Hausdorff but not regular
         (\cref{separation:ex:k-topology});
-  \item the Sorgenfrey plane is completely regular
-        (p.~\pageref{separation:prop:sorgenfrey-cr}) but not normal
+  \item the Sorgenfrey plane is completely regular (proposition ``The Sorgenfrey
+        plane is completely regular'',
+        p.~\pageref{separation:prop:sorgenfrey-cr}) but not normal
         (\cref{separation:thm:sorgenfrey-plane});
   \item the Sorgenfrey line is normal but not metrizable
         (\cref{separation:ex:normal,bases-neighbourhoods:thm:sorgenfrey});
@@ -528,11 +530,11 @@ product of two normal spaces need not be normal.
 \end{theorem}
 
 The proof is a count. Every subset $A$ of the antidiagonal $L=\{(x,-x):x\in\R\}$
-(drawn on p.~\pageref{products:fig:sorgenfrey}) is closed, so in a normal space
-open sets would separate $A$ from $L\setminus A$, for every $A$. We shall see
-that these open sets would give as many different subsets of the countable set
-$\Q\times\Q$ as there are subsets of the uncountable set $L$; and $\Q\times\Q$
-has not enough subsets.
+(drawn in \cref{products:fig:sorgenfrey}, p.~\pageref{products:fig:sorgenfrey})
+is closed, so in a normal space open sets would separate $A$ from $L\setminus
+A$, for every $A$. We shall see that these open sets would give as many
+different subsets of the countable set $\Q\times\Q$ as there are subsets of the
+uncountable set $L$; and $\Q\times\Q$ has not enough subsets.
 
 \begin{proof}
 Write $S=\R_\ell\times\R_\ell$. The half-open rectangles
@@ -1419,7 +1421,7 @@ metrizable (\cref{bases-neighbourhoods:thm:sorgenfrey}).
 
 Second countability is not necessary for metrizability: an uncountable discrete
 space is metrizable and has no countable base
-(p.~\pageref{bases-neighbourhoods:ex:table}). The general answer is the
+(\cref{bases-neighbourhoods:ex:countability}~(b)). The general answer is the
 Nagata--Smirnov theorem: a space is metrizable if and only if it is regular and
 has a base that is a countable union of locally finite families (a family of
 sets is locally finite if every point has a neighbourhood that meets only
