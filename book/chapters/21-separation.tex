@@ -101,12 +101,43 @@ containing it, and around two disjoint closed sets $A$, $B$.}
 \label{separation:fig:axioms}
 \end{figure}
 
+\begin{example*}[The axioms on the line and on two points]
+\pagelabel{separation:ex:levels}
+\emph{On $\R$}, intervals separate the following points and sets.
+\begin{itemize}
+  \item The points $0$ and $1$ lie in the disjoint open sets
+        $(-\frac12,\frac12)$ and $(\frac12,\frac32)$.
+  \item The point $0$ and the closed set $F=[1,\infty)$ lie in the disjoint
+        open sets $(-\infty,\frac12)$ and $(\frac12,\infty)$. The function
+        $f(t)=\min\{1,\max\{0,t\}\}$ is continuous, with $f(0)=0$ and $f=1$ on
+        $F$.
+  \item The closed sets $A=[0,1]$ and $B=[2,3]$ lie in the disjoint open sets
+        $(-\infty,\frac32)$ and $(\frac32,\infty)$.
+\end{itemize}
+These are only three cases. That $\R$ satisfies every axiom, for all points and
+all closed sets, is \cref{separation:thm:normal}~(i) with the proposition ``The
+chain of axioms'' (p.~\pageref{separation:prop:chain}).
+
+\emph{On $X=\{0,1\}$}, take the Sierpiński topology
+$\{\varnothing,\{1\},X\}$. The set $\{1\}$ is not closed, because its
+complement $\{0\}$ is not open; so the space is not $T_1$. With the discrete
+topology, on the contrary, $X$ satisfies all the axioms: two disjoint sets are
+already two disjoint open sets, and every function on $X$ is continuous.
+
+\emph{On a finite set}, there is nothing between these two cases. If a finite
+space is $T_1$, each subset is a finite union of one-point sets, which are
+closed; so each subset is closed, therefore each subset is open, and the
+topology is discrete. A space that satisfies one of the axioms and not the next
+one is thus infinite; such spaces are listed after the chain of axioms.
+\end{example*}
+
 The Hausdorff property is the one of \cref{topological-spaces:def:metrizable}.
 The condition $T_1$ can be read with open sets: $X$ is $T_1$ if and only if
 for any two distinct points $x$, $y$ there is an open set containing $x$
-and not $y$ (\cref{separation:exr:t1}). The difference with Hausdorff is
-that the open set around $x$ and the open set around $y$ are not asked to
-be disjoint.
+and not $y$ (\cref{separation:exr:t1}). In the Sierpiński space this fails for
+$x=0$ and $y=1$: the only open set containing $0$ is $X$. The difference with
+Hausdorff is that the open set around $x$ and the open set around $y$ are not
+asked to be disjoint.
 
 \paragraph{Why $T_1$ is part of the definitions.} Some authors do not
 include $T_1$ in ``regular'' and ``normal''. Without it the chain below
@@ -171,7 +202,9 @@ None of the implications can be reversed:
   \item an infinite cofinite space is $T_1$ (finite sets are closed) but
         not Hausdorff (two non-empty open sets have finite complements, so
         the complement of their intersection is finite, and the intersection
-        is not empty because the space is infinite);
+        is not empty because the space is infinite); for instance, in $\N$,
+        the open sets $\N\setminus\{2\}\ni1$ and $\N\setminus\{1\}\ni2$ both
+        contain $3$;
   \item the $K$-topology on $\R$ is Hausdorff but not regular
         (\cref{separation:ex:k-topology});
   \item the Sorgenfrey plane is completely regular
@@ -358,6 +391,10 @@ first need to know which spaces are normal.
 \end{enumerate}
 \end{theorem}
 
+Parts (i), (ii) and (iv) follow from earlier results and are proved first. Part
+(iii) needs a construction: $A$ and $B$ are covered by countably many small open
+sets, and the overlaps of these open sets are then removed one after the other.
+
 \begin{proof}
 (i) Let $X$ be metrizable, with a metric $d$ inducing its topology.
 One-point sets are closed (\cref{topological-spaces:prop:metrizable-hausdorff}),
@@ -407,21 +444,31 @@ with $B\subset\bigcup_nV_n$ and $\cl{V_n}\cap A=\varnothing$ for all $n$.
 The sets $\bigcup_nU_n$ and $\bigcup_nV_n$ are open and contain $A$ and
 $B$, but they may meet. The next step removes the overlap.
 
-\emph{Step 2: shrinking.} Let
+\emph{Step 2: shrinking.} We would like to remove from $U_n$ all the sets
+$\cl{V_1},\cl{V_2},\dots$; but an infinite union of closed sets need not be
+closed, and the result might not be open. So we remove from $U_n$ only the first
+$n$ of them, and we do the same with $V_n$: let
 \[
   G_n=U_n\setminus\bigl(\cl{V_1}\cup\dots\cup\cl{V_n}\bigr),\qquad
   H_n=V_n\setminus\bigl(\cl{U_1}\cup\dots\cup\cl{U_n}\bigr).
 \]
-These sets are open, as an open set minus a finite union of closed sets.
+For example, in $\R$ with $A=[0,1]$, $B=[2,3]$, $U_1=(-1,1.8)$ and
+$V_1=(1.2,4)$, the overlap is $(1.2,1.8)$, and
+$G_1=U_1\setminus[1.2,4]=(-1,1.2)$ and $H_1=V_1\setminus[-1,1.8]=(1.8,4)$ no
+longer meet.
+
+The sets $G_n$ and $H_n$ are open, as an open set minus a finite union of closed
+sets.
 Let $U=\bigcup_nG_n$ and $V=\bigcup_nH_n$; both are open. A point $a\in A$
 lies in some $U_n$, and in no $\cl{V_k}$ (Step~1), so $a\in G_n$: thus
 $A\subset U$. A point $b\in B$ lies in some $V_n$, and in no $\cl{U_k}$
 (Step~1), so $b\in H_n$: thus $B\subset V$.
 
-\emph{Step 3: $U\cap V=\varnothing$.} Suppose $x\in G_n\cap H_m$ for some
-$n$, $m$. If $m\le n$: on the one hand $x\in H_m\subset V_m\subset\cl{V_m}$;
-on the other hand $x\in G_n$, and $\cl{V_m}$ is one of the sets
-$\cl{V_1},\dots,\cl{V_n}$ removed from $U_n$ to form $G_n$, so
+\emph{Step 3: $U\cap V=\varnothing$.} A point common to $U_n$ and $V_m$ has been
+removed from the one with the larger index (from both if $n=m$). In detail,
+suppose $x\in G_n\cap H_m$ for some $n$, $m$. If $m\le n$: on the one hand $x\in
+H_m\subset V_m\subset\cl{V_m}$; on the other hand $x\in G_n$, and $\cl{V_m}$ is
+one of the sets $\cl{V_1},\dots,\cl{V_n}$ removed from $U_n$ to form $G_n$, so
 $x\notin\cl{V_m}$: a contradiction. If $n<m$: $x\in G_n\subset
 U_n\subset\cl{U_n}$, and $\cl{U_n}$ is one of the sets
 $\cl{U_1},\dots,\cl{U_m}$ removed from $V_m$ to form $H_m$, so
@@ -430,13 +477,20 @@ all $n,m$, and $U\cap V=\varnothing$.
 \end{proof}
 
 \begin{pitfall}[What normality does not pass to]
-Part (iv) is about \emph{closed} subspaces. An arbitrary subspace of a
-normal space need not be normal: the example ``A normal space with a subspace
-that is not normal'' (p.~\pageref{separation:ex:not-hereditary}) finds one in a
-cube $[0,1]^I$. The standard example is the ``deleted
+In the most familiar cases normality is inherited. Every subspace of a
+metrizable space is metrizable, and so is every finite or countable product of
+metrizable spaces (\cref{products:thm:countable-metric}); by part~(i), all these
+spaces are normal. Every product of compact Hausdorff spaces is compact
+(\cref{compactness:thm:tychonoff}) and Hausdorff
+(\cref{products:prop:properties}~(ii)); by part~(ii), it is normal.
+
+For normal spaces in general, part (iv) covers only the \emph{closed} subspaces,
+and other subspaces can fail to be normal: the example ``A normal space with a
+subspace that is not normal'' (p.~\pageref{separation:ex:not-hereditary}) finds
+one in a cube $[0,1]^I$. The standard example is the ``deleted
 Tychonoff plank'' inside a compact Hausdorff space
 (Steen and Seebach, \emph{Counterexamples in Topology}, Counterexamples~86
-and~87). A product of two normal spaces need not be normal either: this is
+and~87). The product of two normal spaces can also fail to be normal: this is
 \cref{separation:thm:sorgenfrey-plane} below. By contrast, the Hausdorff
 property and regularity pass to all subspaces and all products
 (\cref{products:prop:properties}~(ii) and its proof,
@@ -472,6 +526,13 @@ disjoint, $x\in U$ and $F\subset V$.
 The Sorgenfrey plane $\R_\ell\times\R_\ell$ is regular but not normal. So a
 product of two normal spaces need not be normal.
 \end{theorem}
+
+The proof is a count. Every subset $A$ of the antidiagonal $L=\{(x,-x):x\in\R\}$
+(drawn on p.~\pageref{products:fig:sorgenfrey}) is closed, so in a normal space
+open sets would separate $A$ from $L\setminus A$, for every $A$. We shall see
+that these open sets would give as many different subsets of the countable set
+$\Q\times\Q$ as there are subsets of the uncountable set $L$; and $\Q\times\Q$
+has not enough subsets.
 
 \begin{proof}
 Write $S=\R_\ell\times\R_\ell$. The half-open rectangles
@@ -528,10 +589,8 @@ is an injection $\Pow(L)\to L$. By Cantor's theorem (\cref{sets:thm:cantor})
 there is no such injection: a contradiction. So $S$ is not normal.
 \end{proof}
 
-The proof is a count. The map $A\mapsto U_A\cap D$ shows that separating
-the pairs $(A,L\setminus A)$ by open sets would require as many different
-subsets of the countable set $D$ as there are subsets of the uncountable
-set $L$, and there are not enough.
+The plane $S$ is still completely regular, because its basic sets are both open
+and closed.
 
 \begin{proposition*}[The Sorgenfrey plane is completely regular]
 \pagelabel{separation:prop:sorgenfrey-cr}
@@ -582,28 +641,19 @@ $f\colon X\to[0,1]$ with $f=0$ on $A$ and $f=1$ on $B$. In particular,
 normal spaces are completely regular.
 \end{theorem}
 
-The idea is to build first, for $r$ in a countable dense set of levels, open
-sets $U_r$ that will lie between the ``sublevel sets'' of $f$,
-$\{f<r\}\subset U_r\subset\{f\le r\}$, and to recover $f$ from them.
+The idea comes from the level sets of a function. If $f$ were known, the sets
+$\{f<r\}$ would be open and would grow with the level $r$. The proof goes the
+other way. It first builds open sets $U_r$ that grow with $r$, for $r$ in a
+countable dense set of levels, and then defines $f(x)$ as the level at which $x$
+enters these sets, $f(x)=\inf\{r:x\in U_r\}$. The set $U_r$ will lie between
+two ``sublevel sets'' of this function, $\{f<r\}\subset U_r\subset\{f\le r\}$.
 
-\begin{proof}
-\emph{Step 1: a scale of open sets.} For $n\ge0$ let
-$D_n=\{k/2^n:k=0,1,\dots,2^n\}$, so that $D_0=\{0,1\}\subset
-D_1=\{0,\frac12,1\}\subset D_2=\{0,\frac14,\frac12,\frac34,1\}\subset\cdots$,
-and let $D=\bigcup_nD_n$ be the set of dyadic rationals of $[0,1]$. We
-construct open sets $U_r$, $r\in D$, with
-\begin{equation}
-\label{separation:eq:scale}
-  A\subset U_0,\qquad U_1=X\setminus B,\qquad
-  \cl{U_r}\subset U_s\ \text{ for all } r<s\text{ in }D .
-\end{equation}
-The construction is by induction on $n$: at stage $n$ the sets $U_r$,
-$r\in D_n$, are defined and satisfy $\cl{U_r}\subset U_s$ for $r<s$ in
-$D_n$.
-
-\Needspace{20\baselineskip}
-\Cref{separation:fig:urysohn} shows such sets $U_r$, and the function $f$
-that Step~2 builds from them, in an example in the plane.
+\Needspace{26\baselineskip}
+\Cref{separation:fig:urysohn} shows an example in the plane. A point $x$ with
+$\norm x=2$ belongs to the disc $U_r$, of radius $\frac32(1+r)$, if and only if
+$\frac32(1+r)>2$, that is, $r>\frac13$; so $f(x)=\frac13$. A point of $A$ is in
+$U_0$, so $f=0$ on $A$; a point of $B$ is in no $U_r$ with $r\le1$, so $f=1$ on
+$B$.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.75]
@@ -642,13 +692,36 @@ that Step~2 builds from them, in an example in the plane.
 \caption{Urysohn's lemma (\cref{separation:thm:urysohn}) in the plane, with
 $A$ the closed unit disc and $B=\{\norm x\ge3\}$. The open discs $U_r$ of
 radius $\frac32(1+r)$ satisfy $A\subset U_0$, $U_1=X\setminus B$ and
-$\cl{U_r}\subset U_s$ for $r<s$; those with
-$r\in\{0,\frac14,\frac12,\frac34,1\}$ are shown (dashed). The
+$\cl{U_r}\subset U_s$ for $0\le r<s\le1$; those with
+$r\in\{0,\frac14,\frac12,\frac34,1\}$ are shown (dashed), and $U_r$ is the whole
+plane for $r>1$. The
 function $f(x)=\inf\{r:x\in U_r\}$ equals
 $\min\bigl(1,\max(0,\frac23\norm x-1)\bigr)$; right, its values along a ray
-from the centre, at the distance $t=\norm x$, with $f=0$ on $A$ (green) and $f=1$ on $B$ (red).}
+from the centre, at the distance $t=\norm x$, with $f=0$ on $A$ (green) and
+$f=1$ on $B$ (red).}
 \label{separation:fig:urysohn}
 \end{figure}
+
+In the plane, a formula gives all the discs at once. In a normal space we have
+only \cref{separation:prop:closed-nbhds}~(ii), which puts one new open set
+between a closed set and an open set around it. So the levels are filled in
+stages: first $0$ and $1$, then $\frac12$, then $\frac14$ and $\frac34$, and so
+on.
+
+\begin{proof}
+\emph{Step 1: a scale of open sets.} For $n\ge0$ let
+$D_n=\{k/2^n:k=0,1,\dots,2^n\}$, so that $D_0=\{0,1\}\subset
+D_1=\{0,\frac12,1\}\subset D_2=\{0,\frac14,\frac12,\frac34,1\}\subset\cdots$,
+and let $D=\bigcup_nD_n$ be the set of dyadic rationals of $[0,1]$. We
+construct open sets $U_r$, $r\in D$, with
+\begin{equation}
+\label{separation:eq:scale}
+  A\subset U_0,\qquad U_1=X\setminus B,\qquad
+  \cl{U_r}\subset U_s\ \text{ for all } r<s\text{ in }D .
+\end{equation}
+The construction is by induction on $n$: at stage $n$ the sets $U_r$,
+$r\in D_n$, are defined and satisfy $\cl{U_r}\subset U_s$ for $r<s$ in
+$D_n$.
 
 \emph{Stage $0$.} Put $U_1=X\setminus B$, an open set containing the closed
 set $A$. By \cref{separation:prop:closed-nbhds}~(ii) there is an open set
@@ -667,10 +740,13 @@ with
 \[
   \cl{U_{k/2^n}}\subset U_r\subset\cl{U_r}\subset U_{(k+1)/2^n}.
 \]
-We check the nesting on $D_{n+1}$. Two consecutive points $t<t'$ of
-$D_{n+1}$ are of the form $t=k/2^n$, $t'=(2k+1)/2^{n+1}$ or
-$t=(2k+1)/2^{n+1}$, $t'=(k+1)/2^n$, and in both cases the last display gives
-$\cl{U_t}\subset U_{t'}$. For arbitrary $r<s$ in $D_{n+1}$, let
+For $n=0$ this is one new set, $\cl{U_0}\subset
+U_{1/2}\subset\cl{U_{1/2}}\subset U_1$.
+
+We check the nesting on $D_{n+1}$. Two consecutive points $p<q$ of
+$D_{n+1}$ are of the form $p=k/2^n$, $q=(2k+1)/2^{n+1}$ or
+$p=(2k+1)/2^{n+1}$, $q=(k+1)/2^n$, and in both cases the last display gives
+$\cl{U_p}\subset U_q$. For arbitrary $r<s$ in $D_{n+1}$, let
 $r=t_0<t_1<\dots<t_m=s$ be the points of $D_{n+1}$ from $r$ to $s$; then
 \[
   \cl{U_r}=\cl{U_{t_0}}\subset U_{t_1}\subset\cl{U_{t_1}}\subset U_{t_2}
@@ -793,6 +869,7 @@ A\to[-1,1]$ extends to a continuous $F\colon X\to[-1,1]$, and every
 continuous $f\colon A\to\R$ extends to a continuous $F\colon X\to\R$.
 \end{theorem}
 
+\Needspace{24\baselineskip}
 The proof approximates $f$ on $A$ by a function defined on all of $X$,
 with an error that is a fixed fraction, $\frac23$, of the size of $f$; then
 it approximates the error in the same way, and so on
@@ -1012,11 +1089,34 @@ across the gap $(-0.8,0.6)$.}
 \label{separation:fig:tietze}
 \end{figure}
 
+\begin{example*}[The construction on two points]
+\pagelabel{separation:ex:tietze-two}
+Let $X=[0,1]$, $A=\{0,1\}$, $f(0)=-1$ and $f(1)=1$. The function $u(x)=x$ is
+continuous, $0$ at the point where $f$ is $-1$ and $1$ at the point where $f$ is
+$1$; so $h_1=\frac13(2u-1)$, that is,
+\[
+  h_1(x)=\tfrac13(2x-1),
+\]
+takes the values $-\frac13$ at $0$ and $\frac13$ at $1$. The error $f-h_1$ is
+$-\frac23$ at $0$ and $\frac23$ at $1$: its size is $\frac23$ of the size of
+$f$. The same step applied to the error gives
+$h_2(x)=\frac23\cdot\frac13(2x-1)$, and the new error is $-\frac49$ at $0$ and
+$\frac49$ at $1$. After $n$ steps,
+\[
+  h_1(x)+\dots+h_n(x)=\frac13\sum_{k=1}^n\Bigl(\frac23\Bigr)^{k-1}(2x-1)
+  =\Bigl(1-\Bigl(\frac23\Bigr)^n\Bigr)(2x-1),
+\]
+with an error of size $(\frac23)^n$ at both points. The limit $F(x)=2x-1$ is a
+continuous extension of $f$ to $[0,1]$.
+\end{example*}
+
 \begin{proof}
 \emph{Step 1: one approximation.} We show: \emph{if $c>0$ and $g\colon
 A\to[-c,c]$ is continuous, there is a continuous $h\colon
 X\to[-\frac c3,\frac c3]$ with $\abs{g(x)-h(x)}\le\frac{2c}3$ for all $x\in
-A$.} The sets
+A$.} We cut $[-c,c]$ into three intervals of length $\frac{2c}3$; the function
+$h$ will be $-\frac c3$ where $g$ is in the lowest one and $\frac c3$ where $g$
+is in the highest one. The sets
 \[
   P=g^{-1}\bigl([-c,-\tfrac c3]\bigr),\qquad
   Q=g^{-1}\bigl([\tfrac c3,c]\bigr)
@@ -1080,12 +1180,13 @@ $\abs{F(x)}\le1$, so $F$ maps $X$ into $[-1,1]$. For $x\in A$,
 $\abs{f(x)-S_n(x)}\le(\frac23)^n\to0$ by \eqref{separation:eq:tietze}, so
 $f(x)=\lim_nS_n(x)=F(x)$.
 
-\emph{Step 3: unbounded functions.} Let $f\colon A\to\R$ be continuous, and
-let $\phi\colon\R\to(-1,1)$, $\phi(t)=t/(1+\abs t)$, a homeomorphism (the map
-$\psi$ of \cref{continuity:ex:homeo}~(a)). The function $\phi\circ f\colon
-A\to(-1,1)\subset[-1,1]$ is continuous; by Step~2 it extends to a
-continuous $G\colon X\to[-1,1]$. The extension $G$ may take the values
-$\pm1$, where $\phi^{-1}$ is not defined, so $G$ must be corrected. The set
+\emph{Step 3: unbounded functions.} Let $f\colon A\to\R$ be continuous. To use
+Step~2 we squeeze $\R$ into $(-1,1)$: let $\phi\colon\R\to(-1,1)$,
+$\phi(t)=t/(1+\abs t)$, a homeomorphism (the map $\psi$ of
+\cref{continuity:ex:homeo}~(a)). The function $\phi\circ f\colon
+A\to(-1,1)\subset[-1,1]$ is continuous; by Step~2 it extends to a continuous
+$G\colon X\to[-1,1]$. The extension $G$ may take the values $\pm1$, where
+$\phi^{-1}$ is not defined, so $G$ must be corrected. The set
 \[
   C=G^{-1}(\{-1,1\})
 \]
@@ -1101,6 +1202,8 @@ $X$ into $(-1,1)$, and
 is continuous. For $x\in A$, $u(x)=1$, so $u(x)G(x)=\phi(f(x))$ and
 $F(x)=f(x)$.
 \end{proof}
+
+The interval $[-1,1]$ can be replaced by any other closed bounded interval.
 
 \begin{proposition*}[Tietze's theorem for other intervals]
 \pagelabel{separation:prop:tietze-interval}
@@ -1121,14 +1224,16 @@ statement, take $a=\inf f(A)$ and $b=\sup f(A)$.
 \end{proof}
 
 \begin{pitfall}[Closedness matters]
-The function $f(x)=\sin\frac1x$ on $A=(0,1]$ is continuous and bounded, but
-has no continuous extension to $X=[0,1]$. An extension $F$ would satisfy
-$F(0)=\lim_nF(x_n)$ for every sequence $x_n\to0$ in $(0,1]$; but
-$x_n=\frac1{n\pi}$ gives $f(x_n)=\sin(n\pi)=0$ for all $n$, and
-$y_n=\frac1{2n\pi+\pi/2}$ gives $f(y_n)=\sin(2n\pi+\frac\pi2)=1$ for all
-$n$. This does not contradict the theorem: $(0,1]$ is not closed in
-$[0,1]$. Tietze's theorem extends from closed sets. From a dense subset of a
-metric space, a uniformly continuous real function extends
+Let $X=[0,1]$ and $f(x)=\sin\frac1x$. On the closed set $[\frac1{10},1]$, $f$ is
+continuous and extends to $X$, for instance by the constant
+$f(\frac1{10})=\sin10$ on $[0,\frac1{10}]$. On the set $A=(0,1]$, which is not
+closed in $X$, $f$ is still continuous and bounded, but it has no continuous
+extension to $X$. An extension $F$ would satisfy $F(0)=\lim_nF(x_n)$ for every
+sequence $x_n\to0$ in $(0,1]$; but $x_n=\frac1{n\pi}$ gives
+$f(x_n)=\sin(n\pi)=0$ for all $n$, and $y_n=\frac1{2n\pi+\pi/2}$ gives
+$f(y_n)=\sin(2n\pi+\frac\pi2)=1$ for all $n$. So the hypothesis that $A$ is
+closed cannot be left out of Tietze's theorem. From a dense subset of a metric
+space, a uniformly continuous real function extends
 (\cref{completeness:thm:extension}); a function that is only continuous may
 extend ($x\mapsto x^2$ from $\Q$ to $\R$) or not (the function $\sin\frac1x$
 above).
@@ -1152,6 +1257,42 @@ spaces with a countable base it is also sufficient.
 A regular second countable space embeds in the Hilbert cube $[0,1]^\N$; in
 particular it is metrizable.
 \end{theorem}
+
+The idea is to describe a point $x$ by a sequence of numbers $f_n(x)\in[0,1]$,
+where each $f_n$ is a continuous function that tells whether $x$ is in a certain
+small open set. A countable base provides enough such functions: one for each
+pair of basic sets $B$, $B'$ with $\cl B\subset B'$, equal to $1$ on $\cl B$ and
+to $0$ outside $B'$.
+
+\Needspace{17\baselineskip}
+\Cref{separation:fig:metrization} shows one of them on $\R$, for the base of the
+open intervals with rational end points. If $f(x)>0$, then $x\in B'$: this
+single number locates $x$ in $B'$. The proof shows that all these numbers
+together determine $x$ and its neighbourhoods.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.7cm,y=1.5cm]
+  \draw[->,gray] (-3.1,0) -- (3.2,0) node[right,font=\small] {$t$};
+  \draw[bookaccent,very thick] (-3,0) -- (-2,0) -- (-1,1) -- (1,1) -- (2,0)
+    -- (3,0);
+  \draw[gray,densely dotted] (-1,0) -- (-1,1);
+  \draw[gray,densely dotted] (1,0) -- (1,1);
+  \node[bookaccent,font=\small,anchor=south] at (0,1.02) {$f=1$ on $\cl B$};
+  \node[bookaccent,font=\small,anchor=south] at (-2.6,0.03) {$f=0$};
+  \node[bookaccent,font=\small,anchor=south] at (2.6,0.03) {$f=0$};
+  \foreach \t in {-2,-1,1,2} \draw[gray] (\t,0.05) -- (\t,-0.05)
+    node[below,font=\small,black] {$\t$};
+  \draw[bookdef,very thick] (-1,-0.5) -- (1,-0.5);
+  \node[bookdef,font=\small,anchor=west] at (1.05,-0.5) {$B$};
+  \draw[bookpitfall,very thick] (-2,-0.72) -- (2,-0.72);
+  \node[bookpitfall,font=\small,anchor=west] at (2.05,-0.72) {$B'$};
+\end{tikzpicture}
+\caption{One of the functions of the proof of \cref{separation:thm:metrization},
+for $X=\R$, $B=(-1,1)$ (green) and $B'=(-2,2)$ (red):
+$f(t)=\min\{1,\max\{0,2-\abs t\}\}$ (blue) is continuous, equal to $1$ on
+$\cl B=[-1,1]$ and to $0$ outside $B'$.}
+\label{separation:fig:metrization}
+\end{figure}
 
 \begin{proof}
 Let $X$ be regular with a countable base $\mathcal B$. If $X=\varnothing$
@@ -1212,7 +1353,12 @@ homeomorphism, that is, $F$ is an embedding
 (\cref{products:thm:countable-metric}). If a metric $d$ induces its
 topology, the restriction of $d$ to $F(X)$ induces the subspace topology of
 $F(X)$, and then $(x,y)\mapsto d(F(x),F(y))$ is a metric on $X$ inducing
-the topology of $X$, because $F\colon X\to F(X)$ is a homeomorphism.
+the topology of $X$, because $F\colon X\to F(X)$ is a homeomorphism. With the
+metric of \cref{products:thm:countable-metric} on the cube, whose factors are
+$[0,1]$ with the distance $\abs{s-t}\le1$, this metric on $X$ is
+\[
+  (x,y)\mapsto\sum_{n\ge1}2^{-n}\abs{f_n(x)-f_n(y)} .\qedhere
+\]
 \end{proof}
 
 \begin{corollary}
@@ -1235,7 +1381,21 @@ countable: $X$ is normal (\cref{separation:thm:normal}~(ii)), hence
 regular, hence metrizable by the second statement.
 \end{proof}
 
-\begin{example*}[The two hypotheses]
+\begin{example*}[A compact Hausdorff space that is not metrizable]
+\pagelabel{separation:ex:big-cube}
+The interval $[0,1]$ is compact Hausdorff, and the traces on $[0,1]$ of the open
+intervals with rational end points form a countable base: the corollary confirms
+that $[0,1]$ is metrizable. Let now $I$ be uncountable and $X=[0,1]^I$, a
+compact Hausdorff space. If a metric $d$ induced the topology of $X$, then for
+$x\in X$ the function $f(z)=\min\{1,d(z,x)\}$ would be continuous from $X$ to
+$[0,1]$, with $f^{-1}(0)=\{x\}$. The example ``A closed set that is not the set
+of zeros of a continuous function'' (p.~\pageref{separation:ex:zero-set}) shows
+that there is no such function. So $X$ is not metrizable; therefore, by
+\cref{separation:cor:metrization}, $X$ has no countable base.
+\end{example*}
+
+\begin{example*}[The two hypotheses of the metrization theorem]
+\pagelabel{separation:ex:two-hypotheses}
 \emph{Regular cannot be weakened to Hausdorff.} The line with the
 $K$-topology (\cref{separation:ex:k-topology}) is Hausdorff and second
 countable, and not metrizable. It is not metrizable because it is not
@@ -1257,20 +1417,23 @@ The Sorgenfrey line is regular, even normal
 metrizable (\cref{bases-neighbourhoods:thm:sorgenfrey}).
 \end{example*}
 
-Second countability is not necessary for metrizability (uncountable discrete
-spaces are metrizable). The general answer is the Nagata--Smirnov theorem: a
-space is metrizable if and only if it is regular and has a base that is a
-countable union of locally finite families (a family of sets is locally finite
-if every point has a neighbourhood that meets only finitely many of them). We
-do not prove it (Munkres, \emph{Topology}, 2nd ed., Section~40).
+Second countability is not necessary for metrizability: an uncountable discrete
+space is metrizable and has no countable base
+(p.~\pageref{bases-neighbourhoods:ex:table}). The general answer is the
+Nagata--Smirnov theorem: a space is metrizable if and only if it is regular and
+has a base that is a countable union of locally finite families (a family of
+sets is locally finite if every point has a neighbourhood that meets only
+finitely many of them). We do not prove it (Munkres, \emph{Topology}, 2nd ed.,
+Section~40).
 
 \begin{mlthread}[Features, kernels and embeddings]
 Urysohn's proof represents a point $x$ by the vector of feature values
 $(f_n(x))_n$, and the theorem says that, for a regular second countable space,
 countably many continuous features in
 $[0,1]$ suffice to recover the topology exactly. The same idea runs through
-learning: a kernel $k(x,y)=\inner{\Phi(x)}{\Phi(y)}$ compares two inputs
-through their features $\Phi(x)$ and $\Phi(y)$. The features recover the
+learning: a kernel $k(x,y)=\inner{\Phi(x)}{\Phi(y)}$ compares two inputs $x$ and
+$y$ through their features $\Phi(x)$ and $\Phi(y)$, two vectors of an inner
+product space. The features recover the
 topology of the input space if the feature map $\Phi$ is an embedding; this is
 a condition on the kernel (for the constant kernel $k=1$, with $\Phi(x)=1$ for
 every $x$, the features recover nothing). The completely regular spaces are
@@ -1301,8 +1464,8 @@ neighbourhood form 6.15), completely regular or Tychonoff spaces (6.17),
 $T_4$ (6.19), metrizable spaces are normal (6.20), Urysohn's lemma (6.21),
 compact $T_2$ spaces are normal (6.23), the metrization theorem in the form
 ``second countable normal spaces are metrizable'' (6.25), and the Tychonoff
-plank (6.30), a completely regular space that is not normal. Like the book,
-they include $T_1$ in $T_3$ and $T_4$ and warn that conventions differ.
+plank (6.30), a completely regular space that is not normal. As we do here, they
+include $T_1$ in $T_3$ and $T_4$ and warn that conventions differ.
 \end{sources}
 
 \begin{chaptersummary}
@@ -1330,6 +1493,8 @@ they include $T_1$ in $T_3$ and $T_4$ and warn that conventions differ.
 Show that $X$ is $T_1$ if and only if for any two distinct points $x$, $y$
 there is an open set containing $x$ and not $y$, and that the cofinite
 topology is the coarsest $T_1$ topology on a set.
+\hint{to show that $\{y\}$ is closed, write $X\setminus\{y\}$ as a union of open
+sets, one for each $x\ne y$.}
 \end{exercise}
 
 \begin{exercise}[The $K$-topology]
@@ -1350,6 +1515,8 @@ Show that subspaces and products of regular spaces are regular.
 Let $X$ be $T_1$ and suppose that every continuous function from a closed
 subset of $X$ to $[0,1]$ extends continuously to $X$. Show that $X$ is
 normal.
+\hint{for disjoint closed sets $A$ and $B$, extend the function on $A\cup B$
+that is $0$ on $A$ and $1$ on $B$.}
 \end{exercise}
 
 \begin{exercise}[Completely regular spaces and cubes]
@@ -1359,6 +1526,10 @@ $X\to[0,1]$. Show that $x\mapsto(f(x))_{f\in C}$ is an embedding of $X$ in
 $[0,1]^C$. Conversely, show that subspaces of $[0,1]^I$ are completely
 regular. Show also that products of completely regular spaces are
 completely regular.
+\hint{for the embedding, follow Steps~3 and~4 of the proof of
+\cref{separation:thm:metrization}. For the cube and for products, a basic
+open set restricts finitely many coordinates: take the maximum of finitely many
+functions, one for each of these coordinates.}
 \end{exercise}
 
 \begin{exercise}[McShane's extension]
@@ -1366,6 +1537,8 @@ completely regular.
 Let $A$ be a non-empty subset of a metric space $X$ and $f\colon A\to\R$ be
 $L$-Lipschitz. Show that $F(x)=\inf_{a\in A}\bigl(f(a)+L\,d(x,a)\bigr)$ is an
 $L$-Lipschitz extension of $f$ to $X$.
+\hint{the Lipschitz condition for $f$ gives $f(a)+L\,d(x,a)\ge f(b)-L\,d(x,b)$
+for all $a,b\in A$ and $x\in X$.}
 \end{exercise}
 
 \begin{exercise}[Lipschitz Urysohn functions]
@@ -1373,6 +1546,7 @@ $L$-Lipschitz extension of $f$ to $X$.
 Let $A$, $B$ be non-empty subsets of a metric space with
 $\dist(A,B)=\delta>0$. Show
 that $u(x)=\min\{1,\dist(x,A)/\delta\}$ is $\frac1\delta$-Lipschitz, equals
-$0$ on $A$ and $1$ on $B$, and that no function with these properties has a
-smaller Lipschitz constant.
+$0$ on $A$ and $1$ on $B$, and that no function equal to $0$ on $A$ and $1$ on
+$B$ has a smaller Lipschitz constant.
+\hint{apply the Lipschitz condition to a point of $A$ and a point of $B$.}
 \end{exercise}
