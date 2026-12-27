@@ -4,12 +4,12 @@
 \chaptersubtitle{Spaces in which every Cauchy sequence converges}
 
 \begin{chapterintro}
-A Cauchy sequence is a sequence that ought to converge: its terms get
-arbitrarily close to each other. A space is \emph{complete} when every such
+A Cauchy sequence is a sequence that ought to converge: from some index on,
+all its terms are as close to each other as we like. A space is \emph{complete} when every such
 sequence does converge. $\R$ is complete, $\Q$ is not. Completeness is what
 makes limiting arguments produce objects: the fixed point of a contraction,
 the sum of a series, the solution of a differential equation, the minimizer
-of a strongly convex function. All are limits of Cauchy sequences, and in an
+of a continuous strongly convex function. All are limits of Cauchy sequences, and in an
 incomplete space the limit may be missing. Completeness is not a topological
 property: $(0,1)$ and $\R$ are homeomorphic, and only one is complete. But
 every metric space has an essentially unique \emph{completion}, a complete
@@ -107,9 +107,10 @@ the same limit.
 \end{axis}
 \end{tikzpicture}
 \captionof{figure}{The continuous ramps $f_n$ of \cref{completeness:ex:complete}~(e),
-for $n=4,8,32$: $0$ up to $\frac12$, $1$ from $\frac12+\frac1n$ on. Two of
-them differ only between $\frac12$ and $\frac12+\frac1n$, so the area between
-them is at most $\frac1n$ and they form a Cauchy sequence for $d_1$; but they
+for $n=4,8,32$: $0$ up to $\frac12$, $1$ from $\frac12+\frac1n$ on. For
+$m>n$, $f_m$ and $f_n$ differ only between $\frac12$ and $\frac12+\frac1n$, so
+the area between their graphs is at most $\frac1n$ and the $f_n$ form a Cauchy
+sequence for $d_1$; but they
 approach the step function with its jump at $\frac12$ (dashed), which is not
 continuous: $(\Cont[0,1],d_1)$ is not complete.}
 \label{completeness:fig:ramps}
@@ -180,8 +181,8 @@ for the Euclidean metric, and $(n)$ is unbounded.
 
 \begin{proposition}[Transfer of completeness]
 \label{completeness:prop:transfer}
-Let $f\colon X\to Y$ be a bijection such that $f$ is continuous and
-$f^{-1}$ is uniformly continuous. If $X$ is complete, so is $Y$. In
+Let $f\colon X\to Y$ be a bijection between metric spaces such that $f$ is
+continuous and $f^{-1}$ is uniformly continuous. If $X$ is complete, so is $Y$. In
 particular, isometric spaces are complete together.
 \end{proposition}
 
@@ -207,8 +208,10 @@ exchanged. The inverse $\psi(y)=\frac y{1+\abs y}$ of the homeomorphism
 $\phi$ of the pitfall ``Completeness is not topological''
 (p.~\pageref{completeness:pit:not-topological}) is a continuous bijection
 from the complete space $\R$
-onto the incomplete space $(-1,1)$; $\psi$ is even $1$-Lipschitz
-(\cref{completeness:exr:images} gives another such map). What fails is the
+onto the incomplete space $(-1,1)$; $\psi$ is even $1$-Lipschitz, since
+$\psi'(y)=\frac1{(1+\abs y)^2}\in(0,1]$ for every $y\in\R$
+(\cref{uniform-continuity:thm:mvt}~(i);
+\cref{completeness:exr:images} gives another such map). What fails is the
 uniform continuity of $\psi^{-1}=\phi$: the points $1-\frac1n$ and
 $1-\frac1{2n}$ are at distance $\frac1{2n}\to0$, and their images $n-1$ and
 $2n-1$ are at distance $n$.
@@ -262,14 +265,14 @@ is not complete. In a \emph{complete} ambient space the two words agree.
 Statement (i) says that a complete space is closed in \emph{every} metric
 space that contains it. The converse holds: a space that is closed in every
 larger space is complete (\cref{completeness:thm:universal}). Ó Searcóid takes
-this as his definition of completeness.
+``closed in every larger space'' as his definition of completeness.
 
 \begin{proposition}[Unions, intersections and products]
 \label{completeness:prop:operations}
 \leavevmode
 \begin{enumerate}[label=(\roman*)]
-  \item Finite unions and arbitrary intersections of complete subsets of a
-        metric space are complete.
+  \item Finite unions, and intersections of non-empty families (finite or
+        infinite), of complete subsets of a metric space are complete.
   \item A product $X_1\times\dots\times X_k$ of non-empty spaces, with any
         metric $\mu_p$, is complete if and only if each $X_i$ is.
 \end{enumerate}
@@ -338,12 +341,12 @@ proof.
   {
     \fill[bookaccent!\c] (\x,\y) ellipse ({1.15*\r} and \r);
     \draw[bookaccent] (\x,\y) ellipse ({1.15*\r} and \r);}
-  \node[bookaccent,font=\small] at (-1.6,1.25) {$F_1$};
-  \node[bookaccent,font=\small] at (-0.55,1.25) {$F_2$};
-  \node[bookaccent,font=\small] at (-0.15,0.95) {$F_3$};
+  \node[bookaccent,font=\small] at (-1.5,0.9) {$F_1$};
+  \node[bookaccent,font=\small] at (-0.62,0.65) {$F_2$};
+  \node[bookaccent,font=\small] at (0,0.4) {$F_3$};
   \fill[bookexample] (-1.5,-0.8) circle (1.3pt) node[below,font=\small] {$x_1$};
-  \fill[bookexample] (-0.4,-0.6) circle (1.3pt) node[below,font=\small] {$x_2$};
-  \fill[bookexample] (0.2,-0.15) circle (1.3pt) node[below,font=\small] {$x_3$};
+  \fill[bookexample] (-0.4,-0.6) circle (1.3pt) node[right,font=\small] {$x_2$};
+  \fill[bookexample] (0.2,-0.15) circle (1.3pt) node[right,font=\small] {$x_3$};
   \fill[bookexample] (0.6,0.25) circle (1.1pt);
   \fill[bookpitfall] (1,0.52) circle (1.4pt);
   \draw[bookpitfall] (1,0.52) -- (2.7,1.4) node[right,font=\small] {$x$, the
@@ -393,8 +396,9 @@ $d(x_n,x)\le\diam F_N$; as $\diam F_N\to0$, this says $x_n\to x$.
 
 \begin{example}[The hypotheses matter]
 \label{completeness:ex:cantor}
-Each hypothesis of the theorem can be dropped in turn, and each time the
-intersection can be empty.
+For a decreasing sequence of non-empty sets, the theorem has three hypotheses:
+the diameters tend to $0$, the sets are closed, the space is complete. When one
+of them is dropped and the two others are kept, the intersection can be empty.
 \begin{enumerate}[label=(\alph*)]
   \item \emph{Diameters not tending to $0$.} In the complete space $\R$,
         the closed sets $[n,\infty)$ decrease and have empty intersection
@@ -418,10 +422,11 @@ intersection can be empty.
         $q$ with $\abs{q-\sqrt2}\le\frac1n$ for every $n$, that is,
         $q=\sqrt2$; so the intersection is empty.
 \end{enumerate}
-In $\R$, and in $\R$ alone among these examples, boundedness suffices
-without any condition on the diameters
-(\cref{open-closed:thm:cantor-intersection}); that is a compactness
-phenomenon, studied in \cref{ch:metric-compactness}.
+For decreasing non-empty closed subsets of $\R$, boundedness suffices, without
+any condition on the diameters (\cref{open-closed:thm:cantor-intersection});
+(a) and (c) show that boundedness does not suffice in $\ell^\infty$ or in
+$\Q$. This is a compactness phenomenon, studied in
+\cref{ch:metric-compactness}.
 \end{example}
 
 % =====================================================================
@@ -436,8 +441,8 @@ Let $S$ be a non-empty set and $(Y,e)$ a metric space.
   \item $\Bnd(S,Y)$ with the supremum metric
         $d_\infty(f,g)=\sup_{x\in S}e(f(x),g(x))$ is complete if and only if
         $Y$ is complete.
-  \item If $X$ is a metric space and $Y$ is complete, $\Cont_b(X,Y)$ is
-        complete.
+  \item If $X$ is a non-empty metric space and $Y$ is complete,
+        $\Cont_b(X,Y)$ is complete.
 \end{enumerate}
 In particular $\ell^\infty$, $\Bnd(S)$ and $\Cont_b(X)$ are complete.
 \end{theorem}
@@ -568,7 +573,8 @@ So the subsequence $(y_{n_K})_K$ of $(y_n)$ converges; therefore, by
 
 \begin{corollary}[Weierstrass M-test]
 \label{completeness:cor:mtest}
-Let $f_k\in\Cont_b(X)$ with $\norm{f_k}_\infty\le M_k$ and
+Let $X$ be a non-empty metric space and, for $k\ge1$, let
+$f_k\in\Cont_b(X)$ with $\norm{f_k}_\infty\le M_k$ and
 $\sum_kM_k<\infty$. Then $\sum_kf_k$ converges uniformly to a bounded
 continuous function.
 \end{corollary}
@@ -866,21 +872,31 @@ $f$ on the whole of $\R$.
 \caption{The partial sums $S_N$ of $\sum_k\frac{\sin(kx)}{k^2}$ on $[0,2\pi]$,
 for $N=1,2,3,20$. Each is within $\frac1N$ of the sum at every point (the
 paragraph ``A series handled by the M-test'',
-p.~\pageref{completeness:par:mtest-series}); already for $N=3$ the curve
-is close to its final shape, and the uniform limit is continuous.}
+p.~\pageref{completeness:par:mtest-series}). The sum is not drawn; its graph
+is within $0.05$ of the blue curve $N=20$, and the sum is continuous, as a
+uniform limit of continuous functions.}
 \label{completeness:fig:mtest}
 \end{figure}
 
 \begin{mlthread}[Why completeness matters for learning]
 Many learning problems minimize a functional over a space of functions:
 kernel methods over a reproducing kernel Hilbert space, regression over
-$L^2$. A minimizing sequence of a strongly convex functional is Cauchy, so
-a minimizer exists \emph{if the space is complete}. This is why these
-spaces are defined as completions: a reproducing kernel Hilbert space is the
-completion of the span of the kernel functions $k(x,\cdot)$, and $L^2$ is the
-completion of the continuous functions for the norm
-$(\int\abs f^2)^{1/2}$. Over $\Cont[0,1]$ with that norm, the best
-approximation of a discontinuous target may simply not exist.
+$L^2$. Let $J$ be a continuous functional that is bounded below and strongly
+convex: for some $\mu>0$,
+$J(\frac{u+v}2)\le\frac{J(u)+J(v)}2-\frac\mu8\norm{u-v}^2$ for all $u,v$.
+Since $J(\frac{u+v}2)\ge\inf J$, we get
+$\frac\mu8\norm{u-v}^2\le\frac{J(u)+J(v)}2-\inf J$; so a sequence $(u_n)$ with
+$J(u_n)\to\inf J$ is Cauchy. \emph{If the space is complete}, $(u_n)$ has a
+limit $u$, and $J(u)=\inf J$ by continuity: a minimizer exists. This is why one
+works in completions: a reproducing kernel Hilbert space is the completion of
+the span of the kernel functions $k(x,\cdot)$, and $L^2[0,1]$ is the completion
+of $\Cont[0,1]$ for the norm $\norm f_2=(\int_0^1\abs f^2)^{1/2}$. In
+$\Cont[0,1]$ itself a minimizer may be missing. Let $g$ be the step function
+equal to $0$ on $[0,\frac12]$ and to $1$ on $(\frac12,1]$, and
+$J(f)=\norm{f-g}_2^2$. The ramps $f_n$ of \cref{completeness:fig:ramps} have
+$J(f_n)\le\frac1n$, so $\inf J=0$; but $J(f)>0$ for every continuous $f$, by
+the argument of \cref{completeness:ex:complete}~(e): $g$ has no best
+approximation in $\Cont[0,1]$.
 \end{mlthread}
 
 % =====================================================================
@@ -1032,9 +1048,10 @@ $\mathcal F(\R^n)$.
 \label{completeness:sec:extension}
 % =====================================================================
 
-A continuous map on a dense subset $S$ of $X$ is determined by very little
-information about $X$, and the question is whether it can be defined on the
-missing points. The only possible value at a point $x\in X$ is the limit of
+A continuous map on $X$ is determined by its values on a dense subset $S$ of
+$X$ (\cref{continuity:exr:graph}). The question here is the converse one:
+given a continuous map $f$ on $S$, can $f$ be extended continuously to the
+missing points of $X$? The only possible value at a point $x\in X$ is the limit of
 $f(s_n)$ along a sequence $s_n\to x$ of $S$; the problem is that this limit
 must exist. Uniform continuity of $f$ makes $(f(s_n))$ Cauchy, and
 completeness of $Y$ makes a Cauchy sequence converge: these are the two
@@ -1098,10 +1115,14 @@ $S$, $G(s_n)=f(s_n)\to F(x)$. By uniqueness of limits, $G(x)=F(x)$.
 \end{proof}
 
 The uniqueness part needs neither uniform continuity nor completeness: two
-continuous maps $X\to Y$ that agree on a dense subset are equal. The
-existence part needs both.
+continuous maps $X\to Y$ that agree on a dense subset are equal
+(\cref{continuity:exr:graph}). In the existence part neither hypothesis can be
+dropped, as the next example shows. They are sufficient, not necessary:
+$x\mapsto x^2$ on $\Q$ is not uniformly continuous (take $n+\frac1n$ and $n$,
+as in \cref{uniform-continuity:ex:uniform}~(a)), and extends to the continuous
+function $x\mapsto x^2$ on $\R$.
 
-\begin{example}[Both hypotheses are needed]
+\begin{example}[Neither hypothesis can be dropped]
 \label{completeness:ex:extension}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
@@ -1116,7 +1137,7 @@ existence part needs both.
         $f$ is not uniformly continuous, by the sequential test of
         \cref{uniform-continuity:prop:sequential}: $\abs{s_n-t_n}\to0$
         while $\abs{f(s_n)-f(t_n)}=1$ for every $n$.)
-  \item \emph{Completeness of $Y$ is needed.} The identity
+  \item \emph{Completeness of $Y$ cannot be dropped.} The identity
         $f\colon\Q\to\Q$ is an isometry, defined on the dense subset $\Q$
         of $\R$, with values in the incomplete space $Y=\Q$. This map has
         no continuous extension $F\colon\R\to\Q$. Suppose $F$ is one.
@@ -1129,8 +1150,8 @@ existence part needs both.
 \end{enumerate}
 \end{example}
 
-The theorem is used to define a map on a complete space by defining it
-first on a dense subset, where a formula is available. The first
+The theorem is used to define a map with values in a complete space by
+defining it first on a dense subset, where a formula is available. The first
 application comes in the next section: the uniqueness of the completion of
 a metric space.
 
@@ -1286,7 +1307,7 @@ of the proof represents $x\in(0,1)$ by the function
 drawn in \cref{completeness:fig:embedding} for $x=0.2$ and $x=0.8$: for
 instance $\phi_{0.8}(0.3)=0.5-0.2=0.3$.
 
-The sequence $x_n=1-\frac1n$ is
+The sequence $x_n=1-\frac1n$, $n\ge2$, is
 Cauchy in $X$ and has no limit in $X$. Its image is Cauchy in $\Cont_b(X)$,
 since $d_\infty(\phi_{x_m},\phi_{x_n})=\abs{x_m-x_n}$, and there it has a
 limit: with
@@ -1300,7 +1321,7 @@ $1$ would give; $\omega$ belongs to $\hat X=\cl{\iota(X)}$ and not to
 $\iota(X)$, since $d_\infty(\phi_x,\omega)=\lim_nd_\infty(\phi_x,\phi_{x_n})
 =\lim_n\abs{x-x_n}=1-x>0$ for every $x\in(0,1)$. In the same way the missing
 point $0$ gives the function $\alpha(y)=y-\abs{\frac12-y}$, the uniform
-limit of $\phi_{1/n}$. So the completion $\hat X$ contains the two new
+limit of $(\phi_{1/n})_{n\ge2}$. So the completion $\hat X$ contains the two new
 points $\alpha$ and $\omega$, which play the roles of $0$ and $1$;
 \cref{completeness:ex:completion}~(a) below shows that $\hat X$ is an
 isometric copy of $[0,1]$, so that there are no others.
@@ -1319,16 +1340,17 @@ copies of $X$.
         conditions of \cref{completeness:def:completion} hold
         (\cref{completeness:exr:completions}). So $(0,1)$ has completion
         $[0,1]$, in agreement with \cref{completeness:fig:embedding}, and
-        $\Q^n$ has completion $\R^n$. A complete space is its own
+        $\Q^n$ has completion $\R^n$, for each of the metrics $d_p$. A complete space is its own
         completion.
   \item The completion of $\Cont[0,1]$ with $d_1$ is the Lebesgue space
         $L^1[0,1]$; the companion book on measure theory obtains $L^1$ in
         the same way, as the completion of the step functions
         (\measurebook{}, Chapters~7 and~12).
   \item The construction above uses $\R$, so it cannot be used to construct
-        $\R$ from $\Q$. That construction replaces $\Cont_b(X)$ by
-        equivalence classes of Cauchy sequences of rationals; the
-        ideas are the same.
+        $\R$ from $\Q$. For that, one takes as points the equivalence
+        classes of Cauchy sequences of rationals, two sequences being
+        equivalent when their difference tends to $0$; another
+        construction, by Dedekind cuts, is in \realanbook{}, Chapter~2.
 \end{enumerate}
 \end{example}
 
@@ -1389,7 +1411,8 @@ book proves in \cref{ch:separation}), and the completion (10.12.2), built
 from point functions and virtual points; the book uses the closely related
 embedding $x\mapsto d(x,\cdot)-d(x_0,\cdot)$.
 
-\textbf{López} and \textbf{McCluskey \& McMaster} do not treat completeness.
+\textbf{López} and \textbf{McCluskey \& McMaster} do not treat completeness;
+Cauchy sequences appear in both only inside a solution.
 \end{sources}
 
 \begin{chaptersummary}
@@ -1401,7 +1424,8 @@ embedding $x\mapsto d(x,\cdot)-d(x_0,\cdot)$.
   \item A complete subspace is closed in every superspace, and conversely.
   \item Cantor: $X$ is complete iff nested non-empty closed sets with
         diameters tending to $0$ meet in a point.
-  \item $\Bnd(S,Y)$ and $\Cont_b(X,Y)$ are complete when $Y$ is. A normed
+  \item $\Bnd(S,Y)$ and $\Cont_b(X,Y)$ are complete when $Y$ is ($S$, $X$
+        non-empty). A normed
         space is a Banach space iff absolutely convergent series converge.
   \item $\mathcal F(X)$ with the Hausdorff metric is complete iff $X$ is.
   \item Uniformly continuous maps into complete spaces extend uniquely
