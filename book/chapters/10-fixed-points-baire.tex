@@ -109,14 +109,14 @@ program; it gives the speed of the convergence: each iteration multiplies the
 error by at most $k$.
 \end{intuition}
 
-\begin{proposition*}[Each iteration multiplies the error by at most $k$]
-\pagelabel{fixed-points-baire:prop:error}
+\begin{proposition}[Each iteration multiplies the error by at most $k$]
+\label{fixed-points-baire:prop:error}
 In the situation of \cref{fixed-points-baire:thm:banach},
 \[
   d(x_n,x^*)\le k\,d(x_{n-1},x^*)\quad(n\ge1),\qquad
   d(x_n,x^*)\le k^n\,d(x_0,x^*)\quad(n\ge0).
 \]
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Let $n\ge1$. Since $x^*=f(x^*)$ and $x_n=f(x_{n-1})$,
@@ -128,7 +128,7 @@ $d(x_n,x^*)\le k\,d(x_{n-1},x^*)\le k\cdot k^{n-1}d(x_0,x^*)
 =k^n\,d(x_0,x^*)$.
 \end{proof}
 
-\begin{example*}[The bounds can be attained]
+\begin{example}[The bounds can be attained]
 On the complete space $\R$, let $f(x)=\frac x2+1$. Then
 $\abs{f(x)-f(y)}=\frac12\abs{x-y}$: $f$ is a contraction with $k=\frac12$.
 Its fixed point solves $x=\frac x2+1$: $x^*=2$. From $x_0=0$ the iterates
@@ -142,7 +142,7 @@ $\frac k{1-k}=1$, so the bound is again $2^{1-n}$: for this map both bounds
 are equalities. To get an error below
 $10^{-3}$, the a priori bound asks for $2^{1-n}<10^{-3}$: $n=10$ is not enough,
 since $2^{-9}=\frac1{512}$, and $n=11$ is, since $2^{-10}=\frac1{1024}$.
-\end{example*}
+\end{example}
 
 \Needspace{26\baselineskip}
 \Cref{fixed-points-baire:fig:staircases} shows the iterates of this map and,
@@ -228,10 +228,8 @@ bound $k<1$ and the theorem fails.
         (\cref{fixed-points-baire:fig:staircases}, right). In a complete space
         the strict inequality is not enough: a single constant $k<1$ is needed.
         On a non-empty compact space the strict inequality does give exactly one
-        fixed point, to which all the iterates converge: this is the
-        proposition ``Maps that shrink distances on a compact space'' of
-        \cref{ch:metric-compactness}
-        (p.~\pageref{metric-compactness:prop:shrinking}).
+        fixed point, to which all the iterates converge: this is
+        \cref{metric-compactness:prop:shrinking}.
 \end{itemize}
 \end{keyidea}
 
@@ -268,7 +266,7 @@ with $q\ge Q$ and $0\le r<m$, so $d(f^n(x),x^*)<\eps$. Hence
 $f^n(x)\to x^*$.
 \end{proof}
 
-\begin{example*}[Two maps with a contraction among their iterates]
+\begin{example}[Two maps with a contraction among their iterates]
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item \emph{The cosine on the whole line.} The map $\cos\colon\R\to\R$ is not
@@ -289,7 +287,7 @@ $f^n(x)\to x^*$.
         corollary gives exactly one fixed point; it is $0$, and every sequence of
         iterates is equal to $0$ from $n=2$ on.
 \end{enumerate}
-\end{example*}
+\end{example}
 
 % =====================================================================
 \section{Applications of the fixed-point theorem}
@@ -318,13 +316,13 @@ $(\R^n,\norm\cdot_p)$. Then (\cref{uniform-continuity:prop:operator-norm})
 so $g$ is a contraction as soon as $\norm B<1$, that is, as soon as $A$ is close
 enough to the identity matrix.
 
-\begin{proposition*}[Linear systems solved by iteration]
-\pagelabel{fixed-points-baire:prop:linear}
+\begin{proposition}[Linear systems solved by iteration]
+\label{fixed-points-baire:prop:linear}
 Let $A$ be a real $n\times n$ matrix, $B=I-A$ and $c\in\R^n$. If $\norm B<1$
 for the operator norm of one of the $p$-norms, then the system $Ax=c$ has
 exactly one solution $x^*$, and the iteration $x_{k+1}=Bx_k+c$ converges to
 $x^*$ from every $x_0\in\R^n$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 By the inequality above, $g$ is a contraction of the complete space
@@ -345,7 +343,7 @@ so $\norm{Bx}_\infty\le q\norm x_\infty$ and $\norm B\le q$ (in fact
 $\norm B$ is the largest absolute row sum,
 \cref{uniform-continuity:exr:matrix}).
 
-\begin{example*}[A $2\times2$ system solved by iteration]
+\begin{example}[A $2\times2$ system solved by iteration]
 Take
 \[
   A=\begin{pmatrix}1&\frac12\\[2pt]\frac14&1\end{pmatrix},\qquad
@@ -373,8 +371,7 @@ From $x_0=(0,0)$:
 The errors $\norm{x_k-x^*}_\infty$ are $1$, $\frac12$, $\frac18$,
 $\frac1{16}$ for $k=0,1,2,3$: each is at most half the previous one, as the
 inequality $\norm{x_k-x^*}_\infty\le q\norm{x_{k-1}-x^*}_\infty$ promises
-(proposition ``Each iteration multiplies the error by at most $k$'',
-p.~\pageref{fixed-points-baire:prop:error}).
+(\cref{fixed-points-baire:prop:error}).
 \Cref{fixed-points-baire:fig:linear} shows the iterates.
 
 \begin{figure}[H]
@@ -419,7 +416,7 @@ error by $2$, and the iteration converges only if it starts at the solution.
 converges whenever each diagonal entry is larger, in absolute value, than the
 sum of the absolute values of the other entries of its row, as is the case for
 $3I$.
-\end{example*}
+\end{example}
 
 \paragraph{Newton's method.} To solve $f(x)=0$ for a differentiable real function
 $f$, start from a point $x_0$, replace the graph of $f$ by its tangent at
@@ -505,8 +502,7 @@ the square of the previous one.}
 \end{figure}
 
 The proof gives the rate $\abs{x_n-x^*}\le2^{-n}\abs{x_0-x^*}\le2^{-n}r$
-(proposition ``Each iteration multiplies the error by at most $k$'',
-p.~\pageref{fixed-points-baire:prop:error}). The convergence is in fact much
+(\cref{fixed-points-baire:prop:error}). The convergence is in fact much
 faster: since $N'(x^*)=0$, the contraction constant of $N$ on smaller and
 smaller intervals around $x^*$ tends to $0$. For $f(x)=x^2-2$ and $x^*=\sqrt2$
 this can be computed:
@@ -616,7 +612,7 @@ and by induction on $k$,
 $\norm{V_k-V^*}_\infty\le\gamma^k\norm{V_0-V^*}_\infty$.
 \end{proof}
 
-\begin{example*}[One state, two states]
+\begin{example}[One state, two states]
 \emph{One state $s$, two actions.} Both actions leave the state unchanged; their
 rewards are $1$ and $0$. Then
 $TV=\max\{1+\gamma V,\ 0+\gamma V\}=1+\gamma V$ (writing $V$ for the number
@@ -645,7 +641,7 @@ has the larger immediate reward; from the third step on, by ``move''. The fixed
 point is $V^*=(18,20)$, since $2+0.9\cdot20=20$ and
 $\max\{1+0.9\cdot18,\ 0.9\cdot20\}=\max\{17.2,\,18\}=18$: in the state $1$ it is
 better to give up the reward $1$ and to move.
-\end{example*}
+\end{example}
 
 \begin{mlthread}[Value iteration and Q-learning]
 \Cref{fixed-points-baire:thm:bellman} is the mathematical core of dynamic
@@ -907,7 +903,7 @@ by \cref{fixed-points-baire:thm:banach}, $H$ has a unique fixed point $K$,
 and $H^j(A)\to K$ for every $A\in\mathcal F(\R^n)$.
 \end{proof}
 
-\begin{example*}[The Cantor set is a fixed point]
+\begin{example}[The Cantor set is a fixed point]
 On $\R$, let $f_1(x)=\frac x3$ and $f_2(x)=\frac{x+2}3$, two contractions
 with constant $\frac13$; so $H(A)=\cl{f_1(A)\cup f_2(A)}$ is a contraction of
 $\mathcal F(\R)$ with constant $\frac13$. Let $I_j$ be the stages of the
@@ -960,9 +956,7 @@ $I_j=H^j([0,1])\to K$ (see also \cref{boundedness:exr:hausdorff-limit}).
 The second fact is that the starting set does not matter: from $A=\{0\}$, the iterates
 $H(A)=\{0,\frac23\}$, $H^2(A)=\{0,\frac29,\frac23,\frac89\}$, \dots\ are
 finite sets, and they converge to the same $K$
-(\cref{fixed-points-baire:fig:cantor-iterates}). The proposition ``Each
-iteration multiplies the error by at most $k$''
-(p.~\pageref{fixed-points-baire:prop:error}) gives the speed:
+(\cref{fixed-points-baire:fig:cantor-iterates}). \Cref{fixed-points-baire:prop:error} gives the speed:
 $h(\{0\},K)=\sup_{x\in K}\abs x=1$, because $0\in K\subset[0,1]$ and $1\in K$;
 so $h(H^j(\{0\}),K)\le3^{-j}$.
 
@@ -1052,7 +1046,7 @@ different, the limit is the same: the Cantor set $K$.}
 \label{fixed-points-baire:fig:cantor-iterates}
 \end{figure}
 \end{keeptogether}
-\end{example*}
+\end{example}
 
 The three maps $x\mapsto\frac12(x+c)$ of $\R^2$, with $c$ a vertex of a
 triangle, give in the same way the Sierpiński triangle
@@ -1608,8 +1602,8 @@ in other terms, when there is no ball in which $A$ is dense. The most
 concrete form is (iv) of the next proposition: in every ball there is room for a
 smaller ball that does not meet $A$ at all.
 
-\begin{proposition*}[Elementary facts on nowhere dense and meagre sets]
-\pagelabel{fixed-points-baire:prop:elementary}
+\begin{proposition}[Elementary facts on nowhere dense and meagre sets]
+\label{fixed-points-baire:prop:elementary}
 Let $X$ be a metric space.
 \begin{enumerate}[label=(\roman*)]
   \item A subset of a nowhere dense set is nowhere dense, and a subset of a
@@ -1620,7 +1614,7 @@ Let $X$ be a metric space.
   \item A set $A\subset X$ is nowhere dense if and only if every ball of $X$
         contains a ball that does not meet $A$.
 \end{enumerate}
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 (i) If $A$ is nowhere dense and $B\subset A$,
@@ -1691,7 +1685,7 @@ the interval $(\frac16,\frac15)$, which misses $A$.}
 \label{fixed-points-baire:fig:nowhere-dense}
 \end{figure}
 
-\begin{example*}[Nowhere dense and meagre sets]
+\begin{example}[Nowhere dense and meagre sets]
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item In $\R$, finite sets and $\Z$ are closed and contain no interval,
@@ -1711,7 +1705,7 @@ the interval $(\frac16,\frac15)$, which misses $A$.}
         every set is open: the interior of $\Z$ in $\Z$ is $\Z$. Likewise a
         line is nowhere dense in $\R^2$ and not in itself.
 \end{enumerate}
-\end{example*}
+\end{example}
 
 \begin{theorem}[Baire]
 \label{fixed-points-baire:thm:baire}
@@ -1730,8 +1724,7 @@ A finite list $U_1,\dots,U_m$ or $F_1,\dots,F_m$ is included: repeat its last
 set. Statements (i) and (iii) say the same thing in two languages: (i) in terms
 of large sets, the dense open sets, (iii) in terms of small sets, the nowhere
 dense sets; the closed nowhere dense sets are exactly the complements of the
-dense open sets (proposition ``Elementary facts on nowhere dense and meagre
-sets'', p.~\pageref{fixed-points-baire:prop:elementary}). Statement (ii) says
+dense open sets (\cref{fixed-points-baire:prop:elementary}). Statement (ii) says
 that a non-empty complete space is not meagre in itself: it is the last part of
 (iii), in the form that is used most often. For example, in $\R$ with the open
 dense sets $U_n=\R\setminus\{q_n\}$, where $q_1,q_2,\dots$ are the rationals,
@@ -1823,9 +1816,7 @@ $n\ge1$, $x\in C_{n+1}\subset U_{n+1}$. So $x\in W\cap\bigcap_nU_n$. As $W$
 was an arbitrary non-empty open set, $\bigcap_nU_n$ is dense.
 
 (ii) Suppose, to the contrary, that every $F_n$ has empty interior. Then
-each $U_n=X\setminus F_n$ is open, and dense by (iii) of the proposition
-``Elementary facts on nowhere dense and meagre sets''
-(p.~\pageref{fixed-points-baire:prop:elementary}). By~(i), $\bigcap_nU_n$ is
+each $U_n=X\setminus F_n$ is open, and dense by (iii) of \cref{fixed-points-baire:prop:elementary}. By~(i), $\bigcap_nU_n$ is
 dense. But
 \[
   \bigcap_nU_n=X\setminus\bigcup_nF_n=X\setminus X=\varnothing,
@@ -1878,8 +1869,8 @@ have a common point in every non-empty complete space.
 with empty interior; neither set is closed.
 \end{pitfall}
 
-\begin{example*}[In a single space, (ii) is weaker than (i)]
-\pagelabel{fixed-points-baire:ex:weaker}
+\begin{example}[In a single space, (ii) is weaker than (i)]
+\label{fixed-points-baire:ex:weaker}
 Let $X=(\Q\cap[0,1])\cup\{2\}$, a subspace of $\R$; $X$ is not complete, since
 $X$ is not closed in $\R$ (\cref{completeness:thm:subsets}~(i)). The conclusion
 of (ii) holds in $X$: if $X=\bigcup_nF_n$, the point $2$ lies in some $F_n$, and
@@ -1888,7 +1879,7 @@ of (i) fails: for $q\in\Q\cap[0,1]$, the set $U_q=X\setminus\{q\}$ is open, and
 dense because every ball about $q$ contains other rationals of $[0,1]$; but the
 intersection of these countably many sets is $\{2\}$, which is not dense
 in $X$.
-\end{example*}
+\end{example}
 
 % =====================================================================
 \section{Applications of Baire's theorem}
@@ -2312,8 +2303,8 @@ boundedness. This is one of the pillars of functional analysis; \funcanbook{}
 uses it, for example, to show that the Fourier series of some
 continuous functions diverge at a point.
 
-\begin{example*}[Completeness of $V$ cannot be dropped]
-\pagelabel{fixed-points-baire:ex:ubp-incomplete}
+\begin{example}[Completeness of $V$ cannot be dropped]
+\label{fixed-points-baire:ex:ubp-incomplete}
 Let $V$ be the space of real sequences $x=(x_1,x_2,\dots)$ with only finitely
 many non-zero terms, with the norm $\norm x_\infty=\max_i\abs{x_i}$, and let
 $T_n\colon V\to\R$,
@@ -2323,7 +2314,7 @@ non-zero term is $x_n=1$. For a fixed $x\in V$, $x_n=0$ for all large $n$,
 so $\sup_n\abs{T_nx}$ is the maximum of finitely many numbers, and is
 finite. So the family $\{T_n\}$ is pointwise bounded, while
 $\sup_n\norm{T_n}=\infty$. By the theorem, $V$ cannot be complete.
-\end{example*}
+\end{example}
 
 % =====================================================================
 \begin{sources}

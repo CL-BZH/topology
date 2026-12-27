@@ -55,8 +55,8 @@ The members of a base are called \emph{basic open sets}. The empty set is
 the union of the empty subfamily of $\mathcal B$ (a union of no sets at
 all), so $\varnothing$ never has to belong to a base.
 
-\begin{example*}[A base of a topology on three points]
-\pagelabel{bases-neighbourhoods:ex:three-point-base}
+\begin{example}[A base of a topology on three points]
+\label{bases-neighbourhoods:ex:three-point-base}
 Let $X=\{a,b,c\}$ with the topology
 $\{\varnothing,\{a\},\{b\},\{a,b\},X\}$. The family
 $\mathcal B=\{\{a\},\{b\},X\}$ is a base
@@ -100,21 +100,21 @@ base, because it is the union of $\{a\}$ and $\{b\}$.}
 \label{bases-neighbourhoods:fig:three-point-base}
 \end{figure}
 \end{keeptogether}
-\end{example*}
+\end{example}
 
 To show that a family is a base, one seldom writes an open set as a union. One
 takes a point of the open set and looks for a member of the family that fits
 between the two.
 
-\begin{proposition*}[Base, pointwise form]
-\pagelabel{bases-neighbourhoods:box:pointwise}
+\begin{proposition}[Base, pointwise form]
+\label{bases-neighbourhoods:prop:pointwise}
 A family $\mathcal B$ of open sets of $(X,\topo)$ is a base of $\topo$ if and
 only if
 \[
   \text{for every open set }U\text{ and every }x\in U\text{ there is }
   B\in\mathcal B\text{ with }x\in B\subset U .
 \]
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Suppose $\mathcal B$ is a base, and let $U$ be open and $x\in U$. Then
@@ -128,8 +128,7 @@ in $B_x$, and $\bigcup_{x\in U}B_x\subset U$ because each $B_x$ is; hence
 $U=\bigcup_{x\in U}B_x$ is a union of members of $\mathcal B$.
 \end{proof}
 
-In the example ``A base of a topology on three points''
-(p.~\pageref{bases-neighbourhoods:ex:three-point-base}), for $U=\{a,b\}$ and
+In \cref{bases-neighbourhoods:ex:three-point-base}, for $U=\{a,b\}$ and
 $x=b$ the set $B=\{b\}$ satisfies $x\in B\subset U$; for $U=X$ and $x=c$, only
 $B=X$ is possible.
 
@@ -204,8 +203,7 @@ $x\in B_x\subset B_i\cap B'_j$; so $B_i\cap B'_j=\bigcup_{x\in B_i\cap
 B'_j}B_x$ is a union of members of $\mathcal B$. By Step~1, the union
 $U\cap V$ of these sets is in $\topo_{\mathcal B}$. So the intersection of
 two members of $\topo_{\mathcal B}$ is a member, which is enough for (T3)
-(``Two sets are enough for (T3)'',
-p.~\pageref{topological-spaces:par:two-sets}). Thus
+(\cref{topological-spaces:prop:two-sets}). Thus
 $\topo_{\mathcal B}$ is a topology; $\mathcal B\subset\topo_{\mathcal B}$,
 and every member of $\topo_{\mathcal B}$ is a union of members of
 $\mathcal B$, so $\mathcal B$ is a base of $\topo_{\mathcal B}$.
@@ -484,8 +482,8 @@ Every base of $\topo$ is also a subbase of $\topo$: the finite intersections of
 its members are open, and the members themselves, which form a base, are among
 them. A subbase can be a base or not; in the first example below, it is not one.
 
-\begin{example*}[Three subbases]
-\pagelabel{bases-neighbourhoods:ex:subbases}
+\begin{example}[Three subbases]
+\label{bases-neighbourhoods:ex:subbases}
 \begin{enumerate}[label=(\alph*)]
   \item \emph{Three points.} On $X=\{a,b,c\}$, let
         $\mathcal S=\{\{a,b\},\{b,c\}\}$, the family of the
@@ -540,7 +538,7 @@ The dashed lines are not part of the strips.}
 \end{figure}
 \end{keeptogether}
 \end{enumerate}
-\end{example*}
+\end{example}
 
 The strips of (c) are the sets $\pi_1^{-1}((a,b))$ and $\pi_2^{-1}((c,d))$,
 where $\pi_1(x_1,x_2)=x_1$ and $\pi_2(x_1,x_2)=x_2$ are the two coordinate maps.
@@ -603,8 +601,8 @@ show.
         $[x,x+\frac1n)\subset[a,b)\subset N$.
 \end{itemize}
 
-\begin{example*}[Neighbourhood bases at one point in several topologies]
-\pagelabel{bases-neighbourhoods:ex:nbhd-bases}
+\begin{example}[Neighbourhood bases at one point in several topologies]
+\label{bases-neighbourhoods:ex:nbhd-bases}
 
 \begin{keeptogether}
 \Cref{bases-neighbourhoods:fig:nbhd-bases} shows neighbourhood bases at the
@@ -655,18 +653,16 @@ has no end on the right.}
   \item \emph{Discrete topology:} the single set $\{0\}$, which is open and is
         contained in every neighbourhood of $0$.
 \end{itemize}
-One set is also enough at each point of a finite space. In the example ``A base
-of a topology on three points''
-(p.~\pageref{bases-neighbourhoods:ex:three-point-base}), $\{\{a\}\}$,
+One set is also enough at each point of a finite space. In \cref{bases-neighbourhoods:ex:three-point-base}, $\{\{a\}\}$,
 $\{\{b\}\}$ and $\{X\}$ are neighbourhood bases at $a$, $b$ and $c$.
-\end{example*}
+\end{example}
 
 Closures and interiors, described by neighbourhoods in
 \cref{topological-spaces:prop:closure}, can be tested on a neighbourhood
 base.
 
-\begin{proposition*}[Closure and interior by a neighbourhood base]
-\pagelabel{bases-neighbourhoods:prop:closure-base}
+\begin{proposition}[Closure and interior by a neighbourhood base]
+\label{bases-neighbourhoods:prop:closure-base}
 Let $\mathcal B_x$ be a neighbourhood base at a point $x$ of a topological
 space $X$, and let $A\subset X$.
 \begin{enumerate}[label=(\roman*)]
@@ -674,7 +670,7 @@ space $X$, and let $A\subset X$.
   \item $x\in\interior A$ if and only if some $B\in\mathcal B_x$ is contained
         in $A$.
 \end{enumerate}
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 (i) Suppose $x\in\cl A$ and let $B\in\mathcal B_x$. The neighbourhood $B$
@@ -712,8 +708,7 @@ Since $A\subset\cl A$, the closure of $(0,1)$ in the Sorgenfrey line is $[0,1)$.
 The point $1$ is no longer near $A$, because $A$ lies on its left.
 
 The open sets are the sets that are neighbourhoods of each of their points
-(``Open sets through neighbourhoods'',
-p.~\pageref{topological-spaces:par:open-nbhd}); so the neighbourhoods determine
+(\cref{topological-spaces:prop:open-nbhd}); so the neighbourhoods determine
 the topology. Can we also start from them? Suppose that we assign to each point
 $x$ a family of sets that we wish to call the neighbourhoods of $x$. The next
 theorem gives the conditions under which a topology has exactly these
@@ -806,8 +801,7 @@ contains the $\topo$-open set $U$, which contains $x$: $N$ is a
 $\topo$-neighbourhood of $x$.
 
 \emph{Step 4: uniqueness.} In any topology, the open sets are exactly the
-sets that are neighbourhoods of each of their points (``Open sets through
-neighbourhoods'', p.~\pageref{topological-spaces:par:open-nbhd}). So two
+sets that are neighbourhoods of each of their points (\cref{topological-spaces:prop:open-nbhd}). So two
 topologies with the
 same neighbourhood systems have the same open sets.
 \end{proof}
@@ -815,8 +809,8 @@ same neighbourhood systems have the same open sets.
 Without (N4), the rule of the theorem still gives a topology, since Step~2 uses
 only (N1)--(N3), but its neighbourhoods can be other sets than the chosen ones.
 
-\begin{example*}[Three points, without (N4)]
-\pagelabel{bases-neighbourhoods:ex:without-n4}
+\begin{example}[Three points, without (N4)]
+\label{bases-neighbourhoods:ex:without-n4}
 On $X=\{a,b,c\}$, assign to $a$ all the sets containing $\{a,b\}$, to $b$ all
 the
 sets containing $\{b,c\}$, and to $c$ all the sets containing $\{c\}$:
@@ -872,7 +866,7 @@ is $X$.}
 \label{bases-neighbourhoods:fig:without-n4}
 \end{figure}
 \end{keeptogether}
-\end{example*}
+\end{example}
 
 % =====================================================================
 \section{Countability}
@@ -1230,8 +1224,8 @@ are disjoint, so there are only countably many such points.}
 second countable.
 \end{proof}
 
-\begin{example*}[The countability properties of six spaces]
-\pagelabel{bases-neighbourhoods:ex:table}
+\begin{example}[The countability properties of six spaces]
+\label{bases-neighbourhoods:ex:table}
 The table collects the examples of this chapter. In the second, fourth and fifth
 rows, the set is uncountable.
 
@@ -1258,7 +1252,7 @@ is
 for second countable, separable and Lindelöf agree, as
 \cref{bases-neighbourhoods:thm:metric} says. In each of the last three rows they
 do not agree, so the space is not metrizable.
-\end{example*}
+\end{example}
 
 \Needspace{11\baselineskip}
 \begin{keyidea}

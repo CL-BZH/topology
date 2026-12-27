@@ -123,11 +123,11 @@ $f^{-1}(V)$ is open in $X$ for every open $V\subset Y$, and
 $f(x)$, $f^{-1}(N)$ is a neighbourhood of $x$.
 \end{definition}
 
-\begin{proposition*}[Continuous means continuous at every point]
-\pagelabel{convergence-nets:par:continuous-pointwise}
+\begin{proposition}[Continuous means continuous at every point]
+\label{convergence-nets:prop:continuous-pointwise}
 A map $f\colon X\to Y$ between topological spaces is continuous if and only
 if it is continuous at every point of $X$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Suppose $f$ is continuous, and let $x\in X$ and $N\in\nbhd(f(x))$. There is
@@ -136,23 +136,21 @@ $x$, and is contained in $f^{-1}(N)$. So $f^{-1}(N)$ is a neighbourhood of
 $x$. Conversely, suppose $f$ is continuous at every point, and let $V\subset Y$
 be open. For each $x\in f^{-1}(V)$, the open set $V$ is a neighbourhood of
 $f(x)$, so $f^{-1}(V)$ is a neighbourhood of $x$. Thus $f^{-1}(V)$ is a
-neighbourhood of each of its points; therefore $f^{-1}(V)$ is open (``Open
-sets through neighbourhoods'',
-p.~\pageref{topological-spaces:par:open-nbhd}).
+neighbourhood of each of its points; therefore $f^{-1}(V)$ is open (\cref{topological-spaces:prop:open-nbhd}).
 \end{proof}
 
 \Cref{ch:continuous-maps} studies continuous maps in detail. Two
 implications hold in every topological space.
 
-\begin{proposition*}[What sequences tell in every space]
-\pagelabel{convergence-nets:prop:sequences-every-space}
+\begin{proposition}[What sequences tell in every space]
+\label{convergence-nets:prop:sequences-every-space}
 Let $X$ and $Y$ be topological spaces, $A\subset X$ and $x\in X$.
 \begin{enumerate}[label=(S\arabic*)]
   \item If $a_n\in A$ for all $n$ and $a_n\to x$, then $x\in\cl A$.
   \item If $f\colon X\to Y$ is continuous at $x$ and $x_n\to x$, then
         $f(x_n)\to f(x)$.
 \end{enumerate}
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 (S1) Every open set $U$ containing $x$ contains a tail of the sequence
@@ -322,8 +320,8 @@ $\alpha_0$''. The relation need not be a total order: two indices may be
 incomparable, as in the next example. Also, $\alpha\le\beta\le\alpha$ does not
 force $\alpha=\beta$ (\cref{convergence-nets:ex:nets}~(d) has such indices).
 
-\begin{example*}[A net that is not a sequence]
-\pagelabel{convergence-nets:ex:grid}
+\begin{example}[A net that is not a sequence]
+\label{convergence-nets:ex:grid}
 Let $D=\N\times\N$, with $(m,n)\le(m',n')$ when $m\le m'$ and $n\le n'$. The
 relation is reflexive and transitive because $\le$ on $\N$ is. The indices
 $(1,2)$ and $(2,1)$ are not comparable; $(2,2)$ is an upper bound of both, and
@@ -369,7 +367,7 @@ upwards; all the values there are at most $\frac23<1$.}
 The infinitely many indices $(1,n)$ have $x_{(1,n)}=1+\frac1n>1$, and none of
 them is beyond $(3,3)$. So, for a net, ``for all $\alpha\ge\alpha_0$'' does not
 mean ``for all indices except finitely many'', as it does for a sequence.
-\end{example*}
+\end{example}
 
 As for sequences, convergence of a net to $x$ can be tested on the open sets
 containing $x$, or on a neighbourhood base at $x$: each neighbourhood of $x$
@@ -377,14 +375,14 @@ contains such a set. When several conditions must hold at the same time, the
 upper bounds do for a net what the maximum of several integers does for a
 sequence.
 
-\begin{proposition*}[Common upper bounds]
-\pagelabel{convergence-nets:par:upper-bounds}
+\begin{proposition}[Common upper bounds]
+\label{convergence-nets:prop:upper-bounds}
 Let $D$ be a directed set and $\alpha_1,\dots,\alpha_n\in D$, $n\ge1$. There
 is $\gamma\in D$ with $\alpha_j\le\gamma$ for $j=1,\dots,n$. If moreover
 $P_1,\dots,P_n$ are properties of the elements of $D$ and $P_j$ holds for all
 $\alpha\ge\alpha_j$, then $P_1,\dots,P_n$ all hold for every
 $\alpha\ge\gamma$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 For $n=1$, take $\gamma=\alpha_1$. Let $n\ge2$, and suppose that
@@ -550,12 +548,12 @@ partitions need not be comparable, but they always have a common refinement.}
 \end{enumerate}
 \end{example}
 
-\begin{proposition*}[The integral is the limit of the net of Riemann sums]
-\pagelabel{convergence-nets:prop:riemann}
+\begin{proposition}[The integral is the limit of the net of Riemann sums]
+\label{convergence-nets:prop:riemann}
 Let $a<b$, let $f\colon[a,b]\to\R$ be bounded and $I\in\R$. With the notation
 of \cref{convergence-nets:ex:nets}~(d), $f$ is integrable with integral $I$
 if and only if the net $(S(f,P))_P$ converges to $I$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Suppose that $f$ is integrable with integral $I$, let $\eps>0$, and choose
@@ -660,8 +658,8 @@ $z_{(N,M)}\in M\subset M_0$. So this net has two distinct limits.
 
 In a Hausdorff space one may therefore write $\lim_\alpha x_\alpha=x$.
 
-\begin{example*}[The net that sequences could not replace]
-\pagelabel{convergence-nets:ex:cocountable-net}
+\begin{example}[The net that sequences could not replace]
+\label{convergence-nets:ex:cocountable-net}
 Let $X$ be $\R$ with the cocountable topology and $A=\R\setminus\{0\}$. Let $D$
 be the set of all countable subsets $C$ of $\R$, ordered by inclusion:
 $C\le C'$ when $C\subset C'$. An upper bound of $C$ and $C'$ is $C\cup C'$,
@@ -679,7 +677,7 @@ In particular, this net in $A$ converges to $0$, which no sequence in $A$ does
 (\cref{convergence-nets:ex:fail}~(a)). It also has more than one limit, so by
 \cref{convergence-nets:thm:nets}~(iv) the space $X$ is not Hausdorff; the
 sequences, which have at most one limit in $X$, could not show it.
-\end{example*}
+\end{example}
 
 The sequence $x_n=(-1)^n(1-\frac1n)$ of real numbers has no limit, but its even
 terms approach $1$ and its odd terms approach $-1$. In Part~I such points were
@@ -707,8 +705,8 @@ which need not be injective or increasing. A subsequence $(x_{n_k})$ of a
 sequence is a subnet, with $E=\N$ and $h(k)=n_k$: as $n_1<n_2<\cdots$ are
 integers, $n_k\ge k$, so $h(k)\ge m$ for all $k\ge m$.
 
-\begin{example*}[Two subnets that are not subsequences]
-\pagelabel{convergence-nets:ex:subnets}
+\begin{example}[Two subnets that are not subsequences]
+\label{convergence-nets:ex:subnets}
 Let $(x_n)$ be a sequence, that is, a net with $D=\N$.
 \begin{enumerate}[label=(\alph*)]
   \item Let $E=\N$, and let $h$ exchange the integers two by two: $h(1)=2$,
@@ -758,7 +756,7 @@ converge to $0$, like the sequence.}
 \label{convergence-nets:fig:subnet}
 \end{figure}
 \end{keeptogether}
-\end{example*}
+\end{example}
 
 \begin{remark*}[The word ``cofinal'']
 \pagelabel{convergence-nets:rem:cofinal}
@@ -776,13 +774,13 @@ $1,\frac12,1,\frac14,1,\frac16,\dots$, and does not converge to $0$, although
 $x_n\to0$. The strong condition is what makes the next result true.
 \end{remark*}
 
-\begin{proposition*}[A limit is a cluster point, and the limit of every
+\begin{proposition}[A limit is a cluster point, and the limit of every
 subnet]
-\pagelabel{convergence-nets:prop:limit-subnet}
+\label{convergence-nets:prop:limit-subnet}
 Let $(x_\alpha)_{\alpha\in D}$ be a net in a topological space $X$ that
 converges to $x\in X$. Then $x$ is a cluster point of the net, and every
 subnet converges to $x$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Let $N$ be a neighbourhood of $x$, and take $\alpha_1\in D$ with $x_\alpha\in
@@ -879,9 +877,7 @@ $x_{h(\alpha,M)}=x_\alpha\in M\subset N$.
 
 \begin{pitfall}[Subnets are not subsequences]
 A subnet of a sequence need not be a subsequence: its index set can be
-larger than $\N$, and $h$ need not be increasing or injective (the example
-``Two subnets that are not subsequences'',
-p.~\pageref{convergence-nets:ex:subnets}, and
+larger than $\N$, and $h$ need not be increasing or injective (\cref{convergence-nets:ex:subnets}, and
 \cref{convergence-nets:exr:subnet}). In a metric space, a cluster point
 of a sequence in the present sense is the limit of a subsequence, so the
 definition agrees with that of Part~I (\cref{convergence:thm:cluster},
@@ -926,8 +922,8 @@ $\varnothing$ is not. One may think of the members of a filter as the subsets
 of $X$ that count as ``large''. A finite set shows what the three conditions
 ask.
 
-\begin{example*}[Filters on a set of three points]
-\pagelabel{convergence-nets:ex:three-points}
+\begin{example}[Filters on a set of three points]
+\label{convergence-nets:ex:three-points}
 Let $X=\{1,2,3\}$.
 \begin{enumerate}[label=(\alph*)]
   \item The four sets that contain $1$ form a filter
@@ -997,7 +993,7 @@ are missing.}
 \label{convergence-nets:fig:filters}
 \end{figure}
 \end{keeptogether}
-\end{example*}
+\end{example}
 
 \Needspace{7\baselineskip}
 \phantomsection\label{convergence-nets:par:three-filters}%
@@ -1203,8 +1199,7 @@ of limits of sequences in $(0,1)$.
 Let $E=\N\times\N$ with $(m,n)\le(m',n')$ if and only if $m\le m'$ and $n\le
 n'$, and $h(m,n)=m+n$. Show that $(x_{h(\beta)})_{\beta\in E}$ is a subnet of
 any sequence $(x_n)$, and that it is not a subsequence.
-\hint{$E$ is the directed set of the example ``A net that is not a sequence''
-(p.~\pageref{convergence-nets:ex:grid}). Given $m_0\in\N$, find an index beyond
+\hint{$E$ is the directed set of \cref{convergence-nets:ex:grid}. Given $m_0\in\N$, find an index beyond
 which $m+n\ge m_0$. For the last question, compare $h(1,2)$ and $h(2,1)$.}
 \end{exercise}
 
@@ -1238,8 +1233,7 @@ a net $(f_\alpha)$ converges to $f$ in $X$ if and only if $f_\alpha(t)\to f(t)$
 for every $t$.
 \hint{a neighbourhood of $f$ contains a finite intersection of sets of the
 subbase, which restricts the values at finitely many points $t_1,\dots,t_k$
-only; use the proposition ``Common upper bounds''
-(p.~\pageref{convergence-nets:par:upper-bounds}).}
+only; use \cref{convergence-nets:prop:upper-bounds}.}
 \end{exercise}
 
 \begin{exercise}[Ultrafilters]

@@ -74,9 +74,7 @@ We prove (i)$\Leftrightarrow$(ii),
 (i)$\Leftrightarrow$(iii)$\Leftrightarrow$(iv), (i)$\Leftrightarrow$(v) and
 (ii)$\Leftrightarrow$(vi).
 
-(i)$\Leftrightarrow$(ii) is the proposition ``Continuous means
-continuous at every point''
-(p.~\pageref{convergence-nets:par:continuous-pointwise}).
+(i)$\Leftrightarrow$(ii) is \cref{convergence-nets:prop:continuous-pointwise}.
 
 (i)$\Leftrightarrow$(iii). For $B\subset Y$, $f^{-1}(Y\setminus
 B)=X\setminus f^{-1}(B)$. Suppose (i), and let $F$ be closed in $Y$. Then
@@ -120,11 +118,10 @@ If $X$ is first countable, nets can be replaced by sequences in (vi)
 saves work: to prove that a map into $\R$, into a product or into a function
 space is continuous, one checks the preimages of a few simple sets only.
 
-\begin{example*}[The criteria on three points]
-\pagelabel{continuous-maps:ex:three-points}
+\begin{example}[The criteria on three points]
+\label{continuous-maps:ex:three-points}
 Let $X=\{a,b,c\}$ with the topology $\{\varnothing,\{a\},\{a,b\},X\}$, for which
-$\cl{\{a\}}=X$ and $\cl{\{b\}}=\{b,c\}$ (``Closures in a three-point space'',
-p.~\pageref{topological-spaces:ex:three-point}). Consider two maps $X\to X$:
+$\cl{\{a\}}=X$ and $\cl{\{b\}}=\{b,c\}$ (\cref{topological-spaces:ex:three-point}). Consider two maps $X\to X$:
 \[
   f(a)=a,\ f(b)=a,\ f(c)=b;\qquad\qquad g(a)=b,\ g(b)=a,\ g(c)=c .
 \]
@@ -181,7 +178,7 @@ $\{a\}$ under $g$ (red) is not open.}
 \label{continuous-maps:fig:three-points}
 \end{figure}
 \end{keeptogether}
-\end{example*}
+\end{example}
 
 \begin{pitfall}[Preimages, not images]
 Some continuous maps send open sets to open sets and closed sets to closed
@@ -443,8 +440,8 @@ A homeomorphism therefore matches the open sets of $X$ with the open sets
 of $Y$, one to one: $U\mapsto f(U)$ is a bijection from the topology of $X$
 onto the topology of $Y$, with inverse $V\mapsto f^{-1}(V)$.
 
-\begin{example*}[Homeomorphic, with different topologies]
-\pagelabel{continuous-maps:ex:two-points}
+\begin{example}[Homeomorphic, with different topologies]
+\label{continuous-maps:ex:two-points}
 On $X=\{a,b\}$, let $\topo_1=\{\varnothing,\{a\},X\}$ and
 $\topo_2=\{\varnothing,\{b\},X\}$. The identity $(X,\topo_1)\to(X,\topo_2)$ is not
 continuous, because $\{b\}\notin\topo_1$. But the map $s$ that exchanges $a$ and
@@ -457,13 +454,13 @@ the open sets, not necessarily the identity.
 With the discrete topology, $X$ has four open sets. A homeomorphism gives a
 bijection between the topologies; therefore $X$ with the discrete topology is
 not homeomorphic to $(X,\topo_1)$, which has three open sets.
-\end{example*}
+\end{example}
 
-\begin{proposition*}[Being homeomorphic is an equivalence relation]
-\pagelabel{continuous-maps:prop:equivalence}
+\begin{proposition}[Being homeomorphic is an equivalence relation]
+\label{continuous-maps:prop:equivalence}
 For all topological spaces $X$, $Y$, $Z$: $X\cong X$; if $X\cong Y$, then
 $Y\cong X$; if $X\cong Y$ and $Y\cong Z$, then $X\cong Z$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 The identity of $X$ is continuous and equal to its inverse, so it is a
@@ -1002,11 +999,11 @@ of $\gamma$ is not continuous, and $\gamma$ is not an embedding.}
 The definition asks for the continuity of the inverse on $f(X)$. The next
 proposition gives two conditions on $f$ that are often easier to verify.
 
-\begin{proposition*}[Open or closed continuous injections are embeddings]
-\pagelabel{continuous-maps:prop:open-injection}
+\begin{proposition}[Open or closed continuous injections are embeddings]
+\label{continuous-maps:prop:open-injection}
 Let $f\colon X\to Y$ be a continuous injection between topological spaces. If
 $f$ is open, or if $f$ is closed, then $f$ is an embedding.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 By \cref{continuous-maps:prop:building}~(ii), $f$
@@ -1105,8 +1102,8 @@ topology are the unions of finite intersections
 \]
 with $X$ as the empty intersection ($k=0$).
 
-\begin{example*}[One map, then two, on three points]
-\pagelabel{continuous-maps:ex:initial-finite}
+\begin{example}[One map, then two, on three points]
+\label{continuous-maps:ex:initial-finite}
 Let $X=\{1,2,3\}$, and let $f_1,f_2\colon X\to\R$ have the values
 \[
   f_1(1)=0,\ f_1(2)=0,\ f_1(3)=1;\qquad\qquad f_2(1)=0,\ f_2(2)=1,\ f_2(3)=1 .
@@ -1120,7 +1117,7 @@ does not distinguish.
 For $f_2$ the preimages are $\varnothing$, $\{1\}$, $\{2,3\}$ and $X$. The
 initial topology of the pair $f_1,f_2$ contains $\{1\}$, $\{3\}$ and
 $\{1,2\}\cap\{2,3\}=\{2\}$, hence all their unions: it is the discrete topology.
-\end{example*}
+\end{example}
 
 On $\R^2$, the projections $\pi_1(x,y)=x$ and $\pi_2(x,y)=y$ give the usual
 topology: the sets $\pi_1^{-1}((a,b))=(a,b)\times\R$ and
@@ -1129,11 +1126,11 @@ $\pi_2^{-1}((c,d))=\R\times(c,d)$ are the strips of
 topology (\cref{bases-neighbourhoods:sec:subbases}); and for the other open sets
 $V$ of $\R$, the sets $\pi_1^{-1}(V)$ and $\pi_2^{-1}(V)$ are unions of strips.
 
-\begin{proposition*}[The coarsest topology making the $f_i$ continuous]
-\pagelabel{continuous-maps:par:coarsest}
+\begin{proposition}[The coarsest topology making the $f_i$ continuous]
+\label{continuous-maps:prop:coarsest}
 Every $f_i$ is continuous for the initial topology, and the initial topology
 is contained in every topology on $X$ for which every $f_i$ is continuous.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 By the definition of continuity, a topology $\topo$ on $X$ makes every $f_i$

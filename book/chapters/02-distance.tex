@@ -60,11 +60,11 @@ The definition speaks of \emph{the} least upper bound and of \emph{the}
 greatest lower bound. The next result shows that there is always exactly one
 of each.
 
-\begin{proposition*}[Suprema and infima exist and are unique]
-\pagelabel{distance:prop:sup-exists}
+\begin{proposition}[Suprema and infima exist and are unique]
+\label{distance:prop:sup-exists}
 Every set $T\subset[-\infty,+\infty]$, empty or not, has exactly one least
 upper bound and exactly one greatest lower bound in $[-\infty,+\infty]$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 \emph{Uniqueness.} If $c$ and $c'$ are least upper bounds of $T$, then
@@ -157,8 +157,8 @@ Property (ii) starts from a known infimum. To \emph{find} an infimum, we need
 the converse: which two facts have to be shown to conclude that $\inf T$ is a
 given number $m$?
 
-\begin{proposition*}[How to show that a number is an infimum or a supremum]
-\pagelabel{distance:prop:recognize}
+\begin{proposition}[How to show that a number is an infimum or a supremum]
+\label{distance:prop:recognize}
 Let $T\subset[-\infty,+\infty]$ and $m,M\in\R$.
 \begin{enumerate}[label=(\alph*)]
   \item $\inf T=m$ if and only if $m\le t$ for every $t\in T$ and, for every
@@ -166,7 +166,7 @@ Let $T\subset[-\infty,+\infty]$ and $m,M\in\R$.
   \item $\sup T=M$ if and only if $t\le M$ for every $t\in T$ and, for every
         $\eps>0$, there is $t\in T$ with $t>M-\eps$.
 \end{enumerate}
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 (a) If $\inf T=m$, the first condition holds because $m$ is a lower bound of
@@ -561,8 +561,8 @@ So $m$ is a lower bound of $\{d(x,z):z\in U\}$, and $m\le\dist(x,U)$ by
 are, both sides are $+\infty$.)
 \end{proof}
 
-\begin{example*}[The graph of a distance on the line]
-\pagelabel{distance:ex:graph}
+\begin{example}[The graph of a distance on the line]
+\label{distance:ex:graph}
 In $\R$, let $S=[0,1]\cup\{3\}$. First we compute the distance to $[0,1]$. If
 $x<0$, every $a\in[0,1]$ has $\abs{x-a}=a-x\ge-x$, with equality for $a=0$; if
 $x>1$, every $a\in[0,1]$ has $\abs{x-a}=x-a\ge x-1$, with equality for $a=1$.
@@ -599,15 +599,15 @@ points $a$ and $b$ the height changes by at most $\abs{a-b}$, as
   \draw[densely dotted] (2,1) -- (2,0) node[below=3pt,font=\small] {$2$};
   \fill[bookdef] (2,1) circle (1.4pt) node[left=3pt,font=\small] {$1$};
 \end{tikzpicture}
-\caption{The function $x\mapsto\dist(x,S)$ of the example ``The graph of a
-distance on the line'' (green), for $S=[0,1]\cup\{3\}$ (orange, on the axis).
+\caption{The function $x\mapsto\dist(x,S)$ of \cref{distance:ex:graph}
+(green), for $S=[0,1]\cup\{3\}$ (orange, on the axis).
 Its value at $x$ is the smaller of the distances to $[0,1]$ and to $\{3\}$,
 which are equal at $x=2$. Near this point the larger one is dashed: the distance to
 $\{3\}$ for $x<2$ (red), the distance to $[0,1]$ for $x>2$ (blue).}
 \label{distance:fig:graph}
 \end{figure}
 \end{keeptogether}
-\end{example*}
+\end{example}
 
 For intersections there is only an inequality. It can be strict, as
 \cref{distance:ex:kissing-discs} will show.
@@ -1319,12 +1319,12 @@ square touches $L$ along the whole segment from $(-1,0)$ to $(1,0)$
 When does every point have a nearest point in $S$? One condition is necessary
 in every metric space.
 
-\begin{proposition*}[Nearest points and points at distance zero]
-\pagelabel{distance:prop:nearest-necessary}
+\begin{proposition}[Nearest points and points at distance zero]
+\label{distance:prop:nearest-necessary}
 Let $X\ne\varnothing$, and let $S\subset X$ be a set such that every point of
 $X$ has a nearest point in $S$. Then $S\ne\varnothing$, and every $x\in X$ with
 $\dist(x,S)=0$ belongs to $S$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 A nearest point is an element of $S$, and at least one point of $X$ has one;
@@ -1340,8 +1340,8 @@ a nearest point in $S$ exactly when $S$ is non-empty and closed. That
 direction needs compactness and is \cref{metric-compactness:thm:nearest}. In
 an arbitrary metric space the condition need not be sufficient.
 
-\begin{example*}[Every point at distance zero, but no nearest point]
-\pagelabel{distance:ex:nearest-not-sufficient}
+\begin{example}[Every point at distance zero, but no nearest point]
+\label{distance:ex:nearest-not-sufficient}
 In the subspace $X=\{0\}\cup(1,2)$ of $\R$, let $S=(1,2)$. The only point of
 $X$ outside $S$ is $0$, and $\dist(0,S)=1$
 (\cref{distance:ex:dist-real}~(a)); so $S$ contains every point of $X$ at
@@ -1370,7 +1370,7 @@ $0$. The points $1$, at distance $1$ from $0$, and $2$ are not in $X$ (open
 circles).}
 \label{distance:fig:nearest-not-sufficient}
 \end{figure}
-\end{example*}
+\end{example}
 
 Ó Searcóid asks for more: he characterizes the metric spaces $S$ that have a
 nearest point to every point of \emph{every} metric space of which $S$ is a

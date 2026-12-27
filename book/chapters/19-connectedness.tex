@@ -58,15 +58,15 @@ The empty space and the one-point spaces are connected: they do not have
 two disjoint non-empty subsets. Whether a space with more points is connected
 depends on its topology, not only on its points.
 
-\begin{example*}[Two points, connected or not]
-\pagelabel{connectedness:ex:two-points}
+\begin{example}[Two points, connected or not]
+\label{connectedness:ex:two-points}
 Let $X=\{0,1\}$. The only way to write $X$ as a union of two disjoint
 non-empty subsets is $X=\{0\}\cup\{1\}$; so $X$ is disconnected if and only if
 both $\{0\}$ and $\{1\}$ are open. This is the case for the discrete topology.
 For the indiscrete topology neither set is open, and for the Sierpiński
 topology $\{\varnothing,\{1\},X\}$ only $\{1\}$ is open: in both cases $X$ is
 connected.
-\end{example*}
+\end{example}
 
 A subset of $X$ that is both open and closed is called \emph{clopen}. In
 $[0,1]\cup[2,3]$ the piece $[0,1]$ is clopen: it is open, and its complement
@@ -161,7 +161,7 @@ a subspace of $Y$ is equal to its topology as a subspace of $X$
 a property of this topology.
 \end{proof}
 
-\begin{example*}[Open in the subspace, not in the ambient space]
+\begin{example}[Open in the subspace, not in the ambient space]
 Let $S=[0,1]\cup[2,3]\subset\R$ (\cref{connectedness:fig:two-pieces}). The
 piece $[0,1]$ is not open in $\R$, but it is open in $S$:
 \[
@@ -172,7 +172,7 @@ $S\cap U\cap V=\varnothing$, $S\cap U=[0,1]\ne\varnothing$ and $S\cap
 V=[2,3]\ne\varnothing$; hence, by \cref{connectedness:lem:subsets}, $S$ is
 disconnected. The piece $[0,1]$ is clopen in $S$, and the function equal to
 $0$ on $[0,1]$ and to $1$ on $[2,3]$ is continuous on $S$ and not constant.
-\end{example*}
+\end{example}
 
 \begin{figure}[H]
 \begin{minipage}[c]{0.5\linewidth}
@@ -218,8 +218,8 @@ two disjoint open sets of $X$ separate $a$ from $b$.
 The next proposition is the form in which the lemma is used most often: when
 a space is cut into two open pieces, a connected subset is never cut.
 
-\begin{proposition*}[A connected set cannot be split]
-\pagelabel{connectedness:key:not-split}
+\begin{proposition}[A connected set cannot be split]
+\label{connectedness:prop:not-split}
 Let $S\subset X$ be connected, and let $U,V$ be open sets of $X$ with
 $S\subset U\cup V$ and $S\cap U\cap V=\varnothing$. Then
 \[
@@ -227,7 +227,7 @@ $S\subset U\cup V$ and $S\cap U\cap V=\varnothing$. Then
 \]
 In particular, if $X=U\cup V$ is a separation of $X$, every connected subset
 of $X$ lies entirely in $U$ or entirely in $V$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Suppose that $S\not\subset U$ and $S\not\subset V$. Since $S\subset U\cup V$,
@@ -282,13 +282,13 @@ $c\in I$. With this definition the empty set, the one-point sets, the
 bounded intervals $(a,b)$, $[a,b)$, $(a,b]$, $[a,b]$, the half-lines and
 $\R$ are intervals. The next proposition says that there are no others.
 
-\begin{proposition*}[The form of an interval]
-\pagelabel{connectedness:prop:interval-form}
+\begin{proposition}[The form of an interval]
+\label{connectedness:prop:interval-form}
 Let $I\subset\R$ be a non-empty interval, $a=\inf I$ and $b=\sup I$, with
 $a=-\infty$ if $I$ is not bounded below and $b=\infty$ if $I$ is not bounded
 above. Then $I$ consists of $(a,b)$ and possibly of one or both of the end
 points $a$, $b$, when they are finite.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Every point $t\in I$ satisfies $a\le t\le b$. Conversely, let $a<t<b$. Since
@@ -387,7 +387,7 @@ and contains no point of $E$, so $E$ (blue) lies to the left of $s-\eps$.}
 \label{connectedness:fig:sup}
 \end{figure}
 
-\begin{example*}[Where the completeness of $\R$ is used]
+\begin{example}[Where the completeness of $\R$ is used]
 The proof uses the existence of $s=\sup E$. In $\Q$ the argument breaks
 down exactly there. The set $I=[1,2]\cap\Q$ satisfies the interval
 condition inside $\Q$ (a rational between two points of $I$ is in $I$), and
@@ -399,7 +399,7 @@ Here the set $E=I\cap U$ has the supremum $\sqrt2$ in $\R$, which is not
 a point of $I$; and $E$ has no supremum in $\Q$, because a rational upper
 bound $q$ of $E$ satisfies $q>\sqrt2$, and any rational in $(\sqrt2,q)$ is
 a smaller upper bound.
-\end{example*}
+\end{example}
 
 The interval is our first connected space with infinitely many points and a
 topology that comes from a distance. Continuous maps produce many others.
@@ -424,8 +424,8 @@ connected.
 In particular, a space homeomorphic to a connected space is connected:
 connectedness is a topological invariant.
 
-\begin{example*}[Images and preimages]
-\pagelabel{connectedness:ex:images}
+\begin{example}[Images and preimages]
+\label{connectedness:ex:images}
 The circle $S^1$ is connected, as the image of the interval $[0,2\pi]$ under the
 continuous map $t\mapsto(\cos t,\sin t)$. The graph of a continuous function
 $g\colon I\to\R$ on an interval $I$ is connected, as the image of $I$ under
@@ -436,7 +436,7 @@ connected image: the continuous map equal to $x$ on $[0,1]$ and to $x-1$ on
 $[2,3]$ sends $[0,1]\cup[2,3]$ onto $[0,1]\cup[1,2]=[0,2]$. And the
 \emph{preimage} of a connected set can be connected, or not: for $f(x)=x^2$ on
 $\R$, $f^{-1}([0,4])=[-2,2]$, but $f^{-1}([1,4])=[-2,-1]\cup[1,2]$.
-\end{example*}
+\end{example}
 
 \begin{corollary}[Intermediate value theorem]
 \label{connectedness:cor:ivt}
@@ -451,14 +451,14 @@ if $x_1,x_2\in X$ and $f(x_1)<c<f(x_2)$, then $c\in f(X)$: there is $x\in X$
 with $f(x)=c$.
 \end{proof}
 
-\begin{example*}[A root located by the intermediate value theorem]
+\begin{example}[A root located by the intermediate value theorem]
 The polynomial $f(x)=x^3+x-1$ is continuous on the interval $[0,1]$, which
 is connected (\cref{connectedness:thm:intervals}), with
 $f(0)=0+0-1=-1<0$ and $f(1)=1+1-1=1>0$. By \cref{connectedness:cor:ivt},
 there is $x\in[0,1]$ with $f(x)=0$. Repeating with the midpoint,
 $f(\frac12)=\frac18+\frac12-1=-\frac38<0$, so there is a root in
 $[\frac12,1]$.
-\end{example*}
+\end{example}
 
 \begin{pitfall}[Both hypotheses are needed]
 \emph{The domain must be connected.} On $X=\R\setminus\{0\}$, the function
@@ -562,11 +562,11 @@ Criterion (iv) of \cref{connectedness:prop:criteria} speaks of maps into
 $\{0,1\}$. Two values play no special role: a map into $\Z$, or into any other
 discrete space, behaves in the same way.
 
-\begin{proposition*}[Continuous maps into a discrete space]
-\pagelabel{connectedness:prop:discrete-target}
+\begin{proposition}[Continuous maps into a discrete space]
+\label{connectedness:prop:discrete-target}
 A continuous map $f$ from a non-empty connected space $X$ (for instance
 $\R^m$) to a discrete space $D$ is constant.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Choose $x_0\in X$ and let $d=f(x_0)$. The set $\{d\}$ is open and closed in
@@ -665,11 +665,11 @@ such as the closure of a curve (\cref{connectedness:ex:sine}). The first
 application of (i) is the most useful one: a convex set is a union of segments
 that share a point.
 
-\begin{proposition*}[Convex sets are connected]
-\pagelabel{connectedness:par:convex}
+\begin{proposition}[Convex sets are connected]
+\label{connectedness:prop:convex}
 The convex subsets of a normed space, such as the open and the closed balls
 (\cref{open-closed:thm:normed-balls}~(iii)), are connected.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Let $C$ be convex. If $C=\varnothing$, then $C$ is connected. Otherwise fix
@@ -752,8 +752,7 @@ closed disc in $\R^2$ is the open disc, connected as well. But in $\R^2$ a
 connected set can also have a disconnected interior. Let $D_-$
 and $D_+$ be the closed discs of radius $1$ centred at $c_-=(-1,0)$ and
 $c_+=(1,0)$, and $A=D_-\cup D_+$ (\cref{connectedness:fig:interior},
-left). The two discs are convex, hence connected (``Convex sets are
-connected'', p.~\pageref{connectedness:par:convex}, which uses only
+left). The two discs are convex, hence connected (\cref{connectedness:prop:convex}, which uses only
 \cref{connectedness:thm:image} and \cref{connectedness:prop:unions}~(i)).
 They meet exactly at the origin: a point $(x,y)$ of both discs
 satisfies $(x+1)^2+y^2\le1$ and $(x-1)^2+y^2\le1$; adding the two
@@ -894,8 +893,8 @@ So $\R^\N$ and $[0,1]^I$, for any index set $I$, are connected. The factors must
 be non-empty for one direction: with $D=\{0,1\}$ discrete, the product
 $\varnothing\times D=\varnothing$ is connected and the factor $D$ is not.
 
-\begin{example*}[The box topology loses connectedness]
-\pagelabel{connectedness:ex:box}
+\begin{example}[The box topology loses connectedness]
+\label{connectedness:ex:box}
 The last step of the proof uses that a basic open set of the product topology
 constrains finitely many coordinates. On $\R^\N$ with the box topology, let $B$
 be the set of bounded sequences. For
@@ -907,7 +906,7 @@ $x\notin B$: the set $B$ and its complement are both open. The zero sequence is
 in $B$, and the sequence $1,2,3,\dots$ is not; therefore $B$ and
 $\R^\N\setminus B$ form a separation: $\R^\N$ with the box topology is
 disconnected.
-\end{example*}
+\end{example}
 
 % =====================================================================
 \section{Components}
@@ -965,25 +964,25 @@ complement of a finite union of closed sets, which is closed; hence $C_j$ is
 open.
 \end{proof}
 
-By the proposition ``A connected set cannot be split''
-(p.~\pageref{connectedness:key:not-split}), a separation
+By \cref{connectedness:prop:not-split}, a separation
 $X=U\cup V$ never cuts a component: each component lies in $U$ or in $V$.
 The next result finds the components from a decomposition into connected
 open pieces.
 
-\begin{proposition*}[Connected open pieces are the components]
-\pagelabel{connectedness:prop:pieces}
+\begin{proposition}[Connected open pieces are the components]
+\label{connectedness:prop:pieces}
 Let a space $X$ be the union of non-empty, connected, open and pairwise
 disjoint sets $W_\lambda$, $\lambda\in\Lambda$. Then the sets $W_\lambda$ are
 the components of $X$. In particular, if $X=U\cup V$ is a separation and both
 $U$ and $V$ are connected, then $U$ and $V$ are the two components of $X$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Let $x\in W_\lambda$, with component $C_x$. The set $W_\lambda$ is connected
 and contains $x$; hence $W_\lambda\subset C_x$. The sets $W_\lambda$ and
 $V=\bigcup_{\mu\ne\lambda}W_\mu$ are open and disjoint, and their union is
-$X$; therefore, by ``A connected set cannot be split'', the connected set
+$X$; therefore, by
+\cref{connectedness:prop:not-split}, the connected set
 $C_x$ lies in $W_\lambda$ or in $V$. Since $x\in C_x$ and $x\notin V$,
 $C_x\subset W_\lambda$. Thus $C_x=W_\lambda$. Every point of $X$ is in some
 $W_\lambda$, and no $W_\lambda$ is empty; so the components are exactly the
@@ -1012,8 +1011,7 @@ sets $W_\lambda$.
         $\{\frac1n\}$ is open in $X$; it is closed, as a one-point set of a
         metric space. A connected set containing $0$ and $\frac1n$ would
         meet both the clopen set $\{\frac1n\}$ and its complement, which
-        contradicts the proposition ``A connected set cannot be split''
-        (p.~\pageref{connectedness:key:not-split}). So
+        contradicts \cref{connectedness:prop:not-split}. So
         the component of $0$ contains no $\frac1n$. And $\{0\}$ is not
         open in $X$, since every ball about $0$ contains points $\frac1n$.
         This does not contradict \cref{connectedness:prop:components}, because
@@ -1021,8 +1019,7 @@ sets $W_\lambda$.
   \item The components of an open set $U\subset\R$ are open intervals. A
         component $C_x$ is connected, hence an interval
         (\cref{connectedness:thm:intervals}). Let $a=\inf C_x$ and
-        $b=\sup C_x$ (possibly $-\infty$ and $\infty$); by ``The form of an
-        interval'' (p.~\pageref{connectedness:prop:interval-form}), $C_x$
+        $b=\sup C_x$ (possibly $-\infty$ and $\infty$); by \cref{connectedness:prop:interval-form}, $C_x$
         consists of $(a,b)$ and possibly of end points. Suppose that an end
         point $c$ of $C_x$ belongs to $C_x$. Since $c\in U$ and $U$ is open,
         $(c-r,c+r)\subset U$ for some $r>0$. The set $C_x\cup(c-r,c+r)$ is
@@ -1042,8 +1039,7 @@ sets $W_\lambda$.
         determinant $1$, and the diagonal matrix with entries
         $-1,1,\dots,1$ has determinant $-1$. These two sets are the
         components of $\mathrm{GL}_n(\R)$: the proof needs paths, and is
-        given in the next section (proposition ``The two components of
-        $\mathrm{GL}_n(\R)$'', p.~\pageref{connectedness:prop:gl}).
+        given in the next section (\cref{connectedness:prop:gl}).
 \end{enumerate}
 \end{example}
 
@@ -1055,13 +1051,13 @@ in (b) the point $0$ has none.
 A topological space $X$ is \emph{locally connected} if every neighbourhood
 of every point $x\in X$ contains a connected neighbourhood of $x$.
 
-\begin{proposition*}[Components of open sets are open in a locally connected
+\begin{proposition}[Components of open sets are open in a locally connected
 space]
-\pagelabel{connectedness:rem:open-components}
+\label{connectedness:prop:open-components}
 Let $X$ be a locally connected space and $U$ an open
 subset of $X$, with the subspace topology. Then every component of $U$ is
 open in $X$. In particular (take $U=X$) the components of $X$ are open.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Let $C$ be a component of $U$ and let $x\in C$. We show that
@@ -1081,26 +1077,25 @@ $C$ is a neighbourhood of $x$ in $X$, in three steps.
         is a neighbourhood of $x$ in $X$.
 \end{enumerate}
 Thus $C$ is a neighbourhood in $X$ of each of its points; therefore $C$ is
-open in $X$ (``Open sets through neighbourhoods'',
-p.~\pageref{topological-spaces:par:open-nbhd}).
+open in $X$ (\cref{topological-spaces:prop:open-nbhd}).
 \end{proof}
 
-\begin{proposition*}[Components of the open subsets of $\R^n$]
-\pagelabel{connectedness:prop:open-components-Rn}
+\begin{proposition}[Components of the open subsets of $\R^n$]
+\label{connectedness:prop:open-components-Rn}
 Every normed space $E$, in particular $\R^n$, is locally connected.
 Hence the components of an open subset $U$ of $E$ are open, and $U$ is the
 union of its components, which are pairwise disjoint, open and connected. An
 open subset of $\R^n$ has countably many components.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Let $x\in E$ and let $M$ be a
 neighbourhood of $x$. There is $r>0$ with $\ball xr\subset M$. The ball
 $\ball xr$ is open and contains $x$, so it is a neighbourhood of $x$; and
-it is convex, hence connected (``Convex sets are connected'',
-p.~\pageref{connectedness:par:convex}). So $M$ contains the connected
+it is convex, hence connected (\cref{connectedness:prop:convex}). So $M$ contains the connected
 neighbourhood $\ball xr$ of $x$; thus $E$ is locally connected. Therefore,
-by the previous proposition, the components of an open subset $U$ of $E$ are
+by
+\cref{connectedness:prop:open-components}, the components of an open subset $U$ of $E$ are
 open; and, by \cref{connectedness:prop:components}, they are connected and
 form a partition of $U$.
 
@@ -1130,14 +1125,14 @@ four points tell the same story: their union is $(-0.75,2.55)\cup(3.25,4.75)$,
 with one component for each group of points. This holds in general
 (\cref{connectedness:fig:clusters}).
 
-\begin{proposition*}[Clusters as components of a union of balls]
-\pagelabel{connectedness:prop:clusters}
+\begin{proposition}[Clusters as components of a union of balls]
+\label{connectedness:prop:clusters}
 Let $x_1,\dots,x_N$ be points of a normed space and $\eps>0$. Let $G$ be the
 graph with vertices $1,\dots,N$ in which $i\ne j$ are joined by an edge when
 $\norm{x_i-x_j}<\eps$. For a connected component $K$ of the graph $G$, let
 $W_K=\bigcup_{i\in K}\ball{x_i}{\frac\eps2}$. The sets $W_K$ are the
 components of the space $W=\bigcup_{i=1}^N\ball{x_i}{\frac\eps2}$.
-\end{proposition*}
+\end{proposition}
 
 \begin{figure}[H]
 \begin{minipage}[c]{0.53\linewidth}
@@ -1180,15 +1175,14 @@ $W_K$ is connected.
 \emph{Conclusion.} If $K\ne K'$, no edge joins a vertex of $K$ to a vertex of
 $K'$, so no ball of $W_K$ meets a ball of $W_{K'}$: the sets $W_K$ are
 pairwise disjoint. They are open and non-empty, and their union is $W$;
-therefore, by ``Connected open pieces are the components''
-(p.~\pageref{connectedness:prop:pieces}), they are the components of $W$.
+therefore, by \cref{connectedness:prop:pieces}, they are the components of $W$.
 \end{proof}
 
 \begin{mlthread}[Components and clustering]
 Given data points $x_1,\dots,x_N$ and a scale $\eps>0$, single-linkage
 clustering joins $x_i$ and $x_j$ when $\norm{x_i-x_j}<\eps$ and returns the
-connected components of the resulting graph. By the last proposition, two
-data points are in the same cluster if and only if they are in the same
+connected components of the resulting graph. By
+\cref{connectedness:prop:clusters}, two data points are in the same cluster if and only if they are in the same
 component of the union of balls $\bigcup_i\ball{x_i}{\frac\eps2}$.
 Topological data analysis studies how
 these components merge, and how higher-dimensional holes appear and are
@@ -1279,15 +1273,15 @@ determinant says on which side of the line $\R u$ the vector $v$ lies. While
 the pair moves continuously and stays independent, $v$ cannot change sides.
 The proposition says that this is the only obstruction, in every dimension.
 
-\begin{proposition*}[The two components of $\mathrm{GL}_n(\R)$]
-\pagelabel{connectedness:prop:gl}
+\begin{proposition}[The two components of $\mathrm{GL}_n(\R)$]
+\label{connectedness:prop:gl}
 Let $n\ge1$. The sets
 \[
   G^+=\{A\in\R^{n\times n}:\det A>0\}\qquad\text{and}\qquad
   G^-=\{A\in\R^{n\times n}:\det A<0\}
 \]
 are path-connected. They are the two components of $\mathrm{GL}_n(\R)$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 We join every invertible matrix $A$, by a path of invertible matrices, to one
@@ -1360,13 +1354,12 @@ is joined to $I^-$ in $G^-$. So $G^+$ and $G^-$ are path-connected, and
 therefore connected (\cref{connectedness:thm:path-connected}). They are open,
 disjoint and non-empty, and their union is $\mathrm{GL}_n(\R)$
 (\cref{connectedness:ex:components}~(d)); hence, by
-``Connected open pieces are the components''
-(p.~\pageref{connectedness:prop:pieces}), they are the two components of
+\cref{connectedness:prop:pieces}, they are the two components of
 $\mathrm{GL}_n(\R)$.
 \end{proof}
 
-\begin{example*}[The path for a $2\times2$ matrix]
-\pagelabel{connectedness:ex:gl-path}
+\begin{example}[The path for a $2\times2$ matrix]
+\label{connectedness:ex:gl-path}
 For $A=\left(\begin{smallmatrix}0&-2\\1&1\end{smallmatrix}\right)$, with
 $\det A=0\cdot1-(-2)\cdot1=2$, Step~2 gives
 \[
@@ -1379,7 +1372,7 @@ add row $2$ to row $1$, because the first entry is $0$; subtract row $1$ from
 row $2$; add $\frac12$ times row $2$ to row $1$. The determinant is $2$ all the
 time. Step~3 then follows $\mathrm{diag}(1,2-t)$, of determinant $2-t>0$, to
 $I$.
-\end{example*}
+\end{example}
 
 Connectedness also helps to decide that two spaces are \emph{not}
 homeomorphic. $\R$ and $\R^2$ are both connected, so the property itself does
@@ -1580,7 +1573,7 @@ $v_3\approx0.058$). A band of height $1$ cannot contain both.}
 \end{minipage}
 \end{figure}
 
-\begin{example*}[The topologist's sine curve, continued: $S$ is not
+\begin{example}[The topologist's sine curve, continued: $S$ is not
 path-connected]
 \emph{Step 3: no path in $S$ joins $(0,0)$ to $(1,\sin1)$.} The idea: just
 after it leaves the segment $J$, such a path has to run through infinitely many
@@ -1627,7 +1620,7 @@ Then
   <\tfrac12+\tfrac12=1,
 \]
 a contradiction (\cref{connectedness:fig:sine-zoom}).
-\end{example*}
+\end{example}
 
 The sine curve is a thin set. For open sets, which contain a ball about each of
 their points, the two notions agree.
@@ -1713,11 +1706,11 @@ The proof uses that $U$ is locally path-connected: a space $X$ is
 contains a path-connected neighbourhood of $x$ (in $U$, a ball). Such a space
 is locally connected, since path-connected sets are connected.
 
-\begin{proposition*}[Components and path components]
-\pagelabel{connectedness:prop:path-components}
+\begin{proposition}[Components and path components]
+\label{connectedness:prop:path-components}
 In a locally path-connected space $X$, the components and the path components
 coincide, and they are open.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 \emph{A path component $P$ is open.} A point $x\in P$ has a

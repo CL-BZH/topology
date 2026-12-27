@@ -86,11 +86,11 @@ $U_1,\dots,U_n\in\topo$, the axiom says $U_1\cap\dots\cap U_n\in\topo$. The
 set $X$ may be empty; its only topology is then
 $\{\varnothing\}=\Pow(\varnothing)$.
 
-\begin{proposition*}[Two sets are enough for (T3)]
-\pagelabel{topological-spaces:par:two-sets}
+\begin{proposition}[Two sets are enough for (T3)]
+\label{topological-spaces:prop:two-sets}
 A family $\topo$ of subsets of $X$ satisfies (T3) if and only if
 $U\cap V\in\topo$ for all $U,V\in\topo$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 The condition is the case $n=2$ of (T3). Conversely, suppose that the
@@ -293,8 +293,8 @@ sets contained in $A$, and the \emph{boundary} is $\bd A=\cl A\setminus
 In a finite space all the closed sets can be listed, and closures are read off
 the list.
 
-\begin{example*}[Closures in a three-point space]
-\pagelabel{topological-spaces:ex:three-point}
+\begin{example}[Closures in a three-point space]
+\label{topological-spaces:ex:three-point}
 Let $X=\{a,b,c\}$ with $\topo=\{\varnothing,\{a\},\{a,b\},X\}$. The closed sets
 are the complements $X$, $\{b,c\}$, $\{c\}$ and $\varnothing$
 (\cref{topological-spaces:fig:three-point}). Let $A=\{b\}$. The closed sets
@@ -351,20 +351,20 @@ $\cl{\{b\}}=\{b,c\}$ (shaded).}
 \label{topological-spaces:fig:three-point}
 \end{figure}
 \end{keeptogether}
-\end{example*}
+\end{example}
 
 The closed sets satisfy three rules, obtained from (T1)--(T3) by taking
 complements.
 
-\begin{proposition*}[Rules for closed sets]
-\pagelabel{topological-spaces:prop:closed-sets}
+\begin{proposition}[Rules for closed sets]
+\label{topological-spaces:prop:closed-sets}
 \leavevmode
 \begin{enumerate}[label=(C\arabic*)]
   \item $\varnothing$ and $X$ are closed.
   \item Every intersection of closed sets is closed.
   \item Every union of finitely many closed sets is closed.
 \end{enumerate}
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 (C1): $X\setminus\varnothing=X$ and $X\setminus X=\varnothing$ are open by
@@ -376,15 +376,15 @@ F_1)\cap\dots\cap(X\setminus F_n)$ is an intersection of finitely many open
 sets, so it is open by (T3).
 \end{proof}
 
-\begin{proposition*}[Smallest closed set, largest open set]
-\pagelabel{topological-spaces:par:smallest-largest}
+\begin{proposition}[Smallest closed set, largest open set]
+\label{topological-spaces:prop:smallest-largest}
 Let $A\subset X$. The closure $\cl A$ is the \emph{smallest closed set
 containing $A$}: $\cl A$ is closed, $A\subset\cl A$, and $\cl A\subset F$ for
 every closed set $F$ with $A\subset F$. The interior $\interior A$ is the
 \emph{largest open set contained in $A$}: $\interior A$ is open,
 $\interior A\subset A$, and $U\subset\interior A$ for every open set $U$ with
 $U\subset A$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 The family of closed sets containing $A$ is not empty, since $X$ belongs to
@@ -397,12 +397,12 @@ every set of the union is; and if $U$ is open and $U\subset A$, then $U$ is
 one of the sets of the union, so $U\subset\interior A$.
 \end{proof}
 
-\begin{proposition*}[Agreement with the metric definitions]
-\pagelabel{topological-spaces:prop:metric-case}
+\begin{proposition}[Agreement with the metric definitions]
+\label{topological-spaces:prop:metric-case}
 If $\topo$ is induced by a metric $d$ on $X$, then the closed sets, closures,
 interiors and boundaries of $(X,\topo)$ are those of the metric space
 $(X,d)$, defined in \cref{ch:closure-interior,ch:open-closed}.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 A set is closed in the metric space $(X,d)$ if and only if its complement is
@@ -411,8 +411,7 @@ In $(X,d)$, the closure $\{x:\dist(x,A)=0\}$ is the smallest closed set
 containing $A$ and the interior $\{x:\dist(x,X\setminus A)>0\}$ the largest
 open set contained in $A$ (\cref{open-closed:thm:balls-open}~(iii)
 and~(ii)). The sets $\cl A$ and $\interior A$ of $(X,\topo)$ have the same
-properties, by the proposition ``Smallest closed set, largest open set''
-(p.~\pageref{topological-spaces:par:smallest-largest}). Two smallest closed
+properties, by \cref{topological-spaces:prop:smallest-largest}. Two smallest closed
 sets containing $A$ are contained in each other, so they are equal, and two
 largest open sets contained in $A$ are equal for the same reason; therefore the
 closures and the interiors are the same. The boundary of
@@ -490,11 +489,11 @@ the set continues without end in that direction.}
 
 A set is open exactly when it surrounds each of its points.
 
-\begin{proposition*}[Open sets through neighbourhoods]
-\pagelabel{topological-spaces:par:open-nbhd}
+\begin{proposition}[Open sets through neighbourhoods]
+\label{topological-spaces:prop:open-nbhd}
 A set $A\subset X$ is open if and only if $A$ is a neighbourhood of each of
 its points.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 If $A$ is open, then for each
@@ -596,8 +595,7 @@ $X\setminus A$ is $\varnothing$; that is, when every non-empty open set
 contains a point of $A$.
 \end{proof}
 
-For instance, in the example ``Closures in a three-point space''
-(p.~\pageref{topological-spaces:ex:three-point}), the only open set containing
+For instance, in \cref{topological-spaces:ex:three-point}, the only open set containing
 $c$ is $X$, which meets $\{b\}$; hence $c\in\cl{\{b\}}$ by (i). The open set
 $\{a,b\}$ contains $b$ and does not meet $\{c\}$; hence $b\notin\cl{\{c\}}$.
 
@@ -634,9 +632,7 @@ Let $A,B\subset X$.
 \end{proposition}
 
 \begin{proof}
-(i) That $\cl A$ is closed and contains $A$ was shown in the proposition
-``Smallest closed set, largest open set''
-(p.~\pageref{topological-spaces:par:smallest-largest}). If $A$ is closed, then $A$ is a
+(i) That $\cl A$ is closed and contains $A$ was shown in \cref{topological-spaces:prop:smallest-largest}. If $A$ is closed, then $A$ is a
 closed set containing $A$, so $\cl A\subset A$; with $A\subset\cl A$ this
 gives $\cl A=A$. Conversely, if $\cl A=A$, then $A$ is closed because
 $\cl A$ is. Finally, the set $\cl A$ is closed; therefore, by the
@@ -653,8 +649,7 @@ A\cup B$ and $B\subset A\cup B$ give, by (ii), $\cl A\subset\cl{A\cup B}$
 and $\cl B\subset\cl{A\cup B}$; hence $\cl A\cup\cl B\subset\cl{A\cup B}$.
 
 (iv) That $\interior A$ is open and contained in $A$ was shown in the same
-proposition ``Smallest closed set, largest open set''
-(p.~\pageref{topological-spaces:par:smallest-largest}). If $A$ is open, then $A$
+\cref{topological-spaces:prop:smallest-largest}. If $A$ is open, then $A$
 is an open set contained in $A$, so $A\subset\interior A$; with $\interior
 A\subset A$ this gives $\interior A=A$. Conversely, if $\interior A=A$, then $A$
 is open because $\interior A$ is. The set $\interior A$ is open; thus, by this
@@ -756,8 +751,8 @@ topology $\topo_2$ has more open sets, hence more closed sets (the
 complement of a member of $\topo_1$ is the complement of a member of
 $\topo_2$).
 
-\begin{proposition*}[Closures and interiors in a finer topology]
-\pagelabel{topological-spaces:prop:finer-closure}
+\begin{proposition}[Closures and interiors in a finer topology]
+\label{topological-spaces:prop:finer-closure}
 Let $\topo_1\subset\topo_2$ be topologies on $X$, and write
 $\operatorname{Cl}_1$, $\operatorname{Cl}_2$ and $\operatorname{Int}_1$,
 $\operatorname{Int}_2$ for closures and interiors in $(X,\topo_1)$ and
@@ -768,7 +763,7 @@ $(X,\topo_2)$. For every $A\subset X$,
   \operatorname{Int}_1A\subset\operatorname{Int}_2A,
 \]
 and if $A$ is dense for $\topo_2$, then $A$ is dense for $\topo_1$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 The set $\operatorname{Cl}_1A$ is $\topo_1$-closed, hence
@@ -824,8 +819,8 @@ contains the other (\cref{topological-spaces:exr:compare}).}
 \label{topological-spaces:fig:compare}
 \end{figure}
 
-\begin{example*}[One set, five closures]
-\pagelabel{topological-spaces:ex:five-closures}
+\begin{example}[One set, five closures]
+\label{topological-spaces:ex:five-closures}
 Let $A=(0,1)\subset\R$. Its closure is the smallest closed set containing $A$,
 and the closed sets depend on the topology.
 \begin{itemize}
@@ -842,9 +837,7 @@ and the closed sets depend on the topology.
   \item \emph{Discrete:} every set is closed; hence $\cl A=A=(0,1)$.
 \end{itemize}
 Along each chain of \cref{topological-spaces:fig:compare}, the closure shrinks
-or stays the same as the topology gets finer, as the proposition ``Closures and
-interiors in a finer topology''
-(p.~\pageref{topological-spaces:prop:finer-closure}) says:
+or stays the same as the topology gets finer, as \cref{topological-spaces:prop:finer-closure} says:
 $\R\supset\R\supset[0,1]\supset(0,1)$ through the cofinite topology, and
 $\R\supset(-\infty,1]\supset[0,1]\supset(0,1)$ through the right rays. The
 interiors grow or stay the same: $\interior A=\varnothing$ for the first three
@@ -891,7 +884,7 @@ means that the closure continues without end in that direction.}
 \label{topological-spaces:fig:five-closures}
 \end{figure}
 \end{keeptogether}
-\end{example*}
+\end{example}
 
 Often we want certain sets to be open, and nothing more than necessary: which
 topology should we take? The next proposition says that there is a smallest one.
@@ -1213,11 +1206,11 @@ its topology. This is the simplest way to prove non-metrizability; it says
 nothing about a Hausdorff space, which can be metrizable or not. For finite
 spaces, however, the Hausdorff property settles the question.
 
-\begin{proposition*}[Finite Hausdorff spaces are discrete]
-\pagelabel{topological-spaces:prop:finite-hausdorff}
+\begin{proposition}[Finite Hausdorff spaces are discrete]
+\label{topological-spaces:prop:finite-hausdorff}
 Let $X$ be a finite topological space. The following are equivalent: $X$ is
 metrizable; $X$ is Hausdorff; the topology of $X$ is discrete.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 A metrizable space is Hausdorff

@@ -619,8 +619,8 @@ lengths for $d_{\exp}$.}
 
 \subsection{Discrete spaces and strings}
 
-\begin{example*}[A metric on three points]
-\pagelabel{metric-spaces:ex:three-points}
+\begin{example}[A metric on three points]
+\label{metric-spaces:ex:three-points}
 On a finite set, a metric is a table of numbers. Let $X=\{u,v,w\}$ have three
 points. By \ref{metric-spaces:ax:positive} the table has $0$ on its diagonal
 and positive numbers elsewhere, and by \ref{metric-spaces:ax:symmetric} it is
@@ -644,7 +644,7 @@ distances:
 All three hold, so $d$ is a metric. With $d(u,w)=6$ instead of $4$, the last
 one would read $6\le2+3$, which is false: the way from $u$ to $w$ through $v$
 would be a shortcut, and $d$ would not be a metric.
-\end{example*}
+\end{example}
 
 The simplest table has all its distances between distinct points equal, and
 this choice works on every set, finite or not.
@@ -855,8 +855,8 @@ function $\varphi\circ d$ is $0$ at every pair of points, also at two distinct
 points if $X$ has some, and for $\varphi=1$ (constant) it is $1$ even at the
 pairs $(a,a)$. The next example deals with condition (b).
 
-\begin{example*}[The role of monotonicity]
-\pagelabel{metric-spaces:ex:monotonicity}
+\begin{example}[The role of monotonicity]
+\label{metric-spaces:ex:monotonicity}
 Condition (b) of \cref{metric-spaces:lem:subadditive} cannot be dropped, but
 it is not necessary: two functions that satisfy (a) and (c) but not (b) show
 both facts. Let $d$ be the Euclidean metric of $\R$.
@@ -887,7 +887,7 @@ both facts. Let $d$ be the Euclidean metric of $\R$.
         equal; otherwise $e(a,c)\ge1$ and $e(c,b)\ge1$, so the right-hand side
         is at least $2$, and $e(a,b)\le2$.
 \end{enumerate}
-\end{example*}
+\end{example}
 
 \subsection{Functions}
 
@@ -949,11 +949,11 @@ most this number.
 The supremum metric is often used in the following form, in which no supremum
 appears.
 
-\begin{proposition*}[Bounding the supremum metric]
-\pagelabel{metric-spaces:prop:sup-bound}
+\begin{proposition}[Bounding the supremum metric]
+\label{metric-spaces:prop:sup-bound}
 Let $f,g\in\Bnd(S)$ and $r\ge0$. Then $d_\infty(f,g)\le r$ if and only if
 $\abs{f(x)-g(x)}\le r$ for every $x\in S$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 If $d_\infty(f,g)\le r$, then $\abs{f(x)-g(x)}\le d_\infty(f,g)\le r$ for every
@@ -1110,13 +1110,13 @@ function on $[a,b]$ is bounded, a theorem of real analysis proved in
 \cref{uniform-continuity:prop:bounded}; so $\Cont[a,b]\subset\Bnd([a,b])$, and
 $d_\infty$ is defined on $\Cont[a,b]$.
 
-\begin{proposition*}[The integral metric is controlled by the supremum metric]
-\pagelabel{metric-spaces:prop:integral-sup}
+\begin{proposition}[The integral metric is controlled by the supremum metric]
+\label{metric-spaces:prop:integral-sup}
 Let $a<b$. For all $f,g\in\Cont[a,b]$,
 \[
   d_1(f,g)\le(b-a)\,d_\infty(f,g).
 \]
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 For every $x\in[a,b]$, $\abs{f(x)-g(x)}\le d_\infty(f,g)$, because the
@@ -1224,8 +1224,8 @@ The two metrics on functions of the previous section are of this kind. Sums and
 multiples of functions are taken point by point:
 $(f+g)(x)=f(x)+g(x)$ and $(\lambda f)(x)=\lambda f(x)$.
 
-\begin{proposition*}[The supremum norm and the integral norm]
-\pagelabel{metric-spaces:prop:function-norms}
+\begin{proposition}[The supremum norm and the integral norm]
+\label{metric-spaces:prop:function-norms}
 Let $S$ be a non-empty set and $a<b$. Then $\Bnd(S)$ and $\Cont[a,b]$ are
 vector spaces over $\R$,
 \[
@@ -1235,7 +1235,7 @@ vector spaces over $\R$,
 \]
 are norms on $\Bnd(S)$ and on $\Cont[a,b]$ respectively, and the metrics of
 these norms are $d_\infty$ and $d_1$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 \emph{Vector spaces.} If $\abs{f(x)}\le M$ and $\abs{g(x)}\le N$ for every
@@ -1294,10 +1294,10 @@ For $x=(3,-4)$, for instance, $\norm x_1=3+4=7$,
 $\norm x_2=\sqrt{9+16}=5$ and $\norm x_\infty=4$. The number $\norm x_2$ is
 the Euclidean length.
 
-\begin{proposition*}[The cases $p=1$ and $p=\infty$]
-\pagelabel{metric-spaces:par:norms-1-infty}
+\begin{proposition}[The cases $p=1$ and $p=\infty$]
+\label{metric-spaces:prop:norms-1-infty}
 $\norm\cdot_1$ and $\norm\cdot_\infty$ are norms on $\K^n$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Let $x,y\in\K^n$ and $\lambda\in\K$.
@@ -1402,8 +1402,7 @@ particular, $\norm{x+y}_p\le\norm x_p+\norm y_p$ for all $x,y\in\K^n$.
 \end{theorem}
 
 \begin{proof}
-The cases $p=1$ and $p=\infty$ are the proposition ``The cases $p=1$ and
-$p=\infty$'' (p.~\pageref{metric-spaces:par:norms-1-infty}). Let
+The cases $p=1$ and $p=\infty$ are \cref{metric-spaces:prop:norms-1-infty}. Let
 $1<p<\infty$, with conjugate exponent $q$. \ref{metric-spaces:ax:N1}: $\norm
 x_p\ge0$, and $\norm x_p=0$ if and only if every $\abs{x_i}^p$ is $0$, that is,
 $x=0$. \ref{metric-spaces:ax:N2}: $\norm{\lambda x}_p
@@ -1618,8 +1617,8 @@ When $\K=\R$ the conjugation does nothing, and condition (ii) says
 that $\inner vu=\inner uv$.
 
 \Needspace{9\baselineskip}
-\begin{proposition*}[First rules for inner products]
-\pagelabel{metric-spaces:prop:inner-rules}
+\begin{proposition}[First rules for inner products]
+\label{metric-spaces:prop:inner-rules}
 Let $\inner\cdot\cdot$ be an inner product on $V$. For all $u,v,w\in V$ and
 $\lambda\in\K$,
 \[
@@ -1629,7 +1628,7 @@ $\lambda\in\K$,
 (an inner product is \emph{conjugate linear} in the second variable).
 Moreover $\inner vv$ is real and $\inner vv\ge0$, with equality if and only if
 $v=0$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 We apply condition (ii), then linearity in the first variable, then condition
@@ -1676,8 +1675,7 @@ since $\inner{u-\lambda v}v=\inner uv-\lambda\norm v^2=0$: the vector
 $\lambda v$ is the projection of $u$ on the line spanned by $v$. Expanding with
 linearity in the first variable
 (\cref{metric-spaces:def:inner}) and conjugate linearity in the second
-(proposition ``First rules for inner products'',
-p.~\pageref{metric-spaces:prop:inner-rules}),
+(\cref{metric-spaces:prop:inner-rules}),
 \[
   0\le\inner{u-\lambda v}{u-\lambda v}
   =\norm u^2-\overline\lambda\inner uv-\lambda\inner vu

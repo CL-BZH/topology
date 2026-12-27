@@ -53,8 +53,8 @@ $d(x,z)<\delta$.
 \end{definition}
 
 \Needspace{27\baselineskip}
-\begin{example*}[Finding $\delta$ for $f(x)=x^2$]
-\pagelabel{continuity:ex:square-delta}
+\begin{example}[Finding $\delta$ for $f(x)=x^2$]
+\label{continuity:ex:square-delta}
 Let $f(x)=x^2$ on $\R$ and $z=1$, and let $\eps>0$. To find $\delta$, write the
 gap between the values with the factor $\abs{x-1}$, which we control:
 \[
@@ -100,7 +100,7 @@ $(\frac14,\frac74)$ (blue strip): the red part of the graph lies in the blue
 strip.}
 \label{continuity:fig:square-delta}
 \end{figure}
-\end{example*}
+\end{example}
 
 The definition can be written with balls, with open sets or with sequences. Each
 form has its use: the one with sequences is often the quickest way to show that
@@ -328,13 +328,13 @@ $0<d(x,z)<\delta$, the condition would be vacuous, and every $y$ would be a
 defined. When $f(z)$ is defined, comparing it with the limit decides the
 continuity at $z$.
 
-\begin{proposition*}[Continuity and limits]
-\pagelabel{continuity:prop:limit-continuity}
+\begin{proposition}[Continuity and limits]
+\label{continuity:prop:limit-continuity}
 Let $A\subset X$, $f\colon A\to Y$ and $z\in A$. If $z$ is an accumulation
 point of $A$, then $f$ is continuous at $z$ if and only if $\lim_{x\to
 z}f(x)=f(z)$. If $z$ is an isolated point of $A$, then $f$ is continuous at
 $z$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Let $z$ be an accumulation point of $A$. By \cref{continuity:def:limit} with
@@ -554,11 +554,11 @@ $\R$, not of $\Q$.
 When $S$ is open, the points of $X$ close to a point of $S$ are in $S$, and the
 difficulty disappears.
 
-\begin{proposition*}[Restriction to an open set]
-\pagelabel{continuity:prop:open-restriction}
+\begin{proposition}[Restriction to an open set]
+\label{continuity:prop:open-restriction}
 Let $S\subset X$ be open. If the restriction $f|_S$ is continuous, then $f$ is
 continuous at every point of $S$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Let $z\in S$ and let $V$ be an open set containing $f(z)$. The set
@@ -851,9 +851,7 @@ information near $0$ into information everywhere, by rescaling $x$.
         $\abs{x_1+2x_2}\le3\norm x_\infty$ and $\abs{3x_2}\le3\norm x_\infty$,
         so $C=3$ will do too.
   \item On the space of polynomial functions on $[0,1]$ with the supremum
-        norm $\norm p_\infty=\sup_{t\in[0,1]}\abs{p(t)}$ (proposition ``The
-        supremum norm and the integral norm'',
-        p.~\pageref{metric-spaces:prop:function-norms}), differentiation $D$
+        norm $\norm p_\infty=\sup_{t\in[0,1]}\abs{p(t)}$ (\cref{metric-spaces:prop:function-norms}), differentiation $D$
         is linear and not continuous. For
         $p_n(t)=t^n$, $\norm{p_n}_\infty=1$, while $Dp_n(t)=nt^{n-1}$ has
         $\norm{Dp_n}_\infty=n$; both suprema are reached at $t=1$. A constant
@@ -890,11 +888,11 @@ $f$ is \emph{open} if $f(U)$ is open for every open $U\subset X$, and
 continuous; $X$ and $Y$ are then \emph{homeomorphic}.
 \end{definition}
 
-\begin{proposition*}[Open or closed continuous bijections]
-\pagelabel{continuity:par:open-closed-bijection}
+\begin{proposition}[Open or closed continuous bijections]
+\label{continuity:prop:open-closed-bijection}
 For a continuous bijection $f\colon X\to Y$, the following are equivalent: $f$
 is a homeomorphism; $f$ is open; $f$ is closed.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Let $g=f^{-1}\colon Y\to X$; since $f$ is a continuous bijection, $f$ is a

@@ -85,11 +85,11 @@ many: coordinatewise convergence no longer implies convergence. The second idea
 is the initial topology of \cref{ch:continuous-maps}, so we know already that
 it defines a topology. For the first one, this has to be proved.
 
-\begin{proposition*}[Products of open sets form a base]
-\pagelabel{products:prop:box-base}
+\begin{proposition}[Products of open sets form a base]
+\label{products:prop:box-base}
 The products $\prod_iU_i$, with $U_i$ open in $X_i$ for every $i\in I$, form
 a base of a topology on $\prod_iX_i$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 We verify (B1) and (B2) of \cref{bases-neighbourhoods:thm:base}. For (B1),
@@ -119,9 +119,8 @@ $\prod_iU_i$ of open sets $U_i\subset X_i$.
 The product topology is a topology by
 \cref{bases-neighbourhoods:prop:subbase}, and it is the coarsest topology
 for which every projection is continuous (\cref{continuous-maps:def:initial}
-and the proposition ``The coarsest topology making the $f_i$ continuous'',
-p.~\pageref{continuous-maps:par:coarsest}). The box topology is a topology by
-the proposition ``Products of open sets form a base''.
+and \cref{continuous-maps:prop:coarsest}). The box topology is a topology by
+\cref{products:prop:box-base}.
 
 \begin{intuition}
 In $X_1\times X_2$, drawn as a rectangle, the subbasic set $\pi_1^{-1}(U)$
@@ -164,8 +163,8 @@ the basic set $U\times V$ (orange).}
 \label{products:fig:strips}
 \end{figure}
 
-\begin{example*}[A product with four points]
-\pagelabel{products:ex:four-points}
+\begin{example}[A product with four points]
+\label{products:ex:four-points}
 Let $S=\{0,1\}$ be the Sierpiński space, with the open sets $\varnothing$,
 $\{1\}$ and $S$ (\cref{topological-spaces:ex:topologies}). The product
 $S\times S$ has the four points $(0,0),(1,0),(0,1),(1,1)$. We find all its open
@@ -236,17 +235,17 @@ sets are products, the last one is not.}
 \label{products:fig:four-points}
 \end{figure}
 \end{keeptogether}
-\end{example*}
+\end{example}
 
 The first idea never gives fewer open sets than the second one.
 
-\begin{proposition*}[The box topology is finer]
-\pagelabel{products:prop:box-finer}
+\begin{proposition}[The box topology is finer]
+\label{products:prop:box-finer}
 On every product $\prod_iX_i$ of topological spaces,
 \[
   \text{product topology}\ \subset\ \text{box topology}.
 \]
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Each subbasic set $\pi_j^{-1}(U)$ is a product of open sets, by
@@ -347,8 +346,8 @@ neighbourhood of $0$ in the product topology.
 The difference between the two topologies is easiest to see on the smallest
 infinite product: two points in each factor.
 
-\begin{example*}[Sequences of $0$ and $1$]
-\pagelabel{products:ex:binary}
+\begin{example}[Sequences of $0$ and $1$]
+\label{products:ex:binary}
 Let $\{0,1\}$ have the discrete topology.
 \begin{enumerate}[label=(\alph*)]
   \item \emph{Finitely many factors.} In $\{0,1\}^3$, which has $8$ points,
@@ -381,7 +380,7 @@ Let $\{0,1\}$ have the discrete topology.
         $(e^{(k)})$ does not converge to $0$, since the neighbourhood $\{0\}$ of
         $0$ contains no $e^{(k)}$.
 \end{enumerate}
-\end{example*}
+\end{example}
 
 \Needspace{13\baselineskip}
 The sequences of $0$ and $1$ can be drawn as infinite paths, and a basic
@@ -476,8 +475,7 @@ $\alpha_m\in D$ with
   x^\alpha_{j_m}\in U_{j_m}\qquad\text{for all }\alpha\ge\alpha_m .
 \]
 Since $D$ is directed, the finitely many indices $\alpha_1,\dots,\alpha_k$
-have a common upper bound $\alpha_0$ (``Common upper bounds'',
-p.~\pageref{convergence-nets:par:upper-bounds}). For $\alpha\ge\alpha_0$ and every
+have a common upper bound $\alpha_0$ (\cref{convergence-nets:prop:upper-bounds}). For $\alpha\ge\alpha_0$ and every
 $m$, transitivity gives $\alpha\ge\alpha_m$, so $x^\alpha_{j_m}\in
 U_{j_m}$; the other coordinates of $x^\alpha$ are not restricted by $B$.
 Thus $x^\alpha\in B\subset N$ for all $\alpha\ge\alpha_0$; hence
@@ -620,8 +618,7 @@ metric of $\R^n$, which gives the last statement.
 \end{proof}
 
 The open disc of $\R^2$ is open in the product $\R\times\R$ without being a
-product of two sets (``An open set that is not a product'',
-p.~\pageref{open-closed:ex:disc-not-product}): every open set of a product is
+product of two sets (\cref{open-closed:ex:disc-not-product}): every open set of a product is
 a union of basic sets, but, like the disc, it need not be basic itself.
 
 We come back to infinitely many factors, and to the first idea. The box
@@ -932,7 +929,7 @@ form of ``a basic neighbourhood restricts only finitely many coordinates''.
 The truncation $\min\{d_n,1\}$ only serves to make the series converge.
 \end{intuition}
 
-\begin{example*}[Computing with the metric of $\R^\N$]
+\begin{example}[Computing with the metric of $\R^\N$]
 On $\R^\N$, with $d_n(s,t)=\abs{s-t}$ for every $n$, the metric is
 $d(x,y)=\sum_{n\ge1}2^{-n}\min\{\abs{x_n-y_n},1\}$.
 \begin{enumerate}[label=(\alph*)]
@@ -954,7 +951,7 @@ $d(x,y)=\sum_{n\ge1}2^{-n}\min\{\abs{x_n-y_n},1\}$.
         $(e^{(k)})$ converges to $0$ in the product topology and not for
         $\rho$. So $\rho$ does not induce the product topology.
 \end{enumerate}
-\end{example*}
+\end{example}
 
 So $\R^\N$, the space of real sequences with coordinatewise convergence, is
 metrizable, and so is the Hilbert cube $[0,1]^\N$, the product of countably
@@ -1034,14 +1031,14 @@ metrizable.
 Nets do what sequences cannot do here
 (\cref{convergence-nets:thm:nets}~(i)).
 
-\begin{proposition*}[A net reaches $\mathbf1$]
-\pagelabel{products:prop:net-indicator}
+\begin{proposition}[A net reaches $\mathbf1$]
+\label{products:prop:net-indicator}
 Let $D$ be the set of finite subsets of $[0,1]$, ordered by inclusion; $D$ is
 directed, because two finite sets $F,G$ have the upper bound $F\cup G$. In
 $\R^{[0,1]}$ with the product topology, the net $(\ind_F)_{F\in D}$ of
 indicator functions of finite sets converges to the constant function
 $\mathbf1$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 By \cref{products:thm:universal}, it suffices to show that
@@ -1105,11 +1102,11 @@ a neighbourhood base at $x$. The \emph{Sorgenfrey plane} is
 $\R_\ell\times\R_\ell$, with the product topology. As a set, the Sorgenfrey
 plane is $\R^2$.
 
-\begin{proposition*}[A base of the Sorgenfrey plane]
-\pagelabel{products:prop:sorgenfrey-base}
+\begin{proposition}[A base of the Sorgenfrey plane]
+\label{products:prop:sorgenfrey-base}
 The half-open rectangles $[a,b)\times[c,d)$, with $a<b$ and $c<d$, form a
 base of the Sorgenfrey plane.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 The half-open rectangles are open, as products of open sets. Let
@@ -1121,8 +1118,7 @@ $[x,b)\subset U$ and $[y,d)\subset V$. Then
 \[
   (x,y)\in[x,b)\times[y,d)\subset U\times V\subset G ;
 \]
-therefore, by the proposition ``Base, pointwise form''
-(p.~\pageref{bases-neighbourhoods:box:pointwise}), the half-open rectangles
+therefore, by \cref{bases-neighbourhoods:prop:pointwise}, the half-open rectangles
 form a base.
 \end{proof}
 

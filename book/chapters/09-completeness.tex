@@ -626,8 +626,8 @@ $\sum_k\norm{f_k}_\infty\le\sum_kM_k<\infty$. By
 that is, uniformly, to an element of $\Cont_b(X)$.
 \end{proof}
 
-\begin{example*}[A series handled by the M-test]
-\pagelabel{completeness:par:mtest-series}
+\begin{example}[A series handled by the M-test]
+\label{completeness:ex:mtest-series}
 The series $\sum_{k\ge1}\frac{\sin(kx)}{k^2}$ converges uniformly on $\R$, and
 its sum $f$ is a bounded continuous function. The terms $f_k(x)=\frac{\sin(kx)}{k^2}$ are continuous, and
 $\norm{f_k}_\infty=\frac1{k^2}$ because $\abs{\sin}\le1$, with equality at
@@ -651,7 +651,7 @@ to the sequence $(S_N)$ of $\Cont_b(\R)$ and its limit $f$, gives
 \]
 So $S_N$ is within $\frac1N$ of $f$ at every $x$ at once; for instance $S_{20}$ is within $0.05$ of
 $f$ on the whole of $\R$.
-\end{example*}
+\end{example}
 
 \Needspace{24\baselineskip}
 \Cref{completeness:fig:mtest} shows four of these partial sums.
@@ -914,9 +914,7 @@ $f$ on the whole of $\R$.
 \end{axis}
 \end{tikzpicture}
 \caption{The partial sums $S_N$ of $\sum_k\frac{\sin(kx)}{k^2}$ on $[0,2\pi]$,
-for $N=1,2,3,20$. Each is within $\frac1N$ of the sum at every point (the
-example ``A series handled by the M-test'',
-p.~\pageref{completeness:par:mtest-series}). The sum is not drawn; its graph
+for $N=1,2,3,20$. Each is within $\frac1N$ of the sum at every point (\cref{completeness:ex:mtest-series}). The sum is not drawn; its graph
 is within $0.05$ of the blue curve $N=20$, and the sum is continuous, as a
 uniform limit of continuous functions.}
 \label{completeness:fig:mtest}
@@ -951,9 +949,7 @@ approximation in $\Cont[0,1]$.
 
 Recall from \cref{boundedness:sec:hausdorff} the space $\mathcal F(X)$ of
 non-empty closed bounded subsets of a metric space $X$ and its Hausdorff
-metric $h$ (\cref{boundedness:def:hausdorff}). We use $h$ through the
-proposition ``The Hausdorff distance by neighbourhoods''
-(p.~\pageref{boundedness:prop:neighbourhoods}), written with distances: for
+metric $h$ (\cref{boundedness:def:hausdorff}). We use $h$ through \cref{boundedness:prop:neighbourhoods}, written with distances: for
 $A,B\in\mathcal F(X)$ and $r\ge0$,
 \begin{equation}
 \label{completeness:eq:hausdorff}
@@ -1165,8 +1161,8 @@ $x$, $G(s_n)\to G(x)$ (\cref{continuity:thm:local}~(iv)); since $G=f$ on
 $S$, $G(s_n)=f(s_n)\to F(x)$. By uniqueness of limits, $G(x)=F(x)$.
 \end{proof}
 
-\begin{example*}[Powers of $2$ with a real exponent]
-\pagelabel{completeness:ex:powers}
+\begin{example}[Powers of $2$ with a real exponent]
+\label{completeness:ex:powers}
 For a rational exponent $q=\frac ab$, with $a\in\Z$ and $b\in\N$, the power
 $2^q=\sqrt[b]{2^a}$ is defined by roots. What is $2^{\sqrt2}$? Let $X=[0,2]$,
 $S=\Q\cap[0,2]$, a dense subset of $X$, and $f(q)=2^q$ on $S$, an increasing
@@ -1181,7 +1177,7 @@ Given $\eps>0$, take $n>\frac4\eps$: $\delta=\frac1n$ works. Therefore, by
 $[0,2]$, and $F(x)$ is what we call $2^x$. For instance $2^{\sqrt2}$ is the
 limit of $2^{1.4}\approx2.639$, $2^{1.41}\approx2.657$,
 $2^{1.414}\approx2.665$, \dots
-\end{example*}
+\end{example}
 
 The uniqueness part of the theorem needs neither uniform continuity nor completeness: two
 continuous maps $X\to Y$ that agree on a dense subset are equal
@@ -1354,9 +1350,7 @@ completion can be seen (\cref{completeness:fig:embedding}).
     {$0.8$};
 \end{axis}
 \end{tikzpicture}
-\caption{The embedding of $X=(0,1)$ in $\Cont_b(X)$ constructed in the
-example ``The completion of $(0,1)$ inside $\Cont_b((0,1))$''
-(p.~\pageref{completeness:ex:completion-interval}), with $x_0=\frac12$. Solid: the functions
+\caption{The embedding of $X=(0,1)$ in $\Cont_b(X)$ constructed in \cref{completeness:ex:completion-interval}, with $x_0=\frac12$. Solid: the functions
 $\phi_{0.2}$ (orange) and $\phi_{0.8}$ (green), which represent the points
 $0.2$ and $0.8$; each has its corners at $y=x$ and at $y=\frac12$. Dashed:
 the functions $\alpha$ (blue) and $\omega$ (red), uniform limits of
@@ -1366,8 +1360,8 @@ points that the completion adds.}
 \label{completeness:fig:embedding}
 \end{figure}
 
-\begin{example*}[The completion of $(0,1)$ inside $\Cont_b((0,1))$]
-\phantomsection\label{completeness:ex:completion-interval}%
+\begin{example}[The completion of $(0,1)$ inside $\Cont_b((0,1))$]
+\label{completeness:ex:completion-interval}%
 Let $X=(0,1)$ with the Euclidean metric, and $x_0=\frac12$. The construction
 of the proof represents $x\in(0,1)$ by the function
 \[
@@ -1394,7 +1388,7 @@ limit of $(\phi_{1/n})_{n\ge2}$. So the completion $\hat X$ contains the two new
 points $\alpha$ and $\omega$, which play the roles of $0$ and $1$;
 \cref{completeness:ex:completion}~(a) below shows that $\hat X$ is an
 isometric copy of $[0,1]$, so that there are no others.
-\end{example*}
+\end{example}
 
 By the uniqueness part of the theorem we speak of \emph{the} completion of
 $X$: any two completions are isometric, by an isometry that respects the

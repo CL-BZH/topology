@@ -230,13 +230,13 @@ much $\delta$ may depend on. For ``$d(x,y)<\delta\implies e(x,y)<\eps$'':
         small distances).
 \end{itemize}
 
-\begin{proposition*}[Relations between the three comparisons]
-\pagelabel{equivalent-metrics:prop:relations}
+\begin{proposition}[Relations between the three comparisons]
+\label{equivalent-metrics:prop:relations}
 If $d$ is Lipschitz stronger than $e$, then $d$ is uniformly stronger than $e$;
 if $d$ is uniformly stronger than $e$, then $d$ is topologically stronger than
 $e$. The same implications hold for the three equivalences, and each of the
 three equivalences is an equivalence relation on the set of metrics on $X$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 A Lipschitz map is uniformly continuous, and a uniformly continuous map is
@@ -289,8 +289,8 @@ $(X,e)\to(X,d)$ is continuous, uniformly continuous or Lipschitz if and only if
 $f^{-1}\colon(f(X),m)\to(X,d)$ is.
 \end{proof}
 
-\begin{example*}[The arctangent metric]
-\pagelabel{equivalent-metrics:ex:arctan}
+\begin{example}[The arctangent metric]
+\label{equivalent-metrics:ex:arctan}
 On $\R$, compare the Euclidean metric with
 $d_{\arctan}(a,b)=\abs{\arctan a-\arctan b}$, the pull-back by $f=\arctan$. The
 derivative $\frac1{1+x^2}$ of $\arctan$ is at most $1$, so $\arctan$ is
@@ -301,7 +301,7 @@ topologically equivalent. But $\tan$ is not uniformly continuous, since it sends
 the totally bounded set $(-\frac\pi2,\frac\pi2)$ onto $\R$, which is not totally
 bounded (\cref{uniform-continuity:thm:preserve}~(ii)). Therefore the two metrics
 are not uniformly equivalent.
-\end{example*}
+\end{example}
 
 The next theorem says what is gained by a closer comparison.
 
@@ -538,8 +538,7 @@ complete (\funcanbook{}, Exercise~4.8), a consequence of Baire's theorem.
 
 \Needspace{19\baselineskip}
 For metrics that do not come from norms, the open sets do not determine
-completeness (\cref{equivalent-metrics:fig:arctan}). The metric $d_{\arctan}$ (the example
-``The arctangent metric'', p.~\pageref{equivalent-metrics:ex:arctan}) has the
+completeness (\cref{equivalent-metrics:fig:arctan}). The metric $d_{\arctan}$ (\cref{equivalent-metrics:ex:arctan}) has the
 same open sets as the usual metric of $\R$, but the sequence $(n)$ is
 $d_{\arctan}$-Cauchy, since $\arctan n\to\frac\pi2$, and has no
 $d_{\arctan}$-limit, since a limit $x$ would satisfy $\arctan x=\frac\pi2$. So
@@ -639,11 +638,11 @@ A metric space is \emph{completely metrizable} if it is homeomorphic to a
 complete metric space.
 \end{definition}
 
-\begin{proposition*}[Complete metrizability by a change of metric]
-\pagelabel{equivalent-metrics:prop:change-metric}
+\begin{proposition}[Complete metrizability by a change of metric]
+\label{equivalent-metrics:prop:change-metric}
 A metric space $(X,d)$ is completely metrizable if and only if $d$ is
 topologically equivalent to a complete metric on $X$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Let $h\colon(X,d)\to(Y,m)$ be a homeomorphism onto a complete space, and let
@@ -703,15 +702,13 @@ $\dist(z,X\setminus U)\ge\frac1M>0$. So $z\notin X\setminus U$, that is,
 $z\in U$. Thus $x_n\to z$ in $(U,d)$, and therefore in $(U,e)$, because the
 two metrics have the same convergent sequences by Step~2
 (\cref{equivalent-metrics:thm:compare}). So $(U,e)$ is complete, and $e$ is
-topologically equivalent to $d$ on $U$; therefore, by the proposition ``Complete
-metrizability by a change of metric''
-(p.~\pageref{equivalent-metrics:prop:change-metric}), $U$ is completely
+topologically equivalent to $d$ on $U$; therefore, by \cref{equivalent-metrics:prop:change-metric}, $U$ is completely
 metrizable.
 \end{proof}
 
 \Needspace{12\baselineskip}
-\begin{example*}[A complete metric on $(0,1)$]
-\phantomsection\label{equivalent-metrics:ex:complete-interval}%
+\begin{example}[A complete metric on $(0,1)$]
+\label{equivalent-metrics:ex:complete-interval}%
 For $U=(0,1)\subset\R$, the distance to the complement is
 $\dist(x,\R\setminus U)=\min\{x,1-x\}$, so
 $g(x)=\frac1{\min\{x,1-x\}}$ (\cref{equivalent-metrics:fig:blowup}) and
@@ -728,7 +725,7 @@ $e$ has the same open sets as the usual one and no ``missing'' limits: the
 end points $0$ and $1$ have been pushed to infinity. This agrees with
 \cref{equivalent-metrics:ex:spaces}~(d): $(0,1)$ is homeomorphic to the
 complete space $\R$.
-\end{example*}
+\end{example}
 
 \begin{figure}[H]
 \centering
@@ -755,8 +752,7 @@ complete space $\R$.
     {$g(x)=\dfrac1{\min\{x,1-x\}}$};
 \end{axis}
 \end{tikzpicture}
-\caption{The function $g$ of the example ``A complete metric on $(0,1)$''
-(p.~\pageref{equivalent-metrics:ex:complete-interval}): it tends to
+\caption{The function $g$ of \cref{equivalent-metrics:ex:complete-interval}: it tends to
 $+\infty$ at both end points. The points
 $\frac12,\frac14,\frac18,\frac1{16}$ (red) get closer and closer on the
 horizontal axis, but their values $g=2,4,8,16$ move apart on the vertical
@@ -766,17 +762,16 @@ $e$-Cauchy.}
 \label{equivalent-metrics:fig:blowup}
 \end{figure}
 
-\begin{proposition*}[Baire's theorem in completely metrizable spaces]
-\pagelabel{equivalent-metrics:prop:baire}
+\begin{proposition}[Baire's theorem in completely metrizable spaces]
+\label{equivalent-metrics:prop:baire}
 The statements (i), (ii) and (iii) of Baire's theorem
 (\cref{fixed-points-baire:thm:baire}) hold in every completely metrizable
 space. The space $\Q$, with the usual metric, is not completely metrizable.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Let $(X,d)$ be completely metrizable, and let $e$ be a complete metric on $X$
-with the same open sets (proposition ``Complete metrizability by a change of
-metric'', p.~\pageref{equivalent-metrics:prop:change-metric}). Baire's theorem
+with the same open sets (\cref{equivalent-metrics:prop:change-metric}). Baire's theorem
 holds in $(X,e)$. Its three statements use only the notions of open, closed,
 dense and meagre sets and of interior, which are defined from the open sets
 alone; therefore they hold in $(X,d)$ too.

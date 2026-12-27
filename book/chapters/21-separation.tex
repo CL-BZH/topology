@@ -41,8 +41,7 @@ The first axiom below, $T_1$, says that points are closed. Each of the others
 says that two disjoint objects (two points, a point and a closed set, or two
 closed sets) can be put inside two disjoint open sets or, for one of the
 axioms, told apart by a continuous function. Down the list the axioms get
-stronger: this is the proposition ``The chain of axioms''
-(p.~\pageref{separation:prop:chain}).
+stronger: this is \cref{separation:prop:chain}.
 
 \begin{definition}[Separation axioms]
 \label{separation:def:axioms}
@@ -101,8 +100,8 @@ containing it, and around two disjoint closed sets $A$, $B$.}
 \label{separation:fig:axioms}
 \end{figure}
 
-\begin{example*}[The axioms on the line and on two points]
-\pagelabel{separation:ex:levels}
+\begin{example}[The axioms on the line and on two points]
+\label{separation:ex:levels}
 \emph{On $\R$}, intervals separate the following points and sets.
 \begin{itemize}
   \item The points $0$ and $1$ lie in the disjoint open sets
@@ -115,8 +114,7 @@ containing it, and around two disjoint closed sets $A$, $B$.}
         $(-\infty,\frac32)$ and $(\frac32,\infty)$.
 \end{itemize}
 These are only three cases. That $\R$ satisfies every axiom, for all points and
-all closed sets, is \cref{separation:thm:normal}~(i) with the proposition ``The
-chain of axioms'' (p.~\pageref{separation:prop:chain}).
+all closed sets, is \cref{separation:thm:normal}~(i) with \cref{separation:prop:chain}.
 
 \emph{On $X=\{0,1\}$}, take the Sierpiński topology
 $\{\varnothing,\{1\},X\}$. The set $\{1\}$ is not closed, because its
@@ -129,7 +127,7 @@ space is $T_1$, each subset is a finite union of one-point sets, which are
 closed; so each subset is closed, therefore each subset is open, and the
 topology is discrete. A space that satisfies one of the axioms and not the next
 one is thus infinite; such spaces are listed after the chain of axioms.
-\end{example*}
+\end{example}
 
 The Hausdorff property is the one of \cref{topological-spaces:def:metrizable}.
 The condition $T_1$ can be read with open sets: $X$ is $T_1$ if and only if
@@ -151,15 +149,15 @@ satisfies the separation conditions of ``regular'' and ``normal'', although two
 distinct points of $X$ lie in no disjoint open sets. The condition $T_1$ is what
 allows a point to be used as a closed set.
 
-\begin{proposition*}[The chain of axioms]
-\pagelabel{separation:prop:chain}
+\begin{proposition}[The chain of axioms]
+\label{separation:prop:chain}
 With $T_1$ included, the axioms form a chain: for every topological space,
 \[
   \text{metrizable}\Rightarrow\text{normal}\Rightarrow
   \text{completely regular}\Rightarrow\text{regular}\Rightarrow
   \text{Hausdorff}\Rightarrow T_1.
 \]
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Three of the five implications are short, and the other two are the subject of
@@ -208,9 +206,7 @@ None of the implications can be reversed:
         contain $3$;
   \item the $K$-topology on $\R$ is Hausdorff but not regular
         (\cref{separation:ex:k-topology});
-  \item the Sorgenfrey plane is completely regular (proposition ``The Sorgenfrey
-        plane is completely regular'',
-        p.~\pageref{separation:prop:sorgenfrey-cr}) but not normal
+  \item the Sorgenfrey plane is completely regular (\cref{separation:prop:sorgenfrey-cr}) but not normal
         (\cref{separation:thm:sorgenfrey-plane});
   \item the Sorgenfrey line is normal but not metrizable
         (\cref{separation:ex:normal,bases-neighbourhoods:thm:sorgenfrey});
@@ -487,8 +483,7 @@ spaces are normal. Every product of compact Hausdorff spaces is compact
 (\cref{products:prop:properties}~(ii)); by part~(ii), it is normal.
 
 For normal spaces in general, part (iv) covers only the \emph{closed} subspaces,
-and other subspaces can fail to be normal: the example ``A normal space with a
-subspace that is not normal'' (p.~\pageref{separation:ex:not-hereditary}) finds
+and other subspaces can fail to be normal: \cref{separation:ex:not-hereditary} finds
 one in a cube $[0,1]^I$. The standard example is the ``deleted
 Tychonoff plank'' inside a compact Hausdorff space
 (Steen and Seebach, \emph{Counterexamples in Topology}, Counterexamples~86
@@ -538,9 +533,7 @@ uncountable set $L$; and $\Q\times\Q$ has not enough subsets.
 
 \begin{proof}
 Write $S=\R_\ell\times\R_\ell$. The half-open rectangles
-$R=[a,b)\times[c,d)$, $a<b$, $c<d$, form a base of $S$, by the proposition
-``A base of the Sorgenfrey plane''
-(p.~\pageref{products:prop:sorgenfrey-base}).
+$R=[a,b)\times[c,d)$, $a<b$, $c<d$, form a base of $S$, by \cref{products:prop:sorgenfrey-base}.
 
 \emph{Step 1: regularity.} A rectangle $R=[a,b)\times[c,d)$ is open, and it
 is closed: $[a,b)$ and $[c,d)$ are closed in $\R_\ell$
@@ -594,10 +587,10 @@ there is no such injection: a contradiction. So $S$ is not normal.
 The plane $S$ is still completely regular, because its basic sets are both open
 and closed.
 
-\begin{proposition*}[The Sorgenfrey plane is completely regular]
-\pagelabel{separation:prop:sorgenfrey-cr}
+\begin{proposition}[The Sorgenfrey plane is completely regular]
+\label{separation:prop:sorgenfrey-cr}
 The Sorgenfrey plane $S=\R_\ell\times\R_\ell$ is completely regular.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 The space $S$ is $T_1$ (Step~1 of the
@@ -613,8 +606,8 @@ Therefore $S$ is completely regular.
 More generally, products of completely regular spaces are completely
 regular (\cref{separation:exr:cube}).
 
-\begin{example*}[A normal space with a subspace that is not normal]
-\pagelabel{separation:ex:not-hereditary}
+\begin{example}[A normal space with a subspace that is not normal]
+\label{separation:ex:not-hereditary}
 The Sorgenfrey plane $S$ is completely regular, so, by
 \cref{separation:exr:cube}, $S$ is homeomorphic to a subspace $S'$ of a cube
 $[0,1]^I$. The cube is compact (\cref{compactness:thm:tychonoff}) and
@@ -622,7 +615,7 @@ Hausdorff (\cref{products:prop:properties}~(ii)); therefore, by
 \cref{separation:thm:normal}~(ii), $[0,1]^I$ is normal. The subspace $S'$ is
 not normal, because $S$ is not (\cref{separation:thm:sorgenfrey-plane}). By
 \cref{separation:thm:normal}~(iv), $S'$ is not closed in the cube.
-\end{example*}
+\end{example}
 
 % =====================================================================
 \section{Urysohn's lemma}
@@ -821,8 +814,8 @@ function need not exist, as the next example shows. For the applications below
 only $f=0$ on $A$ and $f=1$ on $B$ matter.
 \end{pitfall}
 
-\begin{example*}[A closed set that is not the set of zeros of a continuous function]
-\pagelabel{separation:ex:zero-set}
+\begin{example}[A closed set that is not the set of zeros of a continuous function]
+\label{separation:ex:zero-set}
 Let $I$ be uncountable. The cube $X=[0,1]^I$ is compact
 (\cref{compactness:thm:tychonoff}) and Hausdorff, hence normal
 (\cref{separation:thm:normal}~(ii)). Let $x\in X$ and $A=\{x\}$, a closed set.
@@ -836,17 +829,17 @@ only the coordinates in a finite set $J_n\subset I$
 $i\in I\setminus\bigcup_nJ_n$. Changing the coordinate $x_i$ of $x$ gives a
 point $y\ne x$ that lies in every $G_n$: a contradiction. So every continuous
 $f\colon X\to[0,1]$ with $f(x)=0$ is also $0$ at some point other than $x$.
-\end{example*}
+\end{example}
 
 The hypothesis of normality cannot be weakened: for $T_1$ spaces, separation of
 closed sets by functions and by open sets are the same property.
 
-\begin{proposition*}[Converse of Urysohn's lemma]
-\pagelabel{separation:prop:urysohn-converse}
+\begin{proposition}[Converse of Urysohn's lemma]
+\label{separation:prop:urysohn-converse}
 Let $X$ be a $T_1$ space such that for all disjoint closed sets $A$ and $B$
 there is a continuous $f\colon X\to[0,1]$ with $f=0$ on $A$ and $f=1$ on $B$.
 Then $X$ is normal.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Let $A$ and $B$ be disjoint closed sets, and let $f$ be such a function. The
@@ -1091,8 +1084,8 @@ across the gap $(-0.8,0.6)$.}
 \label{separation:fig:tietze}
 \end{figure}
 
-\begin{example*}[The construction on two points]
-\pagelabel{separation:ex:tietze-two}
+\begin{example}[The construction on two points]
+\label{separation:ex:tietze-two}
 Let $X=[0,1]$, $A=\{0,1\}$, $f(0)=-1$ and $f(1)=1$. The function $u(x)=x$ is
 continuous, $0$ at the point where $f$ is $-1$ and $1$ at the point where $f$ is
 $1$; so $h_1=\frac13(2u-1)$, that is,
@@ -1110,7 +1103,7 @@ $\frac49$ at $1$. After $n$ steps,
 \]
 with an error of size $(\frac23)^n$ at both points. The limit $F(x)=2x-1$ is a
 continuous extension of $f$ to $[0,1]$.
-\end{example*}
+\end{example}
 
 \begin{proof}
 \emph{Step 1: one approximation.} We show: \emph{if $c>0$ and $g\colon
@@ -1207,13 +1200,13 @@ $F(x)=f(x)$.
 
 The interval $[-1,1]$ can be replaced by any other closed bounded interval.
 
-\begin{proposition*}[Tietze's theorem for other intervals]
-\pagelabel{separation:prop:tietze-interval}
+\begin{proposition}[Tietze's theorem for other intervals]
+\label{separation:prop:tietze-interval}
 Let $X$ be normal, $A\subset X$ closed and $a\le b$ real numbers. Every
 continuous $f\colon A\to[a,b]$ extends to a continuous $F\colon X\to[a,b]$. In
 particular a bounded continuous function on a non-empty closed set $A$ has an
 extension with the same bounds.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 If $a=b$, $f$ is constant, and the constant $F=a$ extends $f$. Let $a<b$. The
@@ -1383,21 +1376,20 @@ countable: $X$ is normal (\cref{separation:thm:normal}~(ii)), hence
 regular, hence metrizable by the second statement.
 \end{proof}
 
-\begin{example*}[A compact Hausdorff space that is not metrizable]
-\pagelabel{separation:ex:big-cube}
+\begin{example}[A compact Hausdorff space that is not metrizable]
+\label{separation:ex:big-cube}
 The interval $[0,1]$ is compact Hausdorff, and the traces on $[0,1]$ of the open
 intervals with rational end points form a countable base: the corollary confirms
 that $[0,1]$ is metrizable. Let now $I$ be uncountable and $X=[0,1]^I$, a
 compact Hausdorff space. If a metric $d$ induced the topology of $X$, then for
 $x\in X$ the function $f(z)=\min\{1,d(z,x)\}$ would be continuous from $X$ to
-$[0,1]$, with $f^{-1}(0)=\{x\}$. The example ``A closed set that is not the set
-of zeros of a continuous function'' (p.~\pageref{separation:ex:zero-set}) shows
+$[0,1]$, with $f^{-1}(0)=\{x\}$. \Cref{separation:ex:zero-set} shows
 that there is no such function. So $X$ is not metrizable; therefore, by
 \cref{separation:cor:metrization}, $X$ has no countable base.
-\end{example*}
+\end{example}
 
-\begin{example*}[The two hypotheses of the metrization theorem]
-\pagelabel{separation:ex:two-hypotheses}
+\begin{example}[The two hypotheses of the metrization theorem]
+\label{separation:ex:two-hypotheses}
 \emph{Regular cannot be weakened to Hausdorff.} The line with the
 $K$-topology (\cref{separation:ex:k-topology}) is Hausdorff and second
 countable, and not metrizable. It is not metrizable because it is not
@@ -1417,7 +1409,7 @@ $x\in(a,b)\subset U\setminus C$. Thus $\mathcal B_K$ is a base
 The Sorgenfrey line is regular, even normal
 (\cref{separation:ex:normal}), separable and Lindelöf, and it is not
 metrizable (\cref{bases-neighbourhoods:thm:sorgenfrey}).
-\end{example*}
+\end{example}
 
 Second countability is not necessary for metrizability: an uncountable discrete
 space is metrizable and has no countable base

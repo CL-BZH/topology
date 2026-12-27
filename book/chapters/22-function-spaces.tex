@@ -87,8 +87,8 @@ norm $\norm f_\infty=\max_K\abs f$; so $\Cont(K)$ is a complete normed space,
 that is, a Banach space.
 \end{proof}
 
-\begin{example*}[A finite space $K$]
-\pagelabel{function-spaces:ex:finite}
+\begin{example}[A finite space $K$]
+\label{function-spaces:ex:finite}
 Let $K=\{1,\dots,n\}$ with the distance $\abs{i-j}$. The space $K$ is compact
 and its topology is discrete, so every function $f\colon K\to\R$ is continuous.
 Such a function is the list of its values $(f(1),\dots,f(n))$; thus $\Cont(K)$
@@ -97,7 +97,7 @@ functions $f=(1,-2,0)$ and $g=(1,1,1)$ are at distance $\max\{0,3,1\}=3$. For
 $K=[0,1]$, one may think of $f\in\Cont(K)$ as a vector with one coordinate
 $f(x)$ for each $x\in[0,1]$. The two main theorems are first read on a finite
 $K$.
-\end{example*}
+\end{example}
 
 Compactness of $K$ is what makes every continuous function bounded: on
 $K=(0,1)$ the function $\frac1x$ is continuous and unbounded, and
@@ -141,7 +141,8 @@ of each $f_j$ at $x$. The notion has content for infinite families only.
 On a finite space $K=\{1,\dots,n\}$ with the distance $\abs{i-j}$, every family
 is uniformly equicontinuous: with $\delta=1$, $\abs{i-j}<\delta$ means $i=j$.
 
-\begin{example*}[Equicontinuous or not]
+\begin{example}[Equicontinuous or not]
+\label{function-spaces:ex:equicontinuous}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item \emph{A family of $L$-Lipschitz maps is uniformly equicontinuous.}
@@ -174,7 +175,7 @@ is uniformly equicontinuous: with $\delta=1$, $\abs{i-j}<\delta$ means $i=j$.
         at distance at least $1$ from $\sin(nx_0)$. So for $\eps=1$ no
         $\delta$ works.
 \end{enumerate}
-\end{example*}
+\end{example}
 
 \begin{figure}[H]
 \centering
@@ -598,11 +599,11 @@ compact in $\R$, and $\N$ is not. Relative compactness can be tested on the
 sequences of the subset itself; the limits may lie outside the subset, but they
 lie in its closure.
 
-\begin{proposition*}[Relatively compact sets and sequences]
-\pagelabel{function-spaces:prop:relatively-compact}
+\begin{proposition}[Relatively compact sets and sequences]
+\label{function-spaces:prop:relatively-compact}
 A subset $A$ of a metric space $(X,d)$ is relatively compact if and only if
 every sequence in $A$ has a subsequence that converges in $X$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 If $\cl A$ is compact, a sequence in $A$ is a sequence in $\cl A$, so it has a
@@ -667,8 +668,8 @@ equicontinuity spreads the convergence to all of $K$: near each point, all the
 functions vary by less than $\eps$, and finitely many points are enough because
 $K$ is compact.
 
-\begin{example*}[The diagonal extraction, with numbers]
-\pagelabel{function-spaces:ex:diagonal}
+\begin{example}[The diagonal extraction, with numbers]
+\label{function-spaces:ex:diagonal}
 In this step only the values at countably many points $p_1,p_2,\dots$ matter.
 Let $f_n(p_k)$ be the $k$-th digit of $n$ in base $2$, counted from the right:
 for $n=6$, written $110$, $f_6(p_1)=0$, $f_6(p_2)=1$, $f_6(p_3)=1$, and
@@ -711,7 +712,7 @@ diagonal sequence (red circles) is $2,8,24,64,\dots$}
 \label{function-spaces:fig:diagonal}
 \end{figure}
 \end{keeptogether}
-\end{example*}
+\end{example}
 
 Throughout the proof, $d$ is the metric of $K$, $e$ the metric of $Y$, and
 $\overline{\mathcal F}$ the closure of $\mathcal F$ in $\Cont(K,Y)$ for
@@ -825,8 +826,7 @@ $d_\infty(g_n,g)\to0$.
 
 \emph{Step 6: compactness of the closure.} By Steps~3 to~5, every sequence
 in $\mathcal F$ has a subsequence that converges in $\Cont(K,Y)$; therefore,
-by the proposition ``Relatively compact sets and sequences''
-(p.~\pageref{function-spaces:prop:relatively-compact}), $\mathcal F$ is
+by \cref{function-spaces:prop:relatively-compact}, $\mathcal F$ is
 relatively compact in $\Cont(K,Y)$.
 \end{proof}
 
@@ -912,8 +912,7 @@ compact, and the set of the corollary for this ball is not compact.
         (\cref{continuous-maps:lem:uniform-limit}), and $g=f$ because
         uniform convergence implies pointwise convergence: a contradiction.
         So $(f_n)$ has no convergent subsequence in $\Cont[0,1]$. The
-        family is bounded but not equicontinuous at $1$ (example~(b) after
-        \cref{function-spaces:def:equicontinuous}): condition (i) fails
+        family is bounded but not equicontinuous at $1$ (\cref{function-spaces:ex:equicontinuous}~(b)): condition (i) fails
         (\cref{function-spaces:fig:not-equi}).
   \item \emph{A relatively compact set of functions.} Let $\mathcal F$ be the set of
         $f\in\Cont^1[0,1]$ with $\abs{f(0)}\le1$ and $\abs{f'(x)}\le1$ for
@@ -1678,12 +1677,12 @@ So $g$ is $\ell$-Lipschitz; in particular $g$ is continuous, hence a path.
 The path $g$ does travel at constant speed: in a time $v-u$ it covers the
 distance $(v-u)\ell$.
 
-\begin{proposition*}[Constant speed]
-\pagelabel{function-spaces:prop:constant-speed}
+\begin{proposition}[Constant speed]
+\label{function-spaces:prop:constant-speed}
 For the path $g$ of \cref{function-spaces:prop:arc-length} and
 $0\le u<v\le1$, $\ell(g|_{[u,v]})=(v-u)\,\ell$. In particular
 $\ell(g)=\ell=\ell(\gamma)$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 \emph{$\ell(g)\ge\ell$.} Let $0=t_0<\dots<t_k=1$ be a partition and
@@ -1754,7 +1753,7 @@ values $g_n(u)$ cannot escape. (For $a=b$ the constant path has length $0$,
 the minimum; the case is excluded because \cref{function-spaces:prop:arc-length}
 needs $\ell>0$.)
 
-\begin{example*}[Shortest paths: none, one, several]
+\begin{example}[Shortest paths: none, one, several]
 \emph{Properness cannot be dropped.} Let $X=\{z\in\C:\abs z>1\}$, the plane
 without the closed unit disc, with the Euclidean distance; closed balls of
 $X$ that reach the circle $\abs z=1$ are not compact. Consider the path
@@ -1767,8 +1766,7 @@ tangent), and the arc spans the angle $\frac{2\pi}3-\frac\pi3=\frac\pi3$
 on a circle of radius $1$ (\cref{function-spaces:exr:c1-length}). This path
 touches the circle, so it is not a
 path in $X$. The paths from $-2$ to $2$ in $X$ have lengths greater than
-$2\sqrt3+\frac\pi3$ and arbitrarily close to it, by the proposition ``Paths
-around the removed disc'' (p.~\pageref{function-spaces:prop:disc}); so no
+$2\sqrt3+\frac\pi3$ and arbitrarily close to it, by \cref{function-spaces:prop:disc}; so no
 path in $X$ has minimum length (Ó Searcóid's Example~12.9.4).
 
 \begin{keeptogether}
@@ -1829,14 +1827,14 @@ $\norm\cdot_\infty$ on $\R^2$ shortest paths are not unique: the path from
 $(0,0)$ to $(1,0)$ made of the two segments through $(\frac12,\frac12)$ has
 length $\norm{(\frac12,\frac12)}_\infty+\norm{(\frac12,-\frac12)}_\infty
 =\frac12+\frac12=1=\norm{(1,0)}_\infty$, the same as the straight segment.
-\end{example*}
+\end{example}
 
-\begin{proposition*}[Paths around the removed disc]
-\pagelabel{function-spaces:prop:disc}
+\begin{proposition}[Paths around the removed disc]
+\label{function-spaces:prop:disc}
 Let $X=\{z\in\C:\abs z>1\}$. Every path in $X$ from $-2$ to $2$ has length
 greater than $2\sqrt3+\frac\pi3$, and for every $\eps>0$ there is a path in
 $X$ from $-2$ to $2$ of length less than $2\sqrt3+\frac\pi3+\eps$.
-\end{proposition*}
+\end{proposition}
 
 The idea is to cut the path at two half-lines. A path that starts at $-2$ and
 passes above the disc must first reach the half-line of the points
@@ -2228,8 +2226,8 @@ $\Cont(K)$ that contains the constants and separates points. Then
 $\mathcal A$ is dense in $\Cont(K)$.
 \end{theorem}
 
-\begin{example*}[The theorem on three points]
-\pagelabel{function-spaces:ex:sw-finite}
+\begin{example}[The theorem on three points]
+\label{function-spaces:ex:sw-finite}
 Let $K=\{1,2,3\}$, so that $\Cont(K)=\R^3$, and let $\mathcal A$ be a subalgebra
 that contains the constant $\mathbf1=(1,1,1)$ and the function $f=(0,1,2)$,
 which separates the three points. The combinations of $\mathbf1$ and $f$ form
@@ -2244,7 +2242,7 @@ plane; without the constants, the functions with $f(1)=0$ form an algebra that
 separates the points and is not $\R^3$; and if $f(1)=f(2)$ for every
 $f\in\mathcal A$, then $(1,0,0)\notin\mathcal A$. On an infinite $K$ one has to
 approximate, and the proof replaces the determinant by maxima and minima.
-\end{example*}
+\end{example}
 
 \Needspace{29\baselineskip}
 The proof has three steps. The closure $\overline{\mathcal A}$ of
@@ -2812,15 +2810,15 @@ reason is a count: on the $2^n$ vertices of the cube these functions take every
 combination of signs, and networks with $N$ units take only a limited number of
 combinations.
 
-\begin{proposition*}[Lipschitz functions need many units]
-\pagelabel{function-spaces:prop:units}
+\begin{proposition}[Lipschitz functions need many units]
+\label{function-spaces:prop:units}
 Let $n,N\in\N$. Suppose that for every $1$-Lipschitz function
 $f\colon[0,1]^n\to\R$ there is a function $q$ computed by a network with one
 hidden layer of $N$ ReLU units such that $\abs{f-q}<\frac12$ on $[0,1]^n$. Then
 \[
   N\ge\frac{2^n}{2n^2+n+1} .
 \]
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 If a real function $h$ has no zero on a finite set $P$, its \emph{sign vector}
@@ -2897,8 +2895,7 @@ for $n=50$ it is $2^{50}/5051>2\cdot10^{11}$.
 Density of $\mathcal N_\sigma$ is an existence statement on a compact set.
 It gives no bound on the number $N$ of units (with ReLU units, in the worst case
 over the $1$-Lipschitz targets on $[0,1]^n$, the number needed grows
-exponentially with $n$, by the proposition ``Lipschitz functions need many
-units'', p.~\pageref{function-spaces:prop:units}), says nothing about whether
+exponentially with $n$, by \cref{function-spaces:prop:units}), says nothing about whether
 gradient descent finds the parameters, and nothing about behaviour outside $K$
 or about generalization from finitely many samples. The compactness results of
 the first half of the chapter enter on that side: on a compact metric space, the

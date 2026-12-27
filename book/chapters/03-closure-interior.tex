@@ -68,8 +68,8 @@ $\operatorname{Cl}_X A$), $\operatorname{Int}_XA$ and $\bd_XA$.
 By the meaning of an infimum, these conditions can be written with radii
 instead of distances to sets.
 
-\begin{proposition*}[The definitions with radii]
-\pagelabel{closure-interior:prop:radii}
+\begin{proposition}[The definitions with radii]
+\label{closure-interior:prop:radii}
 Let $A\subset X$ and $x\in X$.
 \begin{enumerate}[label=(\roman*)]
   \item $x\in\cl A$ if and only if, for every $r>0$, some point $a\in A$
@@ -79,7 +79,7 @@ Let $A\subset X$ and $x\in X$.
   \item $x\in\bd A$ if and only if, for every $r>0$, there are a point of
         $A$ and a point of $A^c$ at distance less than $r$ from $x$.
 \end{enumerate}
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 (i) If $\dist(x,A)=0$ and $r>0$, the approximation property
@@ -399,8 +399,7 @@ Cantor set. Each stage removes the open middle third of every interval of
 the previous one. The end points of the intervals drawn are never removed
 later, so they belong to the Cantor set $K$. The dashed lines mark
 $\frac14$ and $\frac34$, which lie in every stage without ever being end
-points (see the proposition ``Points of $K$ that are not end points'',
-p.~\pageref{closure-interior:rem:not-end-points}).}
+points (see \cref{closure-interior:prop:not-end-points}).}
 \label{closure-interior:fig:cantor}
 \end{figure}
 
@@ -480,11 +479,11 @@ $n$, that is, $\dist(x,K\setminus\{x\})=0$.
 The end points of the intervals of the stages are not all of $K$: the dashed
 lines of \cref{closure-interior:fig:cantor} mark two other points.
 
-\begin{proposition*}[Points of $K$ that are not end points]
-\pagelabel{closure-interior:rem:not-end-points}
+\begin{proposition}[Points of $K$ that are not end points]
+\label{closure-interior:prop:not-end-points}
 The points $\frac14$ and $\frac34$ lie in $K$, and neither is an end point of
 an interval of any $I_n$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 In \cref{closure-interior:fig:cantor}, each stage after $I_0$ is made of two
@@ -929,8 +928,8 @@ of the sets.}
 \label{closure-interior:fig:unions}
 \end{figure}
 
-\begin{example*}[Boundaries and infinite collections]
-\pagelabel{closure-interior:ex:bd-infinite}
+\begin{example}[Boundaries and infinite collections]
+\label{closure-interior:ex:bd-infinite}
 Part (v) of \cref{closure-interior:thm:unions} can fail for an infinite
 collection. The one-point sets $\{q\}$, $q\in\Q$, have boundary
 $\bd\{q\}=\{q\}$ in $\R$ (a finite set is its own closure, and the points
@@ -942,7 +941,7 @@ $\R\setminus\{q\}$, $q\in\Q$, give the same for intersections: each has the
 boundary $\{q\}$ of its complement
 (\cref{closure-interior:thm:basic}~(iv)), and their intersection
 $\R\setminus\Q$ has boundary $\R$.
-\end{example*}
+\end{example}
 
 % =====================================================================
 \section{The role of the ambient space and of the metric}
@@ -1073,11 +1072,11 @@ dense, since the closure is monotone. But the intersection of two dense sets
 need not be dense: $\Q$ and $\R\setminus\Q$ are dense in $\R$, and their
 intersection is empty.
 
-\begin{proposition*}[Dense sets and empty interiors]
-\pagelabel{closure-interior:prop:dense-complement}
+\begin{proposition}[Dense sets and empty interiors]
+\label{closure-interior:prop:dense-complement}
 A set $A\subset X$ is dense in $X$ if and only if its complement $A^c$ has
 empty interior.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 By \cref{closure-interior:thm:basic}~(v), $(\cl A)^c=\interior{(A^c)}$. So

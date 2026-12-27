@@ -412,12 +412,12 @@ $\frac{\norm{Tx-Ty}}{\norm{x-y}}$, $x\ne y$, are exactly the
 $\frac{\norm{Tz}}{\norm z}$, $z\ne0$, so $\operatorname{Lip}(T)=\norm T$.
 \end{proof}
 
-\begin{proposition*}[Lipschitz maps are uniformly continuous]
-\pagelabel{uniform-continuity:prop:lipschitz-uniform}
+\begin{proposition}[Lipschitz maps are uniformly continuous]
+\label{uniform-continuity:prop:lipschitz-uniform}
 Let $f\colon X\to Y$ be $L$-Lipschitz. Then $f$ is uniformly continuous, and
 $\diam f(S)\le L\diam S$ for every non-empty bounded set $S\subset X$; in
 particular $f$ sends bounded sets to bounded sets.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 \emph{Uniform continuity.} Let $\eps>0$. If $L=0$, then $e(f(x),f(y))=0<\eps$ for all $x,y\in X$, so
@@ -789,12 +789,12 @@ $\R^2$: both components have Lipschitz constant $1$, and
 $\operatorname{Lip}(f)$ is $1$ for the metric $\mu_\infty$, $\sqrt2$ for
 $\mu_2$ and $2$ for $\mu_1$, between $\max\{1,1\}=1$ and $1+1=2$.
 
-\begin{proposition*}[Sums and products of functions]
-\pagelabel{uniform-continuity:prop:sums}
+\begin{proposition}[Sums and products of functions]
+\label{uniform-continuity:prop:sums}
 Let $f,g\colon X\to V$ be uniformly continuous, with values in a normed space
 $V$. Then $f+g$ is uniformly continuous. If $V=\K$ and $f$ and $g$ are also
 bounded, then $fg$ is uniformly continuous.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Let $\eps>0$.
@@ -966,12 +966,12 @@ The bound in (ii) can be computed after a single step: once
 $d(x,f(x))$ is known, it tells how far from $x_n$ all the later terms can be.
 The next proposition says what a limit of the iterates must be.
 
-\begin{proposition*}[Fixed points and convergence of the iterates]
-\pagelabel{uniform-continuity:prop:fixed-iterates}
+\begin{proposition}[Fixed points and convergence of the iterates]
+\label{uniform-continuity:prop:fixed-iterates}
 Let $f\colon X\to X$ be a contraction and $x\in X$. Then $f$ has a fixed
 point if and only if the sequence $(f^n(x))$ converges in $X$, and its limit
 is then the fixed point.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Let $k<1$ be a Lipschitz constant of $f$. If $f^n(x)\to z$ in $X$, then

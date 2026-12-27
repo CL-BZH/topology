@@ -673,15 +673,15 @@ always one. To find it, consider the length $\varphi(x)=d(x,f(x))$ of the step
 from $x$ to $f(x)$: a fixed point is a point where $\varphi$ is $0$, so we look
 for a point where $\varphi$ is smallest.
 
-\begin{proposition*}[Maps that shrink distances on a compact space]
-\pagelabel{metric-compactness:prop:shrinking}
+\begin{proposition}[Maps that shrink distances on a compact space]
+\label{metric-compactness:prop:shrinking}
 Let $(X,d)$ be a non-empty compact metric space and $f\colon X\to X$ a map with
 \[
   d(f(x),f(y))<d(x,y)\qquad\text{for all }x,y\in X\text{ with }x\ne y .
 \]
 Then $f$ has exactly one fixed point $x^*$. For every $x_0\in X$, the iterates
 $x_{n+1}=f(x_n)$ converge to $x^*$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 For all $x,y\in X$, $d(f(x),f(y))\le d(x,y)$, with equality if $x=y$. So $f$ is
@@ -720,8 +720,8 @@ $\delta=d(f(z),f(x^*))<d(z,x^*)=\delta$, which is impossible. So $z=x^*$ and
 $\delta=d(z,x^*)=0$, that is, $x_n\to x^*$.
 \end{proof}
 
-\begin{example*}[Distances shrink, but not by a fixed factor]
-\pagelabel{metric-compactness:ex:shrinking}
+\begin{example}[Distances shrink, but not by a fixed factor]
+\label{metric-compactness:ex:shrinking}
 On the compact interval $[0,1]$, let $f(x)=\frac x{1+x}$, which lies in
 $[0,\frac12]$. For $x\ne y$ in $[0,1]$,
 \[
@@ -739,7 +739,7 @@ $x_n=\frac1{n+1}$, since
 $f\bigl(\frac1{n+1}\bigr)=\frac{1/(n+1)}{(n+2)/(n+1)}=\frac1{n+2}$. They converge
 to $0$, but slowly: the error is still $\frac1{100}$ after $99$ steps. Unlike
 Banach's theorem, the proposition gives no bound for the error.
-\end{example*}
+\end{example}
 
 \Needspace{17\baselineskip}
 Without compactness the minimum of $\varphi$ may not exist
@@ -961,11 +961,11 @@ The definition uses balls, that is, the metric. The next proposition states the
 same property with open sets and closures only; so local compactness, like
 compactness, is preserved by homeomorphisms.
 
-\begin{proposition*}[Local compactness by open neighbourhoods]
-\pagelabel{metric-compactness:prop:local}
+\begin{proposition}[Local compactness by open neighbourhoods]
+\label{metric-compactness:prop:local}
 A metric space $X$ is locally compact if and only if every point $x\in X$
 lies in an open set $U$ whose closure $\cl U$ is compact.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Suppose that $\cball xr$ is compact, with $r>0$. The set $U=\ball xr$ is open
@@ -981,8 +981,8 @@ subset of the compact set $\cl U$; therefore, by
 \cref{metric-compactness:prop:subsets}~(ii), $\cball xr$ is compact.
 \end{proof}
 
-\begin{example*}[Locally compact spaces, and two that are not]
-\pagelabel{metric-compactness:ex:local}
+\begin{example}[Locally compact spaces, and two that are not]
+\label{metric-compactness:ex:local}
 \begin{enumerate}[label=(\alph*)]
   \item Proper spaces, such as $\R^n$, are locally compact: all their closed
         balls are compact.
@@ -999,7 +999,7 @@ subset of the compact set $\cl U$; therefore, by
   \item $\ell^\infty$ is not locally compact, by Riesz's theorem
         (\cref{metric-compactness:thm:riesz}).
 \end{enumerate}
-\end{example*}
+\end{example}
 
 Local compactness does not give nearest points: the open subset
 $\R^2\setminus\{0\}$ of $\R^2$ is locally compact, and its closed subset
@@ -1030,15 +1030,15 @@ $\norm x_\infty\le\norm x_1\le2\norm x_\infty$, and the rhombus $\norm x_1\le1$
 contains the square $\norm x_\infty\le\frac12$ and lies in the square
 $\norm x_\infty\le1$.
 
-\begin{proposition*}[What equivalent norms share]
-\pagelabel{metric-compactness:prop:equivalent-norms}
+\begin{proposition}[What equivalent norms share]
+\label{metric-compactness:prop:equivalent-norms}
 Equivalence is an equivalence relation on the set of norms of a vector space
 $V$. Two equivalent norms on $V$ have the same open sets, the same bounded
 sets, the same Cauchy sequences, and the same convergent sequences with the
 same limits. Hence, if $V$ is complete, or proper, for one of them, it is so
 for the other; and a map from $V$ to a metric space that is continuous for one
 of them is continuous for the other.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 \emph{Equivalence relation.} It is reflexive ($c=C=1$) and symmetric: if
@@ -1097,8 +1097,7 @@ and two norms $N,N'$ on $V$ satisfy $cN\le N'\le CN$ on $V$ if and only if
 the corresponding norms on $\K^n$ satisfy the same inequalities, because every
 $v\in V$ is some $\varphi(x)$. So, for the equivalence of the norms, we may
 assume $V=\K^n$. Since equivalence of norms is an equivalence relation
-(proposition ``What equivalent norms share'',
-p.~\pageref{metric-compactness:prop:equivalent-norms}), it suffices to show that
+(\cref{metric-compactness:prop:equivalent-norms}), it suffices to show that
 every norm $\norm\cdot$ on $\K^n$ is equivalent to $\norm\cdot_\infty$: we look
 for constants $m,M>0$ with
 \[
@@ -1146,9 +1145,7 @@ sequence of $\C^n$ has Cauchy coordinate sequences
 sequence converges (\cref{convergence:thm:product}); and a closed ball
 $\cball ar$ of $\C^n$ is the product of the $n$ closed discs
 $\cball{a_i}r$ of $\C$, which are compact, so the ball is compact
-(\cref{metric-compactness:prop:subsets}~(iv)). By Steps~2 and~3 and the
-proposition ``What equivalent norms share''
-(p.~\pageref{metric-compactness:prop:equivalent-norms}), $\K^n$ is complete
+(\cref{metric-compactness:prop:subsets}~(iv)). By Steps~2 and~3 and \cref{metric-compactness:prop:equivalent-norms}, $\K^n$ is complete
 and proper for every norm. Now let $N$ be a norm on $V$, and let $\varphi$ be
 the map of Step~1. Since $N(\varphi(x)-\varphi(y))=N(\varphi(x-y))$, $\varphi$
 is an isometry from $\K^n$, with the norm $x\mapsto N(\varphi(x))$, onto
@@ -1202,8 +1199,8 @@ $\norm x_\infty\le\norm x_1\le n\norm x_\infty$, and for $x=(1,\dots,1)$ the sec
 inequality is an equality, so $n$ cannot be replaced by a smaller constant. In
 infinite dimension the theorem fails, and each of its consequences can fail.
 
-\begin{example*}[What fails in infinite dimension]
-\pagelabel{metric-compactness:ex:infinite}
+\begin{example}[What fails in infinite dimension]
+\label{metric-compactness:ex:infinite}
 \begin{enumerate}[label=(\alph*)]
   \item \emph{Two norms that are not equivalent.} On $\Cont[0,1]$, the norms
         $\norm f_\infty$ and $\norm f_1=\int_0^1\abs f$ satisfy
@@ -1221,7 +1218,7 @@ infinite dimension the theorem fails, and each of its consequences can fail.
         space of polynomials with $\norm\cdot_\infty$
         (\cref{continuity:ex:linear}~(b)).
 \end{enumerate}
-\end{example*}
+\end{example}
 
 Where does the proof break? Step~2 uses a finite basis. On the polynomials, with
 $\norm p_\infty=\max_{[0,1]}\abs p$, the formula
@@ -1380,9 +1377,7 @@ Minkowski's inequality differently from the book's \cref{ch:metric-spaces}.
 
 \textbf{López.} Compact topological spaces are his Section~9.1 (Definition
 9.1.1, equivalent forms 9.1.3); the Heine--Borel theorem is Theorem~9.2.1,
-and Bolzano--Weierstrass for compact spaces Theorem~9.2.3. The proposition
-``Maps that shrink distances on a compact space''
-(p.~\pageref{metric-compactness:prop:shrinking}) contains his Exercise~9.10,
+and Bolzano--Weierstrass for compact spaces Theorem~9.2.3. \Cref{metric-compactness:prop:shrinking} contains his Exercise~9.10,
 which he solves with the same function $\varphi$.
 
 \textbf{McCluskey \& McMaster.} Their Chapter~4 defines sequential

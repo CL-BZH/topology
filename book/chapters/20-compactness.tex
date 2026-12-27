@@ -67,7 +67,7 @@ start from an arbitrary open cover, about which nothing is known, and
 produce finitely many members that cover.
 \end{intuition}
 
-\begin{example*}[Reading the definition on the line]
+\begin{example}[Reading the definition on the line]
 Give $(0,1)$ and $[0,1]$ the usual topology.
 
 \emph{The interval $(0,1)$ is not compact.} Let $U_n=(\frac1n,1)$ for
@@ -92,7 +92,7 @@ set $U$ of $[0,1]$ that contains $0$ contains some $[0,\eps)$ with
 $\eps>0$, and then $U$ together with the single set $(\frac1n,1]$, where
 $\frac1n<\eps$, already covers $[0,1]$. The point $0$, which $(0,1)$ lacks,
 forces this cover to have a finite subcover.
-\end{example*}
+\end{example}
 
 \begin{figure}[H]
 \centering
@@ -520,7 +520,7 @@ when the source is compact and the target Hausdorff: the continuity of
 $f^{-1}$ is automatic.
 \end{intuition}
 
-\begin{example*}[Both hypotheses are needed]
+\begin{example}[Both hypotheses are needed]
 \emph{$X$ not compact.} The map $f\colon[0,2\pi)\to S^1$,
 $f(t)=(\cos t,\sin t)$, is a continuous bijection onto the circle, which is
 Hausdorff, and $f$ is not a homeomorphism
@@ -541,7 +541,7 @@ topology. The identity map from $[0,1]$ with the usual topology to $Y$ is a
 continuous bijection (the preimages of $\varnothing$ and $Y$ are open) from
 a compact space; the identity map is not a homeomorphism, because
 $[0,\frac12)$ is open in the usual topology and not in $Y$.
-\end{example*}
+\end{example}
 
 The theorem extends \cref{quotients:prop:compact} from metric spaces to
 topological spaces, and (ii) is the statement announced in
@@ -589,9 +589,7 @@ let
 the closure of the tail of the net that starts at $\alpha$
 (\cref{compactness:fig:tails}). These sets are closed; they form a non-empty
 family, because a directed set $D$ is non-empty; and they have the finite intersection property: given $\alpha_1,\dots,\alpha_n\in D$, let
-$\gamma$ be a common upper bound (\cref{convergence-nets:def:net} and the
-proposition ``Common upper bounds'',
-p.~\pageref{convergence-nets:par:upper-bounds}); then
+$\gamma$ be a common upper bound (\cref{convergence-nets:def:net} and \cref{convergence-nets:prop:upper-bounds}); then
 $\gamma\ge\alpha_j$ for every $j$, so
 \[
   x_\gamma\in\{x_\beta:\beta\ge\alpha_j\}\subset T_{\alpha_j}
@@ -892,8 +890,8 @@ sequentially compact, and the next example is a sequentially compact space that
 is not compact.
 \end{pitfall}
 
-\begin{example*}[A sequentially compact space that is not compact]
-\pagelabel{compactness:ex:sequentially-compact}
+\begin{example}[A sequentially compact space that is not compact]
+\label{compactness:ex:sequentially-compact}
 Let $Y=\{0,1\}^\R$ be the product of copies of the discrete space $\{0,1\}$,
 one for each $t\in\R$, and let $Z$ be the subspace of the functions
 $x\colon\R\to\{0,1\}$ for which the set $\{t:x(t)=1\}$ is countable. A sequence
@@ -922,7 +920,7 @@ and to $0$ elsewhere, which is in $Z$. Thus $e\in\cl Z\setminus Z$: the set $Z$
 is not closed in $Y$. The space $Y$ is Hausdorff, as a product of Hausdorff
 spaces (\cref{products:prop:properties}~(ii)); therefore, by
 \cref{compactness:prop:separate}~(i), $Z$ is not compact.
-\end{example*}
+\end{example}
 
 \paragraph{Ultrafilters.} To find a limit in a compact metric space, we extract a
 subsequence, and often a subsequence of the subsequence, and so on. When there
@@ -941,12 +939,12 @@ X$, $A\in\mathcal U$ or $X\setminus A\in\mathcal U$
 (\cref{convergence-nets:lem:ultrafilter}). We shall use this test in the
 following form.
 
-\begin{proposition*}[Finite unions in an ultrafilter]
-\pagelabel{compactness:par:ultrafilter-unions}
+\begin{proposition}[Finite unions in an ultrafilter]
+\label{compactness:prop:ultrafilter-unions}
 Let $\mathcal U$ be an ultrafilter on a set $X$ and $A_1,\dots,A_n\subset X$,
 $n\ge1$. If $A_1\cup\dots\cup A_n\in\mathcal U$, then $A_j\in\mathcal U$ for
 some $j$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Suppose, on the contrary, that no $A_j$ is in $\mathcal U$. By
@@ -961,8 +959,8 @@ A_n$ and its complement, hence their intersection $\varnothing$, which is
 impossible for a filter.
 \end{proof}
 
-\begin{example*}[An ultrafilter on ${[0,1]}$ finds its limit by bisection]
-\pagelabel{compactness:ex:bisection}
+\begin{example}[An ultrafilter on ${[0,1]}$ finds its limit by bisection]
+\label{compactness:ex:bisection}
 Let $\mathcal U$ be an ultrafilter on $[0,1]$. The set
 $[0,\frac12]\cup[\frac12,1]=[0,1]$ is in $\mathcal U$; therefore, by the
 proposition, one of the two halves is in $\mathcal U$; call it $J_1$. The
@@ -981,7 +979,7 @@ $J_n\subset N$; and $J_n\in\mathcal U$, so $N\in\mathcal U$.
 A filter that is not an ultrafilter can be undecided at the first step. The sets
 that contain a tail of the sequence $0,1,0,1,\dots$ form a filter; this filter
 contains neither $[0,\frac12]$ nor $[\frac12,1]$, and it does not converge.
-\end{example*}
+\end{example}
 
 \begin{figure}[H]
 \centering
@@ -1108,8 +1106,7 @@ are $x_1,\dots,x_n$ with
 \[
   O_{x_1}\cup\dots\cup O_{x_n}=X\in\mathcal U .
 \]
-By the proposition ``Finite unions in an ultrafilter''
-(p.~\pageref{compactness:par:ultrafilter-unions}), some $O_{x_j}$ is
+By \cref{compactness:prop:ultrafilter-unions}, some $O_{x_j}$ is
 in $\mathcal U$: a contradiction.
 
 \emph{In a non-compact space, some ultrafilter does not converge.} Let
@@ -1146,7 +1143,7 @@ $\varnothing=O\cap(X\setminus O)\in\mathcal U$, which is impossible. So
 $\mathcal U$ converges to no point.
 \end{proof}
 
-\begin{example*}[Ultrafilters on $\N$]
+\begin{example}[Ultrafilters on $\N$]
 Give $\N$ the discrete topology; it is not compact
 (\cref{compactness:ex:compact}~(a)), so some ultrafilter on $\N$ does not
 converge. Which ones? A principal ultrafilter $\mathcal F_n=\{A:n\in A\}$
@@ -1160,7 +1157,7 @@ $n$. The ultrafilter $\mathcal U$ ``goes to infinity'', and $\N$ has no point
 there to receive it. In the compact space $[0,1]$ this cannot happen:
 every ultrafilter on $[0,1]$ converges to a point, including those that
 are not principal (which are produced by Zorn's lemma, not by a formula).
-\end{example*}
+\end{example}
 
 % =====================================================================
 \section{Tychonoff's theorem}
@@ -1173,8 +1170,8 @@ factors? Nothing guarantees it: $\{0,1\}^\N$ is an infinite set, and with the bo
 topology it is discrete (\cref{products:sec:product}), hence not compact. We
 first look at this space with the product topology, in two ways.
 
-\begin{example*}[The space $\{0,1\}^\N$, with sequences]
-\pagelabel{compactness:ex:binary-sequences}
+\begin{example}[The space $\{0,1\}^\N$, with sequences]
+\label{compactness:ex:binary-sequences}
 Let $\{0,1\}$ be discrete. The space $\{0,1\}^\N$ is metrizable
 (\cref{products:thm:countable-metric}); so it is compact if every sequence in it
 has a convergent subsequence (\cref{metric-compactness:thm:equivalent}). Let
@@ -1201,10 +1198,10 @@ The method treats the coordinates one after the other, so it needs a countable
 index set. For an uncountable one it cannot be repaired:
 \cref{compactness:ex:no-subsequence} has a sequence in a product
 $\{0,1\}^S$ without any convergent subsequence.
-\end{example*}
+\end{example}
 
-\begin{example*}[The space $\{0,1\}^I$, with an ultrafilter]
-\pagelabel{compactness:ex:binary-ultrafilter}
+\begin{example}[The space $\{0,1\}^I$, with an ultrafilter]
+\label{compactness:ex:binary-ultrafilter}
 Let $I$ be any set and $\mathcal U$ an ultrafilter on $\{0,1\}^I$. For $i\in I$
 the sets
 \[
@@ -1225,7 +1222,7 @@ This is a finite intersection of members of $\mathcal U$ (the whole space if
 $F=\varnothing$); hence it is in $\mathcal U$, and so is $N$. Every ultrafilter
 on $\{0,1\}^I$ converges; therefore, by \cref{compactness:thm:ultrafilters},
 $\{0,1\}^I$ is compact.
-\end{example*}
+\end{example}
 
 The general proof has the same two parts: find the limit in each coordinate, then
 put the coordinates together. In a factor $X_i$ with more than two points, the
@@ -1331,11 +1328,11 @@ axiom of choice'', \emph{Fund.\ Math.}\ 37, 1950). For finitely many
 factors there is an elementary proof by the ``tube lemma''
 (\cref{compactness:exr:tube}).
 
-\begin{proposition*}[Factors of a compact product]
-\pagelabel{compactness:prop:factors}
+\begin{proposition}[Factors of a compact product]
+\label{compactness:prop:factors}
 If a product $X=\prod_iX_i$ is compact and non-empty, every factor $X_j$ is
 compact.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 The projection $\pi_j\colon X\to X_j$ is continuous
@@ -1354,7 +1351,7 @@ $\R$ is not.
 \begin{enumerate}[label=(\alph*)]
   \item The Hilbert cube $[0,1]^\N$, the Cantor space $\{0,1\}^\N$ and
         $[0,1]^I$ for any set $I$ are compact, as products of the compact
-        spaces $[0,1]$ and $\{0,1\}$. The proposition after this example
+        spaces $[0,1]$ and $\{0,1\}$. \Cref{compactness:prop:cantor} below
         explains the name of the Cantor space.
   \item \emph{Bounded functions with pointwise convergence.} Let $I$ be a
         set. The functions $f\colon I\to[-1,1]$ are the points of the
@@ -1386,15 +1383,15 @@ $\R$ is not.
 \end{enumerate}
 \end{example}
 
-\begin{proposition*}[The Cantor space and the Cantor set]
-\pagelabel{compactness:prop:cantor}
+\begin{proposition}[The Cantor space and the Cantor set]
+\label{compactness:prop:cantor}
 Let $K\subset[0,1]$ be the Cantor set (\cref{closure-interior:def:cantor}). The
 map
 \[
   \phi\colon\{0,1\}^\N\to\R,\qquad\phi(x)=\sum_{k=1}^\infty\frac{2x_k}{3^k},
 \]
 is a homeomorphism of $\{0,1\}^\N$ onto $K$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 For $x\in\{0,1\}^\N$ and $n\ge0$ let $u_n(x)=\sum_{k=1}^n\frac{2x_k}{3^k}$. The
@@ -1478,11 +1475,11 @@ Some authors ask for more: that every neighbourhood of every point contain a
 compact neighbourhood of that point. For Hausdorff spaces the two definitions
 agree, by the next proposition.
 
-\begin{proposition*}[Small compact neighbourhoods]
-\pagelabel{compactness:prop:small-compact}
+\begin{proposition}[Small compact neighbourhoods]
+\label{compactness:prop:small-compact}
 Let $X$ be a locally compact Hausdorff space, $x\in X$ and $N$ a neighbourhood
 of $x$. Then $N$ contains a compact neighbourhood of $x$.
-\end{proposition*}
+\end{proposition}
 
 In $\R$ this is seen at once: $N$ contains some $(x-\eps,x+\eps)$, hence the
 compact interval $[x-\frac\eps2,x+\frac\eps2]$. In general there is no radius to
@@ -1505,11 +1502,11 @@ $U\cap V=\varnothing$. So $C$ is a compact neighbourhood of $x$ contained in $N$
 For a metric space \cref{compactness:def:local} agrees with \cref{metric-compactness:def:local}, which
 asked for a compact closed ball around each point:
 
-\begin{proposition*}[Local compactness of metric spaces]
-\pagelabel{compactness:prop:local-metric}
+\begin{proposition}[Local compactness of metric spaces]
+\label{compactness:prop:local-metric}
 Let $x$ be a point of a metric space $X$. Then $x$ has a compact neighbourhood
 if and only if the closed ball $\cball xr$ is compact for some $r>0$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 If $\cball xr$ is compact, with $r>0$, it is a compact neighbourhood of $x$,
@@ -1521,11 +1518,10 @@ $\cball xr$ is compact.
 \end{proof}
 
 In a metric space one can also ask for an open set $U\ni x$ whose closure is
-compact: this is the proposition ``Local compactness by open neighbourhoods''
-(p.~\pageref{metric-compactness:prop:local}).
+compact: this is \cref{metric-compactness:prop:local}.
 
-\begin{example*}[Local compactness in topological spaces]
-\phantomsection\label{compactness:ex:local}%
+\begin{example}[Local compactness in topological spaces]
+\label{compactness:ex:local}%
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item $\R^n$ is locally compact: the closed ball $\cball x1$ is a
@@ -1563,7 +1559,7 @@ compact: this is the proposition ``Local compactness by open neighbourhoods''
         infinite-dimensional normed space
         (\cref{metric-compactness:thm:riesz}).
 \end{enumerate}
-\end{example*}
+\end{example}
 
 The line $\R$ fails to be compact because sequences can run away at its two ends.
 Bend the line into a circle from which one point is missing: both ends now
@@ -1815,8 +1811,7 @@ set $\{1,2,3\}$ (blue points); its points are red.}
   \item $\Q^*$ is compact and not Hausdorff: compact by
         \cref{compactness:thm:alexandroff}~(i), and not Hausdorff by
         \cref{compactness:thm:alexandroff}~(ii), because $\Q$ is not locally
-        compact (example ``Local compactness in topological spaces''~(e),
-        p.~\pageref{compactness:ex:local}).
+        compact (\cref{compactness:ex:local}~(e)).
   \item If $X$ is already compact, $X^*$ is $X$ with an isolated point
         added: $\{\infty\}=\{\infty\}\cup(X\setminus X)$ is open. For
         instance $[0,1]^*\cong[0,1]\cup\{2\}$, by

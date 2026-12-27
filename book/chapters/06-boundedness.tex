@@ -244,8 +244,8 @@ $d_\infty(f,g)\le d_\infty(f,h)+d_\infty(h,g)$
 (\cref{distance:lem:inf}~(iii)).
 \end{proof}
 
-\begin{example*}[Two walkers]
-\pagelabel{boundedness:ex:walkers}
+\begin{example}[Two walkers]
+\label{boundedness:ex:walkers}
 Let $S=[0,1]$, a time interval, and $Y=\R^2$ with the Euclidean metric. The maps
 $f(t)=(t,0)$ and $g(t)=(1-t,0)$ describe two walkers on the same segment, in
 opposite directions. Both maps are bounded, since their common image, the
@@ -257,7 +257,7 @@ The images are the same set, but $d_\infty$ compares the two positions
 If the metric of $Y$ is discrete, every map $S\to Y$ is bounded, and
 $d_\infty(f,g)=1$ as soon as $f$ and $g$ differ at one point: the metric
 $d_\infty$ is then the discrete metric of $\Bnd(S,Y)$.
-\end{example*}
+\end{example}
 
 A bounded real function has a supremum. Is this supremum one of its values? The
 next result gives a sufficient condition on the set of values.
@@ -501,8 +501,7 @@ is bounded (\cref{boundedness:prop:operations}), so $c\subset\ell^\infty$.
 The inclusions
 $c_0\subset c\subset\ell^\infty$ are strict: $(1,1,1,\dots)\in c\setminus
 c_0$ and $((-1)^n)\in\ell^\infty\setminus c$. All three carry the supremum
-norm $\norm x_\infty=\sup_n\abs{x_n}$ (proposition ``The supremum norm and the
-integral norm'', p.~\pageref{metric-spaces:prop:function-norms}, with $S=\N$).
+norm $\norm x_\infty=\sup_n\abs{x_n}$ (\cref{metric-spaces:prop:function-norms}, with $S=\N$).
 
 A sequence is a function on $S=\N$, so convergence in $\ell^\infty$ is uniform
 convergence, and pointwise convergence is convergence of each coordinate. Let
@@ -601,8 +600,8 @@ between sets.
 The number $h(A,B)$ can also be found without computing any supremum: enlarge
 each of the two sets until it covers the other one.
 
-\begin{proposition*}[The Hausdorff distance by neighbourhoods]
-\pagelabel{boundedness:prop:neighbourhoods}
+\begin{proposition}[The Hausdorff distance by neighbourhoods]
+\label{boundedness:prop:neighbourhoods}
 For a non-empty set $A\subset X$ and $r\ge0$, let
 $A^r=\{x\in X:\dist(x,A)\le r\}$, the \emph{closed $r$-neighbourhood} of
 $A$. For $A,B\in\mathcal F(X)$ and $r\ge0$,
@@ -611,7 +610,7 @@ $A$. For $A,B\in\mathcal F(X)$ and $r\ge0$,
 \]
 So $h(A,B)$ is the smallest $r\ge0$ such that each of the two sets lies in
 the closed $r$-neighbourhood of the other.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 A supremum is at most $r$ exactly when all the numbers are, so
@@ -626,8 +625,8 @@ inclusions hold for $r=h(A,B)$ and for no smaller $r$.
 \end{proof}
 
 \Needspace{26\baselineskip}
-\begin{example*}[Two segments]
-\pagelabel{boundedness:ex:segments}
+\begin{example}[Two segments]
+\label{boundedness:ex:segments}
 In $\R^2$ with the Euclidean metric, let $A=[0,3]\times\{0\}$ and
 $B=[0,2]\times\{1\}$ (\cref{boundedness:fig:neighbourhoods}).
 
@@ -679,7 +678,7 @@ $B^{\sqrt2}$, so a smaller radius is not enough. Right: $B\subset A^{\sqrt2}$;
 here the radius $1$ would be enough. Hence $h(A,B)=\sqrt2$.}
 \label{boundedness:fig:neighbourhoods}
 \end{figure}
-\end{example*}
+\end{example}
 
 \Needspace{24\baselineskip}
 \begin{example}
@@ -762,8 +761,7 @@ the grid, so $h(F_4,[0,1])=\frac18$.}
 \end{example}
 
 The Hausdorff distance compares sets, not the ways of running through them: the
-two walkers of the example ``Two walkers''
-(p.~\pageref{boundedness:ex:walkers}) have the same image, so the Hausdorff
+two walkers of \cref{boundedness:ex:walkers} have the same image, so the Hausdorff
 distance of their images is $0$, while $d_\infty(f,g)=1$.
 
 Boundedness makes $h$ finite: for $\{0\}$ and the unbounded set $[0,\infty)$,
@@ -854,8 +852,8 @@ $2>\frac32$ from each other, so both are needed: $N(S,\frac32)=2$.
 Total boundedness, on the contrary, does not depend on the ambient space:
 the points of the nets may be taken in $S$, at the cost of doubling $\eps$.
 
-\begin{proposition*}[Nets with points of the set]
-\pagelabel{boundedness:prop:inner-nets}
+\begin{proposition}[Nets with points of the set]
+\label{boundedness:prop:inner-nets}
 Let $S\subset X$.
 \begin{enumerate}[label=(\roman*)]
   \item If $S$ has an $\eps$-net, then $S$ has a $2\eps$-net whose points
@@ -863,7 +861,7 @@ Let $S\subset X$.
   \item $S$ is a totally bounded subset of $X$ if and only if the metric space
         $(S,d)$ is totally bounded.
 \end{enumerate}
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 (i) Let $F$ be an $\eps$-net for $S$. For each $y\in F$ such that $\ball
@@ -1007,11 +1005,11 @@ $S$ with no Cauchy subsequence.
 To show that a set is \emph{not} totally bounded, it is enough to find
 infinitely many of its points that stay apart.
 
-\begin{proposition*}[Separated sequences]
-\pagelabel{boundedness:prop:separated}
+\begin{proposition}[Separated sequences]
+\label{boundedness:prop:separated}
 A set $S\subset X$ is not totally bounded if and only if there are $r>0$ and a
 sequence $(x_n)$ in $S$ with $d(x_m,x_n)\ge r$ for all $m\ne n$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 If $S$ is not totally bounded, the second part of the proof of
@@ -1098,9 +1096,7 @@ Outside $\R^n$, a bounded set need not be totally bounded.
         position $m$ and $0$ elsewhere
         (\cref{convergence:exr:sequence-space}). These points lie in the
         closed unit ball $\cball01$, since $d_\infty(e^{(m)},0)=1$, and
-        $d_\infty(e^{(m)},e^{(k)})=1$ for $m\ne k$. Therefore, by the
-        proposition ``Separated sequences''
-        (p.~\pageref{boundedness:prop:separated}) with $r=1$, the unit ball
+        $d_\infty(e^{(m)},e^{(k)})=1$ for $m\ne k$. Therefore, by \cref{boundedness:prop:separated} with $r=1$, the unit ball
         of $\ell^\infty$, which is bounded, is not totally bounded.
   \item \begin{keeptogether}
         The same happens in $\Cont[0,1]$ with the supremum metric. Let

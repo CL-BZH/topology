@@ -368,13 +368,13 @@ $\dist(x_n,A)=\frac1n\to0=\dist(1,A)$.
 Both parts of the proof bound a distance by numbers that tend to $0$. This
 device serves throughout the book.
 
-\begin{proposition*}[Domination by a sequence tending to $0$]
-\pagelabel{convergence:prop:domination}
+\begin{proposition}[Domination by a sequence tending to $0$]
+\label{convergence:prop:domination}
 Let $(x_n)$ be a sequence in $X$ and $x\in X$. If there are real numbers
 $v_n\ge0$ with $v_n\to0$ and $d(x_n,x)\le v_n$ for all large $n$, then
 $x_n\to x$. In particular, a real sequence $(u_n)$ converges to $u\in\R$ as
 soon as $\abs{u_n-u}\le v_n$ for all large $n$, with $v_n\to0$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Let $\eps>0$. Since $v_n\to0$ and $v_n\ge0$, $v_n=\abs{v_n-0}<\eps$ for all
@@ -443,14 +443,14 @@ see also \realanbook{}, Theorem~3.9. With $\lambda_n=-1$ and the sum
 rule, $x_n-y_n\to x-y$. For quotients the limit of the denominators must not be
 $0$.
 
-\begin{proposition*}[Quotients]
-\pagelabel{convergence:prop:quotient}
+\begin{proposition}[Quotients]
+\label{convergence:prop:quotient}
 Let $b_n\to b$ in $\K$ with $b\ne0$. Then $b_n\ne0$ for all large $n$, and
 $\frac1{b_n}\to\frac1b$. If moreover $x_n\to x$ in a normed space over $\K$,
 then $\frac1{b_n}x_n\to\frac1bx$; in particular, if $a_n\to a$ in $\K$, then
 $\frac{a_n}{b_n}\to\frac ab$. (The quotients are defined for all large $n$; the
 finitely many other terms may be given any values.)
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Since $\abs b>0$, there is $N_0$ with $\abs{b_n-b}<\frac{\abs b}2$ for all
@@ -463,9 +463,7 @@ so $b_n\ne0$, and $\frac1{\abs{b_n}}<\frac2{\abs b}$. Hence, for $n\ge N_0$,
   \Bigl|\frac1{b_n}-\frac1b\Bigr|=\frac{\abs{b-b_n}}{\abs{b_n}\,\abs b}
   \le\frac2{\abs b^2}\,\abs{b_n-b} .
 \]
-The right side tends to $0$; therefore $\frac1{b_n}\to\frac1b$, by the
-proposition ``Domination by a sequence tending to $0$''
-(p.~\pageref{convergence:prop:domination}). The last two statements follow from
+The right side tends to $0$; therefore $\frac1{b_n}\to\frac1b$, by \cref{convergence:prop:domination}. The last two statements follow from
 \cref{convergence:prop:algebra} with $\lambda_n=\frac1{b_n}$, the second one in
 the normed space $\K$ with $x_n=a_n$.
 \end{proof}
@@ -559,8 +557,8 @@ not a point of $\R$, and such a sequence converges to no $x\in\R$, since
 $x_n>x+1$ for all large $n$. The same holds for $x_n\to-\infty$, where
 $x_n<x-1$ for all large $n$.
 
-\begin{proposition*}[Order of the limits inferior and superior]
-\pagelabel{convergence:prop:liminf-limsup}
+\begin{proposition}[Order of the limits inferior and superior]
+\label{convergence:prop:liminf-limsup}
 Let $(x_n)$ be a real sequence, and let $s_m$, $i_m$ be as in
 \cref{convergence:def:limsup}.
 \begin{enumerate}[label=(\roman*)]
@@ -570,7 +568,7 @@ Let $(x_n)$ be a real sequence, and let $s_m$, $i_m$ be as in
         $\limsup x_n$ are real numbers of $[a,b]$, and $i_m\to\liminf x_n$
         and $s_m\to\limsup x_n$ as $m\to\infty$.
 \end{enumerate}
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 (i) For all $m,k$, with $j=\max\{m,k\}$, the tail $T_j$ is non-empty and lies
@@ -642,8 +640,7 @@ converge.}
 \begin{pitfall}[The terms need not end up between the two limits]
 \pagelabel{convergence:pit:between}
 Let $(x_n)$ be a bounded sequence and $\eps>0$. Since
-$i_m\to\liminf x_n$ and $s_m\to\limsup x_n$ (proposition ``Order of the limits
-inferior and superior'', p.~\pageref{convergence:prop:liminf-limsup}), there is
+$i_m\to\liminf x_n$ and $s_m\to\limsup x_n$ (\cref{convergence:prop:liminf-limsup}), there is
 an index $m$ with $i_m\ge\liminf x_n-\eps$ and $s_m\le\limsup x_n+\eps$;
 therefore, for every $n\ge m$,
 \[
@@ -668,9 +665,7 @@ Suppose $x_n\to L$ and let $\eps>0$. There is $N$ with
 $L-\eps<x_n<L+\eps$ for $n\ge N$: the number $L-\eps$ is a lower bound
 of the tail $T_N$ and $L+\eps$ is an upper bound, so
 $L-\eps\le i_N$ and $s_N\le L+\eps$ (\cref{distance:lem:inf}~(iii)). With
-the inequalities $i_N\le\liminf x_n\le\limsup x_n\le s_N$ of the proposition
-``Order of the limits inferior and superior''
-(p.~\pageref{convergence:prop:liminf-limsup}),
+the inequalities $i_N\le\liminf x_n\le\limsup x_n\le s_N$ of \cref{convergence:prop:liminf-limsup},
 \[
   L-\eps\le i_N\le\liminf x_n\le\limsup x_n\le s_N\le L+\eps .
 \]
@@ -774,12 +769,12 @@ The exterior of $A$ is the interior of $A^c$
 it. The boundary has its own description: its points can be approached from
 both sides (\cref{convergence:fig:boundary}, left).
 
-\begin{proposition*}[The boundary by sequences]
-\pagelabel{convergence:prop:boundary}
+\begin{proposition}[The boundary by sequences]
+\label{convergence:prop:boundary}
 Let $A\subset X$ and $x\in X$. Then $x\in\bd A$ if and only if there are a
 sequence of points of $A$ and a sequence of points of $A^c$ that both converge
 to $x$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 By \cref{closure-interior:thm:basic}~(iv), $\bd A=\cl A\cap\cl{A^c}$. By
@@ -990,11 +985,11 @@ order. Since the indices increase strictly,
 \]
 (by induction: $n_1\ge1$, and $n_{k+1}>n_k\ge k$ gives $n_{k+1}\ge k+1$).
 
-\begin{proposition*}[Subsequences of a convergent sequence]
-\pagelabel{convergence:prop:subsequence}
+\begin{proposition}[Subsequences of a convergent sequence]
+\label{convergence:prop:subsequence}
 If $x_n\to x$ in $X$, then every subsequence of $(x_n)$ converges to $x$, and
 $x$ is the only cluster point of $(x_n)$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Let $(x_{n_k})$ be a subsequence and $\eps>0$. Choose $N$ with
@@ -1053,7 +1048,7 @@ sets is closed (\cref{open-closed:thm:topology}); therefore the set of
 cluster points is closed.
 \end{proof}
 
-\begin{example*}[Counting cluster points]
+\begin{example}[Counting cluster points]
 \begin{enumerate}[label=(\alph*)]
   \item The sequence $x_n=(-1)^n(1+\frac1n)$ of
         \cref{convergence:ex:limsup} has the cluster points $1$ and $-1$:
@@ -1081,7 +1076,7 @@ cluster points is closed.
         the sequence does not converge: its limit would be a cluster
         point, hence $0$, but $\abs{x_n-0}=n\ge1$ for every odd $n$.
 \end{enumerate}
-\end{example*}
+\end{example}
 
 \begin{pitfall}[Indices, not values]
 ``Infinitely many terms'' counts indices: the constant sequence
@@ -1108,9 +1103,7 @@ index come arbitrarily near $\limsup x_n$. In $\R^n$ we choose subsequences for
 one coordinate after the other.
 
 \emph{Step 1: $\limsup x_n$ is a cluster point.} Let $L=\limsup x_n$, a real
-number since the sequence is bounded, and $s_m=\sup_{n\ge m}x_n$; by the
-proposition ``Order of the limits inferior and superior''
-(p.~\pageref{convergence:prop:liminf-limsup}), the non-increasing sequence
+number since the sequence is bounded, and $s_m=\sup_{n\ge m}x_n$; by \cref{convergence:prop:liminf-limsup}, the non-increasing sequence
 $(s_m)$ tends to $L=\inf_ms_m$. Let $r>0$ and $m\in\N$. Since $s_k\to L$, we
 have $s_k<L+r$ for all large $k$; choose such a $k$ with $k\ge m$. Since $s_k$
 is the supremum of the tail $T_k$, there is $n\ge k$ with $x_n>s_k-r$
@@ -1162,8 +1155,7 @@ convergent subsequence by Steps~1--3; let $J_i\subset J_{i-1}$ be its
 (infinite) set of indices and $x_i$ its limit. For every $i\le n$, $J_n\subset
 J_i$, so $(x_i^{(k)})_{k\in J_n}$, with the indices in increasing order, is a
 subsequence of $(x_i^{(k)})_{k\in J_i}$ and converges to $x_i$ as well
-(proposition ``Subsequences of a convergent sequence'',
-p.~\pageref{convergence:prop:subsequence}). Therefore, by
+(\cref{convergence:prop:subsequence}). Therefore, by
 \cref{convergence:thm:product}, the subsequence $(x^{(k)})_{k\in J_n}$
 converges to $(x_1,\dots,x_n)$ for $d_p$.
 \end{proof}

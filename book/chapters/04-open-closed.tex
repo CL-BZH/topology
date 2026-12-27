@@ -75,8 +75,7 @@ Let $A\subset X$ and $x\in X$.
 \end{proposition}
 
 \begin{proof}
-This is the proposition ``The definitions with radii''
-(p.~\pageref{closure-interior:prop:radii}), written with balls. (i) ``Some
+This is \cref{closure-interior:prop:radii}, written with balls. (i) ``Some
 point $a\in A$ has $d(x,a)<r$'' says that $\ball xr$ meets $A$. (ii) ``Every
 point $y\in X$ with $d(x,y)<r$ lies in $A$'' says that $\ball xr\subset A$.
 (iii) ``There are a point of $A$ and a point of $A^c$ at distance less than $r$
@@ -147,10 +146,9 @@ In $\R$ the ball $(x-r,x+r)$ determines its centre, the midpoint of the
 interval, and its radius, half of the length. In a general metric space it
 determines neither.
 
-\begin{example*}[A ball with two centres and two radii]
-\pagelabel{open-closed:ex:three-points-balls}
-In the space $X=\{u,v,w\}$ of the example ``A metric on three points''
-(p.~\pageref{metric-spaces:ex:three-points}), $d(u,v)=2$, $d(v,w)=3$ and
+\begin{example}[A ball with two centres and two radii]
+\label{open-closed:ex:three-points-balls}
+In the space $X=\{u,v,w\}$ of \cref{metric-spaces:ex:three-points}, $d(u,v)=2$, $d(v,w)=3$ and
 $d(u,w)=4$. Then
 \[
   \ball u3=\{u,v\},\qquad\ball u4=\{u,v\},\qquad\ball v3=\{u,v\},
@@ -160,7 +158,7 @@ The first two balls are the same set with two radii, since no point is at a
 distance between $3$ (included) and $4$ (excluded) from $u$; the first and the
 third are the same set with two centres. So ``the ball $\{u,v\}$'' has no
 well-defined centre: one writes the centre and the radius.
-\end{example*}
+\end{example}
 
 \begin{mlthread}[Adversarial perturbations live in balls]
 A classifier is \emph{robust at $x$ with radius $\eps$} if it gives the
@@ -799,8 +797,8 @@ product: it contains $(0.9,0)$ and $(0,0.9)$ (red dots) and not $(0.9,0.9)$
 
 In particular, all the metrics $d_p$ on $\R^n$ have the same open sets.
 
-\begin{example*}[An open set that is not a product]
-\pagelabel{open-closed:ex:disc-not-product}
+\begin{example}[An open set that is not a product]
+\label{open-closed:ex:disc-not-product}
 An open set of the plane need not be a product. The open unit disc $D$ of
 $\R^2$ is not a product $A\times B$ of two subsets of $\R$: the points
 $(0.9,0)$ and $(0,0.9)$ lie in $D$, so a product containing them would
@@ -808,7 +806,7 @@ contain $(0.9,0.9)$, which is not in $D$ since $0.9^2+0.9^2=1.62>1$. But
 each point of $D$ has an open rectangle around it inside $D$, as the
 theorem says (\cref{open-closed:fig:product-balls}, right), so $D$ is a
 union of open rectangles.
-\end{example*}
+\end{example}
 
 
 % =====================================================================
@@ -881,8 +879,8 @@ $F_m$.}
 \label{open-closed:fig:cantor-intersection}
 \end{figure}
 
-\begin{example*}[Two decreasing sequences]
-\pagelabel{open-closed:ex:nests}
+\begin{example}[Two decreasing sequences]
+\label{open-closed:ex:nests}
 The decimals of $\sqrt2=1.41421\dots$ give the intervals
 \[
   F_1=[1.4,\,1.5],\quad F_2=[1.41,\,1.42],\quad F_3=[1.414,\,1.415],\ \dots
@@ -898,7 +896,7 @@ The stages $I_0\supset I_1\supset\cdots$ of the Cantor set
 as finite unions of closed intervals, so the theorem applies to them as well.
 But $\diam I_n=1$ for every $n$, since $0$ and $1$ lie in $I_n\subset[0,1]$, and
 the intersection $K$ has more than one point: it contains $0$ and $1$.
-\end{example*}
+\end{example}
 
 \begin{example}[Each hypothesis is needed]
 \label{open-closed:ex:cantor-hypotheses}

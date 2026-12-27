@@ -57,8 +57,8 @@ spaces is a
 open in $Y$ if and only if $q^{-1}(V)$ is open in $X$.
 \end{definition}
 
-\begin{example*}[Three gluings of a three-point space]
-\pagelabel{quotients:ex:three-points}
+\begin{example}[Three gluings of a three-point space]
+\label{quotients:ex:three-points}
 Let $X=\{a,b,c\}$ with the open sets $\varnothing,\{a\},\{a,b\},X$, as in
 \cref{ch:topological-spaces}. We glue two of the three points and call $p$ the
 new point; the quotient $Y$ has two points. The sets $\varnothing$ and $Y$ are
@@ -129,7 +129,7 @@ glued point $p$ (red) and the non-empty open sets of the quotient topology
 \label{quotients:fig:three-points}
 \end{figure}
 \end{keeptogether}
-\end{example*}
+\end{example}
 
 The definition uses a fact that has to be proved: the sets that pass the test
 form a topology.
@@ -181,8 +181,8 @@ continuous surjection: continuity says that $q^{-1}(V)$ is open when $V$
 is open, and a quotient map also satisfies the converse.
 \end{intuition}
 
-\begin{example*}[A quotient topology computed by hand]
-\phantomsection\label{quotients:ex:sign}%
+\begin{example}[A quotient topology computed by hand]
+\label{quotients:ex:sign}%
 Let $q\colon\R\to Y=\{-1,0,1\}$ be the sign map: $q(x)=-1$ for $x<0$,
 $q(0)=0$ and $q(x)=1$ for $x>0$. The set $Y$ has eight subsets; we compute
 the preimage of each one and keep the subsets whose preimage is open in
@@ -203,7 +203,7 @@ and $1$ have no disjoint neighbourhoods: this quotient of the metric space
 $\R$ is not Hausdorff, and therefore not metrizable. The set $\{0\}$ is
 closed in $Y$, in agreement with \cref{quotients:prop:quotient-topology}~(iii):
 its preimage $\{0\}$ is closed in $\R$.
-\end{example*}
+\end{example}
 
 A map $g$ on the space of glued points gives a map $g\circ q$ on the original
 space, which is usually easier to study. To know whether $g$ is continuous, it is
@@ -259,8 +259,8 @@ of the form $g\circ q$ exactly when $h$ is constant on the fibres of $q$.}
 
 The theorem is mostly used in the following form.
 
-\begin{proposition*}[Maps out of a quotient]
-\pagelabel{quotients:par:maps-out}
+\begin{proposition}[Maps out of a quotient]
+\label{quotients:prop:maps-out}
 Let $q\colon X\to Y$ be a quotient map, $Z$ a topological space and $h\colon
 X\to Z$ a continuous map that is \emph{constant on the fibres of $q$}:
 \[
@@ -268,7 +268,7 @@ X\to Z$ a continuous map that is \emph{constant on the fibres of $q$}:
 \]
 Then there is exactly one map $g\colon Y\to Z$ with $g\circ q=h$, and $g$
 is continuous.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 To define $g$ at a point $y\in Y$, choose $x\in X$ with
@@ -417,8 +417,8 @@ the same image under $q$, so it is in $q^{-1}(B)$.
 
 The open sets of the quotient correspond to the saturated open sets of $X$.
 
-\begin{proposition*}[Open sets of a quotient]
-\pagelabel{quotients:prop:saturated}
+\begin{proposition}[Open sets of a quotient]
+\label{quotients:prop:saturated}
 Let $q\colon X\to X/{\sim}$ be the canonical projection of an equivalence
 relation on a topological space $X$. Then
 \begin{equation}
@@ -429,7 +429,7 @@ relation on a topological space $X$. Then
 \end{equation}
 and every open set $V$ of $X/{\sim}$ is of the form $q(U)$ with $U$
 saturated and open, namely $U=q^{-1}(V)$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 By the definition of the quotient topology,
@@ -442,7 +442,7 @@ surjective.
 For an open set $U$ that is \emph{not} saturated, $q(U)$ is open if and
 only if the larger set $q^{-1}(q(U))$ is open, which can fail.
 
-\begin{example*}[Open sets of the glued interval]
+\begin{example}[Open sets of the glued interval]
 Let $X=[0,1]$ with $0\sim1$, and $q\colon X\to X/{\sim}$ the canonical
 projection.
 \begin{enumerate}[label=(\alph*)]
@@ -462,7 +462,7 @@ A neighbourhood of the glued point must contain points on both sides of
 it. That is what makes the glued interval a loop: the points
 $q(1-\frac1n)$ converge to $q(1)=q(0)$, because $q$ is continuous, although
 the distance from $1-\frac1n$ to $0$ in $[0,1]$ tends to $1$.
-\end{example*}
+\end{example}
 
 \Needspace{20\baselineskip}
 \Cref{quotients:fig:saturated} shows the two sets $U_1$ and $U_2$ of this example,
@@ -636,9 +636,8 @@ gluing \emph{is} the known space, up to a homeomorphism.
 
 We apply this to six gluings: (a) the circle, (b) the cylinder and (c) the torus in
 \cref{quotients:ex:identifications}, then in two further boxes (d) the Möbius
-band (example ``The Möbius band'', p.~\pageref{quotients:ex:mobius}), (e) the
-spheres and (f) the projective spaces (example ``Spheres and projective
-spaces'', p.~\pageref{quotients:ex:spheres}). Each map is continuous because its
+band (\cref{quotients:ex:mobius}), (e) the
+spheres and (f) the projective spaces (\cref{quotients:ex:spheres}). Each map is continuous because its
 coordinates are sums and products of continuous functions of the coordinates
 (with one point to examine in (e)), and its domain $X$ is a closed and bounded
 subset of a Euclidean space, hence a compact metric space
@@ -800,8 +799,8 @@ Möbius band of the gluing diagram is homeomorphic to this surface.}
 \end{minipage}
 \end{figure}
 
-\begin{example*}[The Möbius band]
-\pagelabel{quotients:ex:mobius}
+\begin{example}[The Möbius band]
+\label{quotients:ex:mobius}
 This is the gluing (d) of the list begun in \cref{quotients:ex:identifications}:
 the square is glued along its vertical sides only, with a half turn.
 \begin{enumerate}[label=(\alph*),start=4]
@@ -841,10 +840,10 @@ the square is glued along its vertical sides only, with a half turn.
         So $M$ identifies exactly $(0,y)$ with $(1,1-y)$: the quotient is
         homeomorphic to the surface $M([0,1]^2)\subset\R^3$.
 \end{enumerate}
-\end{example*}
+\end{example}
 
-\begin{example*}[Spheres and projective spaces]
-\pagelabel{quotients:ex:spheres}
+\begin{example}[Spheres and projective spaces]
+\label{quotients:ex:spheres}
 These are the last two gluings, (e) and (f). Let $n\ge1$, and let
 $D^n=\{x\in\R^n:\norm x\le1\}$ be the closed unit ball and
 $S^n=\{x\in\R^{n+1}:\norm x=1\}$ the unit sphere, for the Euclidean norm.
@@ -949,7 +948,7 @@ $S^n=\{x\in\R^{n+1}:\norm x=1\}$ the unit sphere, for the Euclidean norm.
         of rank one in $\R^{(n+1)\times(n+1)}$, a compact subset of a
         Euclidean space; in particular $\R P^n$ is metrizable.
 \end{enumerate}
-\end{example*}
+\end{example}
 
 \begin{example}[Quotients by groups]
 \label{quotients:ex:groups}
@@ -975,8 +974,7 @@ $f((a,b))$ is $(a,b)$ or $(-b,-a)$. Hence $f$ is a quotient map
   \R/\{1,-1\}\cong[0,\infty) .
 \]
 The same group acts on $S^n$ by $x\mapsto\pm x$, and its orbit space is the
-projective space $\R P^n$ (example ``Spheres and projective spaces'',
-p.~\pageref{quotients:ex:spheres}).
+projective space $\R P^n$ (\cref{quotients:ex:spheres}).
 
 \emph{The circle as $\R/\Z$.} The group $\Z$ acts on $\R$ by the
 translations $t\mapsto t+n$; two real numbers are in the same orbit if and
@@ -1075,9 +1073,7 @@ the number $\theta\in[0,2\pi)$, which jumps at the point $(1,0)$ of the circle.
 
 The quotients of \cref{quotients:sec:homeomorphisms} are homeomorphic to
 subsets of Euclidean spaces, so they are metrizable. In general a quotient
-of a metric space need not even be Hausdorff; the sign map of the example
-``A quotient topology computed by hand''
-(p.~\pageref{quotients:ex:sign}) was a first example. In each example below,
+of a metric space need not even be Hausdorff; the sign map of \cref{quotients:ex:sign} was a first example. In each example below,
 $q$ is the canonical projection, and we use \eqref{quotients:eq:saturated}:
 the preimage under $q$ of an open set of the quotient is a saturated open
 set.
@@ -1185,8 +1181,7 @@ preimage of a closed set under the continuous map $q$; hence the class is
 closed in $X$.
 
 \emph{The induced map.} The map $\bar f$ is well defined and continuous by
-the proposition ``Maps out of a quotient''
-(p.~\pageref{quotients:par:maps-out}):
+\cref{quotients:prop:maps-out}:
 $f$ is continuous and constant on the fibres of $q$, which are the classes.
 Assume that $\bar f$ is injective, and let $a\ne b$ in $X/{\sim}$. Then
 $\bar f(a)\ne\bar f(b)$, and since $Y$ is Hausdorff there are disjoint open
@@ -1279,8 +1274,7 @@ small sphere if and only if $\norm y^2=y_3$.}
         open sets of $\R$ that contain $\Q$. Deduce that $Y$ is not Hausdorff, and
         that $Y$ is not indiscrete.
 \end{enumerate}
-\hint{in (a), use the proposition ``Maps out of a quotient''
-(p.~\pageref{quotients:par:maps-out}). In (b), every non-empty open set of $\R$
+\hint{in (a), use \cref{quotients:prop:maps-out}. In (b), every non-empty open set of $\R$
 contains a rational number.}
 \end{exercise}
 
