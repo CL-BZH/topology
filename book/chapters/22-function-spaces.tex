@@ -7,14 +7,15 @@
 The space $\Cont(K)$ of continuous real functions on a compact space, with
 the supremum norm, is where analysis meets topology, and where the
 hypothesis classes of machine learning live. Two questions organize this
-chapter. Which sets of functions are compact? Bounded sets are not enough,
-since $\Cont(K)$ is infinite-dimensional; the Arzelà--Ascoli theorem says that
-what is needed in addition is equicontinuity, a uniform control of
-oscillations. As an application, a proper metric space contains a shortest
-path between any two points that can be joined by a path of finite length.
-Which sets of functions are dense? The Stone--Weierstrass theorem says: any
-algebra of functions that contains the constants and separates points. It
-gives Weierstrass's theorem on polynomial approximation, the separability of
+chapter. Which sets of functions are compact? Closed and bounded is not
+enough: the closed unit ball of $\Cont[0,1]$ is not compact. The
+Arzelà--Ascoli theorem says that, on a compact metric space $K$, what is
+needed in addition is equicontinuity, a uniform control of oscillations. As an
+application, a proper metric space contains a shortest path between any two
+points that can be joined by a path of finite length. Which sets of functions
+are dense? The Stone--Weierstrass theorem gives a sufficient condition: every
+algebra of functions that contains the constants and separates points is dense.
+It gives Weierstrass's theorem on polynomial approximation, the separability of
 $\Cont[0,1]$, and the universal approximation theorem for neural networks with
 one hidden layer.
 
@@ -42,12 +43,14 @@ $d_\infty(f,g)=\sup_{x\in S}e(f(x),g(x))$
 (\cref{boundedness:prop:sup-metric}), and that a sequence converges for
 $d_\infty$ exactly when it converges uniformly. For a topological space $K$,
 $\Cont(K,Y)$ is the set of continuous maps $K\to Y$, and
-$\Cont(K)=\Cont(K,\R)$.
+$\Cont(K)=\Cont(K,\R)$. As the supremum metric needs a non-empty set, every
+compact space $K$ of this chapter is non-empty, also where this is not
+repeated.
 
 \begin{proposition}[The space $\Cont(K,Y)$]
 \label{function-spaces:prop:ck}
 Let $K$ be a non-empty compact space and $(Y,e)$ a metric space. Then
-$\Cont(K,Y)\subset\Bnd(K,Y)$, the supremum metric $d_\infty$ is attained,
+$\Cont(K,Y)\subset\Bnd(K,Y)$, the supremum in $d_\infty(f,g)$ is attained,
 $\Cont(K,Y)$ is closed in $\Bnd(K,Y)$, and it is complete when $Y$ is. In
 particular $\Cont(K)=\Cont(K,\R)$ with $\norm f_\infty=\max\abs f$ is a
 Banach space.
@@ -75,8 +78,9 @@ and a uniform limit of continuous maps is continuous
 \emph{Completeness.} If $Y$ is complete, $\Bnd(K,Y)$ is complete
 (\cref{completeness:thm:functions}~(i)), and its closed subset
 $\Cont(K,Y)$ is complete (\cref{completeness:thm:subsets}~(ii)). For
-$Y=\R$, $d_\infty(f,g)=\norm{f-g}_\infty$ with
-$\norm f_\infty=\max_K\abs f$, so $\Cont(K)$ is a complete normed space,
+$Y=\R$, sums and multiples of continuous functions are continuous, so
+$\Cont(K)$ is a linear space, and $d_\infty(f,g)=\norm{f-g}_\infty$ with the
+norm $\norm f_\infty=\max_K\abs f$; so $\Cont(K)$ is a complete normed space,
 that is, a Banach space.
 \end{proof}
 
@@ -132,7 +136,8 @@ of each $f_j$ at $x$. The notion has content for infinite families only.
         the mean value theorem gives $\abs{f(x)-f(z)}\le L\abs{x-z}$.
   \item \emph{The family $f_n(x)=x^n$, $n\in\N$, on $[0,1]$ is not
         equicontinuous at $1$.} Take $\eps=\frac12$ and any
-        $\delta\in(0,1)$, and let $z=1-\frac\delta2$, so that
+        $\delta\in(0,1)$ (if some $\delta\ge1$ served, every smaller one
+        would), and let $z=1-\frac\delta2$, so that
         $\abs{1-z}<\delta$. Then
         \[
           f_n(1)-f_n(z)=1-\bigl(1-\tfrac\delta2\bigr)^n\longrightarrow1
@@ -569,17 +574,41 @@ which contradicts $e(f_{n_k}(x_{n_k}),f_{n_k}(z_{n_k}))\ge\eps$.
 % =====================================================================
 
 A subset of a metric space is \emph{relatively compact} if its closure is
-compact. In a metric space this means: every sequence of the subset has a
-subsequence that converges in the space (the limit may lie outside the
-subset, but it lies in the closure); that this property makes the closure
-compact is the argument of Step~6 of the proof below. In $\R^n$ the relatively
-compact sets are
-the bounded sets (\cref{metric-compactness:thm:heine-borel}). In
-$\Cont(K,Y)$ they are described by the next theorem.
+compact. Relative compactness can be tested on the sequences of the subset
+itself; the limits may lie outside the subset, but they lie in its closure.
+
+\begin{proposition*}[Relatively compact sets and sequences]
+\pagelabel{function-spaces:prop:relatively-compact}
+A subset $A$ of a metric space $(X,d)$ is relatively compact if and only if
+every sequence in $A$ has a subsequence that converges in $X$.
+\end{proposition*}
+
+\begin{proof}
+If $\cl A$ is compact, a sequence in $A$ is a sequence in $\cl A$, so it has a
+subsequence that converges to a point of $\cl A$
+(\cref{metric-compactness:thm:equivalent}).
+
+Conversely, suppose that every sequence in $A$ has a subsequence that
+converges in $X$, and let $(h_n)$ be a sequence in $\cl A$. For each $n$
+choose $a_n\in A$ with $d(a_n,h_n)<\frac1n$. By assumption a subsequence
+$(a_{n_k})$ converges to some $x\in X$; as a limit of points of $A$,
+$x\in\cl A$. Then
+\[
+  d(h_{n_k},x)\le d(h_{n_k},a_{n_k})+d(a_{n_k},x)
+  <\frac1{n_k}+d(a_{n_k},x)\longrightarrow0 .
+\]
+So every sequence in $\cl A$ has a subsequence that converges to a point of
+$\cl A$; therefore, by \cref{metric-compactness:thm:equivalent}, $\cl A$ is
+compact.
+\end{proof}
+
+In $\R^n$ the relatively compact sets are the bounded sets
+(\cref{metric-compactness:thm:heine-borel}). In $\Cont(K,Y)$ they are
+described by the next theorem.
 
 \begin{theorem}[Arzelà--Ascoli]
 \label{function-spaces:thm:arzela-ascoli}
-Let $K$ be a compact metric space, $Y$ a metric space and
+Let $K$ be a non-empty compact metric space, $Y$ a metric space and
 $\mathcal F\subset\Cont(K,Y)$. Then $\mathcal F$ is relatively compact in
 $\Cont(K,Y)$ if and only if
 \begin{enumerate}[label=(\roman*)]
@@ -592,7 +621,7 @@ For $Y=\R^n$, (ii) means that $\mathcal F$ is pointwise bounded
 \end{theorem}
 
 \begin{intuition}[The form used in practice]
-Let $K$ be a compact metric space. \emph{Every sequence $(f_n)$ of
+Let $K$ be a non-empty compact metric space. \emph{Every sequence $(f_n)$ of
 continuous functions $K\to\R^n$ that is equicontinuous and pointwise bounded
 (for each $x$, $\sup_n\norm{f_n(x)}<\infty$) has a subsequence that converges
 uniformly on $K$}, and the limit is continuous. This is the theorem applied
@@ -647,7 +676,7 @@ $(f_n)$ in $\mathcal F$ has a subsequence converging in $\Cont(K,Y)$.
 separable: it is Lindelöf, since every open cover has a finite, hence
 countable, subcover, and a Lindelöf metric space is separable
 (\cref{bases-neighbourhoods:thm:metric}). Let $D=\{p_1,p_2,\dots\}$ be a
-countable dense subset of $K$.
+countable dense subset of $K$ (if $D$ is finite, repeat its last point).
 
 By (ii) the sequence $(f_n(p_1))_n$ lies in the compact set
 $\cl{\mathcal F(p_1)}$, so $(f_n)$ has a subsequence
@@ -708,19 +737,11 @@ So $g_n\to g$ uniformly on $K$. The limit $g$ is continuous
 (\cref{continuous-maps:lem:uniform-limit}), so $g\in\Cont(K,Y)$ and
 $d_\infty(g_n,g)\to0$.
 
-\emph{Step 6: compactness of the closure.} Let $(h_n)$ be a sequence in
-$\overline{\mathcal F}$. For each $n$ choose $f_n\in\mathcal F$ with
-$d_\infty(f_n,h_n)<\frac1n$. By Steps~3--5, a subsequence $(f_{n_k})$
-converges in $\Cont(K,Y)$ to some $g$; as a limit of members of
-$\mathcal F$, $g\in\overline{\mathcal F}$. Then
-\[
-  d_\infty(h_{n_k},g)\le d_\infty(h_{n_k},f_{n_k})+d_\infty(f_{n_k},g)
-  <\frac1{n_k}+d_\infty(f_{n_k},g)\longrightarrow0 .
-\]
-So every sequence in $\overline{\mathcal F}$ has a subsequence converging
-in $\overline{\mathcal F}$; therefore, by
-\cref{metric-compactness:thm:equivalent}, $\overline{\mathcal F}$ is
-compact.
+\emph{Step 6: compactness of the closure.} By Steps~3 to~5, every sequence
+in $\mathcal F$ has a subsequence that converges in $\Cont(K,Y)$; therefore,
+by the proposition ``Relatively compact sets and sequences''
+(p.~\pageref{function-spaces:prop:relatively-compact}), $\mathcal F$ is
+relatively compact in $\Cont(K,Y)$.
 \end{proof}
 
 The diagonal argument of Step~3 only gives convergence at countably many
@@ -729,6 +750,10 @@ $q_i$, all the functions vary by less than $\frac\eps3$, and finitely many
 $q_i$ are enough because $K$ is compact.
 
 \begin{pitfall}[Each hypothesis is needed]
+\emph{Equicontinuity.} The functions $x^n$ on $[0,1]$ take values in the
+compact set $[0,1]$, so (ii) holds, but no subsequence converges uniformly
+(\cref{function-spaces:ex:arzela-ascoli}~(a)). Condition (i) fails.
+
 \emph{Pointwise bounds.} The constant functions $f_n=n$ on $[0,1]$ are
 equicontinuous (they are $0$-Lipschitz) and have no convergent subsequence,
 since $\norm{f_n-f_m}_\infty=\abs{n-m}\ge1$ for $n\ne m$. Condition (ii)
@@ -758,7 +783,7 @@ is closed.
 
 \emph{Equicontinuity.} For $\eps>0$ let $\delta=\eps/(L+1)$. If
 $d(x,z)<\delta$ and $f\in\mathcal L$, then $e(f(x),f(z))\le
-L\,d(x,z)<L\frac\eps{L+1}\le\eps$.
+L\,d(x,z)\le L\frac\eps{L+1}<\eps$ (also for $L=0$).
 
 \emph{Pointwise relative compactness.} The compact space $K$ is bounded, so
 $\diam K<\infty$. For $f\in\mathcal L$ and $x\in K$,
@@ -781,6 +806,8 @@ So $f\in\mathcal L$. By \cref{function-spaces:thm:arzela-ascoli},
 $\overline{\mathcal L}$ is compact, and $\overline{\mathcal L}=\mathcal L$.
 \end{proof}
 
+Properness of $Y$ is needed: for $K=\{x_0\}$ the map $f\mapsto f(x_0)$ is an
+isometry of this set onto $\cball{y_0}R$.
 
 \begin{example}
 \label{function-spaces:ex:arzela-ascoli}
@@ -824,9 +851,8 @@ $\overline{\mathcal L}$ is compact, and $\overline{\mathcal L}=\mathcal L$.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=8cm,height=5cm,xmin=0,xmax=1,ymin=0,ymax=0.6,
-  xtick={0,0.5,1},ytick={0,0.25,0.5},tick label style={font=\small},
-  title={$\sqrt{(x-\frac12)^2+\eta^2}$},title style={font=\small}]
+\begin{axis}[width=8cm,height=4cm,xmin=0,xmax=1,ymin=0,ymax=0.6,
+  xtick={0,0.5,1},ytick={0,0.25,0.5},tick label style={font=\small}]
   \addplot[bookaccent!35,thick] coordinates {(0.0000,0.5385) (0.0050,0.5339)
   (0.0100,0.5292) (0.0150,0.5246) (0.0200,0.5200) (0.0250,0.5154)
   (0.0300,0.5108) (0.0350,0.5062) (0.0400,0.5016) (0.0450,0.4970)
@@ -986,10 +1012,9 @@ $\overline{\mathcal L}$ is compact, and $\overline{\mathcal L}=\mathcal L$.
 \end{axis}
 \end{tikzpicture}
 \caption{The $1$-Lipschitz functions $\sqrt{(x-\frac12)^2+\eta^2}$, for
-$\eta=0.2,0.1,0.05$ (blue, from top to bottom), converge uniformly to
-$\abs{x-\frac12}$ (red, dashed), which is not differentiable at $\frac12$; see
-(b) of
-\cref{function-spaces:ex:arzela-ascoli}.}
+$\eta=0.2,0.1,0.05$ (blue, from top to bottom). As $\eta\to0$ they converge
+uniformly to $\abs{x-\frac12}$ (red, dashed), which is not differentiable at
+$\frac12$; see (b) of \cref{function-spaces:ex:arzela-ascoli}.}
 \label{function-spaces:fig:arzela-ascoli}
 \end{figure}
 \end{example}
@@ -1062,7 +1087,8 @@ Let $\gamma\colon[a,b]\to X$ be a path.
   \item For $a\le p<q<r\le b$,
         $\ell(\gamma|_{[p,r]})=\ell(\gamma|_{[p,q]})+\ell(\gamma|_{[q,r]})$.
   \item If $\gamma$ is $L$-Lipschitz, $\ell(\gamma)\le L(b-a)$.
-  \item If $\phi\colon[c,d]\to[a,b]$ is an increasing affine bijection,
+  \item If $\phi\colon[\alpha,\beta]\to[a,b]$ is an increasing affine
+        bijection, where $\alpha<\beta$,
         $\ell(\gamma\circ\phi)=\ell(\gamma)$.
 \end{enumerate}
 \end{lemma}
@@ -1101,14 +1127,15 @@ gives $\ell(\gamma|_{[p,q]})+\ell(\gamma|_{[q,r]})\le\ell(\gamma|_{[p,r]})$.
   \sum_{i=1}^kd(\gamma(t_{i-1}),\gamma(t_i))\le\sum_{i=1}^kL(t_i-t_{i-1})
   =L(t_k-t_0)=L(b-a).
 \]
+Taking the supremum over the partitions gives $\ell(\gamma)\le L(b-a)$.
 
-(iv) Here $\phi(s)=a+\frac{b-a}{d-c}(s-c)$. If $c=s_0<\dots<s_k=d$ is a
-partition of $[c,d]$, then $a=\phi(s_0)<\dots<\phi(s_k)=b$ is a partition
-of $[a,b]$, and every partition of $[a,b]$ is obtained in this way, from
-$s_i=\phi^{-1}(t_i)$. The sum of $\gamma\circ\phi$ over $(s_i)$ is
+(iv) Here $\phi(s)=a+\frac{b-a}{\beta-\alpha}(s-\alpha)$. If
+$\alpha=s_0<\dots<s_k=\beta$ is a partition of $[\alpha,\beta]$, then
+$a=\phi(s_0)<\dots<\phi(s_k)=b$ is a partition of $[a,b]$, and every partition
+of $[a,b]$ is obtained in this way, from $s_i=\phi^{-1}(t_i)$. The sum of
+$\gamma\circ\phi$ over $(s_i)$ is
 $\sum_id(\gamma(\phi(s_{i-1})),\gamma(\phi(s_i)))$, the sum of $\gamma$ over
-$(\phi(s_i))$. So the two sets of sums are the same, and so are their
-suprema.
+$(\phi(s_i))$. So the two sets of sums are the same, and so are their suprema.
 \end{proof}
 
 A path can have infinite length. On $[0,1]$ let $\gamma(t)=t\cos\frac\pi t$
@@ -1447,10 +1474,11 @@ $k\to\infty$ (the harmonic series diverges). So $\ell(\gamma)=\infty$
   \fill[bookpitfall] (axis cs:0.0833,0.0833) circle (1.2pt);
 \end{axis}
 \end{tikzpicture}
-\caption{The path $t\mapsto t\cos\frac\pi t$ on $[0,1]$ (blue, drawn from
-$t=0.02$, joined to $(0,0)$ by a segment) has infinite length. At $t=\frac1k$ it
-takes the value $\frac{(-1)^k}k$ (red points), and
-consecutive red values differ by $\frac1k+\frac1{k+1}$, so the partition
+\caption{The graph of $\gamma(t)=t\cos\frac\pi t$ on $[0,1]$ (blue, drawn from
+$t=0.02$, joined to $(0,0)$ by a segment). The path $\gamma$ moves on the
+vertical axis, up and down, and has infinite length. At $t=\frac1j$ it takes
+the value $\frac{(-1)^j}j$ (red points for $j\le12$), and the values at
+$\frac1j$ and $\frac1{j+1}$ differ by $\frac1j+\frac1{j+1}$, so the partition
 through the first $k$ of these points (the dashed polygon joins them) has sum
 at least $\frac12+\dots+\frac1k$, which is unbounded.}
 \label{function-spaces:fig:infinite-length}
@@ -1474,13 +1502,15 @@ The number $s(t)$ is the distance travelled along the path up to time $t$;
 $s(0)=0$ by convention and $s(1)=\ell$.
 
 \begin{proof}
-\emph{Step 1: monotonicity.} For $0\le t<t_1\le1$, additivity
-(\cref{function-spaces:lem:length}~(ii); trivially if $t=0$) gives
+\emph{Step 1: monotonicity.} By additivity
+(\cref{function-spaces:lem:length}~(ii)) the length of $\gamma$ on a
+subinterval of $[0,1]$ is at most $\ell$, so it is finite. For
+$0\le t<t_1\le1$, additivity on $[0,t]$ and $[t,t_1]$ (if $t=0$, the
+convention $s(0)=0$) gives
 \begin{equation}
 \label{function-spaces:eq:additive}
   s(t_1)-s(t)=\ell(\gamma|_{[t,t_1]})\ge0 .
 \end{equation}
-In particular all these lengths are finite, at most $s(1)=\ell$.
 
 \emph{Step 2: right continuity at $t_0<1$.} Let $\eps>0$ and
 $\lambda=\ell(\gamma|_{[t_0,1]})$. By definition of the supremum there is a
@@ -1538,6 +1568,33 @@ with $t\le t_1$. In the same way,
 So $g$ is $\ell$-Lipschitz; in particular $g$ is continuous, hence a path.
 \end{proof}
 
+The path $g$ does travel at constant speed: in a time $v-u$ it covers the
+distance $(v-u)\ell$.
+
+\begin{proposition*}[Constant speed]
+\pagelabel{function-spaces:prop:constant-speed}
+For the path $g$ of \cref{function-spaces:prop:arc-length} and
+$0\le u<v\le1$, $\ell(g|_{[u,v]})=(v-u)\,\ell$. In particular
+$\ell(g)=\ell=\ell(\gamma)$.
+\end{proposition*}
+
+\begin{proof}
+\emph{$\ell(g)\ge\ell$.} Let $0=t_0<\dots<t_k=1$ be a partition and
+$u_i=s(t_i)/\ell$. Then $0=u_0\le u_1\le\dots\le u_k=1$ and
+$g(u_i)=\gamma(t_i)$. If $u_{i-1}=u_i$, the term
+$d(\gamma(t_{i-1}),\gamma(t_i))=d(g(u_{i-1}),g(u_i))$ is $0$. So the sum of
+$\gamma$ over $(t_i)$ is the sum of $g$ over the partition formed by the
+distinct $u_i$, and it is at most $\ell(g)$. Taking the supremum over the
+partitions $(t_i)$ gives $\ell\le\ell(g)$.
+
+\emph{Equality on each interval.} As $g$ is $\ell$-Lipschitz, its lengths on
+$[0,u]$, $[u,v]$ and $[v,1]$ are at most $u\ell$, $(v-u)\ell$ and
+$(1-v)\ell$ (\cref{function-spaces:lem:length}~(iii)). These three bounds add
+up to $\ell$, and the three lengths add up to $\ell(g)\ge\ell$
+(\cref{function-spaces:lem:length}~(ii)). Hence none of the three lengths is
+smaller than its bound; so $\ell(g|_{[u,v]})=(v-u)\ell$, and $\ell(g)=\ell$.
+\end{proof}
+
 \begin{theorem}[Shortest paths]
 \label{function-spaces:thm:shortest}
 Let $X$ be a proper metric space and $a\ne b$ points joined by some path of
@@ -1579,7 +1636,9 @@ definition of $m$, $\ell(g)\ge m$. Hence $\ell(g)=m$.
 
 Where was properness used? In Step~3: the paths $g_n$ stay in the closed
 ball $\cball a{m+1}$, and properness makes this ball compact, so that the
-values $g_n(u)$ cannot escape.
+values $g_n(u)$ cannot escape. (For $a=b$ the constant path has length $0$,
+the minimum; the case is excluded because \cref{function-spaces:prop:arc-length}
+needs $\ell>0$.)
 
 \begin{example*}[Shortest paths: none, one, several]
 \emph{Properness cannot be dropped.} Let $X=\{z\in\C:\abs z>1\}$, the plane
@@ -1591,10 +1650,12 @@ then along the tangent segment to $2$. Its length is
 $\sqrt3+\frac\pi3+\sqrt3\approx4.51$: each tangent segment has length
 $\sqrt{2^2-1^2}=\sqrt3$ (Pythagoras, the radius being perpendicular to the
 tangent), and the arc spans the angle $\frac{2\pi}3-\frac\pi3=\frac\pi3$
-on a circle of radius $1$. This path touches the circle, so it is not a
+on a circle of radius $1$ (\cref{function-spaces:exr:c1-length}). This path
+touches the circle, so it is not a
 path in $X$. The paths from $-2$ to $2$ in $X$ have lengths greater than
-$2\sqrt3+\frac\pi3$ and arbitrarily close to it, so no path in $X$ has
-minimum length (Ó Searcóid's Example~12.9.4).
+$2\sqrt3+\frac\pi3$ and arbitrarily close to it, by the proposition ``Paths
+around the removed disc'' (p.~\pageref{function-spaces:prop:disc}); so no
+path in $X$ has minimum length (Ó Searcóid's Example~12.9.4).
 
 \begin{keeptogether}
 \Cref{function-spaces:fig:obstacle} shows this path and a slightly longer
@@ -1642,8 +1703,9 @@ partition, $\sum_i\norm{\gamma(t_i)-\gamma(t_{i-1})}
 shorter (\cref{function-spaces:lem:length}~(i)).
 
 \emph{Uniqueness depends on the norm.} For the Euclidean norm, a shortest
-path from $a$ to $b$ stays on the segment $[a,b]$: if a path from $a$ to $b$
-passes through a point $c$, its length is at least
+path from $a$ to $b$ stays on the segment $[a,b]$, so its image, which is
+connected and contains $a$ and $b$, is this segment. Indeed, if a path from $a$
+to $b$ passes through a point $c$, its length is at least
 $\norm{c-a}+\norm{b-c}$, by additivity and
 \cref{function-spaces:lem:length}~(i) on each piece; and for $c\notin[a,b]$
 this is $>\norm{b-a}$, because the Euclidean triangle inequality is an
@@ -1655,6 +1717,74 @@ $\norm{(\frac12,\frac12)}_\infty+\norm{(\frac12,-\frac12)}_\infty
 =\frac12+\frac12=1=\norm{(1,0)}_\infty$, the same as the straight segment.
 \end{example*}
 
+\begin{proposition*}[Paths around the removed disc]
+\pagelabel{function-spaces:prop:disc}
+Let $X=\{z\in\C:\abs z>1\}$. Every path in $X$ from $-2$ to $2$ has length
+greater than $2\sqrt3+\frac\pi3$, and for every $\eps>0$ there is a path in
+$X$ from $-2$ to $2$ of length less than $2\sqrt3+\frac\pi3+\eps$.
+\end{proposition*}
+
+\begin{proof}
+\emph{Step 1: from $-2$ to the imaginary axis.} Let $\gamma\colon[a,b]\to X$
+be a path with $\gamma(a)=-2$, $\operatorname{Re}\gamma\le0$ on $[a,b]$ and
+$\operatorname{Re}\gamma(b)=0$. We show that
+$\ell(\gamma)>\sqrt3+\frac\pi6$. We have $\gamma(b)=iy$ with $\abs y>1$. The
+reflection $z\mapsto\bar z$ preserves distances, hence lengths, maps $X$ to
+$X$ and fixes $-2$; so we may assume $y>1$. For $z\ne0$ with
+$\operatorname{Re}z\le0$ let
+\[
+  \theta(z)=\pi-\arcsin\frac{\operatorname{Im}z}{\abs z}
+  \in\Bigl[\frac\pi2,\frac{3\pi}2\Bigr];
+\]
+$\theta$ is continuous, and $z=\abs z\,e^{i\theta(z)}$. As
+$\theta(\gamma(a))=\pi$ and $\theta(\gamma(b))=\frac\pi2$, the intermediate
+value theorem gives $t_0\in(a,b)$ with $\theta(\gamma(t_0))=\frac{2\pi}3$:
+$\gamma(t_0)=re^{2\pi i/3}$ with $r>1$, and
+\[
+  \abs{\gamma(t_0)+2}^2=r^2+4r\cos\frac{2\pi}3+4=r^2-2r+4=(r-1)^2+3>3 .
+\]
+Let $N\in\N$ and $\delta=\frac\pi{6N}$. The intermediate value theorem on
+$[t_0,b]$, then on $[t_1,b]$, and so on, gives $t_0<t_1<\dots<t_N=b$ with
+$\theta(\gamma(t_j))=\frac{2\pi}3-j\delta$. With $r_j=\abs{\gamma(t_j)}>1$,
+the law of cosines gives, for $j=1,\dots,N$,
+\begin{align*}
+  \abs{\gamma(t_j)-\gamma(t_{j-1})}^2&=r_j^2+r_{j-1}^2
+    -2r_jr_{j-1}\cos\delta\\
+  &=(r_j-r_{j-1})^2+2r_jr_{j-1}(1-\cos\delta)
+    \ge2(1-\cos\delta)=4\sin^2\frac\delta2 .
+\end{align*}
+The sum over the partition $a<t_0<t_1<\dots<t_N=b$ is therefore at least
+$\abs{\gamma(t_0)+2}+2N\sin\frac\pi{12N}$, and so is $\ell(\gamma)$. The time
+$t_0$ does not depend on $N$, and $2N\sin\frac\pi{12N}\to\frac\pi6$ as
+$N\to\infty$; hence $\ell(\gamma)\ge\abs{\gamma(t_0)+2}+\frac\pi6
+>\sqrt3+\frac\pi6$.
+
+\emph{Step 2: the lower bound.} Let $\gamma\colon[a,b]\to X$ be a path from
+$-2$ to $2$. The set of the $t$ with $\operatorname{Re}\gamma(t)=0$ is closed
+in $[a,b]$, and it is not empty, by the intermediate value theorem; let $p$
+be its smallest and $q\ge p$ its largest element. Then
+$\operatorname{Re}\gamma\le0$ on $[a,p]$ and $\operatorname{Re}\gamma\ge0$ on
+$[q,b]$. Step~1 applies to $\gamma$ on $[a,p]$. It also applies to $\gamma$
+on $[q,b]$, travelled backwards and reflected by $z\mapsto-\bar z$. Neither
+operation changes the length: the reflection preserves distances, and backwards
+the sum over a partition has the same terms in the opposite order. By
+additivity,
+\[
+  \ell(\gamma)\ge\ell(\gamma|_{[a,p]})+\ell(\gamma|_{[q,b]})
+  >2\Bigl(\sqrt3+\frac\pi6\Bigr)=2\sqrt3+\frac\pi3 .
+\]
+
+\emph{Step 3: lengths close to the bound.} Let $c>1$, and multiply by $c$ the
+red path of \cref{function-spaces:fig:obstacle}, whose points satisfy
+$\abs z\ge1$. All distances are multiplied by $c$, so the result is a path
+from $-2c$ to $2c$, of length
+$c\,(2\sqrt3+\frac\pi3)$, whose points satisfy $\abs z\ge c>1$. Adding the
+segments from $-2$ to $-2c$ and from $2c$ to $2$, each of length $2(c-1)$,
+gives a path in $X$ from $-2$ to $2$ of length
+$c\,(2\sqrt3+\frac\pi3)+4(c-1)$, which tends to $2\sqrt3+\frac\pi3$ as
+$c\to1$.
+\end{proof}
+
 % =====================================================================
 \section{The Stone--Weierstrass theorem}
 \label{function-spaces:sec:stone-weierstrass}
@@ -1662,8 +1792,8 @@ $\norm{(\frac12,\frac12)}_\infty+\norm{(\frac12,-\frac12)}_\infty
 
 The second question of the chapter is about density: which families of
 simple functions approximate every continuous function uniformly? In this
-section $K$ is a compact space and $\Cont(K)$ has the supremum norm, so
-``$\mathcal A$ is dense in $\Cont(K)$'' means: for every $g\in\Cont(K)$ and
+section $K$ is a non-empty compact space and $\Cont(K)$ has the supremum norm,
+so ``$\mathcal A$ is dense in $\Cont(K)$'' means: for every $g\in\Cont(K)$ and
 every $\eps>0$ there is $f\in\mathcal A$ with $\abs{f(x)-g(x)}<\eps$ for
 all $x\in K$.
 
@@ -1722,7 +1852,8 @@ $t\mapsto q_n(t^2)$ is a polynomial.
 
 At $u=1$ the recursion gives $q_1=0.5$, $q_2=0.5+\frac12(1-0.25)=0.875$,
 $q_3=0.875+\frac12(1-0.765625)=0.9921875$: the approximation of $\sqrt1=1$
-is fast. It is slow near $u=0$, where the graph of $\sqrt u$ is vertical
+is fast. It is slow near $u=0$, where the graph of $\sqrt u$ has a vertical
+tangent
 (\cref{function-spaces:fig:sqrt}).
 
 \begin{figure}[H]
@@ -1956,14 +2087,15 @@ is fast. It is slow near $u=0$, where the graph of $\sqrt u$ is vertical
 \end{tikzpicture}
 \caption{The polynomials of \cref{function-spaces:lem:sqrt}, $q_0=0$,
 $q_{n+1}=q_n+\frac12(u-q_n^2)$, increase to $\sqrt u$ (red, dashed). The
-error is largest near $u=0$, where $\sqrt u$ has infinite slope, and is at
-most $\frac2{en}$; for $n=20$, it is below $0.037$.}
+largest error is at $u=1$ for $q_1$; as $n$ grows, the point where the error
+is largest moves towards $u=0$, where $\sqrt u$ has infinite slope. The error
+is at most $\frac2{en}$; for $n=20$, it is below $0.037$.}
 \label{function-spaces:fig:sqrt}
 \end{figure}
 
 \begin{theorem}[Stone--Weierstrass]
 \label{function-spaces:thm:stone-weierstrass}
-Let $K$ be a compact Hausdorff space and $\mathcal A$ a subalgebra of
+Let $K$ be a non-empty compact Hausdorff space and $\mathcal A$ a subalgebra of
 $\Cont(K)$ that contains the constants and separates points. Then
 $\mathcal A$ is dense in $\Cont(K)$.
 \end{theorem}
@@ -1992,7 +2124,7 @@ bounded). So $f+g$, $\lambda f$ and $fg$ are in $\overline{\mathcal A}$:
 the closure is a subalgebra, and it contains the constants.
 
 Now let $f\in\overline{\mathcal A}$; we show $\abs f\in\overline{\mathcal
-A}$. If $f=0$ this is clear. Otherwise let $M=\norm f_\infty>0$, so that
+A}$. If $f=0$, then $\abs f=f$. Otherwise let $M=\norm f_\infty>0$, so that
 $f(x)/M\in[-1,1]$ for all $x\in K$. With the polynomials $q_n$ of
 \cref{function-spaces:lem:sqrt},
 \[
@@ -2096,31 +2228,44 @@ $[0,1]$ and the algebra of polynomials.
 \end{tikzpicture}
 \caption{Step~3 of the proof of \cref{function-spaces:thm:stone-weierstrass}
 for $g(t)=\frac12+0.3\sin2\pi t$ on $[0,1]$, $\eps=0.1$ (the grey band is
-$g\pm\eps$) and the algebra of polynomials, whose two-point interpolants
-are affine functions. First round at $x_1=\frac14$: the minimum
-$\phi_{x_1}$ (blue) of the affine functions through $(x_1,g(x_1))$ and the
-points of the graph above $0$ and above $\frac12$ stays below $g+\eps$,
+$g\pm\eps$) and the algebra of polynomials; the two-point interpolants are
+taken affine, as in Step~2 with $f(t)=t$. First round at $x_1=\frac14$: the
+minimum $\phi_{x_1}$ (blue) of the affine functions through $(x_1,g(x_1))$ and
+the points of the graph above $0$ and above $\frac12$ stays below $g+\eps$,
 and equals $g$ at $x_1$; first round at $x_2=0.95$: one affine function
 $\phi_{x_2}$ (green), through the points of the graph above $x_2$ and $0.7$,
-is enough. Second round: $\phi_{x_1}>g-\eps$ on $[0,0.81)$ and
-$\phi_{x_2}>g-\eps$ on $(0.64,1]$, so the maximum $\psi$ (red, dashed) stays
+is enough. Second round: $\phi_{x_1}>g-\eps$ on $[0,\alpha)$ with
+$\alpha\approx0.81$ and $\phi_{x_2}>g-\eps$ on $(\beta,1]$ with
+$\beta\approx0.64<\alpha$, so the maximum $\psi$ (red, dashed) stays
 inside the band; here $\norm{\psi-g}_\infty\approx0.079$.}
 \label{function-spaces:fig:sw}
 \end{figure}
 
 \begin{pitfall}[The hypotheses]
-\emph{Separating points is necessary.} If all $f\in\mathcal A$ satisfy
-$f(x)=f(y)$ for some pair $x\ne y$, then so do all uniform limits of
-members of $\mathcal A$; a continuous function $g$ with $g(x)\ne g(y)$ is
-then not in $\overline{\mathcal A}$. On $[-1,1]$ the polynomials in $t^2$
-form an algebra with the constants that does not separate $t$ from $-t$;
+\emph{Separating points is necessary.} If there is a pair $x\ne y$ with
+$f(x)=f(y)$ for all $f\in\mathcal A$, then the uniform limits $f$ of members of
+$\mathcal A$ also satisfy $f(x)=f(y)$. A continuous function $g$ with
+$g(x)\ne g(y)$, which exists by Urysohn's lemma (\cref{separation:thm:urysohn}), is then not
+in $\overline{\mathcal A}$. On $[-1,1]$ the polynomials in $t^2$
+form an algebra with the constants that does not separate $t\ne0$ from $-t$;
 its closure is the set of even continuous functions
 (\cref{function-spaces:exr:even}).
 
-\emph{Containing the constants is necessary.} On $[0,1]$ the polynomials
+\emph{Containing the constants cannot be dropped.} On $[0,1]$ the polynomials
 $p$ with $p(0)=0$ form an algebra that separates points (by $t\mapsto t$).
 Every uniform limit $g$ of such polynomials satisfies $g(0)=0$, so the
-constant $1$ is not a limit.
+constant $1$ is not a limit. The condition is not necessary: on $[1,2]$ the
+same algebra, which still does not contain the constant $1$, is dense. Given
+$g\in\Cont[1,2]$, a polynomial $q$ with $\abs{q(t)-g(t)/t}<\frac\eps2$ on
+$[1,2]$ gives $\abs{t\,q(t)-g(t)}=t\,\abs{q(t)-g(t)/t}<\eps$. What density
+requires is that the functions of $\mathcal A$ have no common zero.
+
+\emph{Compactness of $K$ cannot be dropped.} The bounded continuous functions on
+$\R$ that have a finite limit at $+\infty$ form an algebra that contains the
+constants and separates points (by the function $\arctan$). None of them is
+within $\frac12$ of $\sin$ on $\R$: its limit $c$ would satisfy
+$\abs{c-1}\le\frac12$ and $\abs{c+1}\le\frac12$, because $\sin$ takes the values
+$1$ and $-1$ at arbitrarily large $x$.
 
 \emph{Where the Hausdorff hypothesis is.} It is not used in the proof: a
 compact space $K$ on which some family of continuous real functions
@@ -2155,7 +2300,7 @@ $\Cont(K)$.
 
 \emph{Rational coefficients.} The set $K$ is bounded: there is $M\ge1$
 with $\abs{x_i}\le M$ for all $x\in K$ and all $i$. Let
-$p=\sum_\alpha a_\alpha x^\alpha$ be a polynomial, a finite sum of $m$
+$p=\sum_\alpha a_\alpha x^\alpha$ be a polynomial, a finite sum of $m\ge1$
 monomials $x^\alpha=x_1^{\alpha_1}\cdots x_n^{\alpha_n}$ of degree at most
 $D$, and let $\eps>0$. Choose rationals $b_\alpha$ with
 $\abs{a_\alpha-b_\alpha}<\eps/(mM^D)$, and let $q=\sum_\alpha b_\alpha
@@ -2173,17 +2318,17 @@ countable sets is countable (\cref{sets:prop:countable}). So $\Cont(K)$ has
 a countable dense subset.
 
 (ii) Let $\Cont_{2\pi}$ be the space of continuous $2\pi$-periodic
-functions $\R\to\R$; they are bounded, being determined by their values on
-$[0,2\pi]$. The map $p\colon\R\to S^1$, $p(t)=(\cos t,\sin t)$, is a
-quotient map (\cref{quotients:ex:groups}, after scaling by $2\pi$) with
-$p(t)=p(t_1)$ exactly when $t-t_1$ is a multiple of $2\pi$. If
+functions $\R\to\R$; they are bounded, because they take all their values on
+the compact interval $[0,2\pi]$. The map $p\colon\R\to S^1$, $p(t)=(\cos t,\sin
+t)$, is a quotient map (\cref{quotients:ex:groups}, after scaling by $2\pi$)
+with $p(t)=p(t_1)$ exactly when $t-t_1$ is a multiple of $2\pi$. If
 $F\in\Cont(S^1)$, then $F\circ p\in\Cont_{2\pi}$. Conversely, a
 $2\pi$-periodic $\varphi\colon\R\to\R$ is constant on the fibres of $p$, so
 $\varphi=F\circ p$ for a unique function $F\colon S^1\to\R$, and $F$ is
 continuous if $\varphi$ is (\cref{quotients:thm:universal}). As $p$ is
 onto, $\sup_\R\abs{F\circ p}=\sup_{S^1}\abs F$. So $F\mapsto F\circ p$ is a
-norm-preserving bijection from $\Cont(S^1)$ onto $\Cont_{2\pi}$, and it is
-enough to prove that the set $\mathcal A$ of the functions
+linear norm-preserving bijection from $\Cont(S^1)$ onto $\Cont_{2\pi}$, and it
+is enough to prove that the set $\mathcal A$ of the functions
 $F(x,y)=\sum_{\abs k\le N}(a_kc_k(x,y)+b_ks_k(x,y))$ is dense in
 $\Cont(S^1)$, where $c_k$ and $s_k$ are the functions on the circle with
 $c_k\circ p=\cos kt$ and $s_k\circ p=\sin kt$.
@@ -2197,16 +2342,17 @@ formulas
   \sin jt\cos kt=\tfrac12\bigl(\sin(j+k)t+\sin(j-k)t\bigr).
 \end{gather*}
 It separates points: $c_1(x,y)=x$ and $s_1(x,y)=y$ are the two coordinates,
-and two distinct points of the circle differ in one coordinate. By
+and two distinct points of the circle differ in at least one coordinate. By
 \cref{function-spaces:thm:stone-weierstrass}, $\mathcal A$ is dense in
 $\Cont(S^1)$.
 \end{proof}
 
 For $K=[a,b]$, (i) is the classical theorem of Weierstrass: \emph{every
 continuous function on $[a,b]$ is a uniform limit of polynomials}. The
-function need not be differentiable anywhere; and the polynomials are not
-Taylor polynomials, which exist only for smooth functions and need not
-converge to them.
+function need not be differentiable anywhere; and the polynomials are in general
+not Taylor polynomials, which exist in every degree only if the function has
+derivatives of all orders at the centre, and which need not converge to the
+function even then.
 
 \begin{pitfall}[Real scalars]
 For complex-valued functions the theorem needs one more hypothesis: the
@@ -2239,7 +2385,8 @@ compact $K\subset\R^n$ belong to $\Cont(K)$.
 \begin{theorem}[Universal approximation]
 \label{function-spaces:thm:universal}
 For $\sigma=\exp$, $\sigma=\cos$ and $\sigma(t)=\max\{t,0\}$ (ReLU),
-$\mathcal N_\sigma$ is dense in $\Cont(K)$ for every compact $K\subset\R^n$.
+$\mathcal N_\sigma$ is dense in $\Cont(K)$ for every non-empty compact
+$K\subset\R^n$.
 \end{theorem}
 
 For $\exp$ and $\cos$ the proof is a direct application of the
@@ -2248,8 +2395,8 @@ combination of units. Products of ReLU units are not of that form; for
 ReLU the proof goes through the cosine case, one variable at a time.
 
 \begin{proof}
-Let $K\subset\R^n$ be compact; it is Hausdorff. In each case we write
-$\mathcal N_\sigma$ for the set of restrictions to $K$.
+Let $K\subset\R^n$ be compact and non-empty; it is Hausdorff. In each case we
+write $\mathcal N_\sigma$ for the set of restrictions to $K$.
 
 \emph{Exponential.} We check the hypotheses of
 \cref{function-spaces:thm:stone-weierstrass} for the linear space
@@ -2281,8 +2428,8 @@ constants and separates points; therefore it is dense.
           \cos(w\cdot x+b)\cos(v\cdot x+a)=\tfrac12\cos\bigl((w+v)\cdot
           x+(b+a)\bigr)+\tfrac12\cos\bigl((w-v)\cdot x+(b-a)\bigr),
         \]
-        a sum of two units. As before, $\mathcal N_{\cos}$ is closed under
-        products.
+        a linear combination of two units. As before, $\mathcal N_{\cos}$ is
+        closed under products.
   \item \emph{Constants.} With $w=0$, $b=0$ the unit is $\cos0=1$.
   \item \emph{Separation.} Let $x\ne y$ in $K$, and let
         $w=\frac\pi2\frac{x-y}{\norm{x-y}^2}$ and $b=-w\cdot y$. Then
@@ -2430,7 +2577,8 @@ on $[-\pi,\pi]$, the piecewise linear interpolant $p$ of $\cos$ at eight
 equally spaced points is a constant plus $\max\{t+\pi,0\}$ times the first
 slope plus one unit $\max\{t-\tau_i,0\}$ for each of the six interior
 breakpoints $\tau_i$ (dotted), weighted by the change of slope there. Its
-largest error here is $0.0990$, and it decreases as points are added.}
+largest error here is $0.0990$; it tends to $0$ as the number of equally
+spaced points tends to infinity.}
 \label{function-spaces:fig:relu}
 \end{figure}
 
@@ -2466,33 +2614,34 @@ Hence $\norm{g-q}_\infty\le\norm{g-h}_\infty+\norm{h-q}_\infty<2\eps$.
 \end{proof}
 
 The same reduction to one variable shows that any continuous activation that
-can approximate $\cos$ on intervals, through sums of its shifts and dilations,
-gives a universal class. The general theorem (Leshno, Lin, Pinkus and
-Schocken, ``Multilayer feedforward networks with a nonpolynomial activation
-function can approximate any function'', \emph{Neural Networks} 6, 1993)
-says that a continuous activation gives a dense class if and only
-if it is not a polynomial. The ``only if'' part is elementary: if $\sigma$
-is a polynomial of degree $d$, each unit $\sigma(w\cdot x+b)$ is a
-polynomial of degree at most $d$ in $x_1,\dots,x_n$, so $\mathcal N_\sigma$
-is contained in the finite-dimensional space of polynomials of degree at
-most $d$. On $K=[0,1]$, for example, this space is a closed proper subspace
-of $\Cont[0,1]$ (finite-dimensional subspaces of a normed space are closed,
-\cref{metric-compactness:thm:norms}, and $\Cont[0,1]$ is
-infinite-dimensional), so it is not dense.
+can approximate $\cos$ uniformly on every interval $[\alpha,\beta]$ by linear
+combinations of functions $t\mapsto\sigma(wt+b)$ gives a universal class. The
+general theorem (Leshno, Lin, Pinkus and Schocken, ``Multilayer feedforward
+networks with a nonpolynomial activation function can approximate any
+function'', \emph{Neural Networks} 6, 1993) says that, for a continuous
+activation $\sigma$, $\mathcal N_\sigma$ is dense in $\Cont(K)$ for every
+compact $K\subset\R^n$ if and only if $\sigma$ is not a polynomial. The ``only
+if'' part is elementary: if $\sigma$ is a polynomial of degree $d$, each unit
+$\sigma(w\cdot x+b)$ is a polynomial of degree at most $d$ in $x_1,\dots,x_n$,
+so $\mathcal N_\sigma$ is contained in the finite-dimensional space of
+polynomials of degree at most $d$. For $K=[0,1]^n$ this space is a closed proper
+subspace of $\Cont(K)$ (finite-dimensional subspaces of a normed space are
+closed, \cref{metric-compactness:thm:norms}, and $\Cont(K)$ is
+infinite-dimensional: the powers $1,x_1,x_1^2,\dots$ are linearly independent),
+so it is not dense.
 
 \begin{mlthread}[What universal approximation does not say]
 Density of $\mathcal N_\sigma$ is an existence statement on a compact set.
-It gives no bound on the number $N$ of units (in the worst case over
-Lipschitz targets in $d$ variables, the number needed grows exponentially
-with $d$), says nothing
-about whether gradient descent finds the parameters, and nothing about
-behaviour outside $K$ or about generalization from finitely many samples.
-The compactness results of the first half of the chapter enter on that side:
-classes of uniformly Lipschitz functions on a compact domain, bounded at one
-point, are compact
-(\cref{function-spaces:cor:lipschitz}), hence totally bounded, and their
-covering numbers (\cref{boundedness:sec:totally-bounded}) control how many
-samples are needed to learn them.
+It gives no bound on the number $N$ of units (with ReLU units, for a fixed
+small error, in the worst case over the $1$-Lipschitz targets on $[0,1]^n$,
+the number needed grows exponentially with $n$), says nothing about whether
+gradient descent finds the parameters, and nothing about behaviour outside $K$
+or about generalization from finitely many samples. The compactness results of
+the first half of the chapter enter on that side: on a compact metric space, the
+set of all $L$-Lipschitz functions $f$ with $\abs{f(x_0)}\le R$ at one point
+$x_0$ is compact (\cref{function-spaces:cor:lipschitz}), hence totally bounded,
+and its covering numbers (\cref{boundedness:sec:totally-bounded}) give upper
+bounds on the number of samples that is enough to learn them.
 \end{mlthread}
 
 % =====================================================================
@@ -2508,8 +2657,12 @@ parametrization (12.9.5--12.9.7) and the shortest path theorem (12.9.8), and
 his Q\,12.15 is the length bound for Lipschitz paths. He does not treat
 Stone--Weierstrass.
 
-\textbf{López} and \textbf{McCluskey \& McMaster} do not treat function
-spaces.
+\textbf{López.} Function spaces appear in worked exercises only: $\Cont([0,1])$
+with the distances $d_\infty$ and $d_1$ (Exercises~4.4--4.7), the supremum
+distance and uniform convergence (4.29). He does not treat the Arzelà--Ascoli
+and Stone--Weierstrass theorems.
+
+\textbf{McCluskey \& McMaster} do not treat function spaces.
 \end{sources}
 
 \begin{chaptersummary}
@@ -2520,11 +2673,11 @@ spaces.
         compact.
   \item In a proper metric space, two points joined by a path of finite
         length are joined by a shortest path.
-  \item Stone--Weierstrass: a point-separating subalgebra with constants is
-        dense in $\Cont(K)$; so polynomials are dense, and $\Cont[0,1]$ is
-        separable.
+  \item Stone--Weierstrass: for compact Hausdorff $K$, a point-separating
+        subalgebra with constants is dense in $\Cont(K)$; so polynomials are
+        dense, and $\Cont[0,1]$ is separable.
   \item One-hidden-layer networks with exponential, cosine or ReLU
-        activation are dense in $\Cont(K)$.
+        activation are dense in $\Cont(K)$ for every compact $K\subset\R^n$.
 \end{itemize}
 \end{chaptersummary}
 
@@ -2534,7 +2687,8 @@ spaces.
 \begin{exercise}[Equicontinuity fails]
 \label{function-spaces:exr:not-equi}
 Show that $\{\sin(nx):n\in\N\}$ is bounded and closed in $\Cont[0,\pi]$ but
-not compact, and that it has no uniformly convergent subsequence.
+not compact, and that the sequence $(\sin(nx))_{n\in\N}$ has no uniformly
+convergent subsequence.
 \end{exercise}
 
 \begin{exercise}[Integral operators]
@@ -2578,7 +2732,7 @@ separate points.}
 
 \begin{exercise}[Sums of separable functions]
 \label{function-spaces:exr:product}
-Let $K$, $L$ be compact Hausdorff spaces. Show that the functions
+Let $K$, $L$ be non-empty compact Hausdorff spaces. Show that the functions
 $(x,y)\mapsto\sum_{j=1}^Nf_j(x)g_j(y)$, with $f_j\in\Cont(K)$ and
 $g_j\in\Cont(L)$, are dense in $\Cont(K\times L)$.
 \end{exercise}

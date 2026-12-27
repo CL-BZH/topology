@@ -1,16 +1,16 @@
 % Essentials of Chapter 22: Function Spaces
 \esschapter{ch:function-spaces}{Spaces of Continuous Functions}{In $\Cont(K)$
-with the supremum norm, compact sets are described by Arzelà--Ascoli
-(equicontinuity and pointwise bounds), and dense subalgebras by
-Stone--Weierstrass; the latter gives Weierstrass's polynomial approximation
+with the supremum norm, $K$ a compact metric space, the relatively compact sets
+are described by Arzelà--Ascoli (equicontinuity and pointwise bounds), and dense
+subalgebras by Stone--Weierstrass; the latter gives Weierstrass's polynomial approximation
 and the universal approximation property of one-hidden-layer networks.}
 
 \esssection{Arzelà--Ascoli}
 
 \begin{essthm}[3]{The space $\Cont(K,Y)$}{function-spaces:prop:ck}
 For a non-empty compact space $K$ and a metric space $Y$, the continuous
-maps $K\to Y$ are bounded, the supremum metric $d_\infty$ between two of
-them is attained, $\Cont(K,Y)$ is closed in $\Bnd(K,Y)$ and complete when
+maps $K\to Y$ are bounded, the supremum in the metric $d_\infty(f,g)$ of two
+of them is attained, $\Cont(K,Y)$ is closed in $\Bnd(K,Y)$ and complete when
 $Y$ is; $\Cont(K)$ with $\norm f_\infty=\max\abs f$ is a Banach space.
 \end{essthm}
 
@@ -18,13 +18,14 @@ $Y$ is; $\Cont(K)$ with $\norm f_\infty=\max\abs f$ is a Banach space.
 Let $(X,d)$ and $(Y,e)$ be metric spaces. A family $\mathcal F$ of maps $X\to
 Y$ is equicontinuous at $x\in X$ if for every $\eps>0$ there is $\delta>0$
 such that $d(x,z)<\delta$ implies $e(f(x),f(z))<\eps$ for all $f\in\mathcal
-F$ (and all $z\in X$); equicontinuous if it is so at every point; uniformly equicontinuous if
-$\delta$ does not depend on $x$. On a compact metric space, equicontinuous
-families are uniformly equicontinuous (\bk{function-spaces:lem:uniform-equi}).
+F$ (and all $z\in X$); equicontinuous if it is so at every point; uniformly
+equicontinuous if $\delta$ does not depend on $x$. On a compact metric space,
+equicontinuous families are uniformly equicontinuous
+(\bk{function-spaces:lem:uniform-equi}).
 \end{essdef}
 
 \begin{essthm}[3]{Arzelà--Ascoli}{function-spaces:thm:arzela-ascoli}
-Let $K$ be a compact metric space, $Y$ a metric space and $\mathcal F
+Let $K$ be a non-empty compact metric space, $Y$ a metric space and $\mathcal F
 \subset\Cont(K,Y)$, the space of continuous maps $K\to Y$ with the supremum
 metric. Then $\mathcal F$ is relatively compact in $\Cont(K,Y)$
 if and only if $\mathcal F$ is equicontinuous and, for each $x\in K$, the
@@ -34,8 +35,8 @@ bounded.
 \end{essthm}
 
 \begin{essproof}[2]{Sufficiency: a diagonal argument}{function-spaces:thm:arzela-ascoli}
-Let $K$ be a compact metric space, $(Y,e)$ a metric space and $\mathcal
-F\subset\Cont(K,Y)$ equicontinuous with each $\{f(x):f\in\mathcal F\}$
+Let $K$ be a non-empty compact metric space, $(Y,e)$ a metric space and
+$\mathcal F\subset\Cont(K,Y)$ equicontinuous with each $\{f(x):f\in\mathcal F\}$
 relatively compact in $Y$. \emph{Step 1: a dense set.} $K$ is separable; let
 $D=\{d_1,d_2,\dots\}$ be dense. Given $(f_n)$ in $\mathcal F$, extract
 successively subsequences converging at $d_1$, $d_2$, \dots{} (the values lie
@@ -85,14 +86,14 @@ parametrizations).
 \esssection{Stone--Weierstrass}
 
 \begin{essthm}[3]{Stone--Weierstrass}{function-spaces:thm:stone-weierstrass}
-Let $K$ be a compact Hausdorff space and $\mathcal A$ a subalgebra of
+Let $K$ be a non-empty compact Hausdorff space and $\mathcal A$ a subalgebra of
 $\Cont(K)$ (the continuous real-valued functions on $K$) that contains the
 constants and separates points. Then $\mathcal A$ is dense in $\Cont(K)$ for
 the supremum norm.
 \end{essthm}
 
 \begin{essproof}[2]{Lattice and interpolation}{function-spaces:thm:stone-weierstrass}
-Let $K$ be a compact Hausdorff space and $\mathcal A$ a subalgebra of
+Let $K$ be a non-empty compact Hausdorff space and $\mathcal A$ a subalgebra of
 $\Cont(K)$ that contains the constants and separates points. \emph{Step 1.}
 $\abs t$ is a uniform limit of polynomials on $[-1,1]$
 (\bk{function-spaces:lem:sqrt}), so the closure of $\mathcal A$ is stable
@@ -105,9 +106,9 @@ get within $\eps$ of $g$ everywhere.
 \end{essproof}
 
 \begin{essthm}[3]{Weierstrass}{function-spaces:cor:weierstrass}
-For compact $K\subset\R^n$, polynomials (even with rational coefficients) are
-dense in $\Cont(K)$ for the supremum norm, so $\Cont(K)$ is separable.
-Trigonometric polynomials are dense in the continuous $2\pi$-periodic
+For non-empty compact $K\subset\R^n$, polynomials (even with rational
+coefficients) are dense in $\Cont(K)$ for the supremum norm, so $\Cont(K)$ is
+separable. Trigonometric polynomials are dense in the continuous $2\pi$-periodic
 functions with the supremum norm.
 \end{essthm}
 
@@ -116,9 +117,9 @@ Let $\mathcal N_\sigma$ be the functions $x\mapsto\sum_{j=1}^Nc_j\,
 \sigma(w_j\cdot x+b_j)$ on $\R^n$ (one hidden layer, any $N$ and parameters
 $c_j,b_j\in\R$, $w_j\in\R^n$), for $\sigma\colon\R\to\R$. For $\sigma=\exp$,
 $\cos$ or ReLU ($\max\{t,0\}$), $\mathcal N_\sigma$ is dense in $\Cont(K)$,
-with the supremum norm, for every compact $K\subset\R^n$. For a polynomial
-activation of degree $d$, $\mathcal N_\sigma$ consists of polynomials of
-degree at most $d$, a finite-dimensional space.
+with the supremum norm, for every non-empty compact $K\subset\R^n$. For a
+polynomial activation of degree $d$, $\mathcal N_\sigma$ consists of polynomials
+of degree at most $d$, a finite-dimensional space.
 \end{essthm}
 
 \begin{essmethod}[3]{prove compactness or density in $\Cont(K)$}
@@ -126,7 +127,8 @@ Here $K$ is a compact metric space (compact Hausdorff suffices for
 density) and $\Cont(K)$ carries the supremum norm.
 \begin{steps}
   \item Compactness: check equicontinuity (for instance a common Lipschitz
-        bound, or a bound on derivatives) and pointwise bounds.
+        bound, or a bound on derivatives) and pointwise bounds; this gives a
+        relatively compact set, and a compact one if the set is also closed.
   \item Density: check that the family is an algebra (or reduce to one),
         contains the constants and separates points.
   \item For non-compactness, find a bounded sequence with no uniformly
@@ -136,8 +138,8 @@ density) and $\Cont(K)$ carries the supremum norm.
 
 \begin{esspitfall}
 \begin{tight}
-  \item Bounded is not enough for compactness in $\Cont(K)$, $K$ a compact
-        metric space: equicontinuity is the missing
+  \item Closed and bounded is not enough for compactness in $\Cont(K)$, $K$ a
+        compact metric space: equicontinuity is the missing
         condition ($\{\sin(nx)\}$ is bounded and closed in $\Cont[0,\pi]$,
         not compact).
   \item Stone--Weierstrass (\bk{function-spaces:thm:stone-weierstrass}) is for
