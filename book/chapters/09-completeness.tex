@@ -90,11 +90,11 @@ the same limit.
         that is $0$ on $[0,\frac12]$, equal to $n(x-\frac12)$ on
         $[\frac12,\frac12+\frac1n]$, and $1$ on $[\frac12+\frac1n,1]$
         (\cref{completeness:fig:ramps}).
-
-\begin{center}
+\begin{figure}[H]
+\centering
 \begin{tikzpicture}
-\begin{axis}[width=8.5cm,height=5cm,xmin=0,xmax=1.02,ymin=-0.05,ymax=1.15,
-  axis lines=left,xtick={0,0.5,0.75,1},xticklabels={$0$,$\frac12$,$\frac34$,$1$},
+\begin{axis}[width=8.5cm,height=5cm,xmin=0,xmax=1.02,ymin=0,ymax=1.15,
+  axis lines=left,clip=false,xtick={0,0.5,0.75,1},xticklabels={$0$,$\frac12$,$\frac34$,$1$},
   ytick={1},tick label style={font=\small},
   legend style={font=\scriptsize,draw=none,at={(0.02,0.95)},anchor=north west}]
   \addplot[thick,bookexample] coordinates {(0,0) (0.5,0) (0.75,1) (1,1)};
@@ -106,7 +106,7 @@ the same limit.
   \addplot[very thick,bookpitfall,dashed] coordinates {(0.5,0) (0.5,1)};
 \end{axis}
 \end{tikzpicture}
-\captionof{figure}{The continuous ramps $f_n$ of \cref{completeness:ex:complete}~(e),
+\caption{The continuous ramps $f_n$ of \cref{completeness:ex:complete}~(e),
 for $n=4,8,32$: $0$ up to $\frac12$, $1$ from $\frac12+\frac1n$ on. For
 $m>n$, $f_m$ and $f_n$ differ only between $\frac12$ and $\frac12+\frac1n$, so
 the area between their graphs is at most $\frac1n$ and the $f_n$ form a Cauchy
@@ -114,7 +114,7 @@ sequence for $d_1$; but they
 approach the step function with its jump at $\frac12$ (dashed), which is not
 continuous: $(\Cont[0,1],d_1)$ is not complete.}
 \label{completeness:fig:ramps}
-\end{center}
+\end{figure}
 
         \emph{The sequence is Cauchy.} Let $m>n\ge2$. Outside the interval
         $I_n=[\frac12,\frac12+\frac1n]$, $f_m=f_n$ (both are $0$ to the
@@ -354,9 +354,9 @@ proof.
 \end{tikzpicture}
 \caption{Cantor's intersection theorem (\cref{completeness:thm:cantor}). The
 closed sets $F_1\supset F_2\supset\cdots$ shrink, with diameters tending to $0$.
-Points $x_n\in F_n$ form a Cauchy sequence, since $x_m$ and $x_n$ lie in $F_N$
-for $m,n\ge N$; in a complete space it converges, and its limit lies in every
-$F_n$.}
+Points $x_n\in F_n$ (orange, here $x_1$ to $x_4$) form a Cauchy sequence, since
+$x_m$ and $x_n$ lie in $F_N$ for $m,n\ge N$; in a complete space it converges,
+and its limit $x$ (red) lies in every $F_n$.}
 \label{completeness:fig:cantor}
 \end{figure}
 
@@ -980,10 +980,10 @@ $A\ne\varnothing$, and $\dist(a,A)\le d(a,x)<2\eps$.
   \node[bookintuition,right,font=\small] at (4.65,-0.8) {$A_{m_2}$};
   \node[bookpitfall,right,font=\small] at (4.65,-1.35) {$A$};
   % the points x_0, x_1, x_2 and the limit x
-  \coordinate (x0) at (-1.6,0.78);
-  \coordinate (x1) at (-1.15,-0.3);
-  \coordinate (x2) at (-0.95,-0.98);
-  \coordinate (x) at (-0.8,-1.55);
+  \coordinate (x0) at (-1.6,0.71);
+  \coordinate (x1) at (-1.15,-0.34);
+  \coordinate (x2) at (-0.95,-1.015);
+  \coordinate (x) at (-0.8,-1.57);
   \draw[->,shorten >=2pt,shorten <=2pt] (x0) -- (x1)
     node[midway,right,font=\small] {$<\eps$};
   \draw[->,shorten >=2pt,shorten <=2pt] (x1) -- (x2)
