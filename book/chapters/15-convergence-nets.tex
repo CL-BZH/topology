@@ -668,10 +668,10 @@ larger than $\N$, and $h$ need not be injective
 of a sequence in the present sense is the limit of a subsequence, so the
 definition agrees with that of Part~I (\cref{convergence:thm:cluster},
 (ii)$\Rightarrow$(i)); in a general topological space
-\cref{convergence-nets:thm:cluster} only gives a subnet. This extra freedom is what lets \cref{ch:compactness} prove that in
-every compact space every net has a convergent subnet, while there are
-compact spaces with sequences that have no convergent subsequence
-(\cref{compactness:ex:no-subsequence}).
+\cref{convergence-nets:thm:cluster} only gives a subnet. This extra freedom
+is what lets \cref{ch:compactness} prove that in every compact space every
+net has a convergent subnet, while there are compact spaces with sequences
+that have no convergent subsequence (\cref{compactness:ex:no-subsequence}).
 \end{pitfall}
 
 % =====================================================================
@@ -814,15 +814,23 @@ Tychonoff's theorem.
 % =====================================================================
 \begin{sources}
 \textbf{López.} Convergence of sequences in topological spaces is his
-Section~3.4 (Definition~3.4.1, with included and excluded point examples
-3.15--3.16, and Proposition~3.4.2 on closures). He does not treat nets or
-filters.
+Section~3.4: Definition~3.4.1, Examples~3.14--3.16 (indiscrete, cofinite,
+included and excluded point topologies), Proposition~3.4.2 (what sequences
+tell about interior, closure, exterior and boundary) and Definition~3.4.3
+(Hausdorff spaces, with unique limits); the cocountable topology on $\R$ is
+his Exercise~3.4. First countable spaces are in his Definition~4.2.5. He does
+not treat nets or filters.
 
 \textbf{McCluskey \& McMaster.} Their Chapter~3: convergent sequences
 (Definition~3.16), the failures in the cocountable topology (3.17, 3.21),
 first countability and sufficiency of sequences (3.22--3.27), nets
-(Definitions~3.28--3.31 and the characterizations 3.32--3.38), and filters
-(from 3.39).
+(Definitions~3.28, 3.30 and~3.31, and the characterizations 3.33--3.38), and
+filters (3.39--3.46). Their Proposition~3.27, on the continuity of $f\colon
+X\to Y$, assumes that $Y$ is first countable. The space that must be first
+countable is $X$, and this is what their proof uses: in
+\cref{convergence-nets:ex:fail}~(b), $Y$ is discrete, hence first countable
+($\{y\}$ alone is a neighbourhood base at $y$), and $f$ preserves convergent
+sequences without being continuous.
 
 \textbf{Ó Searcóid.} His Definition~6.1.3 already defines convergence by open
 sets, which is the topological definition.
