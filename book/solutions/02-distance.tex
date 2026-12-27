@@ -25,6 +25,7 @@ For Example~\ref*{book-distance:ex:kissing-discs}: $z=(0,1)$, $c=(1,0)$, $r=1$,
 $\rho=\norm{(-1,1)}=\sqrt2>1$, so $\dist(z,A)=\sqrt2-1\approx0.414$.
 
 % ---------------------------------------------------------------------
+
 \solution{distance:exr:diam-union}
 \emph{(a)} If $\diam A$ or $\diam B$ is $+\infty$, there is nothing to
 prove. Let $x,y\in A\cup B$. If both lie in $A$, then
@@ -48,6 +49,7 @@ $\diam(A\cup B)\le\diam A+\diam B$. For $A=\{0\}$ and
 $B=\{1\}$ in $\R$, $\diam(A\cup B)=1>0=\diam A+\diam B$.
 
 % ---------------------------------------------------------------------
+
 \solution{distance:exr:integers}
 Let $n=\lfloor z\rfloor$ be the largest integer $\le z$ and $f=z-n\in[0,1)$.
 An integer $k\le n$ has $\abs{z-k}=z-k\ge z-n=f$, with equality for $k=n$;
@@ -63,6 +65,7 @@ nearest point.) For example, $z=2.7$ has $n=2$ and $f=0.7$, so
 $\dist(z,\Z)=\min\{0.7,0.3\}=0.3$ and the nearest integer is $3$.
 
 % ---------------------------------------------------------------------
+
 \solution{distance:exr:taxicab-line}
 For the point $(t,-t)$ of $L$,
 \[
@@ -83,6 +86,7 @@ $z-\frac{\inner wz}{\norm w_2^2}\,w=(0,2)-\frac22(1,1)=(-1,1)$, the midpoint of
 that segment.
 
 % ---------------------------------------------------------------------
+
 \solution{distance:exr:finite-change}
 By Proposition~\ref*{book-distance:prop:infinitely-many}, $z\in\operatorname{acc}(T)$
 if and only if, for every $r>0$, the set $T_r=\{t\in T:d(z,t)<r\}$ is
@@ -97,6 +101,7 @@ infinite. So the three sets $T_r$ are infinite for the same $r$, and the
 three sets of accumulation points coincide.
 
 % ---------------------------------------------------------------------
+
 \solution{distance:exr:sup}
 Let $M=\sup S$. If $M\in S$ there is nothing to prove. Otherwise, by
 Proposition~\ref*{book-distance:prop:dist-sup}, $\dist(M,S)=0$, and since $M\notin S$,
@@ -109,6 +114,7 @@ accumulation point. $S=(0,1)$: $M=1\notin S$, an accumulation point.
 $S=[0,1]$: $M=1\in S$, and $1$ is also an accumulation point.
 
 % ---------------------------------------------------------------------
+
 \solution{distance:exr:urysohn}
 Since $A$ and $B$ are non-empty, $\dist(x,A)$ and $\dist(x,B)$ are real
 numbers $\ge0$. The two of them cannot both be $0$, because $A$ and $B$ are at a
@@ -123,6 +129,18 @@ denominator equals the numerator $\dist(x,A)$ (which is positive), and
 $f(x)=1$.
 
 % ---------------------------------------------------------------------
+
+\solution{distance:exr:hamming}
+Two words of length $n$ differ in at most $n$ positions, so $h\le n$; the
+words $00\cdots0$ and $11\cdots1$ differ in all $n$. So the diameter is $n$.
+Every word of $A$ differs from $x=00\cdots0$ in exactly its $k$ letters
+equal to $1$, so all points of $A$ are at distance $k$ from $x$, and
+$\dist(x,A)=k$ (for $k=0$, $A=\{x\}$). The space is finite, so every point
+of every subset is isolated (Corollary~\ref*{book-distance:cor:finite}); directly,
+distinct words are at distance at least $1$.
+
+% ---------------------------------------------------------------------
+
 \solution{distance:exr:double}
 All points of $S$ lie in $(0,2]$.
 
@@ -161,16 +179,7 @@ with $k\in K$ and $j<\frac1{\rho_k}$: finitely many. By
 Proposition~\ref*{book-distance:prop:infinitely-many}, $z$ is not an accumulation point.
 
 % ---------------------------------------------------------------------
-\solution{distance:exr:hamming}
-Two words of length $n$ differ in at most $n$ positions, so $h\le n$; the
-words $00\cdots0$ and $11\cdots1$ differ in all $n$. So the diameter is $n$.
-Every word of $A$ differs from $x=00\cdots0$ in exactly its $k$ letters
-equal to $1$, so all points of $A$ are at distance $k$ from $x$, and
-$\dist(x,A)=k$ (for $k=0$, $A=\{x\}$). The space is finite, so every point
-of every subset is isolated (Corollary~\ref*{book-distance:cor:finite}); directly,
-distinct words are at distance at least $1$.
 
-% ---------------------------------------------------------------------
 \solution{distance:exr:closure-preview}
 If $A=\varnothing$, then $\dist(y,A)=+\infty$ for every $y$, so
 $E=\varnothing$, and both distances are $+\infty$. Let $A\ne\varnothing$.

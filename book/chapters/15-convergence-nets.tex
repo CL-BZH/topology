@@ -1198,19 +1198,6 @@ of limits of sequences in $(0,1)$.
 \cref{convergence-nets:ex:limits}~(c).}
 \end{exercise}
 
-\begin{exercise}[Unconditional sums]
-\label{convergence-nets:exr:unconditional}
-Let $a_i\ge0$ for $i\in I$. Show that the net of finite partial sums
-converges if and only if $\sup_F\sum_{i\in F}a_i<\infty$, and then to that
-supremum. For a real sequence $(a_n)$, show that the net
-$(\sum_{i\in F}a_i)_F$ converges if and only if $\sum_n\abs{a_n}<\infty$.
-\hint{for $a_i\ge0$, $F\subset G$ implies $s_F\le s_G$; choose $F_0$ with
-$s_{F_0}$ close to the supremum. For a real sequence with
-$\sum_n\abs{a_n}=\infty$, the positive terms alone, or the negative terms alone,
-have an infinite sum: what does adding many of them to a finite set $F_0$ do to
-$s_{F_0}$?}
-\end{exercise}
-
 \begin{exercise}[A subnet that is not a subsequence]
 \label{convergence-nets:exr:subnet}
 Let $E=\N\times\N$ with $(m,n)\le(m',n')$ if and only if $m\le m'$ and $n\le
@@ -1227,6 +1214,19 @@ Show that the set of cluster points of a net $(x_\alpha)$ is
 $\bigcap_{\alpha_0}\cl{\{x_\alpha:\alpha\ge\alpha_0\}}$, and so is closed.
 \hint{``frequently in $N$'' says that $N$ meets every tail; use
 \cref{topological-spaces:prop:closure}~(i).}
+\end{exercise}
+
+\begin{exercise}[Unconditional sums]
+\label{convergence-nets:exr:unconditional}
+Let $a_i\ge0$ for $i\in I$. Show that the net of finite partial sums
+converges if and only if $\sup_F\sum_{i\in F}a_i<\infty$, and then to that
+supremum. For a real sequence $(a_n)$, show that the net
+$(\sum_{i\in F}a_i)_F$ converges if and only if $\sum_n\abs{a_n}<\infty$.
+\hint{for $a_i\ge0$, $F\subset G$ implies $s_F\le s_G$; choose $F_0$ with
+$s_{F_0}$ close to the supremum. For a real sequence with
+$\sum_n\abs{a_n}=\infty$, the positive terms alone, or the negative terms alone,
+have an infinite sum: what does adding many of them to a finite set $F_0$ do to
+$s_{F_0}$?}
 \end{exercise}
 
 \begin{exercise}[Nets in products of $\R$]

@@ -2,25 +2,6 @@
 \solchapter{ch:continuity}{Continuity}
 
 % ---------------------------------------------------------------------
-\solution{continuity:exr:thomae}
-\emph{Rationals.} Let $z=\frac pq$ in lowest terms, so $f(z)=\frac1q>0$.
-The numbers $x_n=z+\frac{\sqrt2}n$ are irrational (otherwise
-$\sqrt2=n(x_n-z)$ would be rational) and tend to $z$, while
-$f(x_n)=0$ does not tend to $f(z)=\frac1q$. So $f$ is not continuous at $z$
-(Theorem~\ref*{book-continuity:thm:local}~(iv)).
-
-\emph{Irrationals.} Let $z$ be irrational and $\eps>0$; choose an integer
-$N\ge\frac1\eps$. The rationals in $(z-1,z+1)$ with denominator $q\le N$
-are finitely many: for each $q$, the numerators $p$ of the fractions
-$\frac pq\in(z-1,z+1)$ are integers of the interval $(qz-q,qz+q)$ of length
-$2q$, so there are at most $2q+1$ of them. None of these fractions equals $z$,
-which is irrational. Let $\delta\in(0,1]$ be smaller than the distance from $z$
-to each of them. Let $\abs{y-z}<\delta$. If $y$ is irrational, then $f(y)=0$.
-If $y=\frac pq$ in lowest terms, then $y$ is not one of the fractions above, so
-$q>N$ and $f(y)=\frac1q<\frac1N\le\eps$. In both cases
-$\abs{f(y)-f(z)}=f(y)<\eps$, since $f(z)=0$. Hence $f$ is continuous at $z$.
-
-% ---------------------------------------------------------------------
 \solution{continuity:exr:graph}
 \emph{Equalizer.} Let $E=\{x\in X:f(x)=g(x)\}$, and let $(x_n)$ be a sequence of
 points of $E$ that converges to a point $x\in X$. By continuity, $f(x_n)\to
@@ -45,6 +26,7 @@ union of two closed sets, but $f$ is not continuous at $0$: $\frac1n\to0$,
 while $f(\frac1n)=n$ does not converge to $f(0)=0$.
 
 % ---------------------------------------------------------------------
+
 \solution{continuity:exr:evaluation}
 Write $\Lambda f=f(0)$. The map $\Lambda\colon\Cont[0,1]\to\R$ is linear, since
 $(f+\lambda g)(0)=f(0)+\lambda g(0)$, and
@@ -60,6 +42,7 @@ continuous at the function $0$ for $\norm\cdot_1$
 (Theorem~\ref*{book-continuity:thm:local}~(iv)).
 
 % ---------------------------------------------------------------------
+
 \solution{continuity:exr:projection}
 Let $U$ be open in $P=X_1\times\dots\times X_k$ and $a\in\pi_i(U)$, say
 $a=x_i$ with $x\in U$. By Theorem~\ref*{book-open-closed:thm:product} there
@@ -71,6 +54,7 @@ therefore, by Theorem~\ref*{book-open-closed:thm:criteria}~(i), $\pi_i(U)$ is
 open.
 
 % ---------------------------------------------------------------------
+
 \solution{continuity:exr:zero-sets}
 Suppose first that $F\ne\varnothing$, and let $g(x)=\dist(x,F)\ge0$, continuous
 because it does not increase distances
@@ -85,6 +69,7 @@ empty, and $\{g<\frac1n\}=\varnothing$ for every $n$, so again
 $F=\bigcap_{n\in\N}\{g<\frac1n\}$.
 
 % ---------------------------------------------------------------------
+
 \solution{continuity:exr:uniform-point}
 Let $\eps>0$. By uniform convergence there is an index $n$ with
 $e(f_n(x),f(x))<\frac\eps3$ for all $x\in X$; fix it. Since $f_n$ is
@@ -102,3 +87,23 @@ For pointwise convergence the statement fails: $f_n(t)=t^n$ on $[0,1]$ is
 continuous everywhere, and the pointwise limit $f$ ($0$ on $[0,1)$, $1$ at
 $1$) is not continuous at $z=1$, since $1-\frac1k\to1$ while
 $f(1-\frac1k)=0$ does not tend to $f(1)=1$.
+
+\solution{continuity:exr:thomae}
+\emph{Rationals.} Let $z=\frac pq$ in lowest terms, so $f(z)=\frac1q>0$.
+The numbers $x_n=z+\frac{\sqrt2}n$ are irrational (otherwise
+$\sqrt2=n(x_n-z)$ would be rational) and tend to $z$, while
+$f(x_n)=0$ does not tend to $f(z)=\frac1q$. So $f$ is not continuous at $z$
+(Theorem~\ref*{book-continuity:thm:local}~(iv)).
+
+\emph{Irrationals.} Let $z$ be irrational and $\eps>0$; choose an integer
+$N\ge\frac1\eps$. The rationals in $(z-1,z+1)$ with denominator $q\le N$
+are finitely many: for each $q$, the numerators $p$ of the fractions
+$\frac pq\in(z-1,z+1)$ are integers of the interval $(qz-q,qz+q)$ of length
+$2q$, so there are at most $2q+1$ of them. None of these fractions equals $z$,
+which is irrational. Let $\delta\in(0,1]$ be smaller than the distance from $z$
+to each of them. Let $\abs{y-z}<\delta$. If $y$ is irrational, then $f(y)=0$.
+If $y=\frac pq$ in lowest terms, then $y$ is not one of the fractions above, so
+$q>N$ and $f(y)=\frac1q<\frac1N\le\eps$. In both cases
+$\abs{f(y)-f(z)}=f(y)<\eps$, since $f(z)=0$. Hence $f$ is continuous at $z$.
+
+% ---------------------------------------------------------------------

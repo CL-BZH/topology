@@ -47,6 +47,7 @@ and $3>1+1$: the triangle inequality fails, and $\min\{d,e\}$ is not a
 metric.
 
 % ---------------------------------------------------------------------
+
 \solution{metric-spaces:exr:sqrt}
 Let $\varphi(t)=\sqrt t$ on $[0,\infty)$. It vanishes only at $0$ and is
 increasing. It is subadditive: for $s,t\ge0$, both $\sqrt{s+t}$ and
@@ -64,6 +65,7 @@ Euclidean metric of $\R$, the distances between $0$, $1$ and $4$ are
 and indeed $2\le1+1.732$.
 
 % ---------------------------------------------------------------------
+
 \solution{metric-spaces:exr:between}
 Let $s=a-x$ and $t=x-b$, so that $s+t=a-b$. We first show that
 $\abs{s+t}=\abs s+\abs t$ if and only if $st\ge0$. Both sides are
@@ -81,6 +83,7 @@ $a\le x\le b$. So $\abs{a-b}=\abs{a-x}+\abs{x-b}$ if and only if $x$ lies
 between $a$ and $b$.
 
 % ---------------------------------------------------------------------
+
 \solution{metric-spaces:exr:inverse}
 Let $f\colon\tilde\N\to\R$ be given by $f(n)=\frac1n$ for $n\in\N$ and
 $f(\infty)=0$. It is injective: the numbers $\frac1n$ are distinct and
@@ -97,6 +100,7 @@ itself and the integers $n$ with $\frac1n<\frac1{100}$, that is,
 $n\ge101$.
 
 % ---------------------------------------------------------------------
+
 \solution{metric-spaces:exr:intervals}
 Let $f\colon\mathcal I\to\R\times\R$, $f([a,b])=(a,b)$. It is well defined
 and injective, because a closed bounded interval determines its end
@@ -116,6 +120,127 @@ Proposition~\ref*{book-metric-spaces:prop:pullback}. For the given intervals,
 \]
 
 % ---------------------------------------------------------------------
+
+\solution{metric-spaces:exr:railway}
+Say that $a,b\in\R^2$ are \emph{aligned} if some line through $0$ contains
+both. Every point is aligned with itself and with $0$; if $c\ne0$ and $c$
+is aligned with $a$ and with $b$, then $a$ and $b$ both lie on the line
+$\R c$, so they are aligned. In all cases
+$\rho(a,b)\ge\norm{a-b}_2$, since $\norm{a-b}_2\le\norm a_2+\norm b_2$.
+We also use the reverse triangle inequality
+(Proposition~\ref*{book-metric-spaces:prop:triangle-consequences}) for the
+Euclidean metric $d_2$ and the points $b$, $c$, $0$:
+$\norm{c-b}_2=d_2(c,b)\ge d_2(b,0)-d_2(c,0)=\norm b_2-\norm c_2$, for all
+$b,c\in\R^2$.
+
+\emph{Positivity.} If $a,b$ are aligned, $\rho(a,b)=\norm{a-b}_2$, which is
+$\ge0$ and is $0$ only for $a=b$. If they are not aligned, neither is $0$,
+and $\rho(a,b)=\norm a_2+\norm b_2>0$. \emph{Symmetry:} $a$ and $b$ are aligned
+if and only if $b$ and $a$ are, and neither $\norm{a-b}_2$ nor
+$\norm a_2+\norm b_2$ changes when $a$ and $b$ are exchanged.
+
+\emph{Triangle inequality.} Let $a,b,c\in\R^2$; we show
+$\rho(a,b)\le\rho(a,c)+\rho(c,b)$. If $a,b$ are aligned,
+$\rho(a,b)=\norm{a-b}_2\le\norm{a-c}_2+\norm{c-b}_2\le\rho(a,c)+\rho(c,b)$.
+Suppose now $a,b$ are not aligned, so $\rho(a,b)=\norm a_2+\norm b_2$.
+\begin{itemize}
+  \item If $c$ is not aligned with $a$:
+        $\rho(a,c)=\norm a_2+\norm c_2$ and
+        $\rho(c,b)\ge\norm{c-b}_2\ge\norm b_2-\norm c_2$. In the sum
+        $\rho(a,c)+\rho(c,b)$ the terms $\norm c_2$ cancel, and the sum is at
+        least $\norm a_2+\norm b_2$.
+  \item If $c$ is aligned with $a$ but not with $b$:
+        $\rho(c,b)=\norm c_2+\norm b_2$ and
+        $\rho(a,c)=\norm{a-c}_2\ge\norm a_2-\norm c_2$. The terms $\norm c_2$
+        cancel again, and $\rho(a,c)+\rho(c,b)\ge\norm a_2+\norm b_2$.
+  \item If $c$ is aligned with both: then $c=0$ (otherwise $a$ and $b$
+        would be aligned), and $\rho(a,0)+\rho(0,b)=\norm a_2+\norm b_2$.
+\end{itemize}
+
+\emph{Computations.} $(1,0)$ and $(2,0)$ lie on the horizontal axis, so
+$\rho=\norm{(-1,0)}_2=1$. $(1,0)$ and $(0,1)$ are not aligned, so
+$\rho=1+1=2$: the trip goes through the capital.
+
+% ---------------------------------------------------------------------
+
+\solution{metric-spaces:exr:tent}
+The function $f_n$ is non-negative, so $d_1(f_n,0)=\int_0^1f_n$, the area
+of a triangle with base $\frac1n$ and height $1$:
+\[
+  d_1(f_n,0)=\int_0^{1/n}(1-nx)\,dx=\frac1n-n\cdot\frac{1}{2n^2}
+  =\frac1{2n}.
+\]
+And $d_\infty(f_n,0)=\sup_x f_n(x)=f_n(0)=1$. As $n\to\infty$,
+$d_1(f_n,0)\to0$ while $d_\infty(f_n,0)=1$ for every $n$: the tents get
+arbitrarily close to $0$ for the integral metric, but not for the supremum
+metric.
+
+% ---------------------------------------------------------------------
+
+\solution{metric-spaces:exr:norm-comparison}
+First, $\norm x_2^2=\sum_{i=1}^n\abs{x_i}^2\le n\norm x_\infty^2$, since
+each term is at most $\norm x_\infty^2$; take square roots. Second, by the
+Cauchy--Schwarz inequality (Theorem~\ref*{book-metric-spaces:thm:holder} with
+$p=q=2$) for $(\abs{x_i})_i$ and $(1,\dots,1)$,
+\[
+  \norm x_1=\sum_{i=1}^n\abs{x_i}\cdot1
+  \le\Bigl(\sum_i\abs{x_i}^2\Bigr)^{1/2}\Bigl(\sum_i1^2\Bigr)^{1/2}
+  =\sqrt n\,\norm x_2 .
+\]
+For $x=(1,\dots,1)$, $\norm x_\infty=1$, $\norm x_2=\sqrt n$ and
+$\norm x_1=n$, so both inequalities are equalities:
+$\sqrt n=\sqrt n\cdot1$ and $n=\sqrt n\cdot\sqrt n$.
+
+% ---------------------------------------------------------------------
+
+\solution{metric-spaces:exr:parallelogram}
+\emph{(a)} As in the proof of
+Corollary~\ref*{book-metric-spaces:cor:inner-norm},
+$\norm{u+v}^2=\norm u^2+2\operatorname{Re}\inner uv+\norm v^2$. Replacing
+$v$ by $-v$, and using $\inner u{-v}=-\inner uv$,
+$\norm{u-v}^2=\norm u^2-2\operatorname{Re}\inner uv+\norm v^2$. Adding
+gives $\norm{u+v}^2+\norm{u-v}^2=2\norm u^2+2\norm v^2$. (In a parallelogram
+with
+sides $u$ and $v$, the diagonals are $u+v$ and $u-v$: the squares of the two
+diagonals add up to the squares of the four sides.)
+
+\emph{(b)} Let $u=(1,0)$ and $v=(0,1)$, so $u+v=(1,1)$ and $u-v=(1,-1)$.
+For $\norm\cdot_1$: the left-hand side is $2^2+2^2=8$ and the right-hand
+side $2\cdot1+2\cdot1=4$. For $\norm\cdot_\infty$: the left-hand side is
+$1^2+1^2=2$ and the right-hand side is $4$. Neither norm satisfies the law,
+so by (a) neither comes from an inner product.
+
+% ---------------------------------------------------------------------
+
+\solution{metric-spaces:exr:edit-hamming}
+If $u$ and $v$ have the same length, substituting, in each position where
+they differ, the letter of $u$ by that of $v$ turns $u$ into $v$ in $h(u,v)$
+edits; so $L(u,v)\le h(u,v)$.
+
+For the second inequality, an insertion increases the length by $1$, a
+deletion decreases it by $1$, and a substitution does not change it. After
+$k$ edits, the length has therefore changed by at most $k$. A sequence of
+$L(u,v)$ edits takes $u$ to $v$, so $\bigl|\abs v-\abs u\bigr|\le L(u,v)$.
+
+% ---------------------------------------------------------------------
+
+\solution{metric-spaces:exr:pseudo-point}
+Let $\mathrm{ev}\colon\Cont[0,1]\to\R$, $\mathrm{ev}(f)=f(0)$. Then
+$d(f,g)=\abs{\mathrm{ev}(f)-\mathrm{ev}(g)}$, so by
+Proposition~\ref*{book-metric-spaces:prop:pullback} $d$ is non-negative,
+symmetric and
+satisfies the triangle inequality; and $d(f,f)=0$. So $d$ is a pseudometric.
+It is not a metric: the zero function and $x\mapsto x$ are distinct but both
+vanish at $0$, so their distance is $0$.
+
+$f\sim g$ means $f(0)=g(0)$: a class consists of all the continuous
+functions with a given value at $0$. The map $[f]\mapsto f(0)$ from the
+metric quotient to $\R$ is well defined (all members of a class have the
+same value at $0$), injective (distinct classes have distinct values),
+surjective (the constant function $c$ has value $c$), and preserves
+distances, since $\hat d([f],[g])=\abs{f(0)-g(0)}$. It is a bijective
+isometry onto $\R$.
+
 \solution{metric-spaces:exr:ultrametric}
 \emph{(a)} Exchanging $a$ and $b$ exchanges the two numbers
 $d(a,c)$ and $d(c,b)$ and changes neither $d(a,b)$ nor their maximum, because
@@ -166,117 +291,3 @@ $\delta_3(1,10)=\frac19$; $2-\frac52=-\frac12=3^0\cdot\frac{-1}{2}$, so
 $\delta_3(2,\frac52)=3^0=1$. Large powers of $3$ are $3$-adically small.
 
 % ---------------------------------------------------------------------
-\solution{metric-spaces:exr:railway}
-Say that $a,b\in\R^2$ are \emph{aligned} if some line through $0$ contains
-both. Every point is aligned with itself and with $0$; if $c\ne0$ and $c$
-is aligned with $a$ and with $b$, then $a$ and $b$ both lie on the line
-$\R c$, so they are aligned. In all cases
-$\rho(a,b)\ge\norm{a-b}_2$, since $\norm{a-b}_2\le\norm a_2+\norm b_2$.
-We also use the reverse triangle inequality
-(Proposition~\ref*{book-metric-spaces:prop:triangle-consequences}) for the
-Euclidean metric $d_2$ and the points $b$, $c$, $0$:
-$\norm{c-b}_2=d_2(c,b)\ge d_2(b,0)-d_2(c,0)=\norm b_2-\norm c_2$, for all
-$b,c\in\R^2$.
-
-\emph{Positivity.} If $a,b$ are aligned, $\rho(a,b)=\norm{a-b}_2$, which is
-$\ge0$ and is $0$ only for $a=b$. If they are not aligned, neither is $0$,
-and $\rho(a,b)=\norm a_2+\norm b_2>0$. \emph{Symmetry:} $a$ and $b$ are aligned
-if and only if $b$ and $a$ are, and neither $\norm{a-b}_2$ nor
-$\norm a_2+\norm b_2$ changes when $a$ and $b$ are exchanged.
-
-\emph{Triangle inequality.} Let $a,b,c\in\R^2$; we show
-$\rho(a,b)\le\rho(a,c)+\rho(c,b)$. If $a,b$ are aligned,
-$\rho(a,b)=\norm{a-b}_2\le\norm{a-c}_2+\norm{c-b}_2\le\rho(a,c)+\rho(c,b)$.
-Suppose now $a,b$ are not aligned, so $\rho(a,b)=\norm a_2+\norm b_2$.
-\begin{itemize}
-  \item If $c$ is not aligned with $a$:
-        $\rho(a,c)=\norm a_2+\norm c_2$ and
-        $\rho(c,b)\ge\norm{c-b}_2\ge\norm b_2-\norm c_2$. In the sum
-        $\rho(a,c)+\rho(c,b)$ the terms $\norm c_2$ cancel, and the sum is at
-        least $\norm a_2+\norm b_2$.
-  \item If $c$ is aligned with $a$ but not with $b$:
-        $\rho(c,b)=\norm c_2+\norm b_2$ and
-        $\rho(a,c)=\norm{a-c}_2\ge\norm a_2-\norm c_2$. The terms $\norm c_2$
-        cancel again, and $\rho(a,c)+\rho(c,b)\ge\norm a_2+\norm b_2$.
-  \item If $c$ is aligned with both: then $c=0$ (otherwise $a$ and $b$
-        would be aligned), and $\rho(a,0)+\rho(0,b)=\norm a_2+\norm b_2$.
-\end{itemize}
-
-\emph{Computations.} $(1,0)$ and $(2,0)$ lie on the horizontal axis, so
-$\rho=\norm{(-1,0)}_2=1$. $(1,0)$ and $(0,1)$ are not aligned, so
-$\rho=1+1=2$: the trip goes through the capital.
-
-% ---------------------------------------------------------------------
-\solution{metric-spaces:exr:tent}
-The function $f_n$ is non-negative, so $d_1(f_n,0)=\int_0^1f_n$, the area
-of a triangle with base $\frac1n$ and height $1$:
-\[
-  d_1(f_n,0)=\int_0^{1/n}(1-nx)\,dx=\frac1n-n\cdot\frac{1}{2n^2}
-  =\frac1{2n}.
-\]
-And $d_\infty(f_n,0)=\sup_x f_n(x)=f_n(0)=1$. As $n\to\infty$,
-$d_1(f_n,0)\to0$ while $d_\infty(f_n,0)=1$ for every $n$: the tents get
-arbitrarily close to $0$ for the integral metric, but not for the supremum
-metric.
-
-% ---------------------------------------------------------------------
-\solution{metric-spaces:exr:norm-comparison}
-First, $\norm x_2^2=\sum_{i=1}^n\abs{x_i}^2\le n\norm x_\infty^2$, since
-each term is at most $\norm x_\infty^2$; take square roots. Second, by the
-Cauchy--Schwarz inequality (Theorem~\ref*{book-metric-spaces:thm:holder} with
-$p=q=2$) for $(\abs{x_i})_i$ and $(1,\dots,1)$,
-\[
-  \norm x_1=\sum_{i=1}^n\abs{x_i}\cdot1
-  \le\Bigl(\sum_i\abs{x_i}^2\Bigr)^{1/2}\Bigl(\sum_i1^2\Bigr)^{1/2}
-  =\sqrt n\,\norm x_2 .
-\]
-For $x=(1,\dots,1)$, $\norm x_\infty=1$, $\norm x_2=\sqrt n$ and
-$\norm x_1=n$, so both inequalities are equalities:
-$\sqrt n=\sqrt n\cdot1$ and $n=\sqrt n\cdot\sqrt n$.
-
-% ---------------------------------------------------------------------
-\solution{metric-spaces:exr:parallelogram}
-\emph{(a)} As in the proof of
-Corollary~\ref*{book-metric-spaces:cor:inner-norm},
-$\norm{u+v}^2=\norm u^2+2\operatorname{Re}\inner uv+\norm v^2$. Replacing
-$v$ by $-v$, and using $\inner u{-v}=-\inner uv$,
-$\norm{u-v}^2=\norm u^2-2\operatorname{Re}\inner uv+\norm v^2$. Adding
-gives $\norm{u+v}^2+\norm{u-v}^2=2\norm u^2+2\norm v^2$. (In a parallelogram
-with
-sides $u$ and $v$, the diagonals are $u+v$ and $u-v$: the squares of the two
-diagonals add up to the squares of the four sides.)
-
-\emph{(b)} Let $u=(1,0)$ and $v=(0,1)$, so $u+v=(1,1)$ and $u-v=(1,-1)$.
-For $\norm\cdot_1$: the left-hand side is $2^2+2^2=8$ and the right-hand
-side $2\cdot1+2\cdot1=4$. For $\norm\cdot_\infty$: the left-hand side is
-$1^2+1^2=2$ and the right-hand side is $4$. Neither norm satisfies the law,
-so by (a) neither comes from an inner product.
-
-% ---------------------------------------------------------------------
-\solution{metric-spaces:exr:edit-hamming}
-If $u$ and $v$ have the same length, substituting, in each position where
-they differ, the letter of $u$ by that of $v$ turns $u$ into $v$ in $h(u,v)$
-edits; so $L(u,v)\le h(u,v)$.
-
-For the second inequality, an insertion increases the length by $1$, a
-deletion decreases it by $1$, and a substitution does not change it. After
-$k$ edits, the length has therefore changed by at most $k$. A sequence of
-$L(u,v)$ edits takes $u$ to $v$, so $\bigl|\abs v-\abs u\bigr|\le L(u,v)$.
-
-% ---------------------------------------------------------------------
-\solution{metric-spaces:exr:pseudo-point}
-Let $\mathrm{ev}\colon\Cont[0,1]\to\R$, $\mathrm{ev}(f)=f(0)$. Then
-$d(f,g)=\abs{\mathrm{ev}(f)-\mathrm{ev}(g)}$, so by
-Proposition~\ref*{book-metric-spaces:prop:pullback} $d$ is non-negative,
-symmetric and
-satisfies the triangle inequality; and $d(f,f)=0$. So $d$ is a pseudometric.
-It is not a metric: the zero function and $x\mapsto x$ are distinct but both
-vanish at $0$, so their distance is $0$.
-
-$f\sim g$ means $f(0)=g(0)$: a class consists of all the continuous
-functions with a given value at $0$. The map $[f]\mapsto f(0)$ from the
-metric quotient to $\R$ is well defined (all members of a class have the
-same value at $0$), injective (distinct classes have distinct values),
-surjective (the constant function $c$ has value $c$), and preserves
-distances, since $\hat d([f],[g])=\abs{f(0)-g(0)}$. It is a bijective
-isometry onto $\R$.

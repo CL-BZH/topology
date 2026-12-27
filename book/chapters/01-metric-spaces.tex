@@ -2242,27 +2242,6 @@ metric on $\mathcal I$. Compute $D([0.5,2.2],[1.5,2.8])$.
 \hint{pull back a product metric of \cref{metric-spaces:thm:product}.}
 \end{exercise}
 
-\begin{exercise}[Ultrametrics and the $p$-adic metric]
-\label{metric-spaces:exr:ultrametric}
-A metric is an \emph{ultrametric} if
-$d(a,b)\le\max\{d(a,c),d(c,b)\}$ for all $a,b,c$.
-\begin{enumerate}[label=(\alph*)]
-  \item Show that in an ultrametric space every triangle is isosceles: if
-        $d(a,c)\ne d(c,b)$, then $d(a,b)=\max\{d(a,c),d(c,b)\}$.
-  \item Fix a prime $p$. Every non-zero rational $x$ can be written
-        $x=p^k\frac rs$ with $k\in\Z$ and integers $r,s$ not divisible by
-        $p$, and $k$ does not depend on the choice of $r,s$. Let
-        $\abs x_p=p^{-k}$ and $\abs0_p=0$. Show that
-        $\abs{x+y}_p\le\max\{\abs x_p,\abs y_p\}$, and deduce that
-        $\delta_p(x,y)=\abs{x-y}_p$ is an ultrametric on $\Q$ (the
-        \emph{$p$-adic metric}; not the metric $d_p$ of a $p$-norm).
-  \item For $p=3$, compute $\delta_3(0,9)$, $\delta_3(0,\frac1{9})$,
-        $\delta_3(1,10)$ and $\delta_3(2,\frac52)$.
-\end{enumerate}
-\hint{(b) if $x=p^k\frac rs$ and $y=p^l\frac uv$ with $k\le l$, then
-$x+y=p^k\frac{rv+p^{l-k}us}{sv}$, and $p$ does not divide $sv$.}
-\end{exercise}
-
 \begin{exercise}[The French railway metric]
 \label{metric-spaces:exr:railway}
 In a country where every railway line goes through the capital, located at
@@ -2346,4 +2325,25 @@ pseudometric but not a metric, describe the classes of the relation $\sim$
 of \cref{metric-spaces:lem:zero-classes}, and show that the metric quotient
 is isometric to $\R$.
 \hint{\cref{metric-spaces:prop:pullback} with the map $f\mapsto f(0)$.}
+\end{exercise}
+
+\begin{exercise}[Ultrametrics and the $p$-adic metric]
+\label{metric-spaces:exr:ultrametric}
+A metric is an \emph{ultrametric} if
+$d(a,b)\le\max\{d(a,c),d(c,b)\}$ for all $a,b,c$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that in an ultrametric space every triangle is isosceles: if
+        $d(a,c)\ne d(c,b)$, then $d(a,b)=\max\{d(a,c),d(c,b)\}$.
+  \item Fix a prime $p$. Every non-zero rational $x$ can be written
+        $x=p^k\frac rs$ with $k\in\Z$ and integers $r,s$ not divisible by
+        $p$, and $k$ does not depend on the choice of $r,s$. Let
+        $\abs x_p=p^{-k}$ and $\abs0_p=0$. Show that
+        $\abs{x+y}_p\le\max\{\abs x_p,\abs y_p\}$, and deduce that
+        $\delta_p(x,y)=\abs{x-y}_p$ is an ultrametric on $\Q$ (the
+        \emph{$p$-adic metric}; not the metric $d_p$ of a $p$-norm).
+  \item For $p=3$, compute $\delta_3(0,9)$, $\delta_3(0,\frac1{9})$,
+        $\delta_3(1,10)$ and $\delta_3(2,\frac52)$.
+\end{enumerate}
+\hint{(b) if $x=p^k\frac rs$ and $y=p^l\frac uv$ with $k\le l$, then
+$x+y=p^k\frac{rv+p^{l-k}us}{sv}$, and $p$ does not divide $sv$.}
 \end{exercise}
