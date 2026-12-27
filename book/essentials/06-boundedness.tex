@@ -25,7 +25,8 @@ the reverse of the Euclidean case, with the same open sets. Boundedness is not
 a topological property.
 \end{essex}
 
-\begin{essdef}[3]{Bounded maps, supremum metric}{boundedness:def:bounded-functions}
+\begin{essdef}[3]{Bounded maps, supremum metric}
+  {boundedness:def:bounded-functions}
 For a non-empty set $S$ and a metric space $(Y,e)$, $f\colon S\to Y$ is
 bounded if $f(S)$ is bounded. On the set $\Bnd(S,Y)$ of bounded maps,
 $d_\infty(f,g)=\sup_{x\in S}e(f(x),g(x))$ is a metric
@@ -46,15 +47,16 @@ Let $S$ be a non-empty set and $(Y,e)$ a metric space. For maps $S\to Y$,
 uniform convergence implies pointwise convergence to the same limit; a uniform
 limit of bounded maps is bounded; for bounded maps, uniform convergence is
 convergence in $(\Bnd(S,Y),d_\infty)$, the set of bounded maps with the
-supremum metric (\bk{boundedness:def:bounded-functions}).
+supremum metric (\bk{boundedness:def:bounded-functions}). A pointwise limit of
+bounded maps need not be bounded: on $[0,\infty)$, $\min\{x,n\}\to x$ pointwise.
 \end{essthm}
 
 \begin{essex}[3]{Pointwise but not uniform}{boundedness:ex:pointwise}
 On $[0,1]$, $x^n$ tends pointwise to the function $f$ equal to $0$ on $[0,1)$
 and $1$ at $1$, with $\sup_x\abs{x^n-f(x)}=1$: not uniformly; on $[0,a]$,
-$a<1$, it is uniform. The moving bump $\max\{0,1-\abs{nx-1}\}$ tends to $0$
-pointwise, with supremum $1$. On $(0,\infty)$, $\frac1{nx}\to0$ pointwise, not
-uniformly.
+$0<a<1$, it is uniform. On $[0,1]$, the moving bump $\max\{0,1-\abs{nx-1}\}$
+tends to $0$ pointwise, but each of its suprema is $1$. On $(0,\infty)$,
+$\frac1{nx}\to0$ pointwise, not uniformly; on $[a,\infty)$, $a>0$, uniformly.
 \end{essex}
 
 \begin{essthm}[1]{Attaining bounds}{boundedness:prop:attain}
@@ -70,31 +72,36 @@ $h(\{x\},\{y\})=d(x,y)$ (\bk{boundedness:thm:hausdorff}). For the discs
 $\cball02$ and $\cball01$ of $\R^2$, $h=1$ (\bk{boundedness:ex:hausdorff}). For
 $r\ge0$, $h(A,B)\le r$ if and only if $\dist(a,B)\le r$ for every $a\in A$ and
 $\dist(b,A)\le r$ for every $b\in B$
-(\bk{boundedness:prop:neighbourhoods}).
+(\bk{boundedness:prop:neighbourhoods}). The sets must be closed: the same
+formula gives $h((0,1),[0,1])=0$ in $\R$.
 \end{essdef}
 
 \esssection{Totally bounded sets}
 
-\begin{essdef}[3]{$\eps$-net, totally bounded set}{boundedness:def:totally-bounded}
+\begin{essdef}[3]{$\eps$-net, totally bounded set}
+  {boundedness:def:totally-bounded}
 Let $(X,d)$ be a metric space. For $S\subset X$ and $\eps>0$, a finite
-$F\subset X$ is an $\eps$-net for $S$ if every point of $S$ is within $\eps$
-of a point of $F$. A subset $S$ of $X$ is totally bounded if it has an
-$\eps$-net for every $\eps>0$; the smallest size of an $\eps$-net is the
-covering number $N(S,\eps)$. The nets can then be chosen with their points in
-$S$ (\bk{boundedness:prop:inner-nets}). A totally bounded set is
-bounded (\bk{boundedness:prop:tb-bounded}).
+$F\subset X$ is an $\eps$-net for $S$ if every point of $S$ is at distance less
+than $\eps$ from a point of $F$. A subset $S$ of $X$ is totally bounded if it
+has an $\eps$-net for every $\eps>0$; the smallest size of an $\eps$-net is the
+covering number $N(S,\eps)$. The nets of a totally bounded set can be chosen
+with their points in $S$: total boundedness does not depend on the ambient space
+(\bk{boundedness:prop:inner-nets}), while $N(S,\eps)$ does. A totally bounded
+set is bounded (\bk{boundedness:prop:tb-bounded}).
 \end{essdef}
 
-\begin{essthm}[3]{Totally bounded means Cauchy subsequences}{boundedness:thm:cauchy}
+\begin{essthm}[3]{Totally bounded means Cauchy subsequences}
+  {boundedness:thm:cauchy}
 A subset $S$ of a metric space $(X,d)$ is totally bounded if and only if every
 sequence in $S$ has a Cauchy subsequence. So $S$ is not totally bounded if and
 only if there are $r>0$ and a sequence in $S$ with $d(x_m,x_n)\ge r$ for all
-$m\ne n$. \inwords{total boundedness is the
+$m\ne n$ (\bk{boundedness:prop:separated}). \inwords{total boundedness is the
 metric half of compactness; with completeness it gives compactness
 (Chapter~\bk{ch:metric-compactness}).}
 \end{essthm}
 
-\begin{essproof}[2]{Totally bounded $\Rightarrow$ Cauchy subsequence}{boundedness:thm:cauchy}
+\begin{essproof}[2]{Totally bounded $\Rightarrow$ Cauchy subsequence}
+  {boundedness:thm:cauchy}
 Let $S$ be a totally bounded subset of a metric space $(X,d)$ and $(x_n)$ a
 sequence in $S$. Cover $S$ by finitely many balls of radius $\frac12$: one of
 them contains $x_n$ for infinitely many $n$, say for $n$ in an infinite set
@@ -109,7 +116,7 @@ $n_1<n_2<\cdots$: for $j\ge k$, $d(x_{n_j},x_{n_k})<2^{1-k}$.
 In a metric space, subsets, closures and finite unions of totally bounded sets
 are totally bounded; a subset of a finite product of metric spaces with any
 product metric $\mu_p$ is totally bounded if and only if each projection is. A
-bounded subset of $\R^n$ is totally bounded.
+bounded subset of $\R^n$, with any metric $d_p$, is totally bounded.
 \end{essthm}
 
 \begin{essex}[3]{Bounded but not totally bounded}{boundedness:ex:not-tb}
@@ -122,7 +129,8 @@ $[\frac1{n+1},\frac1n]$, each one $0$ where another peaks, do the same.
 
 \begin{essex}[1]{Covering numbers of a cube}{boundedness:ex:cube}
 For $[0,1]^n$ with $d_\infty$ and $m=\lfloor\frac1{2\eps}\rfloor+1$, the
-$m^n$ points with coordinates $\frac{2j-1}{2m}$ form an $\eps$-net, and
+$m^n$ points with coordinates $\frac{2j-1}{2m}$, $1\le j\le m$, form an
+$\eps$-net, and
 no $\eps$-net has fewer points: $N([0,1]^n,\eps)=m^n$.
 \end{essex}
 
@@ -166,6 +174,9 @@ Let $f_n\colon S\to Y$ be maps from a set $S$ to a metric space $(Y,e)$.
         (\stars{2}).
   \item \exr{boundedness:exr:separable}: a totally bounded metric space
         has a countable dense subset (\stars{2}).
+  \item \exr{boundedness:exr:hausdorff-limit}: the stages $I_k$ of the
+        construction of the Cantor set $K$ satisfy $h(I_k,K)\le3^{-k}$, so
+        $I_k\to K$ for the Hausdorff distance (\stars{1}).
   \item \exr{boundedness:exr:hilbert-cube}: $\{x\in\ell^\infty:\abs{x_n}\le
         \frac1n\}$ is totally bounded (\stars{1}).
 \end{tight}

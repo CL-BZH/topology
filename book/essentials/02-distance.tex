@@ -19,7 +19,8 @@ sets start from one of these three.}
 \begin{essdef}[3]{Diameter, bounded set}{distance:def:diameter}
 Let $(X,d)$ be a metric space. For $A\subset X$, $\diam A=\sup\{d(a,b):a,b\in
 A\}$ (so $\diam\varnothing=-\infty$), and $A$ is bounded if
-$\diam A<+\infty$. For a non-empty $S\subset\R$,
+$\diam A<+\infty$. If $A\subset B\subset X$, then $\diam A\le\diam B$
+(\bk{distance:prop:diam-monotone}). For a non-empty $S\subset\R$,
 $\diam S=\sup S-\inf S$ (\bk{distance:prop:diam-real}).
 \end{essdef}
 
@@ -27,10 +28,12 @@ $\diam S=\sup S-\inf S$ (\bk{distance:prop:diam-real}).
 Let $(X,d)$ be a metric space. For $A\subset X$ and $x\in X$,
 $\dist(x,A)=\inf\{d(x,a):a\in A\}\in [0,\infty]$ (it is $+\infty$ for
 $A=\varnothing$). A point at distance $0$ need not belong to $A$: in $\R$,
-$\dist(1,(1,2))=0$ (\bk{distance:ex:dist-real}).
+$\dist(1,(1,2))=0$, and $\dist(x,\Q)=0$ for every $x\in\R$
+(\bk{distance:ex:dist-real}).
 \end{essdef}
 
-\begin{essthm}[3]{The distance to a set is $1$-Lipschitz}{distance:thm:lipschitz}
+\begin{essthm}[3]{The distance to a set is $1$-Lipschitz}
+  {distance:thm:lipschitz}
 Let $(X,d)$ be a metric space and $S\subset X$ non-empty. For all $a,b\in X$,
 $\abs{\dist(a,S)-\dist(b,S)}\le d(a,b)$, and $d(a,b)\le\dist(a,S)+\diam S
 +\dist(b,S)$.
@@ -42,12 +45,19 @@ For every $s\in S$, $\dist(a,S)\le d(a,s)\le d(a,b)+d(b,s)$. Take the
 infimum over $s$: $\dist(a,S)\le d(a,b)+\dist(b,S)$. Exchange $a$ and $b$.
 \end{essproof}
 
-\begin{essthm}[2]{Monotonicity and unions}{distance:prop:dist-monotone}
+\begin{essthm}[2]{Monotonicity, unions and
+intersections}{distance:prop:dist-monotone}
 Let $(X,d)$ be a metric space, $x\in X$ and $A\subset B\subset X$. Then
 $\dist(x,B)\le\dist(x,A)$, and if $A\ne\varnothing$,
 $\dist(x,A)\le\dist(x,B)+\diam B$. For a collection $\mathcal C$ of subsets of
 $X$, $\dist(x,\bigcup\mathcal C)=\inf_{A\in\mathcal C}\dist(x,A)$
-(\bk{distance:prop:union}).
+(\bk{distance:prop:union}). For an intersection there is only an inequality:
+if $\mathcal C\ne\varnothing$, then
+$\sup_{A\in\mathcal C}\dist(x,A)\le\dist(x,\bigcap\mathcal C)$
+(\bk{distance:prop:intersection}). It can be strict: the closed unit discs of
+$\R^2$ centred at $(1,0)$ and $(-1,0)$ are both at distance
+$\sqrt2-1\approx0.41$ from $(0,1)$, but they meet only at the origin, at
+distance $1$ (\bk{distance:ex:kissing-discs}).
 \end{essthm}
 
 \begin{essthm}[3]{Distance to a set of real numbers}{distance:prop:dist-sup}
@@ -77,17 +87,24 @@ nearest to $2$ in $[0,1]\cup[3,4]$) (\bk{distance:ex:nearest}).
 Let $(X,d)$ be a metric space, $S\subset X$ and $z\in X$. The point $z$ is an
 isolated point of $S$ if $z\in S$ and $\dist(z,S\setminus\{z\})>0$; it is an
 accumulation (limit) point of $S$, $z\in\operatorname{acc}(S)$, if
-$\dist(z,S\setminus\{z\})=0$. If $z\notin S$, this means $\dist(z,S)=0$
-(\bk{distance:thm:iso-acc}).
+$\dist(z,S\setminus\{z\})=0$. If $z\notin S$, this means $\dist(z,S)=0$; and
+each point of $S$ is either an isolated point or an accumulation point of $S$,
+never both (\bk{distance:thm:iso-acc}). Example in $\R$: for
+$S=\{\frac1n:n\in\N\}\cup\{0\}$, the points $\frac1n$ are isolated and
+$\operatorname{acc}(S)=\{0\}$; and $0$ is also an accumulation point of
+$S\setminus\{0\}$, to which it does not belong (\bk{distance:ex:isolated}). In
+a normed space $V\ne\{0\}$, every point is an accumulation point of $V$
+(\bk{distance:prop:normed-no-isolated}).
 \end{essdef}
 
 \begin{essthm}[2]{Infinitely many points nearby}{distance:prop:infinitely-many}
 Let $(X,d)$ be a metric space, $S\subset X$ and $z\in X$. Then $z$ is an
 accumulation point of $S$, $z\in\operatorname{acc}(S)$, if and only if, for
 every $r>0$, infinitely many points of $S$ lie at distance less than $r$ from
-$z$. Hence a finite set has no accumulation point, and changing finitely many
-points of $S$ does not change $\operatorname{acc}(S)$
-(\exr{distance:exr:finite-change}).
+$z$. Hence a finite set has no accumulation point (\bk{distance:cor:finite}),
+and adding or removing finitely many points does not change
+$\operatorname{acc}(S)$ (\exr{distance:exr:finite-change}). An infinite set may
+have none either: $\N$ in $\R$ (\bk{distance:ex:isolated}).
 \end{essthm}
 
 \begin{essdef}[1]{Distance between two sets}{distance:def:dist-sets}

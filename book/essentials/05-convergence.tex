@@ -39,29 +39,36 @@ for all large $n$ and $\frac1{\lambda_n}x_n\to\frac1\lambda x$
 (\bk{convergence:prop:quotient}).
 \end{essthm}
 
-\begin{essthm}[3]{Limits preserve weak inequalities}{convergence:lem:inequalities}
+\begin{essthm}[3]{Limits preserve weak inequalities}
+  {convergence:lem:inequalities}
 For real sequences with $x_n\to x$, $y_n\to y$ and $x_n\le y_n$ for all
 large $n$: $x\le y$. Strict inequalities become weak: $\frac1n>0$ but the
 limit is $0$.
 \end{essthm}
 
-\begin{essthm}[2]{Monotone sequences; limsup and liminf}{convergence:prop:monotone}
+\begin{essthm}[2]{Monotone sequences; limsup and liminf}
+  {convergence:prop:monotone}
 A non-decreasing real sequence bounded above converges to the supremum of its
-terms; a non-increasing one bounded below converges to the infimum. For a real sequence $(x_n)$, with
-$s_m=\sup_{n\ge m}x_n$ and $i_m=\inf_{n\ge m}x_n$, $\limsup x_n=\inf_ms_m$ and
-$\liminf x_n=\sup_m i_m$ (\bk{convergence:def:limsup}); a real sequence
+terms; a non-increasing one bounded below converges to the infimum. For a real
+sequence $(x_n)$, with $s_m=\sup_{n\ge m}x_n$ and $i_m=\inf_{n\ge m}x_n$ in
+$[-\infty,+\infty]$, $\limsup x_n=\inf_ms_m$ and
+$\liminf x_n=\sup_m i_m$ (\bk{convergence:def:limsup}). Both always exist in
+$[-\infty,+\infty]$, and $\liminf x_n\le\limsup x_n$
+(\bk{convergence:prop:liminf-limsup}); a real sequence
 converges to $L\in\R$ if and only if $\liminf x_n=\limsup x_n=L$
-(\bk{convergence:thm:limsup}). Example: $(-1)^n(1+\frac1n)$ has $\limsup=1$,
-$\liminf=-1$, and yet no term is in $[-1,1]$: a bounded sequence ends up in
-$[\liminf x_n-\varepsilon,\limsup x_n+\varepsilon]$ for every $\varepsilon>0$,
-not always in $[\liminf x_n,\limsup x_n]$.
+(\bk{convergence:thm:limsup}). A bounded sequence ends up in
+$[\liminf x_n-\eps,\limsup x_n+\eps]$ for every $\eps>0$,
+not always in $[\liminf x_n,\limsup x_n]$: $(-1)^n(1+\frac1n)$ has
+$\limsup=1$ and $\liminf=-1$ (\bk{convergence:ex:limsup}), and no term is in
+$[-1,1]$.
 \end{essthm}
 
 \Needspace{12\baselineskip}
 \esssection{Sequences and the topology}
 
-\begin{essthm}[3]{Closure, interior and closedness by sequences}{convergence:thm:closure}
-Let $(X,d)$ be a metric space, $A\subset X$ and $x\in X$.
+\begin{essthm}[3]{Closure, interior and closedness by sequences}
+  {convergence:thm:closure}
+Let $(X,d)$ be a metric space, $A\subset X$, $A^c=X\setminus A$ and $x\in X$.
 \begin{tight}
   \item $x\in\cl A$ if and only if some sequence of points of $A$
         converges to $x$.
@@ -80,7 +87,7 @@ forms: $\dist(x,A)=0$, every ball about $x$ meets $A$, some sequence in $A$
 tends to $x$.}
 \end{essthm}
 
-\begin{essproof}[3]{(i)}{convergence:thm:closure}
+\begin{essproof}[3]{Closure by sequences}{convergence:thm:closure}
 Let $A$ be a subset of a metric space $(X,d)$ and $x\in X$; the claim is that
 $x\in\cl A$ if and only if some sequence of points of $A$ converges to $x$. If
 $\dist(x,A)=0$, choose $a_n\in A$ with $d(x,a_n)<\frac1n$ (approximation
@@ -100,7 +107,11 @@ only if it converges in $X$ to a point of $Z$ (\bk{convergence:thm:subspace}).
 In a product $X_1\times\dots\times X_k$ of metric spaces with any of the
 product metrics $\mu_p$ (\bk{metric-spaces:thm:product}), a sequence converges
 if and only if each coordinate sequence converges, to the coordinates of the
-limit.
+limit. For infinitely many coordinates this fails: in the space
+$\ell^\infty=\Bnd(\N)$ of bounded real sequences with $d_\infty$, let $e^{(m)}$
+have $1$ in position $m$ and $0$ elsewhere; each coordinate of $e^{(m)}$ tends
+to $0$, but $(e^{(m)})$ has no convergent subsequence
+(\exr{convergence:exr:sequence-space}).
 \end{essthm}
 
 \begin{essdef}[3]{Subsequence, cluster point}{convergence:def:subsequence}
@@ -109,14 +120,20 @@ is $(x_{n_k})_k$ with $n_1<n_2<\cdots$; a point $z\in X$ is a cluster point of
 $(x_n)$ if some subsequence converges to $z$. Equivalently, every ball $\ball
 zr$ contains $x_n$ for infinitely many indices $n$, or $z\in\cl{T_m}$ for
 every tail $T_m=\{x_n:n\ge m\}$; the set of cluster points $\bigcap_m
-\cl{T_m}$ is closed (\bk{convergence:thm:cluster}).
+\cl{T_m}$ is closed (\bk{convergence:thm:cluster}). If $x_n\to x$, then every
+subsequence converges to $x$, and $x$ is the only cluster point
+(\bk{convergence:prop:subsequence}). A sequence with exactly one cluster point
+need not converge: $1,0,3,0,5,0,\dots$ in $\R$.
 \end{essdef}
 
+\Needspace{8\baselineskip}
 \begin{essthm}[3]{Bolzano--Weierstrass}{convergence:thm:bolzano}
 For a bounded real sequence $(x_n)$, $\limsup x_n$ and $\liminf x_n$ are its
 largest and smallest cluster points; in particular every bounded real
 sequence has a convergent subsequence. Every bounded sequence in $\R^n$, for
-any of the metrics $d_p$, has a convergent subsequence.
+any of the metrics $d_p$, has a convergent subsequence. This fails in other
+metric spaces: in an infinite discrete space, a sequence of distinct points is
+bounded and has no convergent subsequence.
 \end{essthm}
 
 \Needspace{10\baselineskip}
@@ -132,7 +149,8 @@ tails $T_N=\{x_n:n\ge N\}$ have $\diam T_N\to0$
 \begin{essthm}[3]{First properties}{convergence:prop:cauchy}
 In a metric space $(X,d)$, every convergent sequence is Cauchy; every Cauchy
 sequence is bounded; a Cauchy sequence with a convergent subsequence
-converges, to the same limit. A sequence in a subspace is Cauchy there if and
+converges, to the same limit; a subsequence of a Cauchy sequence is Cauchy. A
+sequence in a subspace is Cauchy there if and
 only if it is Cauchy in $X$; in a finite product of metric spaces with a
 product metric $\mu_p$, if and only if each coordinate is Cauchy
 (\bk{convergence:prop:cauchy-sub-prod}).
@@ -140,7 +158,9 @@ product metric $\mu_p$, if and only if each coordinate is Cauchy
 
 \begin{essthm}[3]{Completeness of $\R$ and $\R^n$}{convergence:thm:R-complete}
 Every Cauchy sequence in $\R$ converges; so does every Cauchy sequence in
-$\R^n$ or $\C$, with the Euclidean metric or any $d_p$.
+$\R^n$ or $\C$, with the Euclidean metric or any $d_p$. This fails in the
+subspace $\Q$ of $\R$: the decimal expansions of $\sqrt2$ cut after $n$ decimals
+form a Cauchy sequence of $\Q$ without a limit in $\Q$.
 \end{essthm}
 
 \begin{essproof}[3]{Completeness of $\R$}{convergence:thm:R-complete}
@@ -159,13 +179,15 @@ if $d(x_n,x_{n+1})\le Cq^n$ for every $n$, with $C\ge0$ and $0\le q<1$, then
 $(x_n)$ is Cauchy, and if $x_n\to x$, then $d(x_n,x)\le\frac{Cq^n}{1-q}$.
 \end{essthm}
 
-\begin{essex}[3]{Cauchy sequences depend on the metric}{convergence:ex:cauchy-metric}
+\begin{essex}[3]{Cauchy sequences depend on the metric}
+  {convergence:ex:cauchy-metric}
 On $(0,\infty)$, the Euclidean metric and $e(a,b)=\abs{\frac1a-\frac1b}$
 have the same convergent sequences, hence the same open sets. But $(n)$ is
 $e$-Cauchy and not Euclidean Cauchy, and $(\frac1n)$ is Euclidean Cauchy
 and not $e$-Cauchy.
 \end{essex}
 
+\Needspace{12\baselineskip}
 \begin{essmethod}[3]{prove a convergence or a closedness}
 Let $(X,d)$ be a metric space, $(x_n)$ a sequence in $X$ and $A\subset X$.
 \begin{steps}
@@ -203,8 +225,10 @@ Let $(X,d)$ be a metric space, $(x_n)$ a sequence in $X$ and $A\subset X$.
   \item \exr{convergence:exr:cesaro}: Cesàro means of a convergent real
         sequence converge to the same limit; the converse fails (\stars{2}).
   \item \exr{convergence:exr:rationals}: a sequence enumerating
-        $\Q\cap[0,1]$ has every point of $[0,1]$ as a cluster point.
-  \item \exr{convergence:exr:other-limit}: a metric on $\R$ for which
+        $\Q\cap[0,1]$ has $[0,1]$ as its set of cluster points, $\limsup=1$
+        and $\liminf=0$.
+  \item \exr{convergence:exr:other-limit}: for the pull-back of the Euclidean
+        metric by the bijection of $\R$ that swaps $0$ and $1$,
         $\frac1n\to1$.
 \end{tight}
 \end{essexercises}

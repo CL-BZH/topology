@@ -26,7 +26,7 @@ Subsets of $\R$ carry the usual metric.
   \item $x^2$ on $\R$ is not ($x_n=n+\frac1n$, $y_n=n$); on $[-a,a]$ it is,
         $a>0$, with $\abs{x^2-y^2}\le2a\abs{x-y}$.
   \item $\frac1x$ on $(0,1]$ is not ($\frac1n$, $\frac1{n+1}$); on $[a,1]$,
-        $a>0$, it is.
+        $0<a<1$, it is.
   \item $\sqrt x$ on $[0,\infty)$ is: $\abs{\sqrt x-\sqrt y}\le
         \sqrt{\abs{x-y}}$.
   \item Every map from a discrete metric space is; but $\frac1n\mapsto n$
@@ -35,7 +35,8 @@ Subsets of $\R$ carry the usual metric.
 \end{tight}
 \end{essex}
 
-\begin{essthm}[3]{Continuity on closed bounded subsets of $\R^n$}{uniform-continuity:thm:heine-cantor}
+\begin{essthm}[3]{Continuity on closed bounded subsets of $\R^n$}
+  {uniform-continuity:thm:heine-cantor}
 Let $(X,d)$ and $(Y,e)$ be metric spaces and let $S\subset X$ be a set in
 which every sequence has a subsequence converging to a point of $S$. Every
 continuous $f\colon S\to Y$ is uniformly continuous and has a bounded image
@@ -44,7 +45,7 @@ closed bounded subsets of $\R^n$ are uniformly continuous and bounded:
 $\Cont[a,b]=\Cont_b([a,b])$.
 \end{essthm}
 
-\begin{essproof}[3]{By contradiction}{uniform-continuity:thm:heine-cantor}
+\begin{essproof}[3]{Uniform continuity, by contradiction}{uniform-continuity:thm:heine-cantor}
 Let $(X,d)$, $(Y,e)$ be metric spaces, $S\subset X$ a set in which every
 sequence has a subsequence converging to a point of $S$, and
 $f\colon S\to Y$ continuous; claim: $f$ is uniformly continuous.
@@ -54,13 +55,15 @@ $y_{n_k}\to z$ too, and by continuity $f(x_{n_k})$ and $f(y_{n_k})$ both
 tend to $f(z)$, so $e(f(x_{n_k}),f(y_{n_k}))\to0$: a contradiction.
 \end{essproof}
 
-\begin{essthm}[2]{What uniform continuity preserves}{uniform-continuity:thm:preserve}
+\begin{essthm}[2]{What uniform continuity preserves}
+  {uniform-continuity:thm:preserve}
 A uniformly continuous map between metric spaces sends Cauchy sequences to
 Cauchy sequences and totally bounded sets to totally bounded sets. Continuous
-maps need do neither: $\frac1x$ on $(0,1]$ sends $(\frac1n)$ to $(n)$ and $(0,1]$
-to $[1,\infty)$. Uniformly continuous maps need not preserve boundedness: the
-identity from discrete $\N$ to Euclidean $\N$
-(\bk{uniform-continuity:ex:fails}).
+maps need do neither: $\frac1x$ on $(0,1]$ sends $(\frac1n)$ to $(n)$ and
+$(0,1]$ to $[1,\infty)$. Uniformly continuous maps need not preserve
+boundedness: the identity from discrete $\N$ to Euclidean $\N$. And a map can
+send Cauchy sequences to Cauchy sequences without being uniformly continuous:
+$x^2$ on $\R$ (\bk{uniform-continuity:ex:fails}).
 \end{essthm}
 
 \esssection{Lipschitz maps and contractions}
@@ -71,7 +74,10 @@ is $L$-Lipschitz ($L\ge0$) if $e(f(x),f(y))\le L\,d(x,y)$ for all
 $x,y\in X$; $\operatorname{Lip}(f)=\sup_{x\ne y}\frac{e(f(x),f(y))}{d(x,y)}
 \in[0,\infty]$, and $\operatorname{Lip}(f)=0$ if $X$ has at most one point.
 An $L$-Lipschitz map is uniformly continuous, with $\delta=\frac\eps L$ if
-$L>0$, and sends bounded sets to bounded sets.
+$L>0$, and sends bounded sets to bounded sets
+(\bk{uniform-continuity:prop:lipschitz-uniform}). The converse fails: $\sqrt x$
+on $[0,1]$ is uniformly continuous and not Lipschitz
+(\bk{uniform-continuity:ex:lipschitz}).
 \end{essdef}
 
 \begin{essex}[3]{Lipschitz maps}{uniform-continuity:ex:lipschitz}
@@ -101,9 +107,12 @@ norm for the Euclidean norms) on $U$, then $\norm{f(b)-f(a)}_2\le
 L\norm{b-a}_2$ for all $a,b\in U$. Examples: $\sin$, $\cos$ are $1$-Lipschitz;
 $\exp$ is Lipschitz on $(-\infty,a]$, not on $\R$; $\sqrt{1-x^2}$ is uniformly
 continuous on $[0,1]$ but not Lipschitz (\bk{uniform-continuity:ex:mvt}).
+Convexity matters: on $\R\setminus\{0\}$, the function equal to $0$ for $x<0$
+and to $1$ for $x>0$ has derivative $0$ and is not uniformly continuous.
 \end{essthm}
 
-\begin{essthm}[2]{Compositions, products, unions}{uniform-continuity:prop:operations}
+\begin{essthm}[2]{Compositions, products, unions}
+  {uniform-continuity:prop:operations}
 All spaces are metric spaces. Compositions of uniformly continuous (Lipschitz)
 maps are uniformly continuous (Lipschitz, with $\operatorname{Lip}(g\circ
 f)\le \operatorname{Lip}(g)\operatorname{Lip}(f)$). A map $f=(f_1,\dots,f_k)$
@@ -115,7 +124,8 @@ for $i\ne j$, a map $X\to Y$ uniformly continuous on each $A_i$ is uniformly
 continuous on $X$ (\bk{uniform-continuity:prop:unions}). Sums of uniformly
 continuous maps into a normed space are uniformly continuous, and so are
 products of bounded uniformly continuous functions with values in $\R$ or $\C$
-(\bk{uniform-continuity:prop:sums}).
+(\bk{uniform-continuity:prop:sums}); without boundedness this fails: $x\cdot x$
+on $\R$.
 \end{essthm}
 
 \begin{essdef}[3]{Contraction, fixed point}{uniform-continuity:def:contraction}
@@ -128,9 +138,11 @@ $f(x^*)=x^*$.
 Let $(X,d)$ be a metric space, $f\colon X\to X$ a contraction with constant
 $k<1$ and $f^n$ its $n$-th iterate. Then $d(f^n(x),f^n(y))\le k^nd(x,y)$ for
 all $x,y\in X$; for every $x$, $x_n=f^n(x)$ is Cauchy, with
-$d(x_n,x_{n+p})\le\frac{k^n}{1-k}d(x,f(x))$; and $f$ has at most one fixed
-point. (A fixed point always exists when $X$ is complete and non-empty:
-Chapter~\bk{ch:fixed-points-baire}; $\frac x2$ on $(0,1]$ has none.)
+$d(x_n,x_{n+p})\le\frac{k^n}{1-k}d(x,f(x))$ for all $n,p$; and $f$ has at most
+one fixed point. It has one if and only if $(f^n(x))$ converges in $X$, and the
+limit is then the fixed point (\bk{uniform-continuity:prop:fixed-iterates}).
+(This is always so when $X$ is complete and non-empty:
+Chapter~\bk{ch:fixed-points-baire}; $\frac x2$ on $(0,1]$ has no fixed point.)
 \end{essthm}
 
 \begin{essmethod}[3]{prove or disprove uniform continuity}
@@ -154,7 +166,9 @@ Let $f\colon X\to Y$ be a map between metric spaces $(X,d)$ and $(Y,e)$.
         equal to $1$ on the hyperbola $xy=1$ and $0$ on the axis $y=0$ is
         uniformly continuous on each, not on the union ($(n,\frac1n)$ and
         $(n,0)$ are $\frac1n$ apart); or with infinitely many pieces ($x^2$ on
-        the intervals $[2n,2n+1]$) (\bk{uniform-continuity:ex:unions}).
+        the intervals $[2n,2n+1]$, $n\in\N$). Lipschitz maps do not glue even
+        on two pieces at positive distance: on $\N$, $n$ for odd $n$ and $2n$
+        for even $n$ (\bk{uniform-continuity:ex:unions}).
   \item Shrinking distances is not enough: for a map $f$ of a metric space
         $(X,d)$ into itself, $d(f(x),f(y))<d(x,y)$ for $x\ne
         y$ does not make $f$ a contraction; $\frac{x^2}2$ on $(0,1)$ has
@@ -165,9 +179,10 @@ Let $f\colon X\to Y$ be a map between metric spaces $(X,d)$ and $(Y,e)$.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{uniform-continuity:exr:which}: uniform continuity and the
-        Lipschitz property for $x\sin x$, $\sin(x^2)$, $\frac{\sin x}x$,
-        $x\log x$ (\stars{3}).
+  \item \exr{uniform-continuity:exr:which}: $x\sin x$ and $\sin(x^2)$ are not
+        uniformly continuous on $\R$, $\frac{\sin x}x$ is Lipschitz on
+        $(0,\infty)$, and $x\log x$ is uniformly continuous and not Lipschitz
+        on $(0,1]$ (\stars{3}).
   \item \exr{uniform-continuity:exr:periodic}: a continuous periodic
         function on $\R$ is uniformly continuous (\stars{2}).
   \item \exr{uniform-continuity:exr:uniform-limit}: uniform limits of
@@ -176,9 +191,15 @@ Let $f\colon X\to Y$ be a map between metric spaces $(X,d)$ and $(Y,e)$.
         $L$-Lipschitz (\stars{2}).
   \item \exr{uniform-continuity:exr:mcshane}: a real-valued $L$-Lipschitz
         function on a non-empty subset $A$ of a metric space $X$ extends
-        to an $L$-Lipschitz function on $X$ (\stars{2}).
-  \item \exr{uniform-continuity:exr:network}: a neural network with
-        $1$-Lipschitz activations has $\operatorname{Lip}(F)\le\norm{W_k}
-        \cdots\norm{W_1}$ (\stars{2}).
+        to an $L$-Lipschitz function on $X$, for instance
+        $F(x)=\inf_{a\in A}(f(a)+L\,d(x,a))$ (\stars{2}).
+  \item \exr{uniform-continuity:exr:network}: a neural network $F$ with weight
+        matrices $W_1,\dots,W_k$ and $1$-Lipschitz activations, applied
+        coordinatewise, has $\operatorname{Lip}(F)\le\norm{W_k}
+        \cdots\norm{W_1}$ for the Euclidean norms (\stars{2}).
+  \item \exr{uniform-continuity:exr:matrix}: the operator norm of a real matrix
+        $(a_{ij})$ is $\max_i\sum_j\abs{a_{ij}}$ when both spaces carry
+        $\norm\cdot_\infty$, and $\max_j\sum_i\abs{a_{ij}}$ when both carry
+        $\norm\cdot_1$ (\stars{2}).
 \end{tight}
 \end{essexercises}

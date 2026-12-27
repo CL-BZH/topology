@@ -22,7 +22,9 @@ on $[\frac12+\frac1n,1]$ are Cauchy without a continuous limit.
 \begin{essthm}[3]{Complete subsets}{completeness:thm:subsets}
 A complete subset of a metric space is closed in it; a closed subset of a
 complete space is complete. So the complete subsets of a complete space are
-exactly its closed subsets.
+exactly its closed subsets. In an incomplete space a closed subset need not be
+complete: $(0,1]$ is closed in $(0,\infty)$, and $(\frac1n)$ is a Cauchy
+sequence of $(0,1]$ without a limit in it.
 \end{essthm}
 
 \begin{essproof}[3]{Complete subsets}{completeness:thm:subsets}
@@ -49,9 +51,12 @@ $F_1\supset F_2 \supset\cdots$ of non-empty closed sets with $\diam F_n\to0$
 has non-empty intersection; the intersection is then a single point. The
 diameters matter: the sets $[n,\infty)$ in $\R$, and the sets of unit vectors
 $\{e^{(k)}:k\ge n\}$ in $\ell^\infty$ (closed, of diameter $1$), have empty
-intersection (\bk{completeness:ex:cantor}).
+intersection. The sets must be closed: the intervals $(0,\frac1n]$ in $\R$ also
+have empty intersection
+(\bk{completeness:ex:cantor}).
 \end{essthm}
 
+\Needspace{9\baselineskip}
 \esssection{Function spaces and Banach spaces}
 
 \begin{essthm}[3]{Bounded and continuous functions}{completeness:thm:functions}
@@ -79,18 +84,22 @@ A Banach space is a normed space that is complete for the metric $\norm{x-y}$.
 Examples: $\K^n$ ($\K=\R$ or $\C$) with any $p$-norm, $\ell^\infty$,
 $\Cont_b(X)$ for a non-empty metric space $X$, and the
 closed subspaces $c$ (convergent sequences) and $c_0$ (sequences tending to
-$0$) of $\ell^\infty$ (\exr{completeness:exr:c0}).
+$0$) of $\ell^\infty$ (\exr{completeness:exr:c0}). $\Cont[0,1]$ with
+$\norm f_1=\int_0^1\abs f$ is not a Banach space
+(\bk{completeness:ex:complete}).
 \end{essdef}
 
 \begin{essthm}[3]{Absolutely convergent series}{completeness:thm:series}
 A normed space is complete if and only if every absolutely convergent series
-($\sum\norm{x_k}<\infty$) converges in it. Weierstrass M-test: if $X$ is a
-non-empty metric space and $f_k\in\Cont_b(X)$ with $\norm{f_k}_\infty\le M_k$ and $\sum
-M_k<\infty$, then $\sum f_k$ converges uniformly to a bounded continuous
-function (\bk{completeness:cor:mtest}).
+($\sum\norm{x_k}<\infty$) converges in it. A convergent series need not converge
+absolutely: $\sum_k\frac{(-1)^{k+1}}k$ in $\R$. Weierstrass M-test: if $X$ is a
+non-empty metric space and $f_k\in\Cont_b(X)$ with $\norm{f_k}_\infty\le M_k$
+and $\sum M_k<\infty$, then $\sum f_k$ converges uniformly to a bounded
+continuous function (\bk{completeness:cor:mtest}).
 \end{essthm}
 
-\begin{essthm}[1]{Completeness of the Hausdorff metric}{completeness:thm:hausdorff}
+\begin{essthm}[1]{Completeness of the Hausdorff metric}
+  {completeness:thm:hausdorff}
 A metric space $X$ is complete if and only if the space $\mathcal F(X)$ of its
 non-empty closed bounded subsets, with the Hausdorff metric
 (\bk{boundedness:def:hausdorff}), is complete.
@@ -113,7 +122,8 @@ A completion of a metric space $X$ is a complete metric space $\hat X$ with an
 isometry $\iota\colon X\to\hat X$ whose image is dense.
 \end{essdef}
 
-\begin{essthm}[3]{Existence and uniqueness of completions}{completeness:thm:completion}
+\begin{essthm}[3]{Existence and uniqueness of completions}
+  {completeness:thm:completion}
 Every metric space has a completion. If $(\hat X,\iota)$ and $(\tilde
 X,\jmath)$ are completions of $X$, there is a unique isometry $\Phi$ of
 $\hat X$ onto $\tilde X$ with $\Phi\circ\iota=\jmath$. Examples: $(0,1)$
@@ -121,7 +131,7 @@ has completion $[0,1]$, $\Q^n$ has $\R^n$; $\Cont[0,1]$ with $d_1$ has the
 Lebesgue space $L^1[0,1]$ (\bk{completeness:ex:completion}).
 \end{essthm}
 
-\begin{essproof}[2]{Existence}{completeness:thm:completion}
+\begin{essproof}[2]{A completion exists}{completeness:thm:completion}
 Let $(X,d)$ be a non-empty metric space. Fix $x_0\in X$ and set
 $\phi_x(y)=d(x,y)-d(x_0,y)$. Then $\phi_x\in \Cont_b(X)$ and
 $d_\infty(\phi_x,\phi_{x'})=d(x,x')$, so $x\mapsto\phi_x$ is an isometry into
@@ -129,7 +139,8 @@ the complete space $\Cont_b(X)$. The closure of its image is complete, and the
 image is dense in it. Uniqueness comes from the extension theorem.
 \end{essproof}
 
-\begin{essthm}[1]{Completeness as universal closedness}{completeness:thm:universal}
+\begin{essthm}[1]{Completeness as universal closedness}
+  {completeness:thm:universal}
 A metric space is complete if and only if it is closed in every metric
 space that contains it as a subspace.
 \end{essthm}
@@ -170,11 +181,15 @@ space that contains it as a subspace.
         (\stars{3}).
   \item \exr{completeness:exr:c0}: $c$ and $c_0$ are closed in $\ell^\infty$,
         hence Banach spaces (\stars{2}).
-  \item \exr{completeness:exr:mtest}: $\sum2^{-k}\cos(3^kx)$ is continuous
-        on $\R$ (\stars{2}).
+  \item \exr{completeness:exr:mtest}: $\sum_{k\ge1}2^{-k}\cos(3^kx)$ is
+        continuous on $\R$ (\stars{2}).
   \item \exr{completeness:exr:images}: a Lipschitz image of a complete
-        metric space need not be complete.
+        metric space need not be complete: $x\mapsto\frac x{1+\abs x}$ sends
+        $\R$ onto $(-1,1)$. The image of a complete space is complete under a
+        continuous $f$ with $e(f(x),f(y))\ge c\,d(x,y)$ for all $x,y$ and some
+        $c>0$.
   \item \exr{completeness:exr:completions}: a complete metric space
-        containing a metric space $X$ densely is a completion of $X$.
+        containing a metric space $X$ densely is a completion of $X$; so the
+        completion of $\{\frac1n:n\in\N\}$ is $\{\frac1n:n\in\N\}\cup\{0\}$.
 \end{tight}
 \end{essexercises}

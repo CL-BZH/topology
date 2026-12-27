@@ -48,6 +48,7 @@ $z$ if and only if $\lim_{x\to z}f(x)=f(z)$
 (\bk{continuity:prop:limit-continuity}).
 \end{essdef}
 
+\Needspace{18\baselineskip}
 \esssection{Continuous maps}
 
 \begin{essthm}[3]{Criteria for continuity}{continuity:thm:global}
@@ -61,8 +62,8 @@ The following are equivalent, and define a continuous map:
   \item $f(\cl A)\subset\cl{f(A)}$ for every $A\subset X$;
   \item $f(x_n)\to f(x)$ whenever $x_n\to x$ in $X$.
 \end{tight}
-\inwords{by the criterion with open sets, continuity depends only on the open sets: metrics with
-the same topology give the same continuous maps.}
+\inwords{by the criterion with open sets, continuity depends only on the open
+sets: metrics with the same topology give the same continuous maps.}
 \end{essthm}
 
 \begin{essex}[3]{Sets defined by inequalities}{continuity:ex:inequalities}
@@ -104,7 +105,8 @@ equivalent: $T$ is continuous; $T$ is continuous at $0$; $T$ is bounded,
 that is, $\norm{Tx}\le C\norm x$ for some $C\ge0$ and all $x\in V$.
 \end{essthm}
 
-\begin{essproof}[3]{Continuous at $0$ $\Rightarrow$ bounded}{continuity:thm:linear}
+\begin{essproof}[3]{Continuous at $0$ $\Rightarrow$ bounded}
+  {continuity:thm:linear}
 Let $T\colon V\to W$ be a linear map between normed spaces, continuous at $0$.
 Take $\delta>0$ with $\norm{Tx}<1$ for $\norm x<\delta$. For $x\ne0$, $y=
 \frac{\delta}{2\norm x}x$ has $\norm y<\delta$, so $\norm{Tx}=\frac{2\norm
@@ -123,19 +125,24 @@ $\norm\cdot_\infty$.
 
 \esssection{Homeomorphisms, uniform limits, separation}
 
-\begin{essdef}[3]{Open map, closed map, homeomorphism}{continuity:def:homeomorphism}
+\begin{essdef}[3]{Open map, closed map, homeomorphism}
+  {continuity:def:homeomorphism}
 Let $X$ and $Y$ be metric spaces. A map $f\colon X\to Y$ is open if images of
 open sets are open, closed if images of closed sets are closed. A
 homeomorphism is a bijection $f\colon X\to Y$ with $f$ and $f^{-1}$
-continuous. A property of metric spaces is topological if it passes to every
-homeomorphic space (\bk{continuity:def:topological-property}).
+continuous; $X$ and $Y$ are then homeomorphic. A continuous bijection is a
+homeomorphism if and only if it is open, and if and only if it is closed
+(\bk{continuity:prop:open-closed-bijection}). A property of metric spaces is
+topological if it passes to every homeomorphic space
+(\bk{continuity:def:topological-property}).
 \end{essdef}
 
 \begin{essex}[3]{Homeomorphisms and non-homeomorphisms}{continuity:ex:homeo}
 \begin{tight}
   \item $\phi(x)=\frac x{1-\abs x}$ is a homeomorphism from $(-1,1)$ onto
         $\R$, with inverse $\frac y{1+\abs y}$: boundedness is not
-        topological.
+        topological. Homeomorphisms need not preserve Cauchy sequences either:
+        $\phi$ sends the Cauchy sequence $(1-\frac1n)$ to $(n-1)$.
   \item The projection $\pi_1\colon\R^2\to\R$ is open but not closed: the
         closed hyperbola $\{xy=1\}$ goes to $\R\setminus\{0\}$.
   \item $t\mapsto(\cos t,\sin t)$ from $[0,2\pi)$ onto the circle is a
@@ -143,14 +150,18 @@ homeomorphic space (\bk{continuity:def:topological-property}).
 \end{tight}
 \end{essex}
 
-\begin{essthm}[3]{Uniform limits of continuous maps}{continuity:thm:uniform-limit}
+\begin{essthm}[3]{Uniform limits of continuous maps}
+  {continuity:thm:uniform-limit}
 Let $(X,d)$ and $(Y,e)$ be metric spaces. If continuous maps $f_n\colon X\to
-Y$ converge uniformly to $f$, then $f$ is continuous. Hence the space
-$\Cont_b(X,Y)$ of bounded continuous maps is closed in $(\Bnd(X,Y),d_\infty)$
-(\bk{continuity:cor:cb-closed}).
+Y$ converge uniformly to $f$, then $f$ is continuous. Hence, for $X\ne
+\varnothing$, the space $\Cont_b(X,Y)$ of bounded continuous maps is closed in
+the space $(\Bnd(X,Y),d_\infty)$ of bounded maps
+(\bk{continuity:cor:cb-closed}). Pointwise convergence is not enough: on
+$[0,1]$, $x^n$ tends pointwise to a function with a jump at $1$
+(\bk{boundedness:ex:pointwise}).
 \end{essthm}
 
-\begin{essproof}[3]{$\eps/3$ argument}{continuity:thm:uniform-limit}
+\begin{essproof}[3]{Uniform limits, the $\eps/3$ argument}{continuity:thm:uniform-limit}
 Let continuous maps $f_n\colon X\to Y$ between metric spaces $(X,d)$ and
 $(Y,e)$ converge uniformly to $f$. Let $z\in X$, $\eps>0$. Choose $n$ with
 $e(f_n(x),f(x))<\frac\eps3$ for all $x$, then $\delta>0$ with
@@ -165,6 +176,7 @@ $[0,1]$, $u^{-1}(0)=A$ and $u^{-1}(1)=B$; so $A$ and $B$ lie in the disjoint
 open sets $\{u<\frac12\}$ and $\{u>\frac12\}$.
 \end{essthm}
 
+\Needspace{13\baselineskip}
 \begin{essmethod}[3]{prove that a map is continuous, or is not}
 Let $f\colon X\to Y$ be a map between metric spaces $(X,d)$ and $(Y,e)$.
 \begin{steps}
@@ -187,6 +199,10 @@ Let $f\colon X\to Y$ be a map between metric spaces $(X,d)$ and $(Y,e)$.
         homeomorphism: $t\mapsto(\cos t,\sin t)$ from $[0,2\pi)$ onto the unit
         circle is a continuous bijection, but its inverse is not continuous
         at $(1,0)$ (\bk{continuity:ex:homeo}).
+  \item A continuous restriction $f|_S$ does not make $f$ continuous at the
+        points of $S$: the indicator function of $\Q$ is constant on $\Q$ and
+        continuous nowhere on $\R$. It does if $S$ is open
+        (\bk{continuity:prop:open-restriction}).
   \item For a function on $\R^2$, continuity in each variable separately is
         weaker than continuity: $f(x,y)=\frac{xy}{x^2+y^2}$, $f(0,0)=0$, is
         continuous in each variable, but equals $\frac12$ on the line $y=x$,
@@ -196,15 +212,19 @@ Let $f\colon X\to Y$ be a map between metric spaces $(X,d)$ and $(Y,e)$.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{continuity:exr:thomae}: Thomae's function is continuous
-        exactly at the irrationals (\stars{2}).
-  \item \exr{continuity:exr:graph}: the set where two continuous maps
-        between metric spaces agree is closed (\stars{3}).
+  \item \exr{continuity:exr:thomae}: Thomae's function ($\frac1q$ at a rational
+        $\frac pq$ in lowest terms with $q\ge1$, and $0$ at the irrationals) is
+        continuous exactly at the irrationals (\stars{2}).
+  \item \exr{continuity:exr:graph}: the set where two continuous maps $X\to Y$
+        between metric spaces agree is closed, so if they agree on a dense set,
+        they are equal. The graph of a continuous map is closed in $X\times Y$;
+        the converse fails for $f(x)=\frac1x$, $f(0)=0$ on $\R$ (\stars{3}).
   \item \exr{continuity:exr:evaluation}: on $\Cont[0,1]$, $f\mapsto f(0)$ is
         continuous for $\norm\cdot_\infty$, not for $\norm\cdot_1$
         (\stars{2}).
   \item \exr{continuity:exr:zero-sets}: every closed set of a metric space
-        $X$ is the zero set of a continuous function $X\to[0,\infty)$.
+        $X$ is the zero set of a continuous function $X\to[0,\infty)$, and a
+        countable intersection of open sets.
   \item \exr{continuity:exr:projection}: the projections of a finite
         product of metric spaces with a metric $\mu_p$ are open maps.
 \end{tight}

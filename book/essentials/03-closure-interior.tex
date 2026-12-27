@@ -6,7 +6,8 @@ distance $0$ from both.}
 
 \esssection{Definitions and relations}
 
-\begin{essdef}[3]{Closure, interior, exterior, boundary}{closure-interior:def:cl-int}
+\begin{essdef}[3]{Closure, interior, exterior, boundary}
+  {closure-interior:def:cl-int}
 Let $(X,d)$ be a metric space, $A\subset X$ and $A^c=X\setminus A$.
 \begin{tight}
   \item Closure: $\cl{A}=\{x\in X:\dist(x,A)=0\}$, the adherent points.
@@ -15,6 +16,9 @@ Let $(X,d)$ be a metric space, $A\subset X$ and $A^c=X\setminus A$.
   \item Exterior: $\{x\in X:\dist(x,A)>0\}$.
   \item Boundary: $\bd A=\{x\in X:\dist(x,A)=0\text{ and }\dist(x,A^c)=0\}$.
 \end{tight}
+With radii (\bk{closure-interior:prop:radii}): $x\in\cl{A}$ if and only if, for
+every $r>0$, some $a\in A$ has $d(x,a)<r$; and $x\in\interior{A}$ if and only
+if, for some $r>0$, every $y\in X$ with $d(x,y)<r$ lies in $A$.
 \end{essdef}
 
 \begin{essthm}[3]{The basic relations}{closure-interior:thm:basic}
@@ -37,7 +41,8 @@ Let $(X,d)$ be a metric space, $A\subset X$ and $A^c=X\setminus A$.
 Let $A$ be a subset of a metric space $(X,d)$. Then $\cl{\cl{A}}=\cl{A}$ and
 $\interior{(\interior{A})}=\interior{A}$; $\bd A$ is its own closure and
 $\bd(\cl{A})$, $\bd(\interior{A})$, $\bd(\bd A)$ are contained in $\bd A$. If
-$A\subset B\subset\cl{A}$, then $\cl{B}=\cl{A}$
+$A\subset B\subset\cl{A}$, then $\cl{B}=\cl{A}$; if $\interior{A}\subset
+B\subset A$, then $\interior{B}=\interior{A}$
 (\bk{closure-interior:cor:sandwich}).
 \end{essthm}
 
@@ -48,7 +53,8 @@ $\dist(\cl{A},\cl{B})=\dist(A,B)$. \inwords{adding the points at distance $0$
 changes no distance.}
 \end{essthm}
 
-\begin{essthm}[2]{Monotonicity, unions and intersections}{closure-interior:thm:unions}
+\begin{essthm}[2]{Monotonicity, unions and intersections}
+  {closure-interior:thm:unions}
 Let $(X,d)$ be a metric space. If $A\subset B\subset X$, then
 $\cl{A}\subset\cl{B}$ and $\interior{A}\subset\interior{B}$
 (\bk{closure-interior:prop:monotone}). For a non-empty collection $\mathcal C$
@@ -59,12 +65,14 @@ for finite $\mathcal C$, the boundaries of $\bigcup\mathcal C$ and
 $\bigcap\mathcal C$ lie in $\bigcup_A\bd A$.
 \end{essthm}
 
+\Needspace{9\baselineskip}
 \esssection{Examples}
 
 \begin{essex}[3]{Intervals and finite sets}{closure-interior:ex:intervals}
 For $a<b$, each of $(a,b)$, $[a,b)$, $(a,b]$, $[a,b]$ has closure $[a,b]$,
-interior $(a,b)$ and boundary $\{a,b\}$ in $\R$. In any metric space, a finite
-set is its own closure, and $\varnothing$ and $X$ have empty boundary
+interior $(a,b)$ and boundary $\{a,b\}$ in $\R$. In any metric space $X$, a
+finite set is its own closure, and $\varnothing$ and $X$ have empty boundary. In
+a discrete metric space, every set is its own closure and its own interior
 (\bk{closure-interior:ex:finite}).
 \end{essex}
 
@@ -73,7 +81,8 @@ Let $I_0=[0,1]$ and obtain $I_{n+1}$ by removing the open middle third of
 each of the $2^n$ intervals of $I_n$; the Cantor set is $K=\bigcap_nI_n$
 (\bk{closure-interior:def:cantor}). It contains all the end points, and
 $\cl{K}=K$, $\interior{K}=\varnothing$, $\bd K=K$, and every point of $K$ is
-an accumulation point of $K$.
+an accumulation point of $K$. The end points are not all of $K$: $\frac14$ is in
+$K$ and is not one of them (\bk{closure-interior:prop:not-end-points}).
 \end{essex}
 
 \begin{essex}[2]{The topologist's sine curve}{closure-interior:prop:sine}
@@ -95,10 +104,14 @@ $[7,17]$ in $\R^2$, where $\R$ is the horizontal axis
 \begin{essdef}[3]{Dense set}{closure-interior:def:dense}
 Let $(X,d)$ be a metric space. A set $A\subset X$ is dense in $X$ if
 $\cl{A}=X$, that is, $\dist(x,A)=0$ for every $x\in X$; equivalently, the
-complement $X\setminus A$ has empty interior. Density is transitive:
+complement $X\setminus A$ has empty interior
+(\bk{closure-interior:prop:dense-complement}). Density is transitive:
 if $A$ is dense in the subspace $B$ and $B$ is dense in $X$, then $A$ is dense
 in $X$ (\bk{closure-interior:prop:dense-transitive}). $\Q^n$ is dense in
 $(\R^n,d_p)$ for every $p\in[1,\infty]$ (\bk{closure-interior:prop:Qn-dense}).
+The intersection of two dense sets need not be dense: $\Q$ and $\R\setminus\Q$
+are dense in $\R$ (\bk{closure-interior:ex:rationals}), and their intersection
+is empty.
 \end{essdef}
 
 \begin{essmethod}[3]{determine closure, interior and boundary}
@@ -113,6 +126,7 @@ Let $A$ be a subset of a metric space $(X,d)$ and $A^c=X\setminus A$.
 \end{steps}
 \end{essmethod}
 
+\Needspace{17\baselineskip}
 \begin{esspitfall}
 \begin{tight}
   \item Boundaries are not monotone: in $\R$, $\Q\subset\R$, but
@@ -125,6 +139,9 @@ Let $A$ be a subset of a metric space $(X,d)$ and $A^c=X\setminus A$.
         closures, and their union $(0,1]$ has closure $[0,1]$: $0$ is in the
         closure of the union but in the closure of none of the sets
         (\bk{closure-interior:ex:unions}).
+  \item The closure of an intersection can be smaller than the intersection of
+        the closures, even for two sets: in $\R$, $(0,1)\cap(1,2)=\varnothing$,
+        but $[0,1]\cap[1,2]=\{1\}$ (\bk{closure-interior:ex:unions}).
   \item The interior of a set depends on the ambient metric space; the
         closure in a subspace $Z$ is the part in $Z$ of the closure.
 \end{tight}
@@ -132,18 +149,22 @@ Let $A$ be a subset of a metric space $(X,d)$ and $A^c=X\setminus A$.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{closure-interior:exr:three}: closure, interior and boundary
-        of $\Z$, $\Q\cap(0,1)$ and $\{\frac1m+\frac1n\}$ in $\R$
-        (\stars{3}).
-  \item \exr{closure-interior:exr:five-sets}: a set $A\subset\R$ with $A$,
-        $\interior A$, $\cl{A}$, $\interior{(\cl{A})}$, $\cl{\interior{A}}$
-        all different (\stars{2}).
+  \item \exr{closure-interior:exr:three}: in $\R$, the sets $\Z$, $\Q\cap(0,1)$
+        and $S=\{\frac1m+\frac1n:m,n\in\N\}$ have empty interior, and their
+        closures, which are also their boundaries, are $\Z$, $[0,1]$ and
+        $S\cup\{0\}$ (\stars{3}).
+  \item \exr{closure-interior:exr:five-sets}: for
+        $A=(0,1)\cup(1,2)\cup\{3\}\cup(\Q\cap(4,5))$ in $\R$, the five sets $A$,
+        $\interior A$, $\cl{A}$, $\interior{(\cl{A})}$, $\cl{(\interior{A})}$
+        are all different (\stars{2}).
   \item \exr{closure-interior:exr:metric}: in $\Cont[0,1]$, the functions
         vanishing at $0$ form a set that is its own closure with empty
         interior for $d_\infty$, dense for $d_1$ (\stars{2}).
-  \item \exr{closure-interior:exr:half-space}: closure, interior and
-        boundary of an open half-space of a real inner product space.
-  \item \exr{closure-interior:exr:dyadic}: the dyadic numbers are dense in
-        $\R$.
+  \item \exr{closure-interior:exr:half-space}: in a real inner product space,
+        with $w\ne0$ and $c\in\R$, the half-space $\{\inner wx<c\}$ is its own
+        interior, its closure is $\{\inner wx\le c\}$ and its boundary the
+        hyperplane $\{\inner wx=c\}$.
+  \item \exr{closure-interior:exr:dyadic}: the dyadic numbers $k2^{-n}$,
+        $k\in\Z$, $n\in\N$, are dense in $\R$.
 \end{tight}
 \end{essexercises}

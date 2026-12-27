@@ -18,21 +18,25 @@ The following are equivalent:
         limit.
 \end{tight}
 When they hold, $d$ is topologically stronger (finer) than $e$, and $e$ weaker
-than $d$. If each
-is stronger than the other, they are topologically equivalent: they have
-the same open sets.
+than $d$. If each is stronger than the other, they are topologically equivalent:
+they have the same open sets.
 \end{essthm}
 
-\begin{essdef}[2]{Uniform and Lipschitz equivalence}{equivalent-metrics:def:uniform}
+\begin{essdef}[2]{Uniform and Lipschitz equivalence}
+  {equivalent-metrics:def:uniform}
 Let $d$, $e$ be metrics on the same set $X$. The metric $d$ is uniformly
 stronger than $e$ if $\id\colon(X,d)\to(X,e)$ is uniformly continuous, and
 Lipschitz stronger if $e\le Cd$ for some $C$; $e$ is then uniformly (Lipschitz)
 weaker than $d$. The metrics are uniformly
 (Lipschitz) equivalent if each is uniformly (Lipschitz) stronger than the
 other; Lipschitz equivalence means $c\,d\le e\le C\,d$ with $0<c\le C$.
+Lipschitz stronger implies uniformly stronger, which implies topologically
+stronger, and the same holds for the equivalences
+(\bk{equivalent-metrics:prop:relations}).
 \end{essdef}
 
-\begin{essthm}[3]{What each equivalence preserves}{equivalent-metrics:thm:preserve}
+\begin{essthm}[3]{What each equivalence preserves}
+  {equivalent-metrics:thm:preserve}
 Let $d$ and $e$ be metrics on the same set $X$.
 \begin{tight}
   \item Topologically equivalent metrics have the same open, closed, dense
@@ -55,12 +59,15 @@ continuous or Lipschitz; and stronger if and only if $f^{-1}\colon f(X)\to X$
 is.
 \end{essthm}
 
+\Needspace{18\baselineskip}
 \begin{essex}[2]{The inclusions are strict}{equivalent-metrics:ex:strict}
 Pairs of metrics on the same set, equivalent at one level and not the next.
 \begin{tight}
   \item Topologically, not uniformly: on $(0,\infty)$, the Euclidean metric
         and $\abs{\frac1a-\frac1b}$; on $\R$, the Euclidean metric and
-        $\abs{e^a-e^b}$.
+        $\abs{e^a-e^b}$. The same Cauchy sequences do not suffice for uniform
+        equivalence: on $\R$, the Euclidean metric and $\abs{a^3-b^3}$ have the
+        same ones and are not uniformly equivalent.
   \item Uniformly, not Lipschitz: the Euclidean metric $d$ and
         $\min\{d,1\}$ on $\R$ (one is unbounded, the other bounded); $\abs{a-b}$
         and $\sqrt{\abs{a-b}}$ on $\R$.
@@ -83,7 +90,8 @@ $\Cont[0,1]$, $\norm\cdot_\infty$ and $\norm\cdot_1$ are not
 (\bk{equivalent-metrics:cor:norms}).
 \end{essthm}
 
-\begin{essproof}[2]{Topologically stronger $\Rightarrow$ Lipschitz stronger}{equivalent-metrics:thm:norms}
+\begin{essproof}[2]{Topologically stronger $\Rightarrow$ Lipschitz stronger}
+  {equivalent-metrics:thm:norms}
 Let $\norm\cdot$ and $\norm\cdot'$ be norms on a vector space $V$.
 If $\id\colon(V,\norm\cdot)\to(V,\norm\cdot')$ is continuous, it is a
 continuous linear map, hence bounded: $\norm x'\le C\norm x$.
@@ -91,7 +99,8 @@ continuous linear map, hence bounded: $\norm x'\le C\norm x$.
 
 \esssection{Equivalences of spaces}
 
-\begin{essdef}[2]{Homeomorphism, uniform homeomorphism, bi-Lipschitz map}{equivalent-metrics:def:spaces}
+\begin{essdef}[2]{Homeomorphism, uniform homeomorphism, bi-Lipschitz map}
+  {equivalent-metrics:def:spaces}
 A bijection $f\colon X\to Y$ between metric spaces $(X,d)$ and $(Y,e)$ is a
 homeomorphism if $f$ and $f^{-1}$ are continuous, a uniform homeomorphism if
 both are uniformly continuous, and bi-Lipschitz if both are Lipschitz, that
@@ -107,12 +116,15 @@ intervals are homeomorphic; if they are bounded, they are bi-Lipschitz
 equivalent, by an affine map.
 \end{essex}
 
-\begin{essthm}[2]{Open subsets of complete spaces}{equivalent-metrics:prop:open-complete}
+\begin{essthm}[2]{Open subsets of complete spaces}
+  {equivalent-metrics:prop:open-complete}
 A metric space is completely metrizable if it is homeomorphic to a complete
 metric space (\bk{equivalent-metrics:def:complete-metrizable}). An open subset
 $U$ of a complete metric space $(X,d)$ is completely metrizable: for $U\ne X$,
 with $g(x)=1/\dist(x,X\setminus U)$, the metric $d(x,y)+\abs{g(x)-g(y)}$ on
-$U$ is complete and has the same open sets as $d$.
+$U$ is complete and has the same open sets as $d$. Baire's theorem
+(\bk{fixed-points-baire:thm:baire}) holds in every completely metrizable space;
+so $\Q$ is not completely metrizable (\bk{equivalent-metrics:prop:baire}).
 \end{essthm}
 
 \begin{essmethod}[3]{compare two metrics}
@@ -146,13 +158,17 @@ Let $d$ and $e$ be metrics on the same set $X$.
 \begin{tight}
   \item \exr{equivalent-metrics:exr:snowflake}: $\sqrt{\abs{a-b}}$ is a
         metric on $\R$, uniformly but not Lipschitz equivalent to
-        $\abs{a-b}$ (\stars{2}).
-  \item \exr{equivalent-metrics:exr:intervals}: which of $(0,1)$,
-        $[0,1)$, $[0,1]$ are uniformly equivalent to $\R$, and which are
-        bi-Lipschitz equivalent to each other (\stars{2}).
+        $\abs{a-b}$; the only Lipschitz maps from $[0,1]$ into $\R$ with this
+        metric are the constants (\stars{2}).
+  \item \exr{equivalent-metrics:exr:intervals}: none of $(0,1)$,
+        $[0,1)$, $[0,1]$ is uniformly equivalent to $\R$ (they are totally
+        bounded, $\R$ is not), and no two of them are bi-Lipschitz equivalent
+        (\stars{2}).
   \item \exr{equivalent-metrics:exr:norm-sequences}: two norms on a vector
         space with the same sequences tending to $0$ are equivalent.
   \item \exr{equivalent-metrics:exr:gdelta}: $\R\setminus\{0\}$ and the
-        open unit disc are completely metrizable.
+        open unit disc are completely metrizable; the set of irrational numbers
+        is dense and a countable intersection of open sets of $\R$, but not
+        open.
 \end{tight}
 \end{essexercises}

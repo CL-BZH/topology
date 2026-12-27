@@ -18,11 +18,13 @@ finite subfamily covering $K$ (\bk{metric-compactness:lem:ambient}).
 
 \begin{essthm}[2]{Lebesgue number}{metric-compactness:lem:lebesgue}
 If a metric space $X$ is sequentially compact and $\mathcal U$ is an open
-cover of $X$, there is $r>0$ such that every ball $\ball xr$ lies in some
-member of $\mathcal U$.
+cover of $X$, there is $r>0$ such that every ball $\ball xr$, $x\in X$, lies in
+some member of $\mathcal U$. The cover of $(0,1]$ by the sets $(\frac1n,1]$,
+$n\ge2$, has no such $r$.
 \end{essthm}
 
-\begin{essthm}[3]{Characterizations of compactness}{metric-compactness:thm:equivalent}
+\begin{essthm}[3]{Characterizations of compactness}
+  {metric-compactness:thm:equivalent}
 For a metric space $X$, the following are equivalent:
 \begin{tight}
   \item $X$ is compact;
@@ -34,10 +36,11 @@ For a metric space $X$, the following are equivalent:
 \end{tight}
 \inwords{covers: finitely many open sets suffice; sequences: every sequence
 clusters; metric: no hole and finitely many $\eps$-balls at every scale.
-By (i), compactness is a topological property.}
+Covers involve open sets only, so compactness is a topological property.}
 \end{essthm}
 
-\begin{essproof}[3]{The cycle of implications}{metric-compactness:thm:equivalent}
+\begin{essproof}[3]{Characterizations of compactness}
+  {metric-compactness:thm:equivalent}
 Let $X$ be a metric space; (i) compact, (ii) finite intersection property,
 (iii) sequentially compact, (iv) complete and totally bounded.
 \emph{(i)$\Rightarrow$(ii).} Complements of closed sets with empty
@@ -79,7 +82,7 @@ Let $X$ and $Y$ be metric spaces. If $X$ is compact and $f\colon X\to Y$ is
 continuous, then $f(X)$ is compact.
 \end{essthm}
 
-\begin{essproof}[3]{By open covers}{metric-compactness:thm:image}
+\begin{essproof}[3]{Continuous images, by open covers}{metric-compactness:thm:image}
 Let $f\colon X\to Y$ be a continuous map between metric spaces, with $X$
 compact. If open sets $V$ of $Y$ cover $f(X)$, the sets $f^{-1}(V)$ form an
 open cover of $X$; a finite subcover $f^{-1}(V_1),\dots,f^{-1}(V_k)$ gives
@@ -88,7 +91,8 @@ $f(X)\subset V_1\cup\dots\cup V_k$, so $f(X)$ is compact.
 
 \begin{essthm}[3]{Extreme values}{metric-compactness:cor:extreme}
 A continuous $f\colon X\to\R$ on a non-empty compact metric space $X$ is
-bounded and attains its maximum and minimum.
+bounded and attains its maximum and minimum. On $(0,1)$, which is not compact,
+$x\mapsto x$ is bounded and has no maximum, and $x\mapsto\frac1x$ is unbounded.
 \end{essthm}
 
 \begin{essthm}[3]{More consequences}{metric-compactness:cor:consequences}
@@ -105,28 +109,38 @@ Let $X$ be a compact metric space and $Y$ a metric space.
 \end{tight}
 \end{essthm}
 
-\begin{essthm}[1]{Maps that shrink distances on a compact space}{metric-compactness:sec:continuous}
-Let $X$ be a non-empty compact metric space and $f\colon X\to X$ a map with
-$d(f(x),f(y))<d(x,y)$ for all $x\ne y$. Then $f$ has exactly one fixed point, and
-the iterates $f^n(x_0)$ converge to it from every $x_0\in X$. The fixed point is
-the point where $x\mapsto d(x,f(x))$ attains its minimum. On the complete space
-$\R$, $f(x)=\sqrt{x^2+1}$ satisfies the inequality and has no fixed point
-(\bk{metric-compactness:prop:shrinking}).
+\begin{essthm}[1]{Maps that shrink distances on a compact
+space}{metric-compactness:prop:shrinking}
+Let $(X,d)$ be a non-empty compact metric space and $f\colon X\to X$ a map with
+$d(f(x),f(y))<d(x,y)$ for all $x\ne y$. Then $f$ has exactly one fixed point,
+and the iterates $f^n(x_0)$ converge to it from every $x_0\in X$. The fixed
+point is the point where $x\mapsto d(x,f(x))$ attains its minimum. On the
+complete space $\R$, which is not compact, $f(x)=\sqrt{x^2+1}$ satisfies the
+inequality and has no fixed point (\exr{uniform-continuity:exr:no-fixed}).
 \end{essthm}
 
-\begin{essdef}[2]{Proper and locally compact spaces}{metric-compactness:def:proper}
+\Needspace{12\baselineskip}
+\begin{essdef}[2]{Proper and locally compact spaces}
+  {metric-compactness:def:proper}
 A metric space $X$ is proper if its closed balls are compact; equivalently,
 closed bounded subsets are compact, or bounded sequences have convergent
 subsequences, or $X$ is complete and its bounded subsets are totally bounded
 (\bk{metric-compactness:prop:proper}). $\R^n$ and its closed subsets are
-proper. $X$ is locally compact if every point has a compact closed ball
-$\cball xr$, $r>0$ (\bk{metric-compactness:def:local}).
+proper; $\ell^\infty$ is complete and not proper. $X$ is locally compact if
+every point $x$ has a compact closed ball $\cball xr$, $r>0$
+(\bk{metric-compactness:def:local}); equivalently, every point lies in an open
+set whose closure is compact (\bk{metric-compactness:prop:local}). A proper
+space is locally compact; $(0,1)$ is locally compact and not proper, and $\Q$ is
+not locally compact (\bk{metric-compactness:ex:local}).
 \end{essdef}
 
 \begin{essthm}[2]{Nearest points}{metric-compactness:thm:nearest}
 In a proper metric space $(X,d)$ (closed balls are compact), every point $x$
 has a nearest point in each non-empty closed set $A$: some $a\in A$ has
-$d(x,a)=\dist(x,A)$. In particular, this holds for the non-empty closed subsets $A$ of $\R^n$.
+$d(x,a)=\dist(x,A)$. In particular, this holds for the non-empty closed subsets
+$A$ of $\R^n$. In other spaces closedness is not enough: in
+$\R^2\setminus\{0\}$, the closed set $\{(t,0):t\ne0\}$ has no point nearest to
+$(0,1)$.
 \end{essthm}
 
 \esssection{Finite-dimensional normed spaces}
@@ -134,16 +148,25 @@ $d(x,a)=\dist(x,A)$. In particular, this holds for the non-empty closed subsets 
 \begin{essdef}[3]{Equivalent norms}{metric-compactness:def:equivalent-norms}
 Two norms $\norm\cdot$ and $\norm\cdot'$ on a vector space $V$ are equivalent
 if there are $c,C>0$ with $c\norm x\le\norm x'\le C\norm x$ for all $x\in V$.
+Equivalent norms have the same open sets, bounded sets, Cauchy sequences and
+convergent sequences (\bk{metric-compactness:prop:equivalent-norms}).
 \end{essdef}
 
-\begin{essthm}[3]{All norms on a finite-dimensional space are equivalent}{metric-compactness:thm:norms}
-On a finite-dimensional vector space all norms are equivalent. Hence every
+\begin{essthm}[3]{All norms on a finite-dimensional space are equivalent}
+  {metric-compactness:thm:norms}
+On a finite-dimensional vector space over $\R$ or $\C$, all norms are
+equivalent. Hence every
 finite-dimensional normed space is complete and proper, every
 finite-dimensional subspace of a normed space is closed, and every linear
-map from a finite-dimensional normed space to a normed space is continuous.
+map from a finite-dimensional normed space to a normed space is continuous. In
+infinite dimension each of these can fail; for instance $\norm\cdot_\infty$ and
+$\norm f_1=\int_0^1\abs f$ on $\Cont[0,1]$ are not equivalent: for
+$f_n(x)=x^n$, $\norm{f_n}_\infty=1$ and $\norm{f_n}_1=\frac1{n+1}$
+(\bk{metric-compactness:ex:infinite}).
 \end{essthm}
 
-\begin{essproof}[3]{Compare with $\norm\cdot_\infty$}{metric-compactness:thm:norms}
+\begin{essproof}[3]{All norms on $\K^n$ are equivalent}
+  {metric-compactness:thm:norms}
 Let $\norm\cdot$ be a norm on a finite-dimensional vector space over $\K$.
 In a basis $e_1,\dots,e_n$ the space is $\K^n$. With $M=\sum_i\norm{e_i}$,
 $\norm x\le M\norm x_\infty$, so $\norm\cdot$ is continuous for
@@ -160,6 +183,7 @@ $0<\theta<1$, some $x$ with $\norm x=1$ has $\dist(x,W)\ge\theta$
 (\bk{metric-compactness:lem:riesz}).
 \end{essthm}
 
+\Needspace{13\baselineskip}
 \begin{essmethod}[3]{prove that a set is compact}
 The set is a subset of a metric space.
 \begin{steps}
@@ -180,8 +204,8 @@ The set is a subset of a metric space.
         closed unit ball of $\ell^\infty$ contains the unit vectors
         $(e^{(m)})$, with no convergent subsequence; an infinite discrete
         space is closed and bounded.
-  \item In infinite-dimensional function spaces bounded sets are never
-        automatically compact: in $\Cont[0,1]$ with the supremum metric, the
+  \item In an infinite-dimensional normed space the closed unit ball is never
+        compact: in $\Cont[0,1]$ with the supremum metric, the
         tents of height $1$ supported on $[\frac1{n+1},\frac1n]$ are
         pairwise at distance $1$ (\bk{boundedness:ex:not-tb}). Compactness
         of sets of functions needs uniform control of oscillations
@@ -189,18 +213,30 @@ The set is a subset of a metric space.
   \item A continuous bijection from a non-compact metric space need not be a
         homeomorphism: $t\mapsto(\cos t,\sin t)$ from $[0,2\pi)$ onto the
         circle.
+  \item Compactness passes to images, not to preimages: for $f=0$ on $\R$,
+        $f^{-1}(\{0\})=\R$.
+  \item Two disjoint closed sets can be at distance $0$ when neither is
+        compact: the hyperbola $\{xy=1\}$ and the axis $\{y=0\}$ in $\R^2$.
 \end{tight}
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{metric-compactness:exr:which}: which of several subsets of
-        $\R^2$ are compact (\stars{3}).
+  \item \exr{metric-compactness:exr:which}: in $\R^2$, the ellipse
+        $2x^2+y^2=1$ and the graph of $\sin\frac1x$ on $(0,1]$ together with
+        $\{0\}\times[-1,1]$ are compact; $\{xy\le1\}$ and $\{e^x=\cos y\}$ are
+        closed and unbounded, hence not compact (\stars{3}).
   \item \exr{metric-compactness:exr:distance}: the distance between two
-        non-empty compact subsets of a metric space is attained
+        non-empty compact subsets of a metric space is attained, and so is the
+        diameter of each (\stars{2}).
+  \item \exr{metric-compactness:exr:nested}: in a metric space, a decreasing
+        sequence of non-empty compact sets $K_n$ has a non-empty compact
+        intersection $K$, and an open set that contains $K$ contains some $K_n$
         (\stars{2}).
-  \item \exr{metric-compactness:exr:convex}: unique nearest points on a
-        non-empty closed convex set of $\R^n$ for the Euclidean norm
+  \item \exr{metric-compactness:exr:separable}: a compact metric space has a
+        countable dense subset (\stars{2}).
+  \item \exr{metric-compactness:exr:convex}: for the Euclidean norm, each point
+        of $\R^n$ has exactly one nearest point in a non-empty closed convex set
         (\stars{2}).
   \item \exr{metric-compactness:exr:isometry}: an isometry of a compact
         metric space into itself is onto.

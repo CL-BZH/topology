@@ -17,7 +17,11 @@ $x^*$, with
 \]
 the first for $n\ge0$, the second for $n\ge1$.
 Each iteration multiplies the error by at most $k$:
-$d(x_n,x^*)\le k\,d(x_{n-1},x^*)$, so $d(x_n,x^*)\le k^nd(x_0,x^*)$.
+$d(x_n,x^*)\le k\,d(x_{n-1},x^*)$, so $d(x_n,x^*)\le k^nd(x_0,x^*)$
+(\bk{fixed-points-baire:prop:error}). Example: if $A$ is a real $n\times n$
+matrix and $B=I-A$ has $\norm B<1$ for the operator norm of a $p$-norm, then
+$Ax=c$ has exactly one solution for every $c\in\R^n$, the limit of
+$x_{k+1}=Bx_k+c$ from any $x_0$ (\bk{fixed-points-baire:prop:linear}).
 \end{essthm}
 
 \begin{essproof}[3]{Banach's fixed-point theorem}{fixed-points-baire:thm:banach}
@@ -32,18 +36,22 @@ in Step~1 gives the a priori bound; applying it from $x_{n-1}$ gives the a
 posteriori bound.
 \end{essproof}
 
-\begin{essthm}[2]{When an iterate is a contraction}{fixed-points-baire:cor:power}
-If $X$ is a complete and non-empty metric space and $f\colon X\to X$ has an
-iterate $f^m$, $m\ge1$, that is a contraction, then $f$ has a unique fixed
-point, and $f^n(x)$ converges to it for every $x$.
+\begin{essthm}[2]{When an iterate is a contraction}
+  {fixed-points-baire:cor:power}
+If $X$ is a complete and non-empty metric space and $f\colon X\to X$, not
+assumed continuous, has an iterate $f^m$, $m\ge1$, that is a contraction, then
+$f$ has a unique fixed point, and $f^n(x)$ converges to it for every $x$.
+Example: $\cos$ on $\R$ is not a contraction, but $\cos\circ\cos$ is.
 \end{essthm}
 
-\begin{essthm}[2]{Newton's method converges locally}{fixed-points-baire:thm:newton}
+\begin{essthm}[2]{Newton's method converges locally}
+  {fixed-points-baire:thm:newton}
 Let $f$ be a real function, twice continuously differentiable on an open
 interval that contains $x^*$, with $f(x^*)=0$ and $f'(x^*)\ne0$. There is
 $r>0$ such that for every $x_0\in[x^*-r,x^*+r]$ the Newton iterates
 $x_{n+1}=x_n-\frac{f(x_n)} {f'(x_n)}$ stay in this interval and converge to
-$x^*$.
+$x^*$. The start must be close to $x^*$: for $f=\arctan$, $x^*=0$, the iterates
+from $x_0=2$ move away from $0$.
 \end{essthm}
 
 \begin{essthm}[2]{The Bellman equation}{fixed-points-baire:thm:bellman}
@@ -60,8 +68,9 @@ $\norm{V_k-V^*}_\infty\le\gamma^k\norm{V_0-V^*}_\infty$.
 \begin{essthm}[2]{Picard--Lindelöf}{fixed-points-baire:thm:picard}
 Let $T>0$ and let $F\colon[0,T]\times\R^n\to\R^n$ be continuous and
 $L$-Lipschitz in the second variable for a $p$-norm: $\norm{F(t,y)-F(t,z)}\le
-L\norm{y-z}$. For every $y_0\in\R^n$, $y'=F(t,y)$, $y(0)=y_0$ has exactly one
-solution $y\in\Cont^1([0,T],\R^n)$.
+L\norm{y-z}$ for all $t\in[0,T]$ and $y,z\in\R^n$. For every $y_0\in\R^n$, the
+problem $y'=F(t,y)$, $y(0)=y_0$ has exactly one continuously differentiable
+solution $y\colon[0,T]\to\R^n$.
 \end{essthm}
 
 \begin{essproof}[2]{Picard--Lindelöf}{fixed-points-baire:thm:picard}
@@ -78,23 +87,29 @@ apply Banach's theorem. (Without a global Lipschitz constant, $y'=y^2$
 explodes in finite time: \exr{fixed-points-baire:exr:blowup}.)
 \end{essproof}
 
-\begin{essthm}[1]{Hutchinson: fractals as fixed points}{fixed-points-baire:thm:hutchinson}
+\begin{essthm}[1]{Hutchinson: fractals as fixed points}
+  {fixed-points-baire:thm:hutchinson}
 For contractions $f_1,\dots,f_m$ ($m\ge1$) of $\R^n$ with constants $k_i<1$,
 the map $H(A)=\cl{f_1(A)\cup\dots\cup f_m(A)}$ is a contraction of the space
 $\mathcal F(\R^n)$ of non-empty closed bounded subsets of $\R^n$
 with the Hausdorff metric, with constant $\max_ik_i$; its fixed point is
 the unique non-empty closed bounded $K$ with $K=\cl{f_1(K)\cup\dots\cup
-f_m(K)}$, and $H^j(A)\to K$ for every $A\in\mathcal F(\R^n)$.
+f_m(K)}$, and $H^j(A)\to K$ for every $A\in\mathcal F(\R^n)$. Example: on $\R$,
+$f_1(x)=\frac x3$ and $f_2(x)=\frac{x+2}3$ have the Cantor set as fixed point.
 \end{essthm}
 
 \esssection{Baire's theorem}
 
-\begin{essdef}[2]{Nowhere dense, meagre, $G_\delta$}{fixed-points-baire:def:meagre}
+\begin{essdef}[2]{Nowhere dense, meagre, $G_\delta$}
+  {fixed-points-baire:def:meagre}
 Let $X$ be a metric space. A subset $A\subset X$ is nowhere dense if $\cl A$
 has empty interior, and meagre (of the first category) if it is a countable
-union of nowhere dense sets. $A$ is nowhere dense if and only if every ball of $X$
-contains a ball that does not meet $A$. A $G_\delta$ is a countable intersection of open
-sets of $X$ (\bk{fixed-points-baire:def:gdelta}).
+union of nowhere dense sets. $A$ is nowhere dense if and only if every ball of
+$X$ contains a ball that does not meet $A$
+(\bk{fixed-points-baire:prop:elementary}). Empty interior is not enough: $\Q$
+has empty interior in $\R$ but is dense, so it is not nowhere dense; it is
+meagre, as a countable union of points. A $G_\delta$ is a countable intersection
+of open sets of $X$ (\bk{fixed-points-baire:def:gdelta}).
 \end{essdef}
 
 \begin{essthm}[3]{Baire}{fixed-points-baire:thm:baire}
@@ -109,11 +124,13 @@ Let $X$ be a complete metric space.
 \end{tight}
 \end{essthm}
 
-\begin{essproof}[3]{(i), nested balls}{fixed-points-baire:thm:baire}
+\begin{essproof}[3]{Baire's theorem, dense open
+sets}{fixed-points-baire:thm:baire}
 Let $U_1,U_2,\dots$ be open dense subsets of a complete metric space $X$. Let
 $W\subset X$ be non-empty open. $W\cap U_1$ is open and non-empty: it contains
 a closed ball $\cball{x_1}{r_1}$, $r_1<1$. Then $\ball{x_1}{r_1}\cap U_2$
-contains $\cball{x_2}{r_2}$, $r_2<\frac12$, and so on. The closed balls are
+contains $\cball{x_2}{r_2}$, $r_2<\frac12$, and so on, with $r_n<\frac1n$. The
+closed balls are
 non-empty, closed and decreasing, with diameters at most $2r_n\to0$; by
 Cantor's intersection theorem they have a common point, which lies in $W$ and
 in every $U_n$.
@@ -123,6 +140,8 @@ in every $U_n$.
 \begin{tight}
   \item A non-empty complete metric space without isolated points is
         uncountable: $\R$, $\R^n$ ($n\ge1$) and the Cantor set are uncountable.
+        The countable spaces $\Q$ (not complete) and $\Z$ (all points isolated)
+        show that both hypotheses are needed.
   \item $\Q$ is not a $G_\delta$ in $\R$; the set of points of continuity of
         any $f\colon\R\to\R$ is a $G_\delta$, so no function is continuous
         exactly at the rationals (\bk{fixed-points-baire:prop:gdelta}).
@@ -136,7 +155,9 @@ in every $U_n$.
 Let $V$ be a Banach space, $W$ a normed space and $\mathcal A$ a non-empty
 family of bounded linear maps $V\to W$ with $\sup_{T\in\mathcal
 A}\norm{Tx}<\infty$ for every $x\in V$. Then $\sup_{T\in\mathcal A}\norm
-T<\infty$.
+T<\infty$. Completeness of $V$ is needed: on the real sequences with finitely
+many non-zero terms, with $\norm x_\infty$, the maps $T_n(x)=nx_n$ are bounded
+at each $x$, but $\norm{T_n}=n$ (\bk{fixed-points-baire:ex:ubp-incomplete}).
 \end{essthm}
 
 \begin{essmethod}[3]{apply Banach's fixed-point theorem}
@@ -161,29 +182,39 @@ T<\infty$.
         translation $x+1$ of $\R$ (constant $k=1$).
   \item Baire's theorem (\bk{fixed-points-baire:thm:baire}) needs
         completeness: $\Q$ is the countable union of its
-        points, each closed with empty interior in $\Q$. Statement (i)
-        needs open sets: $\Q$ and $\R\setminus\Q$ are dense in $\R$ with
-        empty intersection.
+        points, each closed with empty interior in $\Q$. For intersections of
+        dense sets, ``open'' cannot be dropped: $\Q$ and $\R\setminus\Q$ are
+        dense in $\R$ with empty intersection.
   \item Meagre and small in measure are different notions: $\R$ is the
         union of a meagre set and a set of Lebesgue measure zero. With
-        $q_1,q_2,\dots$ the rationals, $G_n=\bigcup_k(q_k-2^{-k-n},
-        q_k+2^{-k-n})$ is open and dense, of total length at most $2^{1-n}$;
-        $N=\bigcap_nG_n$ has measure zero and $\R\setminus N$ is meagre
+        $q_1,q_2,\dots$ the rationals, $U_k=\bigcup_n(q_n-2^{-n-k},
+        q_n+2^{-n-k})$ is open and dense, of total length at most $2^{1-k}$;
+        $G=\bigcap_kU_k$ has measure zero and $\R\setminus G$ is meagre
         (\exr{fixed-points-baire:exr:meagre-null}).
 \end{tight}
 \end{esspitfall}
 
+\Needspace{19\baselineskip}
 \begin{essexercises}
 \begin{tight}
   \item \exr{fixed-points-baire:exr:cosine}: $\cos$ is a contraction of
-        $[0,1]$; estimate the number of iterations (\stars{3}).
-  \item \exr{fixed-points-baire:exr:linear}: Jacobi iteration converges for
-        strictly diagonally dominant matrices (\stars{2}).
-  \item \exr{fixed-points-baire:exr:blowup}: $y'=y^2$, $y(0)=1$ explodes at
-        $t=1$ (\stars{2}).
-  \item \exr{fixed-points-baire:exr:sierpinski}: Sierpiński's triangle as
-        a Hutchinson fixed point.
-  \item \exr{fixed-points-baire:exr:bellman-stop}: a stopping rule for
-        value iteration.
+        $[0,1]$ with $k=\sin1\approx0.841$; from $x_0=0$, the a priori bound
+        guarantees an error below $10^{-6}$ after $91$ iterations (\stars{3}).
+  \item \exr{fixed-points-baire:exr:linear}: for a real matrix $A=D+R$ with
+        diagonal part $D$ and $\abs{a_{ii}}>\sum_{j\ne i}\abs{a_{ij}}$ for every
+        $i$, the Jacobi iteration $x_{k+1}=D^{-1}(c-Rx_k)$ converges to the
+        unique solution of $Ax=c$ from every $x_0$ (\stars{2}).
+  \item \exr{fixed-points-baire:exr:blowup}: $y'=y^2$, $y(0)=1$ has the solution
+        $\frac1{1-t}$ on $[0,1)$ and none on $[0,T]$ for $T\ge1$ (\stars{2}).
+  \item \exr{fixed-points-baire:exr:sierpinski}: Sierpiński's triangle is the
+        fixed point $K$ of the map $H$ of Hutchinson's theorem
+        (\bk{fixed-points-baire:thm:hutchinson}) for $f_i(x)=\frac12(x+c_i)$ on
+        $\R^2$, with $c_1,c_2,c_3$ the vertices of a triangle.
+  \item \exr{fixed-points-baire:exr:bellman-stop}: a stopping rule for value
+        iteration: if $\gamma\norm{V_{k+1}-V_k}_\infty\le\eps(1-\gamma)$, then
+        $\norm{V_{k+1}-V^*}_\infty\le\eps$.
+  \item \exr{fixed-points-baire:exr:open-baire}: in every open subset of a
+        complete metric space, countable intersections of dense open sets are
+        dense, for instance in $(0,1)$ (\stars{2}).
 \end{tight}
 \end{essexercises}

@@ -17,9 +17,9 @@ such that, for all $a,b,c\in X$:
 The pair $(X,d)$ is a metric space. Non-negativity is redundant: it
 follows from $d(a,a)=0$, symmetry and the triangle inequality
 (\bk{metric-spaces:prop:nonneg}), so positivity can be replaced by
-``$d(a,b)=0$ if and only if $a=b$''. Neither half can be dropped: $d=1$
-everywhere, even on the diagonal, is symmetric, satisfies the triangle
-inequality and never vanishes, yet $d(a,a)\ne0$; and
+``$d(a,b)=0$ if and only if $a=b$''. Neither half can be dropped: on a
+non-empty set, $d=1$ everywhere, even for $a=b$, is symmetric, satisfies the
+triangle inequality and never vanishes, yet $d(a,a)\ne0$; and
 $\abs{a^2-b^2}$ on $\R$ is symmetric, satisfies the triangle inequality
 and vanishes for $a=b$, but also for $a=1$, $b=-1$.
 \end{essdef}
@@ -116,11 +116,15 @@ are metrics on $\R$ (\bk{metric-spaces:ex:exp-arctan}).
 \end{essthm}
 
 \begin{essthm}[2]{Bounded metrics}{metric-spaces:ex:bounded-metrics}
-If $\varphi\colon[0,\infty)\to[0,\infty)$ vanishes only at $0$, is
-non-decreasing and subadditive ($\varphi(s+t)\le\varphi(s)+\varphi(t)$),
+If $\varphi\colon[0,\infty)\to[0,\infty)$ has $\varphi(t)=0$ exactly for
+$t=0$, is non-decreasing and subadditive
+($\varphi(s+t)\le\varphi(s)+\varphi(t)$ for all $s,t\ge0$),
 then $\varphi\circ d$ is a metric on a set $X$ whenever $d$ is
 (\bk{metric-spaces:lem:subadditive}). In particular $\min\{d,1\}$ and
-$\frac d{1+d}$ are metrics on $X$, bounded by $1$.
+$\frac d{1+d}$ are metrics on $X$, bounded by $1$. Subadditivity cannot be
+dropped: $t\mapsto t^2$ is not subadditive, and $(a-b)^2$ on $\R$ is not a
+metric, since the points $0,1,2$ give $4>1+1$
+(\bk{metric-spaces:ex:non-metrics}).
 \end{essthm}
 
 \esssection{Function spaces and normed spaces}
@@ -129,42 +133,56 @@ $\frac d{1+d}$ are metrics on $X$, bounded by $1$.
 For a non-empty set $S$, let $\Bnd(S)$ be the set of bounded functions
 $S\to\R$. Then $d_\infty(f,g)=\sup_{x\in S}\abs{f(x)-g(x)}$ is a finite
 number (\bk{metric-spaces:lem:sup-finite}) and a metric on $\Bnd(S)$
-(\bk{metric-spaces:prop:sup-metric}). Example: on $[0,1]$,
-$d_\infty(x,x^2)=\frac14$, reached at $x=\frac12$.
+(\bk{metric-spaces:prop:sup-metric}). For $r\ge0$, $d_\infty(f,g)\le r$ if and
+only if $\abs{f(x)-g(x)}\le r$ for every $x\in S$
+(\bk{metric-spaces:prop:sup-bound}). With $<$ the ``if'' part fails: for
+$f(x)=x$ and $g=0$ on $[0,1)$, every gap is smaller than $1$, but
+$d_\infty(f,g)=1$.
+Example: on $[0,1]$, for $f(x)=x$ and $g(x)=x^2$, $d_\infty(f,g)=\frac14$,
+reached at $x=\frac12$.
 \end{essdef}
 
 \begin{essthm}[2]{The integral metric}{metric-spaces:prop:integral-metric}
 On the set $\Cont[a,b]$ of continuous functions $[a,b]\to\R$ ($a<b$),
 $d_1(f,g)=\int_a^b\abs{f(x)-g(x)}\,dx$ is a metric. Positivity uses that
 a continuous non-negative function with zero integral vanishes
-(\bk{metric-spaces:lem:zero-integral}).
+(\bk{metric-spaces:lem:zero-integral}). It is controlled by the supremum
+metric: $d_1(f,g)\le(b-a)\,d_\infty(f,g)$
+(\bk{metric-spaces:prop:integral-sup}), but for no constant $C$ does
+$d_\infty\le C\,d_1$ hold on $\Cont[0,1]$ (\exr{metric-spaces:exr:tent}).
 \end{essthm}
 
 \begin{essdef}[3]{Norm, normed space}{metric-spaces:def:norm}
 A norm on a vector space $V$ over $\K$ ($\R$ or $\C$) is a function
-$\norm\cdot\colon V\to\R$ with $\norm v\ge0$, $\norm v=0$ only for $v=0$,
-$\norm{\lambda v}=\abs\lambda\norm v$ and $\norm{u+v}\le\norm u+\norm v$.
-Then $d(u,v)=\norm{u-v}$ is a metric, translation invariant
+$\norm\cdot\colon V\to\R$ such that, for all $u,v\in V$ and $\lambda\in\K$,
+$\norm v\ge0$, with $\norm v=0$ if and only if $v=0$,
+$\norm{\lambda v}=\abs\lambda\norm v$ and $\norm{u+v}\le\norm u+\norm v$. A
+normed space is a vector space with a norm.
+Then $d(u,v)=\norm{u-v}$ is a metric on $V$, translation invariant
 ($d(u+w,v+w)=d(u,v)$) and homogeneous ($d(\lambda u,\lambda v)=\abs\lambda
-d(u,v)$) (\bk{metric-spaces:prop:norm-metric}); conversely, a metric
+d(u,v)$) (\bk{metric-spaces:prop:norm-metric}); conversely, a metric on $V$
 with these two properties comes from the norm $\norm v=d(v,0)$
-(\bk{metric-spaces:prop:metric-norm}). So, for a non-empty set $S$ and $a<b$,
-the
-metric $d_\infty$ of $\Bnd(S)$ comes from the supremum norm
+(\bk{metric-spaces:prop:metric-norm}). For a non-empty set $S$ and $a<b$,
+the metric $d_\infty$ of $\Bnd(S)$ comes from the supremum norm
 $\norm f_\infty=\sup_{x\in S}\abs{f(x)}$, and the metric $d_1$ of $\Cont[a,b]$
-from
-$\norm f_1=\int_a^b\abs{f(x)}\,dx$.
+from $\norm f_1=\int_a^b\abs{f(x)}\,dx$
+(\bk{metric-spaces:prop:function-norms}). The discrete metric on $\R$ comes
+from no norm: it is not homogeneous
+(\bk{metric-spaces:ex:discrete-no-norm}).
 \end{essdef}
 
+\Needspace{10\baselineskip}
 \begin{essthm}[3]{Hölder and Minkowski}{metric-spaces:thm:minkowski}
 Let $\K$ be $\R$ or $\C$, $n\ge1$ and $x=(x_1,\dots,x_n)\in\K^n$. For
 $p\in[1,\infty)$, $\norm x_p=(\sum_i\abs{x_i}^p)^{1/p}$, and $\norm
 x_\infty=\max_i\abs{x_i}$. Each $\norm\cdot_p$, $p\in[1,\infty]$, is a norm on
 $\K^n$; the triangle inequality is Minkowski's inequality. It rests on Hölder's
 inequality $\sum_i\abs{x_iy_i}\le\norm x_p\norm y_q$ for $x,y\in\K^n$ and
-$1<p,q<\infty$ with $\frac1p+\frac1q=1$ (\bk{metric-spaces:thm:holder}), itself
-from Young's inequality $ab\le\frac{a^p}p+\frac{b^q}q$ for $a,b\ge0$. The metric
-$d_2$ of $\norm\cdot_2$ is the Euclidean metric.
+$1<p,q<\infty$ with $\frac1p+\frac1q=1$ (\bk{metric-spaces:thm:holder}), and
+this one on Young's inequality $ab\le\frac{a^p}p+\frac{b^q}q$ for $a,b\ge0$
+(\bk{metric-spaces:lem:young}). Hölder's inequality also holds for $p=1$,
+$q=\infty$. The metric of $\norm\cdot_p$ is $d_p(x,y)=\norm{x-y}_p$; $d_2$ is
+the Euclidean metric (\bk{metric-spaces:cor:p-metrics}).
 \end{essthm}
 
 \begin{essthm}[3]{Comparing the $p$-norms}{metric-spaces:prop:norm-comparison}
@@ -189,7 +207,8 @@ v=\sqrt{\inner vv}$ (\bk{metric-spaces:thm:cauchy-schwarz}), which is a norm
 Let $(X,d)$ and $(Y,e)$ be metric spaces. For $A\subset X$, the restriction of
 $d$ to $A\times A$ is a metric on $A$, and $(A,d)$ is a subspace. A map
 $\varphi\colon X\to Y$ is an isometry if $e(\varphi(a),\varphi(b))=d(a,b)$ for
-all $a,b\in X$; it is then injective, and compositions of isometries, and the
+all $a,b\in X$; the two spaces are isometric if some isometry $X\to Y$ is
+bijective. An isometry is injective, and compositions of isometries, and the
 inverse of a bijective isometry, are isometries
 (\bk{metric-spaces:def:isometry}, \bk{metric-spaces:prop:isometries}).
 \end{essdef}
@@ -199,10 +218,10 @@ Let $(X_i,d_i)$, $i=1,\dots,n$, be metric spaces and $X=X_1\times\dots \times
 X_n$. For $p\in[1,\infty]$,
 $\mu_p(a,b)=\norm{(d_1(a_1,b_1),\dots,d_n(a_n,b_n))}_p$, with the $p$-norm
 of $\R^n$, is a metric on $X$,
-and $\mu_\infty\le\mu_p\le\mu_1\le n\,\mu_\infty$. Every metric between
-$\mu_\infty$ and $\mu_1$ (conserving) makes each factor $X_j$ isometric to
-each slice $\{x\in X:x_i=a_i\text{ for }i\ne j\}$
-(\bk{metric-spaces:prop:conserving}).
+and $\mu_\infty\le\mu_p\le\mu_1\le n\,\mu_\infty$. For every metric $e$ on $X$
+with $\mu_\infty\le e\le\mu_1$ (a conserving metric), each factor $(X_j,d_j)$
+is isometric to each slice $\{x\in X:x_i=a_i\text{ for }i\ne j\}$, $a\in X$,
+with the metric $e$ (\bk{metric-spaces:prop:conserving}).
 \end{essthm}
 
 \begin{essdef}[1]{Pseudometric and metric
@@ -236,8 +255,9 @@ classes (\bk{metric-spaces:lem:zero-classes},
         norm on $\K^n$: on $\R^2$,
         $\norm{(1,1)}_p=2^{1/p}>2=\norm{(1,0)}_p+\norm{(0,1)}_p$ (for
         $p=\frac12$, $4>2$).
-  \item A map that preserves norms need not preserve distances:
-        $x\mapsto\abs x$ on $\R$. For linear maps it does.
+  \item A map between normed spaces that preserves norms need not preserve
+        distances: $x\mapsto\abs x$ on $\R$ sends $1$ and $-1$, at distance
+        $2$, to the same point. A linear one does.
   \item $\min\{d,e\}$ of two metrics on the same set need not be a metric:
         on $\R^2$, with $d$ and $e$ given by the norms $\abs{x_1}+2\abs{x_2}$
         and $2\abs{x_1}+\abs{x_2}$, the points $a=(0,0)$, $c=(1,0)$,
@@ -254,11 +274,13 @@ classes (\bk{metric-spaces:lem:zero-classes},
         (\stars{3}).
   \item \exr{metric-spaces:exr:sqrt}: $\sqrt d$ is a metric on a set $X$
         whenever $d$ is (\stars{2}).
-  \item \exr{metric-spaces:exr:ultrametric}: ultrametrics and the $p$-adic
-        metric; every triangle is isosceles (\stars{1}).
+  \item \exr{metric-spaces:exr:ultrametric}: in an ultrametric space
+        ($d(a,b)\le\max\{d(a,c),d(c,b)\}$ for all $a,b,c$) every triangle is
+        isosceles; the $p$-adic metric of $\Q$ is an ultrametric (\stars{1}).
   \item \exr{metric-spaces:exr:parallelogram}: norms from inner products
-        satisfy the parallelogram law; $\norm\cdot_1$ on $\R^2$ does not
-        (\stars{2}).
+        satisfy the parallelogram law
+        $\norm{u+v}^2+\norm{u-v}^2=2\norm u^2+2\norm v^2$; $\norm\cdot_1$ and
+        $\norm\cdot_\infty$ on $\R^2$ do not (\stars{2}).
   \item \exr{metric-spaces:exr:norm-comparison}: sharper constants
         $\norm x_2\le\sqrt n\norm x_\infty$, $\norm x_1\le\sqrt n
         \norm x_2$ for all $x\in\K^n$.
