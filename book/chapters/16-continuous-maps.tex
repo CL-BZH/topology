@@ -58,12 +58,13 @@ For $f\colon X\to Y$ the following are equivalent:
   \item $f^{-1}(F)$ is closed for every closed $F\subset Y$;
   \item $f(\cl A)\subset\cl{f(A)}$ for every $A\subset X$;
   \item $f^{-1}(S)$ is open for every $S$ in a fixed subbase (or base) of $Y$;
-  \item $f(x_\alpha)\to f(x)$ for every net $x_\alpha\to x$.
+  \item $f(x_\alpha)\to f(x)$ for every $x\in X$ and every net
+        $x_\alpha\to x$ in $X$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(i)$\Leftrightarrow$(ii) was shown in the paragraph ``Continuous means
+(i)$\Leftrightarrow$(ii) is the proposition ``Continuous means
 continuous at every point''
 (p.~\pageref{convergence-nets:par:continuous-pointwise}).
 
@@ -104,15 +105,16 @@ each $x$, $f$ is continuous at $x$ if and only if $f(x_\alpha)\to f(x)$ for
 every net $x_\alpha\to x$.
 \end{proof}
 
-In first countable spaces, nets can be replaced by sequences in (vi)
-(\cref{convergence-nets:thm:first-countable}). Criterion (v) is the one used
-most: to prove that a map into $\R$, into a product or into a function
+If $X$ is first countable, nets can be replaced by sequences in (vi)
+(\cref{convergence-nets:thm:first-countable}~(ii)). Criterion (v) often
+saves work: to prove that a map into $\R$, into a product or into a function
 space is continuous, one checks the preimages of a few simple sets only.
 
 \begin{pitfall}[Preimages, not images]
-Continuity says nothing about images of open or closed sets. The continuous
-map $f(x)=x^2$ on $\R$ sends the open set $(-1,1)$ to $[0,1)$, which is not
-open. The continuous map $\arctan$ sends the closed set $\R$ to
+A continuous map need not send open sets to open sets, nor closed sets to
+closed sets. The continuous map $f(x)=x^2$ on $\R$ sends the open set
+$(-1,1)$ to $[0,1)$, which is not open. The continuous map
+$\arctan\colon\R\to\R$ sends the closed set $\R$ to
 $(-\frac\pi2,\frac\pi2)$, which is not closed. In (iv) the inclusion can be
 strict for the same reason: for $f=\arctan$ and $A=\R$, $f(\cl
 A)=(-\frac\pi2,\frac\pi2)$ while $\cl{f(A)}=[-\frac\pi2,\frac\pi2]$. Maps
@@ -182,19 +184,22 @@ studied in \cref{continuous-maps:sec:homeomorphisms}.
 \caption{The graph (blue) of $f=\ind_{(0,\infty)}$, with $f(0)=0$ (filled
 dot) and the level $a=\frac12$ (dashed orange). The set $\{f>\frac12\}$
 (green) is open, while $\{f<\frac12\}$ (red) contains its end point $0$ and
-is not open: $f$ is lower semicontinuous and not continuous. At the jump, a
-lower semicontinuous function takes the lower value.}
+is not open: $f$ is lower semicontinuous and not continuous. At the jump, $f$
+takes the lower value $0$; with $f(0)=1$ instead, $\{f>\frac12\}$ would be
+$[0,\infty)$, which is not open.}
 \label{continuous-maps:fig:lsc}
 \end{figure}
 
 \begin{proposition}[Building continuous maps]
 \label{continuous-maps:prop:building}
-\leavevmode
+Let $f\colon X\to Y$ be a map between topological spaces.
 \begin{enumerate}[label=(\roman*)]
-  \item Compositions of continuous maps are continuous.
-  \item Restrictions of continuous maps to subspaces are continuous; a map
-        into a subspace $B\subset Y$ is continuous iff it is continuous
-        into $Y$.
+  \item If $f$ and $g\colon Y\to Z$ are continuous, then $g\circ f$ is
+        continuous.
+  \item If $f$ is continuous and $A\subset X$, then the restriction
+        $f|_A\colon A\to Y$ is continuous on the subspace $A$. If
+        $f(X)\subset B\subset Y$, then $f$ is continuous as a map into the
+        subspace $B$ iff $f$ is continuous as a map into $Y$.
   \item (Gluing) If $X=A_1\cup\dots\cup A_m$ with the $A_i$ closed, or
         $X=\bigcup_iA_i$ with the $A_i$ open, and each $f|_{A_i}$ is
         continuous, then $f$ is continuous.
@@ -244,10 +249,10 @@ of open sets of $X$, hence open.
 The function $f=\ind_{(0,\infty)}$ of \cref{continuous-maps:fig:lsc} is
 constant on $A_1=(-\infty,0]$ and on $A_2=(0,\infty)$, so both restrictions
 are continuous, and $\R=A_1\cup A_2$; but $f$ is not continuous. Here $A_1$
-is closed and $A_2$ is open: the pieces must be all closed or all open. The
-number of closed pieces must be finite: $\R$ is the union of the closed
-sets $\{x\}$, $x\in\R$, and every function is continuous on a one-point
-set.
+is closed and $A_2$ is open, and the proposition asks for pieces that are all
+closed or all open. Infinitely many closed pieces are not enough either: $\R$
+is the union of the closed sets $\{x\}$, $x\in\R$, and every function,
+continuous or not, is continuous on a one-point set.
 \end{pitfall}
 
 \begin{lemma}[Uniform limits]
@@ -307,8 +312,8 @@ $F\subset X$.
 \label{continuous-maps:prop:open-bijection}
 Let $f\colon X\to Y$ be a bijection between topological spaces. Then
 $f^{-1}$ is continuous iff $f$ is open, and $f$ is open iff it is closed.
-So $f$ is a homeomorphism iff $f(U)$ is open exactly when $U$ is open, and
-a continuous bijection is a homeomorphism iff it is open, iff it is closed.
+So $f$ is a homeomorphism iff, for every $U\subset X$, $f(U)$ is open
+exactly when $U$ is open, and a continuous bijection is a homeomorphism iff it is open, iff it is closed.
 \end{proposition}
 
 \begin{proof}
@@ -336,12 +341,26 @@ The last statement combines the first two.
 
 A homeomorphism therefore matches the open sets of $X$ with the open sets
 of $Y$, one to one: $U\mapsto f(U)$ is a bijection from the topology of $X$
-onto the topology of $Y$, with inverse $V\mapsto f^{-1}(V)$. Being
-homeomorphic is an equivalence relation: the identity of $X$ is a
-homeomorphism; if $f$ is a homeomorphism, so is $f^{-1}$; and if $f\colon
-X\to Y$ and $g\colon Y\to Z$ are homeomorphisms, then $g\circ f$ is a
-continuous bijection with continuous inverse $f^{-1}\circ g^{-1}$
-(\cref{continuous-maps:prop:building}~(i)). For maps that are not
+onto the topology of $Y$, with inverse $V\mapsto f^{-1}(V)$.
+
+\begin{proposition*}[Being homeomorphic is an equivalence relation]
+\pagelabel{continuous-maps:prop:equivalence}
+For all topological spaces $X$, $Y$, $Z$: $X\cong X$; if $X\cong Y$, then
+$Y\cong X$; if $X\cong Y$ and $Y\cong Z$, then $X\cong Z$.
+\end{proposition*}
+
+\begin{proof}
+The identity of $X$ is continuous and equal to its inverse, so it is a
+homeomorphism. If $f\colon X\to Y$ is a homeomorphism, then $f^{-1}\colon
+Y\to X$ is a bijection, and $f^{-1}$ and its inverse $f$ are continuous; so
+$f^{-1}$ is a homeomorphism. If $f\colon X\to Y$ and $g\colon Y\to Z$ are
+homeomorphisms, then $g\circ f$ is a bijection with inverse
+$f^{-1}\circ g^{-1}$, and both are continuous as compositions of continuous
+maps (\cref{continuous-maps:prop:building}~(i)); hence $g\circ f$ is a
+homeomorphism.
+\end{proof}
+
+For maps that are not
 bijections, ``open'' and ``closed'' are different conditions (see the table
 in \cref{continuous-maps:sec:embeddings}).
 
@@ -359,9 +378,10 @@ in \cref{continuous-maps:sec:embeddings}).
         $y\mapsto\frac y{1+y}$. A half-line $(a,\infty)$ and $(0,\infty)$,
         by $x\mapsto x-a$; a half-line $(-\infty,b)$ and $(0,\infty)$, by
         $x\mapsto b-x$. Composing these, every non-empty open interval is
-        homeomorphic to $(0,1)$. In the same way any two closed bounded
-        intervals $[a,b]$, $[c,d]$ with $a<b$ and $c<d$ are homeomorphic,
-        by the same affine map.
+        homeomorphic to $(0,1)$. The affine map above also maps $[a,b]$
+        onto $[c,d]$, with the affine inverse above; so any two closed
+        bounded intervals $[a,b]$, $[c,d]$ with $a<b$ and $c<d$ are
+        homeomorphic.
   \item The open unit ball $B=\{x:\norm x<1\}$ of $\R^n$ (for any norm) and
         $\R^n$ are homeomorphic, by $\phi(x)=\frac x{1-\norm x}$ with
         inverse $\psi(y)=\frac y{1+\norm y}$. Both are continuous, as
@@ -474,8 +494,10 @@ invariant that one has and the other has not.
         makes ``in one piece'' precise (connectedness) and shows that this
         is impossible.
 \end{itemize}
-That $\R^m$ and $\R^n$ are not homeomorphic for $m\ne n$ is true but
-requires algebraic topology beyond this book.
+That $\R^m$ and $\R^n$ are not homeomorphic for $m\ne n$ is true. The case
+$m=1$ is proved in \cref{connectedness:prop:removing}~(i) by removing a point;
+the general case is usually proved with algebraic topology, beyond this
+book.
 
 \begin{figure}[H]
 \noindent
@@ -638,7 +660,7 @@ closed ball are homeomorphic.
 
 \emph{A worked case.} Let $K=[-1,1]^2\subset\R^2$, the square. Then $x\in
 tK$ if and only if $\abs{x_1}\le t$ and $\abs{x_2}\le t$, so
-$\mu(x)=\max\{\abs{x_1},\abs{x_2}\}$, and
+$\mu(x)=\max\{\abs{x_1},\abs{x_2}\}$, and for $x\ne0$
 \[
   h(x)=\frac{\max\{\abs{x_1},\abs{x_2}\}}{\sqrt{x_1^2+x_2^2}}\,x .
 \]
@@ -648,10 +670,11 @@ $(\frac12,\frac12)$ goes to $\frac{1/2}{1/\sqrt2}(\frac12,\frac12)
 =\frac1{2\sqrt2}(1,1)$, of norm $\frac12$.
 
 The hypothesis ``$0$ in the interior'' is only a normalization: if $p$ is
-any interior point of a compact convex set $K$, the theorem applies to the
-translate $K-p$, and translations are homeomorphisms. So a square, a
-triangle, a cube and a simplex are all homeomorphic to balls of the same
-dimension; their corners are invisible to topology.
+any interior point of a compact convex set $K\subset\R^n$, the theorem applies
+to the translate $K-p$, and translations are homeomorphisms. So a square and a
+triangle in $\R^2$, a cube and a tetrahedron in $\R^3$ (each with its
+interior) are homeomorphic to the closed unit ball of the same dimension; their
+corners are invisible to topology.
 
 \begin{proposition}[Stereographic projection]
 \label{continuous-maps:prop:stereographic}
@@ -708,7 +731,7 @@ meets the hyperplane $x_{n+1}=0$
 (\cref{continuous-maps:fig:stereographic}): the point $N+t(x-N)$ of this
 line has last coordinate $1+t(x_{n+1}-1)$, which vanishes for
 $t=\frac1{1-x_{n+1}}$, and its first $n$ coordinates are then
-$t(x_1,\dots,x_n)=\sigma(x)$. The sphere is the plane plus one point at
+$t(x_1,\dots,x_n)=\sigma(x)$. The sphere $S^n$ is $\R^n$ plus one point at
 infinity: this is the one-point compactification of \cref{ch:compactness}.
 
 \begin{figure}[H]
@@ -793,8 +816,14 @@ of $\gamma$ is not continuous, and $\gamma$ is not an embedding.}
 \label{continuous-maps:fig:eight}
 \end{figure}
 
-A continuous injection $f\colon X\to Y$ that is open, or closed, as a map
-into $Y$ is an embedding. By \cref{continuous-maps:prop:building}~(ii), $f$
+\begin{proposition*}[Open or closed continuous injections are embeddings]
+\pagelabel{continuous-maps:prop:open-injection}
+Let $f\colon X\to Y$ be a continuous injection between topological spaces. If
+$f$ is open, or if $f$ is closed, then $f$ is an embedding.
+\end{proposition*}
+
+\begin{proof}
+By \cref{continuous-maps:prop:building}~(ii), $f$
 is a continuous bijection from $X$ onto the subspace $f(X)$. If $f$ is open
 and $U$ is open in $X$, then $f(U)=f(U)\cap f(X)$ is the trace on $f(X)$ of
 an open set of $Y$, so it is open in $f(X)$; thus $f\colon X\to f(X)$ is an
@@ -802,7 +831,9 @@ open continuous bijection, hence a homeomorphism
 (\cref{continuous-maps:prop:open-bijection}). If $f$ is closed and $F$ is
 closed in $X$, then $f(F)=f(F)\cap f(X)$ is closed in $f(X)$
 (\cref{topological-spaces:prop:subspace}~(i)); thus $f\colon X\to f(X)$ is
-a closed continuous bijection, hence a homeomorphism.
+a closed continuous bijection, hence a homeomorphism
+(\cref{continuous-maps:prop:open-bijection}).
+\end{proof}
 
 The converse fails: the inclusion of $[0,1)$ in $\R$ is an embedding, and
 it is neither open nor closed, since the image $[0,1)$ of the whole space
@@ -810,9 +841,10 @@ it is neither open nor closed, since the image $[0,1)$ of the whole space
 $\R$. In \cref{ch:compactness} we prove that a continuous injection from a
 compact space into a Hausdorff space is always an embedding.
 
-For maps that are not bijections, ``continuous'', ``open'' and ``closed''
-are three independent properties. The table lists one example for several
-combinations; the facts are proved in the references given.
+For maps in general, ``continuous'', ``open'' and ``closed''
+are three independent properties: each of the eight combinations of yes and no
+occurs. The table lists one example for each; the facts are proved in the
+references given and, for the last four lines, after the table.
 \begin{center}
 \small
 \begin{tabularx}{\linewidth}{@{}Xccc@{}}
@@ -826,14 +858,37 @@ a constant map $\R\to\R$ (\cref{continuous-maps:exr:open-closed}) & yes & no & y
 $\sin\colon\R\to\R$ (\cref{continuous-maps:exr:open-closed}) & yes & no & no\\
 the inverse of $t\mapsto(\cos t,\sin t)$, $t\in[0,2\pi)$
   (\cref{continuity:ex:homeo}~(c)) & no & yes & yes\\
+the inclusion $j\colon(0,1)\to\R_\ell$, $j(x)=x$, $(0,1)$ with its usual
+  topology & no & yes & no\\
+$\ind_{\Q}\colon\R\to\R$ & no & no & yes\\
+$h\colon\R\to\R$, $h(x)=\arctan x$ for $x<0$, $h(x)=1+\arctan x$ for $x\ge0$
+  & no & no & no\\
 \bottomrule
 \end{tabularx}
 \end{center}
-In the last line, the map $f(t)=(\cos t,\sin t)$ is a continuous bijection
+In the fifth line, the map $f(t)=(\cos t,\sin t)$ is a continuous bijection
 from $[0,2\pi)$ onto the circle, so its inverse $g$ satisfies $g(U)=f^{-1}(U)$
 for every subset $U$ of the circle: $g$ sends open sets to open sets and
 closed sets to closed sets, because $f$ is continuous; and $g$ is not
 continuous, because $f$ is not a homeomorphism.
+
+The map $j$ is open: an open subset of $(0,1)$ is open in $\R$, hence in the
+Sorgenfrey line $\R_\ell$, whose topology is finer
+(\cref{continuous-maps:ex:continuous}~(b)). It is not continuous, since
+$j^{-1}([\frac12,1))=[\frac12,1)$ is not open in $(0,1)$; and it is not closed,
+since the image $(0,1)$ of the whole space is not closed in $\R_\ell$: every
+basic open set $[a,b)$ containing $0$ meets $(0,1)$.
+
+The images under $\ind_\Q$ are subsets of $\{0,1\}$; they are finite, hence
+closed in $\R$, and the image $\{0,1\}$ of the open set $\R$ is not open. So
+$\ind_\Q$ is closed and not open. It is not continuous, since
+$\{\ind_\Q>\frac12\}=\Q$ is not open in $\R$.
+
+Finally $h(\R)=(-\frac\pi2,0)\cup[1,1+\frac\pi2)$. This set is not open (it
+contains $1$ and no point of $[0,1)$) and not closed (it does not contain $0$,
+the limit of $\arctan(-\frac1n)$), while $\R$ is both open and closed in $\R$;
+so $h$ is neither open nor closed. It is not continuous, since
+$\{h>\frac12\}=[0,\infty)$ is not open.
 
 % =====================================================================
 \section{Initial topologies}
@@ -856,22 +911,31 @@ So the sets $f_i^{-1}(V)$ form a subbase: the open sets of the initial
 topology are the unions of finite intersections
 \[
   f_{i_1}^{-1}(V_1)\cap\dots\cap f_{i_k}^{-1}(V_k),\qquad
-  i_1,\dots,i_k\in I,\quad V_j\text{ open in }Y_{i_j}.
+  i_1,\dots,i_k\in I,\quad V_j\text{ open in }Y_{i_j},
 \]
-\phantomsection\label{continuous-maps:par:coarsest}%
-\emph{The coarsest topology making the $f_i$ continuous.} The initial
-topology is the coarsest topology for which every $f_i$ is continuous. A
-topology
-$\topo$ on $X$ makes every $f_i$ continuous exactly when it contains all
-the sets $f_i^{-1}(V)$; and by \cref{bases-neighbourhoods:prop:subbase} the
-topology generated by these sets is the coarsest topology containing them.
+with $X$ as the empty intersection ($k=0$).
+
+\begin{proposition*}[The coarsest topology making the $f_i$ continuous]
+\pagelabel{continuous-maps:par:coarsest}
+Every $f_i$ is continuous for the initial topology, and the initial topology
+is contained in every topology on $X$ for which every $f_i$ is continuous.
+\end{proposition*}
+
+\begin{proof}
+By the definition of continuity, a topology $\topo$ on $X$ makes every $f_i$
+continuous if and only if $\topo$ contains all the sets $f_i^{-1}(V)$,
+$i\in I$, $V$ open in $Y_i$. By \cref{bases-neighbourhoods:prop:subbase}, the
+initial topology, generated by these sets, is the coarsest topology containing
+them.
+\end{proof}
+
 Continuity of a map \emph{into} $X$ is then tested through the $f_i$
 (\cref{continuous-maps:fig:initial}).
 
 \begin{theorem}[Universal property]
 \label{continuous-maps:thm:initial}
-With the initial topology on $X$, a map $g\colon Z\to X$ from any space $Z$
-is continuous if and only if every $f_i\circ g$ is continuous.
+Let $X$ carry the initial topology of maps $f_i\colon X\to Y_i$, $i\in I$. A
+map $g\colon Z\to X$ from any topological space $Z$ is continuous if and only if every $f_i\circ g$ is continuous.
 \end{theorem}
 
 \begin{figure}[H]
@@ -912,9 +976,10 @@ is continuous.
         inclusion $i\colon A\to X$: the sets $i^{-1}(V)=V\cap A$, $V$ open
         in $X$, are exactly the open sets of the subspace $A$, and they
         already form a topology. The universal property is then
-        \cref{continuous-maps:prop:building}~(ii): a map into $A$ is
-        continuous iff it is continuous into $X$.
-  \item For an injective $f\colon X\to(Y,d)$, the initial topology is
+        the second statement of \cref{continuous-maps:prop:building}~(ii):
+        a map into $A$ is continuous iff it is continuous into $X$.
+  \item For an injective map $f$ from a set $X$ into a metric space
+        $(Y,d)$, the initial topology is
         induced by the pull-back metric $e(x,y)=d(f(x),f(y))$. The balls of
         $e$ are $B_e(x;r)=\{x':d(f(x'),f(x))<r\}=f^{-1}(B_d(f(x);r))$, open
         in the initial topology; so every $e$-open set, a union of
@@ -940,7 +1005,7 @@ is continuous.
 \begin{proposition}[Convergence in an initial topology]
 \label{continuous-maps:prop:initial-nets}
 Let $X$ carry the initial topology of maps $f_i\colon X\to Y_i$, $i\in I$.
-A net $(x_\alpha)$ in $X$ converges to $x$ if and only if $f_i(x_\alpha)\to
+A net $(x_\alpha)$ in $X$ converges to $x\in X$ if and only if $f_i(x_\alpha)\to
 f_i(x)$ in $Y_i$ for every $i\in I$.
 \end{proposition}
 
@@ -1024,7 +1089,8 @@ $(-\pi,\pi)$ into $\R^2$ but not an embedding
 \begin{exercise}[Annulus and cylinder]
 \label{continuous-maps:exr:annulus}
 Show that the open annulus $\{x\in\R^2:1<\norm x<2\}$ is homeomorphic to the
-cylinder $S^1\times(0,1)\subset\R^3$ and to $\R^2\setminus\{0\}$.
+cylinder $S^1\times(0,1)\subset\R^3$ and to $\R^2\setminus\{0\}$
+($\norm\cdot$ is the Euclidean norm).
 \end{exercise}
 
 \begin{exercise}[Open, closed, neither]

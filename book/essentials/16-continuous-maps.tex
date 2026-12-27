@@ -61,8 +61,8 @@ bijection is a homeomorphism iff it is open, iff it is closed.
 \end{essthm}
 
 \begin{essex}[3]{Homeomorphisms}{continuous-maps:ex:homeomorphisms}
-Any two open intervals are homeomorphic, and so are any two closed bounded
-intervals with more than one point. The open unit ball of $\R^n$ is
+Any two non-empty open intervals of $\R$ are homeomorphic, and so are any two
+closed bounded intervals with more than one point. The open unit ball of $\R^n$ is
 homeomorphic to $\R^n$ by $x\mapsto\frac x{1-\norm x}$. The graph of a
 continuous $f\colon\R^n\to\R^m$ is homeomorphic to $\R^n$ by $x\mapsto
 (x,f(x))$. The identity of $\R$ from the discrete to the usual topology is
@@ -145,7 +145,8 @@ than the norm topology, strictly so in infinite dimension.
   \item Continuity is about preimages, not images: $x\mapsto x^2$ is
         continuous on $\R$ and maps the open set $(-1,1)$ onto $[0,1)$,
         which is not open.
-  \item Gluing needs all pieces closed (finitely many) or all open: the
+  \item The gluing rule asks for finitely many closed pieces or for open
+        pieces; one closed and one open piece are not enough: the
         indicator of $(0,\infty)$ is continuous on $(-\infty,0]$ and on
         $(0,\infty)$, not on $\R$.
   \item A continuous bijection between topological spaces need not be a
@@ -166,7 +167,8 @@ than the norm topology, strictly so in infinite dimension.
   \item \exr{continuous-maps:exr:open-closed}: continuous maps $\R\to\R$
         that are closed but not open, or neither.
   \item \exr{continuous-maps:exr:lsc}: a supremum of continuous real functions
-        on a topological space is lower semicontinuous where it is finite.
+        on a topological space is lower semicontinuous, if it is finite at
+        every point.
   \item \exr{continuous-maps:exr:invariants}: no two of $\R$, $\R$
         cofinite, the Sorgenfrey line, $\R$ discrete and $[0,1]$ are
         homeomorphic (\stars{2}).

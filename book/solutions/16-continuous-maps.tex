@@ -73,9 +73,15 @@ $\norm{H'(y)}=\phi^{-1}(\norm y)\in(1,2)$. Since $H(x)$ is a positive
 multiple of $x$, $\frac{H(x)}{\norm{H(x)}}=\frac x{\norm x}$, so
 \[
   H'(H(x))=\phi^{-1}\bigl(\phi(\norm x)\bigr)\frac x{\norm x}
-  =\norm x\,\frac x{\norm x}=x,
+  =\norm x\,\frac x{\norm x}=x.
 \]
-and in the same way $H(H'(y))=y$. So $H$ is a homeomorphism.
+For $y\ne0$, $H'(y)$ is a positive multiple of $y$, so
+$\frac{H'(y)}{\norm{H'(y)}}=\frac y{\norm y}$ and
+\[
+  H(H'(y))=\phi\bigl(\phi^{-1}(\norm y)\bigr)\frac y{\norm y}
+  =\norm y\,\frac y{\norm y}=y .
+\]
+So $H$ is a homeomorphism.
 
 % ---------------------------------------------------------------------
 \solution{continuous-maps:exr:open-closed}
