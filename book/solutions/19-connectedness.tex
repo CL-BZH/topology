@@ -41,8 +41,10 @@ which meet along the line $\{x=0\}$. But $A$ and $B$ are open, disjoint and
 non-empty, so they form a separation of
 $A\cup B=\R^2\setminus\{x=0\}$: the union is disconnected.
 
-So in Proposition~\ref*{book-connectedness:prop:unions}~(i) the sets
-themselves must meet; it is not enough that their closures meet.
+So in Proposition~\ref*{book-connectedness:prop:unions}~(i) the hypothesis
+that the sets themselves meet cannot be replaced by the hypothesis that their
+closures meet. The first example shows that this hypothesis is sufficient, not
+necessary.
 
 % ---------------------------------------------------------------------
 \solution{connectedness:exr:cofinite}
@@ -137,11 +139,10 @@ the continuous image of $G^+$
 
 \emph{Step 6: the components.} The determinant is continuous, so
 $G^+=\{\det>0\}$ and $G^-=\{\det<0\}$ are open in $\mathrm{GL}_2(\R)$; they
-are disjoint, non-empty, and cover $\mathrm{GL}_2(\R)$: a separation. A
-connected subset of $\mathrm{GL}_2(\R)$ lies in $G^+$ or in $G^-$ (the key
-idea of Section~\ref*{book-connectedness:sec:connected}), and both sets are
-connected. So the component of a matrix of $G^+$ is $G^+$ and the component
-of a matrix of $G^-$ is $G^-$: there are exactly two components.
+are disjoint, non-empty, and cover $\mathrm{GL}_2(\R)$: a separation. Both
+sets are connected; therefore, by ``Connected open pieces are the components''
+(p.~\pageref*{book-connectedness:prop:pieces} of the book), $G^+$ and $G^-$
+are the components of $\mathrm{GL}_2(\R)$: there are exactly two.
 
 For $n\times n$ matrices the same argument works once one knows that the
 rotation group $\mathrm{SO}(n)$ is path-connected.

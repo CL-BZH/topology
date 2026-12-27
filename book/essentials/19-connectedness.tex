@@ -38,7 +38,8 @@ is an interval.
 If $I\subset\R$ is not an interval, some $c\notin I$ lies between two points
 of $I$, and $(-\infty,c)$, $(c,\infty)$ separate $I$. Conversely, suppose open
 sets $U$, $V$ of $\R$ split an interval $I$ ($I\subset U\cup V$, $I\cap U\cap
-V=\varnothing$), with $a\in I\cap U$, $b\in I\cap V$, $a<b$. Let
+V=\varnothing$), with $a\in I\cap U$, $b\in I\cap V$; exchanging $U$ and $V$
+if necessary, $a<b$. Let
 $s=\sup([a,b]\cap U)\in I$. If $s\in U$, then $s<b$ and $U$ contains
 $[s,s+\eps)$; if $s\in V$, then $s>a$ and $V$ contains $(s-\eps,s]$, which
 then misses $U$. Both contradict the definition of $s$.
@@ -109,7 +110,7 @@ a polygonal path in $U$.
 \end{essthm}
 
 \begin{essproof}[2]{Polygonal paths}{connectedness:thm:open}
-Let $U$ be a connected open subset of $\R^n$ (or of a normed space).
+Let $U$ be a non-empty connected open subset of $\R^n$ (or of a normed space).
 Fix $a\in U$. The set of points of $U$ joined to $a$ by a polygonal path is
 open (a ball around such a point lies in $U$ and is convex), and so is its
 complement in $U$ (same argument). By connectedness it is all of $U$.

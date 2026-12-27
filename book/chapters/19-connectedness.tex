@@ -15,9 +15,9 @@ path-connectedness, the existence of a continuous path between any two
 points; it implies connectedness, and the two coincide for open subsets of
 $\R^n$, but the topologist's sine curve shows that they differ in general.
 In data analysis, single-linkage clustering finds the connected components of
-a neighbourhood graph, and in deep learning, the observation that the
-low-loss regions of large networks are path-connected (``mode
-connectivity'') is a statement of exactly this kind.
+a neighbourhood graph, and in deep learning, the observation that minima of
+the loss found by training a large network can often be joined by paths of
+low loss (``mode connectivity'') is a statement about path-connectedness.
 
 You will learn:
 \begin{itemize}
@@ -94,14 +94,16 @@ map, and $U=f^{-1}(\{1\})$, so that $f^{-1}(\{0\})=X\setminus U$. The
 discrete space $\{0,1\}$ has four open sets, $\varnothing$, $\{0\}$, $\{1\}$
 and $\{0,1\}$, with preimages $\varnothing$, $X\setminus U$, $U$ and $X$.
 So $f$ is continuous if and only if $U$ and $X\setminus U$ are open, that
-is, if and only if $U$ is clopen; and $f$ is non-constant if and only if
-$U\ne\varnothing$ and $U\ne X$. Thus a non-constant continuous map
+is, if and only if $U$ is clopen; and $f$ is non-constant, that is, takes
+both values $0$ and $1$, if and only if $U\ne\varnothing$ and $U\ne X$. Thus
+a non-constant continuous map
 $X\to\{0,1\}$ is the same thing as the indicator function $\ind_U$ of a
 clopen set $U$ different from $\varnothing$ and $X$.
 \end{proof}
 
 \begin{intuition}
-Criterion (iv) is the one used in most proofs below. A continuous map
+Criterion (iv) is the one used below for images, unions and closures. A
+continuous map
 $f\colon X\to\{0,1\}$ paints each point of $X$ in one of two colours, in
 such a way that each colour class is open. The space is connected when the
 only such paintings use a single colour. To prove that a space is
@@ -114,7 +116,8 @@ constant.
 A subset $S\subset X$ is disconnected iff there are open sets $U,V$ of $X$
 with $S\subset U\cup V$, $S\cap U\cap V=\varnothing$, and $S\cap U$, $S\cap V$
 non-empty. Whether $S$ is connected does not depend on the space in which it
-sits.
+sits: if $S\subset Y\subset X$, then $S$ is connected as a subset of the
+subspace $Y$ if and only if $S$ is connected as a subset of $X$.
 \end{lemma}
 
 \begin{proof}
@@ -136,20 +139,32 @@ a property of this topology.
 \end{proof}
 
 In the lemma, the open sets $U$ and $V$ are not required to be disjoint in
-$X$: only their traces on $S$ must be disjoint.
+$X$: only their traces on $S$ must be disjoint. Sometimes disjoint sets do
+not exist. Let $X=\{a,b,c\}$ with the open sets $\varnothing$, $\{c\}$,
+$\{a,c\}$, $\{b,c\}$, $X$, and $S=\{a,b\}$. The sets $U=\{a,c\}$ and
+$V=\{b,c\}$ have the traces $\{a\}$ and $\{b\}$ on $S$, so $S$ is
+disconnected; but every open set containing $a$ or $b$ contains $c$, so no
+two disjoint open sets of $X$ separate $a$ from $b$.
 
-\begin{keyidea}[A connected set cannot be split]
-\phantomsection\label{connectedness:key:not-split}%
+\begin{proposition*}[A connected set cannot be split]
+\pagelabel{connectedness:key:not-split}
 Let $S\subset X$ be connected, and let $U,V$ be open sets of $X$ with
 $S\subset U\cup V$ and $S\cap U\cap V=\varnothing$. Then
 \[
   S\subset U\qquad\text{or}\qquad S\subset V .
 \]
-Otherwise $S\cap V$ and $S\cap U$ would both be non-empty, and $S$ would be
-disconnected by \cref{connectedness:lem:subsets}. In particular, if
-$X=U\cup V$ is a separation of $X$, every connected subset of $X$ lies
-entirely in $U$ or entirely in $V$.
-\end{keyidea}
+In particular, if $X=U\cup V$ is a separation of $X$, every connected subset
+of $X$ lies entirely in $U$ or entirely in $V$.
+\end{proposition*}
+
+\begin{proof}
+Suppose that $S\not\subset U$ and $S\not\subset V$. Since $S\subset U\cup V$,
+a point of $S$ that is not in $U$ is in $V$, and a point of $S$ that is not
+in $V$ is in $U$; so $S\cap V$ and $S\cap U$ are both non-empty. Then, by
+\cref{connectedness:lem:subsets}, $S$ is disconnected: a contradiction. A
+separation $X=U\cup V$ satisfies the two hypotheses for every $S\subset X$,
+because $U\cup V=X$ and $U\cap V=\varnothing$.
+\end{proof}
 
 \begin{example*}[Open in the subspace, not in the ambient space]
 Let $S=[0,1]\cup[2,3]\subset\R$ (\cref{connectedness:fig:two-pieces}). The
@@ -217,7 +232,10 @@ $S$, disjoint and non-empty, and they cover $S$: a separation of $S$.}
         by $(-\infty,0)$ and $(0,\infty)$.
   \item A countable metric space $X$ with at least two points $a\ne b$ is
         disconnected. The set of distances $\{d(a,x):x\in X\}$ is
-        countable, and the interval $(0,d(a,b))$ is uncountable; so there
+        countable, and the interval $(0,d(a,b))$ is uncountable, since it is
+        in bijection with $\R$
+        (\cref{continuous-maps:ex:homeomorphisms}~(a),
+        \cref{sets:prop:continuum}); so there
         is $r\in(0,d(a,b))$ with $d(a,x)\ne r$ for every $x\in X$. Then
         \[
           \ball ar=\{x:d(a,x)<r\}=\{x:d(a,x)\le r\}=\cball ar ,
@@ -236,7 +254,23 @@ $S$, disjoint and non-empty, and they cover $S$: a separation of $S$.}
 A subset $I\subset\R$ is an \emph{interval} if $a,b\in I$ and $a<c<b$ imply
 $c\in I$. With this definition the empty set, the one-point sets, the
 bounded intervals $(a,b)$, $[a,b)$, $(a,b]$, $[a,b]$, the half-lines and
-$\R$ are intervals.
+$\R$ are intervals. There are no others.
+
+\begin{proposition*}[The form of an interval]
+\pagelabel{connectedness:prop:interval-form}
+Let $I\subset\R$ be a non-empty interval, $a=\inf I$ and $b=\sup I$, with
+$a=-\infty$ if $I$ is not bounded below and $b=\infty$ if $I$ is not bounded
+above. Then $I$ consists of $(a,b)$ and possibly of one or both of the end
+points $a$, $b$, when they are finite.
+\end{proposition*}
+
+\begin{proof}
+Every point $t\in I$ satisfies $a\le t\le b$. Conversely, let $a<t<b$. Since
+$t>a=\inf I$, the number $t$ is not a lower bound of $I$: there is $x\in I$
+with $x<t$. Since $t<b=\sup I$, there is $y\in I$ with $t<y$. Then $x<t<y$
+with $x,y\in I$; hence $t\in I$. So $(a,b)\subset I$, and the only other
+points that $I$ can contain are $a$ and $b$.
+\end{proof}
 
 \begin{theorem}[Connected subsets of $\R$]
 \label{connectedness:thm:intervals}
@@ -324,22 +358,19 @@ and contains no point of $E$, so $E$ (blue) lies to the left of $s-\eps$.}
 \label{connectedness:fig:sup}
 \end{figure}
 
-\begin{remark*}[Where the completeness of $\R$ is used]
+\begin{example*}[Where the completeness of $\R$ is used]
 The proof uses the existence of $s=\sup E$. In $\Q$ the argument breaks
-down exactly there: the set $I=[1,2]\cap\Q$ satisfies the interval
+down exactly there. The set $I=[1,2]\cap\Q$ satisfies the interval
 condition inside $\Q$ (a rational between two points of $I$ is in $I$), and
-$I$ is disconnected.
-
-\begin{proof}
-Let $U=(-\infty,\sqrt2)$ and $V=(\sqrt2,\infty)$. Since $\sqrt2\notin\Q$,
-$I\subset U\cup V$; moreover $U\cap V=\varnothing$, $1\in I\cap U$ and
-$2\in I\cap V$. By \cref{connectedness:lem:subsets}, $I$ is disconnected.
-Here $E=[1,2]\cap\Q\cap U$ has the supremum $\sqrt2$ in $\R$, which is not
+$I$ is disconnected: let $U=(-\infty,\sqrt2)$ and $V=(\sqrt2,\infty)$. Since
+$\sqrt2\notin\Q$, $I\subset U\cup V$; moreover $U\cap V=\varnothing$,
+$1\in I\cap U$ and $2\in I\cap V$; hence, by
+\cref{connectedness:lem:subsets}, $I$ is disconnected.
+Here the set $E=I\cap U$ has the supremum $\sqrt2$ in $\R$, which is not
 a point of $I$; and $E$ has no supremum in $\Q$, because a rational upper
 bound $q$ of $E$ satisfies $q>\sqrt2$, and any rational in $(\sqrt2,q)$ is
 a smaller upper bound.
-\end{proof}
-\end{remark*}
+\end{example*}
 
 \begin{theorem}[Continuous images]
 \label{connectedness:thm:image}
@@ -430,8 +461,12 @@ meets the diagonal, at a fixed point (red).}
 \label{connectedness:fig:fixed}
 \end{figure}
 
-In higher dimensions this is Brouwer's fixed-point theorem, which needs
-algebraic topology.
+In higher dimensions, Brouwer's fixed-point theorem says that every
+continuous map of a closed ball of $\R^n$ into itself has a fixed point. We
+do not prove it. Connectedness is no longer enough for $n\ge2$: the circle
+$S^1$ is connected, as the image of $[0,2\pi]$ under
+$t\mapsto(\cos t,\sin t)$, and the continuous map $x\mapsto-x$ of $S^1$ into
+itself has no fixed point.
 
 \begin{pitfall}[No fixed point without the hypotheses]
 \emph{The interval must contain its end points.} The map $f(x)=\frac x2$
@@ -473,14 +508,22 @@ $f(X)=[a,b]$, where $a=\min f$ is the smallest value and $b=\max f$ the
 largest value of $f$.
 \end{proof}
 
-In the same way, a continuous map $f$ from a non-empty connected space $X$
-(for instance $\R^m$) to a discrete space $D$ is constant. Choose $x_0\in
-X$ and let $d=f(x_0)$. The set $\{d\}$ is open and closed in $D$; so
-$f^{-1}(\{d\})$ is clopen in $X$, and it contains $x_0$. By
-\cref{connectedness:prop:criteria}~(ii), $f^{-1}(\{d\})=X$: the map $f$ is
-constant, equal to $d$. This is why a classifier with finitely many labels
-cannot be continuous on $\R^m$ unless it is constant
-(\cref{continuity:sec:building}).
+\begin{proposition*}[Continuous maps into a discrete space]
+\pagelabel{connectedness:prop:discrete-target}
+A continuous map $f$ from a non-empty connected space $X$ (for instance
+$\R^m$) to a discrete space $D$ is constant.
+\end{proposition*}
+
+\begin{proof}
+Choose $x_0\in X$ and let $d=f(x_0)$. The set $\{d\}$ is open and closed in
+$D$; so $f^{-1}(\{d\})$ is clopen in $X$, and it contains $x_0$. Therefore,
+by \cref{connectedness:prop:criteria}~(ii), $f^{-1}(\{d\})=X$: the map $f$
+is constant, equal to $d$.
+\end{proof}
+
+This is why a classifier with finitely many labels, a map from $\R^m$ to a
+finite set with the discrete topology, cannot be continuous unless it is
+constant (\cref{continuity:sec:building}).
 
 % =====================================================================
 \section{Building connected sets}
@@ -527,7 +570,10 @@ the same value on two sets that meet.}
 
 \begin{proof}
 (i) Let $A=\bigcup_{i\in I}A_i$, with the subspace topology, and let
-$f\colon A\to\{0,1\}$ be continuous. For each $i$, the restriction
+$f\colon A\to\{0,1\}$ be continuous. If $A=\varnothing$, there is nothing to
+prove. If $A\ne\varnothing$, no $A_i$ is empty: $A_i$ contains the common
+point, or $A_i$ meets the next member of a chain, or $A_i$ is the only
+set of the family and is equal to $A$. For each $i$, the restriction
 $f|_{A_i}$ is continuous, and $A_i$ is connected; so $f$ is constant on
 $A_i$, with a value $c_i\in\{0,1\}$
 (\cref{connectedness:prop:criteria}~(iv)). If two members meet, say $x\in
@@ -546,10 +592,10 @@ so $f$ is constant, equal to $c$. Hence $A$ is connected
 
 (ii) If $A=\varnothing$, then $\cl A=\varnothing$ and $B=\varnothing$ is
 connected. Otherwise, let $f\colon B\to\{0,1\}$ be continuous. The
-restriction $f|_A$ is constant, because $A$ is connected; say $f=0$ on $A$.
-The set $f^{-1}(\{0\})$ is closed in $B$ and contains $A$, so it contains
+restriction $f|_A$ is constant, because $A$ is connected; let $c$ be its
+value. The set $f^{-1}(\{c\})$ is closed in $B$ and contains $A$, so it contains
 the closure of $A$ in the subspace $B$, which is $\cl A\cap B=B$
-(\cref{topological-spaces:prop:subspace}~(ii)). Thus $f=0$ on $B$: $f$ is
+(\cref{topological-spaces:prop:subspace}~(ii)). Thus $f=c$ on $B$: $f$ is
 constant, and $B$ is connected.
 \end{proof}
 
@@ -567,9 +613,10 @@ continuous images of intervals (\cref{connectedness:thm:image}); their
 intersection is the two-point set $\{(1,0),(-1,0)\}$, which is disconnected
 (\cref{connectedness:fig:interior}, right).
 
-\emph{Sets beyond the closure.} In (ii) the set $B$ must stay inside
-$\cl A$: with $A=(0,1)$, the set $B=(0,1)\cup\{2\}$ contains $A$ and is
-disconnected.
+\emph{Sets between $A$ and $\cl A$.} In (ii) neither of the inclusions
+$A\subset B\subset\cl A$ can be dropped. With $A=(0,1)$, the set
+$B=(0,1)\cup\{2\}$ contains $A$ and is disconnected; the set $B=\{0,1\}$ is
+contained in $\cl A$ and is disconnected.
 \end{pitfall}
 
 \begin{figure}[H]
@@ -614,8 +661,10 @@ pair of points $(\pm1,0)$ (red), which is disconnected.}
 The interior of a connected set need not be connected. In $\R^2$, let $D_-$
 and $D_+$ be the closed discs of radius $1$ centred at $c_-=(-1,0)$ and
 $c_+=(1,0)$, and $A=D_-\cup D_+$ (\cref{connectedness:fig:interior},
-left). The two discs are convex, hence connected (see the end of this
-section). They meet exactly at the origin: a point $(x,y)$ of both discs
+left). The two discs are convex, hence connected (``Convex sets are
+connected'', p.~\pageref{connectedness:par:convex}, which uses only
+\cref{connectedness:thm:image} and \cref{connectedness:prop:unions}~(i)).
+They meet exactly at the origin: a point $(x,y)$ of both discs
 satisfies $(x+1)^2+y^2\le1$ and $(x-1)^2+y^2\le1$; adding the two
 inequalities gives $2x^2+2y^2+2\le2$, so $x=y=0$. Therefore, by
 \cref{connectedness:prop:unions}~(i), $A$ is connected.
@@ -623,7 +672,9 @@ inequalities gives $2x^2+2y^2+2\le2$, so $x=y=0$. Therefore, by
 The interior of $A$ is the union of the two open discs $\ball{c_-}1$ and
 $\ball{c_+}1$. These are open and contained in $A$, so they are in the
 interior. It remains to show that a point $p$ of $A$ on one of the two
-boundary circles, say $\norm{p-c_-}=1$, is not interior to $A$.
+boundary circles is not interior to $A$. We take $\norm{p-c_-}=1$; the
+reflection $(x,y)\mapsto(-x,y)$ keeps distances, maps $A$ onto $A$ and
+exchanges $c_-$ and $c_+$, so the case $\norm{p-c_+}=1$ follows.
 \begin{itemize}
   \item If $p=(0,0)$: for $\eps>0$ the point $(0,\eps)$ is at distance
         $\sqrt{1+\eps^2}>1$ from both centres, so it is not in $A$, and its
@@ -649,9 +700,11 @@ A product of non-empty spaces is connected if and only if every factor is.
 \begin{proof}
 \emph{If the product is connected, so is each factor.} The projection
 $\pi_j\colon\prod_iX_i\to X_j$ is continuous, and it is surjective because
-no factor is empty; so $X_j=\pi_j(\prod_iX_i)$ is connected by
+no factor is empty (for infinitely many factors, this uses the axiom of
+choice, \cref{sets:sec:zorn}); so $X_j=\pi_j(\prod_iX_i)$ is connected by
 \cref{connectedness:thm:image}.
 
+\Needspace{19\baselineskip}
 Conversely, let all the $X_i$ be connected.
 
 \emph{Two factors.} Let $X$ and $Y$ be connected and non-empty, and fix
@@ -738,16 +791,24 @@ set, hence every non-empty open set, and $\cl D=X$. By
 \cref{connectedness:prop:unions}~(ii), $X=\cl D$ is connected.
 \end{proof}
 
-So $\R^n$, cubes, $\R^\N$ and $[0,1]^I$ are connected.
+So $\R^n$, cubes, $\R^\N$ and $[0,1]^I$ are connected. The factors must be
+non-empty for one direction: with $D=\{0,1\}$ discrete, the product
+$\varnothing\times D=\varnothing$ is connected and the factor $D$ is not.
 
-\phantomsection\label{connectedness:par:convex}%
-\emph{Convex sets are connected.} The convex subsets of a normed space,
-such as balls, are connected. Let $C$ be convex and $a\in C$.
-For $b\in C$, the segment $[a,b]=\{(1-t)a+tb:0\le t\le1\}$ is contained in
-$C$, and it is connected, as the image of the interval $[0,1]$ under the
+\begin{proposition*}[Convex sets are connected]
+\pagelabel{connectedness:par:convex}
+The convex subsets of a normed space, such as the open and the closed balls
+(\cref{open-closed:thm:normed-balls}~(iii)), are connected.
+\end{proposition*}
+
+\begin{proof}
+Let $C$ be convex. If $C=\varnothing$, then $C$ is connected. Otherwise fix
+$a\in C$. For $b\in C$, the segment $[a,b]=\{(1-t)a+tb:0\le t\le1\}$ is
+contained in $C$, and it is connected, as the image of the interval $[0,1]$ under the
 continuous map $t\mapsto(1-t)a+tb$ (\cref{connectedness:thm:image}). The set
 $C$ is the union of the segments $[a,b]$, $b\in C$, which all contain $a$;
 therefore, by \cref{connectedness:prop:unions}~(i), $C$ is connected.
+\end{proof}
 
 % =====================================================================
 \section{Components}
@@ -787,16 +848,35 @@ equal.
 $\cl{C_x}\subset C_x$, and $C_x$ is closed.
 
 \emph{Finitely many components.} If the components are $C_1,\dots,C_m$,
-then $C_1=X\setminus(C_2\cup\dots\cup C_m)$ is the complement of a finite
-union of closed sets, which is closed; hence $C_1$ is open, and likewise
-for the others.
+then for each $j$ the set $C_j=X\setminus\bigcup_{i\ne j}C_i$ is the
+complement of a finite union of closed sets, which is closed; hence $C_j$ is
+open.
 \end{proof}
 
-By the key idea ``A connected set cannot be split''
+By the proposition ``A connected set cannot be split''
 (p.~\pageref{connectedness:key:not-split}), a separation
 $X=U\cup V$ never cuts a component: each component lies in $U$ or in $V$.
-So if $X=U\cup V$ is a separation and both $U$ and $V$ are connected, then
-$U$ and $V$ are the two components of $X$.
+The next result finds the components from a decomposition into connected
+open pieces.
+
+\begin{proposition*}[Connected open pieces are the components]
+\pagelabel{connectedness:prop:pieces}
+Let a space $X$ be the union of non-empty, connected, open and pairwise
+disjoint sets $W_\lambda$, $\lambda\in\Lambda$. Then the sets $W_\lambda$ are
+the components of $X$. In particular, if $X=U\cup V$ is a separation and both
+$U$ and $V$ are connected, then $U$ and $V$ are the two components of $X$.
+\end{proposition*}
+
+\begin{proof}
+Let $x\in W_\lambda$, with component $C_x$. The set $W_\lambda$ is connected
+and contains $x$; hence $W_\lambda\subset C_x$. The sets $W_\lambda$ and
+$V=\bigcup_{\mu\ne\lambda}W_\mu$ are open and disjoint, and their union is
+$X$; therefore, by ``A connected set cannot be split'', the connected set
+$C_x$ lies in $W_\lambda$ or in $V$. Since $x\in C_x$ and $x\notin V$,
+$C_x\subset W_\lambda$. Thus $C_x=W_\lambda$. Every point of $X$ is in some
+$W_\lambda$, and no $W_\lambda$ is empty; so the components are exactly the
+sets $W_\lambda$.
+\end{proof}
 
 \begin{example}
 \label{connectedness:ex:components}
@@ -818,7 +898,7 @@ $U$ and $V$ are the two components of $X$.
         $\{\frac1n\}$ is open in $X$; it is closed, as a one-point set of a
         metric space. A connected set containing $0$ and $\frac1n$ would
         meet both the clopen set $\{\frac1n\}$ and its complement, which
-        contradicts the key idea ``A connected set cannot be split''
+        contradicts the proposition ``A connected set cannot be split''
         (p.~\pageref{connectedness:key:not-split}). So
         the component of $0$ contains no $\frac1n$. And $\{0\}$ is not
         open in $X$, since every ball about $0$ contains points $\frac1n$.
@@ -826,15 +906,19 @@ $U$ and $V$ are the two components of $X$.
         infinitely many components.
   \item The components of an open set $U\subset\R$ are open intervals. A
         component $C_x$ is connected, hence an interval
-        (\cref{connectedness:thm:intervals}). Suppose that an end point $c$
-        of $C_x$ belongs to $C_x$. Since $c\in U$ and $U$ is open,
+        (\cref{connectedness:thm:intervals}). Let $a=\inf C_x$ and
+        $b=\sup C_x$ (possibly $-\infty$ and $\infty$); by ``The form of an
+        interval'' (p.~\pageref{connectedness:prop:interval-form}), $C_x$
+        consists of $(a,b)$ and possibly of end points. Suppose that an end
+        point $c$ of $C_x$ belongs to $C_x$. Since $c\in U$ and $U$ is open,
         $(c-r,c+r)\subset U$ for some $r>0$. The set $C_x\cup(c-r,c+r)$ is
         a union of two intervals with the common point $c$, so it is a
         connected subset of $U$ containing $x$
         (\cref{connectedness:prop:unions}~(i)); and it is strictly larger
-        than $C_x$, because it contains points on both sides of the end
-        point $c$. This contradicts the maximality of $C_x$. So $C_x$
-        contains none of its end points: it is an open interval. (These are
+        than $C_x$, because it contains points on both sides of $c$, while
+        $C_x$ has no point below $c$ if $c=a$, and none above $c$ if $c=b$.
+        This contradicts the maximality of $C_x$. So $C_x$ contains none of
+        its end points: $C_x=(a,b)$ is an open interval. (These are
         the intervals of \cref{open-closed:exr:open-R}.)
   \item The invertible $n\times n$ real matrices form a disconnected open
         subset $\mathrm{GL}_n(\R)$ of $\R^{n\times n}$. The determinant is
@@ -853,17 +937,19 @@ $U$ and $V$ are the two components of $X$.
 In (b) a component is not open; in (c) every component is open. The
 difference lies in the small connected sets around each point.
 
-\begin{remark*}[Components of open sets are open in a locally connected
-space]
-\phantomsection\label{connectedness:rem:open-components}%
 A topological space $X$ is \emph{locally connected} if every neighbourhood
 of every point $x\in X$ contains a connected neighbourhood of $x$.
 
-\emph{Statement.} Let $X$ be a locally connected space and $U$ an open
+\begin{proposition*}[Components of open sets are open in a locally connected
+space]
+\pagelabel{connectedness:rem:open-components}
+Let $X$ be a locally connected space and $U$ an open
 subset of $X$, with the subspace topology. Then every component of $U$ is
 open in $X$. In particular (take $U=X$) the components of $X$ are open.
+\end{proposition*}
 
-\emph{Proof.} Let $C$ be a component of $U$ and let $x\in C$. We show that
+\begin{proof}
+Let $C$ be a component of $U$ and let $x\in C$. We show that
 $C$ is a neighbourhood of $x$ in $X$, in three steps.
 \begin{enumerate}[label=\arabic*.]
   \item The set $U$ is open in $X$ and contains $x$, so $U$ is a
@@ -882,19 +968,28 @@ $C$ is a neighbourhood of $x$ in $X$, in three steps.
 Thus $C$ is a neighbourhood in $X$ of each of its points; therefore $C$ is
 open in $X$ (``Open sets through neighbourhoods'',
 p.~\pageref{topological-spaces:par:open-nbhd}).
+\end{proof}
 
-\emph{Open subsets of $\R^n$.} The space $\R^n$, and more generally every
-normed space $E$, is locally connected. Let $x\in E$ and let $M$ be a
+\begin{proposition*}[Components of the open subsets of $\R^n$]
+\pagelabel{connectedness:prop:open-components-Rn}
+Every normed space $E$, in particular $\R^n$, is locally connected.
+Hence the components of an open subset $U$ of $E$ are open, and $U$ is the
+union of its components, which are pairwise disjoint, open and connected. An
+open subset of $\R^n$ has countably many components.
+\end{proposition*}
+
+\begin{proof}
+Let $x\in E$ and let $M$ be a
 neighbourhood of $x$. There is $r>0$ with $\ball xr\subset M$. The ball
 $\ball xr$ is open and contains $x$, so it is a neighbourhood of $x$; and
 it is convex, hence connected (``Convex sets are connected'',
 p.~\pageref{connectedness:par:convex}). So $M$ contains the connected
-neighbourhood $\ball xr$ of $x$. By the statement, \emph{the components of
-an open subset $U$ of $\R^n$ (or of a normed space) are open}. Hence $U$ is
-the union of its components, which are pairwise disjoint, open and
-connected.
+neighbourhood $\ball xr$ of $x$; thus $E$ is locally connected. Therefore,
+by the previous proposition, the components of an open subset $U$ of $E$ are
+open; and, by \cref{connectedness:prop:components}, they are connected and
+form a partition of $U$.
 
-In $\R^n$ there are countably many of them. Each component $C$ of $U$ is a
+Let $E=\R^n$. Each component $C$ of $U$ is a
 non-empty open set, so it contains a ball $\ball xr$ with $r>0$. The set
 $\Q^n$ is dense in $\R^n$ (\cref{closure-interior:prop:Qn-dense}), that is,
 $\dist(x,\Q^n)=0$; so there is a point $q_C\in\Q^n$ with $d(x,q_C)<r$, and
@@ -903,6 +998,7 @@ components are disjoint, so $q_C\ne q_{C'}$ for $C\ne C'$: the map
 $C\mapsto q_C$ is an injection from the set of components of $U$ into the
 countable set $\Q^n$ (\cref{sets:prop:countable}~(iii)). Therefore the set
 of components of $U$ is countable (\cref{sets:lem:countable}~(i) and~(ii)).
+\end{proof}
 
 \emph{The hypothesis is needed.} The space
 $X=\{0\}\cup\{\frac1n:n\in\N\}$ of \cref{connectedness:ex:components}~(b) is
@@ -910,20 +1006,50 @@ not locally connected: the component $\{0\}$ of $0$ is not open. Directly:
 every neighbourhood of $0$ in $X$ contains a ball about $0$, hence some
 $\frac1n$; so a connected neighbourhood of $0$ would be a connected set
 containing $0$ and some $\frac1n$, and (b) shows that there is none.
-\end{remark*}
+
+\begin{proposition*}[Clusters as components of a union of balls]
+\pagelabel{connectedness:prop:clusters}
+Let $x_1,\dots,x_N$ be points of a normed space and $\eps>0$. Let $G$ be the
+graph with vertices $1,\dots,N$ in which $i\ne j$ are joined by an edge when
+$\norm{x_i-x_j}<\eps$. For a connected component $K$ of the graph $G$, let
+$W_K=\bigcup_{i\in K}\ball{x_i}{\frac\eps2}$. The sets $W_K$ are the
+components of the space $W=\bigcup_{i=1}^N\ball{x_i}{\frac\eps2}$.
+\end{proposition*}
+
+\begin{proof}
+\emph{Two of the balls, with centres $x_i$ and $x_j$, meet if and only if
+$\norm{x_i-x_j}<\eps$.} If $z$ is in both,
+$\norm{x_i-x_j}\le\norm{x_i-z}+\norm{z-x_j}<\frac\eps2+\frac\eps2=\eps$.
+Conversely, if $\norm{x_i-x_j}<\eps$, the midpoint $\frac{x_i+x_j}2$ is at
+distance $\frac12\norm{x_i-x_j}<\frac\eps2$ from both centres.
+
+\emph{Each $W_K$ is connected.} Two vertices of $K$ are joined by a chain of
+edges, and the balls of consecutive vertices of the chain meet. The balls are
+convex, hence connected; therefore, by \cref{connectedness:prop:unions}~(i),
+$W_K$ is connected.
+
+\emph{Conclusion.} If $K\ne K'$, no edge joins a vertex of $K$ to a vertex of
+$K'$, so no ball of $W_K$ meets a ball of $W_{K'}$: the sets $W_K$ are
+pairwise disjoint. They are open and non-empty, and their union is $W$;
+therefore, by ``Connected open pieces are the components''
+(p.~\pageref{connectedness:prop:pieces}), they are the components of $W$.
+\end{proof}
 
 \begin{mlthread}[Components and clustering]
 Given data points $x_1,\dots,x_N$ and a scale $\eps>0$, single-linkage
 clustering joins $x_i$ and $x_j$ when $\norm{x_i-x_j}<\eps$ and returns the
-connected components of the resulting graph; equivalently, the components of
-the union of balls $\bigcup_i\ball{x_i}{\frac\eps2}$, by
-\cref{connectedness:prop:unions}~(i). Topological data analysis studies how
+connected components of the resulting graph. By the last proposition, two
+data points are in the same cluster if and only if they are in the same
+component of the union of balls $\bigcup_i\ball{x_i}{\frac\eps2}$.
+Topological data analysis studies how
 these components (and higher-dimensional holes) appear and merge as $\eps$
-varies. A related observation concerns training: the sublevel sets
-$\{\theta:\mathcal L(\theta)\le c\}$ of the loss of large networks appear to
-be path-connected for $c$ slightly above the minimum, so that different
-minima found by gradient descent can be joined by low-loss paths (mode
-connectivity).
+varies. A related observation concerns training: two minima of the loss
+$\mathcal L$ of a large network, found by gradient descent from different
+starting points, can often be joined by a path along which the loss stays
+low (mode connectivity). In other words, the two minima lie in the same path
+component (\cref{connectedness:sec:paths}) of a sublevel set
+$\{\theta:\mathcal L(\theta)\le c\}$, with $c$ slightly above the two minimal
+values.
 \end{mlthread}
 
 % =====================================================================
@@ -1229,7 +1355,8 @@ polygonal path, a finite concatenation of segments in $U$.
 
 \begin{proof}
 A path-connected set is connected (\cref{connectedness:thm:path-connected}).
-Conversely, let $U$ be open, connected and non-empty, and fix $a\in U$. Let
+The empty set is path-connected. Now let $U$ be open, connected and
+non-empty, and fix $a\in U$. Let
 $P$ be the set of the points of $U$ that are joined to $a$ by a polygonal
 path in $U$ (\cref{connectedness:fig:polygonal}). Then $a\in P$, by the
 constant path. We use that an open ball is convex: for $y,z\in\ball xr$ and
@@ -1269,7 +1396,7 @@ to $a$ (a reversed path) and then from $a$ to $y$.
   \node[bookaccent] at (0.5,1.1) {$U$};
   \coordinate (a) at (0.6,0.4); \coordinate (p1) at (1.7,0.45);
   \coordinate (p2) at (3.0,0.6); \coordinate (p3) at (4.1,0.5); \coordinate (x) at (4.6,1.2);
-  \foreach \c/\r in {p1/0.55,p2/0.45,p3/0.5} {\draw[bookdef,dashed] (\c) circle (\r);}
+  \foreach \c/\r in {p1/0.55,p2/0.35,p3/0.5} {\draw[bookdef,dashed] (\c) circle (\r);}
   \draw[very thick,bookpitfall] (a) -- (p1) -- (p2) -- (p3) -- (x);
   \foreach \c in {a,p1,p2,p3,x} {\fill (\c) circle (1.3pt);}
   \node[below left,font=\small] at (a) {$a$};
@@ -1280,9 +1407,10 @@ to $a$ (a reversed path) and then from $a$ to $y$.
 \caption{\Cref{connectedness:thm:open}: in an open connected set $U$ of the
 plane, a point $x$ is reached from $a$ by a polygonal path. The proof builds
 such paths one segment at a time: about each point of $U$ there is a ball
-contained in $U$ (dashed, about the vertices), and every point of the ball is
-joined to its centre by a segment inside the ball, because balls are
-convex.}
+contained in $U$ (dashed, about the three middle vertices), and every point
+of the ball is joined to the centre by a segment inside the ball, because
+balls are convex. (The segments drawn here are longer than the radii of the
+balls; they also stay in $U$.)}
 \label{connectedness:fig:polygonal}
 \end{minipage}
 \end{figure}
@@ -1291,28 +1419,33 @@ The hypothesis that $U$ is open cannot be dropped: the topologist's sine
 curve $S$ is a connected subset of $\R^2$ that is closed, and not
 path-connected.
 
-The proof uses that $U$ is \emph{locally path-connected}: every point has
-arbitrarily small path-connected neighbourhoods (here, balls). This is
-stronger than local connectedness (remark ``Components of open sets are open
-in a locally connected space'',
-p.~\pageref{connectedness:rem:open-components}), since path-connected sets
-are connected. In every
-locally path-connected space $X$, the components and the path components
-coincide, and they are open:
-\begin{itemize}
-  \item \emph{A path component $P$ is open.} A point $x\in P$ has a
-        path-connected neighbourhood $N$. Every point of $N$ is joined to
-        $x$ by a path, so it is in the path component of $x$: $N\subset P$.
-        Thus $P$ is a neighbourhood of each of its points.
-  \item \emph{A path component $P$ is closed.} Its complement is the union
-        of the other path components, which are open.
-  \item \emph{The component $C$ of a point $x$ is the path component $P$ of
-        $x$.} The set $P$ is path-connected, hence connected
-        (\cref{connectedness:thm:path-connected}), and contains $x$; so
-        $P\subset C$. By the first two items, $P$ is clopen in $X$, so $P=P\cap C$ is
-        a non-empty clopen subset of the connected space $C$; hence $P=C$
-        (\cref{connectedness:prop:criteria}~(ii)).
-\end{itemize}
+The proof uses that $U$ is locally path-connected: a space $X$ is
+\emph{locally path-connected} if every neighbourhood of every point $x\in X$
+contains a path-connected neighbourhood of $x$ (in $U$, a ball). Such a space
+is locally connected, since path-connected sets are connected.
+
+\begin{proposition*}[Components and path components]
+\pagelabel{connectedness:prop:path-components}
+In a locally path-connected space $X$, the components and the path components
+coincide, and they are open.
+\end{proposition*}
+
+\begin{proof}
+\emph{A path component $P$ is open.} A point $x\in P$ has a
+path-connected neighbourhood $N$. Every point of $N$ is joined to
+$x$ by a path, so it is in the path component of $x$: $N\subset P$.
+Thus $P$ is a neighbourhood of each of its points; therefore $P$ is open.
+
+\emph{A path component $P$ is closed.} Its complement is the union
+of the other path components, which are open.
+
+\emph{The component $C$ of a point $x$ is the path component $P$ of
+$x$.} The set $P$ is path-connected, hence connected
+(\cref{connectedness:thm:path-connected}), and contains $x$; so
+$P\subset C$. By the first two steps, $P$ is clopen in $X$, so $P=P\cap C$ is
+a non-empty clopen subset of the connected space $C$; hence $P=C$
+(\cref{connectedness:prop:criteria}~(ii)).
+\end{proof}
 
 % =====================================================================
 \begin{sources}
@@ -1347,7 +1480,8 @@ and fixed point theorems (4.36--4.37) and closures (4.38).
   \item Components are maximal connected sets; they are closed and partition
         the space.
   \item Path-connected implies connected, not conversely (topologist's sine
-        curve); open connected subsets of $\R^n$ are polygonally connected.
+        curve); in an open connected subset of $\R^n$, any two points are
+        joined by a polygonal path.
 \end{itemize}
 \end{chaptersummary}
 
@@ -1382,6 +1516,7 @@ circle.} (So at any moment there are two opposite points on the equator with
 the same temperature.)
 \end{exercise}
 
+\Needspace{7\baselineskip}
 \begin{exercise}[Components of $\mathrm{GL}_n$]
 \label{connectedness:exr:gl}
 Show that the set of invertible $2\times2$ real matrices with positive
