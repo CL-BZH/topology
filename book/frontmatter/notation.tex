@@ -1,0 +1,204 @@
+\chapter*{Notation}
+\addcontentsline{toc}{chapter}{Notation}
+\markboth{Notation}{Notation}
+
+The tables list the signs that are used in more than one section, each with
+the place where it is introduced. A sign that is not listed is defined in the
+chapter where it occurs, and a letter that takes another meaning in one
+chapter or in one proof is defined again there.
+
+A prime marks a second object of the same kind, as in $a$ and $a'$ or
+$\norm\cdot$ and $\norm\cdot'$; only after the name of a function of one real
+variable is it the derivative. For numbers and functions, the words
+\emph{increasing} and \emph{decreasing} exclude equal values, and
+\emph{non-decreasing} and \emph{non-increasing} allow them; a sequence of sets
+is \emph{decreasing} when $F_1\supset F_2\supset\cdots$, equal sets allowed.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}%
+  >{\raggedright\arraybackslash}p{8.0cm}%
+  >{\raggedright\arraybackslash}p{3.7cm}@{}}
+\toprule
+\multicolumn{3}{@{}l}{\emph{Numbers, sets and maps}}\\
+\midrule
+$\N$, $\Z$, $\Q$, $\R$, $\C$
+  & the integers $1,2,3,\dots$ ($0$ is not in $\N$); all the integers; the
+    rational, real and complex numbers
+  & standard\\
+$\K$, $\bar z$
+  & $\R$ or $\C$, the scalars of a vector space; the complex conjugate of
+    the number $z$
+  & \cref{metric-spaces:sec:norms}; \cref{metric-spaces:ex:real-line}\\
+$\lfloor t\rfloor$, $\log t$
+  & the largest integer $\le t$; the natural logarithm
+  & standard\\
+$[-\infty,+\infty]$
+  & the extended line, with $\sup\varnothing=-\infty$ and
+    $\inf\varnothing=+\infty$
+  & \cref{distance:sec:sup-inf}\\
+$A\subset B$, $\Pow(X)$
+  & $A$ is contained in $B$, or equal to $B$; the set of all subsets of $X$
+  & \cref{sets:thm:cantor}\\
+$A^c$, $X\setminus A$
+  & the complement of $A$ in $X$; the first sign is used in
+    \cref{ch:closure-interior,ch:open-closed,ch:convergence}
+  & \cref{ch:closure-interior}\\
+$f(A)$, $f^{-1}(B)$, $f|_S$
+  & the image of $A$; the preimage of $B$, for any map $f$; the restriction
+    of $f$ to $S$
+  & \cref{sets:sec:maps}; \cref{continuity:prop:composition}\\
+$\id$, $f^n$
+  & the identity map; the $n$-th iterate $f\circ\dots\circ f$
+  & \cref{uniform-continuity:sec:contractions}\\
+$\ind_A$
+  & the indicator function of $A$: $1$ on $A$ and $0$ outside
+  & \cref{continuity:ex:local}\\
+$[x]$, $X/{\sim}$
+  & the equivalence class of $x$; the set of the classes, and from
+    \cref{ch:quotients} on this set with the quotient topology
+  & \cref{metric-spaces:def:quotient}; \cref{quotients:sec:quotient}\\
+$X/A$, $X/G$
+  & the space $X$ with the subset $A$ collapsed to a point; the orbit space of
+    a group $G$. $\R/\Z$ and $\R/\Q$ are orbit spaces
+  & \cref{quotients:sec:quotient}; \cref{quotients:ex:groups}\\
+$\prod_iX_i$, $X^I$, $\pi_i$
+  & the product of the sets $X_i$; the product of copies of $X$, that is, the
+    set of all maps $I\to X$; the projection on the factor number $i$
+  & \cref{products:sec:product}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}%
+  >{\raggedright\arraybackslash}p{8.0cm}%
+  >{\raggedright\arraybackslash}p{3.7cm}@{}}
+\toprule
+\multicolumn{3}{@{}l}{\emph{Metric spaces}}\\
+\midrule
+$(X,d)$, $(Y,e)$
+  & metric spaces. The letter $e$ is also the number $2.718\dots$, as in
+    $e^x$
+  & \cref{metric-spaces:def:metric}\\
+$\norm x_p$, $d_p$, $\inner xy$
+  & the $p$-norm on $\K^n$ and its metric; an inner product
+  & \cref{metric-spaces:cor:p-metrics,metric-spaces:def:inner}\\
+$d_\infty$, $\norm f_\infty$, $d_1$, $\norm f_1$
+  & for functions: the supremum metric and norm, the integral metric and norm
+  & \cref{metric-spaces:def:sup-metric,metric-spaces:prop:integral-metric}\\
+$\mu_p$
+  & the product metric on $X_1\times\dots\times X_n$ made with the $p$-norm
+  & \cref{metric-spaces:thm:product}\\
+$\dist(x,A)$, $\dist(A,B)$, $\diam A$
+  & the distance from a point to a set and between two sets; the diameter
+  & \cref{distance:def:dist,distance:def:dist-sets,distance:def:diameter}\\
+$\operatorname{iso}(S)$, $\operatorname{acc}(S)$
+  & the isolated points and the accumulation points of $S$
+  & \cref{distance:def:isolated}\\
+$\ball xr$, $\cball xr$, $S(x;r)$
+  & the open ball, the closed ball and the sphere of centre $x$ and radius
+    $r$; the metric can be an index, as in $B_d(x;r)$
+  & \cref{open-closed:def:balls}\\
+$(x_n)$, $T_m$, $x^{(k)}$
+  & a sequence; its tail $\{x_n:n\ge m\}$; the term number $k$ of a sequence
+    of points that have coordinates
+  & \cref{convergence:sec:convergent}\\
+$e^{(m)}$
+  & the sequence with $1$ in position $m$ and $0$ elsewhere
+  & \cref{boundedness:ex:sequence-spaces}\\
+$\Bnd(S,Y)$, $\Bnd(S)$
+  & the bounded maps $S\to Y$ and the bounded functions $S\to\R$, with
+    $d_\infty$
+  & \cref{boundedness:def:bounded-functions}\\
+$\ell^\infty$, $c$, $c_0$
+  & the bounded, the convergent real sequences, and those with limit $0$
+  & \cref{boundedness:ex:sequence-spaces}\\
+$\Cont(X,Y)$, $\Cont_b(X,Y)$, $\Cont[a,b]$
+  & the continuous maps $X\to Y$; the bounded ones; the continuous functions
+    $[a,b]\to\R$. Without $Y$, the values are real
+  & \cref{continuity:def:cb}; \cref{metric-spaces:prop:integral-metric}\\
+$\mathcal F(X)$, $h(A,B)$
+  & the non-empty closed bounded subsets of $X$; their Hausdorff distance
+  & \cref{boundedness:def:hausdorff}\\
+$N(S,\eps)$
+  & the covering number of $S$: the smallest size of an $\eps$-net
+  & \cref{boundedness:def:totally-bounded}\\
+$\operatorname{Lip}(f)$, $\norm T$
+  & the smallest Lipschitz constant of $f$; the operator norm of a linear map
+  & \cref{uniform-continuity:def:lipschitz,uniform-continuity:def:operator-norm}\\
+$\hat X$
+  & the completion of $X$
+  & \cref{completeness:def:completion}\\
+$K$
+  & the Cantor set in \cref{ch:closure-interior,ch:boundedness,ch:fixed-points-baire};
+    in \cref{ch:metric-compactness} and in Part~II, mostly a compact set
+  & \cref{closure-interior:def:cantor}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}%
+  >{\raggedright\arraybackslash}p{8.0cm}%
+  >{\raggedright\arraybackslash}p{3.7cm}@{}}
+\toprule
+\multicolumn{3}{@{}l}{\emph{Metric and topological spaces}}\\
+\midrule
+$\cl A$, $\interior A$, $\bd A$
+  & the closure, the interior and the boundary of $A$; a bar over a number is
+    the complex conjugate. The space can be named, as in $\cl A^X$,
+    $\operatorname{Int}_XA$, $\bd_XA$
+  & \cref{closure-interior:def:cl-int,topological-spaces:def:closure}\\
+$X\cong Y$
+  & $X$ and $Y$ are homeomorphic
+  & \cref{continuous-maps:def:homeomorphism}\\
+$S^n$, $D^n$, $\R P^n$
+  & the unit sphere of $\R^{n+1}$, the closed unit ball of $\R^n$ and the
+    projective space, for the Euclidean norm
+  & \cref{continuous-maps:sec:euclidean}; p.~\pageref{quotients:ex:spheres}\\
+$\mathrm{GL}_n(\R)$
+  & the invertible real $n\times n$ matrices
+  & \cref{connectedness:ex:components}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Topological spaces}}\\
+\midrule
+$\topo$, $\topo_A$
+  & a topology; the topology of the subspace $A$
+  & \cref{topological-spaces:def:topology,topological-spaces:def:subspace}\\
+$\nbhd(x)$
+  & the set of the neighbourhoods of $x$
+  & \cref{topological-spaces:def:neighbourhood}\\
+$\mathcal B$, $\mathcal B_x$, $\mathcal S$
+  & a base, a neighbourhood base at $x$, a subbase; with a set in parentheses,
+    $\Bnd(S)$ is still the space of bounded functions
+  & \cref{bases-neighbourhoods:def:base,bases-neighbourhoods:def:nbhd-base,bases-neighbourhoods:def:subbase}\\
+$\R_\ell$
+  & the Sorgenfrey line
+  & \cref{bases-neighbourhoods:sec:sorgenfrey}\\
+$(x_\alpha)_{\alpha\in D}$
+  & a net, indexed by a directed set $D$
+  & \cref{convergence-nets:def:net}\\
+$\mathcal F$
+  & a filter in \cref{ch:convergence-nets,ch:compactness}, a family of maps in
+    \cref{ch:function-spaces}
+  & \cref{convergence-nets:def:filter}\\
+$X^*$
+  & the one-point compactification of $X$; on a point, as in $x^*$, the star
+    marks a fixed point or a nearest point
+  & \cref{compactness:def:alexandroff}\\
+$T_1$, (T1)
+  & $T_1$ is a separation axiom; (T1), (T2) and (T3), in parentheses, are the
+    axioms of a topology
+  & \cref{separation:def:axioms,topological-spaces:def:topology}\\
+$\ell(\gamma)$
+  & the length of the path $\gamma$
+  & \cref{function-spaces:def:length}\\
+\bottomrule
+\end{tabular}
+\end{center}
