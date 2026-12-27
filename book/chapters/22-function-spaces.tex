@@ -824,7 +824,7 @@ isometry of this set onto $\cball{y_0}R$.
         family is bounded but not equicontinuous at $1$ (example~(b) after
         \cref{function-spaces:def:equicontinuous}): condition (i) fails
         (\cref{function-spaces:fig:not-equi}).
-  \item \emph{A compact set of functions.} Let $\mathcal F$ be the set of
+  \item \emph{A relatively compact set of functions.} Let $\mathcal F$ be the set of
         $f\in\Cont^1[0,1]$ with $\abs{f(0)}\le1$ and $\abs{f'(x)}\le1$ for
         all $x$. By the mean value theorem these functions are
         $1$-Lipschitz, so $\mathcal F$ is contained in the compact set of
@@ -2245,8 +2245,8 @@ inside the band; here $\norm{\psi-g}_\infty\approx0.079$.}
 \emph{Separating points is necessary.} If there is a pair $x\ne y$ with
 $f(x)=f(y)$ for all $f\in\mathcal A$, then the uniform limits $f$ of members of
 $\mathcal A$ also satisfy $f(x)=f(y)$. A continuous function $g$ with
-$g(x)\ne g(y)$, which exists by Urysohn's lemma (\cref{separation:thm:urysohn}), is then not
-in $\overline{\mathcal A}$. On $[-1,1]$ the polynomials in $t^2$
+$g(x)\ne g(y)$, which exists by Urysohn's lemma
+(\cref{separation:thm:urysohn}), is then not in $\overline{\mathcal A}$. On $[-1,1]$ the polynomials in $t^2$
 form an algebra with the constants that does not separate $t\ne0$ from $-t$;
 its closure is the set of even continuous functions
 (\cref{function-spaces:exr:even}).
@@ -2618,8 +2618,9 @@ can approximate $\cos$ uniformly on every interval $[\alpha,\beta]$ by linear
 combinations of functions $t\mapsto\sigma(wt+b)$ gives a universal class. The
 general theorem (Leshno, Lin, Pinkus and Schocken, ``Multilayer feedforward
 networks with a nonpolynomial activation function can approximate any
-function'', \emph{Neural Networks} 6, 1993) says that, for a continuous
-activation $\sigma$, $\mathcal N_\sigma$ is dense in $\Cont(K)$ for every
+function'', \emph{Neural Networks} 6, 1993, 861--867) is stated for a class of
+activations that contains the continuous ones. For a continuous activation
+$\sigma$ it says that $\mathcal N_\sigma$ is dense in $\Cont(K)$ for every
 compact $K\subset\R^n$ if and only if $\sigma$ is not a polynomial. The ``only
 if'' part is elementary: if $\sigma$ is a polynomial of degree $d$, each unit
 $\sigma(w\cdot x+b)$ is a polynomial of degree at most $d$ in $x_1,\dots,x_n$,
@@ -2630,11 +2631,96 @@ closed, \cref{metric-compactness:thm:norms}, and $\Cont(K)$ is
 infinite-dimensional: the powers $1,x_1,x_1^2,\dots$ are linearly independent),
 so it is not dense.
 
+How many units are needed? For the $1$-Lipschitz functions on the cube
+$[0,1]^n$ (for the Euclidean distance) the number of ReLU units grows
+exponentially with the dimension $n$, already for the error $\frac12$. The
+reason is a count: on the $2^n$ vertices of the cube these functions take every
+combination of signs, and networks with $N$ units take only a limited number of
+combinations.
+
+\begin{proposition*}[Lipschitz functions need many units]
+\pagelabel{function-spaces:prop:units}
+Let $n,N\in\N$. Suppose that for every $1$-Lipschitz function
+$f\colon[0,1]^n\to\R$ there is a function $q$ computed by a network with one
+hidden layer of $N$ ReLU units such that $\abs{f-q}<\frac12$ on $[0,1]^n$. Then
+\[
+  N\ge\frac{2^n}{2n^2+n+1} .
+\]
+\end{proposition*}
+
+\begin{proof}
+If a real function $h$ has no zero on a finite set $P$, its \emph{sign vector}
+on $P$ is the family of the signs of the numbers $h(p)$, $p\in P$.
+
+\emph{Step 1: sign vectors of a linear space.} We show: \emph{if $V$ is a
+linear space of real functions on a set $P$ of $M\ge1$ points, and $\dim V\le
+D$ with $D\ge1$, then the functions of $V$ without zeros have at most
+$2M^{D-1}$ sign vectors on $P$.} The proof is by induction on $M$. For $M=1$
+there are at most two sign vectors, and $2M^{D-1}=2$. Let $M\ge2$, let $p\in
+P$ and $P'=P\setminus\{p\}$. Leaving out the sign at $p$, each sign vector on
+$P$ gives one on $P'$. A sign vector $s$ on $P'$ is obtained at most twice, and
+it is obtained twice only if there are $f,g\in V$ that both have the signs $s$
+on $P'$, with $f(p)>0>g(p)$. Then
+\[
+  h=f(p)\,g-g(p)\,f\in V
+\]
+is a combination of $f$ and $g$ with positive coefficients, so $h$ also has the
+signs $s$ on $P'$; and $h(p)=0$. So $s$ is a sign vector on $P'$ of a member of
+the space $V_0=\{h\in V:h(p)=0\}$, which has dimension at most $D-1$ because
+$f\in V\setminus V_0$. If $D=1$, then $V_0=\{0\}$ has no sign vector on $P'$;
+so no $s$ is obtained twice, and by the induction hypothesis there are at most
+$2(M-1)^0=2$ sign vectors on $P$. If $D\ge2$, the induction hypothesis for $V$
+and for $V_0$ on $P'$ gives at most
+\[
+  2(M-1)^{D-1}+2(M-1)^{D-2}=2(M-1)^{D-2}\,M\le2M^{D-1}
+\]
+sign vectors on $P$.
+
+\emph{Step 2: Lipschitz functions take all sign vectors.} Let $P=\{0,1\}^n$,
+the set of the $M=2^n$ vertices of the cube. Give each vertex $p$ one of the
+values $\frac12$ and $-\frac12$, called $f(p)$, in any way. Two distinct
+vertices $p$, $p_1$ are at distance at least $1$, so
+$\abs{f(p)-f(p_1)}\le1\le\norm{p-p_1}$: $f$ is $1$-Lipschitz on $P$, and it
+extends to a $1$-Lipschitz function on $[0,1]^n$
+(\cref{separation:exr:mcshane}). By assumption some network with $N$ units
+computes a $q$ with $\abs{f-q}<\frac12$; so $q(p)$ is not $0$ and has the sign
+of $f(p)$ at each vertex. Therefore the networks with $N$ units take all the
+$2^M$ sign vectors on $P$.
+
+\emph{Step 3: networks take few sign vectors.} Call $A=\{p\in P:w\cdot
+p+b>0\}$ the active set of the unit $\rho(w\cdot x+b)$. As $P$ is finite, there
+is $\delta>0$ with $w\cdot p+b>\delta$ for all $p\in A$. The function $w\cdot
+p+b-\delta$ is then positive on $A$ and negative on $P\setminus A$: it has no
+zero on $P$, and its sign vector determines $A$. The functions $p\mapsto w\cdot
+p+a$ on $P$, with $w\in\R^n$ and $a\in\R$, form a linear space of dimension at
+most $n+1$; therefore, by Step~1, there are at most $2M^n$ active sets. A
+network whose units have the active sets $A_1,\dots,A_N$ computes at the vertices
+\[
+  q(p)=\sum_{j=1}^N\ind_{A_j}(p)\,\bigl(c_jw_j\cdot p+c_jb_j\bigr),
+  \qquad p\in P .
+\]
+For fixed $A_1,\dots,A_N$ these functions lie in a linear space of dimension at
+most $N(n+1)$, spanned by the functions $\ind_{A_j}(p)\,p_i$ and
+$\ind_{A_j}(p)$; therefore, by Step~1, they have at most $2M^{N(n+1)-1}$ sign
+vectors. There are at most $(2M^n)^N$ choices of $A_1,\dots,A_N$.
+
+\emph{Step 4: comparison.} By Steps~2 and~3, $2^M\le(2M^n)^N\cdot
+2M^{N(n+1)-1}$. With $M=2^n$, comparing the exponents of $2$ gives
+\[
+  2^n\le N(1+n^2)+1+n\bigl(N(n+1)-1\bigr)=N(2n^2+n+1)+1-n\le N(2n^2+n+1).
+  \qedhere
+\]
+\end{proof}
+
+For $n=20$ the bound is $2^{20}/821>1277$, so at least $1278$ units are needed;
+for $n=50$ it is $2^{50}/5051>2\cdot10^{11}$.
+
 \begin{mlthread}[What universal approximation does not say]
 Density of $\mathcal N_\sigma$ is an existence statement on a compact set.
-It gives no bound on the number $N$ of units (with ReLU units, for a fixed
-small error, in the worst case over the $1$-Lipschitz targets on $[0,1]^n$,
-the number needed grows exponentially with $n$), says nothing about whether
+It gives no bound on the number $N$ of units (with ReLU units, in the worst case
+over the $1$-Lipschitz targets on $[0,1]^n$, the number needed grows
+exponentially with $n$, by the proposition ``Lipschitz functions need many
+units'', p.~\pageref{function-spaces:prop:units}), says nothing about whether
 gradient descent finds the parameters, and nothing about behaviour outside $K$
 or about generalization from finitely many samples. The compactness results of
 the first half of the chapter enter on that side: on a compact metric space, the
@@ -2657,9 +2743,11 @@ parametrization (12.9.5--12.9.7) and the shortest path theorem (12.9.8), and
 his Q\,12.15 is the length bound for Lipschitz paths. He does not treat
 Stone--Weierstrass.
 
-\textbf{López.} Function spaces appear in worked exercises only: $\Cont([0,1])$
-with the distances $d_\infty$ and $d_1$ (Exercises~4.4--4.7), the supremum
-distance and uniform convergence (4.29). He does not treat the Arzelà--Ascoli
+\textbf{López.} Function spaces appear in worked exercises only: among them
+$\Cont([0,1])$ with the distances $d_\infty$ and $d_1$ (Exercises~4.4--4.7),
+the supremum distance and uniform convergence (4.29), the bounded continuous
+maps as a closed set of bounded maps (5.17) and monotone convergence on a
+compact space, Dini's theorem (9.24). He does not treat the Arzelà--Ascoli
 and Stone--Weierstrass theorems.
 
 \textbf{McCluskey \& McMaster} do not treat function spaces.
