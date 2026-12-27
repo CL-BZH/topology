@@ -175,9 +175,9 @@ $\{a,b,c\}$ and two families that fail one axiom each.
     \draw[thick,bookaccent] (0,0) circle (0.28);
     \draw[thick,bookexample,rounded corners=8pt] (-0.42,-0.7) rectangle (1.42,0.42);
     \draw[thick,rounded corners=10pt] (-0.62,-0.95) rectangle (2.62,0.66);
-    \fill (0,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$a$};
-    \fill (1,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$b$};
-    \fill (2,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$c$};
+    \fill (0,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small,text height=1.6ex] {$a$};
+    \fill (1,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small,text height=1.6ex] {$b$};
+    \fill (2,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small,text height=1.6ex] {$c$};
     \node[font=\small,bookdef,align=center] at (1,-1.3) {topology};
   \end{scope}
   \begin{scope}[xshift=4.3cm]
@@ -185,27 +185,27 @@ $\{a,b,c\}$ and two families that fail one axiom each.
     \draw[thick,bookdef] (1,0) circle (0.28);
     \draw[thick,bookexample,rounded corners=8pt] (-0.42,-0.7) rectangle (1.42,0.42);
     \draw[thick,rounded corners=10pt] (-0.62,-0.95) rectangle (2.62,0.66);
-    \fill (0,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$a$};
-    \fill (1,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$b$};
-    \fill (2,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$c$};
+    \fill (0,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small,text height=1.6ex] {$a$};
+    \fill (1,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small,text height=1.6ex] {$b$};
+    \fill (2,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small,text height=1.6ex] {$c$};
     \node[font=\small,bookdef,align=center] at (1,-1.3) {topology};
   \end{scope}
   \begin{scope}[yshift=-2.8cm]
     \draw[thick,bookaccent] (0,0) circle (0.28);
     \draw[thick,bookdef] (1,0) circle (0.28);
     \draw[thick,rounded corners=10pt] (-0.62,-0.95) rectangle (2.62,0.66);
-    \fill (0,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$a$};
-    \fill (1,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$b$};
-    \fill (2,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$c$};
+    \fill (0,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small,text height=1.6ex] {$a$};
+    \fill (1,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small,text height=1.6ex] {$b$};
+    \fill (2,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small,text height=1.6ex] {$c$};
     \node[font=\small,bookpitfall,align=center] at (1,-1.5) {not a topology:\\$\{a\}\cup\{b\}$ missing};
   \end{scope}
   \begin{scope}[xshift=4.3cm,yshift=-2.8cm]
     \draw[thick,bookexample,rounded corners=8pt] (-0.42,-0.7) rectangle (1.42,0.42);
     \draw[thick,bookkey,rounded corners=8pt] (0.58,-0.8) rectangle (2.42,0.5);
     \draw[thick,rounded corners=10pt] (-0.62,-0.95) rectangle (2.62,0.66);
-    \fill (0,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$a$};
-    \fill (1,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$b$};
-    \fill (2,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small] {$c$};
+    \fill (0,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small,text height=1.6ex] {$a$};
+    \fill (1,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small,text height=1.6ex] {$b$};
+    \fill (2,0) circle (1.5pt) node[below=13pt,inner sep=1pt,font=\small,text height=1.6ex] {$c$};
     \node[font=\small,bookpitfall,align=center] at (1,-1.5) {not a topology:\\$\{a,b\}\cap\{b,c\}$ missing};
   \end{scope}
 \end{tikzpicture}
@@ -396,7 +396,8 @@ plane.
   \fill (6.6,1.0) circle (1.4pt) node[below=2pt,font=\small] {$z$};
   \node[bookpitfall,font=\small] at (6.6,1.78) {$W$};
 \end{tikzpicture}
-\caption{A set $A$ of the plane (shaded) and three points. The open disc $U$
+\caption{A set $A$ of the plane (shaded; the dashed blue curve is not part of
+$A$) and three points. The open disc $U$
 (green) contains $x$ and lies in $A$: $x\in\interior A$. Every open set
 containing $y$, like the disc $V$ (orange), meets both $A$ and its
 complement: $y\in\bd A$. The open disc $W$ (red) contains $z$ and misses
@@ -913,7 +914,8 @@ not open in $\R$, the set $[0,1)$ is open in $A$ and not open in $\R$
 (\cref{topological-spaces:fig:subspace}). For $A=(0,2)$, which is not closed
 in $\R$, the set $(0,1]=[-1,1]\cap A$ is closed in $A$ and not closed in
 $\R$. Interiors do not behave like closures in (ii):
-$\operatorname{Int}_AS\supset\interior S\cap A$, and the inclusion can be
+$\operatorname{Int}_AS\supset\interior S\cap A=\interior S$ (the equality
+holds because $\interior S\subset S\subset A$), and the inclusion can be
 strict (\cref{topological-spaces:exr:subspace-interior}).
 \end{pitfall}
 
@@ -1048,7 +1050,7 @@ disagree about them. On $\R$, the metrics $d(x,y)=\abs{x-y}$ and
 $e=\min\{d,1\}$ induce the same topology
 (\cref{open-closed:ex:same-topology}); for $d$ the set $\R$ is unbounded,
 and for $e$ it has diameter $1$. The notions of Part~I that survive are
-those of the first block of the table at the end of
+those of the first three rows of the table at the end of
 \cref{ch:equivalent-metrics}.
 \end{pitfall}
 
