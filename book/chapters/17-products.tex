@@ -7,9 +7,9 @@
 For finitely many factors, the product topology is the obvious one: open
 rectangles, or products of open sets, form a base, and on $\R^n$ it is the
 Euclidean topology. For infinitely many factors there are two candidates.
-The \emph{box topology} takes all products of open sets; the \emph{product
-topology} only those that are unrestricted in all but finitely many
-coordinates. The product topology is the right one: it is the coarsest
+The \emph{box topology} takes as a base all the products $\prod_iU_i$ of open
+sets; the \emph{product topology} only those with $U_i$ equal to the whole
+factor for all but finitely many $i$. The product topology is the right one: it is the coarsest
 topology making all coordinate maps continuous, convergence in it is
 convergence coordinate by coordinate, and it is the topology for which
 Tychonoff's theorem holds (\cref{ch:compactness}). On the set $\R^S$ of all
@@ -36,6 +36,14 @@ You will learn:
 \label{products:sec:product}
 % =====================================================================
 
+Two points of $\R^2$ are close when their first coordinates are close and
+their second coordinates are close, and the open rectangles $U\times V$ are
+enough to describe all the open sets. We want a topology of this kind on every
+product of topological spaces, also when there are infinitely many factors:
+the open sets of the factors are given, and the open sets of the product have
+to be built from them. One requirement will be our guide: a point of the
+product should converge exactly when each of its coordinates converges.
+
 Let $(X_i)_{i\in I}$ be a family of topological spaces. Their product
 $\prod_iX_i$ is the set of families $x=(x_i)_{i\in I}$ with $x_i\in X_i$ for
 every $i\in I$; the element $x_i$ is the \emph{$i$-th coordinate} of $x$, and
@@ -58,6 +66,24 @@ $x_i\in A_i$ for every $i$. For one index $j$ and a set $U\subset X_j$,
 \end{equation}
 the preimage $\pi_j^{-1}(U)$ restricts the coordinate $j$ and leaves all
 the other coordinates free.
+For instance, in $\R^\N$ the set $\pi_2^{-1}((0,1))=\R\times(0,1)\times\R
+\times\R\times\cdots$ consists of the sequences $x$ with $0<x_2<1$.
+
+There are two natural ways to build open sets of the product from open sets of
+the factors.
+\begin{itemize}
+  \item \emph{First idea}: imitate the open rectangles, and take as a base all
+        the products $\prod_iU_i$ of open sets $U_i\subset X_i$.
+  \item \emph{Second idea}: ask only that every projection be continuous, that
+        is, that every set $\pi_j^{-1}(U)$ with $U$ open in $X_j$ be open, and
+        take the coarsest topology with this property.
+\end{itemize}
+For finitely many factors the two ideas give the same topology
+(\cref{products:prop:base}). For infinitely many factors the first one gives in
+general many more open sets, and \cref{products:ex:box} shows that they are too
+many: coordinatewise convergence no longer implies convergence. The second idea
+is the initial topology of \cref{ch:continuous-maps}, so we know already that
+it defines a topology. For the first one, this has to be proved.
 
 \begin{proposition*}[Products of open sets form a base]
 \pagelabel{products:prop:box-base}
@@ -138,6 +164,82 @@ the basic set $U\times V$ (orange).}
 \label{products:fig:strips}
 \end{figure}
 
+\begin{example*}[A product with four points]
+\pagelabel{products:ex:four-points}
+Let $S=\{0,1\}$ be the Sierpiński space, with the open sets $\varnothing$,
+$\{1\}$ and $S$ (\cref{topological-spaces:ex:topologies}). The product
+$S\times S$ has the four points $(0,0),(1,0),(0,1),(1,1)$. We find all its open
+sets, from the definition.
+\begin{itemize}
+  \item \emph{Subbase.} The preimages of $\varnothing$ and of $S$ are
+        $\varnothing$ and $S\times S$. The preimages of $\{1\}$ are the two
+        strips
+        \[
+          \pi_1^{-1}(\{1\})=\{1\}\times S=\{(1,0),(1,1)\},\qquad
+          \pi_2^{-1}(\{1\})=S\times\{1\}=\{(0,1),(1,1)\}.
+        \]
+  \item \emph{Finite intersections.} The two strips give one new set,
+        $(\{1\}\times S)\cap(S\times\{1\})=\{1\}\times\{1\}=\{(1,1)\}$.
+  \item \emph{Unions.} The two strips give one new set, the union
+        $(\{1\}\times S)\cup(S\times\{1\})$, which contains every point
+        except $(0,0)$.
+\end{itemize}
+\begin{keeptogether}
+So $S\times S$ has the six open sets of \cref{products:fig:four-points}, out of
+its $2^4=16$ subsets. The union of the two strips is open and is not a product:
+a product $A\times B$ that contains $(1,0)$ and $(0,1)$ has $0,1\in A$ and
+$0,1\in B$, so $A\times B=S\times S$. The first idea gives the same topology:
+the products of two open sets of $S$ are the first five sets of the figure, and
+their unions give the sixth.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=0.95cm,every node/.style={font=\scriptsize}]
+  \tikzset{member/.style={fill=bookaccent,draw=bookaccent},
+    other/.style={fill=white,draw=black!55},
+    blob/.style={fill=bookaccent!16,draw=bookaccent!60,rounded corners=5pt}}
+  % frame of one panel: axis labels and name
+  \newcommand{\panel}[2]{%
+    \node[below=5pt] at (0,0) {$0$}; \node[below=5pt] at (1,0) {$1$};
+    \node[left=8pt] at (0,0) {$0$}; \node[left=8pt] at (0,1) {$1$};
+    \node at (0.5,-0.95) {#1};
+    \foreach \p/\s in {#2} {\draw[\s] (\p) circle (2.4pt);}}
+  \begin{scope}
+    \panel{$\varnothing$}{{0,0}/other,{1,0}/other,{0,1}/other,{1,1}/other}
+  \end{scope}
+  \begin{scope}[xshift=2.42cm]
+    \draw[blob] (0.75,0.75) rectangle (1.25,1.25);
+    \panel{$\{1\}\times\{1\}$}{{0,0}/other,{1,0}/other,{0,1}/other,{1,1}/member}
+  \end{scope}
+  \begin{scope}[xshift=4.84cm]
+    \draw[blob] (0.75,-0.25) rectangle (1.25,1.25);
+    \panel{$\{1\}\times S$}{{0,0}/other,{1,0}/member,{0,1}/other,{1,1}/member}
+  \end{scope}
+  \begin{scope}[xshift=7.26cm]
+    \draw[blob] (-0.25,0.75) rectangle (1.25,1.25);
+    \panel{$S\times\{1\}$}{{0,0}/other,{1,0}/other,{0,1}/member,{1,1}/member}
+  \end{scope}
+  \begin{scope}[xshift=9.68cm]
+    \draw[blob] (-0.25,-0.25) rectangle (1.25,1.25);
+    \panel{$S\times S$}{{0,0}/member,{1,0}/member,{0,1}/member,{1,1}/member}
+  \end{scope}
+  \begin{scope}[xshift=12.1cm]
+    \draw[blob] (0.75,-0.25) -- (1.25,-0.25) -- (1.25,1.25) -- (-0.25,1.25)
+      -- (-0.25,0.75) -- (0.75,0.75) -- cycle;
+    \panel{union of the strips}{{0,0}/other,{1,0}/member,{0,1}/member,{1,1}/member}
+  \end{scope}
+\end{tikzpicture}
+\caption{The six open sets of $S\times S$, where $S=\{0,1\}$ has the open sets
+$\varnothing,\{1\},S$. The first coordinate is horizontal, the second one
+vertical; the points of each open set are the filled blue dots. The first five
+sets are products, the last one is not.}
+\label{products:fig:four-points}
+\end{figure}
+\end{keeptogether}
+\end{example*}
+
+The first idea never gives fewer open sets than the second one.
+
 \begin{proposition*}[The box topology is finer]
 \pagelabel{products:prop:box-finer}
 On every product $\prod_iX_i$ of topological spaces,
@@ -154,6 +256,11 @@ topology. The product topology is the coarsest topology containing this
 subbase (\cref{bases-neighbourhoods:prop:subbase}); therefore the product
 topology is contained in the box topology.
 \end{proof}
+
+By definition, an open set of the product topology is a union of finite
+intersections of strips. Such an intersection is again a product of open sets,
+and only finitely many of its factors are restricted. This is the form in which
+the product topology is used in almost every proof.
 
 \begin{proposition}[A base of the product topology]
 \label{products:prop:base}
@@ -207,11 +314,22 @@ base, and a \emph{basic neighbourhood} of a point $x$ is a basic set
 containing $x$. The basic neighbourhoods of $x$ form a neighbourhood base at
 $x$ (item ``From a base'',
 p.~\pageref{bases-neighbourhoods:par:nbhd-from-base}).
+For instance,
+\[
+  (0,1)\times\R\times(2,3)\times\R\times\R\times\cdots
+  =\{x\in\R^\N:0<x_1<1\text{ and }2<x_3<3\}
+\]
+is a basic set of $\R^\N$, with $U_1=(0,1)$, $U_3=(2,3)$ and $U_n=\R$ for all
+other $n$. The sequence $(\frac12,100,\frac52,100,100,\dots)$ belongs to it.
 
 \begin{pitfall}[A product of open sets need not be open]
 \phantomsection\label{products:pit:open-product}%
-With infinitely many factors, the box topology is in general strictly finer
-than the product topology. In $\R^\N$, the set
+A product of finitely many open sets is open, as $(0,1)\times(2,3)$ in $\R^2$.
+A product of infinitely many open sets $U_i$ is open too when $U_i=X_i$ for all
+but finitely many $i$, as the basic set of $\R^\N$ written above. But when
+infinitely many factors are restricted, the product can fail to be open: the
+box topology is in general strictly finer than the product topology. In
+$\R^\N$, the set
 \[
   C=\prod_{n\ge1}(-1,1)=\{x:\abs{x_n}<1\text{ for every }n\}
 \]
@@ -225,6 +343,87 @@ $z_m=2\in\R=U_m$, so $z\in\prod_nU_n$; but $\abs{z_m}=2\ge1$, so $z\notin
 C$. No basic neighbourhood of $0$ is contained in $C$; hence $C$ is not a
 neighbourhood of $0$ in the product topology.
 \end{pitfall}
+
+The difference between the two topologies is easiest to see on the smallest
+infinite product: two points in each factor.
+
+\begin{example*}[Sequences of $0$ and $1$]
+\pagelabel{products:ex:binary}
+Let $\{0,1\}$ have the discrete topology.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Finitely many factors.} In $\{0,1\}^3$, which has $8$ points,
+        every one-point set is a product of open sets; for instance
+        $\{(1,0,1)\}=\{1\}\times\{0\}\times\{1\}$. So every one-point set is
+        open, and every subset, as a union of one-point sets, is open: the
+        product is discrete, as one expects of a product of discrete spaces.
+  \item \emph{Infinitely many factors, product topology.} The points of
+        $\{0,1\}^\N$ are the sequences of $0$ and $1$. For such a sequence $x$
+        and $N\ge1$, let
+        \[
+          W_N(x)=\{z:z_n=x_n\text{ for }n=1,\dots,N\}
+          =\{x_1\}\times\dots\times\{x_N\}\times\{0,1\}\times\{0,1\}
+          \times\cdots,
+        \]
+        a basic neighbourhood of $x$. Every basic neighbourhood $\prod_nU_n$ of
+        $x$ contains one of these sets: choose $N$ with $U_n=\{0,1\}$ for all
+        $n>N$; a point $z\in W_N(x)$ has $z_n=x_n\in U_n$ for $n\le N$ and
+        $z_n\in\{0,1\}=U_n$ for $n>N$. So two sequences are close to each other
+        when they agree on a long beginning. The set $\{x\}$ is not open: every $W_N(x)$ contains a point $z\ne x$, for
+        instance the sequence that differs from $x$ in the coordinate $N+1$
+        only. Hence this infinite product of discrete spaces is \emph{not}
+        discrete.
+  \item \emph{Infinitely many factors, box topology.} Now
+        $\{x\}=\prod_n\{x_n\}$ is a product of open sets, so every one-point set
+        is open: the box topology on $\{0,1\}^\N$ is discrete. Let $e^{(k)}$ be
+        the sequence with $k$-th coordinate $1$ and all other coordinates $0$,
+        and let $0=(0,0,\dots)$. In the product topology $e^{(k)}\to0$, since
+        $e^{(k)}\in W_N(0)$ for every $k>N$. In the box topology the sequence
+        $(e^{(k)})$ does not converge to $0$, since the neighbourhood $\{0\}$ of
+        $0$ contains no $e^{(k)}$.
+\end{enumerate}
+\end{example*}
+
+\Needspace{13\baselineskip}
+The sequences of $0$ and $1$ can be drawn as infinite paths, and a basic
+neighbourhood $W_N(x)$ as the set of the paths with the same first $N$ steps
+(\cref{products:fig:binary}, for $N=2$).
+
+\begin{figure}[H]
+\begin{minipage}[c]{0.56\linewidth}
+\begin{tikzpicture}[x=0.93cm,y=1.05cm,every node/.style={font=\scriptsize}]
+  \fill[bookdef!18,rounded corners=4pt] (4.55,-1.8) -- (3.85,-3.75) -- (6.15,-3.75)
+    -- (5.45,-1.8) -- cycle;
+  \foreach \a/\b/\c/\d in {4/0/2/-1,4/0/6/-1,2/-1/1/-2,2/-1/3/-2,6/-1/5/-2,
+    6/-1/7/-2,1/-2/0.5/-3,1/-2/1.5/-3,3/-2/2.5/-3,3/-2/3.5/-3,5/-2/4.5/-3,
+    5/-2/5.5/-3,7/-2/6.5/-3,7/-2/7.5/-3} {\draw[black!55] (\a,\b) -- (\c,\d);}
+  \draw[very thick,bookaccent] (4,0) -- (6,-1) -- (5,-2);
+  \draw[very thick,bookdef] (4.5,-3) -- (5,-2) -- (5.5,-3);
+  \foreach \x/\y in {4/0,2/-1,6/-1,1/-2,3/-2,5/-2,7/-2,0.5/-3,1.5/-3,2.5/-3,
+    3.5/-3,4.5/-3,5.5/-3,6.5/-3,7.5/-3} {\fill (\x,\y) circle (1.5pt);}
+  \foreach \x in {0.5,1.5,2.5,3.5,4.5,5.5,6.5,7.5}
+    {\node at (\x,-3.4) {$\vdots$};}
+  \node[above left=-1pt] at (3,-0.5) {$0$};
+  \node[above right=-1pt] at (5,-0.5) {$1$};
+  \foreach \x in {1.5,5.5} {\node[above left=-2pt] at (\x,-1.5) {$0$};}
+  \foreach \x in {2.5,6.5} {\node[above right=-2pt] at (\x,-1.5) {$1$};}
+  \foreach \x in {0.75,2.75,4.75,6.75} {\node[left] at (\x,-2.45) {$0$};}
+  \foreach \x in {1.25,3.25,5.25,7.25} {\node[right] at (\x,-2.45) {$1$};}
+  \node[bookdef,font=\small] at (5,-4.05) {$W_2(x)$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.41\linewidth}
+\caption{The points of $\{0,1\}^\N$ as infinite paths that go down from the
+top: at step $n$ the path goes to the left if $x_n=0$ and to the right if
+$x_n=1$. For a sequence $x$ with $x_1=1$ and $x_2=0$ (blue steps), the set
+$W_2(x)$ consists of all the paths that begin with these two steps and go on
+in the green region.}
+\label{products:fig:binary}
+\end{minipage}
+\end{figure}
+
+We now show that the product topology satisfies the requirement of the
+beginning: maps into the product, and convergence in the product, can be
+studied one coordinate at a time.
 
 \begin{theorem}[Universal property]
 \label{products:thm:universal}
@@ -249,12 +448,15 @@ $\pi_j(B_\lambda)=\varnothing$. If $B_\lambda\ne\varnothing$, then
 $\pi_j(B_\lambda)=U^\lambda_j$: the inclusion
 $\pi_j(B_\lambda)\subset U^\lambda_j$ holds by the definition of
 $B_\lambda$; and for $t\in U^\lambda_j$, choose a point $b\in B_\lambda$
-and replace its $j$-th coordinate by $t$: the new point is in $B_\lambda$
-and its image under $\pi_j$ is $t$. In both cases $\pi_j(B_\lambda)$ is open
+and replace its $j$-th coordinate by $t$: the new point is in $B_\lambda$,
+and $\pi_j$ sends this new point to $t$. In both cases $\pi_j(B_\lambda)$ is open
 in $X_j$; therefore $\pi_j(W)$, a union of open sets, is open in $X_j$.
 
-\emph{Maps into the product.} This is \cref{continuous-maps:thm:initial},
-applied to the initial topology of the maps $\pi_i$.
+\emph{Maps into the product.} By \cref{continuous-maps:thm:initial}, a map $f$
+into a space with the initial topology of a family of maps is continuous if and
+only if the composition of $f$ with every map of the family is continuous. The
+product topology is the initial topology of the projections $\pi_i$, and these
+compositions are the components $f_i=\pi_i\circ f$.
 
 \emph{Nets.} The index of a net is written as an upper index, $x^\alpha$,
 because the lower index is used for the coordinates: $x^\alpha_i$ is the
@@ -283,9 +485,24 @@ $x^\alpha\to x$. (This is where finiteness is used: infinitely many
 thresholds $\alpha_m$ need not have a common upper bound.)
 \end{proof}
 
+For instance, the map $\R\to\R^2$, $t\mapsto(\cos t,\sin t)$, is continuous
+because $\cos$ and $\sin$ are, and the map
+\[
+  \R\to\R^\N,\qquad t\mapsto(t,t^2,t^3,\dots)
+\]
+is continuous because each component $t\mapsto t^n$ is. The theorem says nothing
+of this kind about maps \emph{out of} a product: a function of $(x,y)$ can be
+continuous in $x$ for each fixed $y$ and in $y$ for each fixed $x$ without being
+continuous on $\R^2$ (\cref{continuity:ex:local}~(d)).
+
 A sequence is a net indexed by $\N$, so the last statement contains: a
 sequence $(x^{(k)})_{k\ge1}$ converges to $x$ in the product if and only if
-$x^{(k)}_i\to x_i$ as $k\to\infty$, for every $i$. For the product $\R^S$
+$x^{(k)}_i\to x_i$ as $k\to\infty$, for every $i$. For instance, in $\R^\N$ the
+sequence of points $x^{(k)}=(\frac1k,\frac2k,\frac3k,\dots)$ converges to
+$(0,0,0,\dots)$, because $\frac nk\to0$ as $k\to\infty$ for each fixed $n$; it
+does not matter that each point $x^{(k)}$ has arbitrarily large coordinates.
+
+For the product $\R^S$
 of copies of $\R$ indexed by a set $S$, whose points are the functions
 $f\colon S\to\R$ and whose projections are the evaluations $f\mapsto f(s)$,
 the theorem reads: $f_\alpha\to f$ if and only if $f_\alpha(s)\to f(s)$ for
@@ -323,7 +540,9 @@ convergence.}
 \end{figure}
 
 \begin{pitfall}[Projections are open, but not closed in general]
-The hyperbola $H=\{(x,y)\in\R^2:xy=1\}$ is closed in $\R^2$: it is the
+The closed square $[0,1]\times[0,1]$ of $\R^2$ has the closed projection
+$\pi_1([0,1]\times[0,1])=[0,1]$, as one expects. But a projection does not send
+every closed set to a closed set. The hyperbola $H=\{(x,y)\in\R^2:xy=1\}$ is closed in $\R^2$: it is the
 preimage of the closed set $\{1\}$ under the continuous map $(x,y)\mapsto
 xy$. A real number $x$ is the first coordinate of a point of $H$ if and
 only if $xy=1$ for some $y$, that is, if and only if $x\ne0$ (then
@@ -332,9 +551,9 @@ $y=\frac1x$). So
   \pi_1(H)=\R\setminus\{0\},
 \]
 which is not closed in $\R$: the points $\frac1n$ belong to
-$\R\setminus\{0\}$ and converge to $0\notin\R\setminus\{0\}$. A closed set
-can have a non-closed projection (\cref{products:fig:hyperbola}; this is
-the example of \cref{continuity:ex:homeo}~(b)).
+$\R\setminus\{0\}$ and converge to $0\notin\R\setminus\{0\}$
+(\cref{products:fig:hyperbola}; this is the example of
+\cref{continuity:ex:homeo}~(b)).
 \end{pitfall}
 
 \begin{figure}[H]
@@ -364,12 +583,18 @@ point $(\frac12,2)$ of $H$ to $\frac12$.}
 \end{minipage}
 \end{figure}
 
+For finitely many metric spaces, Part~I has already defined the open sets of
+the product, by the metrics $\mu_p$: for example the distance
+$\mu_1(x,y)=\sum_id_i(x_i,y_i)$, where $d_i$ is the metric of $X_i$, or
+$\mu_\infty(x,y)=\max_id_i(x_i,y_i)$. The new definition agrees with the old
+one.
+
 \begin{proposition}[Finite products of metric spaces]
 \label{products:prop:metric}
 Let $X_1,\dots,X_n$ be metric spaces. For every $p\in[1,\infty]$, the product
 metric $\mu_p$ of \cref{metric-spaces:thm:product} induces the product
-topology on $X_1\times\dots\times X_n$. In particular, the product topology of $n$ copies of $\R$ is the
-Euclidean topology of $\R^n$.
+topology on $X_1\times\dots\times X_n$. In particular, the product topology of
+$n$ copies of $\R$ is the Euclidean topology of $\R^n$.
 \end{proposition}
 
 \begin{proof}
@@ -398,6 +623,10 @@ The open disc of $\R^2$ is open in the product $\R\times\R$ without being a
 product of two sets (``An open set that is not a product'',
 p.~\pageref{open-closed:ex:disc-not-product}): every open set of a product is
 a union of basic sets, but, like the disc, it need not be basic itself.
+
+We come back to infinitely many factors, and to the first idea. The box
+topology does not have the two properties of \cref{products:thm:universal}, and
+this is the reason why it is not chosen.
 
 \begin{example}[The box topology is too fine]
 \label{products:ex:box}
@@ -476,7 +705,14 @@ $x^{(k)}\to0$ coordinatewise.}
 \label{products:sec:properties}
 % =====================================================================
 
-\begin{proposition}
+Three facts are familiar in $\R^2$. The closure of the rectangle
+$(0,1)\times[2,3)$ is $[0,1]\times[2,3]$, the product of the closures. Two
+different points differ in at least one coordinate, so they can be separated by
+two disjoint strips. Each horizontal or vertical line is a copy of $\R$. The
+next proposition says that these facts hold in every product, with infinitely
+many factors too.
+
+\begin{proposition}[Closures, Hausdorff spaces and slices]
 \label{products:prop:properties}
 Let $X=\prod_iX_i$ with the product topology, all $X_i$ non-empty.
 \begin{enumerate}[label=(\roman*)]
@@ -588,12 +824,22 @@ Hausdorff.
 
 The hypothesis that the $X_i$ are non-empty is used in (iii), and through
 (iii) in the converse of (ii): if one factor is empty, the product is
-empty, which is a Hausdorff space, whatever the other factors are. Part (i)
-has no analogue for interiors when there are infinitely many factors: the
+empty, which is a Hausdorff space, whatever the other factors are.
+
+For interiors, the analogue of (i) holds when there are finitely many factors
+(\cref{products:exr:interior}): the interior of $[0,1]\times[2,3]$ is
+$(0,1)\times(2,3)$. It fails for infinitely many factors: the
 set $C=\prod_n(-1,1)$ of the pitfall ``A product of open sets need not be
 open'' (p.~\pageref{products:pit:open-product}) is a
-product of open sets, and its interior in $\R^\N$ is empty
-(\cref{products:exr:interior}).
+product of open sets, so the product of the interiors of its factors is $C$
+itself, but the interior of $C$ in $\R^\N$ is empty (same exercise).
+
+Can the product topology be given by a metric? For finitely many metric spaces
+it can: the sum of the distances $d_n(x_n,y_n)$ is one of the metrics of
+\cref{products:prop:metric}. For a sequence of factors, this sum can be
+infinite. Two changes repair this. Each distance is replaced by
+$\min\{d_n(x_n,y_n),1\}$, which is at most $1$, and the $n$-th one is multiplied
+by $2^{-n}$; the sum is then at most $\sum_{n\ge1}2^{-n}=1$.
 
 \begin{theorem}[Countable products of metric spaces]
 \label{products:thm:countable-metric}
@@ -633,8 +879,13 @@ All the terms are non-negative, so each term is at most the sum:
 \end{equation}
 
 \emph{Step 2: every $d$-open set is open in the product topology.} Let
-$y\in B_d(x;r)$ and $s=r-d(x,y)>0$. Choose $N\ge1$ with $2^{-N}<\frac s2$,
-and let
+$y\in B_d(x;r)$ and $s=r-d(x,y)>0$. We look for a basic set $W\ni y$ whose
+points $z$ satisfy $d(y,z)<s$; they are then in $B_d(x;r)$ by the triangle
+inequality. In the sum $d(y,z)$ we allow $\frac s2$ for the first $N$ terms and
+$\frac s2$ for the others. The terms with $n>N$ add up to at most
+$\sum_{n>N}2^{-n}=2^{-N}$, whatever $z$ is; so we choose $N\ge1$ with
+$2^{-N}<\frac s2$. Only the first $N$ coordinates of $z$ have then to be
+restricted: let
 \[
   W=\{z\in X:\bar d_n(y_n,z_n)<\tfrac s2\text{ for }n=1,\dots,N\}
   =\prod_nU_n,
@@ -658,7 +909,10 @@ union of $d$-balls; therefore it is open in the product topology.
 enough to show that every basic set is $d$-open. Let $W=\prod_nU_n$ be a
 basic set; choose $N\ge1$ with $U_n=X_n$ for all $n>N$. Let $x\in W$. For
 $n\le N$, the set $U_n$ is open in $X_n$ and contains $x_n$, so there is
-$r_n>0$ with $B_{\bar d_n}(x_n;r_n)\subset U_n$. Let
+$r_n>0$ with $B_{\bar d_n}(x_n;r_n)\subset U_n$. We need a radius $r$ such that
+$d(x,z)<r$ implies $\bar d_n(x_n,z_n)<r_n$ for every $n\le N$. Since
+\eqref{products:eq:term} bounds $2^{-n}\bar d_n(x_n,z_n)$ by $d(x,z)$, the
+condition $r\le2^{-n}r_n$ for $n\le N$ is enough. Let
 \[
   r=\min_{1\le n\le N}2^{-n}r_n>0 .
 \]
@@ -705,9 +959,11 @@ $d(x,y)=\sum_{n\ge1}2^{-n}\min\{\abs{x_n-y_n},1\}$.
 So $\R^\N$, the space of real sequences with coordinatewise convergence, is
 metrizable, and so is the Hilbert cube $[0,1]^\N$, the product of countably
 many copies of the metric space $[0,1]$. An uncountable product of
-copies of $\R$ is not; we prove it for $\R^{[0,1]}$ (the proof uses only that
+copies of $\R$ is not. We prove it for $\R^{[0,1]}$; the proof uses only that
 the index set $[0,1]$ is uncountable, so it holds for every uncountable index
-set):
+set. The idea is that a basic neighbourhood restricts only finitely many
+coordinates, and that countably many finite sets of coordinates never exhaust an
+uncountable index set.
 
 \begin{theorem}[Pointwise convergence is not metrizable]
 \label{products:thm:not-metrizable}
@@ -720,7 +976,9 @@ The space $\R^{[0,1]}$ is Hausdorff by \cref{products:prop:properties}~(ii),
 since $\R$ is Hausdorff. For a set $F\subset[0,1]$, the indicator function
 $\ind_F$ takes the value $1$ at the points of $F$ and $0$ elsewhere. Let $A$
 be the set of the functions $\ind_F$ with $F$ finite, and let $\mathbf1$ be
-the constant function $1$ (\cref{products:fig:indicator}).
+the constant function $1$ (\cref{products:fig:indicator}). We show that
+$\mathbf1$ is in the closure of $A$ and is not the limit of any sequence in
+$A$; in a first countable space this is impossible.
 
 \emph{Step 1: $\mathbf1\in\cl A$.} Let $B=\prod_tU_t$ be a basic
 neighbourhood of $\mathbf1$, with $U_t=\R$ for
@@ -797,7 +1055,10 @@ $F\ge F_0$; hence it converges to $1$.
 A stochastic process indexed by $S$, for example a Gaussian process prior
 over regression functions $f\colon\R^d\to\R$, is a random element of the
 product $\R^S$. Kolmogorov's extension theorem builds its distribution on
-$\R^S$ from consistent finite-dimensional marginals (O.~Kallenberg,
+$\R^S$ from its finite-dimensional marginals, the joint distributions of
+finitely many values $f(s_1),\dots,f(s_n)$; these must be consistent: the
+distribution of $f(s_1)$ alone, for instance, is the one obtained from the joint
+distribution of $f(s_1),f(s_2)$ (O.~Kallenberg,
 \emph{Foundations of Modern Probability}, 3rd edition, Springer,
 Theorem~8.23). As in the product topology, the building blocks restrict
 finitely many coordinates: probabilities are defined for the sets obtained
@@ -817,7 +1078,8 @@ enough that $\mathbb E\bigl[\abs{X_s-X_t}^a\bigr]\le C\norm{s-t}^{d+b}$ for all
 $s,t\in\R^d$ (Euclidean norm), with constants $a,b,C>0$ (same book, Theorem~4.23). For
 instance, let $X$ be the centred Gaussian process with covariance
 $\exp(-\frac12\norm{s-t}^2)$. The variance of $X_s-X_t$ is
-$v=2-2\exp(-\frac12\norm{s-t}^2)\le\norm{s-t}^2$, and
+$v=2-2\exp(-\frac12\norm{s-t}^2)\le\norm{s-t}^2$, because $1-e^{-u}\le u$ for
+$u\ge0$. The even moments of a centred normal variable of variance $v$ give
 $\mathbb E\bigl[(X_s-X_t)^{2m}\bigr]=C_mv^m\le C_m\norm{s-t}^{2m}$ with
 $C_m=1\cdot3\cdots(2m-1)$. An integer $m>\frac d2$ gives the condition with
 $a=2m$ and $b=2m-d$.
@@ -827,6 +1089,14 @@ $a=2m$ and $b=2m-d$.
 \section{The Sorgenfrey plane}
 \label{products:sec:sorgenfrey}
 % =====================================================================
+
+In the usual plane $\R^2$ every subspace is separable and Lindelöf, because
+$\R^2$ is second countable and second countability passes to subspaces
+(\cref{bases-neighbourhoods:exr:hereditary,bases-neighbourhoods:prop:second}).
+One may expect separability and the Lindelöf property to pass to closed
+subspaces and to products of two spaces in general. The square of the Sorgenfrey
+line shows that this is false: separability is lost in a closed subspace, and
+the Lindelöf property is lost in the product.
 
 Recall that the Sorgenfrey line $\R_\ell$ is $\R$ with the topology
 generated by the intervals $[a,b)$
@@ -856,7 +1126,7 @@ therefore, by the proposition ``Base, pointwise form''
 form a base.
 \end{proof}
 
-\begin{theorem}
+\begin{theorem}[The Sorgenfrey plane]
 \label{products:thm:sorgenfrey-plane}
 The Sorgenfrey plane is separable, but its closed subspace
 $L=\{(x,-x):x\in\R\}$ is uncountable and discrete, hence not separable. The
@@ -999,7 +1269,9 @@ and warns about infinite products.
         product are continuous iff their components are; nets converge iff
         they converge coordinatewise.
   \item The box topology is the product topology for finite products, and is
-        in general too fine for infinite ones.
+        in general too fine for infinite ones: on $\{0,1\}^\N$ it is
+        discrete, and in $\R^\N$ coordinatewise convergence does not imply
+        convergence for it.
   \item Products of Hausdorff spaces are Hausdorff; closures of products
         are products of closures; countable products of metrizable spaces
         are metrizable.
@@ -1014,10 +1286,13 @@ and warns about infinite products.
 
 \begin{exercise}[Interiors of products]
 \label{products:exr:interior}
-Show that the interior of a finite product is the product of the
-interiors. For an infinite product of non-empty spaces, show that
+Let $A_i\subset X_i$ for every $i$. For finitely many factors, show that the
+interior of $\prod_iA_i$ is the product of the interiors $\interior{A_i}$. For
+infinitely many non-empty spaces $X_i$, show that
 $\prod_iA_i$ has empty interior unless $A_i=X_i$ for all but finitely many
 $i$.
+\hint{show first that a non-empty product $\prod_iU_i$ contained in $\prod_iA_i$
+has $U_i\subset A_i$ for every $i$; then apply this to a basic set.}
 \end{exercise}
 
 \begin{exercise}[The diagonal]
@@ -1025,18 +1300,27 @@ $i$.
 Show that $X$ is Hausdorff iff the diagonal $\{(x,x)\}$ is closed in
 $X\times X$, and deduce that the graph of a continuous map into a Hausdorff
 space is closed.
+\hint{when does a product $U\times V$ contain no point of the diagonal? For a
+map $f\colon X\to Y$, write the graph as the preimage of the diagonal of $Y\times
+Y$ under a continuous map $X\times Y\to Y\times Y$.}
 \end{exercise}
 
 \begin{exercise}[A complete metric on $\R^\N$]
 \label{products:exr:complete}
 Show that the metric of \cref{products:thm:countable-metric} on $\R^\N$, with
 $d_n(s,t)=\abs{s-t}$ for every $n$, is complete.
+\hint{by \eqref{products:eq:term}, each coordinate of a Cauchy sequence is a
+Cauchy sequence of real numbers.}
 \end{exercise}
 
 \begin{exercise}[Countable products of second countable spaces]
 \label{products:exr:second-countable}
 Show that a countable product of second countable spaces is second
 countable, and that a countable product of separable spaces is separable.
+\hint{for each $N$, count the basic sets whose first $N$ factors are taken from
+countable bases and whose other factors are whole spaces. For separability, fix
+a point $a$ of the product and use points that agree with $a$ from some
+coordinate on.}
 \end{exercise}
 
 \begin{exercise}[Swapping factors]
@@ -1044,6 +1328,8 @@ countable, and that a countable product of separable spaces is separable.
 Show that $X\times Y\cong Y\times X$ and $(X\times Y)\times Z\cong X\times
 (Y\times Z)$, and that if $X\cong X'$ and $Y\cong Y'$, then $X\times Y\cong
 X'\times Y'$.
+\hint{write down the obvious bijection and its inverse, and look at the
+components of each of them (\cref{products:thm:universal}).}
 \end{exercise}
 
 \begin{exercise}[Box topology and metrizability]
