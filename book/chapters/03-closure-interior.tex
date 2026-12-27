@@ -114,6 +114,9 @@ $>0$ & $=0$ & an exterior point of $A$ \\
 \end{center}
 The fourth combination, both distances positive, never happens: $x$ lies
 in $A$ or in $A^c$, and its distance to the set that contains it is $0$.
+For $A=[0,1)$ in $\R$, the point $\frac14$ has distances $0$ and $\frac14$
+(interior), $1$ has $0$ and $0$ (boundary, although $1\notin A$), and $3$ has
+$2$ and $0$ (exterior).
 \end{intuition}
 
 \Needspace{17\baselineskip}
@@ -157,6 +160,9 @@ The exterior point $z$ has a disc that misses $A$.}
 \label{closure-interior:fig:int-bd-ext}
 \end{figure}
 
+The next theorem collects what the table gives: how the four sets fit
+together, and what happens when $A$ is replaced by its complement.
+
 \begin{theorem}[The basic relations]
 \label{closure-interior:thm:basic}
 For every $A\subset X$:
@@ -178,7 +184,9 @@ For every $A\subset X$:
 \begin{proof}
 For each $x\in X$, let $\alpha=\dist(x,A)$ and $\beta=\dist(x,A^c)$. Since
 $x$ belongs to $A$ or to $A^c$, at least one of $\alpha$, $\beta$ is $0$:
-if $x\in A$ then $\alpha\le d(x,x)=0$, and if $x\in A^c$ then $\beta=0$.
+if $x\in A$, then $\alpha\le d(x,x)=0$, and if $x\in A^c$, then
+$\beta\le d(x,x)=0$. We write $\{\alpha=0\}$ for the set of the points $x\in X$
+with $\dist(x,A)=0$, and so on.
 
 (i) If $x\in\interior A$, then $\beta>0$, so $x\notin A^c$, that is,
 $x\in A$. If $x\in A$, then $\alpha=0$ and $x\in\cl A$.
@@ -190,13 +198,18 @@ define the interior, the boundary and the exterior.
 
 (iii) By (ii), $\cl A=\{\alpha=0\}$ is the disjoint union of
 $\interior A=\{\alpha=0,\beta>0\}$ and $\bd A=\{\alpha=0,\beta=0\}$. So
-$\cl A=\interior A\cup\bd A$ and $\interior A=\cl A\setminus\bd A$; in the
-same way, $\bd A=\cl A\setminus\interior A$. Next,
-$A\subset\cl A$ by (i) and $\bd A\subset\cl A$, so
-$A\cup\bd A\subset\cl A$; and conversely
-$\cl A=\interior A\cup\bd A\subset A\cup\bd A$, again by (i). Finally, a
+$\cl A=\interior A\cup\bd A$, and removing one of the two disjoint parts
+leaves the other: $\interior A=\cl A\setminus\bd A$ and
+$\bd A=\cl A\setminus\interior A$.
+
+Next, we show that $\cl A=A\cup\bd A$. We have $A\subset\cl A$ by (i) and
+$\bd A\subset\cl A$, so $A\cup\bd A\subset\cl A$; conversely,
+$\cl A=\interior A\cup\bd A\subset A\cup\bd A$, since
+$\interior A\subset A$ by (i).
+
+Finally, we show that $\interior A=A\setminus\bd A$. A
 point of $A$ has $\alpha=0$, so it is in the interior if $\beta>0$ and in the
-boundary if $\beta=0$; hence $A\setminus\bd A\subset\interior A$, and the
+boundary if $\beta=0$; hence $A\setminus\bd A\subset\interior A$. The
 reverse inclusion holds because $\interior A\subset A$ and $\interior A$ is
 disjoint from $\bd A$.
 
@@ -204,19 +217,45 @@ disjoint from $\bd A$.
 $A^c$ is $(\beta,\alpha)$; the condition ``both are $0$'' is the same. And
 $\cl A\cap\cl{A^c}=\{\alpha=0\}\cap\{\beta=0\}=\bd A$.
 
-(v) $(\interior A)^c=\{\beta=0\}=\cl{A^c}$. Applying this to $A^c$ in place
-of $A$, $(\interior{(A^c)})^c=\cl A$, and taking complements,
-$\interior{(A^c)}=(\cl A)^c=\{\alpha>0\}$, which is the exterior of $A$.
+(v) Since $\interior A=\{\beta>0\}$, we have
+$(\interior A)^c=\{\beta=0\}=\cl{A^c}$. This holds for every set; for the set
+$A^c$, whose complement is $A$, it reads $(\interior{(A^c)})^c=\cl A$. Taking
+complements, $\interior{(A^c)}=(\cl A)^c=\{\alpha>0\}$, which is the exterior
+of $A$.
 
-(vi) A point of $\cl A$ either lies in $A$, or lies outside $A$ with
-$\dist(x,A)=0$, that is, is an accumulation point of $A$ not in $A$
-(\cref{distance:thm:iso-acc}~(i)); conversely
-$\operatorname{acc}(A)\subset\cl A$ because
-$\dist(x,A)\le\dist(x,A\setminus\{x\})$. So $\cl A=A\cup\operatorname{acc}(A)$.
-The second formula is the first one applied to $A^c$, combined with (v):
-$\interior A=(\cl{A^c})^c=(A^c\cup\operatorname{acc}(A^c))^c
-=A\setminus\operatorname{acc}(A^c)$.
+(vi) Let $x\in\cl A$, that is, $\dist(x,A)=0$. If $x\notin A$, then
+$x\in\operatorname{acc}(A)$ by \cref{distance:thm:iso-acc}~(i). So
+$\cl A\subset A\cup\operatorname{acc}(A)$. Conversely, $A\subset\cl A$ by (i);
+and if $x\in\operatorname{acc}(A)$, then
+$\dist(x,A)\le\dist(x,A\setminus\{x\})=0$
+(\cref{distance:prop:dist-monotone}), so $x\in\cl A$. Therefore
+$\cl A=A\cup\operatorname{acc}(A)$.
+
+For the second formula, we take complements in (v), then use the first
+formula for the set $A^c$:
+\[
+  \interior A=\bigl(\cl{A^c}\bigr)^c
+  =\bigl(A^c\cup\operatorname{acc}(A^c)\bigr)^c
+  =A\cap\bigl(\operatorname{acc}(A^c)\bigr)^c
+  =A\setminus\operatorname{acc}(A^c).\qedhere
+\]
 \end{proof}
+
+By (iii) and (vi), the closure is obtained from $A$ by adding the boundary
+points, or by adding the accumulation points. The two sets that are added
+are different in general.
+
+\begin{pitfall}[Boundary points and accumulation points]
+\pagelabel{closure-interior:pit:bd-acc}
+In $\R$, let $A=[0,1]\cup\{3\}$. The point $3$ is a boundary point of $A$ (it
+is in $A$, and the points $3+\frac1n$ are not), but not an accumulation point:
+the other points of $A$ are at distance at least $2$ from it. The point
+$\frac12$ is an accumulation point of $A$, but not a boundary point: its
+distance to $A^c$ is $\frac12$. What is true is that the two notions agree
+\emph{outside} $A$: a point $x\notin A$ is in $\bd A$ if and only if
+$\dist(x,A)=0$, and it is in $\operatorname{acc}(A)$ under the same condition
+(\cref{distance:thm:iso-acc}~(i)).
+\end{pitfall}
 
 \begin{example}[Intervals]
 \label{closure-interior:ex:intervals}
@@ -286,7 +325,14 @@ closure and the same boundary.
   \item A finite set $F$ is its own closure. For $F=\varnothing$ this is
         (a). For $F\ne\varnothing$, a point $x\notin F$ is at
         positive distance from each of the finitely many points of $F$, so
-        $\dist(x,F)$, the smallest of these distances, is positive.
+        $\dist(x,F)$, the smallest of these distances, is positive. The
+        interior of $F$ depends on the space. In $\R$ it is empty: for
+        $q\in F$, only finitely many of the points $q+\frac1n$, $n\in\N$, are
+        in $F$, so $\dist(q,F^c)=0$. So a finite set in $\R$ is its own
+        boundary. In a finite metric space, on the contrary, $F^c$ is finite
+        too, so $\cl{F^c}=F^c$; therefore, by
+        \cref{closure-interior:thm:basic}~(v),
+        $\interior F=(\cl{F^c})^c=F$, and $\bd F=\varnothing$.
   \item Let $S=\{\frac1n:n\in\N\}\subset\R$. Its only accumulation point is
         $0$. First, $0$ is one (\cref{distance:ex:isolated}). Next, let
         $x\ne0$; we show that only finitely many points of $S$ lie within
@@ -302,9 +348,10 @@ closure and the same boundary.
         $(\frac1n,\frac1n+r)$ contains an irrational number, which is not
         in $S$; so $\dist(\frac1n,S^c)=0$.
   \item In a discrete metric space, $\dist(x,A)$ is $0$ if $x\in A$ and at
-        least $1$ otherwise. So $\cl A=A$ and, applied to $A^c$,
-        $\interior A=A$: every set is its own closure and its own interior,
-        and has empty boundary.
+        least $1$ otherwise. So $\cl A=A$. In the same way,
+        $\dist(x,A^c)$ is at least $1$ if $x\in A$ and $0$ otherwise, so
+        $\interior A=A$. Every set is its own closure and its own interior;
+        therefore its boundary is empty.
 \end{enumerate}
 \end{example}
 
@@ -312,6 +359,12 @@ closure and the same boundary.
 \section{Two examples}
 \label{closure-interior:sec:cantor-sine}
 % =====================================================================
+
+A finite set in $\R$ is its own boundary, and all its points are isolated.
+Can a subset of $\R$ be its own boundary without having a single isolated
+point? The Cantor set, the first example, shows that it can. The second
+example is a curve in $\R^2$ whose closure adds a whole segment, which the
+curve never meets.
 
 \subsection{The Cantor set}
 
@@ -371,6 +424,12 @@ The \emph{Cantor set} is $K=\bigcap_{n\ge0}I_n$, where the sets $I_n$ are
 those of \cref{closure-interior:def:cantor-stages}.
 \end{definition}
 
+What is left when all the middle thirds have been removed? The intervals of
+$I_n$ have total length $2^n\cdot3^{-n}=(\frac23)^n$, which tends to $0$; for
+instance $(\frac23)^{10}<0.02$. This suggests that $K$ contains no interval of
+positive length, and the next proposition confirms it: the interior of $K$ is
+empty. But $K$ itself is not empty, and none of its points is isolated.
+
 \begin{proposition}[The Cantor set is its own boundary]
 \label{closure-interior:prop:cantor}
 $K$ contains $0$ and $1$, and every end point of every interval of every
@@ -379,6 +438,12 @@ point of $K$ is an accumulation point of $K$.
 \end{proposition}
 
 \begin{proof}
+The idea is the following. A point outside $K$ is outside some stage $I_m$, a
+finite union of closed intervals, hence at a positive distance from it. A
+point of $K$ lies, at each stage, in an interval of length $3^{-n}$: the
+middle third of this interval gives points outside $K$ close to it, and its
+end points give points of $K$ close to it.
+
 \emph{End points.} Let $J=[u,u+3^{-n}]$ be one of the intervals of $I_n$.
 The step from $I_n$ to $I_{n+1}$ replaces $J$ by
 $[u,u+3^{-n-1}]$ and $[u+2\cdot3^{-n-1},u+3^{-n}]$, which keep $u$ and
@@ -422,6 +487,10 @@ an interval of any $I_n$.
 \end{proposition*}
 
 \begin{proof}
+In \cref{closure-interior:fig:cantor}, each stage after $I_0$ is made of two
+copies of the previous stage, three times smaller: one in $[0,\frac13]$ and
+one in $[\frac23,1]$. The proof uses the two maps that make these copies.
+
 \emph{Two maps that send stages into stages.} Let $f_1(x)=\frac x3$ and
 $f_2(x)=\frac{x+2}3$. We show by induction on $n$:
 \begin{quote}
@@ -477,9 +546,21 @@ Then $\cl G=G\cup\bigl(\{0\}\times[-1,1]\bigr)$ and $\interior G=\varnothing$,
 so $\bd G=\cl G$.
 \end{proposition}
 
-\Needspace{10\baselineskip}
-\Cref{closure-interior:fig:sine} shows $G$ and the segment added by its
-closure.
+Why a whole segment? When $x$ decreases to $0$, $\frac1x$ grows without
+bound, so $\sin\frac1x$ takes each value $y\in[-1,1]$ again and again, at
+points $x$ as close to $0$ as we like. For $y=\frac12$, the equation
+$\sin\frac1x=\frac12$ holds in particular when $\frac1x=\frac\pi6+2\pi k$ with $k\in\N$,
+that is, at
+\[
+  x_1=\frac1{\pi/6+2\pi}\approx0.147,\quad
+  x_2=\frac1{\pi/6+4\pi}\approx0.076,\quad
+  x_3=\frac1{\pi/6+6\pi}\approx0.052,\ \dots
+\]
+The points $(x_k,\frac12)$ of $G$ are at distance $x_k$ from $(0,\frac12)$.
+
+\Needspace{12\baselineskip}
+\Cref{closure-interior:fig:sine} shows $G$, these points, and the segment
+added by its closure.
 
 \begin{figure}[H]
 \centering
@@ -494,13 +575,17 @@ closure.
     domain=1.538:250]
     ({1/t},{sin(deg(t))});
   \addplot[bookpitfall, line width=2pt] coordinates {(0,-1) (0,1)};
+  % the points (x_k, 1/2), x_k = 1/(pi/6 + 2 pi k), k = 1,...,5
+  \addplot[only marks, mark=*, mark size=1.5pt, bookexample,
+    samples at={1,...,5}, variable=\k] ({1/(pi/6+2*pi*\k)},{0.5});
 \end{axis}
 \end{tikzpicture}
 \caption{The graph $G$ of $x\mapsto\sin\frac1x$ for $0<x\le0.65$ (thin
 curve; it is plotted from $x=0.004$, closer to $0$ the oscillations are too
 fast to draw). Its closure adds the segment $\{0\}\times[-1,1]$ (thick),
 every point of which is approached by $G$
-(\cref{closure-interior:prop:sine}).}
+(\cref{closure-interior:prop:sine}): the dots are the points $(x_k,\frac12)$
+for $k=1,\dots,5$, which approach $(0,\frac12)$.}
 \label{closure-interior:fig:sine}
 \end{figure}
 
@@ -509,22 +594,40 @@ We use that $d_2(p,q)$ is at least the absolute difference of the first
 coordinates of $p$ and $q$, and at least that of the second coordinates.
 
 \emph{The segment is in the closure.} Let $y\in[-1,1]$ and
-$\theta=\arcsin y\in[-\frac\pi2,\frac\pi2]$. For $k\ge1$, let
-$x_k=1/(\theta+2\pi k)$, which is positive. Then
-$\sin\frac1{x_k}=\sin(\theta+2\pi k)=y$, so $(x_k,y)\in G$, and its
-distance to $(0,y)$ is $x_k\le\frac1{2\pi k-\pi/2}$, as small as we like.
+$\theta=\arcsin y\in[-\frac\pi2,\frac\pi2]$. For $k\ge1$,
+$\theta+2\pi k\ge2\pi k-\frac\pi2>0$; let $x_k=1/(\theta+2\pi k)>0$. Then
+$\sin\frac1{x_k}=\sin(\theta+2\pi k)=\sin\theta=y$, so $(x_k,y)\in G$, and
+\[
+  \dist\bigl((0,y),G\bigr)\le d_2\bigl((0,y),(x_k,y)\bigr)=x_k
+  \le\frac1{2\pi k-\pi/2}\qquad\text{for every }k\ge1 .
+\]
+The right-hand side tends to $0$; therefore $\dist((0,y),G)=0$, and
+$(0,y)\in\cl G$.
 
 \emph{No other point outside $G$ is in the closure.} Let $(p,q)\notin G$ with
-$(p,q)$ not in the segment. If $p<0$, every point of $G$ has a positive first
-coordinate, so is at distance $>\abs p$. If $p=0$, then $\abs q>1$, and every
-point of $G$ has second coordinate in $[-1,1]$, so is at distance
-$\ge\abs q-1>0$. If $p>0$, then $q\ne\sin\frac1p$; let
-$\eta=\abs{q-\sin\frac1p}>0$. The function $x\mapsto\sin\frac1x$ is
-continuous at $p$, so there is $\delta\in(0,p)$ with
-$\abs{\sin\frac1x-\sin\frac1p}<\frac\eta2$ for $\abs{x-p}<\delta$. A point
-$(x,\sin\frac1x)$ of $G$ with $\abs{x-p}\ge\delta$ is at distance
-$\ge\delta$ from $(p,q)$; one with $\abs{x-p}<\delta$ has
-$\abs{\sin\frac1x-q}\ge\eta-\frac\eta2=\frac\eta2$. So
+$(p,q)$ not in the segment. We show that $\dist((p,q),G)>0$, in three cases.
+
+If $p<0$, every point of $G$ has a positive first
+coordinate, so its distance to $(p,q)$ is larger than $\abs p$; hence
+$\dist((p,q),G)\ge\abs p>0$.
+
+If $p=0$, then $\abs q>1$. Every point of $G$ has its second coordinate in
+$[-1,1]$, so its distance to $(p,q)$ is at least $\abs q-1$; hence
+$\dist((p,q),G)\ge\abs q-1>0$.
+
+If $p>0$, then $q\ne\sin\frac1p$, since $(p,q)\notin G$; let
+$\eta=\abs{q-\sin\frac1p}>0$ be the vertical gap between $(p,q)$ and the
+curve. The function $x\mapsto\sin\frac1x$ is
+continuous at $p$, so there is $\delta\in(0,p)$ such that
+$\abs{\sin\frac1x-\sin\frac1p}<\frac\eta2$ whenever $\abs{x-p}<\delta$ (we take
+$\delta<p$ so that these $x$ are positive). Let $(x,\sin\frac1x)$ be a point of
+$G$. If $\abs{x-p}\ge\delta$, its distance to $(p,q)$ is at least $\delta$. If
+$\abs{x-p}<\delta$, the triangle inequality gives
+\[
+  \Bigl|\sin\frac1x-q\Bigr|\ge\Bigl|q-\sin\frac1p\Bigr|
+  -\Bigl|\sin\frac1x-\sin\frac1p\Bigr|>\eta-\frac\eta2=\frac\eta2,
+\]
+so its distance to $(p,q)$ is at least $\frac\eta2$. Hence
 $\dist((p,q),G)\ge\min\{\delta,\frac\eta2\}>0$.
 
 \emph{Empty interior.} For $(x,\sin\frac1x)\in G$ and $t\ne0$, the point
@@ -540,6 +643,10 @@ $\bd G=\cl G\setminus\interior G=\cl G$.
 \section{How the operations behave}
 \label{closure-interior:sec:rules}
 % =====================================================================
+
+How do the closure and the interior change when the set is enlarged, when the
+operation is repeated, or when several sets are combined? In each case we
+look at what happens to the distances $\dist(x,A)$ and $\dist(x,A^c)$.
 
 \subsection{Inclusions and repetition}
 
@@ -578,26 +685,43 @@ equality involving $A$ are given by the conventions ($+\infty$ or
 $-\infty$). Let $A\ne\varnothing$. Since $A\subset\cl A$,
 $\dist(x,\cl A)\le\dist(x,A)$. Conversely, for $y\in\cl A$,
 \cref{distance:thm:lipschitz} gives
-$\dist(x,A)\le\dist(y,A)+d(x,y)=d(x,y)$; taking the infimum over $y$,
+$\dist(x,A)\le\dist(y,A)+d(x,y)=0+d(x,y)$. So $\dist(x,A)$ is a lower bound of
+the numbers $d(x,y)$, $y\in\cl A$, and is at most their infimum:
 $\dist(x,A)\le\dist(x,\cl A)$.
 
 \emph{Diameter.} $\diam A\le\diam\cl A$ by
-\cref{distance:prop:diam-monotone}. Let $u,v\in\cl A$
-and $\eps>0$; choose $a,b\in A$ with $d(u,a)<\eps$ and $d(v,b)<\eps$. Then
-$d(u,v)\le d(u,a)+d(a,b)+d(b,v)<\diam A+2\eps$. As $u,v,\eps$ are
-arbitrary, $\diam\cl A\le\diam A$.
+\cref{distance:prop:diam-monotone}. For the other inequality, we may suppose
+that $\diam A$ is finite. Let $u,v\in\cl A$
+and $\eps>0$. Since $\dist(u,A)=0$ and $\dist(v,A)=0$, there are $a,b\in A$
+with $d(u,a)<\eps$ and $d(v,b)<\eps$. Then
+\[
+  d(u,v)\le d(u,a)+d(a,b)+d(b,v)<\diam A+2\eps .
+\]
+This holds for every $\eps>0$, so $d(u,v)\le\diam A$; and this holds for all
+$u,v\in\cl A$, so $\diam\cl A\le\diam A$.
 
 \emph{Distance between sets.} We use
 \cref{distance:prop:dist-sets}~(i), the first part of this proposition, and
 the symmetry of the distance between sets:
 \begin{align*}
   \dist(\cl A,\cl B)&=\inf_{u\in\cl A}\dist(u,\cl B)
-  =\inf_{u\in\cl A}\dist(u,B)=\dist(\cl A,B)=\dist(B,\cl A)\\
+  =\inf_{u\in\cl A}\dist(u,B)=\dist(\cl A,B)=\dist(B,\cl A)\\*
   &=\inf_{b\in B}\dist(b,\cl A)=\inf_{b\in B}\dist(b,A)=\dist(B,A)
   =\dist(A,B).
 \end{align*}
 (If $A$ or $B$ is empty, all these numbers are $+\infty$.)
 \end{proof}
+
+So a set can be replaced by its closure in the computation of a distance or a
+diameter, and this can make the computation easier. For example, in $\R$ the
+closure of $(1,2)$ is $[1,2]$, so $\dist(0,(1,2))=\dist(0,[1,2])=1$: no point
+of $(1,2)$ is at distance $1$ from $0$, but the point $1$ of the closure is.
+And $\diam(1,2)=\diam[1,2]=2-1=1$.
+
+Let us now take the closure twice. The points of $\cl{\cl A}$ are approximated
+by points that are themselves approximated by points of $A$. The next theorem
+says that these points are already approximated by points of $A$, so the second
+closure adds nothing.
 
 \begin{theorem}[Repeating the operations]
 \label{closure-interior:thm:idempotent}
@@ -612,8 +736,12 @@ For every $A\subset X$:
 \end{theorem}
 
 \begin{proof}
-(i) $\dist(x,\cl A)=\dist(x,A)$, so the points at distance $0$ from $\cl A$
-are those at distance $0$ from $A$. For the interior, use complements
+We prove (iii) before (ii), which uses (iii).
+
+(i) By \cref{closure-interior:prop:dist-closure},
+$\dist(x,\cl A)=\dist(x,A)$ for every $x\in X$, so the points at distance $0$
+from $\cl A$ are those at distance $0$ from $A$: $\cl{\cl A}=\cl A$. For the
+interior, use complements
 (\cref{closure-interior:thm:basic}~(v)):
 $\interior{(\interior A)}=\bigl(\cl{(\interior A)^c}\bigr)^c
 =\bigl(\cl{\cl{A^c}}\bigr)^c=(\cl{A^c})^c=\interior A$.
@@ -626,12 +754,28 @@ $\cl{\bd A}\subset\cl A\cap\cl{A^c}=\bd A$. The reverse inclusion
 $\bd A\subset\cl{\bd A}$ is \cref{closure-interior:thm:basic}~(i) for the
 set $\bd A$.
 
-(ii) $\bd(\cl A)=\cl{\cl A}\cap\cl{(\cl A)^c}=\cl A\cap\cl{\interior{(A^c)}}
-\subset\cl A\cap\cl{A^c}=\bd A$, using $\interior{(A^c)}\subset A^c$ and
-monotonicity. Applying this to $A^c$ and using
-$\bd S=\bd(S^c)$: $\bd(\interior A)=\bd\bigl((\interior A)^c\bigr)
-=\bd(\cl{A^c})\subset\bd(A^c)=\bd A$. Finally
-$\bd(\bd A)\subset\cl{\bd A}=\bd A$ by (iii).
+(ii) \emph{Boundary of the closure.} By
+\cref{closure-interior:thm:basic}~(iv) for the set $\cl A$, then by (i) and by
+\cref{closure-interior:thm:basic}~(v),
+\[
+  \bd(\cl A)=\cl{\cl A}\cap\cl{(\cl A)^c}=\cl A\cap\cl{\interior{(A^c)}} .
+\]
+Since $\interior{(A^c)}\subset A^c$, monotonicity gives
+$\cl{\interior{(A^c)}}\subset\cl{A^c}$; therefore
+$\bd(\cl A)\subset\cl A\cap\cl{A^c}=\bd A$.
+
+\emph{Boundary of the interior.} A set and its complement have the same
+boundary (\cref{closure-interior:thm:basic}~(iv)), and
+$(\interior A)^c=\cl{A^c}$ (\cref{closure-interior:thm:basic}~(v)). With the
+inclusion just proved, for the set $A^c$,
+\[
+  \bd(\interior A)=\bd\bigl((\interior A)^c\bigr)
+  =\bd\bigl(\cl{A^c}\bigr)\subset\bd(A^c)=\bd A .
+\]
+
+\emph{Boundary of the boundary.} A boundary is contained in the closure
+(\cref{closure-interior:thm:basic}~(iii)), so by (iii),
+$\bd(\bd A)\subset\cl{\bd A}=\bd A$.
 \end{proof}
 
 The three inclusions of (ii) can be strict. For $A=\Q$ in $\R$, $\bd\Q=\R$
@@ -651,6 +795,12 @@ By monotonicity and \cref{closure-interior:thm:idempotent}~(i),
 $\cl A\subset\cl B\subset\cl{\cl A}=\cl A$ and
 $\interior A=\interior{(\interior A)}\subset\interior B\subset\interior A$.
 \end{proof}
+
+So adding to a set some of its boundary points does not change its closure,
+and removing some of them does not change its interior. For example, the four
+intervals of \cref{closure-interior:ex:intervals} lie between $(a,b)$ and
+$[a,b]$: they all have the closure of $(a,b)$, which is $[a,b]$, and the
+interior of $[a,b]$, which is $(a,b)$.
 
 \begin{pitfall}[Closures and interiors do not undo each other]
 In general $\interior{(\cl A)}\ne\interior A$ and $\cl{(\interior A)}\ne\cl A$.
@@ -698,22 +848,40 @@ $0=\dist(x,\bigcup_iA_i)=\min_i\dist(x,A_i)$, the infimum of finitely many
 numbers being the smallest of them. So $\dist(x,A_i)=0$ for some $i$, and
 $x\in\bigcup_i\cl A_i$.
 
-\emph{Equality in (iii).} Take complements, using
-\cref{closure-interior:thm:basic}~(v) and De Morgan's laws:
+\emph{Equality in (iii).} We take complements. By De Morgan's laws, the
+complement of $\bigcap_iA_i$ is $\bigcup_iA_i^c$. In the next line, the first
+and the third equality are \cref{closure-interior:thm:basic}~(v), the second
+is the equality in (i) for the finite collection of the sets $A_i^c$, and the
+last is De Morgan's law again:
 \[
   \Bigl(\interior{\bigl(\textstyle\bigcap_iA_i\bigr)}\Bigr)^c
   =\cl{\textstyle\bigcup_iA_i^c}=\textstyle\bigcup_i\cl{A_i^c}
   =\textstyle\bigcup_i(\interior{A_i})^c
   =\Bigl(\textstyle\bigcap_i\interior{A_i}\Bigr)^c .
 \]
+Two sets with the same complement are equal; therefore
+$\interior{(\bigcap_iA_i)}=\bigcap_i\interior{A_i}$.
 
-(v) For $U=\bigcup_iA_i$: $\bd U=\cl U\cap\cl{U^c}$, and $\cl U=\bigcup_i\cl
-A_i$, while $U^c\subset A_i^c$ gives $\cl{U^c}\subset\cl{A_i^c}$ for every
-$i$. So a point of $\bd U$ lies in some $\cl A_i$ and in $\cl{A_i^c}$ for that
-same $i$, that is, in $\bd A_i$. For the intersection, $\bd(\bigcap_iA_i)
-=\bd\bigl((\bigcap_iA_i)^c\bigr)=\bd\bigl(\bigcup_iA_i^c\bigr)
-\subset\bigcup_i\bd(A_i^c)=\bigcup_i\bd A_i$.
+(v) \emph{Union.} Let $U=\bigcup_iA_i$ and $x\in\bd U=\cl U\cap\cl{U^c}$. By the
+equality in (i), $\cl U=\bigcup_i\cl A_i$, so $x\in\cl A_i$ for some $i$. For
+this $i$, $U^c\subset A_i^c$ gives $\cl{U^c}\subset\cl{A_i^c}$, so
+$x\in\cl{A_i^c}$. Hence $x\in\cl A_i\cap\cl{A_i^c}=\bd A_i$.
+
+\emph{Intersection.} A set and its complement have the same boundary
+(\cref{closure-interior:thm:basic}~(iv)). By the case of the union, for the
+sets $A_i^c$,
+\[
+  \bd\Bigl(\textstyle\bigcap_iA_i\Bigr)
+  =\bd\Bigl(\textstyle\bigcup_iA_i^c\Bigr)
+  \subset\textstyle\bigcup_i\bd(A_i^c)=\bigcup_i\bd A_i .\qedhere
+\]
 \end{proof}
+
+The finiteness of $\mathcal C$ is used at one place, in the equality of (i),
+from which the equality in (iii) and part (v) follow: the infimum of finitely
+many numbers is one of them. The infimum of infinitely many positive numbers
+can be $0$, as for the numbers $\frac1n$, $n\in\N$; part (a) of the next
+example is built on this.
 
 \begin{example}[Infinite collections and strict inclusions]
 \label{closure-interior:ex:unions}
@@ -814,9 +982,10 @@ $\bd_ZS\subset\bd_XS$.
         (\cref{closure-interior:ex:intervals}). In $\R^2$ with the Euclidean
         metric, where $\R$ is the horizontal axis, its boundary is the whole
         segment $[7,17]$. First,
-        every point $x$ of the axis is at distance $0$ from the complement of
-        $S$: the points above the axis are not in $S$, and some of them are
-        as close to $x$ as we like. So no point of $S$ is interior: the
+        every point $(x,0)$ of the axis is at distance $0$ from the complement
+        of $S$: the points $(x,\frac1n)$, $n\in\N$, are not on the axis, hence
+        not in $S$, and $(x,\frac1n)$ is at distance $\frac1n$ from $(x,0)$.
+        So no point of $S$ is interior: the
         interior of $S$ in $\R^2$ is empty, and its boundary is its
         closure. Next, the closure of $S$ in $\R^2$ is $[7,17]$: a point
         $(s,t)$ with $t\ne0$ is at distance at least $\abs t>0$ from the axis,
@@ -899,7 +1068,10 @@ So $A$ is dense when every point of $X$ can be approximated as closely as
 we like by points of $A$. For example, $\Q$ and $\R\setminus\Q$ are dense in
 $\R$ (\cref{closure-interior:ex:rationals}); a discrete metric space has no
 dense subset other than itself, since each of its subsets is its own closure
-(\cref{closure-interior:ex:finite}~(d)).
+(\cref{closure-interior:ex:finite}~(d)). A set that contains a dense set is
+dense, since the closure is monotone. But the intersection of two dense sets
+need not be dense: $\Q$ and $\R\setminus\Q$ are dense in $\R$, and their
+intersection is empty.
 
 \begin{proposition*}[Dense sets and empty interiors]
 \pagelabel{closure-interior:prop:dense-complement}
@@ -927,10 +1099,13 @@ $\{x+iy:x,y\in\Q\}^n$ is dense in $(\C^n,d_p)$.
 \end{proposition}
 
 \begin{proof}
+We approximate each coordinate, and share the allowed error $\eps$ equally
+between the $n$ coordinates.
 Let $x\in\R^n$ and $\eps>0$. For each $i$, choose a rational $q_i$ with
-$\abs{x_i-q_i}<\frac\eps n$ (density of $\Q$ in $\R$). By
+$\abs{x_i-q_i}<\frac\eps n$ (density of $\Q$ in $\R$), and let
+$q=(q_1,\dots,q_n)\in\Q^n$. By
 \cref{metric-spaces:prop:norm-comparison},
-$d_p(x,q)\le d_1(x,q)=\sum_i\abs{x_i-q_i}<\eps$.
+$d_p(x,q)\le d_1(x,q)=\sum_i\abs{x_i-q_i}<n\cdot\frac\eps n=\eps$.
 
 Now let $z\in\C^n$, with $z_j=x_j+iy_j$. For each $j$, choose rationals $q_j$
 and $s_j$ with $\abs{x_j-q_j}<\frac\eps{2n}$ and
@@ -939,6 +1114,13 @@ $\abs{z_j-w_j}\le\abs{x_j-q_j}+\abs{y_j-s_j}<\frac\eps n$, so
 $d_p(z,w)\le d_1(z,w)=\sum_j\abs{z_j-w_j}<\eps$.
 \end{proof}
 
+For example, let $x=(\sqrt2,\pi)\in\R^2$ and $\eps=0.01$, so that
+$\frac\eps n=0.005$. The point $q=(1.41,\,3.14)\in\Q^2$ satisfies
+$\abs{\sqrt2-1.41}<0.0043$ and $\abs{\pi-3.14}<0.0016$; therefore
+$d_p(x,q)\le d_1(x,q)<0.0043+0.0016=0.0059<\eps$ for every $p\in[1,\infty]$.
+
+Density can also be proved in two steps, through a larger set.
+
 \begin{proposition}[Density is transitive]
 \label{closure-interior:prop:dense-transitive}
 If $A\subset B\subset X$, $A$ is dense in the subspace $B$ and $B$ is dense
@@ -946,10 +1128,14 @@ in $X$, then $A$ is dense in $X$.
 \end{proposition}
 
 \begin{proof}
-$A$ dense in $B$ means $B\subset\cl A^X$, by
-\cref{closure-interior:prop:subspace}. Then
-$X=\cl B\subset\cl{\cl A}=\cl A$, by monotonicity and
-\cref{closure-interior:thm:idempotent}.
+That $A$ is dense in the subspace $B$ means that $\cl A^B=B$. By
+\cref{closure-interior:prop:subspace}, $\cl A^B=B\cap\cl A^X$; so
+$B=B\cap\cl A^X$, that is, $B\subset\cl A^X$. Taking closures in $X$, by
+monotonicity and \cref{closure-interior:thm:idempotent}~(i),
+\[
+  X=\cl B^X\subset\cl{\cl A^X}^X=\cl A^X .
+\]
+Therefore $\cl A^X=X$, and $A$ is dense in $X$.
 \end{proof}
 
 \begin{mlthread}[Universal approximation is a density theorem]
@@ -1028,13 +1214,17 @@ Definition~2.10, with its basic properties in Proposition~2.11.
 In $(\R^2,d_2)$, let
 $A=\{x:0<\norm x_2\le1\}\cup\{(2,0)\}$. Determine $\cl A$, $\interior A$
 and $\bd A$, and justify each answer with distances.
+\hint{draw $A$, and treat separately the origin, the points with
+$0<\norm x_2<1$, with $\norm x_2=1$ and with $\norm x_2>1$, and the point
+$(2,0)$.}
 \end{exercise}
 
 \begin{exercise}[Three subsets of $\R$]
 \label{closure-interior:exr:three}
 Determine the closure, interior and boundary in $\R$ of $\Z$, of
 $\Q\cap(0,1)$, and of $S=\{\frac1m+\frac1n:m,n\in\N\}$.
-\hint{for $S$, use \cref{distance:exr:double}.}
+\hint{for $\Z$, use \cref{distance:exr:integers}; for $S$,
+\cref{distance:exr:double} and \cref{closure-interior:thm:basic}~(vi).}
 \end{exercise}
 
 \begin{exercise}[Five different sets]
@@ -1042,6 +1232,8 @@ $\Q\cap(0,1)$, and of $S=\{\frac1m+\frac1n:m,n\in\N\}$.
 Let $A=(0,1)\cup(1,2)\cup\{3\}\cup\bigl(\Q\cap(4,5)\bigr)\subset\R$. Compute
 $\interior A$, $\cl A$, $\interior{(\cl A)}$ and $\cl{(\interior A)}$, and
 check that these four sets and $A$ are all different.
+\hint{treat the four pieces of $A$ one after the other; the closure of a finite
+union is the union of the closures.}
 \end{exercise}
 
 \begin{exercise}[Boundaries of unions]
@@ -1049,6 +1241,9 @@ check that these four sets and $A$ are all different.
 Give two subsets $A,B$ of $\R$ for which $\bd(A\cup B)$ is strictly
 smaller than $\bd A\cup\bd B$. Show that, nevertheless, if
 $\cl A\cap\cl B=\varnothing$, then $\bd(A\cup B)=\bd A\cup\bd B$.
+\hint{for the example, take two intervals with a common end point. For the
+second part, a point $x\in\bd A$ has $\dist(x,B)>0$: look at the points
+outside $A$ that are closer to $x$ than this distance.}
 \end{exercise}
 
 \begin{exercise}[A set of functions, two metrics]
@@ -1079,6 +1274,8 @@ $y\in U$ with the Cauchy--Schwarz inequality, as in the proof of
 \label{closure-interior:exr:dyadic}
 Show that the set $D=\{k2^{-n}:k\in\Z,\ n\in\N\}$ of dyadic numbers is
 dense in $\R$.
+\hint{for $x\in\R$ and $n\in\N$, compare $2^nx$ with the largest integer
+$k\le2^nx$.}
 \end{exercise}
 
 \begin{exercise}[Dense sets in products]
@@ -1086,6 +1283,7 @@ dense in $\R$.
 Let $A_i$ be dense in the metric space $X_i$ for $i=1,\dots,n$. Show that
 $A_1\times\dots\times A_n$ is dense in $X_1\times\dots\times X_n$ for each
 product metric $\mu_p$ of \cref{metric-spaces:thm:product}.
+\hint{follow the proof of \cref{closure-interior:prop:Qn-dense}.}
 \end{exercise}
 
 \begin{exercise}[The closure in a smaller space]
@@ -1093,4 +1291,6 @@ product metric $\mu_p$ of \cref{metric-spaces:thm:product}.
 Give an example of a subspace $Z$ of $\R$ and a set $S\subset Z$ with
 $\operatorname{Int}_ZS\ne Z\cap\operatorname{Int}_\R S$ and
 $\bd_ZS\ne\bd_\R S$.
+\hint{take $Z=[0,1]$ and an interval $S\subset Z$ that contains the end point
+$0$ of $Z$.}
 \end{exercise}
