@@ -15,9 +15,10 @@ in first countable spaces, where neighbourhoods can be listed in a sequence;
 in general, it is cured by replacing sequences with \emph{nets}, indexed by
 directed sets that can be as large as the neighbourhood systems require. Nets
 are not exotic: the Riemann integral is the limit of a net of Riemann sums,
-and a sum $\sum_{i\in I}a_i$ over an arbitrary index set, such as a series
-in an infinite-dimensional Hilbert space, is the limit of a net of finite
-partial sums. Filters are an equivalent language, convenient for proofs.
+and a sum $\sum_{i\in I}a_i$ over an arbitrary index set, such as the
+expansion of a vector in an orthonormal basis of an infinite-dimensional
+Hilbert space, is the limit of a net of finite partial sums. Filters are an
+equivalent language, convenient for proofs.
 
 You will learn:
 \begin{itemize}
@@ -111,45 +112,63 @@ Continuity of maps between topological spaces is defined by open sets, as
 \label{convergence-nets:def:continuous}
 A map $f\colon X\to Y$ between topological spaces is \emph{continuous} if
 $f^{-1}(V)$ is open in $X$ for every open $V\subset Y$, and
-\emph{continuous at} $x$ if for every neighbourhood $N$ of $f(x)$,
-$f^{-1}(N)$ is a neighbourhood of $x$.
+\emph{continuous at} a point $x\in X$ if for every neighbourhood $N$ of
+$f(x)$, $f^{-1}(N)$ is a neighbourhood of $x$.
 \end{definition}
 
-\phantomsection\label{convergence-nets:par:continuous-pointwise}%
-\emph{Continuous means continuous at every point.} A map is continuous if
-and only if it is continuous at every point. Suppose
-$f$ is continuous, and let $x\in X$ and $N\in\nbhd(f(x))$. There is an open
-$V$ with $f(x)\in V\subset N$; then $f^{-1}(V)$ is open, contains $x$, and
-is contained in $f^{-1}(N)$. So $f^{-1}(N)$ is a neighbourhood of $x$.
-Conversely, suppose $f$ is continuous at every point, and let $V\subset Y$
+\begin{proposition*}[Continuous means continuous at every point]
+\pagelabel{convergence-nets:par:continuous-pointwise}
+A map $f\colon X\to Y$ between topological spaces is continuous if and only
+if it is continuous at every point of $X$.
+\end{proposition*}
+
+\begin{proof}
+Suppose $f$ is continuous, and let $x\in X$ and $N\in\nbhd(f(x))$. There is
+an open $V$ with $f(x)\in V\subset N$; then $f^{-1}(V)$ is open, contains
+$x$, and is contained in $f^{-1}(N)$. So $f^{-1}(N)$ is a neighbourhood of
+$x$. Conversely, suppose $f$ is continuous at every point, and let $V\subset Y$
 be open. For each $x\in f^{-1}(V)$, the open set $V$ is a neighbourhood of
 $f(x)$, so $f^{-1}(V)$ is a neighbourhood of $x$. Thus $f^{-1}(V)$ is a
 neighbourhood of each of its points; therefore $f^{-1}(V)$ is open (``Open
 sets through neighbourhoods'',
 p.~\pageref{topological-spaces:par:open-nbhd}).
-\Cref{ch:continuous-maps} studies continuous maps in detail.
+\end{proof}
 
-Two implications hold in every topological space.
+\Cref{ch:continuous-maps} studies continuous maps in detail. Two
+implications hold in every topological space.
+
+\begin{proposition*}[What sequences tell in every space]
+\pagelabel{convergence-nets:prop:sequences-every-space}
+Let $X$ and $Y$ be topological spaces, $A\subset X$ and $x\in X$.
 \begin{enumerate}[label=(S\arabic*)]
-  \item If $a_n\in A$ for all $n$ and $a_n\to x$, then $x\in\cl A$. Every
-        open set $U$ containing $x$ contains a tail of the sequence, in
-        particular a point of $A$; so $x\in\cl A$ by
-        \cref{topological-spaces:prop:closure}~(i).
+  \item If $a_n\in A$ for all $n$ and $a_n\to x$, then $x\in\cl A$.
   \item If $f\colon X\to Y$ is continuous at $x$ and $x_n\to x$, then
-        $f(x_n)\to f(x)$. Let $N$ be a neighbourhood of $f(x)$. Then
-        $f^{-1}(N)$ is a neighbourhood of $x$, so there is $n_0$ with
-        $x_n\in f^{-1}(N)$, that is, $f(x_n)\in N$, for all $n\ge n_0$.
+        $f(x_n)\to f(x)$.
 \end{enumerate}
+\end{proposition*}
+
+\begin{proof}
+(S1) Every open set $U$ containing $x$ contains a tail of the sequence
+$(a_n)$, in particular a point of $A$; therefore $x\in\cl A$ by
+\cref{topological-spaces:prop:closure}~(i).
+
+(S2) Let $N$ be a neighbourhood of $f(x)$. Then $f^{-1}(N)$ is a
+neighbourhood of $x$, so there is $n_0$ with $x_n\in f^{-1}(N)$, that is,
+$f(x_n)\in N$, for all $n\ge n_0$. Hence $f(x_n)\to f(x)$.
+\end{proof}
+
 The converses are what can fail. They hold when neighbourhoods can be
 listed in a sequence.
 
 \begin{theorem}[Sequences suffice in first countable spaces]
 \label{convergence-nets:thm:first-countable}
-Let $X$ be first countable.
+Let $X$ be a first countable space, $A\subset X$, $x\in X$, and let $Y$ be
+any topological space.
 \begin{enumerate}[label=(\roman*)]
   \item $x\in\cl A$ if and only if some sequence in $A$ converges to $x$.
-  \item A map $f\colon X\to Y$ is continuous if and only if $f(x_n)\to f(x)$
-        whenever $x_n\to x$.
+  \item A map $f\colon X\to Y$ is continuous if and only if, for every
+        point $y\in X$ and every sequence $x_n\to y$ in $X$, $f(x_n)\to
+        f(y)$.
 \end{enumerate}
 \end{theorem}
 
@@ -163,6 +182,7 @@ M_2\supset\cdots$; and $M_k\subset N_k$. We claim:
 \[
   \text{if }x_k\in M_k\text{ for every }k,\text{ then }x_k\to x .
 \]
+\Needspace{16\baselineskip}
 Let $N$ be a neighbourhood of $x$. It contains some $N_m$, and for $k\ge m$
 we have $x_k\in M_k\subset M_m\subset N_m\subset N$
 (\cref{convergence-nets:fig:first-countable}).
@@ -201,15 +221,15 @@ $M_k\cap A\ne\varnothing$. Choose $x_k\in M_k\cap A$. By the claim, $(x_k)$
 is a sequence in $A$ converging to $x$.
 
 (ii) If $f$ is continuous, it is continuous at every point, and $f(x_n)\to
-f(x)$ whenever $x_n\to x$ by (S2). Conversely, suppose $f$ is not
+f(y)$ whenever $x_n\to y$ by (S2). Conversely, suppose $f$ is not
 continuous: some open $V\subset Y$ has a preimage $f^{-1}(V)$ that is not
 open. Then $f^{-1}(V)$ is not a neighbourhood of one of its points, say
-$x$. Take the sets $M_k$ at this point $x$. No $M_k$ is contained in
-$f^{-1}(V)$, because a set containing the neighbourhood $M_k$ of $x$ is a
-neighbourhood of $x$. Choose $x_k\in M_k\setminus f^{-1}(V)$. By the claim,
-$x_k\to x$. But $f(x_k)\notin V$ for every $k$, while $V$ is a
-neighbourhood of $f(x)$; so no tail of $(f(x_k))$ lies in $V$, and
-$f(x_k)\not\to f(x)$.
+$y$. Take the sets $M_k$ at this point $y$. No $M_k$ is contained in
+$f^{-1}(V)$, because a set containing the neighbourhood $M_k$ of $y$ is a
+neighbourhood of $y$. Choose $x_k\in M_k\setminus f^{-1}(V)$. By the claim,
+$x_k\to y$. But $f(x_k)\notin V$ for every $k$, while $V$ is a
+neighbourhood of $f(y)$; so no tail of $(f(x_k))$ lies in $V$, and
+$f(x_k)\not\to f(y)$.
 \end{proof}
 
 Every metric space is first countable
@@ -251,11 +271,12 @@ By \cref{convergence-nets:thm:first-countable}, $X$ is not first countable.
 \label{convergence-nets:def:net}
 A \emph{directed set} is a non-empty set $D$ with a relation $\le$ that is
 reflexive and transitive and such that any two elements have an upper bound:
-for $\alpha,\beta\in D$ there is $\gamma$ with $\alpha\le\gamma$ and
-$\beta\le\gamma$. A \emph{net} in $X$ is a map $D\to X$, written
-$(x_\alpha)_{\alpha\in D}$. It \emph{converges} to $x$, written
-$x_\alpha\to x$, if for every neighbourhood $N$ of $x$ there is $\alpha_0$
-with $x_\alpha\in N$ for all $\alpha\ge\alpha_0$ (``eventually in $N$'').
+for $\alpha,\beta\in D$ there is $\gamma\in D$ with $\alpha\le\gamma$ and
+$\beta\le\gamma$. A \emph{net} in a topological space $X$ is a map $D\to X$
+from a directed set $D$, written $(x_\alpha)_{\alpha\in D}$. It
+\emph{converges} to $x\in X$, written $x_\alpha\to x$, if for every
+neighbourhood $N$ of $x$ there is $\alpha_0\in D$ with $x_\alpha\in N$ for
+all $\alpha\ge\alpha_0$ (``eventually in $N$'').
 \end{definition}
 
 We write $\beta\ge\alpha$ for $\alpha\le\beta$. The relation need not be a
@@ -265,14 +286,28 @@ $\alpha\le\beta\le\alpha$
 does not force $\alpha=\beta$. What replaces ``$n$ large'' is ``$\alpha$
 beyond some $\alpha_0$'', and the upper bounds make this usable.
 
-\phantomsection\label{convergence-nets:par:upper-bounds}%
-\emph{Common upper bounds.} If one
-property holds beyond $\alpha_1$ and another beyond $\alpha_2$, both hold
-beyond any upper bound $\gamma$ of $\alpha_1,\alpha_2$, because
-$\alpha\ge\gamma$ gives $\alpha\ge\alpha_1$ and $\alpha\ge\alpha_2$ by
-transitivity. By induction, finitely many elements of $D$ have a common
-upper bound. As for sequences, convergence can be tested on the open sets
-containing $x$, or on a neighbourhood base at $x$.
+\begin{proposition*}[Common upper bounds]
+\pagelabel{convergence-nets:par:upper-bounds}
+Let $D$ be a directed set and $\alpha_1,\dots,\alpha_n\in D$, $n\ge1$. There
+is $\gamma\in D$ with $\alpha_j\le\gamma$ for $j=1,\dots,n$. If moreover
+$P_1,\dots,P_n$ are properties of the elements of $D$ and $P_j$ holds for all
+$\alpha\ge\alpha_j$, then $P_1,\dots,P_n$ all hold for every
+$\alpha\ge\gamma$.
+\end{proposition*}
+
+\begin{proof}
+For $n=1$, take $\gamma=\alpha_1$. Let $n\ge2$, and suppose that
+$\alpha_1,\dots,\alpha_{n-1}$ have a common upper bound $\gamma'$. Let
+$\gamma$ be an upper bound of $\gamma'$ and $\alpha_n$. Then
+$\alpha_j\le\gamma'\le\gamma$ for $j\le n-1$, so $\alpha_j\le\gamma$ by
+transitivity, and $\alpha_n\le\gamma$. This proves the first statement by
+induction. For the second, if $\alpha\ge\gamma$, then
+$\alpha_j\le\gamma\le\alpha$, so $\alpha\ge\alpha_j$ by transitivity, and
+$P_j$ holds at $\alpha$, for each $j$.
+\end{proof}
+
+As for sequences, convergence can be tested on the open sets containing $x$,
+or on a neighbourhood base at $x$.
 
 \begin{figure}[H]
 \noindent
@@ -330,7 +365,8 @@ bound of both.}
         point $x_N\in N$ for each $N\in\nbhd(x)$ gives a net
         $(x_N)_{N\in\nbhd(x)}$ converging to $x$: given a neighbourhood
         $N_0$ of $x$, every $N\ge N_0$ satisfies $N\subset N_0$, so $x_N\in
-        N\subset N_0$.
+        N\subset N_0$. (Choosing one point in every $N\in\nbhd(x)$ at the
+        same time uses the axiom of choice, \cref{sets:sec:zorn}.)
   \item \emph{Finite subsets.} The finite subsets of a set $I$, ordered by
         inclusion; an upper bound of $F$ and $G$ is $F\cup G$
         (\cref{convergence-nets:fig:directed}, right, for $I=\{1,2,3\}$).
@@ -347,7 +383,8 @@ bound of both.}
         (\cref{convergence-nets:exr:unconditional}): the order of
         summation plays no role in the net, and this is unconditional
         convergence.
-  \item \emph{Riemann sums.} Let $f\colon[a,b]\to\R$ be bounded. A tagged
+  \item \emph{Riemann sums.} Let $a<b$ and let $f\colon[a,b]\to\R$ be
+        bounded. A tagged
         partition $P$ consists of points $a=p_0<p_1<\dots<p_k=b$ and tags
         $t_j\in[p_{j-1},p_j]$; its Riemann sum is
         $S(f,P)=\sum_{j=1}^kf(t_j)(p_j-p_{j-1})$, and its upper and lower
@@ -402,39 +439,47 @@ partitions need not be comparable, but they always have a common refinement.}
 \label{convergence-nets:fig:riemann}
 \end{figure}
         \end{keeptogether}
-
-        \emph{Claim: $f$ is integrable with integral $I$ if and only if
-        the net $(S(f,P))_P$ converges to $I$.} If $f$ is integrable and
-        $\eps>0$, choose $P_0$ with $U(f,P_0)-L(f,P_0)<\eps$. For $P\ge
-        P_0$,
-        \[
-          L(f,P_0)\le L(f,P)\le S(f,P)\le U(f,P)\le U(f,P_0),
-        \]
-        and $I$ lies in the same interval $[L(f,P_0),U(f,P_0)]$, of length
-        less than $\eps$; so $\abs{S(f,P)-I}<\eps$. Conversely, suppose
-        that for some $P_0$, $\abs{S(f,P)-I}<\eps$ for all $P\ge P_0$. This
-        applies to $P_0$ with any choice of tags. The supremum of
-        $S(f,P_0)$ over all choices of tags is $U(f,P_0)$, and the infimum
-        is $L(f,P_0)$ (each tag varies in its own interval); so
-        $I-\eps\le L(f,P_0)\le U(f,P_0)\le I+\eps$. Hence
-        $U(f,P_0)-L(f,P_0)\le2\eps$, and, $\eps$ being arbitrary, $f$ is
-        integrable; its integral lies in $[L(f,P_0),U(f,P_0)]\subset
-        [I-\eps,I+\eps]$ for every $\eps$, so it is $I$.
 \end{enumerate}
 \end{example}
 
+\begin{proposition*}[The integral is the limit of the net of Riemann sums]
+\pagelabel{convergence-nets:prop:riemann}
+Let $a<b$, let $f\colon[a,b]\to\R$ be bounded and $I\in\R$. With the notation
+of \cref{convergence-nets:ex:nets}~(d), $f$ is integrable with integral $I$
+if and only if the net $(S(f,P))_P$ converges to $I$.
+\end{proposition*}
+
+\begin{proof}
+Suppose that $f$ is integrable with integral $I$, let $\eps>0$, and choose
+$P_0$ with $U(f,P_0)-L(f,P_0)<\eps$. For $P\ge P_0$,
+\[
+  L(f,P_0)\le L(f,P)\le S(f,P)\le U(f,P)\le U(f,P_0),
+\]
+and $I$ lies in the same interval $[L(f,P_0),U(f,P_0)]$, of length less than
+$\eps$; so $\abs{S(f,P)-I}<\eps$. Hence the net converges to $I$.
+
+Conversely, suppose that the net converges to $I$, and let $\eps>0$. There is
+$P_0$ with $\abs{S(f,P)-I}<\eps$ for all $P\ge P_0$. This applies to the
+points of $P_0$ with any choice of tags. The supremum of $S(f,P_0)$ over all
+choices of tags is $U(f,P_0)$, and the infimum is $L(f,P_0)$ (each tag varies
+in its own interval); so $I-\eps\le L(f,P_0)\le U(f,P_0)\le I+\eps$. Hence
+$U(f,P_0)-L(f,P_0)\le2\eps$, and, $\eps$ being arbitrary, $f$ is integrable.
+Its integral lies in $[L(f,P_0),U(f,P_0)]\subset[I-\eps,I+\eps]$ for every
+$\eps>0$; therefore the integral is $I$.
+\end{proof}
 
 Nets do in every topological space what sequences do in first countable
 ones.
 
 \begin{theorem}[Nets characterize the topology]
 \label{convergence-nets:thm:nets}
-Let $X$ be a topological space.
+Let $X$ and $Y$ be topological spaces, $A\subset X$, $U\subset X$ and
+$x\in X$.
 \begin{enumerate}[label=(\roman*)]
   \item $x\in\cl A$ if and only if some net in $A$ converges to $x$.
   \item $U$ is open if and only if every net converging to a point of $U$ is
         eventually in $U$.
-  \item $f\colon X\to Y$ is continuous at $x$ if and only if $f(x_\alpha)\to
+  \item A map $f\colon X\to Y$ is continuous at $x$ if and only if $f(x_\alpha)\to
         f(x)$ for every net $x_\alpha\to x$.
   \item $X$ is Hausdorff if and only if every net has at most one limit.
 \end{enumerate}
@@ -490,20 +535,23 @@ This relation is reflexive and transitive, and $(N\cap N',M\cap M')\in D$ is
 an upper bound of $(N,M)$ and $(N',M')$; so $D$ is directed. For each
 $(N,M)\in D$ choose $z_{(N,M)}\in N\cap M$. The net $z$ converges to $x$:
 given $N_0\in\nbhd(x)$, every $(N,M)\ge(N_0,X)$ has $N\subset N_0$, so
-$z_{(N,M)}\in N\subset N_0$. In the same way, with the index $(X,M_0)$,
-the net converges to $y$. So a net has two distinct limits.
+$z_{(N,M)}\in N\subset N_0$. It also converges to $y$: given
+$M_0\in\nbhd(y)$, every $(N,M)\ge(X,M_0)$ has $M\subset M_0$, so
+$z_{(N,M)}\in M\subset M_0$. So this net has two distinct limits.
 \end{proof}
 
 In a Hausdorff space one may therefore write $\lim_\alpha x_\alpha=x$. The
-proof of (iv) shows why sequences were not enough: the net built there is
-indexed by pairs of neighbourhoods.
+net built in the proof of (iv) is indexed by pairs of neighbourhoods. In $\R$
+with the cocountable topology no sequence can replace it: this space is not
+Hausdorff, but its convergent sequences have one limit only.
 
 \begin{definition}[Subnet, cluster point]
 \label{convergence-nets:def:subnet}
-A \emph{subnet} of a net $(x_\alpha)_{\alpha\in D}$ is a net
+Let $X$ be a topological space. A \emph{subnet} of a net
+$(x_\alpha)_{\alpha\in D}$ in $X$ is a net
 $(x_{h(\beta)})_{\beta\in E}$, where $E$ is directed and $h\colon E\to D$ is
 \emph{cofinal}: for every $\alpha_0\in D$ there is $\beta_0\in E$ with
-$h(\beta)\ge\alpha_0$ for all $\beta\ge\beta_0$. A point $x$ is a
+$h(\beta)\ge\alpha_0$ for all $\beta\ge\beta_0$. A point $x\in X$ is a
 \emph{cluster point} of the net if for every neighbourhood $N$ of $x$ and
 every $\alpha_0$ there is $\alpha\ge\alpha_0$ with $x_\alpha\in N$
 (``frequently in $N$'').
@@ -511,11 +559,30 @@ every $\alpha_0$ there is $\alpha\ge\alpha_0$ with $x_\alpha\in N$
 
 Cofinal means that $h(\beta)$ goes beyond any given index of $D$ when
 $\beta$ is far enough in $E$; nothing else is asked of $h$, which need not
-be injective or increasing. ``Frequently in $N$'' is weaker than
-``eventually in $N$'': a limit of a net is a cluster point (given
-$\alpha_0$, take $\alpha_1$ with $x_\alpha\in N$ for $\alpha\ge\alpha_1$,
-and an upper bound $\alpha$ of $\alpha_0,\alpha_1$), but not conversely,
-as the sequence $x_n=(-1)^n(1-\frac1n)$ shows.
+be injective or increasing. A subsequence $(x_{n_k})$ of a sequence is a
+subnet, with $E=\N$ and $h(k)=n_k$: as $n_1<n_2<\cdots$ are integers,
+$n_k\ge k$, so $h(k)\ge m$ for all $k\ge m$.
+
+\begin{proposition*}[A limit is a cluster point, and the limit of every
+subnet]
+\pagelabel{convergence-nets:prop:limit-subnet}
+Let $(x_\alpha)_{\alpha\in D}$ be a net in a topological space $X$ that
+converges to $x\in X$. Then $x$ is a cluster point of the net, and every
+subnet converges to $x$.
+\end{proposition*}
+
+\begin{proof}
+Let $N$ be a neighbourhood of $x$, and take $\alpha_1\in D$ with $x_\alpha\in
+N$ for all $\alpha\ge\alpha_1$. Given $\alpha_0\in D$, let $\alpha$ be an
+upper bound of $\alpha_0$ and $\alpha_1$; then $\alpha\ge\alpha_0$ and
+$x_\alpha\in N$. So $x$ is a cluster point. Let $(x_{h(\beta)})_{\beta\in E}$
+be a subnet. There is $\beta_0\in E$ with $h(\beta)\ge\alpha_1$ for all
+$\beta\ge\beta_0$; so $x_{h(\beta)}\in N$ for all $\beta\ge\beta_0$. Hence
+the subnet converges to $x$.
+\end{proof}
+
+``Frequently in $N$'' is weaker than ``eventually in $N$'': a cluster point
+need not be a limit, as the sequence $x_n=(-1)^n(1-\frac1n)$ shows.
 
 \begin{figure}[H]
 \centering
@@ -544,22 +611,18 @@ For the sequence $x_n=(-1)^n(1-\frac1n)$ of
 \cref{convergence-nets:fig:cluster}, the even terms $x_{2k}=1-\frac1{2k}$
 lie in $(1-\eps,1+\eps)$ as soon as $\frac1{2k}<\eps$, so every
 neighbourhood of $1$ contains $x_n$ for arbitrarily large $n$: the point
-$1$ is a cluster point, and so is $-1$ by the odd terms. The sequence does
+$1$ is a cluster point. The odd terms $x_{2k+1}=-1+\frac1{2k+1}$ lie in
+$(-1-\eps,-1+\eps)$ as soon as $\frac1{2k+1}<\eps$, so $-1$ is a cluster
+point too. The sequence does
 not converge: a limit $x$ would have the neighbourhood
 $(x-\frac14,x+\frac14)$, of length $\frac12$, which cannot contain both
 $x_{2k}\ge\frac12$ and $x_{2k+1}<-\frac12$ (true for all $k\ge1$).
 
-A subsequence $(x_{n_k})$ of a sequence is a subnet, with $E=\N$ and
-$h(k)=n_k$: as $n_1<n_2<\cdots$ are integers, $n_k\ge k$, so $h(k)\ge m$ for
-all $k\ge m$. Subnets of a net converging to $x$ converge to $x$: given a
-neighbourhood $N$ of $x$, take $\alpha_0$ with $x_\alpha\in N$ for
-$\alpha\ge\alpha_0$, then $\beta_0$ with $h(\beta)\ge\alpha_0$ for
-$\beta\ge\beta_0$; so $x_{h(\beta)}\in N$ for $\beta\ge\beta_0$.
-
 \begin{theorem}[Cluster points are limits of subnets]
 \label{convergence-nets:thm:cluster}
-$x$ is a cluster point of a net $(x_\alpha)_{\alpha\in D}$ if and only if some
-subnet converges to $x$.
+Let $X$ be a topological space, $(x_\alpha)_{\alpha\in D}$ a net in $X$ and
+$x\in X$. Then $x$ is a cluster point of the net if and only if some subnet
+converges to $x$.
 \end{theorem}
 
 \begin{proof}
@@ -625,15 +688,17 @@ Filters keep that family and forget the net.
 A \emph{filter} on a set $X$ is a non-empty family $\mathcal F$ of subsets
 of $X$ such that $\varnothing\notin\mathcal F$, $A\cap B\in\mathcal F$ for
 $A,B\in\mathcal F$, and $B\in\mathcal F$ whenever $B\supset A\in\mathcal F$.
-A filter \emph{converges} to $x$ if it contains every neighbourhood of $x$,
-that is, $\nbhd(x)\subset\mathcal F$. An \emph{ultrafilter} is a filter not
-contained in any larger filter.
+An \emph{ultrafilter} is a filter not contained in any larger filter. If $X$
+is a topological space, a filter $\mathcal F$ on $X$ \emph{converges} to
+$x\in X$ if it contains every neighbourhood of $x$, that is,
+$\nbhd(x)\subset\mathcal F$.
 \end{definition}
 
 A filter always contains $X$ (a superset of any of its members), and any
 two of its members meet, since their intersection is a member and
 $\varnothing$ is not.
 
+\Needspace{7\baselineskip}
 \phantomsection\label{convergence-nets:par:three-filters}%
 \emph{Three filters.} On a set $X$:
 \begin{itemize}
@@ -641,7 +706,7 @@ $\varnothing$ is not.
         \emph{principal filter} at $x$; in a topological space it converges
         to $x$, since every neighbourhood of $x$ contains $x$;
   \item on an infinite set $X$, the family of sets with finite complement
-        (the \emph{cofinite filter}):
+        (the \emph{cofinite filter}): $X$ is one of them,
         $\varnothing$ is not one of them because $X$ is infinite,
         $X\setminus(A\cap B)=(X\setminus A)\cup(X\setminus B)$ is finite
         when both complements are, and a superset of a set with finite
@@ -672,16 +737,16 @@ neighbourhoods of $x$ is a neighbourhood of $x$, and so is a superset of a
 neighbourhood of $x$ (\cref{bases-neighbourhoods:thm:nbhd}, (N3) and (N2)).
 So $\nbhd(x)$ is a filter; it contains $\nbhd(x)$, so it converges to $x$.
 
-(ii) Let $\mathcal T$ be the family of sets containing some tail. It is
-non-empty: $X\in\mathcal T$. A tail $T_{\alpha_0}$ contains
-$x_{\alpha_0}$, so it is non-empty, and $\varnothing\notin\mathcal T$. If
+(ii) Let $\mathcal F$ be the family of sets containing some tail. It is
+non-empty: $X\in\mathcal F$. A tail $T_{\alpha_0}$ contains
+$x_{\alpha_0}$, so it is non-empty, and $\varnothing\notin\mathcal F$. If
 $A\supset T_{\alpha_1}$ and $B\supset T_{\alpha_2}$, let $\gamma$ be an
 upper bound of $\alpha_1,\alpha_2$; every $\alpha\ge\gamma$ satisfies
 $\alpha\ge\alpha_1$ and $\alpha\ge\alpha_2$, so $T_\gamma\subset
-T_{\alpha_1}\cap T_{\alpha_2}\subset A\cap B$, and $A\cap B\in\mathcal T$. A
-superset of a member of $\mathcal T$ contains the same tail. So $\mathcal
-T$ is a filter. The net converges to $x$ iff every neighbourhood of $x$
-contains a tail, that is, iff $\nbhd(x)\subset\mathcal T$.
+T_{\alpha_1}\cap T_{\alpha_2}\subset A\cap B$, and $A\cap B\in\mathcal F$. A
+superset of a member of $\mathcal F$ contains the same tail. So $\mathcal
+F$ is a filter. The net converges to $x$ iff every neighbourhood of $x$
+contains a tail, that is, iff $\nbhd(x)\subset\mathcal F$.
 
 (iii) $D$ is non-empty, since $\mathcal F$ is non-empty and its members are
 non-empty. The relation is reflexive and transitive, because inclusion is.
@@ -738,8 +803,8 @@ an ultrafilter: for $A\subset X$, either $x\in A$ or $x\in X\setminus A$
 (\cref{convergence-nets:exr:ultrafilter}). The filter of sets with finite
 complement on $\N$ is not: neither the set of even numbers nor its
 complement, the set of odd numbers, has a finite complement. Every filter
-is contained in an ultrafilter; this needs Zorn's lemma and is proved where
-it is used (\cref{compactness:lem:ultrafilter}).
+is contained in an ultrafilter; the proof uses Zorn's lemma and is given where
+the result is used (\cref{compactness:lem:ultrafilter}).
 
 Filters avoid choosing points, which makes some proofs
 shorter: for example, a space is compact iff every ultrafilter converges
