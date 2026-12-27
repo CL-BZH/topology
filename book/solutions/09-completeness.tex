@@ -6,10 +6,11 @@
 Let $s_n(x)=\sum_{k\le n}\frac{x^k}{k!}\in P$ and $E(x)=\sum_k\frac{x^k}
 {k!}$, the exponential (\realanbook{}, Definition~10.1). For
 $x\in[0,1]$, $0\le x^k\le1$, so $\abs{E(x)-s_n(x)}\le\sum_{k>n}\frac1{k!}$,
-which tends to $0$; so $s_n\to E$ uniformly, that is in $\Cont[0,1]$ with
+which tends to $0$ as $n\to\infty$, being the remainder of the convergent
+series $\sum_k\frac1{k!}$; so $s_n\to E$ uniformly, that is in $\Cont[0,1]$ with
 the supremum metric, and $(s_n)$ is Cauchy there
-(Proposition~\ref*{book-convergence:prop:cauchy}~(i)), hence in $P$. If
-$s_n\to p$ in $P$, then $p=E$ on $[0,1]$ by uniqueness of limits in
+(Proposition~\ref*{book-convergence:prop:cauchy}~(i)), hence in $P$. Suppose
+$s_n\to p$ for some $p\in P$. Then $p=E$ on $[0,1]$ by uniqueness of limits in
 $\Cont[0,1]$. But $E$ is not a polynomial on $[0,1]$: if it were one of
 degree at most $m$, its $(m+1)$-th derivative on $(0,1)$ would be $0$,
 while $E^{(m+1)}=E>0$.
@@ -27,8 +28,10 @@ So $(a_i)$ is Cauchy in $\R$, hence convergent: $a\in c$. Thus $c$ is closed
 in $\ell^\infty$. The map $a\mapsto\lim a_i$ is $1$-Lipschitz on $c$: for
 $a,b\in c$, $\abs{a_i-b_i}\le d_\infty(a,b)$ for every $i$, and passing to
 the limit gives $\abs{\lim a_i-\lim b_i}\le d_\infty(a,b)$
-(Lemma~\ref*{book-convergence:lem:inequalities}). So $c_0$, its zero set, is closed in
-$c$, hence in $\ell^\infty$. Both are linear subspaces and closed subsets of
+(Lemma~\ref*{book-convergence:lem:inequalities}). So this map is continuous, and
+$c_0$, the preimage of the closed set $\{0\}$, is closed in $c$; as $c$ is closed
+in $\ell^\infty$, $c_0$ is closed in $\ell^\infty$
+(Theorem~\ref*{book-open-closed:thm:subspace}~(iii)). Both are linear subspaces and closed subsets of
 the Banach space $\ell^\infty$ (Theorem~\ref*{book-completeness:thm:functions}),
 so they are Banach spaces (Theorem~\ref*{book-completeness:thm:subsets}).
 

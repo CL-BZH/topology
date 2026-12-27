@@ -36,6 +36,13 @@ You will learn:
 \label{completeness:sec:complete}
 % =====================================================================
 
+To prove $x_n\to x$ with the definition, one must already know the limit $x$.
+The Cauchy condition speaks only of the terms, and can be checked without a
+candidate for the limit. But when is it enough? The decimal approximations
+$1,\ 1.4,\ 1.41,\ 1.414,\dots$ of $\sqrt2$ form a Cauchy sequence of rational
+numbers, and what they approach is not in $\Q$. The spaces in which this does
+not happen are the subject of this chapter.
+
 \begin{definition}[Complete space]
 \label{completeness:def:complete}
 A metric space is \emph{complete} if every Cauchy sequence in it
@@ -64,7 +71,7 @@ the same limit.
         less than $1$ is $0$, so $x_n=x_N$ for all $n\ge N$: the sequence is
         constant from the index $N$ on; therefore $(x_n)$ converges, to
         $x_N$.
-  \item $\Q$ is not complete. The decimal approximations
+  \item $\Q$ is not complete, as announced. The decimal approximations
         $1,\ 1.4,\ 1.41,\ 1.414,\dots$ of $\sqrt2$ are rational and converge
         to $\sqrt2$ in $\R$; so they form a Cauchy sequence of $\R$
         (\cref{convergence:prop:cauchy}~(i)), hence of $\Q$
@@ -221,6 +228,11 @@ $2n-1$ are at distance $n$.
 \label{completeness:sec:subsets}
 % =====================================================================
 
+A Cauchy sequence of a subset $S$ of a complete space $X$ always has a limit
+in $X$. So $S$ can fail to be complete in one way only: the limit lies outside
+$S$. This suggests that among the subsets of a complete space the complete ones
+are the closed ones.
+
 \begin{theorem}[Complete subsets]
 \label{completeness:thm:subsets}
 Let $S$ be a subset of a metric space $X$.
@@ -262,7 +274,7 @@ in $S$. There is no contradiction with~(ii): the ambient space $(0,\infty)$
 is not complete. In a \emph{complete} ambient space the two words agree.
 \end{intuition}
 
-Statement (i) says that a complete space is closed in \emph{every} metric
+Statement (i) of \cref{completeness:thm:subsets} says that a complete space is closed in \emph{every} metric
 space that contains it. The converse holds: a space that is closed in every
 larger space is complete (\cref{completeness:thm:universal}). Ó Searcóid takes
 ``closed in every larger space'' as his definition of completeness.
@@ -298,8 +310,8 @@ every $A_i$.
 
 (ii) \emph{Sufficiency.} If each $X_i$ is complete and $(x^{(n)})$ is Cauchy in
 the product, each coordinate sequence $(x^{(n)}_i)_n$ is Cauchy in $X_i$
-(\cref{convergence:prop:cauchy-sub-prod}), hence converges to some $x_i$, and
-$(x^{(n)})$ converges to $(x_1,\dots,x_k)$ (\cref{convergence:thm:product}).
+(\cref{convergence:prop:cauchy-sub-prod}~(ii)), hence converges to some
+$x_i\in X_i$, and $(x^{(n)})$ converges to $(x_1,\dots,x_k)$ (\cref{convergence:thm:product}).
 
 \emph{Necessity.} Suppose the product is complete and fix $i$. Choose
 $a_j\in X_j$ for $j\ne i$ (the spaces are non-empty). The map $\iota$ sending
@@ -322,6 +334,13 @@ the countably many one-point sets $\{\frac1n\}$, each of which is complete
 \label{completeness:sec:cantor}
 % =====================================================================
 
+A point can be caught by smaller and smaller sets. The intervals
+$[1,2]\supset[1.4,1.5]\supset[1.41,1.42]\supset\cdots$ of $\R$, of lengths
+$1,\frac1{10},\frac1{100},\dots$, have exactly one common point, $\sqrt2$; their
+traces on $\Q$ have none. The next theorem says that completeness is what
+guarantees the common point. It is the main tool of the proof of Baire's
+theorem in \cref{ch:fixed-points-baire}.
+
 \begin{theorem}[Cantor's intersection theorem]
 \label{completeness:thm:cantor}
 A metric space $X$ is complete if and only if every decreasing sequence
@@ -330,6 +349,7 @@ $\diam F_n\to0$ has non-empty intersection. The intersection is then a
 single point.
 \end{theorem}
 
+\Needspace{22\baselineskip}
 \Cref{completeness:fig:cantor} shows the sets $F_n$ and the idea of the
 proof.
 
@@ -434,6 +454,12 @@ $\Q$. This is a compactness phenomenon, studied in
 \label{completeness:sec:functions}
 % =====================================================================
 
+We now take spaces whose points are functions. To show that such a space is
+complete we follow three steps, which serve for many other spaces too: find a
+candidate for the limit, point by point; show that the convergence holds for the
+metric of the space, not only pointwise; show that the candidate belongs to the
+space.
+
 \begin{theorem}[Bounded and continuous functions]
 \label{completeness:thm:functions}
 Let $S$ be a non-empty set and $(Y,e)$ a metric space.
@@ -498,6 +524,8 @@ at the point $x=\frac12+\frac1{2n}$ we have $f_n(x)=n\cdot\frac1{2n}=\frac12$
 and $f_{2n}(x)=1$, so $d_\infty(f_n,f_{2n})\ge\frac12$ for every $n$. A small
 area between two graphs does not make the graphs uniformly close.
 
+When the metric comes from a norm, the complete spaces have a name.
+
 \begin{definition}[Banach space]
 \label{completeness:def:banach}
 A \emph{Banach space} is a normed space that is complete for the metric
@@ -550,7 +578,9 @@ converges.
 
 \emph{The series test implies complete.} Suppose every absolutely
 convergent series of $V$ converges, and let $(y_n)$ be a Cauchy sequence in
-$V$. For each $k\ge1$ there is an index $n_k$ such that
+$V$. The idea is to write a subsequence of $(y_n)$ as the sequence of partial
+sums of a series, and to choose this subsequence so that its steps are at most
+the terms of the convergent series $\sum_k2^{-k}$. For each $k\ge1$ there is an index $n_k$ such that
 $\norm{y_m-y_n}<2^{-k}$ for all $m,n\ge n_k$; replacing $n_k$ by a larger
 index if necessary, we may take $n_1<n_2<\cdots$. Define
 \[
@@ -571,6 +601,13 @@ So the subsequence $(y_{n_K})_K$ of $(y_n)$ converges; therefore, by
 \cref{convergence:prop:cauchy}~(iii), the Cauchy sequence $(y_n)$ converges.
 \end{proof}
 
+In the incomplete space of polynomial functions on $[0,1]$ with the supremum
+norm, the test fails for the series $\sum_{k\ge0}\frac{x^k}{k!}$: the norms
+$\frac1{k!}$ of its terms have a finite sum, but the series does not converge in
+that space (\cref{completeness:exr:d1}). The theorem does not say that every
+convergent series converges absolutely: in the complete space $\R$, the series
+$\sum_k\frac{(-1)^{k+1}}k$ converges and $\sum_k\frac1k$ does not.
+
 \begin{corollary}[Weierstrass M-test]
 \label{completeness:cor:mtest}
 Let $X$ be a non-empty metric space and, for $k\ge1$, let
@@ -587,10 +624,10 @@ $\sum_k\norm{f_k}_\infty\le\sum_kM_k<\infty$. By
 that is, uniformly, to an element of $\Cont_b(X)$.
 \end{proof}
 
-\phantomsection\label{completeness:par:mtest-series}%
-\emph{A series handled by the M-test.} The function
-$f(x)=\sum_{k\ge1}\frac{\sin(kx)}{k^2}$ is a continuous function
-on $\R$. The terms $f_k(x)=\frac{\sin(kx)}{k^2}$ are continuous, and
+\begin{example*}[A series handled by the M-test]
+\pagelabel{completeness:par:mtest-series}
+The series $\sum_{k\ge1}\frac{\sin(kx)}{k^2}$ converges uniformly on $\R$, and
+its sum $f$ is a bounded continuous function. The terms $f_k(x)=\frac{\sin(kx)}{k^2}$ are continuous, and
 $\norm{f_k}_\infty=\frac1{k^2}$ because $\abs{\sin}\le1$, with equality at
 $x=\frac\pi{2k}$. Take $M_k=\frac1{k^2}$. For $k\ge2$,
 \[
@@ -601,16 +638,21 @@ $x=\frac\pi{2k}$. Take $M_k=\frac1{k^2}$. For $k\ge2$,
 \]
 for all $K>N\ge1$: the sum in the middle telescopes. With $N=1$ this gives
 $\sum_{k=1}^K\frac1{k^2}<1+1=2$ for every $K$, so $\sum_kM_k<\infty$ and the
-M-test applies. The same bound measures the error of the partial sums
+M-test applies. 
+
+The same bound measures the error of the partial sums
 $S_N(x)=\sum_{k\le N}\frac{\sin(kx)}{k^2}$: since $\norm{S_k-S_{k-1}}_\infty
 =\norm{f_k}_\infty=\frac1{k^2}$, \cref{convergence:prop:summable}, applied
 to the sequence $(S_N)$ of $\Cont_b(\R)$ and its limit $f$, gives
 \[
   \norm{f-S_N}_\infty\le\sum_{k>N}\frac1{k^2}\le\frac1N .
 \]
-So $S_N$ is within $\frac1N$ of $f$ at every $x$ at once
-(\cref{completeness:fig:mtest}); for instance $S_{20}$ is within $0.05$ of
+So $S_N$ is within $\frac1N$ of $f$ at every $x$ at once; for instance $S_{20}$ is within $0.05$ of
 $f$ on the whole of $\R$.
+\end{example*}
+
+\Needspace{24\baselineskip}
+\Cref{completeness:fig:mtest} shows four of these partial sums.
 
 \begin{figure}[H]
 \centering
@@ -871,7 +913,7 @@ $f$ on the whole of $\R$.
 \end{tikzpicture}
 \caption{The partial sums $S_N$ of $\sum_k\frac{\sin(kx)}{k^2}$ on $[0,2\pi]$,
 for $N=1,2,3,20$. Each is within $\frac1N$ of the sum at every point (the
-paragraph ``A series handled by the M-test'',
+example ``A series handled by the M-test'',
 p.~\pageref{completeness:par:mtest-series}). The sum is not drawn; its graph
 is within $0.05$ of the blue curve $N=20$, and the sum is continuous, as a
 uniform limit of continuous functions.}
@@ -885,8 +927,9 @@ $L^2$. Let $J$ be a continuous functional that is bounded below and strongly
 convex: for some $\mu>0$,
 $J(\frac{u+v}2)\le\frac{J(u)+J(v)}2-\frac\mu8\norm{u-v}^2$ for all $u,v$.
 Since $J(\frac{u+v}2)\ge\inf J$, we get
-$\frac\mu8\norm{u-v}^2\le\frac{J(u)+J(v)}2-\inf J$; so a sequence $(u_n)$ with
-$J(u_n)\to\inf J$ is Cauchy. \emph{If the space is complete}, $(u_n)$ has a
+$\frac\mu8\norm{u-v}^2\le\frac{J(u)+J(v)}2-\inf J$. Let
+$J(u_n)\to\inf J$. If $J(u_n)\le\inf J+\eta$ for $n\ge N$, then
+$\norm{u_m-u_n}^2\le\frac{8\eta}\mu$ for $m,n\ge N$; so $(u_n)$ is Cauchy. \emph{If the space is complete}, $(u_n)$ has a
 limit $u$, and $J(u)=\inf J$ by continuity: a minimizer exists. This is why one
 works in completions: a reproducing kernel Hilbert space is the completion of
 the span of the kernel functions $k(x,\cdot)$, and $L^2[0,1]$ is the completion
@@ -933,7 +976,10 @@ Suppose $X$ is complete and $(A_n)$ is Cauchy in $\mathcal F(X)$. Let
 \[
   A=\bigcap_{p\ge1}\cl{U_p},\qquad\text{where }U_p=\bigcup_{k\ge p}A_k .
 \]
-The set $A$ is closed, as an intersection of closed sets. We show that
+For the grids $F_n$ above, each $U_p$ is the set of all rational numbers of
+$[0,1]$ ($\frac kn=\frac{kp}{np}$ belongs to $F_{np}$, and $np\ge p$), so
+$\cl{U_p}=[0,1]$ and $A=[0,1]$, as expected. In general, the set $A$ is closed,
+as an intersection of closed sets. We show that
 $A\in\mathcal F(X)$ and that $A_n\to A$. Let $\eps>0$. Since $(A_n)$ is
 Cauchy, for each $j\ge0$ there is an index $N_j$ such that
 $h(A_m,A_k)<\eps2^{-j}$ for all $m,k\ge N_j$; replacing $N_j$ by a larger
@@ -1026,9 +1072,10 @@ in $\mathcal F(X)$.
 $\sigma\colon x\mapsto\{x\}$ is an isometry of $X$ into $\mathcal F(X)$,
 since $h(\{x\},\{y\})=d(x,y)$ (\cref{boundedness:thm:hausdorff}). Its image
 $\sigma(X)$, the set of one-point subsets, is closed in $\mathcal F(X)$.
-Indeed, let $\{x_n\}\to F$ in $\mathcal F(X)$, and let $a,b\in F$.
+To see this, let $\{x_n\}\to F$ in $\mathcal F(X)$, and let $a,b\in F$.
 By~\eqref{completeness:eq:hausdorff},
-$d(a,x_n)=\dist(a,\{x_n\})\le h(F,\{x_n\})$, and the same for $b$, so
+$d(a,x_n)=\dist(a,\{x_n\})\le h(F,\{x_n\})$ and
+$d(b,x_n)=\dist(b,\{x_n\})\le h(F,\{x_n\})$, so
 \[
   d(a,b)\le d(a,x_n)+d(x_n,b)\le2h(F,\{x_n\})\to0 .
 \]
@@ -1114,7 +1161,25 @@ $x$, $G(s_n)\to G(x)$ (\cref{continuity:thm:local}~(iv)); since $G=f$ on
 $S$, $G(s_n)=f(s_n)\to F(x)$. By uniqueness of limits, $G(x)=F(x)$.
 \end{proof}
 
-The uniqueness part needs neither uniform continuity nor completeness: two
+\begin{example*}[Powers of $2$ with a real exponent]
+\pagelabel{completeness:ex:powers}
+For a rational exponent $q=\frac ab$, with $a\in\Z$ and $b\in\N$, the power
+$2^q=\sqrt[b]{2^a}$ is defined by roots. What is $2^{\sqrt2}$? Let $X=[0,2]$,
+$S=\Q\cap[0,2]$, a dense subset of $X$, and $f(q)=2^q$ on $S$, an increasing
+function. We show that $f$ is uniformly continuous. For $n\in\N$,
+$(1+\frac1n)^n\ge1+n\cdot\frac1n=2$ (the first two terms of the binomial
+formula), so $2^{1/n}\le1+\frac1n$. If $p,q\in S$ and $0\le p-q<\frac1n$, then
+\[
+  0\le2^p-2^q=2^q\bigl(2^{p-q}-1\bigr)\le2^2\bigl(2^{1/n}-1\bigr)\le\frac4n .
+\]
+Given $\eps>0$, take $n>\frac4\eps$: $\delta=\frac1n$ works. Therefore, by
+\cref{completeness:thm:extension}, $f$ has a unique continuous extension $F$ to
+$[0,2]$, and $F(x)$ is what we call $2^x$. For instance $2^{\sqrt2}$ is the
+limit of $2^{1.4}\approx2.639$, $2^{1.41}\approx2.657$,
+$2^{1.414}\approx2.665$, \dots
+\end{example*}
+
+The uniqueness part of the theorem needs neither uniform continuity nor completeness: two
 continuous maps $X\to Y$ that agree on a dense subset are equal
 (\cref{continuity:exr:graph}). In the existence part neither hypothesis can be
 dropped, as the next example shows. They are sufficient, not necessary:
@@ -1129,7 +1194,7 @@ function $x\mapsto x^2$ on $\R$.
   \item \emph{Uniform continuity cannot be weakened to continuity.} The
         function $f(x)=\sin\frac1x$ is continuous on the dense subset
         $(0,1]$ of $[0,1]$, with values in the complete space $\R$, and
-        has no continuous extension to $[0,1]$. Indeed, the sequences
+        has no continuous extension to $[0,1]$. The sequences
         $s_n=\frac1{n\pi}$ and $t_n=\frac1{\pi/2+2n\pi}$ both tend to $0$,
         and $f(s_n)=\sin(n\pi)=0$ while
         $f(t_n)=\sin(\frac\pi2+2n\pi)=1$; a continuous extension $F$ would
@@ -1340,8 +1405,8 @@ copies of $X$.
         conditions of \cref{completeness:def:completion} hold
         (\cref{completeness:exr:completions}). So $(0,1)$ has completion
         $[0,1]$, in agreement with \cref{completeness:fig:embedding}, and
-        $\Q^n$ has completion $\R^n$, for each of the metrics $d_p$. A complete space is its own
-        completion.
+        $\Q^n$ has completion $\R^n$, for each of the metrics $d_p$. A
+        complete space is its own completion.
   \item The completion of $\Cont[0,1]$ with $d_1$ is the Lebesgue space
         $L^1[0,1]$; the companion book on measure theory obtains $L^1$ in
         the same way, as the completion of the step functions
@@ -1353,6 +1418,10 @@ copies of $X$.
         construction, by Dedekind cuts, is in \realanbook{}, Chapter~2.
 \end{enumerate}
 \end{example}
+
+We can now prove the converse announced after \cref{completeness:thm:subsets}: a
+space that is not complete fails to be closed in some larger space, namely in
+its completion.
 
 \begin{theorem}[Completeness as universal closedness]
 \label{completeness:thm:universal}
@@ -1442,17 +1511,25 @@ Cauchy sequences appear in both only inside a solution.
 Let $P$ be the set of polynomial functions on $[0,1]$, with the supremum
 metric. Show that the partial sums of $\sum_k\frac{x^k}{k!}$ form a
 Cauchy sequence in $P$ that does not converge in $P$.
+\hint{the partial sums converge uniformly on $[0,1]$ to the exponential;
+what are the derivatives of high order of a polynomial?}
 \end{exercise}
 
 \begin{exercise}[Sequence spaces]
 \label{completeness:exr:c0}
-Show that $c$ and $c_0$ are closed in $\ell^\infty$, hence Banach spaces.
+Show that the space $c$ of convergent sequences and the space $c_0$ of
+sequences with limit $0$ are closed in $\ell^\infty$, hence Banach spaces.
+\hint{for $c$, show by an $\frac\eps3$ argument that the limit of elements of
+$c$ is a Cauchy sequence of $\R$; for $c_0$, show that
+$a\mapsto\lim_ia_i$ is continuous on $c$.}
 \end{exercise}
 
 \begin{exercise}[Nested sets of constant diameter]
 \label{completeness:exr:cantor-diam}
 Show that the sets $F_n=\{e^{(k)}:k\ge n\}$ of $\ell^\infty$ are closed, of
 diameter $1$, decreasing, and have empty intersection.
+\hint{compute $d_\infty(e^{(j)},e^{(k)})$ for $j\ne k$; what does a convergent
+sequence of $F_n$ look like?}
 \end{exercise}
 
 \begin{exercise}[Images of complete spaces]
@@ -1461,6 +1538,10 @@ Find a Lipschitz map $f\colon\R\to\R$ whose image is not complete. Show that
 the image of a complete space under a \emph{continuous} map $f$ with
 $e(f(x),f(y))\ge c\,d(x,y)$ for some $c>0$ is complete, and that continuity
 cannot be dropped.
+\hint{for the first question, look for a bounded, strictly increasing function.
+For the second, show that $f$ is injective and apply
+\cref{completeness:prop:transfer} to $f\colon X\to f(X)$. For the third, try a
+function on $[0,1]$ with one jump upwards.}
 \end{exercise}
 
 \begin{exercise}[A uniformly convergent series]
@@ -1468,6 +1549,7 @@ cannot be dropped.
 Show that $f(x)=\sum_{k\ge1}2^{-k}\cos(3^kx)$ defines a continuous function
 on $\R$. (It is a version of Weierstrass's continuous nowhere differentiable
 function.)
+\hint{\cref{completeness:cor:mtest}.}
 \end{exercise}
 
 \begin{exercise}[Completions]
@@ -1475,4 +1557,6 @@ function.)
 Let $X$ be a dense subset of a complete space $Y$. Show that $Y$, with the
 inclusion, is a completion of $X$. What is the completion of
 $\{\frac1n:n\in\N\}$, and of the irrational numbers?
+\hint{verify the three conditions of \cref{completeness:def:completion}; then look
+for a complete subset of $\R$ in which the given set is dense.}
 \end{exercise}
