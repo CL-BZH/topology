@@ -73,6 +73,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Only the newest commit of main publishes: two runs that upload at
+          # the same time would disturb each other.
+          head=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$head" != "$GITHUB_SHA" ]; then
+            echo "A newer commit is on main; its run publishes the PDFs."
+            exit 0
+          fi
           git tag -f latest
           git push -f origin latest
           if ! gh release view latest > /dev/null 2>&1; then
