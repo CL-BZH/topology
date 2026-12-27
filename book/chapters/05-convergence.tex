@@ -137,7 +137,9 @@ ball.
   \fill[bookaccent] (0.0951,-0.0673) circle (0.45pt);
   \fill[bookaccent] (0.1006,0.0529) circle (0.45pt);
   \fill[bookaccent] (-0.0015,0.1110) circle (0.45pt);
-  \fill[bookpitfall] (0,0) circle (0.6pt) node[below=1pt,font=\small] {$x$};
+  \draw[bookpitfall,thin] (0,0) -- (45:0.5)
+    node[above right=-2pt,font=\small] {$x$};
+  \fill[bookpitfall] (0,0) circle (0.6pt);
   \draw[->,bookdef] (0,0) -- (330:0.4) node[pos=1,below right=-1pt,font=\small] {$\eps$};
 \end{tikzpicture}
 \caption{A sequence converging to $x$ in $\R^2$, with
@@ -1087,6 +1089,7 @@ a point of $(0,\infty)$.}
 \label{convergence:fig:cauchy-metric}
 \end{figure}
 \end{keeptogether}
+\medskip
 
 \emph{The two metrics have the same convergent sequences, with the same
 limits.} Let $a_n,a\in X$. Suppose $\abs{a_n-a}\to0$. Then
