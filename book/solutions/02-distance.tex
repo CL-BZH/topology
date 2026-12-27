@@ -10,8 +10,9 @@ $\max\{\rho-r,0\}$ is a lower bound of the distances from $z$ to the points
 of $D$, and $\dist(z,D)\ge\max\{\rho-r,0\}$.
 
 If $\rho\le r$, then $z\in D$, $\dist(z,D)=0=\max\{\rho-r,0\}$, and $z$
-itself is the nearest point. If $\rho>r$, let
-$x^*=c+\frac r\rho(z-c)$. Then $\norm{x^*-c}=\frac r\rho\,\rho=r$, so
+itself is the nearest point. If $\rho>r$, we take the point of the segment from
+$c$ to $z$ at distance $r$ from $c$: the vector $z-c$ has length $\rho$, so
+this point is $x^*=c+\frac r\rho(z-c)$. Then $\norm{x^*-c}=\frac r\rho\,\rho=r$, so
 $x^*\in D$, and
 \[
   z-x^*=(z-c)-\frac r\rho(z-c)=\Bigl(1-\frac r\rho\Bigr)(z-c),\qquad
@@ -35,11 +36,15 @@ polygon inequality gives
   d(x,y)\le d(x,a)+d(a,b)+d(b,y)\le\diam A+d(a,b)+\diam B .
 \]
 So $d(x,y)-\diam A-\diam B$ is a lower bound of $\{d(a,b):a\in A,b\in B\}$,
-hence at most $\dist(A,B)$. In all cases
-$d(x,y)\le\diam A+\dist(A,B)+\diam B$; take the supremum over $x,y$.
+hence $d(x,y)-\diam A-\diam B\le\dist(A,B)$
+(Lemma~\ref*{book-distance:lem:inf}~(iii)). In all cases
+$d(x,y)\le\diam A+\dist(A,B)+\diam B$. The right-hand side is therefore an
+upper bound of the distances between points of $A\cup B$; hence, by the same
+lemma, $\diam(A\cup B)\le\diam A+\dist(A,B)+\diam B$.
 
 \emph{(b)} If $A$ and $B$ have a common point $p$, then
-$\dist(A,B)\le d(p,p)=0$, and (a) gives the claim. For $A=\{0\}$ and
+$\dist(A,B)\le d(p,p)=0$, so $\dist(A,B)=0$ and (a) becomes
+$\diam(A\cup B)\le\diam A+\diam B$. For $A=\{0\}$ and
 $B=\{1\}$ in $\R$, $\diam(A\cup B)=1>0=\diam A+\diam B$.
 
 % ---------------------------------------------------------------------
@@ -54,7 +59,8 @@ $k=n+1$. So
 and the nearest points are $n$ if $f<\frac12$, $n+1$ if $f>\frac12$, and
 both if $f=\frac12$. There are two nearest points exactly for the
 half-integers $z=n+\frac12$. (For $z\in\Z$, $f=0$ and $z$ is its own
-nearest point.)
+nearest point.) For example, $z=2.7$ has $n=2$ and $f=0.7$, so
+$\dist(z,\Z)=\min\{0.7,0.3\}=0.3$ and the nearest integer is $3$.
 
 % ---------------------------------------------------------------------
 \solution{distance:exr:taxicab-line}
@@ -70,9 +76,11 @@ $\dist(z,L)=2$, and the nearest points
 form the whole segment $\{(t,-t):-2\le t\le0\}$, from $(-2,2)$ to $(0,0)$.
 
 For the Euclidean metric, $L=\{x:\inner wx=0\}$ with $w=(1,1)$, and
-Theorem~\ref*{book-distance:thm:hyperplane} gives
-$\dist(z,L)=\abs{0+2}/\sqrt2=\sqrt2$, with the single nearest point
-$z-\frac22(1,1)=(-1,1)$, the midpoint of that segment.
+Theorem~\ref*{book-distance:thm:hyperplane} (with $c=0$) gives
+$\dist(z,L)=\abs{\inner wz}/\norm w_2=\abs{0+2}/\sqrt2=\sqrt2$, with the single
+nearest point
+$z-\frac{\inner wz}{\norm w_2^2}\,w=(0,2)-\frac22(1,1)=(-1,1)$, the midpoint of
+that segment.
 
 % ---------------------------------------------------------------------
 \solution{distance:exr:finite-change}
@@ -92,7 +100,9 @@ three sets of accumulation points coincide.
 \solution{distance:exr:sup}
 Let $M=\sup S$. If $M\in S$ there is nothing to prove. Otherwise, by
 Proposition~\ref*{book-distance:prop:dist-sup}, $\dist(M,S)=0$, and since $M\notin S$,
-Theorem~\ref*{book-distance:thm:iso-acc}~(i) gives $M\in\operatorname{acc}(S)$.
+Theorem~\ref*{book-distance:thm:iso-acc}~(i) (a point outside $S$ is an
+accumulation point of $S$ exactly when its distance to $S$ is $0$) gives
+$M\in\operatorname{acc}(S)$.
 
 \emph{Examples.} $S=\{0\}$: $M=0\in S$, and $0$ is isolated, not an
 accumulation point. $S=(0,1)$: $M=1\notin S$, an accumulation point.
@@ -101,7 +111,8 @@ $S=[0,1]$: $M=1\in S$, and $1$ is also an accumulation point.
 % ---------------------------------------------------------------------
 \solution{distance:exr:urysohn}
 Since $A$ and $B$ are non-empty, $\dist(x,A)$ and $\dist(x,B)$ are real
-numbers $\ge0$. By Proposition~\ref*{book-distance:prop:dist-sets}~(ii),
+numbers $\ge0$. The two of them cannot both be $0$, because $A$ and $B$ are at a
+positive distance: by Proposition~\ref*{book-distance:prop:dist-sets}~(ii),
 \[
   \dist(x,A)+\dist(x,B)\ge\dist(A,B)>0,
 \]
@@ -127,15 +138,20 @@ hence it is $0$.
 
 \emph{No other point is.} If $z<0$, every $s\in S$ has $s-z>\abs z$, so
 $\dist(z,S\setminus\{z\})\ge\abs z>0$. Let $z>0$ with $z\ne\frac1k$ for
-every $k$.
+every $k$. We show that only finitely many points $\frac1m+\frac1n$ of $S$ are
+near $z$: one of the two terms has to be at least $\frac z4$, which leaves
+finitely many values for it; and since $z$ is not equal to this term, the other
+term cannot be too small either.
 \begin{itemize}
   \item If $s=\frac1m+\frac1n$ satisfies $\abs{s-z}<\frac z2$, then
         $s>\frac z2$, so $m$ and $n$ cannot both be $\ge\frac4z$ (that
-        would give $s\le\frac z4+\frac z4$). So $k=\min\{m,n\}<\frac4z$, and
+        would give $\frac1m\le\frac z4$ and $\frac1n\le\frac z4$, so
+        $s\le\frac z2$). So $k=\min\{m,n\}<\frac4z$, and
         $s=\frac1k+\frac1j$ with $j=\max\{m,n\}$. Let $K$ be the finite set
         of integers $k\ge1$ with $k<\frac4z$.
   \item For $k\in K$, let $\rho_k=\frac12\abs{z-\frac1k}>0$. If
-        $\abs{\frac1k+\frac1j-z}<\rho_k$, then
+        $\abs{\frac1k+\frac1j-z}<\rho_k$, then, by the reverse triangle
+        inequality,
         $\frac1j\ge\abs{z-\frac1k}-\abs{\frac1k+\frac1j-z}>2\rho_k-\rho_k
         =\rho_k$, so $j<\frac1{\rho_k}$: only finitely many $j$.
 \end{itemize}
@@ -163,7 +179,8 @@ Proposition~\ref*{book-distance:prop:dist-monotone} gives
 $\dist(x,A')\le\dist(x,A)$.
 Conversely, for $y\in A'$, Theorem~\ref*{book-distance:thm:lipschitz} gives
 \[
-  \dist(x,A)\le\dist(y,A)+d(x,y)=d(x,y).
+  \dist(x,A)\le\dist(y,A)+d(x,y)=d(x,y),
 \]
+since $\dist(y,A)=0$ by the definition of $A'$.
 So $\dist(x,A)$ is a lower bound of $\{d(x,y):y\in A'\}$, and
 $\dist(x,A)\le\dist(x,A')$.
