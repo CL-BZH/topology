@@ -382,11 +382,11 @@ $\sup_x\abs{f_n(x)-f(x)}=1$ for every $n$
 % =====================================================================
 
 The interval $(-1,1)$ and the line $\R$ are different metric spaces: one is
-bounded, the other is not. But the map $x\mapsto\frac x{1-\abs x}$ is a bijection
-from $(-1,1)$ onto $\R$, continuous in both directions, and it matches the open
-sets of the two spaces. For a question about open sets only, the two spaces are
-the same. The next definition says when this happens, and gives a name to the
-properties that such maps preserve.
+bounded, the other is not. But the map $x\mapsto\frac x{1-\abs x}$ is a
+bijection from $(-1,1)$ onto $\R$, continuous in both directions, and it matches
+the open sets of the two spaces. For a question about open sets only, the two
+spaces are the same. The next definition says when this happens, and gives a
+name to the properties that such maps preserve.
 
 \begin{definition}[Homeomorphism, topological invariant]
 \label{continuous-maps:def:homeomorphism}
@@ -455,8 +455,8 @@ homeomorphic, although $\topo_1\ne\topo_2$: \emph{some} bijection has to match
 the open sets, not necessarily the identity.
 
 With the discrete topology, $X$ has four open sets. A homeomorphism gives a
-bijection between the topologies; therefore $X$ with the discrete topology is not
-homeomorphic to $(X,\topo_1)$, which has three open sets.
+bijection between the topologies; therefore $X$ with the discrete topology is
+not homeomorphic to $(X,\topo_1)$, which has three open sets.
 \end{example*}
 
 \begin{proposition*}[Being homeomorphic is an equivalence relation]
@@ -685,13 +685,13 @@ In this section $\norm\cdot$ is the Euclidean norm, $tK=\{tx:x\in K\}$ for
 $t>0$, and a set $K\subset\R^n$ is \emph{convex} if $(1-\lambda)x+\lambda
 y\in K$ whenever $x,y\in K$ and $0\le\lambda\le1$.
 
-Can a square be deformed into a disc by a homeomorphism, in spite of the corners?
-Put the centre of both at $0$. Each ray from $0$ leaves the square at one point of
-the boundary. If we stretch or shrink the plane along each ray so that this
-point lands on the unit circle, the square becomes the disc. The same idea works
-for every convex set that is compact and contains a ball around $0$; the work is
-to measure the stretching factor and to show that it varies continuously with the
-direction.
+Can a square be deformed into a disc by a homeomorphism, in spite of the
+corners? Put the centre of both at $0$. Each ray from $0$ leaves the square at
+one point of the boundary. If we stretch or shrink the plane along each ray so
+that this point lands on the unit circle, the square becomes the disc. The same
+idea works for every convex set that is compact and contains a ball around $0$;
+the work is to measure the stretching factor and to show that it varies
+continuously with the direction.
 
 \begin{theorem}[Convex bodies are balls]
 \label{continuous-maps:thm:convex}
@@ -827,11 +827,12 @@ corners are invisible to topology.
 Without one of the hypotheses, the conclusion can fail. The segment
 $[-1,1]\times\{0\}$ of $\R^2$ is compact and convex, with empty interior; it is
 not homeomorphic to the closed disc, because there is no continuous injection
-from a disc into $\R$ (\cref{connectedness:prop:removing}~(iii)). The open square
-$(-1,1)^2$ is convex, with $0$ in its interior, and not compact; so it is not
-homeomorphic to the closed disc, which is compact. The union of the closed discs
-$\cball{(0,0)}1$ and $\cball{(5,0)}1$ is compact, with $0$ in its interior, and
-not convex; it is in two pieces, and a disc is in one (\cref{ch:connectedness}).
+from a disc into $\R$ (\cref{connectedness:prop:removing}~(iii)). The open
+square $(-1,1)^2$ is convex, with $0$ in its interior, and not compact; so it is
+not homeomorphic to the closed disc, which is compact. The union of the closed
+discs $\cball{(0,0)}1$ and $\cball{(5,0)}1$ is compact, with $0$ in its
+interior, and not convex; it is in two pieces, and a disc is in one
+(\cref{ch:connectedness}).
 
 \Needspace{27\baselineskip}
 The second construction shows that a sphere without a point is a copy of $\R^n$.
@@ -924,8 +925,8 @@ So $\sigma$ is a continuous bijection from $S^n\setminus\{N\}$ onto $\R^n$
 with continuous inverse $\tau$.
 \end{proof}
 
-\emph{Numbers for $n=1$.} The point $x=(\frac35,\frac45)$ is on the circle, since
-$\frac9{25}+\frac{16}{25}=1$, and
+\emph{Numbers for $n=1$.} The point $x=(\frac35,\frac45)$ is on the circle,
+since $\frac9{25}+\frac{16}{25}=1$, and
 $\sigma(x)=\frac{3/5}{1-4/5}=\frac{3/5}{1/5}=3$. Back:
 $\sigma^{-1}(3)=\frac1{10}(6,8)=(\frac35,\frac45)$. The south pole $(0,-1)$ goes
 to $0$, and the points $(\pm1,0)$ of the axis stay in place, at $\pm1$.
@@ -939,10 +940,10 @@ compactification).
 \label{continuous-maps:sec:embeddings}
 % =====================================================================
 
-An injective map $f\colon X\to Y$ places a copy $f(X)$ of the set $X$ inside $Y$.
-This copy has a topology of its own, the subspace topology of $Y$. Is it the
-topology of $X$? For the inclusion of a subspace it is; for a general continuous
-injection it need not be, as (b) and (c) of the example below show.
+An injective map $f\colon X\to Y$ places a copy $f(X)$ of the set $X$ inside
+$Y$. This copy has a topology of its own, the subspace topology of $Y$. Is it
+the topology of $X$? For the inclusion of a subspace it is; for a general
+continuous injection it need not be, as (b) and (c) of the example below show.
 
 \begin{definition}[Embedding]
 \label{continuous-maps:def:embedding}
@@ -1084,8 +1085,9 @@ Many topologies are defined by saying which maps should be continuous. In this
 section the maps go \emph{out of} the set $X$ to be topologized, into spaces
 $Y_i$. The discrete topology on $X$ makes all of them continuous, but it has too
 many open sets to be useful: it does not depend on the maps. We look for the
-topology with the fewest open sets that does the job. (When a map goes \emph{into}
-the set to be topologized, one obtains the quotients of \cref{ch:quotients}.)
+topology with the fewest open sets that does the job. (When a map goes
+\emph{into} the set to be topologized, one obtains the quotients of
+\cref{ch:quotients}.)
 
 \begin{definition}[Initial topology]
 \label{continuous-maps:def:initial}
@@ -1182,10 +1184,10 @@ is open in $Z$. Therefore, by \cref{continuous-maps:thm:criteria}~(v), $g$
 is continuous.
 \end{proof}
 
-For $X=\R^2$ and the two projections, $\pi_1\circ g=g_1$ and $\pi_2\circ g=g_2$ are
-the components of $g=(g_1,g_2)$, and the theorem is the familiar rule: $g\colon
-Z\to\R^2$ is continuous if and only if $g_1$ and $g_2$ are. For example,
-$t\mapsto(\cos t,\sin t)$ is continuous because $\cos$ and $\sin$ are.
+For $X=\R^2$ and the two projections, $\pi_1\circ g=g_1$ and $\pi_2\circ g=g_2$
+are the components of $g=(g_1,g_2)$, and the theorem is the familiar rule:
+$g\colon Z\to\R^2$ is continuous if and only if $g_1$ and $g_2$ are. For
+example, $t\mapsto(\cos t,\sin t)$ is continuous because $\cos$ and $\sin$ are.
 
 \begin{example}[Initial topologies]
 \label{continuous-maps:ex:initial}
