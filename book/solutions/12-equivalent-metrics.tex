@@ -3,8 +3,8 @@
 
 % ---------------------------------------------------------------------
 \solution{equivalent-metrics:exr:snowflake}
-\emph{Metric.} Positivity and symmetry are clear. For the triangle
-inequality, $\abs{a-c}\le\abs{a-b}+\abs{b-c}\le\bigl(\sqrt{\abs{a-b}}
+\emph{Metric.} $\sqrt{\abs{a-b}}\ge0$, with equality only if $a=b$, and
+$\sqrt{\abs{a-b}}=\sqrt{\abs{b-a}}$. For the triangle inequality, $\abs{a-c}\le\abs{a-b}+\abs{b-c}\le\bigl(\sqrt{\abs{a-b}}
 +\sqrt{\abs{b-c}}\bigr)^2$; take square roots.
 
 \emph{Uniformly equivalent.} $e=\sqrt d$ and $d=e^2$: given $\eps$,
@@ -23,7 +23,9 @@ For $a,b\ge1$, $\abs{\frac1a-\frac1b}=\frac{\abs{a-b}}{ab}\le\abs{a-b}$:
 Lipschitz weaker. They are topologically equivalent: $a_n\to a$ if and only
 if $\frac1{a_n}\to\frac1a$ (continuity of $t\mapsto\frac1t$), so they have the
 same convergent sequences (Theorem~\ref*{book-equivalent-metrics:thm:compare}).
-They are not uniformly equivalent: $(n)$ is Cauchy for the inverse metric
+They are not uniformly equivalent, since uniformly equivalent metrics have the
+same Cauchy sequences
+(Theorem~\ref*{book-equivalent-metrics:thm:preserve}~(ii)): $(n)$ is Cauchy for the inverse metric
 ($\abs{\frac1m-\frac1n}\le\frac1{\min\{m,n\}}$) but not for the Euclidean one.
 
 % ---------------------------------------------------------------------
@@ -46,23 +48,31 @@ $f\colon(0,1)\to[0,1)$ were bi-Lipschitz. Both $f$ and $f^{-1}$ are uniformly
 continuous into the complete space $[0,1]$, so they extend to uniformly
 continuous maps $F,G\colon[0,1]\to[0,1]$
 (Theorem~\ref*{book-completeness:thm:extension}). $G\circ F$ and $F\circ G$ are
-the identity on dense subsets, hence everywhere, so $F$ is a bijection of
+the identity on the dense subsets $(0,1)$ and $[0,1)$ of $[0,1]$, hence
+everywhere (Exercise~\ref*{book-continuity:exr:graph}), so $F$ is a bijection of
 $[0,1]$. It maps $(0,1)$ onto $[0,1)$, so it maps $\{0,1\}$ onto
 $[0,1]\setminus[0,1)=\{1\}$: two points onto one, contradicting injectivity.
 
 % ---------------------------------------------------------------------
 \solution{equivalent-metrics:exr:norm-sequences}
-Equivalent norms have the same null sequences. Conversely, if every sequence
-with $\norm{x_n}\to0$ has $\norm{x_n}'\to0$, the identity
-$(V,\norm\cdot)\to(V,\norm\cdot')$ is continuous at $0$ (sequential
-criterion), hence bounded (Theorem~\ref*{book-continuity:thm:linear}):
-$\norm x'\le C\norm x$. By symmetry, $\norm x\le C'\norm x'$.
+If $c\norm x\le\norm x'\le C\norm x$ for all $x$, then $\norm{x_n}\to0$ implies
+$\norm{x_n}'\le C\norm{x_n}\to0$, and $\norm{x_n}'\to0$ implies
+$\norm{x_n}\le\frac1c\norm{x_n}'\to0$. Conversely, suppose that the two norms
+have the same sequences tending to $0$. Since every sequence with
+$\norm{x_n}\to0$ has $\norm{x_n}'\to0$, the identity
+$(V,\norm\cdot)\to(V,\norm\cdot')$ is continuous at $0$
+(Theorem~\ref*{book-continuity:thm:local}~(iv)), hence bounded
+(Theorem~\ref*{book-continuity:thm:linear}): $\norm x'\le C\norm x$ for all $x$.
+Exchanging the two norms, $\norm x\le C'\norm x'$ for all $x$. The constants may
+be taken positive, so the norms are equivalent, with $c=\frac1{C'}$. One
+direction alone does not suffice: on $\Cont[0,1]$,
+$\norm\cdot_1\le\norm\cdot_\infty$, and the two norms are not equivalent.
 
 % ---------------------------------------------------------------------
 \solution{equivalent-metrics:exr:gdelta}
 $\R\setminus\{0\}$ is open in the complete space $\R$, and the open disc is
 open in $\R^2$; both are completely metrizable by
 Proposition~\ref*{book-equivalent-metrics:prop:open-complete}. The irrationals are not open (every
-interval around an irrational contains rationals). They are dense, and they
-equal $\bigcap_{q\in\Q}(\R\setminus\{q\})$, a countable intersection of open
+interval around an irrational contains rationals). They are dense in $\R$ (every
+open interval contains irrationals), and they equal $\bigcap_{q\in\Q}(\R\setminus\{q\})$, a countable intersection of open
 sets.
