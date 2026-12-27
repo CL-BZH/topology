@@ -7,10 +7,12 @@ If $\{y\}$ is closed, $X\setminus\{y\}$ is an open set containing every
 $x\ne y$ and not $y$. Conversely, if every $x\ne y$ has an open $U_x\ni x$ not
 containing $y$, then $X\setminus\{y\}=\bigcup_{x\ne y}U_x$ is open.
 
-In a $T_1$ topology finite sets are closed (finite unions of points), so the
-complements of finite sets, which are the non-empty open sets of the cofinite
-topology, are open. The cofinite topology is itself $T_1$. So it is the
-coarsest $T_1$ topology.
+The open sets of the cofinite topology on $X$ are $\varnothing$ and the
+complements of finite sets. In a $T_1$ topology on $X$ finite sets are closed
+(finite unions of one-point sets), so their complements are open: every $T_1$
+topology on $X$ contains the cofinite topology. The cofinite topology is itself
+$T_1$, because one-point sets are finite, hence closed. Therefore the cofinite
+topology is the coarsest $T_1$ topology on $X$.
 
 % ---------------------------------------------------------------------
 \solution{separation:exr:k-topology}
@@ -73,21 +75,27 @@ $\{z\in e(X):z_f<1\}$ is open in $e(X)$, contains $e(x)$, and lies in $e(W)$.
 So $e(W)$ is open in $e(X)$, and $e$ is an embedding.
 
 $[0,1]^I$ is completely regular: it is Hausdorff, hence $T_1$. If $F$ is
-closed and $x\notin F$: if $F=\varnothing$, the constant $0$ works.
+closed and $x\notin F$: if $F=\varnothing$, the constant function $0$ works.
 Otherwise some basic neighbourhood $\{z:\abs{z_i-x_i}<\eps
 \text{ for } i\in J\}$, $J$ finite, misses $F$, and $J\ne\varnothing$, since
 the basic set with $J=\varnothing$ is the whole space. The function
 $g(z)=\max_{i\in J}\min\{1,\abs{z_i-x_i}/\eps\}$ is continuous, $g(x)=0$,
 and $g=1$ outside the basic neighbourhood, in particular on $F$.
 
-Complete regularity passes to subspaces: if $S\subset X$, $F$ is closed in $S$
-and $x\in S\setminus F$, then $F=G\cap S$ with $G=\cl F$ closed in $X$ and
-$x\notin G$; restrict to $S$ a function separating $x$ from $G$. So subspaces
-of cubes are completely regular. Finally, let each $X_i$ be completely
-regular and $X=\prod_iX_i$. $X$ is $T_1$, since
-$\{y\}=\bigcap_i\pi_i^{-1}(\{y_i\})$ is closed. If $F$ is closed and $x\notin
-F$, a basic neighbourhood $\bigcap_{i\in J}\pi_i^{-1}(U_i)$ of $x$, $J$
-finite, misses $F$. For $i\in J$, choose a continuous $g_i\colon
+Complete regularity passes to subspaces. Let $S\subset X$ with $X$ completely
+regular. One-point subsets of $S$ are closed in $X$, hence in $S$. If $F$ is
+closed in $S$ and $x\in S\setminus F$, then $F=G\cap S$ with $G$ closed in $X$
+(Proposition~\ref*{book-topological-spaces:prop:subspace}~(i)), and
+$x\notin G$; the restriction to $S$ of a continuous function that is $0$ at $x$
+and $1$ on $G$ is $0$ at $x$ and $1$ on $F$. So subspaces
+of cubes are completely regular.
+
+Finally, let each $X_i$ be completely
+regular and $X=\prod_iX_i$. The space $X$ is $T_1$, since
+$\{y\}=\bigcap_i\pi_i^{-1}(\{y_i\})$ is closed. Let $F$ be closed and $x\notin
+F$. If $F=\varnothing$, the constant function $0$ works. Otherwise a basic
+neighbourhood $\bigcap_{i\in J}\pi_i^{-1}(U_i)$ of $x$, $J$
+finite, misses $F$, and $J\ne\varnothing$. For $i\in J$, choose a continuous $g_i\colon
 X_i\to[0,1]$ with $g_i(x_i)=0$ and $g_i=1$ on the closed set $X_i\setminus
 U_i$. Then $g=\max_{i\in J}g_i\circ\pi_i$ is continuous, $g(x)=0$, and $g=1$ on
 $F$: a point of $F$ lies outside some $\pi_i^{-1}(U_i)$. So products of
@@ -100,11 +108,13 @@ $f(a)\ge f(a_0)-L\,d(a,a_0)\ge f(a_0)-L\,d(x,a_0)-L\,d(x,a)$, so
 $f(a)+L\,d(x,a)\ge f(a_0)-L\,d(x,a_0)$, and $F(x)>-\infty$.
 
 \emph{$F$ extends $f$.} For $a'\in A$, the term $a=a'$ gives $F(a')\le f(a')$,
-and $f(a)+L\,d(a',a)\ge f(a')$ for every $a$ by the Lipschitz condition.
+and $f(a)+L\,d(a',a)\ge f(a')$ for every $a$ by the Lipschitz condition, so
+$F(a')\ge f(a')$. Hence $F(a')=f(a')$.
 
 \emph{$F$ is $L$-Lipschitz.} For $x,y\in X$ and $a\in A$,
 $f(a)+L\,d(x,a)\le f(a)+L\,d(y,a)+L\,d(x,y)$; taking infima over $a$,
-$F(x)\le F(y)+L\,d(x,y)$, and symmetrically.
+$F(x)\le F(y)+L\,d(x,y)$. Exchanging $x$ and $y$, $F(y)\le F(x)+L\,d(x,y)$;
+hence $\abs{F(x)-F(y)}\le L\,d(x,y)$.
 
 % ---------------------------------------------------------------------
 \solution{separation:exr:margin}
