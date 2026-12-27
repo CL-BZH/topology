@@ -71,8 +71,10 @@ vector $e_j$ gives $\norm{Ae_j}_1=\sum_i\abs{a_{ij}}=K$.
 
 % ---------------------------------------------------------------------
 \solution{uniform-continuity:exr:holder}
-Given $\eps>0$, $\delta=(\frac\eps C)^{1/\alpha}$ works (any $\delta$ if
-$C=0$). If $f$ is $\alpha$-Hölder on an interval $I$ with $\alpha>1$, then
+Given $\eps>0$ and $C>0$, let $\delta=(\frac\eps C)^{1/\alpha}$. If
+$d(x,y)<\delta$, then $e(f(x),f(y))\le C\,d(x,y)^\alpha<C\delta^\alpha=\eps$,
+since $\alpha>0$. If $C=0$, then $e(f(x),f(y))=0<\eps$ and any $\delta$
+works. So $f$ is uniformly continuous. If $f$ is $\alpha$-Hölder on an interval $I$ with $\alpha>1$, then
 for $x\ne y$ in $I$,
 $\abs{\frac{f(y)-f(x)}{y-x}}\le C\abs{y-x}^{\alpha-1}\to0$ as $y\to x$. So
 $f$ is differentiable with $f'=0$ on $I$, and constant by the mean value
@@ -88,9 +90,9 @@ For $x\ne y$,
 because $\abs{x+y}\le\abs x+\abs y<\sqrt{x^2+1}+\sqrt{y^2+1}$. A fixed point
 would satisfy $\sqrt{x^2+1}=x$, hence $x^2+1=x^2$, which is impossible. The
 ratio $\frac{\abs{x+y}}{\sqrt{x^2+1}+\sqrt{y^2+1}}$ tends to $1$ for $y=x+1$
-and $x\to\infty$, so $f$ is not a contraction; $\R$ is complete, so this example
-shows
-that Banach's theorem needs $k<1$.
+and $x\to\infty$, so $f$ is not a contraction. Since $\R$ is complete, this
+example shows that Banach's theorem
+(Chapter~\ref*{book-ch:fixed-points-baire}) needs a constant $k<1$.
 
 % ---------------------------------------------------------------------
 \solution{uniform-continuity:exr:network}

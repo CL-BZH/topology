@@ -24,7 +24,7 @@ $n$.
 Subsets of $\R$ carry the usual metric.
 \begin{tight}
   \item $x^2$ on $\R$ is not ($x_n=n+\frac1n$, $y_n=n$); on $[-a,a]$ it is,
-        with $\abs{x^2-y^2}\le2a\abs{x-y}$.
+        $a>0$, with $\abs{x^2-y^2}\le2a\abs{x-y}$.
   \item $\frac1x$ on $(0,1]$ is not ($\frac1n$, $\frac1{n+1}$); on $[a,1]$,
         $a>0$, it is.
   \item $\sqrt x$ on $[0,\infty)$ is: $\abs{\sqrt x-\sqrt y}\le
@@ -57,7 +57,7 @@ tend to $f(z)$, so $e(f(x_{n_k}),f(y_{n_k}))\to0$: a contradiction.
 \begin{essthm}[2]{What uniform continuity preserves}{uniform-continuity:thm:preserve}
 A uniformly continuous map between metric spaces sends Cauchy sequences to
 Cauchy sequences and totally bounded sets to totally bounded sets. Continuous
-maps do neither: $\frac1x$ on $(0,1]$ sends $(\frac1n)$ to $(n)$ and $(0,1]$
+maps need do neither: $\frac1x$ on $(0,1]$ sends $(\frac1n)$ to $(n)$ and $(0,1]$
 to $[1,\infty)$. Uniformly continuous maps need not preserve boundedness: the
 identity from discrete $\N$ to Euclidean $\N$
 (\bk{uniform-continuity:ex:fails}).
@@ -69,8 +69,9 @@ identity from discrete $\N$ to Euclidean $\N$
 Let $(X,d)$ and $(Y,e)$ be metric spaces. A map $f\colon X\to Y$
 is $L$-Lipschitz ($L\ge0$) if $e(f(x),f(y))\le L\,d(x,y)$ for all
 $x,y\in X$; $\operatorname{Lip}(f)=\sup_{x\ne y}\frac{e(f(x),f(y))}{d(x,y)}
-\in[0,\infty]$. An $L$-Lipschitz map with $L>0$ is uniformly continuous, with
-$\delta=\frac\eps L$.
+\in[0,\infty]$, and $\operatorname{Lip}(f)=0$ if $X$ has at most one point.
+An $L$-Lipschitz map is uniformly continuous, with $\delta=\frac\eps L$ if
+$L>0$, and sends bounded sets to bounded sets.
 \end{essdef}
 
 \begin{essex}[3]{Lipschitz maps}{uniform-continuity:ex:lipschitz}
@@ -92,8 +93,8 @@ x\le1}\norm{Tx}=\sup_{\norm x=1}\norm{Tx}=\operatorname{Lip}(T)$.
 \end{essthm}
 
 \begin{essthm}[2]{Mean value inequality}{uniform-continuity:thm:mvt}
-A differentiable function $f\colon I\to\R$ on an interval $I\subset\R$ is
-Lipschitz if and only if $f'$ is bounded, and then
+A differentiable function $f\colon I\to\R$ on an interval $I\subset\R$ with
+more than one point is Lipschitz if and only if $f'$ is bounded, and then
 $\operatorname{Lip}(f)=\sup_I\abs{f'}$. If $U\subset\R^n$ is open and convex
 and $f\colon U\to\R^m$ is differentiable with $\norm{Df(x)}\le L$ (operator
 norm for the Euclidean norms) on $U$, then $\norm{f(b)-f(a)}_2\le
@@ -125,7 +126,8 @@ Let $(X,d)$ be a metric space, $f\colon X\to X$ a contraction with constant
 $k<1$ and $f^n$ its $n$-th iterate. Then $d(f^n(x),f^n(y))\le k^nd(x,y)$ for
 all $x,y\in X$; for every $x$, $x_n=f^n(x)$ is Cauchy, with
 $d(x_n,x_{n+p})\le\frac{k^n}{1-k}d(x,f(x))$; and $f$ has at most one fixed
-point. (Existence needs completeness: Chapter~\bk{ch:fixed-points-baire}.)
+point. (A fixed point always exists when $X$ is complete and non-empty:
+Chapter~\bk{ch:fixed-points-baire}; $\frac x2$ on $(0,1]$ has none.)
 \end{essthm}
 
 \begin{essmethod}[3]{prove or disprove uniform continuity}
