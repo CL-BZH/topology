@@ -4,14 +4,22 @@
 % ---------------------------------------------------------------------
 \solution{equivalent-metrics:exr:snowflake}
 \emph{Metric.} $\sqrt{\abs{a-b}}\ge0$, with equality only if $a=b$, and
-$\sqrt{\abs{a-b}}=\sqrt{\abs{b-a}}$. For the triangle inequality, $\abs{a-c}\le\abs{a-b}+\abs{b-c}\le\bigl(\sqrt{\abs{a-b}}
-+\sqrt{\abs{b-c}}\bigr)^2$; take square roots.
+$\sqrt{\abs{a-b}}=\sqrt{\abs{b-a}}$. For $u,v\ge0$,
+$(\sqrt u+\sqrt v)^2=u+2\sqrt{uv}+v\ge u+v$. With $u=\abs{a-b}$ and $v=\abs{b-c}$,
+\[
+  \abs{a-c}\le\abs{a-b}+\abs{b-c}
+  \le\bigl(\sqrt{\abs{a-b}}+\sqrt{\abs{b-c}}\bigr)^2 ,
+\]
+and taking square roots gives the triangle inequality
+$e(a,c)\le e(a,b)+e(b,c)$.
 
-\emph{Uniformly equivalent.} $e=\sqrt d$ and $d=e^2$: given $\eps$,
-$d<\eps^2$ implies $e<\eps$, and $e<\sqrt\eps$ implies $d<\eps$.
+\emph{Uniformly equivalent.} Let $d(a,b)=\abs{a-b}$; then $e=\sqrt d$ and $d=e^2$.
+Given $\eps>0$, $d(a,b)<\eps^2$ implies $e(a,b)<\eps$, and $e(a,b)<\sqrt\eps$
+implies $d(a,b)<\eps$: the two identity maps are uniformly continuous, with
+$\delta=\eps^2$ and $\delta=\sqrt\eps$.
 
 \emph{Not Lipschitz.} $\frac{e(0,t)}{d(0,t)}=\frac1{\sqrt t}$ is unbounded as
-$t\to0$.
+$t\to0$, $t>0$; so there is no constant $C$ with $e\le C\,d$.
 
 \emph{Lipschitz maps into $(\R,e)$.} If $\sqrt{\abs{f(s)-f(t)}}\le L\abs{s-t}$,
 then $\abs{f(s)-f(t)}\le L^2\abs{s-t}^2$, so $f$ is $2$-Hölder and therefore
@@ -30,11 +38,14 @@ same Cauchy sequences
 
 % ---------------------------------------------------------------------
 \solution{equivalent-metrics:exr:swap}
-$\sigma$ is a bijection of $X$ and $e(\sigma(a),\sigma(b))=d(a,b)$, so
+$\sigma$ is a bijection of $X$ with $\sigma\circ\sigma=\id$, so
+$e(\sigma(a),\sigma(b))=d(\sigma(\sigma(a)),\sigma(\sigma(b)))=d(a,b)$:
 $\sigma\colon(X,d)\to(X,e)$ is an isometry onto. But for $d$, $\frac1n\to0$,
 while for $e$, $e(\frac1n,0)=d(\frac1n,2)\to2$, so $\frac1n\not\to0$ (it
-converges to $2$, since $e(\frac1n,2)=d(\frac1n,0)\to0$). The identity is not
-continuous, and $d$, $e$ are not topologically equivalent.
+converges to $2$, since $e(\frac1n,2)=d(\frac1n,0)\to0$). So $d$ and $e$ do not
+have the same convergent sequences with the same limits; therefore, by
+Theorem~\ref*{book-equivalent-metrics:thm:compare}, they are not topologically
+equivalent.
 
 % ---------------------------------------------------------------------
 \solution{equivalent-metrics:exr:intervals}
@@ -50,7 +61,7 @@ continuous maps $F,G\colon[0,1]\to[0,1]$
 (Theorem~\ref*{book-completeness:thm:extension}). $G\circ F$ and $F\circ G$ are
 the identity on the dense subsets $(0,1)$ and $[0,1)$ of $[0,1]$, hence
 everywhere (Exercise~\ref*{book-continuity:exr:graph}), so $F$ is a bijection of
-$[0,1]$. It maps $(0,1)$ onto $[0,1)$, so it maps $\{0,1\}$ onto
+$[0,1]$. On $(0,1)$, $F=f$, so $F$ maps $(0,1)$ onto $[0,1)$; so it maps $\{0,1\}$ onto
 $[0,1]\setminus[0,1)=\{1\}$: two points onto one, contradicting injectivity.
 
 % ---------------------------------------------------------------------
@@ -72,7 +83,12 @@ $\norm\cdot_1\le\norm\cdot_\infty$, and the two norms are not equivalent.
 \solution{equivalent-metrics:exr:gdelta}
 $\R\setminus\{0\}$ is open in the complete space $\R$, and the open disc is
 open in $\R^2$; both are completely metrizable by
-Proposition~\ref*{book-equivalent-metrics:prop:open-complete}. The irrationals are not open (every
-interval around an irrational contains rationals). They are dense in $\R$ (every
-open interval contains irrationals), and they equal $\bigcap_{q\in\Q}(\R\setminus\{q\})$, a countable intersection of open
-sets.
+Proposition~\ref*{book-equivalent-metrics:prop:open-complete}.
+
+The set of irrational numbers is not open, since every interval around an
+irrational number contains rational numbers. It is dense in $\R$, since every
+non-empty open interval contains irrational numbers. It is a $G_\delta$, since
+\[
+  \R\setminus\Q=\bigcap_{q\in\Q}(\R\setminus\{q\})
+\]
+is a countable intersection of open sets.

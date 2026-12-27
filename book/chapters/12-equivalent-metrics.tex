@@ -40,6 +40,13 @@ the identity map of $X$, viewed as a map from $(X,d)$ to $(X,e)$ or back.
 \label{equivalent-metrics:sec:topological}
 % =====================================================================
 
+If a sequence converges for $d$, does it converge for $e$? On $\R$, let $d$ be the
+Euclidean metric. For $e=\min\{d,1\}$ the answer is yes: $d(x_n,x)\to0$ implies
+$e(x_n,x)\to0$. For the discrete metric $e$ it is no: $e(\frac1n,0)=1$ for every
+$n$. The next theorem says that this question about sequences is also a question
+about open sets, about balls, and about the continuity of a map.
+
+\Needspace{12\baselineskip}
 \begin{theorem}[Comparing topologies]
 \label{equivalent-metrics:thm:compare}
 The following are equivalent:
@@ -51,9 +58,9 @@ The following are equivalent:
   \item every sequence converging for $d$ converges for $e$, to the same
         limit.
 \end{enumerate}
-Then $d$ is \emph{topologically stronger} (or finer) than $e$. If each is
-stronger than the other, they are \emph{topologically equivalent}: they have
-the same open sets.
+If these statements hold, $d$ is called \emph{topologically stronger} (or finer)
+than $e$, and $e$ \emph{topologically weaker} than $d$. If each is stronger than
+the other, they are \emph{topologically equivalent}: they have the same open sets.
 \end{theorem}
 
 \begin{proof}
@@ -123,16 +130,20 @@ notions that are defined by open sets alone.
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item The metrics $d_p$ on $\R^n$ are topologically equivalent
-        (\cref{open-closed:thm:product}), and so are $d$, $\min\{d,1\}$ and $\frac d{1+d}$ for any metric $d$
+        (\cref{open-closed:thm:product}), and so are $d$, $\min\{d,1\}$ and
+        $\frac d{1+d}$ for any metric $d$
         (\cref{open-closed:ex:same-topology}).
-  \item If $f\colon X\to Y$ is injective and $m$ is a metric on $Y$, the
-        pull-back $e(a,b)=m(f(a),f(b))$ is weaker than $d$ iff $f$ is
-        continuous, and stronger iff $f^{-1}\colon f(X)\to X$ is continuous
-        (\cref{equivalent-metrics:prop:pullback} below). So $\abs{e^a-e^b}$
-        (with $f=\exp$, whose inverse $\log$ is continuous on $(0,\infty)$)
-        on $\R$, and $\abs{\frac1a-\frac1b}$ on $(0,\infty)$ (with
-        $f(a)=\frac1a$, its own inverse), are topologically equivalent to the
-        Euclidean metric.
+  \item On $(0,\infty)$, $a_n\to a$ for the metric $\abs{\frac1a-\frac1b}$
+        means that $\frac1{a_n}\to\frac1a$ in $\R$. The map $t\mapsto\frac1t$
+        of $(0,\infty)$ is continuous and is its own inverse, so
+        $\frac1{a_n}\to\frac1a$ if and only if $a_n\to a$ for the Euclidean
+        metric. Therefore, by criterion (iv) used in both directions,
+        $\abs{\frac1a-\frac1b}$ is topologically equivalent to the Euclidean
+        metric. The metric $\abs{e^a-e^b}$ on $\R$ is topologically equivalent
+        to the Euclidean metric too, because $\exp$ and its inverse $\log$ are
+        continuous: $e^{a_n}\to e^a$ if and only if $a_n\to a$.
+        \Cref{equivalent-metrics:prop:pullback} will treat all metrics of this
+        form.
   \item On $\Cont[0,1]$, the supremum metric is stronger than $d_1$:
         $d_1(f,g)=\int_0^1\abs{f-g}\le d_\infty(f,g)$, so a sequence that
         converges for $d_\infty$ converges for $d_1$ (criterion (iv)). They
@@ -174,11 +185,19 @@ not for $d_\infty$.}
 \label{equivalent-metrics:sec:uniform-lipschitz}
 % =====================================================================
 
+Topologically equivalent metrics can have different Cauchy sequences. On
+$(0,\infty)$, the sequence $(\frac1n)$ is Cauchy for the Euclidean metric; for
+$\abs{\frac1a-\frac1b}$, the distance between $\frac1m$ and $\frac1n$ is
+$\abs{m-n}$, so this sequence is not Cauchy. For Cauchy sequences, completeness
+and total boundedness we need a closer comparison, valid in the whole space at
+once: the identity must be more than continuous.
+
 \begin{definition}[Uniform and Lipschitz equivalence]
 \label{equivalent-metrics:def:uniform}
 $d$ is \emph{uniformly stronger} than $e$ if $\id\colon(X,d)\to(X,e)$ is
 uniformly continuous, and \emph{Lipschitz stronger} if it is Lipschitz,
-that is, $e\le C\,d$ for some $C$. The metrics are \emph{uniformly
+that is, $e\le C\,d$ for some $C$; $e$ is then uniformly, respectively
+Lipschitz, \emph{weaker} than $d$. The metrics are \emph{uniformly
 equivalent}, respectively \emph{Lipschitz equivalent}, if each is
 uniformly (Lipschitz) stronger than the other; for Lipschitz equivalence,
 \[
@@ -190,18 +209,24 @@ with constants $0<c\le C$.
 The constants $c$ and $C$ are found as follows. If $e\le C\,d$ and
 $d\le C'e$, these inequalities remain true when $C$ and $C'$ are enlarged, so
 we may take $C,C'\ge1$; then $c=\frac1{C'}$ satisfies $c\,d\le e$ and
-$0<c\le1\le C$.
+$0<c\le1\le C$. For example, on $\R^2$, $d_\infty\le d_1\le2\,d_\infty$: for
+$d=d_\infty$ and $e=d_1$ the constants are $c=1$ and $C=2$.
 
 Written with $\eps$ and $\delta$, the three comparisons differ only in how
 much $\delta$ may depend on. For ``$d(x,y)<\delta\implies e(x,y)<\eps$'':
 \begin{itemize}
   \item topologically stronger: $\delta$ may depend on $\eps$ and on the
-        point $x$;
+        point $x$. On $(0,1]$, for the Euclidean $d$, for
+        $e=\abs{\frac1a-\frac1b}$ and for $\eps=1$, a $\delta$ that works at
+        $x$ is at most $\frac{x^2}{1+x}$
+        (\cref{uniform-continuity:sec:uniform}): $\frac12$ at $x=1$, but
+        $\frac1{110}$ at $x=\frac1{10}$;
   \item uniformly stronger: $\delta$ depends on $\eps$ only, the same for
         all $x,y\in X$;
   \item Lipschitz stronger: $\delta=\frac\eps C$ works, with $C>0$ the
-        Lipschitz constant, a linear dependence on $\eps$ (and then $e(x,y)\le C\,d(x,y)$ gives more: a bound at all
-        scales, not only for small distances).
+        Lipschitz constant, a linear dependence on $\eps$ (and then
+        $e(x,y)\le C\,d(x,y)$ gives more: a bound at all scales, not only for
+        small distances).
 \end{itemize}
 
 \begin{proposition*}[Relations between the three comparisons]
@@ -218,12 +243,16 @@ continuous; for the identity $(X,d)\to(X,e)$ these are the two implications.
 Applied to both identities, $(X,d)\to(X,e)$ and $(X,e)\to(X,d)$, they give the
 implications for the equivalences. Each equivalence is reflexive, since the
 identity $(X,d)\to(X,d)$ is $1$-Lipschitz, and symmetric by definition. It is
-transitive: for three metrics $d,d',d''$ on $X$, the identity
-$(X,d)\to(X,d'')$ is the composition of the identities
-$(X,d)\to(X,d')\to(X,d'')$, and compositions of continuous, uniformly
+transitive: for three metrics $d_1,d_2,d_3$ on $X$, the identity
+$(X,d_1)\to(X,d_3)$ is the composition of the identities
+$(X,d_1)\to(X,d_2)\to(X,d_3)$, and compositions of continuous, uniformly
 continuous or Lipschitz maps are of the same kind
 (\cref{continuity:prop:composition,uniform-continuity:prop:operations}).
 \end{proof}
+
+Many metrics on $X$ are built from a map: the distance between $a$ and $b$ is
+measured between their images, as in $\abs{\frac1a-\frac1b}$ or $\abs{e^a-e^b}$.
+For these metrics the comparison with $d$ can be read off the map.
 
 \begin{proposition}[Pull-back metrics]
 \label{equivalent-metrics:prop:pullback}
@@ -235,17 +264,45 @@ is.
 \end{proposition}
 
 \begin{proof}
-$e$ is a metric since $m$ is one and $f$ is injective ($e(a,b)=0$ forces
-$f(a)=f(b)$, so $a=b$). For $a,b\in X$, $e(a,b)=m(f(a),f(b))$, so the
-identity $(X,d)\to(X,e)$ satisfies the $\eps$--$\delta$ condition at $a$
-(respectively the uniform condition, respectively a Lipschitz bound) exactly
-when $f\colon(X,d)\to(Y,m)$ does: both conditions read ``$d(a,b)<\delta$
-implies $m(f(a),f(b))<\eps$'' (respectively $m(f(a),f(b))\le C\,d(a,b)$).
-Likewise the identity $(X,e)\to(X,d)$ corresponds to $f^{-1}\colon
-(f(X),m)\to(X,d)$, with $u=f(a)$, $v=f(b)$: both conditions read
-``$m(u,v)<\delta$ implies $d(f^{-1}(u),f^{-1}(v))<\eps$'' (respectively
-$d(f^{-1}(u),f^{-1}(v))\le C\,m(u,v)$).
+\emph{$e$ is a metric.} The properties of $m$ give those of $e$; and $e(a,b)=0$
+means $f(a)=f(b)$, so $a=b$ because $f$ is injective.
+
+\emph{Weaker.} Since $e(a,b)=m(f(a),f(b))$ for all $a,b\in X$, the two implications
+\[
+  d(a,b)<\delta\implies e(a,b)<\eps
+  \qquad\text{and}\qquad
+  d(a,b)<\delta\implies m\bigl(f(a),f(b)\bigr)<\eps
+\]
+are the same statement, and so are the two inequalities $e(a,b)\le C\,d(a,b)$ and
+$m(f(a),f(b))\le C\,d(a,b)$. The first statement of each pair concerns the
+identity $(X,d)\to(X,e)$, the second one the map $f\colon(X,d)\to(Y,m)$. Hence
+this identity is continuous, uniformly continuous or Lipschitz if and only if
+$f$ is.
+
+\emph{Stronger.} Let $u,v\in f(X)$, and let $a=f^{-1}(u)$ and $b=f^{-1}(v)$. Then
+$m(u,v)=e(a,b)$ and $d(f^{-1}(u),f^{-1}(v))=d(a,b)$. So the implication
+$m(u,v)<\delta\implies d(f^{-1}(u),f^{-1}(v))<\eps$ is the implication
+$e(a,b)<\delta\implies d(a,b)<\eps$, and the inequality
+$d(f^{-1}(u),f^{-1}(v))\le C\,m(u,v)$ is $d(a,b)\le C\,e(a,b)$. Hence the identity
+$(X,e)\to(X,d)$ is continuous, uniformly continuous or Lipschitz if and only if
+$f^{-1}\colon(f(X),m)\to(X,d)$ is.
 \end{proof}
+
+\begin{example*}[The arctangent metric]
+\pagelabel{equivalent-metrics:ex:arctan}
+On $\R$, compare the Euclidean metric with
+$d_{\arctan}(a,b)=\abs{\arctan a-\arctan b}$, the pull-back by $f=\arctan$. The
+derivative $\frac1{1+x^2}$ of $\arctan$ is at most $1$, so $\arctan$ is
+$1$-Lipschitz (\cref{uniform-continuity:thm:mvt}~(i)): $d_{\arctan}$ is Lipschitz
+weaker than the Euclidean metric. The inverse
+$\tan\colon(-\frac\pi2,\frac\pi2)\to\R$ is continuous, so the two metrics are
+topologically equivalent. But $\tan$ is not uniformly continuous, since it sends
+the totally bounded set $(-\frac\pi2,\frac\pi2)$ onto $\R$, which is not totally
+bounded (\cref{uniform-continuity:thm:preserve}~(ii)). Therefore the two metrics
+are not uniformly equivalent.
+\end{example*}
+
+The next theorem says what is gained by a closer comparison.
 
 \begin{theorem}[What each equivalence preserves]
 \label{equivalent-metrics:thm:preserve}
@@ -299,10 +356,17 @@ A subset $A$ is a proper space when every subset of $A$ that is closed in
 $A$ and bounded is compact (\cref{metric-compactness:prop:proper}); the
 closed subsets of $A$ and the compact sets are the same for $d$ and $e$
 by~(i), and the bounded sets are the same by what precedes.
-\emph{Lipschitz maps.} As in (ii), by composition with $\iota$ and
-$\iota^{-1}$, which are Lipschitz
-(\cref{uniform-continuity:prop:operations}).
+\emph{Lipschitz maps.} Now $\iota$ and $\iota^{-1}$ are Lipschitz, and
+compositions of Lipschitz maps are Lipschitz
+(\cref{uniform-continuity:prop:operations}). So, if $f\colon(X,d)\to Y$ is
+Lipschitz, $f\circ\iota^{-1}\colon(X,e)\to Y$ is, and if $g\colon Z\to(X,d)$ is
+Lipschitz, $\iota\circ g\colon Z\to(X,e)$ is; the converse holds by exchanging $d$
+and $e$.
 \end{proof}
+
+The theorem also serves to show that two metrics are \emph{not} equivalent: a
+sequence that is Cauchy for one metric only excludes uniform equivalence, and a
+set that is bounded for one metric only excludes Lipschitz equivalence.
 
 \begin{example}[The inclusions are strict]
 \label{equivalent-metrics:ex:strict}
@@ -318,7 +382,7 @@ $\iota^{-1}$, which are Lipschitz
         \cref{equivalent-metrics:prop:pullback}, they are uniformly
         equivalent only if $\exp$ is uniformly continuous on $\R$, and
         $\exp$ is not: the points $n+\frac1n$ and $n$ are at distance
-        $\frac1n\to0$, while
+        $\frac1n\to0$, while, by the inequality $e^t\ge1+t$ for $t=\frac1n$,
         $e^{n+1/n}-e^n=e^n(e^{1/n}-1)\ge\frac{e^n}n\to\infty$.
 
         Having the same Cauchy sequences is necessary for uniform
@@ -326,23 +390,24 @@ $\iota^{-1}$, which are Lipschitz
         $e(a,b)=\abs{a^3-b^3}$, the pull-back of the Euclidean metric by
         $x\mapsto x^3$. It is topologically equivalent to the Euclidean
         metric, because $x\mapsto x^3$ and the cube root are continuous
-        (\cref{equivalent-metrics:prop:pullback}). A Euclidean Cauchy sequence $(x_n)$ is bounded, say
-        $\abs{x_n}\le M$, and then
+        (\cref{equivalent-metrics:prop:pullback}). A Euclidean Cauchy
+        sequence $(x_n)$ is bounded, say $\abs{x_n}\le M$, and then
         $\abs{x_m^3-x_n^3}=\abs{x_m-x_n}\,\abs{x_m^2+x_mx_n+x_n^2}
         \le3M^2\abs{x_m-x_n}$, so $(x_n)$ is $e$-Cauchy. Conversely, if
         $(x_n)$ is $e$-Cauchy, then $(x_n^3)$ is a Cauchy sequence of $\R$,
         so it converges, and $x_n=\sqrt[3]{x_n^3}$ converges by continuity
         of the cube root; so $(x_n)$ is Euclidean Cauchy. Yet the two
         metrics are not uniformly equivalent, because $x\mapsto x^3$ is
-        not uniformly continuous on $\R$:
-        $(n+\frac1n)^3-n^3\ge3n^2\cdot\frac1n=3n\to\infty$ (this is
+        not uniformly continuous on $\R$: the points $n+\frac1n$ and $n$ are
+        at distance $\frac1n\to0$, while
+        $(n+\frac1n)^3-n^3=3n+\frac3n+\frac1{n^3}\to\infty$ (this is
         Ó Searcóid's Q\,10.4).
   \item \emph{Uniformly, not Lipschitz.} For any metric $d$, the metrics $d$
         and $\min\{d,1\}$ are uniformly equivalent: they coincide on pairs at
         distance less than $1$, so the identity maps are uniformly continuous
         with $\delta=\min\{\eps,1\}$. On $\R$, one is unbounded and the other
-        bounded, so they are not Lipschitz equivalent. Likewise $\abs{a-b}$
-        and $\sqrt{\abs{a-b}}$ on $\R$
+        bounded, so they are not Lipschitz equivalent. The metrics
+        $\abs{a-b}$ and $\sqrt{\abs{a-b}}$ on $\R$ are another example
         (\cref{equivalent-metrics:exr:snowflake}).
   \item \emph{Lipschitz.} The metrics $\mu_p$ on a finite product, in
         particular the $d_p$ on $\R^n$, are Lipschitz equivalent:
@@ -350,6 +415,41 @@ $\iota^{-1}$, which are Lipschitz
         spaces (\cref{metric-spaces:thm:product}).
 \end{enumerate}
 \end{example}
+
+\Needspace{21\baselineskip}
+\Cref{equivalent-metrics:fig:levels} places the metrics on $\R$ that we have met
+according to their closest relation with the Euclidean metric.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \draw[thick,gray,rounded corners] (0,0) rectangle (14.6,5.4);
+  \draw[thick,bookaccent,rounded corners,fill=bookaccent!5]
+    (0.4,0.4) rectangle (12.2,4.6);
+  \draw[thick,bookdef,rounded corners,fill=bookdef!8]
+    (0.8,0.8) rectangle (8.3,3.8);
+  \draw[thick,bookexample,rounded corners,fill=bookexample!12]
+    (1.2,1.2) rectangle (5.0,3.0);
+  \node[gray!70!black,anchor=north west] at (0.4,5.3) {all metrics on $\R$};
+  \node[bookaccent,anchor=north west] at (0.8,4.5) {topologically equivalent};
+  \node[bookdef,anchor=north west] at (1.2,3.7) {uniformly equivalent};
+  \node[bookexample!80!black,anchor=north west] at (1.4,2.95)
+    {Lipschitz equivalent};
+  \node at (3.1,1.75) {$\abs{a-b}$,\ \ $2\abs{a-b}$};
+  \node at (6.65,2.45) {$\min\{\abs{a-b},1\}$};
+  \node at (6.65,1.5) {$\sqrt{\abs{a-b}}$};
+  \node at (10.25,3.2) {$\abs{e^a-e^b}$};
+  \node at (10.25,2.3) {$\abs{a^3-b^3}$};
+  \node at (10.25,1.4) {$\abs{\arctan a-\arctan b}$};
+  \node[align=center] at (13.4,2.3) {discrete\\metric};
+\end{tikzpicture}
+\caption{Metrics on $\R$ compared with the Euclidean metric $\abs{a-b}$. Each
+frame contains the next smaller one: Lipschitz equivalent (orange) implies
+uniformly equivalent (green), which implies topologically equivalent (blue). A
+metric that lies between two frames has the property of the larger frame and not
+that of the smaller one.}
+\label{equivalent-metrics:fig:levels}
+\end{figure}
 
 \begin{pitfall}[Boundedness and properness are fragile]
 Uniform equivalence preserves neither boundedness nor properness: $\N$ with the
@@ -405,7 +505,7 @@ general metric has no such scaling, and
 \cref{equivalent-metrics:ex:strict} shows that the three kinds of
 equivalence are then different.
 
-\begin{corollary}
+\begin{corollary}[Norms in finite and in infinite dimension]
 \label{equivalent-metrics:cor:norms}
 On a finite-dimensional space all norms are Lipschitz equivalent
 (\cref{metric-compactness:thm:norms}): they define the same open sets,
@@ -414,28 +514,40 @@ maps. On $\Cont[0,1]$, the supremum norm and the norm $\norm f_1=\int\abs f$
 are not equivalent (\cref{equivalent-metrics:ex:topological}~(c)).
 \end{corollary}
 
-For norms, then, completeness depends only on the topology: two norms on the
+In finite dimension, then, the choice of the norm does not matter for these
+questions. For a model with finitely many parameters, ``$\theta_k$ converges'' and
+``$\theta_k$ is bounded'' mean the same thing for every norm on parameter
+space, and Lipschitz constants change at most by fixed factors (by at most
+$\sqrt n$ for a function on $\R^n$ when $d_2$ is replaced by $d_\infty$, since
+$d_\infty\le d_2\le\sqrt n\,d_\infty$).
+
+In infinite dimension the choice matters. A deep theorem of functional analysis
+(the open mapping theorem, a consequence of Baire's theorem) says that if
+$\norm\cdot'\le C\norm\cdot$ for some $C$, and if the space is complete for both
+norms, then the two norms are equivalent (\funcanbook{}, Corollary~4.13). This
+gives another proof that $\norm\cdot_1$ makes $\Cont[0,1]$ incomplete:
+$\norm\cdot_1\le\norm\cdot_\infty$, the space is complete for
+$\norm\cdot_\infty$, and the two norms are not equivalent.
+
+For norms, completeness depends only on the topology: two norms on the
 same vector space with the same open sets are Lipschitz equivalent, so they
 have the same Cauchy sequences, and one is complete if and only if the other
-is. This fails for metrics that do not come from norms. The metric
-$d_{\arctan}$ of \cref{metric-spaces:ex:exp-arctan} has the same open sets as
-the usual metric of $\R$ ($\arctan$ is a homeomorphism onto its image), but
-$(n)$ is $d_{\arctan}$-Cauchy, since $\arctan n\to\frac\pi2$, and has no
-$d_{\arctan}$-limit, since a limit $x$ would satisfy $\arctan x=\frac\pi2$. So $\R$ is
-complete for one metric and not for the other
-(\cref{equivalent-metrics:fig:arctan}). For normed spaces even more is
-true: a normed space homeomorphic to a complete metric space is complete
-(\funcanbook{}, Exercise~4.8), a consequence of Baire's
-theorem.
+is. Even more is true: a normed space homeomorphic to a complete metric space is
+complete (\funcanbook{}, Exercise~4.8), a consequence of Baire's theorem.
 
-\Needspace{16\baselineskip}
-\Cref{equivalent-metrics:fig:arctan} shows the metric $d_{\arctan}$ and the
-sequence $(n)$.
+\Needspace{19\baselineskip}
+For metrics that do not come from norms, the open sets do not determine
+completeness (\cref{equivalent-metrics:fig:arctan}). The metric $d_{\arctan}$ (the example
+``The arctangent metric'', p.~\pageref{equivalent-metrics:ex:arctan}) has the
+same open sets as the usual metric of $\R$, but the sequence $(n)$ is
+$d_{\arctan}$-Cauchy, since $\arctan n\to\frac\pi2$, and has no
+$d_{\arctan}$-limit, since a limit $x$ would satisfy $\arctan x=\frac\pi2$. So
+$\R$ is complete for one metric and not for the other.
 
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=10cm,height=5.2cm,xmin=-1,xmax=21,ymin=-0.2,ymax=1.85,
+\begin{axis}[width=10cm,height=4.8cm,xmin=-1,xmax=21,ymin=-0.2,ymax=1.85,
   axis lines=middle,xtick={1,2,3,5,10,20},ytick={0.7854,1.5708},
   yticklabels={$\frac\pi4$,$\frac\pi2$},tick label style={font=\small},clip=false]
   \addplot[thick,bookaccent,domain=0:21,samples=150] {rad(atan(x))};
@@ -455,20 +567,14 @@ arctangent $\frac\pi2$, does not exist.}
 \label{equivalent-metrics:fig:arctan}
 \end{figure}
 
-So, for a model with finitely many parameters, ``$\theta_k$ converges'' and
-``$\theta_k$ is bounded'' mean the same thing for every norm on parameter
-space, and Lipschitz constants change at most by fixed factors (by at most
-$\sqrt n$ for a function on $\R^n$ when $d_2$ is replaced by $d_\infty$, since
-$d_\infty\le d_2\le\sqrt n\,d_\infty$). In infinite dimension, the choice of
-norm matters. A deep theorem of functional analysis (the open mapping
-theorem, a consequence of Baire's theorem) says that two comparable norms
-that both make the space complete are equivalent (\funcanbook{}, Corollary~4.13); this gives another proof that $\norm\cdot_1$
-makes $\Cont[0,1]$ incomplete.
-
 % =====================================================================
 \section{Equivalent spaces}
 \label{equivalent-metrics:sec:spaces}
 % =====================================================================
+
+So far the two metrics lived on the same set. To compare two spaces with different
+points we need a bijection between them; we then ask of this bijection and of its
+inverse what we asked of the identity.
 
 \begin{definition}[Three equivalences of spaces]
 \label{equivalent-metrics:def:spaces}
@@ -488,8 +594,10 @@ equivalent.
 
 Transporting the metric $e$ of $Y$ to $X$ by $f$, that is, taking the
 metric $e_f(a,b)=e(f(a),f(b))$ on $X$, reduces these notions to the
-equivalences of $d$ and $e_f$ above, so \cref{equivalent-metrics:thm:preserve}
-says what each kind of map preserves. Note that equivalence of the
+equivalences of $d$ and $e_f$ (\cref{equivalent-metrics:prop:pullback}), and $f$
+is an isometry from $(X,e_f)$ onto $(Y,e)$; so
+\cref{equivalent-metrics:thm:preserve} says what each kind of map preserves. Note
+that equivalence of the
 \emph{spaces} $(X,d)$ and $(X,e)$ does not imply equivalence of the
 \emph{metrics}, which requires the identity to be the equivalence
 (\cref{equivalent-metrics:exr:swap}).
@@ -504,16 +612,25 @@ says what each kind of map preserves. Note that equivalence of the
   \item $[0,1]$ is not homeomorphic to $\R$ or to $(0,1)$: it is compact and
         they are not. That $(0,1)$ and $[0,1)$ are not homeomorphic will be
         proved with connectedness (\cref{ch:connectedness}).
-  \item Any two non-empty open intervals are homeomorphic, and any two that
-        are moreover bounded are bi-Lipschitz equivalent: $t\mapsto a+(b-a)\frac{t+1}2$
-        maps $(-1,1)$ onto $(a,b)$, with Lipschitz constant $\frac{b-a}2$
-        and inverse of constant $\frac2{b-a}$. By (a) they are homeomorphic
-        to $\R$, and so are $(a,\infty)$, by $t\mapsto\log(t-a)$, and
-        $(-\infty,b)$, by $t\mapsto-\log(b-t)$, which are continuous
-        bijections onto $\R$ with continuous inverses $s\mapsto a+e^s$ and
-        $s\mapsto b-e^{-s}$.
+  \item Any two bounded non-empty open intervals are bi-Lipschitz equivalent.
+        For $a<b$, the map $t\mapsto a+(b-a)\frac{t+1}2$ sends $(-1,1)$ onto
+        $(a,b)$, with Lipschitz constant $\frac{b-a}2$, and its inverse has
+        the constant $\frac2{b-a}$. To go from one interval to another,
+        compose two such maps through $(-1,1)$. From $(0,1)$ to $(0,10)$, for
+        example, $x\mapsto10x$ multiplies all distances by $10$.
+  \item Any two non-empty open intervals are homeomorphic, because each of
+        them is homeomorphic to $\R$: the bounded ones by (c) and (a);
+        $(a,\infty)$ by $t\mapsto\log(t-a)$, with inverse $s\mapsto a+e^s$; and
+        $(-\infty,b)$ by $t\mapsto-\log(b-t)$, with inverse
+        $s\mapsto b-e^{-s}$. All these maps are continuous.
 \end{enumerate}
 \end{example}
+
+Homeomorphisms do not preserve completeness: $(0,1)$ is not complete, and it is
+homeomorphic to the complete space $\R$. The question to ask is therefore whether
+the space has \emph{some} complete metric with the same open sets. If it has,
+every theorem on complete spaces that speaks of open sets only, such as Baire's
+theorem, holds in it.
 
 \begin{definition}[Completely metrizable]
 \label{equivalent-metrics:def:complete-metrizable}
@@ -544,6 +661,10 @@ metrizable.
 \end{proposition}
 
 \begin{proof}
+A Cauchy sequence of $U$ without a limit in $U$ converges in $X$ to a point of
+$X\setminus U$. The idea is to add to $d$ a term that becomes large near
+$X\setminus U$, so that such a sequence is no longer Cauchy.
+
 If $U=X$ there is nothing to prove, and $U=\varnothing$ is complete. Otherwise
 let $g(x)=\frac1{\dist(x,X\setminus U)}$ for $x\in U$, and
 $e(x,y)=d(x,y)+\abs{g(x)-g(y)}$.
@@ -557,9 +678,9 @@ adding it to $d$ gives a metric, since $e(x,y)=0$ forces $d(x,y)=0$.
 \emph{Step 2: same open sets.} All balls are balls of the space $U$. Since
 $e\ge d$, $B_e(x;r)\subset B_d(x;r)$, so every $d$-open set of $U$ is
 $e$-open (\cref{open-closed:prop:same-topology}). Conversely, let $x\in U$
-and $\eps>0$. By continuity of $g$ at $x$ there is $\delta'>0$ with
-$\abs{g(y)-g(x)}<\frac\eps2$ whenever $y\in U$ and $d(x,y)<\delta'$. Let
-$\delta=\min\{\delta',\frac\eps2\}$. For $y\in U$ with $d(x,y)<\delta$,
+and $\eps>0$. By continuity of $g$ at $x$ there is $\delta_1>0$ with
+$\abs{g(y)-g(x)}<\frac\eps2$ whenever $y\in U$ and $d(x,y)<\delta_1$. Let
+$\delta=\min\{\delta_1,\frac\eps2\}$. For $y\in U$ with $d(x,y)<\delta$,
 \[
   e(x,y)=d(x,y)+\abs{g(x)-g(y)}<\tfrac\eps2+\tfrac\eps2=\eps ,
 \]
@@ -586,6 +707,7 @@ proposition (p.~\pageref{equivalent-metrics:prop:change-metric}), $U$ is
 completely metrizable.
 \end{proof}
 
+\Needspace{12\baselineskip}
 \begin{example*}[A complete metric on $(0,1)$]
 \phantomsection\label{equivalent-metrics:ex:complete-interval}%
 For $U=(0,1)\subset\R$, the distance to the complement is
@@ -602,7 +724,7 @@ Cauchy: for $m\ne n$,
 $e(\frac1m,\frac1n)\ge\abs{g(\frac1m)-g(\frac1n)}=\abs{m-n}\ge1$. The metric
 $e$ has the same open sets as the usual one and no ``missing'' limits: the
 end points $0$ and $1$ have been pushed to infinity. This agrees with
-\cref{equivalent-metrics:ex:spaces}~(c): $(0,1)$ is homeomorphic to the
+\cref{equivalent-metrics:ex:spaces}~(d): $(0,1)$ is homeomorphic to the
 complete space $\R$.
 \end{example*}
 
@@ -659,8 +781,9 @@ the open sets alone; therefore they hold in $(X,d)$ too.
 The set $\Q$ is the union of the countably many sets $\{q\}$, $q\in\Q$. Each
 $\{q\}$ is closed in $\Q$ and has empty interior in $\Q$, since every ball of
 $\Q$ contains infinitely many rational numbers. If $\Q$ were completely
-metrizable, statement (ii) would say that some $\{q\}$ has non-empty interior,
-a contradiction.
+metrizable, statement (ii) would apply: when a non-empty space is the union of
+countably many closed sets, one of them has non-empty interior. So some $\{q\}$
+would have non-empty interior, a contradiction.
 \end{proof}
 
 With \cref{equivalent-metrics:prop:open-complete}, this gives another solution
@@ -761,6 +884,8 @@ topology.
 Show that $e(a,b)=\sqrt{\abs{a-b}}$ is a metric on $\R$, uniformly equivalent
 but not Lipschitz equivalent to the Euclidean metric. Show that the only
 Lipschitz maps from $[0,1]$ to $(\R,e)$ are the constants.
+\hint{$u+v\le(\sqrt u+\sqrt v)^2$ for $u,v\ge0$; for the last statement, use
+\cref{uniform-continuity:exr:holder}.}
 \end{exercise}
 
 \begin{exercise}[Inverse metric on a half-line]
@@ -768,6 +893,7 @@ Lipschitz maps from $[0,1]$ to $(\R,e)$ are the constants.
 On $[1,\infty)$, show that $\abs{\frac1a-\frac1b}$ is Lipschitz weaker than
 the Euclidean metric, topologically equivalent to it, and not uniformly
 equivalent to it.
+\hint{for the last statement, consider the sequence $(n)$.}
 \end{exercise}
 
 \begin{exercise}[Equivalence of spaces, not of metrics]
@@ -776,12 +902,16 @@ On $X=\{0\}\cup\{\frac1n:n\in\N\}\cup\{2\}$, let $d$ be the Euclidean metric
 and $e(a,b)=d(\sigma(a),\sigma(b))$, where $\sigma$ swaps $0$ and $2$. Show
 that $(X,d)$ and $(X,e)$ are isometric but that $d$ and $e$ are not
 topologically equivalent.
+\hint{find the limit of the sequence $(\frac1n)$ for each of the two metrics.}
 \end{exercise}
 
 \begin{exercise}[Intervals]
 \label{equivalent-metrics:exr:intervals}
 Which of $(0,1)$, $[0,1)$, $[0,1]$ are uniformly equivalent to $\R$? Which
 of them are bi-Lipschitz equivalent to each other?
+\hint{first question: total boundedness. Second question: a uniformly continuous
+map into $[0,1]$ defined on a dense subset of $[0,1]$ extends to $[0,1]$
+(\cref{completeness:thm:extension}).}
 \end{exercise}
 
 \begin{exercise}[Norms with the same convergent sequences]
@@ -789,6 +919,8 @@ of them are bi-Lipschitz equivalent to each other?
 Show that two norms on a vector space are equivalent if and only if they have
 the same sequences tending to $0$: every sequence that tends to $0$ for either
 of them tends to $0$ for the other.
+\hint{a linear map is continuous as soon as it is continuous at $0$
+(\cref{continuity:thm:linear}); apply this to the identity.}
 \end{exercise}
 
 \begin{exercise}[Completely metrizable sets]
@@ -798,4 +930,6 @@ metrizable, and that the set of irrational numbers is not open in $\R$ but is
 a dense $G_\delta$. (In fact it is completely metrizable: by a theorem of
 Alexandrov, every $G_\delta$ subset of a complete metric space is. Ó Searcóid
 proves this theorem in his Q\,13.2.)
+\hint{use \cref{equivalent-metrics:prop:open-complete}; for the irrational numbers,
+remove from $\R$ one rational number at a time.}
 \end{exercise}
