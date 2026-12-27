@@ -10,8 +10,9 @@ rational radii and, in $\R^n$, rational centres. A \emph{base} is a family
 that generates all open sets by unions; a \emph{subbase} generates them by
 finite intersections and then unions; a \emph{neighbourhood base} does the
 job at one point. Bases are how topologies are defined in practice, and how
-two topologies are compared. Their size measures the size of the space: a
-space with a countable base, like $\R^n$, can be explored with countably many
+two topologies are compared. The size of a base measures how rich the
+topology is, not how many points the space has: a
+space with a countable base, like the uncountable $\R^n$, can be explored with countably many
 probes, which is what makes approximation by countable families, and much of
 probability theory, work. The \emph{Sorgenfrey line}, $\R$ with the
 half-open intervals $[a,b)$ as a base, is the chapter's main
@@ -46,16 +47,17 @@ the union of the empty subfamily of $\mathcal B$ (a union of no sets at
 all), so $\varnothing$ never has to belong to a base. In practice one uses
 the following pointwise form.
 
-\begin{intuition}[Base, pointwise form]
-\phantomsection\label{bases-neighbourhoods:box:pointwise}%
+\begin{proposition*}[Base, pointwise form]
+\pagelabel{bases-neighbourhoods:box:pointwise}
 A family $\mathcal B$ of open sets of $(X,\topo)$ is a base of $\topo$ if and
 only if
 \[
   \text{for every open set }U\text{ and every }x\in U\text{ there is }
   B\in\mathcal B\text{ with }x\in B\subset U .
 \]
-\end{intuition}
+\end{proposition*}
 
+\begin{proof}
 Suppose $\mathcal B$ is a base, and let $U$ be open and $x\in U$. Then
 $U=\bigcup_{i\in I}B_i$ with $B_i\in\mathcal B$; the point $x$ lies in some
 $B_{i_0}$, and $B_{i_0}\subset U$. Conversely, suppose the condition holds
@@ -63,6 +65,7 @@ and let $U$ be open. For each $x\in U$ choose $B_x\in\mathcal B$ with
 $x\in B_x\subset U$. Then $U\subset\bigcup_{x\in U}B_x$ because each $x$ is
 in $B_x$, and $\bigcup_{x\in U}B_x\subset U$ because each $B_x$ is; hence
 $U=\bigcup_{x\in U}B_x$ is a union of members of $\mathcal B$.
+\end{proof}
 
 A topology has many bases: $\topo$ itself is one, and any family of open
 sets containing a base is a base. The interest is in small ones. The next
@@ -78,8 +81,8 @@ Let $\mathcal B$ be a family of subsets of a set $X$ such that
   \item if $x\in B_1\cap B_2$ with $B_1,B_2\in\mathcal B$, there is
         $B_3\in\mathcal B$ with $x\in B_3\subset B_1\cap B_2$.
 \end{enumerate}
-Then the unions of members of $\mathcal B$ form a topology $\topo_{\mathcal
-B}$, of which $\mathcal B$ is a base. Conversely, a base of any topology
+Then the unions of members of $\mathcal B$ (with $\varnothing$ as the empty
+union) form a topology $\topo_{\mathcal B}$ on $X$, of which $\mathcal B$ is a base. Conversely, a base of any topology
 satisfies (B1) and (B2).
 \end{theorem}
 
@@ -100,7 +103,7 @@ open discs of the plane.
 \end{tikzpicture}
 \caption{Condition (B2) of \cref{bases-neighbourhoods:thm:base}: every point
 $x$ of the intersection of two basic sets $B_1$ (blue) and $B_2$ (green) lies
-in a third basic set $B_3$ (red) inside the intersection. For open discs in
+in a basic set $B_3$ (red) inside the intersection. For open discs in
 the plane this holds, so the intersection is a union of discs.}
 \label{bases-neighbourhoods:fig:base}
 \end{figure}
@@ -190,7 +193,7 @@ a topology. A family that fails (B2) still generates a topology, as a
           d(x,y)\le d(x,q)+d(q,y)<s+s<r,
         \]
         so $\ball qs\subset\ball xr\subset U$. These families are indexed
-        by $\Q^{2n}$ and $\Q^{n+1}$, which are countable
+        by subsets of $\Q^{2n}$ and $\Q^{n+1}$, which are countable
         (\cref{sets:prop:countable}).
   \item In a discrete space, the one-point sets form a base: every set is
         the union of its one-point subsets. Every base $\mathcal B$ contains
@@ -206,7 +209,8 @@ a topology. A family that fails (B2) still generates a topology, as a
         on $\R$ is the \emph{Sorgenfrey topology}
         (\cref{bases-neighbourhoods:sec:sorgenfrey}).
   \item Let $(X,<)$ be a totally ordered set with at least two points.
-        Write $(a,b)=\{x:a<x<b\}$, $(a,\to)=\{x:x>a\}$ and
+        For $a,b\in X$, write $(a,b)=\{x:a<x<b\}$ (the empty set if
+        $a\ge b$), $(a,\to)=\{x:x>a\}$ and
         $(\leftarrow,b)=\{x:x<b\}$. These open intervals and open rays form
         a base of the \emph{order topology}. (B1): with two points $a<b$,
         every $x$ lies in $(\leftarrow,b)$ (if $x<b$) or in $(a,\to)$ (if
@@ -221,7 +225,7 @@ a topology. A family that fails (B2) still generates a topology, as a
           (\leftarrow,b)\cap(\leftarrow,d)=(\leftarrow,\min\{b,d\}).
         \end{gather*}
         On $\R$ the order topology is the usual topology: the open
-        intervals $(a,b)$ are the open balls, and each ray is a union of
+        intervals $(a,b)$, $a<b$, are the open balls, and each ray is a union of
         open intervals, $(a,\infty)=\bigcup_n(a,a+n)$ and
         $(-\infty,b)=\bigcup_n(b-n,b)$; so the unions of members of this
         base are the unions of open balls, that is, the usual open sets
@@ -250,13 +254,16 @@ a union of members of $\topo'$; therefore $U\in\topo'$ by (T2), and
 $\topo\subset\topo'$.
 \end{proof}
 
-In words: the topology with the \emph{smaller} basic sets around each point
-is the \emph{finer} one. Two bases generate the same topology when the
-condition holds in both directions. For example
-(\cref{bases-neighbourhoods:fig:compare}), compare the usual topology of
+In words: $\topo'$ is \emph{finer} than $\topo$ when, around each point of a
+basic set of $\topo$, a basic set of $\topo'$ fits inside it. Two bases
+generate the same topology if and only if the condition holds in both
+directions. For example, compare the usual topology of
 $\R$, with base the open intervals $(a,b)$, and the Sorgenfrey topology,
-with base the intervals $[c,d)$. Given $x\in(a,b)$, the basic Sorgenfrey set
-$[x,b)$ satisfies $x\in[x,b)\subset(a,b)$; hence, by
+with base the intervals $[c,d)$.
+
+\Needspace{18\baselineskip}
+Given $x\in(a,b)$ (\cref{bases-neighbourhoods:fig:compare}), the basic
+Sorgenfrey set $[x,b)$ satisfies $x\in[x,b)\subset(a,b)$; hence, by
 \cref{bases-neighbourhoods:prop:compare}, the Sorgenfrey topology is finer
 than the usual one. It is strictly finer: for $B=[0,1)$ and $x=0$, an open
 interval $(a,b)$ containing $0$ has $a<0$, so it contains the point
@@ -354,12 +361,14 @@ are the unions of finite intersections of members of $\mathcal S$. Every
 family of subsets is a subbase of exactly one topology, with no condition
 to check; this is the difference with bases.
 
+\Needspace{25\baselineskip}
 \emph{Three examples.} On $\R^2$, the vertical strips $(a,b)\times\R$ and
 the horizontal strips $\R\times(c,d)$ are open, and the intersection of a
 vertical and a horizontal strip is the open rectangle $(a,b)\times(c,d)$
 (\cref{bases-neighbourhoods:fig:strips}). The open rectangles form a base of
-the usual topology (\cref{bases-neighbourhoods:ex:bases}~(b)), so the
-strips form a subbase of it. The strips are the sets $\pi_1^{-1}((a,b))$
+the usual topology (\cref{bases-neighbourhoods:ex:bases}~(b)); the finite
+intersections of strips are open sets that include them, so they form a base
+too, and the strips form a subbase of the usual topology. The strips are the sets $\pi_1^{-1}((a,b))$
 and $\pi_2^{-1}((c,d))$, where $\pi_1,\pi_2$ are the two coordinate maps.
 Subbases are the natural way to define topologies by requiring that given
 maps be continuous: the product topology (\cref{ch:products}) is generated
@@ -450,20 +459,39 @@ everywhere. Its members need not be open.
         $[x,x+\frac1n)\subset[a,b)\subset N$.
 \end{itemize}
 
-All the descriptions of \cref{ch:topological-spaces} can be tested on a
-neighbourhood base. For instance, if $\mathcal B_x$ is a neighbourhood base
-at $x$ and $A\subset X$, then
-\[
-  x\in\cl A\iff\text{every }B\in\mathcal B_x\text{ meets }A .
-\]
-Suppose $x\in\cl A$ and let $B\in\mathcal B_x$. The neighbourhood $B$
+Closures and interiors, described by neighbourhoods in
+\cref{topological-spaces:prop:closure}, can be tested on a neighbourhood
+base.
+
+\begin{proposition*}[Closure and interior by a neighbourhood base]
+\pagelabel{bases-neighbourhoods:prop:closure-base}
+Let $\mathcal B_x$ be a neighbourhood base at a point $x$ of a topological
+space $X$, and let $A\subset X$.
+\begin{enumerate}[label=(\roman*)]
+  \item $x\in\cl A$ if and only if every $B\in\mathcal B_x$ meets $A$.
+  \item $x\in\interior A$ if and only if some $B\in\mathcal B_x$ is contained
+        in $A$.
+\end{enumerate}
+\end{proposition*}
+
+\begin{proof}
+(i) Suppose $x\in\cl A$ and let $B\in\mathcal B_x$. The neighbourhood $B$
 contains an open set $U$ with $x\in U$, and $U$ meets $A$
 (\cref{topological-spaces:prop:closure}~(i)); so $B$ meets $A$. Conversely,
 suppose every member of $\mathcal B_x$ meets $A$, and let $U$ be an open set
 containing $x$. Then $U\in\nbhd(x)$, so $U$ contains some $B\in\mathcal
 B_x$, and $B$ meets $A$; so $U$ meets $A$, and $x\in\cl A$ by
-\cref{topological-spaces:prop:closure}~(i). In a metric space, with
-$\mathcal B_x=\{\ball x{\frac1n}\}$, this is the familiar statement: $x\in\cl
+\cref{topological-spaces:prop:closure}~(i).
+
+(ii) By \cref{topological-spaces:prop:closure}~(ii), $x\in\interior A$ if and
+only if $A\in\nbhd(x)$. If $A\in\nbhd(x)$, then $A$ contains some
+$B\in\mathcal B_x$. Conversely, if $B\subset A$ with $B\in\mathcal B_x$, then
+$B$ contains an open set $U$ with $x\in U$; so $x\in U\subset A$, and
+$A\in\nbhd(x)$.
+\end{proof}
+
+In a metric space, with
+$\mathcal B_x=\{\ball x{\frac1n}:n\in\N\}$, (i) is the familiar statement: $x\in\cl
 A$ if and only if every ball $\ball x{\frac1n}$ contains a point of $A$.
 
 \begin{theorem}[Topologies from neighbourhoods]
@@ -476,12 +504,13 @@ The neighbourhood systems of a topological space satisfy:
   \item if $N\in\nbhd(x)$, there is $M\in\nbhd(x)$ such that
         $N\in\nbhd(y)$ for every $y\in M$.
 \end{enumerate}
-Conversely, if each $x$ in a set $X$ is assigned a family $\nbhd(x)$
-satisfying (N1)--(N4), there is exactly one topology on $X$ whose
+Conversely, if each $x$ in a set $X$ is assigned a family $\nbhd(x)$ of
+subsets of $X$ satisfying (N1)--(N4), there is exactly one topology on $X$ whose
 neighbourhood systems are the $\nbhd(x)$: a set is open when it belongs to
 $\nbhd(x)$ for each of its points $x$.
 \end{theorem}
 
+\Needspace{23\baselineskip}
 \begin{intuition}
 (N1)--(N3) concern one point at a time. (N4) links the points: a
 neighbourhood $N$ of $x$ is also a neighbourhood of every point $y$ close
@@ -584,7 +613,8 @@ A second countable space is first countable, separable and Lindelöf.
 \end{proposition}
 
 \begin{proof}
-Let $\mathcal B=\{B_1,B_2,\dots\}$ be a countable base of $X$.
+Let $\mathcal B=\{B_1,B_2,\dots\}$ be a countable base of $X$ (the list may be
+finite).
 
 \emph{First countable.} For $x\in X$, the members of $\mathcal B$
 containing $x$ form a neighbourhood base at $x$ (item ``From a base'',
@@ -625,6 +655,7 @@ By \cref{bases-neighbourhoods:prop:second}, second countable implies
 separable and Lindelöf. It remains to show that a separable metric space is
 second countable, and that a Lindelöf metric space is separable.
 
+\Needspace{34\baselineskip}
 \emph{Separable implies second countable.} Let $D$ be countable and dense.
 The family $\mathcal B=\{\ball q{\frac1n}:q\in D,\ n\in\N\}$ is countable,
 being indexed by $D\times\N$ (\cref{sets:prop:countable}). We check the
@@ -682,16 +713,18 @@ $X$ is separable.
 $x$ and lies in $\ball x{\frac2n}$ (blue dashed circle), which lies in $U$.
 Right: the countability properties. Black arrows hold in every topological
 space (\cref{bases-neighbourhoods:prop:second}); the dashed blue arrows hold
-in metrizable spaces only.}
+in every metrizable space, but not in every topological space.}
 \label{bases-neighbourhoods:fig:separable}
 \label{bases-neighbourhoods:fig:implications}
 \end{figure}
 
-Outside metric spaces, none of the three implications of
+For general topological spaces, none of the three implications of
 \cref{bases-neighbourhoods:prop:second} can be reversed
-(\cref{bases-neighbourhoods:fig:implications}, right); the counterexamples
-are in \cref{bases-neighbourhoods:ex:countability}~(d) and
-\cref{bases-neighbourhoods:thm:sorgenfrey}.
+(\cref{bases-neighbourhoods:fig:implications}, right): the Sorgenfrey line is
+first countable, separable and Lindelöf, but not second countable
+(\cref{bases-neighbourhoods:thm:sorgenfrey}). First countable does not imply
+second countable even for metric spaces
+(\cref{bases-neighbourhoods:ex:countability}~(b)).
 
 \begin{example}
 \label{bases-neighbourhoods:ex:countability}
@@ -741,10 +774,12 @@ measures on Polish spaces are Polish. They are the standard setting of
 modern probability: on them, Borel probability measures are determined by
 countably many values, conditional distributions exist, and the weak
 topology is metrizable. Separability is also what makes approximation by
-\emph{countable} families possible: a network with rational weights can
-approximate any network, and a separable function space has a countable set
-of candidate models that is dense in it. Non-separable spaces such as
-$\ell^\infty$ are where measurability problems in empirical process theory
+\emph{countable} families possible: when the activation function is
+continuous, every network is approximated, uniformly on bounded sets of
+inputs, by networks of the same architecture with rational weights; and a
+separable function space has a countable set
+of candidate models that is dense in it. Non-separable spaces of bounded
+functions with the supremum metric, such as $\ell^\infty$, are where measurability problems in empirical process theory
 come from.
 \end{mlthread}
 
@@ -846,8 +881,8 @@ C_1\cup\mathcal C_2$ is a countable subcover of $\mathcal C$.
 \caption{A cover of part of the Sorgenfrey line by basic sets $[a,b)$, drawn
 at different heights (filled dot: the left end point belongs to the set;
 hollow dot: the right one does not). The open intervals $(a,b)$ cover
-everything except the points $x$ and $y$ (red), which are left end points of
-members but interior to none. The intervals $(x,b)$ starting at such points
+every point of that part except $x$ and $y$ (red), which are left end points
+of members but lie in none of the open intervals. The intervals $(x,b)$ starting at such points
 are disjoint, so there are only countably many such points.}
 \label{bases-neighbourhoods:fig:sorgenfrey}
 \end{figure}
@@ -889,8 +924,9 @@ his exercises Q\,4.26--4.30 and Q\,7.18--7.20.
   \item A base generates the open sets by unions: for every open $U$ and
         $x\in U$ there is a basic $B$ with $x\in B\subset U$. A family is a
         base of some topology iff it covers $X$ and satisfies (B2).
-        Topologies are compared through their bases: smaller basic sets
-        around each point give the finer topology.
+        Topologies are compared through their bases: a topology is finer
+        when its basic sets fit, around each point, inside the basic sets of
+        the other.
   \item A subbase generates them by finite intersections and unions; every
         family is a subbase of the topology it generates.
   \item Neighbourhood systems satisfy (N1)--(N4) and determine the topology.
