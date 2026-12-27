@@ -11,14 +11,14 @@ complements (Proposition~\ref*{book-sets:prop:preimages}).
 
 % ---------------------------------------------------------------------
 \solution{sets:exr:intervals}
-Each interval of the family has non-empty interior, so contains a rational;
+Each interval of the family has two distinct points, so it contains a rational;
 choosing one for each interval gives a map into $\Q$, injective because the
 intervals are disjoint. So the family is countable.
 
 Let $f$ be increasing. At every $x$ the one-sided limits
-$f(x^-)=\sup_{t<x}f(t)$ and $f(x^+)=\inf_{t>x}f(t)$ exist, they satisfy
-$f(x^-)\le f(x)\le f(x^+)$, and $f$ is discontinuous at $x$ iff
-$f(x^-)<f(x^+)$. For $x<y$, $f(x^+)\le f(\frac{x+y}2)\le f(y^-)$, so the
+$f(x^-)=\sup_{t<x}f(t)$ and $f(x^+)=\inf_{t>x}f(t)$ exist, because $f$ is
+increasing; they satisfy $f(x^-)\le f(x)\le f(x^+)$, and $f$ is discontinuous at
+$x$ iff $f(x^-)<f(x^+)$. For $x<y$, $f(x^+)\le f(\frac{x+y}2)\le f(y^-)$, so the
 intervals $(f(x^-),f(x^+))$ attached to the discontinuities are non-degenerate,
 and those of two different discontinuities are disjoint. By the first part, these intervals form a
 countable family; each of them belongs to only one discontinuity, so the set of
@@ -38,14 +38,15 @@ real numbers are not algebraic, that is, they are transcendental.
 \solution{sets:exr:zorn}
 Let $\mathcal F_0$ be such a family, and let $P$ be the set of families of
 pairwise disjoint non-empty open sets containing $\mathcal F_0$, ordered by
-inclusion. $P$ is non-empty, since $\mathcal F_0\in P$. If $\mathcal C\subset
-P$ is a non-empty chain, its union contains $\mathcal F_0$, its members are
-non-empty open sets, and they are pairwise disjoint: two of them belong to
-families $\mathcal F_1,\mathcal F_2\in\mathcal C$, one of which contains the
-other, so they belong to a common family. So the union is an upper bound in
-$P$, and Zorn's lemma gives a maximal element $\mathcal M$ of $P$. A larger
-family of pairwise disjoint non-empty open sets would contain $\mathcal F_0$,
-hence belong to $P$; so $\mathcal M$ is maximal among all such families.
+inclusion. $P$ is non-empty, since $\mathcal F_0\in P$. If $\mathcal C\subset P$
+is a non-empty chain, the union of its members contains $\mathcal F_0$ and
+consists of non-empty open sets; these open sets are pairwise disjoint, since
+two of them belong to families $\mathcal F_1,\mathcal F_2\in\mathcal C$, one of
+which contains the other, so they belong to a common family. So the union is an
+upper bound in $P$, and Zorn's lemma gives a maximal element $\mathcal M$ of
+$P$. A larger family of pairwise disjoint non-empty open sets would contain
+$\mathcal F_0$, hence belong to $P$; so $\mathcal M$ is maximal among all such
+families.
 
 If $D$ is countable and dense, each member of a disjoint family of non-empty
 open sets contains a point of $D$, and different members contain different

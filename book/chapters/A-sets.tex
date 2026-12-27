@@ -110,19 +110,22 @@ used constantly: $f(f^{-1}(B))\subset B$, with equality when $f$ is
 surjective; and $f(A)\subset B$ if and only if $A\subset f^{-1}(B)$.
 
 This is why topology is phrased with preimages: they preserve unions,
-intersections and complements, and so continuity (``preimages of open sets are
-open'') fits the axioms of a topology.
+intersections and complements, so continuity (``preimages of open sets are
+open'') fits the axioms of topology.
 
-An \emph{equivalence relation} on $X$ is a reflexive, symmetric and
-transitive relation $\sim$. Its classes $[x]=\{y:y\sim x\}$ partition $X$, and
-conversely a partition defines an equivalence relation (being in the same
-piece). The set of classes is written $X/{\sim}$, and $x\mapsto[x]$ is the
+An \emph{equivalence relation} on $X$ is a relation $\sim$ that is reflexive
+($x\sim x$), symmetric ($x\sim y$ implies $y\sim x$) and transitive ($x\sim y$
+and $y\sim z$ imply $x\sim z$). Its classes $[x]=\{y:y\sim x\}$ partition $X$,
+and conversely a partition defines an equivalence relation (being in the same
+piece); for example, ``$m-n$ is even'' defines two classes in $\Z$, the even and
+the odd integers. The set of classes is written $X/{\sim}$, and $x\mapsto[x]$ is
+the
 \emph{quotient map} (\cref{ch:quotients}). A \emph{partial order} $\le$ is
-reflexive, antisymmetric and transitive; a \emph{chain} is a subset on which
-any two elements are comparable; an \emph{upper bound} of a subset $S$ is an
-element $u$ with $s\le u$ for all $s\in S$ (the element $u$ need not belong
-to $S$); a \emph{maximal} element $m$ is one with no $x\ne m$ such that
-$m\le x$.
+reflexive, transitive and antisymmetric ($x\le y$ and $y\le x$ imply $x=y$),
+like the inclusion of subsets; a \emph{chain} is a subset on which any two
+elements are comparable; an \emph{upper bound} of a subset $S$ is an element $u$
+with $s\le u$ for all $s\in S$ (the element $u$ need not belong to $S$); a
+\emph{maximal} element $m$ is one with no $x\ne m$ such that $m\le x$.
 
 \begin{pitfall}[Maximal is not greatest]
 In a partially ordered set two elements may be incomparable, so ``nothing
@@ -142,8 +145,10 @@ greatest ones.
 \label{sets:sec:countable}
 % =====================================================================
 
-A set is \emph{countable} if it is empty or the image of a surjection from
-$\N$; otherwise it is \emph{uncountable}.
+A set is \emph{countable} if it is empty or the image of a surjection from $\N$,
+that is, if its elements can be listed as $x_1,x_2,x_3,\dots$, with repetitions
+allowed; otherwise it is \emph{uncountable}. For example, $\Z$ is listed as
+$0,1,-1,2,-2,\dots$
 
 \begin{lemma}[Countability]
 \label{sets:lem:countable}
@@ -240,6 +245,10 @@ sequence, sent to $1$).
 For every set $X$ there is no surjection from $X$ onto the set $\Pow(X)$ of
 its subsets, and so no injection from $\Pow(X)$ into $X$.
 \end{theorem}
+
+For a finite set with $n$ elements this says $n<2^n$. The proof works for every
+set.
+
 
 \begin{proof}
 Let $s\colon X\to\Pow(X)$ be any map, and let $D=\{x\in X:x\notin s(x)\}$,
@@ -342,6 +351,12 @@ If there are injections $f\colon X\to Y$ and $g\colon Y\to X$, there is a
 bijection from $X$ onto $Y$.
 \end{theorem}
 
+The idea is to use $f$ on a part $C$ of $X$ and $g^{-1}$ on the rest. The part
+$C$ must contain the points outside $g(Y)$, where $g^{-1}$ is not defined; and
+with each point $c$ it must contain $g(f(c))$, because $g^{-1}$ would send
+$g(f(c))$ to the point $f(c)$, already taken by $c$.
+
+
 \begin{proof}
 \Needspace{20\baselineskip}
 \emph{Step 1: the map.} Let $C_0=X\setminus g(Y)$, $C_{n+1}=g(f(C_n))$ for
@@ -400,6 +415,12 @@ $h(g(y))=g^{-1}(g(y))=y$. If $g(y)\in C$, then $g(y)\notin C_0$, as $C_0$
 misses $g(Y)$, so $g(y)\in C_{n+1}=g(f(C_n))$ for some $n$: $g(y)=g(f(c))$
 with $c\in C_n$, and $y=f(c)=h(c)$ since $g$ is injective.
 \end{proof}
+
+For example, let $X=[0,1]$, $Y=[0,1)$, $f(x)=\frac x2$ and $g(y)=y$. Then
+$C_0=\{1\}$, $C_1=\{\frac12\}$, $C_2=\{\frac14\}$, and so on: $h$ sends
+$1,\frac12,\frac14,\dots$ to $\frac12,\frac14,\frac18,\dots$ and fixes all the
+other points. It is a bijection from $[0,1]$ onto $[0,1)$.
+
 
 Two sets have the \emph{same cardinality} if there is a bijection between
 them.
@@ -560,6 +581,7 @@ lie on a line (1.5).
 \end{itemize}
 \end{chaptersummary}
 
+\Needspace{30\baselineskip}
 \section*{Exercises}
 \addcontentsline{toc}{section}{Exercises}
 
@@ -568,6 +590,8 @@ lie on a line (1.5).
 Find $f\colon\R\to\R$ and $A$, $B$ with $f(A\cap B)\ne f(A)\cap f(B)$, and
 $A$ with $f(\R\setminus A)\ne\R\setminus f(A)$. Show that if $f$ is a
 bijection, images preserve intersections and complements.
+\hint{try $f(x)=x^2$; for a bijection, the image under $f$ is the preimage under
+$f^{-1}$.}
 \end{exercise}
 
 \begin{exercise}[Disjoint intervals]
@@ -575,6 +599,8 @@ bijection, images preserve intersections and complements.
 Show that every family of pairwise disjoint non-degenerate intervals of $\R$
 is countable, and that every increasing function $\R\to\R$ has at most
 countably many discontinuities.
+\hint{each interval contains a rational number. At a discontinuity of an
+increasing function, the one-sided limits are the end points of an interval.}
 \end{exercise}
 
 \begin{exercise}[Algebraic numbers]
@@ -582,6 +608,7 @@ countably many discontinuities.
 Show that the set of real roots of non-zero polynomials with integer
 coefficients (the real algebraic numbers) is countable, and deduce that there
 are transcendental numbers, that is, real numbers that are not algebraic.
+\hint{a polynomial of degree at most $n$ is given by its $n+1$ coefficients.}
 \end{exercise}
 
 \begin{exercise}[Maximal elements]
@@ -589,4 +616,6 @@ are transcendental numbers, that is, real numbers that are not algebraic.
 Use Zorn's lemma to show that every family of pairwise disjoint non-empty open
 subsets of a topological space is contained in a maximal such family. (In a
 separable space, every such family is countable.)
+\hint{order by inclusion the families that contain the given one; an upper bound
+of a chain is its union.}
 \end{exercise}
