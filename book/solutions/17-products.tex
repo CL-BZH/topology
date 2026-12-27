@@ -99,7 +99,8 @@ converges: $d$ is complete.
 
 % ---------------------------------------------------------------------
 \solution{products:exr:second-countable}
-Let $X=\prod_{n\ge1}X_n$.
+Let $X=\prod_{n\ge1}X_n$. For finitely many factors $X_1,\dots,X_m$, the
+proofs below are read with $N=m$ only, and the coordinates $n>N$ are absent.
 
 \emph{Second countability.} Let $\mathcal B_n$ be a countable base of
 $X_n$. For $N\ge1$, let $\mathcal C_N$ be the family of the sets
@@ -149,20 +150,29 @@ $q_1,q_2$ for the projections of $X\times Y$ onto $X$ and $Y$. The first
 component of $\varphi$ is $q_1\circ p_1$, continuous as a composition. The
 second component is the map $((x,y),z)\mapsto(y,z)$ into $Y\times Z$, whose
 components are $q_2\circ p_1$ and $p_2$; so it is continuous. Hence
-$\varphi$ is continuous. The inverse $(x,(y,z))\mapsto((x,y),z)$ is
-continuous by the same argument with the roles of the two sides exchanged.
+$\varphi$ is continuous. For the inverse $\psi(x,(y,z))=((x,y),z)$, write
+$u_1,u_2$ for the projections of $X\times(Y\times Z)$ onto $X$ and $Y\times
+Z$, and $v_1,v_2$ for the projections of $Y\times Z$ onto $Y$ and $Z$. The
+first component of $\psi$ is the map $(x,(y,z))\mapsto(x,y)$ into $X\times Y$,
+whose components are $u_1$ and $v_1\circ u_2$; so it is continuous. The
+second component is $v_2\circ u_2$, continuous as a composition. Hence
+$\psi$ is continuous, and $\varphi$ is a homeomorphism.
 
 \emph{Products of homeomorphisms.} Let $f\colon X\to X'$ and $g\colon Y\to
 Y'$ be homeomorphisms. The map $f\times g\colon X\times Y\to X'\times Y'$,
 $(x,y)\mapsto(f(x),g(y))$, has the components $f\circ\pi_1$ and
-$g\circ\pi_2$, so it is continuous. In the same way $f^{-1}\times g^{-1}$ is
-continuous, and it is the inverse of $f\times g$.
+$g\circ\pi_2$, so it is continuous. The map $f^{-1}\times g^{-1}\colon
+X'\times Y'\to X\times Y$ has the components $f^{-1}\circ\rho_1$ and
+$g^{-1}\circ\rho_2$, where $\rho_1,\rho_2$ are the projections of $X'\times
+Y'$; so it is continuous, and it is the inverse of $f\times g$. Hence $f\times
+g$ is a homeomorphism.
 
 % ---------------------------------------------------------------------
 \solution{products:exr:box-first}
 We show that no countable family of neighbourhoods of $0=(0,0,\dots)$ is a
 neighbourhood base at $0$. Let $N_1,N_2,\dots$ be neighbourhoods of $0$ in
-the box topology. For each $k$, the set $N_k$ contains a box
+the box topology (a finite family is made into a sequence by repeating one of
+its members). For each $k$, the set $N_k$ contains a box
 $\prod_nU^{(k)}_n$ with $0\in U^{(k)}_n$ and $U^{(k)}_n$ open in $\R$ for
 every $n$. In particular the $k$-th factor $U^{(k)}_k$ of the $k$-th box is
 an open set containing $0$, so there is $r_k>0$ with

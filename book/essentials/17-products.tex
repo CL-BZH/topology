@@ -2,8 +2,8 @@
 \esschapter{ch:products}{Product Spaces}{The product topology is the initial
 topology of the projections: its basic open sets restrict finitely many
 coordinates, a map into it is continuous when its components are, and nets
-converge coordinatewise. Countable products of metric spaces are metric;
-uncountable ones need not be.}
+converge coordinatewise. Countable products of metrizable spaces are
+metrizable; uncountable ones need not be.}
 
 \esssection{The product topology}
 
@@ -93,8 +93,8 @@ The product $\prod_iX_i$ of topological spaces has the product topology.
 
 \begin{esspitfall}
 \begin{tight}
-  \item The box topology is not the product topology for infinitely many
-        factors, and it breaks the universal property: on $\R^\N$ with the box
+  \item For infinitely many factors, the box topology is in general finer than
+        the product topology, and the universal property fails for it: on $\R^\N$ with the box
         topology, the diagonal map $t\mapsto(t,t,\dots)$ has continuous
         components but is not continuous, as the preimage of
         $\prod_n(-\frac1n,\frac1n)$ is $\{0\}$ (\bk{products:ex:box}).

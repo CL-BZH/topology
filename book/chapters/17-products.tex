@@ -59,10 +59,17 @@ $x_i\in A_i$ for every $i$. For one index $j$ and a set $U\subset X_j$,
 the preimage $\pi_j^{-1}(U)$ restricts the coordinate $j$ and leaves all
 the other coordinates free.
 
-The products $\prod_iU_i$ of open sets $U_i\subset X_i$ form a base of a
-topology, by \cref{bases-neighbourhoods:thm:base}. For (B1), the whole
-product is one of them (take $U_i=X_i$ for every $i$), so they cover the
-product. For (B2), let $U_i$ and $V_i$ be open in $X_i$. A point $x$ belongs
+\begin{proposition*}[Products of open sets form a base]
+\pagelabel{products:prop:box-base}
+The products $\prod_iU_i$, with $U_i$ open in $X_i$ for every $i\in I$, form
+a base of a topology on $\prod_iX_i$.
+\end{proposition*}
+
+\begin{proof}
+We verify (B1) and (B2) of \cref{bases-neighbourhoods:thm:base}. For (B1),
+the whole product is one of these sets (take $U_i=X_i$ for every $i$), so
+they cover the product. For (B2), let $U_i$ and $V_i$ be open in $X_i$ for
+every $i$. A point $x$ belongs
 to $\prod_iU_i\cap\prod_iV_i$ if and only if $x_i\in U_i$ and $x_i\in V_i$
 for every $i$, that is, if and only if $x_i\in U_i\cap V_i$ for every $i$.
 Hence
@@ -71,6 +78,9 @@ Hence
 \]
 and each $U_i\cap V_i$ is open in $X_i$: the intersection of two members of
 the family is again a member, which gives (B2) with $B_3=B_1\cap B_2$.
+Therefore, by \cref{bases-neighbourhoods:thm:base}, these products form a
+base of a topology.
+\end{proof}
 
 \begin{definition}[Product and box topologies]
 \label{products:def:product}
@@ -84,14 +94,8 @@ The product topology is a topology by
 \cref{bases-neighbourhoods:prop:subbase}, and it is the coarsest topology
 for which every projection is continuous (\cref{continuous-maps:def:initial}
 and the paragraph ``The coarsest topology making the $f_i$ continuous'',
-p.~\pageref{continuous-maps:par:coarsest}). Each subbasic set
-$\pi_j^{-1}(U)$ is a product of open sets, by \eqref{products:eq:subbasic};
-so $\pi_j^{-1}(U)$ is open in the box topology. Thus
-the box topology is a topology containing the subbase of the product
-topology; therefore, by \cref{bases-neighbourhoods:prop:subbase},
-\[
-  \text{product topology}\ \subset\ \text{box topology}.
-\]
+p.~\pageref{continuous-maps:par:coarsest}). The box topology is a topology by
+the proposition ``Products of open sets form a base''.
 
 \begin{intuition}
 In $X_1\times X_2$, drawn as a rectangle, the subbasic set $\pi_1^{-1}(U)$
@@ -105,7 +109,7 @@ other coordinates remain free.
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=1.0,>=Stealth]
+\begin{tikzpicture}[scale=0.85,>=Stealth]
   % the product, drawn as a rectangle
   \draw[gray] (0,0) rectangle (6,3.6);
   % strips
@@ -133,6 +137,23 @@ $\pi_2^{-1}(V)$ is the horizontal strip (green), and their intersection is
 the basic set $U\times V$ (orange).}
 \label{products:fig:strips}
 \end{figure}
+
+\begin{proposition*}[The box topology is finer]
+\pagelabel{products:prop:box-finer}
+On every product $\prod_iX_i$ of topological spaces,
+\[
+  \text{product topology}\ \subset\ \text{box topology}.
+\]
+\end{proposition*}
+
+\begin{proof}
+Each subbasic set $\pi_j^{-1}(U)$ is a product of open sets, by
+\eqref{products:eq:subbasic}; so $\pi_j^{-1}(U)$ is open in the box topology.
+Thus the box topology is a topology containing the subbase of the product
+topology. The product topology is the coarsest topology containing this
+subbase (\cref{bases-neighbourhoods:prop:subbase}); therefore the product
+topology is contained in the box topology.
+\end{proof}
 
 \begin{proposition}[A base of the product topology]
 \label{products:prop:base}
@@ -207,7 +228,8 @@ neighbourhood of $0$ in the product topology.
 
 \begin{theorem}[Universal property]
 \label{products:thm:universal}
-Each projection is continuous and open. A map $f\colon Z\to\prod_iX_i$ is
+Let $\prod_iX_i$ carry the product topology. Each projection is continuous
+and open. A map $f\colon Z\to\prod_iX_i$ from a topological space $Z$ is
 continuous if and only if every component $f_i=\pi_i\circ f$ is continuous.
 A net $x^\alpha$ converges to $x$ in the product iff $x^\alpha_i\to x_i$ for
 every $i$.
@@ -244,14 +266,16 @@ of $\pi_i$ gives $x^\alpha_i=\pi_i(x^\alpha)\to\pi_i(x)=x_i$
 Conversely, assume that $x^\alpha_i\to x_i$ for every $i$, and let $N$ be a
 neighbourhood of $x$. By \cref{products:prop:base}, $N$ contains a basic
 set $B=\prod_iU_i$ with $x\in B$ and $U_i=X_i$ for
-$i\notin\{j_1,\dots,j_k\}$. For each $m=1,\dots,k$, the set $U_{j_m}$ is an
+$i\notin\{j_1,\dots,j_k\}$. If $k=0$, then $B$ is the whole product and
+contains every $x^\alpha$; let $k\ge1$. For each $m=1,\dots,k$, the set $U_{j_m}$ is an
 open set containing $x_{j_m}$, and $x^\alpha_{j_m}\to x_{j_m}$; so there is
 $\alpha_m\in D$ with
 \[
   x^\alpha_{j_m}\in U_{j_m}\qquad\text{for all }\alpha\ge\alpha_m .
 \]
 Since $D$ is directed, the finitely many indices $\alpha_1,\dots,\alpha_k$
-have a common upper bound $\alpha_0$. For $\alpha\ge\alpha_0$ and every
+have a common upper bound $\alpha_0$ (``Common upper bounds'',
+p.~\pageref{convergence-nets:par:upper-bounds}). For $\alpha\ge\alpha_0$ and every
 $m$, transitivity gives $\alpha\ge\alpha_m$, so $x^\alpha_{j_m}\in
 U_{j_m}$; the other coordinates of $x^\alpha$ are not restricted by $B$.
 Thus $x^\alpha\in B\subset N$ for all $\alpha\ge\alpha_0$; hence
@@ -267,8 +291,10 @@ $f\colon S\to\R$ and whose projections are the evaluations $f\mapsto f(s)$,
 the theorem reads: $f_\alpha\to f$ if and only if $f_\alpha(s)\to f(s)$ for
 every $s\in S$. So the product topology on $\R^S$ is the topology of
 \emph{pointwise convergence} (for $S=[0,1]$ this is
-\cref{convergence-nets:exr:pointwise}). \Cref{products:fig:pointwise} shows
-a basic neighbourhood in $\R^{[0,1]}$.
+\cref{convergence-nets:exr:pointwise}).
+
+\Needspace{18\baselineskip}
+\Cref{products:fig:pointwise} shows a basic neighbourhood in $\R^{[0,1]}$.
 
 \begin{figure}[H]
 \centering
@@ -291,7 +317,7 @@ a basic neighbourhood in $\R^{[0,1]}$.
 restricts only finitely many coordinates: here the values at $s_1,s_2,s_3$ must
 lie in the short vertical windows (red). The function $g$ passes through the
 three windows, so it belongs to this neighbourhood, although it is far from $f$
-elsewhere. This is why convergence in the product topology is pointwise
+at other points. This is why convergence in the product topology is pointwise
 convergence.}
 \label{products:fig:pointwise}
 \end{figure}
@@ -340,8 +366,9 @@ point $(\frac12,2)$ of $H$ to $\frac12$.}
 
 \begin{proposition}[Finite products of metric spaces]
 \label{products:prop:metric}
-For metric spaces $X_1,\dots,X_n$, each metric $\mu_p$ induces the product
-topology. In particular, the product topology of $n$ copies of $\R$ is the
+Let $X_1,\dots,X_n$ be metric spaces. For every $p\in[1,\infty]$, the product
+metric $\mu_p$ of \cref{metric-spaces:thm:product} induces the product
+topology on $X_1\times\dots\times X_n$. In particular, the product topology of $n$ copies of $\R$ is the
 Euclidean topology of $\R^n$.
 \end{proposition}
 
@@ -368,8 +395,9 @@ metric of $\R^n$, which gives the last statement.
 \end{proof}
 
 The open disc of $\R^2$ is open in the product $\R\times\R$ without being a
-product of two sets (\cref{open-closed:fig:product-balls}): the basic sets
-form a base, and most open sets are not basic.
+product of two sets (``An open set that is not a product'',
+p.~\pageref{open-closed:ex:disc-not-product}): every open set of a product is
+a union of basic sets, but, like the disc, it need not be basic itself.
 
 \begin{example}[The box topology is too fine]
 \label{products:ex:box}
@@ -386,7 +414,6 @@ On $\R^\N$ with the box topology:
         because a number $t\ne0$ has $\abs t\ge\frac1n$ as soon as
         $n\ge\frac1{\abs t}$. The set $\{0\}$ is not open in $\R$; hence
         $\Delta$ is not continuous.
-  \tcbbreak % keeps (b) on the page of the figure of the box
   \item The sequence $x^{(k)}=(\frac1k,\frac1k,\dots)$, $k\ge1$, does not
         converge to $0=(0,0,\dots)$, although every coordinate sequence
         does: $x^{(k)}_n=\frac1k\to0$ as $k\to\infty$, for each $n$. The
@@ -398,7 +425,8 @@ On $\R^\N$ with the box topology:
 In the product topology, $\Delta$ is continuous, because its components are
 continuous, and $x^{(k)}\to0$, because every coordinate sequence converges
 to $0$ (\cref{products:thm:universal}). The universal property is what one
-expects of a topology on a product, and the box topology does not have it.
+expects of a topology on a product, and the box topology of $\R^\N$ does not
+have it.
 \end{example}
 
 \begin{figure}[H]
@@ -487,7 +515,9 @@ $\cl{\prod_iA_i}=\prod_i\cl{A_i}=\prod_iA_i$; hence $\prod_iA_i$ is closed.
 
 We prove (iii) before (ii), because the converse in (ii) uses (iii).
 
-(iii) Since no $X_i$ is empty, $X$ has a point $a=(a_i)_{i\in I}$; fix one.
+(iii) Since no $X_i$ is empty, $X$ has a point $a=(a_i)_{i\in I}$ (for
+infinitely many factors this is the axiom of choice, \cref{sets:sec:zorn});
+fix one.
 Define $s_j\colon X_j\to X$ by
 \[
   s_j(t)_j=t,\qquad s_j(t)_i=a_i\quad\text{for } i\ne j .
@@ -527,7 +557,9 @@ $t\in X_1$ to the point $(t,a_2)$ of $S_1$, and $\pi_1$ sends this point
 back to $t$.}
 \label{products:fig:slices}
 \end{figure}
-\noindent For $x\in S_j$ we have $s_j(\pi_j(x))=x$.
+\noindent As a map into the subspace $S_j$, $s_j$ is still continuous
+(\cref{continuous-maps:prop:building}~(ii)).
+For $x\in S_j$ we have $s_j(\pi_j(x))=x$.
 So the inverse of the bijection $s_j\colon X_j\to S_j$ is the restriction
 $\pi_j|_{S_j}$, which is continuous as the restriction of a continuous map
 to a subspace (\cref{continuous-maps:prop:building}~(ii)). Hence $s_j$ is a
@@ -546,9 +578,9 @@ and $y$ respectively, and
 So $X$ is Hausdorff.
 
 Conversely, assume that $X$ is Hausdorff. A subspace $A$ of a Hausdorff
-space is Hausdorff: if disjoint open sets $U,V$ of $X$ contain two distinct
-points of $A$, then $U\cap A$ and $V\cap A$ are disjoint open sets of $A$
-containing them. So the slice $S_j$ is Hausdorff. By (iii), $X_j$ is
+space is Hausdorff: if $x\ne y$ are points of $A$ and $U\ni x$, $V\ni y$ are
+disjoint open sets of $X$, then $U\cap A$ and $V\cap A$ are disjoint open sets
+of $A$, and they contain $x$ and $y$. So the slice $S_j$ is Hausdorff. By (iii), $X_j$ is
 homeomorphic to $S_j$, and the Hausdorff property is a topological
 invariant (\cref{continuous-maps:prop:invariants}); therefore $X_j$ is
 Hausdorff.
@@ -573,8 +605,10 @@ $X_n$, the product topology on $\prod_nX_n$ is induced by
 \end{theorem}
 
 \begin{proof}
-We treat the index set $\N$; for finitely many factors, the same proof
-works with finite sums (or use \cref{products:prop:metric}). Write
+We treat the index set $\N$. For finitely many factors $X_1,\dots,X_m$, the
+sum has $m$ terms, and the proof is read with $N=m$ in Steps~2 and~3: the
+coordinates $n>N$ and the sum over them are absent, so that in Step~2 the
+first sum alone gives $d(y,z)<\frac s2$. Write
 $X=\prod_nX_n$ and $\bar d_n=\min\{d_n,1\}$, a metric on $X_n$
 (\cref{metric-spaces:ex:bounded-metrics}) that induces the topology of
 $X_n$ (\cref{open-closed:ex:same-topology}) and takes values in $[0,1]$.
@@ -654,9 +688,12 @@ $d(x,y)=\sum_{n\ge1}2^{-n}\min\{\abs{x_n-y_n},1\}$.
         other coordinates $0$. Its $n$-th coordinate is $0$ as soon as
         $k>n$, so $e^{(k)}\to0$ coordinatewise, that is, in the product
         topology. In the metric: $d(e^{(k)},0)=2^{-k}\min\{1,1\}=2^{-k}\to0$.
-  \item Without the weights, the result is false. The formula
-        $\rho(x,y)=\sup_n\min\{\abs{x_n-y_n},1\}$ also defines a metric on
-        $\R^\N$ (for the triangle inequality, $\min\{\abs{x_n-z_n},1\}\le
+  \item Without the weights, the result is false. The sum
+        $\sum_n\min\{\abs{x_n-y_n},1\}$ can be infinite, as for
+        $x=(1,1,1,\dots)$ and $y=0$. The supremum is always finite: the formula
+        $\rho(x,y)=\sup_n\min\{\abs{x_n-y_n},1\}$ defines a metric on
+        $\R^\N$ (it is symmetric, and $0$ only if $x_n=y_n$ for every $n$;
+        for the triangle inequality, $\min\{\abs{x_n-z_n},1\}\le
         \min\{\abs{x_n-y_n},1\}+\min\{\abs{y_n-z_n},1\}\le
         \rho(x,y)+\rho(y,z)$ for every $n$; take the supremum over $n$), but
         $\rho(e^{(k)},0)=\min\{1,1\}=1$ for every $k$: the sequence
@@ -668,8 +705,9 @@ $d(x,y)=\sum_{n\ge1}2^{-n}\min\{\abs{x_n-y_n},1\}$.
 So $\R^\N$, the space of real sequences with coordinatewise convergence, is
 metrizable, and so is the Hilbert cube $[0,1]^\N$, the product of countably
 many copies of the metric space $[0,1]$. An uncountable product of
-copies of $\R$ is not; we prove it for $\R^{[0,1]}$ (the same argument
-works for any uncountable index set):
+copies of $\R$ is not; we prove it for $\R^{[0,1]}$ (the proof uses only that
+the index set $[0,1]$ is uncountable, so it holds for every uncountable index
+set):
 
 \begin{theorem}[Pointwise convergence is not metrizable]
 \label{products:thm:not-metrizable}
@@ -735,12 +773,17 @@ metrizable space is first countable
 metrizable.
 \end{proof}
 
-\begin{remark*}[A net reaches $\mathbf1$]
 Nets do what sequences cannot do here
-(\cref{convergence-nets:thm:nets}~(i)). Let $D$ be the set of finite subsets
-of $[0,1]$, ordered by inclusion; $D$ is directed, because two finite sets
-$F,G$ have the upper bound $F\cup G$. The net $(\ind_F)_{F\in D}$ is in $A$
-and converges to $\mathbf1$.
+(\cref{convergence-nets:thm:nets}~(i)).
+
+\begin{proposition*}[A net reaches $\mathbf1$]
+\pagelabel{products:prop:net-indicator}
+Let $D$ be the set of finite subsets of $[0,1]$, ordered by inclusion; $D$ is
+directed, because two finite sets $F,G$ have the upper bound $F\cup G$. In
+$\R^{[0,1]}$ with the product topology, the net $(\ind_F)_{F\in D}$ of
+indicator functions of finite sets converges to the constant function
+$\mathbf1$.
+\end{proposition*}
 
 \begin{proof}
 By \cref{products:thm:universal}, it suffices to show that
@@ -749,18 +792,18 @@ every $F\in D$ with $F\supset F_0$ we have $t\in F$, so $\ind_F(t)=1$. Thus
 the net of real numbers $(\ind_F(t))_{F\in D}$ is equal to $1$ for all
 $F\ge F_0$; hence it converges to $1$.
 \end{proof}
-\end{remark*}
 
 \begin{mlthread}[Random functions]
 A stochastic process indexed by $S$, for example a Gaussian process prior
 over regression functions $f\colon\R^d\to\R$, is a random element of the
 product $\R^S$. Kolmogorov's extension theorem builds its distribution on
-$\R^S$ from the finite-dimensional marginals, using exactly the product
+$\R^S$ from consistent finite-dimensional marginals, using exactly the product
 structure: the basic sets of the product topology restrict finitely many
 coordinates. The price is that events like ``$f$ is continuous'' involve
 uncountably many coordinates and are not even measurable in this
-construction; one has to show that the process has a continuous version,
-living in the much smaller space $\Cont(\R^d)$.
+construction. To work with continuous functions one has to show, under
+conditions on the process, that it has a continuous version, living in the much
+smaller space $\Cont(\R^d)$.
 \end{mlthread}
 
 % =====================================================================
@@ -775,18 +818,26 @@ a neighbourhood base at $x$. The \emph{Sorgenfrey plane} is
 $\R_\ell\times\R_\ell$, with the product topology. As a set, the Sorgenfrey
 plane is $\R^2$.
 
+\begin{proposition*}[A base of the Sorgenfrey plane]
+\pagelabel{products:prop:sorgenfrey-base}
 The half-open rectangles $[a,b)\times[c,d)$, with $a<b$ and $c<d$, form a
-base of the Sorgenfrey plane. They are open, as products of open sets. Let
+base of the Sorgenfrey plane.
+\end{proposition*}
+
+\begin{proof}
+The half-open rectangles are open, as products of open sets. Let
 $G$ be open in $\R_\ell\times\R_\ell$ and $(x,y)\in G$. By
 \cref{products:prop:base}, there are open sets $U,V$ of $\R_\ell$ with
 $(x,y)\in U\times V\subset G$. Since $U$ is a neighbourhood of $x$ and $V$
 is a neighbourhood of $y$ in $\R_\ell$, there are $b>x$ and $d>y$ with
 $[x,b)\subset U$ and $[y,d)\subset V$. Then
 \[
-  (x,y)\in[x,b)\times[y,d)\subset U\times V\subset G ,
+  (x,y)\in[x,b)\times[y,d)\subset U\times V\subset G ;
 \]
-which is the pointwise form of a base (box ``Base, pointwise form'',
-p.~\pageref{bases-neighbourhoods:box:pointwise}).
+therefore, by the proposition ``Base, pointwise form''
+(p.~\pageref{bases-neighbourhoods:box:pointwise}), the half-open rectangles
+form a base.
+\end{proof}
 
 \begin{theorem}
 \label{products:thm:sorgenfrey-plane}
@@ -795,6 +846,7 @@ $L=\{(x,-x):x\in\R\}$ is uncountable and discrete, hence not separable. The
 Sorgenfrey plane is not Lindelöf, although $\R_\ell$ is.
 \end{theorem}
 
+\Needspace{24\baselineskip}
 \begin{proof}
 Write $S=\R_\ell\times\R_\ell$, and for $x\in\R$ let
 \[
@@ -884,8 +936,8 @@ the product $\R_\ell\times\R_\ell$ would be metrizable too
 
 \begin{pitfall}[The same set in two topologies]
 The set $L$ is the same line in the usual plane $\R^2$ and in the
-Sorgenfrey plane, but the two subspace topologies on $L$ are as different
-as possible. In $\R^2$ with the usual topology, the bijection
+Sorgenfrey plane, but the two subspace topologies on $L$ are very different.
+In $\R^2$ with the usual topology, the bijection
 $x\mapsto(x,-x)$ is a homeomorphism of $\R$ onto $L$ (its components are
 continuous, and its inverse is the restriction of $\pi_1$), so $L$ is a
 copy of the real line: separable, with no isolated point. In the Sorgenfrey
@@ -917,8 +969,8 @@ making the projections continuous, and warns about infinite products.
         its basic sets restrict finitely many coordinates. Maps into a
         product are continuous iff their components are; nets converge iff
         they converge coordinatewise.
-  \item The box topology agrees for finite products and is too fine for
-        infinite ones.
+  \item The box topology is the product topology for finite products, and is
+        in general too fine for infinite ones.
   \item Products of Hausdorff spaces are Hausdorff; closures of products
         are products of closures; countable products of metrizable spaces
         are metrizable.
@@ -948,8 +1000,8 @@ space is closed.
 
 \begin{exercise}[A complete metric on $\R^\N$]
 \label{products:exr:complete}
-Show that the metric of \cref{products:thm:countable-metric} on $\R^\N$ is
-complete.
+Show that the metric of \cref{products:thm:countable-metric} on $\R^\N$, with
+$d_n(s,t)=\abs{s-t}$ for every $n$, is complete.
 \end{exercise}
 
 \begin{exercise}[Countable products of second countable spaces]
