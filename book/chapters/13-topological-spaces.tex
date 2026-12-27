@@ -653,18 +653,19 @@ A\cup B$ and $B\subset A\cup B$ give, by (ii), $\cl A\subset\cl{A\cup B}$
 and $\cl B\subset\cl{A\cup B}$; hence $\cl A\cup\cl B\subset\cl{A\cup B}$.
 
 (iv) That $\interior A$ is open and contained in $A$ was shown in the same
-proposition (p.~\pageref{topological-spaces:par:smallest-largest}). If $A$ is open, then $A$ is an open
-set contained in $A$, so $A\subset\interior A$; with $\interior A\subset A$
-this gives $\interior A=A$. Conversely, if $\interior A=A$, then $A$ is
-open because $\interior A$ is. The set $\interior A$ is open; thus, by this
+proposition ``Smallest closed set, largest open set''
+(p.~\pageref{topological-spaces:par:smallest-largest}). If $A$ is open, then $A$
+is an open set contained in $A$, so $A\subset\interior A$; with $\interior
+A\subset A$ this gives $\interior A=A$. Conversely, if $\interior A=A$, then $A$
+is open because $\interior A$ is. The set $\interior A$ is open; thus, by this
 equivalence, $\interior{(\interior A)}=\interior A$. If $A\subset B$, then
-$\interior A$ is an open set contained in $B$, and $\interior B$ is the
-largest one, so $\interior A\subset\interior B$. Finally, $\interior
-A\cap\interior B$ is open by (T3) and contained in $A\cap B$, so
-$\interior A\cap\interior B\subset\interior{(A\cap B)}$; and $A\cap
-B\subset A$, $A\cap B\subset B$ give $\interior{(A\cap
-B)}\subset\interior A$ and $\interior{(A\cap B)}\subset\interior B$, hence
-$\interior{(A\cap B)}\subset\interior A\cap\interior B$.
+$\interior A$ is an open set contained in $B$, and $\interior B$ is the largest
+one, so $\interior A\subset\interior B$. Finally, $\interior A\cap\interior B$
+is open by (T3) and contained in $A\cap B$, so $\interior A\cap\interior
+B\subset\interior{(A\cap B)}$; and $A\cap B\subset A$, $A\cap B\subset B$ give
+$\interior{(A\cap B)}\subset\interior A$ and $\interior{(A\cap
+B)}\subset\interior B$, hence $\interior{(A\cap B)}\subset\interior
+A\cap\interior B$.
 
 (v) By \eqref{topological-spaces:eq:duality},
 $X\setminus\interior A=\cl{X\setminus A}$. Hence
@@ -1319,12 +1320,12 @@ recovered from the topology of a space with more than one point.
         metric, discrete, indiscrete, cofinite, cocountable, Sierpiński,
         particular point, right rays.
   \item Closure (smallest closed superset) and interior (largest open
-        subset) are described by open sets: $x\in\cl A$ iff every open set
-        containing $x$ meets $A$.
+        subset) are described by open sets: $x\in\cl A$ if and only if every
+        open set containing $x$ meets $A$.
   \item Topologies on a set are ordered by inclusion; a finer topology has
         smaller closures and larger interiors. Intersections of topologies
-        are topologies, unions can be topologies or not; every family generates a
-        topology.
+        are topologies, unions can be topologies or not; every family generates
+        a topology.
   \item The subspace topology consists of traces $U\cap A$; closures in a
         subspace are traces of closures. A set open in $A$ can be open in
         $X$ or not; if $A$ is open in $X$, it always is.

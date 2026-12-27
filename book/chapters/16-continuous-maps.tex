@@ -29,7 +29,7 @@ You will learn:
   \item embeddings, open maps and closed maps;
   \item initial topologies and their universal property.
 \end{itemize}
-\prerequisites{\cref{ch:continuity,ch:bases-neighbourhoods}.}
+\prerequisites{\cref{ch:continuity,ch:bases-neighbourhoods,ch:convergence-nets}.}
 \end{chapterintro}
 
 % =====================================================================
@@ -206,14 +206,14 @@ do send open sets to open sets, or closed sets to closed sets, are studied in
         $\varnothing$ and $Y$, with preimages $\varnothing$ and $X$. A
         constant map $f\equiv c$ is continuous: $f^{-1}(V)$ is $X$ if $c\in
         V$ and $\varnothing$ otherwise.
-  \item The identity $\id\colon(X,\topo_1)\to(X,\topo_2)$ is continuous iff
-        $\topo_2\subset\topo_1$, because $\id^{-1}(V)=V$: continuity says
-        that every member of $\topo_2$ is in $\topo_1$. So a finer topology
+  \item The identity $\id\colon(X,\topo_1)\to(X,\topo_2)$ is continuous if and
+        only if $\topo_2\subset\topo_1$, because $\id^{-1}(V)=V$: continuity
+        says that every member of $\topo_2$ is in $\topo_1$. So a finer topology
         on the domain or a coarser one on the codomain helps continuity.
         For instance the identity from the Sorgenfrey line $\R_\ell$ to $\R$
         with the usual topology is continuous, and the identity from $\R$
         to $\R_\ell$ is not: $[0,1)$ is open in $\R_\ell$ and not in $\R$.
-  \item A map $f\colon X\to\R$ is continuous iff the sets
+  \item A map $f\colon X\to\R$ is continuous if and only if the sets
         $\{f<b\}=f^{-1}((-\infty,b))$ and $\{f>a\}=f^{-1}((a,\infty))$ are
         open for all $a,b\in\R$: the rays form a subbase of the usual
         topology of $\R$ (\cref{bases-neighbourhoods:sec:subbases}), so
@@ -222,7 +222,7 @@ do send open sets to open sets, or closed sets to closed sets, are studied in
         (\cref{topological-spaces:ex:topologies}~(f)), whose open sets are
         $\varnothing$, $\R$ and the rays $(a,\infty)$. Since
         $f^{-1}(\varnothing)=\varnothing$ and $f^{-1}(\R)=X$ are always
-        open, a map $f\colon X\to\R_{\mathrm{ray}}$ is continuous iff
+        open, a map $f\colon X\to\R_{\mathrm{ray}}$ is continuous if and only if
         $\{f>a\}$ is open for every $a\in\R$. Such functions are called
         \emph{lower semicontinuous}. By (c), a continuous function $X\to\R$
         is lower semicontinuous. The converse fails: the indicator function
@@ -280,7 +280,7 @@ Let $f\colon X\to Y$ be a map between topological spaces.
   \item If $f$ is continuous and $A\subset X$, then the restriction
         $f|_A\colon A\to Y$ is continuous on the subspace $A$. If
         $f(X)\subset B\subset Y$, then $f$ is continuous as a map into the
-        subspace $B$ iff $f$ is continuous as a map into $Y$.
+        subspace $B$ if and only if $f$ is continuous as a map into $Y$.
   \item (Gluing) If $X=A_1\cup\dots\cup A_m$ with the $A_i$ closed, or
         $X=\bigcup_iA_i$ with the $A_i$ open, and each $f|_{A_i}$ is
         continuous, then $f$ is continuous.
@@ -307,7 +307,7 @@ and
 \]
 because $f(x)\in B$ for every $x$. So the preimages under $f_B$ of the open
 sets of $B$ are exactly the preimages under $f$ of the open sets of $Y$:
-$f_B$ is continuous iff $f$ is.
+$f_B$ is continuous if and only if $f$ is.
 
 (iii) For every $S\subset Y$, since the sets $A_i$ cover $X$,
 \[
@@ -410,10 +410,10 @@ $F\subset X$.
 \begin{proposition}[Open bijections]
 \label{continuous-maps:prop:open-bijection}
 Let $f\colon X\to Y$ be a bijection between topological spaces. Then
-$f^{-1}$ is continuous iff $f$ is open, and $f$ is open iff it is closed.
-So $f$ is a homeomorphism iff, for every $U\subset X$, $f(U)$ is open
-exactly when $U$ is open, and a continuous bijection is a homeomorphism iff it
-is open, iff it is closed.
+$f^{-1}$ is continuous if and only if $f$ is open, and $f$ is open if and only
+if it is closed. So $f$ is a homeomorphism if and only if, for every $U\subset
+X$, $f(U)$ is open exactly when $U$ is open, and a continuous bijection is a
+homeomorphism if and only if it is open, if and only if it is closed.
 \end{proposition}
 
 \begin{proof}
@@ -421,8 +421,8 @@ Write $g=f^{-1}\colon Y\to X$. For $U\subset X$,
 \[
   g^{-1}(U)=\{y\in Y:f^{-1}(y)\in U\}=f(U).
 \]
-So $g$ is continuous iff $f(U)$ is open for every open $U\subset X$, that
-is, iff $f$ is open.
+So $g$ is continuous if and only if $f(U)$ is open for every open $U\subset X$,
+that is, if and only if $f$ is open.
 
 As $f$ is a bijection, $f(X\setminus U)=Y\setminus f(U)$ for every $U\subset
 X$. If $f$ is open and $F$ is closed in $X$, then $f(X\setminus F)$ is
@@ -430,7 +430,7 @@ open, so $f(F)=Y\setminus f(X\setminus F)$ is closed: $f$ is closed. If $f$
 is closed and $U$ is open in $X$, then $f(X\setminus U)$ is closed, so
 $f(U)=Y\setminus f(X\setminus U)$ is open: $f$ is open.
 
-By definition and the first part, $f$ is a homeomorphism iff $f$ is
+By definition and the first part, $f$ is a homeomorphism if and only if $f$ is
 continuous and open. If $f$ is continuous and open, then $U$ open implies
 $f(U)$ open, and $f(U)$ open implies $U=f^{-1}(f(U))$ open ($f$ is
 injective and continuous). Conversely, if ``$f(U)$ is open exactly when $U$
@@ -1198,7 +1198,7 @@ example, $t\mapsto(\cos t,\sin t)$ is continuous because $\cos$ and $\sin$ are.
         in $X$, are exactly the open sets of the subspace $A$, and they
         already form a topology. The universal property is then
         the second statement of \cref{continuous-maps:prop:building}~(ii):
-        a map into $A$ is continuous iff it is continuous into $X$.
+        a map into $A$ is continuous if and only if it is continuous into $X$.
   \item For an injective map $f$ from a set $X$ into a metric space
         $(Y,d)$, the initial topology is
         induced by the pull-back metric $e(x,y)=d(f(x),f(y))$. The balls of
@@ -1289,9 +1289,9 @@ Theorem~13.6.2).
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item $f$ is continuous iff preimages of open (closed, subbasic) sets are
-        open (closed, open), iff $f(\cl A)\subset\cl{f(A)}$, iff it preserves
-        limits of nets.
+  \item $f$ is continuous if and only if preimages of open (closed, subbasic)
+        sets are open (closed, open), if and only if $f(\cl A)\subset\cl{f(A)}$,
+        if and only if it preserves limits of nets.
   \item Homeomorphisms carry topologies onto topologies; topological
         invariants (Hausdorff, countability, compactness, connectedness,
         metrizability) distinguish non-homeomorphic spaces.
@@ -1302,9 +1302,9 @@ Theorem~13.6.2).
         injection need not be one. Continuous, open and closed are
         independent properties of a map.
   \item The initial topology of a family of maps is the coarsest making them
-        continuous; maps into it are continuous iff their compositions are,
-        and a net converges for it iff its images under all the maps
-        converge.
+        continuous; maps into it are continuous if and only if their
+        compositions are, and a net converges for it if and only if its images
+        under all the maps converge.
 \end{itemize}
 \end{chaptersummary}
 

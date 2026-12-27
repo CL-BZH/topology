@@ -54,7 +54,7 @@ $q^{-1}(V)$ open in $X$ (a topology, by
 \cref{quotients:prop:quotient-topology}). A surjection $q\colon X\to Y$ between
 spaces is a
 \emph{quotient map} if the topology of $Y$ is the quotient topology: $V$ is
-open in $Y$ iff $q^{-1}(V)$ is open in $X$.
+open in $Y$ if and only if $q^{-1}(V)$ is open in $X$.
 \end{definition}
 
 \begin{example*}[Three gluings of a three-point space]
@@ -348,8 +348,7 @@ and no other points, so the circle, with its usual topology, is the loop of the
 beginning of this section. \Cref{ch:compactness} extends the proposition to compact
 spaces and Hausdorff targets.
 
-\begin{pitfall}[Continuous surjections that are not quotient maps;
-quotient maps that are not open]
+\begin{pitfall}[Quotient maps, open maps and closed maps]
 \phantomsection\label{quotients:pit:not-quotient}%
 \emph{(a)} On the compact interval $[0,2\pi]$, the formula
 $t\mapsto(\cos t,\sin t)$ defines a quotient map onto $S^1$, by
@@ -623,9 +622,9 @@ $f\colon[0,2\pi)\to S^1$, $f(t)=(\cos t,\sin t)$. This map is injective; so
 $\sim_f$ is equality, every class is a one-point set, $q$ is a
 homeomorphism of $[0,2\pi)$ onto $[0,2\pi)/{\sim_f}$, and $\bar f$ is $f$
 up to this renaming. The quotient is a half-open interval, not a circle:
-$f$ is not a quotient map (pitfall ``Continuous surjections that are not
-quotient maps'', p.~\pageref{quotients:pit:not-quotient}, part~(a)),
-and $\bar f$ is a continuous bijection that is not a homeomorphism.
+$f$ is not a quotient map (pitfall ``Quotient maps, open maps and closed maps'',
+p.~\pageref{quotients:pit:not-quotient}, part~(a)), and $\bar f$ is a continuous
+bijection that is not a homeomorphism.
 \end{pitfall}
 
 \begin{keyidea}
@@ -636,17 +635,17 @@ gluing \emph{is} the known space, up to a homeomorphism.
 \end{keyidea}
 
 We apply this to six gluings: (a) the circle, (b) the cylinder and (c) the torus in
-\cref{quotients:ex:identifications}, then in two further boxes (d) the Möbius band
-(p.~\pageref{quotients:ex:mobius}), (e) the spheres and (f) the projective spaces
-(p.~\pageref{quotients:ex:spheres}). Each map is continuous because its coordinates
-are sums and products of continuous functions of the coordinates (with one
-point to examine in (e)), and its
-domain $X$ is a closed and bounded subset of a Euclidean space, hence a
-compact metric space (\cref{metric-compactness:thm:heine-borel}). By
-\cref{quotients:thm:induced}, the quotient $X/{\sim_f}$ is then
-homeomorphic to the image $f(X)$. What must be checked each time is that
-$\sim_f$ is the announced gluing: \emph{which pairs of distinct points have
-the same image?} We use one fact about the circle
+\cref{quotients:ex:identifications}, then in two further boxes (d) the Möbius
+band (example ``The Möbius band'', p.~\pageref{quotients:ex:mobius}), (e) the
+spheres and (f) the projective spaces (example ``Spheres and projective
+spaces'', p.~\pageref{quotients:ex:spheres}). Each map is continuous because its
+coordinates are sums and products of continuous functions of the coordinates
+(with one point to examine in (e)), and its domain $X$ is a closed and bounded
+subset of a Euclidean space, hence a compact metric space
+(\cref{metric-compactness:thm:heine-borel}). By \cref{quotients:thm:induced},
+the quotient $X/{\sim_f}$ is then homeomorphic to the image $f(X)$. What must be
+checked each time is that $\sim_f$ is the announced gluing: \emph{which pairs of
+distinct points have the same image?} We use one fact about the circle
 $S^1=\{(u,v)\in\R^2:u^2+v^2=1\}$:
 \begin{equation}
 \label{quotients:eq:circle}
@@ -801,10 +800,10 @@ Möbius band of the gluing diagram is homeomorphic to this surface.}
 \end{minipage}
 \end{figure}
 
-\begin{example*}[Continuation of \cref{quotients:ex:identifications}, item (d):
-the Möbius band]
+\begin{example*}[The Möbius band]
 \pagelabel{quotients:ex:mobius}
-The square is glued along its vertical sides only, with a half turn.
+This is the gluing (d) of the list begun in \cref{quotients:ex:identifications}:
+the square is glued along its vertical sides only, with a half turn.
 \begin{enumerate}[label=(\alph*),start=4]
   \item \emph{Möbius band.} $[0,1]^2$ with $(0,y)\sim(1,1-y)$. Write
         $s=y-\frac12\in[-\frac12,\frac12]$ and let
@@ -844,10 +843,10 @@ The square is glued along its vertical sides only, with a half turn.
 \end{enumerate}
 \end{example*}
 
-\begin{example*}[Continuation of \cref{quotients:ex:identifications}, items (e)
-and (f): spheres and projective spaces]
+\begin{example*}[Spheres and projective spaces]
 \pagelabel{quotients:ex:spheres}
-Let $n\ge1$, and let $D^n=\{x\in\R^n:\norm x\le1\}$ be the closed unit ball and
+These are the last two gluings, (e) and (f). Let $n\ge1$, and let
+$D^n=\{x\in\R^n:\norm x\le1\}$ be the closed unit ball and
 $S^n=\{x\in\R^{n+1}:\norm x=1\}$ the unit sphere, for the Euclidean norm.
 \begin{enumerate}[label=(\alph*),start=5]
   \item \emph{Sphere.} The ball $D^n$ with its boundary $S^{n-1}$
@@ -956,8 +955,8 @@ $S^n=\{x\in\R^{n+1}:\norm x=1\}$ the unit sphere, for the Euclidean norm.
 \label{quotients:ex:groups}
 A group $G$ \emph{acts on $X$ by homeomorphisms} if each $g\in G$ gives a
 homeomorphism $x\mapsto gx$ of $X$, with $ex=x$ for the identity $e$ of $G$
-and $(gh)x=g(hx)$. The relation ``$x\sim y$ iff $y=gx$ for some $g\in G$''
-is then an equivalence relation: it is reflexive by $x=ex$, symmetric
+and $(gh)x=g(hx)$. The relation ``$x\sim y$ if and only if $y=gx$ for some $g\in
+G$'' is then an equivalence relation: it is reflexive by $x=ex$, symmetric
 because $y=gx$ gives $x=g^{-1}y$, and transitive because $y=gx$ and $z=hy$
 give $z=(hg)x$. Its classes are the \emph{orbits} $\{gx:g\in G\}$, and the
 quotient is the \emph{orbit space} $X/G$.
@@ -976,7 +975,8 @@ $f((a,b))$ is $(a,b)$ or $(-b,-a)$. Hence $f$ is a quotient map
   \R/\{1,-1\}\cong[0,\infty) .
 \]
 The same group acts on $S^n$ by $x\mapsto\pm x$, and its orbit space is the
-projective space $\R P^n$ (p.~\pageref{quotients:ex:spheres}).
+projective space $\R P^n$ (example ``Spheres and projective spaces'',
+p.~\pageref{quotients:ex:spheres}).
 
 \emph{The circle as $\R/\Z$.} The group $\Z$ acts on $\R$ by the
 translations $t\mapsto t+n$; two real numbers are in the same orbit if and
@@ -1235,14 +1235,14 @@ spaces.
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item The quotient topology on $Y=q(X)$ makes $V$ open iff $q^{-1}(V)$
-        is; maps out of a quotient are continuous iff their compositions with
-        $q$ are.
+  \item The quotient topology on $Y=q(X)$ makes $V$ open if and only if
+        $q^{-1}(V)$ is; maps out of a quotient are continuous if and only if
+        their compositions with $q$ are.
   \item Continuous open or closed surjections are quotient maps; so are
         continuous surjections from compact metric spaces onto metric spaces.
   \item A continuous surjection induces a homeomorphism from the quotient by
-        its fibres iff it is a quotient map. This identifies the circle,
-        cylinder, torus, Möbius band, spheres and projective spaces.
+        its fibres if and only if it is a quotient map. This identifies the
+        circle, cylinder, torus, Möbius band, spheres and projective spaces.
   \item Quotients of nice spaces can be badly non-Hausdorff.
 \end{itemize}
 \end{chaptersummary}

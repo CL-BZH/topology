@@ -28,7 +28,7 @@ You will learn:
   \item that pointwise convergence on $\R^{[0,1]}$ is not metrizable;
   \item the Sorgenfrey plane.
 \end{itemize}
-\prerequisites{\cref{ch:continuous-maps}.}
+\prerequisites{\cref{ch:convergence-nets,ch:continuous-maps}.}
 \end{chapterintro}
 
 % =====================================================================
@@ -430,8 +430,8 @@ studied one coordinate at a time.
 Let $\prod_iX_i$ carry the product topology. Each projection is continuous
 and open. A map $f\colon Z\to\prod_iX_i$ from a topological space $Z$ is
 continuous if and only if every component $f_i=\pi_i\circ f$ is continuous.
-A net $x^\alpha$ converges to $x$ in the product iff $x^\alpha_i\to x_i$ for
-every $i$.
+A net $x^\alpha$ converges to $x$ in the product if and only if $x^\alpha_i\to
+x_i$ for every $i$.
 \end{theorem}
 
 \begin{proof}
@@ -1266,8 +1266,8 @@ and warns about infinite products.
 \begin{itemize}
   \item The product topology is the initial topology of the projections;
         its basic sets restrict finitely many coordinates. Maps into a
-        product are continuous iff their components are; nets converge iff
-        they converge coordinatewise.
+        product are continuous if and only if their components are; nets
+        converge if and only if they converge coordinatewise.
   \item The box topology is the product topology for finite products, and is
         in general too fine for infinite ones: on $\{0,1\}^\N$ it is
         discrete, and in $\R^\N$ coordinatewise convergence does not imply
@@ -1297,12 +1297,12 @@ has $U_i\subset A_i$ for every $i$; then apply this to a basic set.}
 
 \begin{exercise}[The diagonal]
 \label{products:exr:diagonal}
-Show that $X$ is Hausdorff iff the diagonal $\{(x,x)\}$ is closed in
+Show that $X$ is Hausdorff if and only if the diagonal $\{(x,x)\}$ is closed in
 $X\times X$, and deduce that the graph of a continuous map into a Hausdorff
 space is closed.
 \hint{when does a product $U\times V$ contain no point of the diagonal? For a
-map $f\colon X\to Y$, write the graph as the preimage of the diagonal of $Y\times
-Y$ under a continuous map $X\times Y\to Y\times Y$.}
+map $f\colon X\to Y$, write the graph as the preimage of the diagonal of
+$Y\times Y$ under a continuous map $X\times Y\to Y\times Y$.}
 \end{exercise}
 
 \begin{exercise}[A complete metric on $\R^\N$]
