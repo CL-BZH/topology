@@ -92,7 +92,9 @@ uses the axiom of choice.)
 
 \begin{essex}[2]{Tychonoff at work}{compactness:ex:tychonoff}
 The Hilbert cube $[0,1]^\N$, the Cantor space $\{0,1\}^\N$ and $[0,1]^I$ for
-any set $I$ are compact for the product topology. The functions $I\to[-1,1]$
+any set $I$ are compact for the product topology. The Cantor space is
+homeomorphic to the Cantor set by $x\mapsto\sum_k2x_k3^{-k}$
+(p.~\pageref*{book-compactness:prop:cantor}). The functions $I\to[-1,1]$
 form a compact subset of $\R^I$ with pointwise convergence; the closed subsets
 of this set are compact too, such as the $1$-Lipschitz functions $I\to[-1,1]$
 on a metric space $I$.
@@ -105,7 +107,9 @@ A topological space $X$ is locally compact if every point has a compact
 neighbourhood (\bk{compactness:def:local}). For a point $\infty$ not in $X$,
 on $X^*=X\cup\{\infty\}$ the open sets of $X$ and the sets
 $\{\infty\}\cup(X\setminus K)$, $K$ compact and closed in $X$, form a
-topology: the one-point compactification.
+topology: the one-point compactification. In a locally compact Hausdorff space
+every neighbourhood of a point contains a compact neighbourhood of that point
+(p.~\pageref*{book-compactness:prop:small-compact}).
 \end{essdef}
 
 \begin{essthm}[2]{One-point compactification}{compactness:thm:alexandroff}
@@ -135,11 +139,14 @@ The setting is a topological space.
 
 \begin{esspitfall}
 \begin{tight}
-  \item A compact topological space need not be sequentially compact outside
-        metric spaces: in $\{0,1\}^S$, $S$ the set of $0$-$1$ sequences, the
+  \item Compact and sequentially compact mean the same for metric spaces, not
+        in general: in $\{0,1\}^S$, $S$ the set of $0$-$1$ sequences, the
         sequence $x_n(s)=s_n$ has no convergent subsequence
-        (\bk{compactness:ex:no-subsequence}).
-  \item Compact sets need not be closed without the Hausdorff property: in
+        (\bk{compactness:ex:no-subsequence}). In $\{0,1\}^\R$ the functions
+        equal to $1$ on a countable set only form a sequentially compact space
+        that is not compact
+        (p.~\pageref*{book-compactness:ex:sequentially-compact}).
+  \item Compact sets are closed in Hausdorff spaces, not in all spaces: in
         an infinite cofinite space every subset is compact, but only the
         finite sets and the whole space are closed.
   \item Cauchy sequences, total boundedness, Lebesgue numbers and uniform
@@ -163,5 +170,7 @@ The setting is a topological space.
         $(0,1)^*\cong S^1$ and $[0,1)^*\cong[0,1]$.
   \item \exr{compactness:exr:sorgenfrey}: compact subsets of the Sorgenfrey
         line are countable.
+  \item \exr{compactness:exr:cofinite}: a set that is compact for a topology is
+        compact for every coarser topology.
 \end{tight}
 \end{essexercises}

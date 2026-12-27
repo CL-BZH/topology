@@ -3,15 +3,14 @@
 
 % ---------------------------------------------------------------------
 \solution{compactness:exr:cofinite}
-The empty set is compact. Let $K$ be a non-empty subset of a cofinite
-space $X$ and $\mathcal O$ a family of open sets whose union contains $K$.
-Choose a member $O_0$ containing a point of $K$. As $O_0$ is open and
-non-empty, $X\setminus O_0$ is finite; so $K\setminus O_0$ is finite, say
-$K\setminus O_0=\{s_1,\dots,s_m\}$. Choose $O_j\in\mathcal O$ containing
-$s_j$. Then $K\subset O_0\cup O_1\cup\dots\cup O_m$, and $K$ is compact
-by Proposition~\ref*{book-compactness:prop:fip}~(i).
+(a) Let $S\subset X$ be compact for $\tau'$, and let $\mathcal O$ be a family of
+sets of $\tau$ whose union contains $S$. Since $\tau\subset\tau'$, the members of
+$\mathcal O$ are also open for $\tau'$. So, by
+Proposition~\ref*{book-compactness:prop:fip}~(i) for $\tau'$, finitely many
+members of $\mathcal O$ cover $S$. Therefore, by the same proposition for $\tau$,
+$S$ is compact for $\tau$.
 
-In the cocountable topology on $\R$, the open sets are $\varnothing$ and
+(b) In the cocountable topology on $\R$, the open sets are $\varnothing$ and
 the sets with a countable complement. Finite sets are compact in every
 space (Example~\ref*{book-compactness:ex:compact}~(a)). Let $K$ be infinite
 and choose pairwise distinct points $a_1,a_2,\ldots\in K$; let
@@ -26,6 +25,35 @@ $O_{n_1},\dots,O_{n_k}$, and let $N=\max(n_1,\dots,n_k)$. The point
 $a_{N+1}\in K$ belongs to $C$, and the only point of $C$ in $O_{n_j}$ is
 $a_{n_j}\ne a_{N+1}$; so $a_{N+1}\notin O_{n_1}\cup\dots\cup O_{n_k}$. No
 finite subfamily covers $K$, so $K$ is not compact.
+
+(c) \emph{Inclusions.} A set with finite complement is open in the usual
+topology, because finite sets are closed, and it has a countable complement. So
+the cofinite topology is contained in the usual one and in the cocountable one,
+and all three are contained in the discrete one. The usual and the cocountable
+topology are not comparable: $(0,1)$ is open in the usual topology, and its
+complement is uncountable; $\R\setminus\{\frac1n:n\in\N\}$ has a countable
+complement, and is not open in the usual topology, since it contains $0$ and no
+interval around $0$.
+
+\emph{Compact sets.} Let $A=\{\frac1n:n\in\N\}$.
+\begin{center}
+\begin{tabular}{lccc}
+  topology & $\R$ & $[0,1]$ & $A$\\\hline
+  cofinite & compact & compact & compact\\
+  usual & not compact & compact & not compact\\
+  cocountable & not compact & not compact & not compact\\
+  discrete & not compact & not compact & not compact
+\end{tabular}
+\end{center}
+The first line is Example~\ref*{book-compactness:ex:compact}~(b). In the second,
+the closed bounded subsets of $\R$ are the compact ones, $\R$ is not bounded, and
+$A$ is not closed. The third line is (b), and the last one is
+Example~\ref*{book-compactness:ex:compact}~(a): the three sets are infinite.
+
+As (a) predicts, a set that is compact for one of the topologies is compact for
+every topology contained in it: $[0,1]$ is compact for the usual and for the
+cofinite topology. The converse fails: $\R$ and $A$ are compact for the cofinite
+topology only.
 
 % ---------------------------------------------------------------------
 \solution{compactness:exr:intersections}
@@ -48,98 +76,199 @@ $O_N$ ($N$ the largest index), which misses the point $\frac1N$.
 
 % ---------------------------------------------------------------------
 \solution{compactness:exr:sorgenfrey}
-In the Sorgenfrey line, $[x,\infty)$ and $(-\infty,x-\frac1n)$ are open, and
-together they cover $\R$. If $K$ is compact and $x\in K$, finitely many of
-them cover $K$, so $K\subset[x,\infty)\cup(-\infty,x-\frac1N)$, where $N$ is
-the largest index $n$ used ($N=1$ if none is):
-with $\eps_x=\frac1N$, $K\cap(x-\eps_x,x)=\varnothing$. The intervals
-$I_x=(x-\eps_x,x)$, $x\in K$, are pairwise disjoint: if $x<y$ in $K$ and
-$z\in I_x\cap I_y$, then $y-\eps_y<z<x<y$, so $x\in K\cap I_y$, which is
-impossible. Choosing a rational in each $I_x$ gives an injection of $K$ into
-$\Q$, so $K$ is countable.
+\emph{Step 1: a gap to the left of each point of $K$.} Let $K$ be compact and
+$x\in K$. In the Sorgenfrey line the sets $[x,\infty)$ and $(-\infty,x-\frac1n)$,
+$n\in\N$, are open, and together they cover $\R$. By compactness finitely many of
+them cover $K$. Let $N$ be the largest index $n$ used ($N=1$ if none is). Since
+$(-\infty,x-\frac1n)\subset(-\infty,x-\frac1N)$ for $n\le N$,
+\[
+  K\subset\bigl(-\infty,x-\tfrac1N\bigr)\cup[x,\infty) .
+\]
+With $\eps_x=\frac1N$, this says that $K\cap[x-\eps_x,x)=\varnothing$.
 
-A neighbourhood of $x$ contains some $[x,x+\delta)$, which is uncountable; so
-no neighbourhood is compact, and the Sorgenfrey line is not locally compact.
+\emph{Step 2: $K$ is countable.} The intervals $I_x=(x-\eps_x,x)$, $x\in K$, are
+pairwise disjoint. Suppose that $x<y$ are points of $K$ and $z\in I_x\cap I_y$.
+Then $z<x$, because $z\in I_x$, and $y-\eps_y<z$, because $z\in I_y$; so
+\[
+  y-\eps_y<z<x<y ,
+\]
+and $x\in K\cap(y-\eps_y,y)$, which is empty by Step~1: a contradiction. Choose a
+rational number $q_x\in I_x$ for each $x\in K$. For $x\ne y$ the intervals $I_x$ and
+$I_y$ are disjoint, so $q_x\ne q_y$: the map $x\mapsto q_x$ is an injection of $K$
+into the countable set $\Q$. Hence $K$ is countable.
+
+\emph{Step 3: no point has a compact neighbourhood.} A neighbourhood of $x$
+contains a basic open set $[a,b)$ with $a\le x<b$, which is uncountable. By
+Step~2 a compact set is countable; so no neighbourhood of $x$ is compact.
+Hence the Sorgenfrey line is not locally compact.
 
 % ---------------------------------------------------------------------
 \solution{compactness:exr:minimal}
-The identity $(X,\tau')\to(X,\tau)$ is continuous, since $\tau\subset\tau'$.
-It is a bijection from a compact space onto a Hausdorff space, hence a
-homeomorphism (Theorem~\ref*{book-compactness:thm:closed-map}): its inverse is
-continuous, so $\tau'\subset\tau$.
+The identity map $\id\colon(X,\tau')\to(X,\tau)$ is continuous: for $U\in\tau$,
+$\id^{-1}(U)=U\in\tau\subset\tau'$. It is a bijection from a compact space onto a
+Hausdorff space; therefore, by
+Theorem~\ref*{book-compactness:thm:closed-map}~(i), it is a homeomorphism. So the
+inverse map, the identity $(X,\tau)\to(X,\tau')$, is continuous: for $U\in\tau'$,
+the preimage $U$ is in $\tau$. This says that $\tau'\subset\tau$. Hence
+$\tau=\tau'$.
 
 % ---------------------------------------------------------------------
 \solution{compactness:exr:tube}
-(a) If $Y=\varnothing$, take $U=X$; let $Y$ be non-empty. For each $y\in Y$,
-$(x,y)\in W$, so there are open $U_y\ni x$ and
-$V_y\ni y$ with $U_y\times V_y\subset W$. Finitely many $V_{y_1},\dots,
-V_{y_n}$ cover $Y$; then $U=\bigcap_jU_{y_j}$ is an open neighbourhood of $x$
-with $U\times Y\subset\bigcup_jU_{y_j}\times V_{y_j}\subset W$.
+(a) \emph{The tube.} If $Y=\varnothing$, take $U=X$. Let $Y$ be non-empty. For each
+$y\in Y$, the point $(x,y)$ is in the open set $W$; so there are open sets
+$U_y\ni x$ of $X$ and $V_y\ni y$ of $Y$ with $U_y\times V_y\subset W$. The sets
+$V_y$ cover the compact space $Y$; so there are $y_1,\dots,y_n$ with
+$Y=V_{y_1}\cup\dots\cup V_{y_n}$. Let
+\[
+  U=U_{y_1}\cap\dots\cap U_{y_n},
+\]
+an open set, as a finite intersection, that contains $x$. To see that
+$U\times Y\subset W$, let $(u,y)\in U\times Y$. Then $y\in V_{y_j}$ for some $j$, and
+$u\in U\subset U_{y_j}$; so $(u,y)\in U_{y_j}\times V_{y_j}\subset W$.
 
-Let $\pi\colon X\times Y\to X$ be the projection. If $F\subset X\times Y$ is
-closed and $x\notin\pi(F)$, then $\{x\}\times Y$
-lies in the open set $W=(X\times Y)\setminus F$, so some $U\times Y\subset W$:
-$U$ is a neighbourhood of $x$ disjoint from $\pi(F)$. So $\pi(F)$ is closed.
+\emph{The projection is closed.} Let $\pi\colon X\times Y\to X$ be the projection,
+and let $F\subset X\times Y$ be closed. We show that $X\setminus\pi(F)$ is open.
+Let $x\in X\setminus\pi(F)$. No point $(x,y)$ is in $F$, that is, $\{x\}\times Y$
+is contained in the open set $W=(X\times Y)\setminus F$. By the first part there is
+an open set $U\ni x$ with $U\times Y\subset W$. So no point of $F$ has its first
+coordinate in $U$: $U\cap\pi(F)=\varnothing$. Thus $X\setminus\pi(F)$ is a
+neighbourhood of each of its points; therefore it is open, and $\pi(F)$ is closed.
 
-If $X$ is also compact and $\mathcal O$ is an open cover of $X\times Y$, for
-each $x$ the compact set $\{x\}\times Y$ (homeomorphic to $Y$) is covered by
-finitely many members of $\mathcal O$, whose union contains a tube
-$U_x\times Y$. Finitely many $U_x$ cover $X$, and the corresponding finitely
-many finite families cover $X\times Y$.
+\emph{The product is compact.} Let $X$ be compact too, and let $\mathcal O$ be an
+open cover of $X\times Y$. For each $x\in X$ the set $\{x\}\times Y$ is homeomorphic
+to $Y$ (Proposition~\ref*{book-products:prop:properties}~(iii)), hence compact; so
+a finite subfamily $\mathcal O_x\subset\mathcal O$ covers this set. The union $W_x$
+of the members of $\mathcal O_x$ is open and contains $\{x\}\times Y$; by the first
+part there is an open set $U_x\ni x$ with $U_x\times Y\subset W_x$. The sets $U_x$
+cover the compact space $X$; so $X=U_{x_1}\cup\dots\cup U_{x_m}$ for some
+$x_1,\dots,x_m$. Then
+\[
+  X\times Y=\bigcup_{i=1}^m(U_{x_i}\times Y)\subset\bigcup_{i=1}^mW_{x_i},
+\]
+and the family $\mathcal O_{x_1}\cup\dots\cup\mathcal O_{x_m}$ is a finite subcover
+of $\mathcal O$. Hence $X\times Y$ is compact.
 
-(b) Let $G$ be the graph. If $f$ is continuous and $y\ne f(x)$, choose
-disjoint open $V\ni y$ and $V'\ni f(x)$; then $f^{-1}(V')\times V$ is a
-neighbourhood of $(x,y)$ disjoint from $G$, so $G$ is closed. Conversely, if
-$G$ is closed and $C\subset Y$ is closed, then
-$f^{-1}(C)=\pi\bigl(G\cap(X\times C)\bigr)$ is the projection of a closed set,
-hence closed by (a). (This direction does not use the Hausdorff property. It
-does use that $Y$ is compact: $f\colon\R\to\R$ with $f(t)=\frac1t$ for $t\ne0$
-and $f(0)=0$ is not continuous, and its graph
-$\{(t,u):tu=1\}\cup\{(0,0)\}$ is closed in $\R^2$.)
+(b) Let $G=\{(x,f(x)):x\in X\}$ be the graph of $f$.
+
+\emph{If $f$ is continuous, $G$ is closed.} Let $(x,y)\notin G$, that is,
+$y\ne f(x)$. As $Y$ is Hausdorff, there are disjoint open sets $V\ni y$ and
+$V_0\ni f(x)$ of $Y$. The set $f^{-1}(V_0)\times V$ is open and contains $(x,y)$.
+This set contains no point $(u,f(u))$ of $G$: if $u\in f^{-1}(V_0)$, then
+$f(u)\in V_0$, so $f(u)\notin V$. Hence the complement of $G$ is open, and $G$ is
+closed.
+
+\emph{If $G$ is closed, $f$ is continuous.} We show that the preimage of a closed
+set $C\subset Y$ is closed. A point $x$ is in $f^{-1}(C)$ if and only if
+$(x,f(x))\in X\times C$; so
+\[
+  f^{-1}(C)=\pi\bigl(G\cap(X\times C)\bigr).
+\]
+The set $X\times C$ is closed, as the preimage of $C$ under the projection to $Y$; so
+$G\cap(X\times C)$ is closed. Therefore, by (a), its projection $f^{-1}(C)$ is
+closed. Hence $f$ is continuous.
+
+\emph{Which hypotheses are used.} The second direction does not use the Hausdorff
+property of $Y$. It uses that $Y$ is compact: the function $f\colon\R\to\R$ with
+$f(t)=\frac1t$ for $t\ne0$ and $f(0)=0$ is not continuous, and its graph
+$\{(t,u):tu=1\}\cup\{(0,0)\}$ is closed in $\R^2$.
 
 % ---------------------------------------------------------------------
 \solution{compactness:exr:unique-cluster}
-Let $(x_\alpha)_{\alpha\in D}$ be such a net and suppose it does not converge
-to $x$: there is an open neighbourhood $N$ of $x$ such that
-$D'=\{\alpha:x_\alpha\notin N\}$ is cofinal in $D$ (for every $\alpha_0$ there
-is $\alpha\ge\alpha_0$ in $D'$). Then $D'$ is directed (an upper bound in $D$ of
-two elements of $D'$ is below some element of $D'$), and
-$(x_\alpha)_{\alpha\in D'}$ is a subnet (the inclusion is cofinal). It lies in
-the closed, hence compact, set $X\setminus N$, so it has a cluster point $y$
-in $X\setminus N$ (Theorem~\ref*{book-compactness:thm:nets}); as the
-neighbourhoods of $y$ in $X\setminus N$ are the traces of those in $X$, $y$ is
-a cluster point of the subnet in $X$. A cluster point of a subnet is a
-cluster point of the net: given a neighbourhood $M$ of $y$ and $\alpha_0\in D$,
-take $\beta_0\in D'$ with $\beta_0\ge\alpha_0$, and then $\beta\ge\beta_0$ in
-$D'$ with $x_\beta\in M$. So $y$ is a cluster point of $(x_\alpha)$ different
-from $x$: a contradiction.
+Let $(x_\alpha)_{\alpha\in D}$ be a net in the compact space $X$ with exactly one
+cluster point $x$. Suppose that the net does not converge to $x$. We find a
+second cluster point.
+
+\emph{Step 1: the indices outside a neighbourhood.} Some neighbourhood of $x$, and
+hence some open neighbourhood $N$ of $x$ contained in it, contains no tail of the
+net. This means that for every $\alpha_0\in D$ there is $\alpha\ge\alpha_0$ with
+$x_\alpha\notin N$. Let
+\[
+  D'=\{\alpha\in D:x_\alpha\notin N\} .
+\]
+So every element of $D$ has an element of $D'$ above it. The set $D'$, with the
+order of $D$, is directed: it is non-empty, and if $\alpha_1,\alpha_2\in D'$, they
+have an upper bound $\beta$ in $D$, and there is $\gamma\ge\beta$ in $D'$; then
+$\gamma\ge\alpha_1$ and $\gamma\ge\alpha_2$. So $(x_\alpha)_{\alpha\in D'}$ is a
+net.
+
+\emph{Step 2: a cluster point $y$ in $X\setminus N$.} The set $X\setminus N$ is
+closed in the compact space $X$; therefore, by
+Proposition~\ref*{book-compactness:prop:basic}~(i), it is compact. The net
+$(x_\alpha)_{\alpha\in D'}$ lies in $X\setminus N$; therefore, by
+Theorem~\ref*{book-compactness:thm:nets}, it has a cluster point
+$y\in X\setminus N$. As $x\in N$, we have $y\ne x$.
+
+\emph{Step 3: $y$ is a cluster point of the whole net.} Let $M$ be a neighbourhood
+of $y$ in $X$ and $\alpha_0\in D$. By Step~1 there is $\beta_0\in D'$ with
+$\beta_0\ge\alpha_0$. The set $M\cap(X\setminus N)$ is a neighbourhood of $y$ in
+the subspace $X\setminus N$; so, by Step~2, there is $\beta\in D'$ with
+$\beta\ge\beta_0$ and $x_\beta\in M$. Then $\beta\ge\alpha_0$. So $y$ is a cluster
+point of $(x_\alpha)_{\alpha\in D}$, different from $x$: a contradiction. Hence the
+net converges to $x$.
+
+\emph{Without compactness.} In $\R$ the sequence $0,1,0,2,0,3,\dots$ has the
+cluster point $0$, since every second term is $0$. It has no other one: let
+$y\ne0$ and $N=(y-r,y+r)$ with $r=\frac{\abs y}2$. Then $0\notin N$, and only
+finitely many of the terms $1,2,3,\dots$ are in the bounded set $N$. So $0$ is the
+only cluster point, and the sequence does not converge, because it is not
+bounded.
 
 % ---------------------------------------------------------------------
 \solution{compactness:exr:alexandroff}
-We use (iii) of Theorem~\ref*{book-compactness:thm:alexandroff}.
+We use Theorem~\ref*{book-compactness:thm:alexandroff}~(iii): if $Y$ is a compact
+Hausdorff space, $p\in Y$ and $h\colon X\to Y\setminus\{p\}$ is a homeomorphism, then
+$X^*\cong Y$, and $\infty$ corresponds to $p$.
 
-$[0,1]$ is compact Hausdorff and $[0,1]\setminus\{1\}=[0,1)$, so
-$[0,1)^*\cong[0,1]$.
+\emph{$[0,1)^*\cong[0,1]$.} Take $Y=[0,1]$, a compact Hausdorff space, and $p=1$.
+Then $Y\setminus\{p\}=[0,1)$, and $h$ is the identity of $[0,1)$. The point
+$\infty$ is the missing end point $1$.
 
-Let $p=(1,0)\in S^1$ and $h(t)=(\cos2\pi t,\sin2\pi t)$ for $t\in(0,1)$. It is
-a continuous bijection onto $S^1\setminus\{p\}$. Its inverse is continuous:
-for $\theta=2\pi t\in(0,2\pi)$, the half-angle formula
-$\cot\frac\theta2=\frac{\sin\theta}{1-\cos\theta}$ gives
-$h^{-1}(x,y)=\frac1\pi\operatorname{arccot}\frac y{1-x}$, with
-$\operatorname{arccot}\colon\R\to(0,\pi)$ continuous and $1-x>0$ on
-$S^1\setminus\{p\}$. As $S^1$ is compact Hausdorff, $(0,1)^*\cong S^1$.
+\emph{$(0,1)^*\cong S^1$.} Take $Y=S^1$, which is compact (closed and bounded in
+$\R^2$) and Hausdorff, $p=(1,0)$, and
+\[
+  h\colon(0,1)\to S^1\setminus\{p\},\qquad h(t)=(\cos2\pi t,\sin2\pi t) .
+\]
+The map $h$ is continuous. It is bijective: a point of $S^1$ different from $p$ is
+$(\cos\theta,\sin\theta)$ for exactly one $\theta\in(0,2\pi)$, and
+$t=\frac\theta{2\pi}$. It remains to show that $h^{-1}$ is continuous. For
+$\theta\in(0,2\pi)$, the formulas $\sin\theta=2\sin\frac\theta2\cos\frac\theta2$ and
+$1-\cos\theta=2\sin^2\frac\theta2$ give
+\[
+  \cot\frac\theta2=\frac{\cos\frac\theta2}{\sin\frac\theta2}
+  =\frac{\sin\theta}{1-\cos\theta} .
+\]
+Let $\operatorname{arccot}\colon\R\to(0,\pi)$ be the inverse of the cotangent on
+$(0,\pi)$, a continuous function. As $\frac\theta2\in(0,\pi)$, for
+$(x,y)=(\cos\theta,\sin\theta)$ we get
+$\frac\theta2=\operatorname{arccot}\frac y{1-x}$, and
+\[
+  h^{-1}(x,y)=\frac\theta{2\pi}=\frac1\pi\operatorname{arccot}\frac y{1-x} .
+\]
+On $S^1\setminus\{p\}$ we have $x<1$, so $1-x>0$ and this formula defines a
+continuous function. Hence $h$ is a homeomorphism, and $(0,1)^*\cong S^1$. The
+point $\infty$ joins the two missing ends $0$ and $1$ of the interval.
 
 % ---------------------------------------------------------------------
 \solution{compactness:exr:coercive}
-Fix $x_0\in\R^n$. As $f(x)\to\infty$ when $\norm x\to\infty$, there is
-$R>\norm{x_0}$ with $f(x)>f(x_0)$ for $\norm x>R$. The closed ball
-$\cball0R$ is compact (closed and bounded) and contains $x_0$, so $f$ attains
-a minimum on it at
-some $x^*$ (Proposition~\ref*{book-compactness:prop:basic}), with
-$f(x^*)\le f(x_0)<f(x)$ for $\norm x>R$. So $f(x^*)$ is the global minimum.
-The function $f(\theta)=\mathcal L(\theta)+\lambda\norm\theta^2$ is
-continuous, as the sum of the continuous function $\mathcal L$ and of
-$\theta\mapsto\lambda\norm\theta^2$ (the norm is continuous). As
-$\mathcal L\ge0$, $f(\theta)\ge\lambda\norm\theta^2$, and
-$\lambda\norm\theta^2\to\infty$ as $\norm\theta\to\infty$ because
-$\lambda>0$; so $f(\theta)\to\infty$, and the first part applies.
+\emph{A minimum on a ball is a global minimum.} Fix $x_0\in\R^n$. As
+$f(x)\to\infty$ when $\norm x\to\infty$, there is $R>0$ with $f(x)>f(x_0)$ for
+$\norm x>R$. In particular $\norm{x_0}\le R$, since $f(x_0)>f(x_0)$ is false. The
+closed ball $\cball0R$ is closed and bounded, hence compact, and it contains $x_0$;
+therefore, by Proposition~\ref*{book-compactness:prop:basic}~(iii), $f$ attains its
+minimum on $\cball0R$ at some point $x^*$. For $\norm x\le R$ we have
+$f(x)\ge f(x^*)$. For $\norm x>R$,
+\[
+  f(x)>f(x_0)\ge f(x^*),
+\]
+because $x_0\in\cball0R$. So $f(x^*)$ is the minimum of $f$ on $\R^n$.
+
+\emph{The regularized loss.} The function
+$f(\theta)=\mathcal L(\theta)+\lambda\norm\theta^2$ is continuous, as the sum of the
+continuous function $\mathcal L$ and of $\theta\mapsto\lambda\norm\theta^2$ (the norm
+is continuous). As $\mathcal L\ge0$,
+\[
+  f(\theta)\ge\lambda\norm\theta^2 .
+\]
+Since $\lambda>0$, the right-hand side is larger than a given number $M>0$ as soon
+as $\norm\theta>\sqrt{M/\lambda}$; so $f(\theta)\to\infty$ as
+$\norm\theta\to\infty$. Therefore, by the first part, $f$ has a minimizer.

@@ -43,7 +43,10 @@ $\bigcup\mathcal U=X$, and that a \emph{subcover} is a subfamily of
 $\mathcal U$ whose union is still $X$. For metric spaces,
 \cref{metric-compactness:def:compact} called a space compact when every
 open cover has a finite subcover. That definition mentions only open sets,
-so it can be repeated word for word.
+so it can be repeated word for word. Its use is always the same: a property
+known near each point, with a different open set for each point, is turned into
+a statement about \emph{finitely many} open sets, and finitely many open sets
+can be intersected, or finitely many numbers compared.
 
 \begin{definition}[Compact]
 \label{compactness:def:compact}
@@ -220,7 +223,7 @@ $x>0$ is outside $C_n$ as soon as $\frac1n<x$. These $C_n$ are the
 complements in $(0,1)$ of the sets $U_n$ of \cref{compactness:fig:cover}:
 the same failure of compactness, seen through closed sets.
 
-\begin{example}
+\begin{example}[Compact spaces, and some that are not]
 \label{compactness:ex:compact}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
@@ -248,8 +251,9 @@ the same failure of compactness, seen through closed sets.
         $S\setminus U_0=\{s_1,\dots,s_m\}$ is finite. Choose
         $U_j\in\mathcal U$ containing $s_j$. Then $S\subset U_0\cup
         U_1\cup\dots\cup U_m$. By \cref{compactness:prop:fip}~(i), $S$ is
-        compact. In the cocountable topology on $\R$, by contrast, only
-        the finite sets are compact (\cref{compactness:exr:cofinite}).
+        compact. In the cocountable topology on $\R$, which has more open
+        sets, only the finite sets are compact
+        (\cref{compactness:exr:cofinite}).
   \item \emph{A convergent sequence with its limit.} If $x_n\to x$ in any
         space $X$, the set $K=\{x\}\cup\{x_n:n\in\N\}$ is compact. Let
         $\mathcal U$ be a family of open sets whose union contains $K$, and
@@ -272,6 +276,11 @@ the same failure of compactness, seen through closed sets.
         not compact.
 \end{enumerate}
 \end{example}
+
+\Needspace{12\baselineskip}
+To go back to open covers for each new space would be tedious. The next
+proposition obtains compact sets from other compact sets, and gives the most
+used consequence of compactness, the existence of a maximum and a minimum.
 
 \begin{proposition}[Basic properties]
 \label{compactness:prop:basic}
@@ -318,12 +327,11 @@ f(x_1)$ for all $x\in X$.
 
 \begin{pitfall}[What the three statements do not say]
 \emph{In (i), ``closed'' cannot be dropped}: $(0,1)$ is a subset of the
-compact space $[0,1]$ and is not compact. \emph{The converse of (i) is
-false in general}: a compact subset of a compact space need not be closed.
-In an infinite cofinite space every subset is compact
-(\cref{compactness:ex:compact}~(b)), but an infinite proper subset is not
-closed. The converse holds in Hausdorff spaces
-(\cref{compactness:prop:separate}). \emph{In (ii), images cannot be
+compact space $[0,1]$ and is not compact. \emph{The converse of (i)}, that a
+compact subset is closed, holds in $\R$ and in every Hausdorff space
+(\cref{compactness:prop:separate}), but not in general: in an infinite cofinite
+space every subset is compact (\cref{compactness:ex:compact}~(b)), and an
+infinite proper subset is not closed. \emph{In (ii), images cannot be
 replaced by preimages}: the constant map $f\colon\R\to\{0\}$ is continuous
 and $\{0\}$ is compact, but $f^{-1}(\{0\})=\R$ is not. \emph{In (iii),
 compactness cannot be dropped}: on $(0,1)$ the continuous function
@@ -430,18 +438,28 @@ point of $G\cap H$ would lie in some $U_{x_j}$ and in $H\subset V_{x_j}$,
 although $U_{x_j}\cap V_{x_j}=\varnothing$.
 \end{proof}
 
+The proof fails for a set that is not compact, at the word ``finite''. In $\R$
+let $x=0$ and $K=(0,1]$. For $y\in K$ we can take $U_y=(-\frac y2,\frac y2)$ and
+$V_y=(\frac y2,2)$. All the sets $V_y$ together cover $K$, but the intersection
+of all the sets $U_y$ is $\{0\}$, which is not open; and finitely many of the
+sets $V_y$ have as union one of them, $(\frac y2,2)$, which misses the point
+$\frac y2$ of $K$. In fact every open set containing $0$ meets $(0,1]$.
 
 \begin{pitfall}[Compact and closed are different properties]
-Without the Hausdorff property, compact sets need not be closed. Let $X$ be
-an infinite set with the cofinite topology. Every subset of $X$ is compact
-(\cref{compactness:ex:compact}~(b)), but the closed sets are only $X$ and
-the finite sets; so an infinite set $S\ne X$ is compact and not closed.
+In a Hausdorff space every compact set is closed, like $[0,1]$ in $\R$. In
+other spaces a compact set can be closed or not. Let $X$ be an infinite set
+with the cofinite topology. Every subset of $X$ is compact
+(\cref{compactness:ex:compact}~(b)), and the closed sets are $X$ and the finite
+sets; so a finite set is compact and closed, and an infinite set $S\ne X$ is
+compact and not closed.
 What fails in the proof above is its first line: two distinct points of
 $X$ have no disjoint neighbourhoods, since two non-empty open sets, each
 with a finite complement, always meet in an infinite space.
 
-In the other direction, closed sets need not be compact, even in a
-Hausdorff space: $[0,\infty)$ is closed in $\R$ and is not compact (the
+In the other direction, a closed subset of a compact space is compact, and so
+is a closed \emph{bounded} subset of $\R$. In a space that is not compact a
+closed set can fail to be compact, even if the space is Hausdorff:
+$[0,\infty)$ is closed in $\R$ and is not compact (the
 open sets $(-1,n)$, $n\in\N$, cover it, and finitely many of them have a
 bounded union). Putting \cref{compactness:prop:basic}~(i) and
 \cref{compactness:prop:separate}~(i) side by side:
@@ -818,6 +836,12 @@ points of the sequence.}
 \label{compactness:fig:tails}
 \end{figure}
 
+In a compact metric space a sequence always has a convergent subsequence. We now
+look for a compact space with a sequence that has none. The idea is to provide
+one coordinate for each way in which a subsequence could oscillate: whatever
+subsequence is chosen, some coordinate of the space sees it jump for ever
+between $0$ and $1$.
+
 \begin{example}[A compact space with a sequence without convergent
 subsequence]
 \label{compactness:ex:no-subsequence}
@@ -858,18 +882,21 @@ metric space every sequence has a convergent subsequence
 
 \begin{pitfall}[Sequences test neither direction]
 A space in which every sequence has a convergent subsequence is called
-\emph{sequentially compact}. \Cref{compactness:ex:no-subsequence} is a
-compact space that is not sequentially compact. Conversely, the next example
-is a sequentially compact space that is not compact. For
-metrizable spaces the two notions agree
-(\cref{metric-compactness:thm:equivalent}).
+\emph{sequentially compact}. For
+metrizable spaces, sequentially compact and compact mean the same
+(\cref{metric-compactness:thm:equivalent}). In general neither property implies
+the other: \cref{compactness:ex:no-subsequence} is a compact space that is not
+sequentially compact, and the next example is a sequentially compact space that
+is not compact.
 \end{pitfall}
 
 \begin{example*}[A sequentially compact space that is not compact]
 \pagelabel{compactness:ex:sequentially-compact}
 Let $Y=\{0,1\}^\R$ be the product of copies of the discrete space $\{0,1\}$,
 one for each $t\in\R$, and let $Z$ be the subspace of the functions
-$x\colon\R\to\{0,1\}$ for which the set $\{t:x(t)=1\}$ is countable.
+$x\colon\R\to\{0,1\}$ for which the set $\{t:x(t)=1\}$ is countable. A sequence
+in $Z$ involves only countably many coordinates, and countable products behave
+like metric spaces; the whole space $Z$ involves uncountably many.
 
 \emph{$Z$ is sequentially compact.} Let $(x_n)_{n\in\N}$ be a sequence in $Z$.
 The set $T=\N\cup\bigcup_n\{t:x_n(t)=1\}$ is a countable union of countable
@@ -895,8 +922,15 @@ spaces (\cref{products:prop:properties}~(ii)); therefore, by
 \cref{compactness:prop:separate}~(i), $Z$ is not compact.
 \end{example*}
 
-\paragraph{Ultrafilters.} Filters give a second description of compactness,
-which is the one that proves Tychonoff's theorem. Recall from
+\paragraph{Ultrafilters.} To find a limit in a compact metric space, we extract a
+subsequence, and often a subsequence of the subsequence, and so on. When there
+are uncountably many conditions to satisfy, one for each coordinate of a large
+product, successive extractions do not come to an end. An ultrafilter avoids
+them, because nothing is left to extract: for every subset $A$ of the space, an
+ultrafilter has already decided between $A$ and its complement. This makes
+ultrafilters the right tool for Tychonoff's theorem.
+
+Recall from
 \cref{convergence-nets:sec:filters} that a filter $\mathcal F$ on a
 topological space converges to $x$ if $\nbhd(x)\subset\mathcal F$, that an
 ultrafilter is a filter not contained in any larger filter, and that a
@@ -925,14 +959,63 @@ A_n$ and its complement, hence their intersection $\varnothing$, which is
 impossible for a filter.
 \end{proof}
 
+\begin{example*}[An ultrafilter on ${[0,1]}$ finds its limit by bisection]
+\pagelabel{compactness:ex:bisection}
+Let $\mathcal U$ be an ultrafilter on $[0,1]$. The set
+$[0,\frac12]\cup[\frac12,1]=[0,1]$ is in $\mathcal U$; therefore, by the
+proposition, one of the two halves is in $\mathcal U$; call it $J_1$. The
+interval $J_1$ is the union of its two closed halves; so one of these is in
+$\mathcal U$; call it $J_2$. Continuing in this way we obtain closed intervals
+$J_1\supset J_2\supset\cdots$ in $\mathcal U$, where $J_n$ has the length
+$2^{-n}$ (\cref{compactness:fig:bisection}). By Cantor's intersection theorem
+(\cref{open-closed:thm:cantor-intersection}), they have exactly one common point
+$x$.
+
+The ultrafilter converges to $x$. Let $N$ be a neighbourhood of $x$ in $[0,1]$.
+There is $\eps>0$ with $(x-\eps,x+\eps)\cap[0,1]\subset N$; choose $n$ with
+$2^{-n}<\eps$. Since $x\in J_n$ and $J_n$ has the length $2^{-n}<\eps$, we have
+$J_n\subset N$; and $J_n\in\mathcal U$, so $N\in\mathcal U$.
+
+A filter that is not an ultrafilter can be undecided at the first step. The sets
+that contain a tail of the sequence $0,1,0,1,\dots$ form a filter; this filter
+contains neither $[0,\frac12]$ nor $[\frac12,1]$, and it does not converge.
+\end{example*}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=9cm,y=0.62cm]
+  \draw[dashed,gray] (0.34,0.35) -- (0.34,-4.35);
+  \foreach \a/\b/\y in {0.5/1/-1,0/0.25/-2,0.375/0.5/-3,0.25/0.3125/-4}
+    {\draw[black!40,densely dotted,thick] (\a,\y) -- (\b,\y);}
+  \foreach \a/\b/\y in {0/1/0,0/0.5/-1,0.25/0.5/-2,0.25/0.375/-3,0.3125/0.375/-4}
+    {\draw[bookaccent,very thick] (\a,\y) -- (\b,\y);
+     \draw[bookaccent,thick] (\a,\y-0.16) -- (\a,\y+0.16);
+     \draw[bookaccent,thick] (\b,\y-0.16) -- (\b,\y+0.16);}
+  \foreach \n/\y in {1/-1,2/-2,3/-3,4/-4}
+    {\node[font=\small,anchor=east] at (-0.03,\y) {$J_{\n}$};}
+  \node[font=\small,anchor=east] at (-0.03,0) {$[0,1]$};
+  \fill[bookpitfall] (0.34,-4.75) circle (1.6pt);
+  \node[bookpitfall,font=\small,anchor=west] at (0.35,-4.75) {$x$};
+\end{tikzpicture}
+\caption{Four steps of the bisection, for an ultrafilter that contains the left
+half of $[0,1]$, then the right half of $J_1$, the left half of $J_2$ and the
+right half of $J_3$. The halves that are not in $\mathcal U$ are dotted. The
+intervals $J_n$ (blue) close in on one point $x$ (red).}
+\label{compactness:fig:bisection}
+\end{figure}
+
 For a map $f\colon X\to Y$ and a filter $\mathcal F$ on $X$, the \emph{image
 filter} is
 \[
   f_*\mathcal F=\{B\subset Y:f^{-1}(B)\in\mathcal F\}:
 \]
 a subset of $Y$ is ``large'' for $f_*\mathcal F$ when its preimage is large
-for $\mathcal F$. That $f_*\mathcal F$ is a filter is part of (ii) of the next
-lemma.
+for $\mathcal F$. For the principal filter $\mathcal F_x=\{A:x\in A\}$ the image
+is $f_*\mathcal F_x=\mathcal F_{f(x)}$, because $x\in f^{-1}(B)$ if and only if
+$f(x)\in B$. For the projection $\pi_1\colon\R^2\to\R$, a set $B\subset\R$ is in
+$(\pi_1)_*\mathcal F$ when the vertical strip $B\times\R$ is in $\mathcal F$:
+the image filter is what we see of $\mathcal F$ through the first coordinate.
+That $f_*\mathcal F$ is always a filter is part of (ii) of the next lemma.
 
 \begin{lemma}[Ultrafilters]
 \label{compactness:lem:ultrafilter}
@@ -1004,6 +1087,9 @@ $\mathcal F$, and $N\in f_*\mathcal F$. Thus $\nbhd(f(x))\subset
 f_*\mathcal F$.
 \end{proof}
 
+On $[0,1]$ every ultrafilter converges, as we have seen by bisection. The next
+theorem says that this property characterizes compactness.
+
 \begin{theorem}[Compactness by ultrafilters]
 \label{compactness:thm:ultrafilters}
 A space is compact if and only if every ultrafilter on it converges.
@@ -1025,8 +1111,10 @@ By the proposition ``Finite unions in an ultrafilter''
 in $\mathcal U$: a contradiction.
 
 \emph{In a non-compact space, some ultrafilter does not converge.} Let
-$\mathcal O$ be an open cover of $X$ with no finite subcover, and let
-$\mathcal B$ be the family of the sets
+$\mathcal O$ be an open cover of $X$ with no finite subcover. If an ultrafilter
+contains the complement of every member of $\mathcal O$, it cannot converge,
+since each point has a neighbourhood in $\mathcal O$; so we build a filter that
+contains all these complements. Let $\mathcal B$ be the family of the sets
 \[
   B=X\setminus(O_1\cup\dots\cup O_n),\qquad n\ge1,\ O_1,\dots,O_n\in\mathcal O .
 \]
@@ -1077,12 +1165,84 @@ are not principal (which are produced by Zorn's lemma, not by a formula).
 \label{compactness:sec:tychonoff}
 % =====================================================================
 
+The square $[0,1]\times[0,1]$ is compact, being closed and bounded in $\R^2$.
+Is a product of compact spaces always compact, even with infinitely many
+factors? Nothing guarantees it: $\{0,1\}^\N$ is an infinite set, and with the box
+topology it is discrete (\cref{products:sec:product}), hence not compact. We
+first look at this space with the product topology, in two ways.
+
+\begin{example*}[The space $\{0,1\}^\N$, with sequences]
+\pagelabel{compactness:ex:binary-sequences}
+Let $\{0,1\}$ be discrete. The space $\{0,1\}^\N$ is metrizable
+(\cref{products:thm:countable-metric}); so it is compact if every sequence in it
+has a convergent subsequence (\cref{metric-compactness:thm:equivalent}). Let
+$x^{(1)},x^{(2)},\dots$ be points of $\{0,1\}^\N$; each of them is a sequence
+$x^{(n)}=(x^{(n)}_1,x^{(n)}_2,\dots)$ of $0$ and $1$.
+\begin{itemize}
+  \item \emph{First coordinate.} The numbers $x^{(n)}_1$ are $0$ or $1$; so one
+        of the two values, $c_1$, is taken for infinitely many $n$. Let $M_1$ be
+        the infinite set of these $n$.
+  \item \emph{Next coordinates.} Among the infinitely many $n\in M_1$, one value
+        $c_2$ is taken by $x^{(n)}_2$ infinitely often; let $M_2\subset M_1$ be
+        the infinite set of these $n$. Continuing, we get infinite sets
+        $M_1\supset M_2\supset\cdots$ and numbers $c_m$ with $x^{(n)}_m=c_m$ for
+        every $n\in M_m$.
+  \item \emph{One subsequence for all coordinates.} Choose $n_1\in M_1$, then
+        $n_2\in M_2$ with $n_2>n_1$, and so on: $n_k\in M_k$ with $n_k>n_{k-1}$.
+        For $k\ge m$ we have $n_k\in M_k\subset M_m$, so $x^{(n_k)}_m=c_m$.
+\end{itemize}
+Every coordinate of $x^{(n_k)}$ converges to the coordinate of
+$c=(c_1,c_2,\dots)$; therefore, by \cref{products:thm:universal},
+$x^{(n_k)}\to c$. Hence $\{0,1\}^\N$ is compact.
+
+The method treats the coordinates one after the other, so it needs a countable
+index set. For an uncountable one it cannot be repaired:
+\cref{compactness:ex:no-subsequence} has a sequence in a product
+$\{0,1\}^S$ without any convergent subsequence.
+\end{example*}
+
+\begin{example*}[The space $\{0,1\}^I$, with an ultrafilter]
+\pagelabel{compactness:ex:binary-ultrafilter}
+Let $I$ be any set and $\mathcal U$ an ultrafilter on $\{0,1\}^I$. For $i\in I$
+the sets
+\[
+  \{x:x_i=0\}\qquad\text{and}\qquad\{x:x_i=1\}
+\]
+are complements of each other; so exactly one of them is in $\mathcal U$
+(\cref{convergence-nets:lem:ultrafilter}). Let $c_i$ be the corresponding digit:
+$\{x:x_i=c_i\}\in\mathcal U$. All the digits are found at once, without any
+order on $I$, and they form a point $c=(c_i)_{i\in I}$.
+
+The ultrafilter converges to $c$. A neighbourhood $N$ of $c$ contains a basic open
+set around $c$, which constrains the coordinates of a finite set $F\subset I$
+only (\cref{products:prop:base}); so
+\[
+  N\supset\{x:x_i=c_i\text{ for all }i\in F\}=\bigcap_{i\in F}\{x:x_i=c_i\} .
+\]
+This is a finite intersection of members of $\mathcal U$ (the whole space if
+$F=\varnothing$); hence it is in $\mathcal U$, and so is $N$. Every ultrafilter
+on $\{0,1\}^I$ converges; therefore, by \cref{compactness:thm:ultrafilters},
+$\{0,1\}^I$ is compact.
+\end{example*}
+
+The general proof has the same two parts: find the limit in each coordinate, then
+put the coordinates together. In a factor $X_i$ with more than two points, the
+digit $c_i$ is replaced by the limit of the image of $\mathcal U$ in $X_i$.
+
 Let $(X_i)_{i\in I}$ be topological spaces and $X=\prod_iX_i$ their product,
 with the product topology and the projections $\pi_i\colon X\to X_i$
 (\cref{products:def:product}). A net converges in $X$ exactly when each of
 its coordinates converges (\cref{products:thm:universal}). The same holds
 for filters, the coordinates of a filter $\mathcal F$ being its images
-$(\pi_i)_*\mathcal F$.
+$(\pi_i)_*\mathcal F$. For two factors the reason is short. A basic
+neighbourhood of $(x_1,x_2)$ is a rectangle
+\[
+  U_1\times U_2=(U_1\times X_2)\cap(X_1\times U_2)
+  =\pi_1^{-1}(U_1)\cap\pi_2^{-1}(U_2),
+\]
+the intersection of two strips. A filter contains the rectangle if and only if it
+contains both strips, that is, $U_1\in(\pi_1)_*\mathcal F$ and
+$U_2\in(\pi_2)_*\mathcal F$.
 
 \begin{lemma}[Convergence in products]
 \label{compactness:lem:product-filters}
@@ -1186,16 +1346,14 @@ $X_j=\pi_j(X)$ is compact.
 ``Non-empty'' is needed: $\varnothing\times\R=\varnothing$ is compact and
 $\R$ is not.
 
-\begin{example}
+\begin{example}[Compact products]
 \label{compactness:ex:tychonoff}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item The Hilbert cube $[0,1]^\N$, the Cantor space $\{0,1\}^\N$ and
         $[0,1]^I$ for any set $I$ are compact, as products of the compact
-        spaces $[0,1]$ and $\{0,1\}$. (The Cantor space is homeomorphic to
-        the Cantor set by $x\mapsto\sum_k2x_k3^{-k}$, a fact we do not
-        prove: Garling, \emph{A Course in Mathematical Analysis}, Vol.~II,
-        Section~13.3.)
+        spaces $[0,1]$ and $\{0,1\}$. The proposition after this example
+        explains the name of the Cantor space.
   \item \emph{Bounded functions with pointwise convergence.} Let $I$ be a
         set. The functions $f\colon I\to[-1,1]$ are the points of the
         product $[-1,1]^I$, which is compact by Tychonoff's theorem. Its
@@ -1226,11 +1384,68 @@ $\R$ is not.
 \end{enumerate}
 \end{example}
 
+\begin{proposition*}[The Cantor space and the Cantor set]
+\pagelabel{compactness:prop:cantor}
+Let $K\subset[0,1]$ be the Cantor set (\cref{closure-interior:def:cantor}). The
+map
+\[
+  \phi\colon\{0,1\}^\N\to\R,\qquad\phi(x)=\sum_{k=1}^\infty\frac{2x_k}{3^k},
+\]
+is a homeomorphism of $\{0,1\}^\N$ onto $K$.
+\end{proposition*}
+
+\begin{proof}
+For $x\in\{0,1\}^\N$ and $n\ge0$ let $u_n(x)=\sum_{k=1}^n\frac{2x_k}{3^k}$. The
+rest of the series satisfies
+\[
+  0\le\sum_{k=n+1}^\infty\frac{2x_k}{3^k}\le\sum_{k=n+1}^\infty\frac2{3^k}
+  =3^{-n};\qquad\text{so}\qquad
+  \phi(x)\in J_n(x)=[u_n(x),u_n(x)+3^{-n}] .
+\]
+
+\emph{The intervals $J_n(x)$ are the intervals of the stage $I_n$.} For $n=0$,
+$J_0(x)=[0,1]$. An interval $[u,u+3^{-n}]$ of $I_n$ gives the two intervals
+$[u,u+3^{-n-1}]$ and $[u+2\cdot3^{-n-1},u+3^{-n}]$ of $I_{n+1}$
+(\cref{closure-interior:def:cantor-stages}); for $u=u_n(x)$ they are
+$J_{n+1}(x)$ with $x_{n+1}=0$ and with $x_{n+1}=1$. By induction on $n$, the claim
+holds for every $n$.
+
+\emph{$\phi$ takes its values in $K$.} For every $n$, $\phi(x)\in J_n(x)\subset
+I_n$; so $\phi(x)\in\bigcap_nI_n=K$.
+
+\emph{$\phi$ is continuous.} Let $x\in\{0,1\}^\N$ and $\eps>0$, and choose $n$
+with $3^{-n}<\eps$. The points $z$ with $z_k=x_k$ for $k\le n$ form a
+neighbourhood of $x$; they satisfy $J_n(z)=J_n(x)$, so $\phi(z)$ and $\phi(x)$ lie
+in one interval of length $3^{-n}$, and $\abs{\phi(z)-\phi(x)}\le3^{-n}<\eps$.
+
+\emph{$\phi$ is injective.} Let $x\ne y$, let $n$ be the first index with
+$x_n\ne y_n$, and let $x_n=0$, $y_n=1$ (otherwise exchange $x$ and $y$). Then
+$u_n(y)=u_n(x)+2\cdot3^{-n}$, and
+\[
+  \phi(x)\le u_n(x)+3^{-n}<u_n(x)+2\cdot3^{-n}=u_n(y)\le\phi(y) .
+\]
+
+\emph{$\phi$ is onto $K$.} Let $t\in K$. For every $n$, $t$ lies in an interval of
+$I_n$, that is, in some $J_n(x)$; and $\phi(x)\in J_n(x)$, so
+$\abs{t-\phi(x)}\le3^{-n}$. Hence $t$ is in the closure of the image of $\phi$.
+This image is compact, as a continuous image of the compact space
+$\{0,1\}^\N$ (\cref{compactness:prop:basic}~(ii)), hence closed in $\R$
+(\cref{compactness:prop:separate}~(i)); therefore $t$ is in the image.
+
+\emph{Conclusion.} $\phi$ is a continuous bijection of the compact space
+$\{0,1\}^\N$ onto the Hausdorff space $K$; therefore, by
+\cref{compactness:thm:closed-map}~(i), $\phi$ is a homeomorphism.
+\end{proof}
+
+For example, $x=(1,0,0,\dots)$ goes to $\frac23$, and $x=(0,1,1,1,\dots)$ to
+$\sum_{k\ge2}\frac2{3^k}=\frac13$: the two end points of the first gap.
+
 \begin{mlthread}[Why regularized losses have minimizers]
 Gradient descent looks for a minimizer of a continuous loss $\mathcal
-L\colon\R^p\to[0,\infty)$, but a continuous function on a non-compact space need not have
-one: logistic regression on linearly separable data has a loss that decreases to
-$0$ along a ray, with no minimizer. Adding a penalty $\lambda\norm\theta^2$,
+L\colon\R^p\to[0,\infty)$. On the non-compact space $\R^p$ some continuous
+functions have one, like $\theta\mapsto\norm\theta^2$, and others do not:
+logistic regression on linearly separable data has a loss that decreases to $0$
+along a ray, with no minimizer. Adding a penalty $\lambda\norm\theta^2$,
 $\lambda>0$, makes the sublevel sets $\{\mathcal L+\lambda\norm\cdot^2\le c\}$ closed and
 bounded, hence compact, and a minimizer exists
 (\cref{compactness:exr:coercive}). Tychonoff's theorem appears in learning
@@ -1266,6 +1481,11 @@ agree, by the next proposition.
 Let $X$ be a locally compact Hausdorff space, $x\in X$ and $N$ a neighbourhood
 of $x$. Then $N$ contains a compact neighbourhood of $x$.
 \end{proposition*}
+
+In $\R$ this is seen at once: $N$ contains some $(x-\eps,x+\eps)$, hence the
+compact interval $[x-\frac\eps2,x+\frac\eps2]$. In general there is no radius to
+divide by two; the proof starts from a compact neighbourhood $K$ and removes from
+$K$, by an open set, the part that is outside $N$.
 
 \begin{proof}
 Let $K$ be a compact neighbourhood of $x$. Then $K\cap N$ is a neighbourhood of
@@ -1343,7 +1563,11 @@ compact: this is the proposition ``Local compactness by open neighbourhoods''
 \end{enumerate}
 \end{example*}
 
-To compactify a space $X$ we add one new point $\infty$, and decide that the
+The line $\R$ fails to be compact because sequences can run away at its two ends.
+Bend the line into a circle from which one point is missing: both ends now
+approach the missing point, and when we put this point in, we get the circle,
+which is compact. The definition below does the same for every space, without a
+drawing. To compactify a space $X$ we add one new point $\infty$, and decide that the
 open neighbourhoods of $\infty$ are the complements of the closed compact
 subsets of $X$: a net in $X$ tends to $\infty$ when, for each closed compact
 set $K$, it is eventually outside $K$.
@@ -1560,7 +1784,7 @@ set $\{1,2,3\}$ (blue points); its points are red.}
 \label{compactness:fig:alexandroff-n}
 \end{figure}
 
-\begin{example}
+\begin{example}[Some one-point compactifications]
 \label{compactness:ex:alexandroff}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
@@ -1655,8 +1879,19 @@ lemma 5.35), and compact sets in Hausdorff spaces (6.6--6.9, 6.23).
 
 \begin{exercise}[Cofinite and cocountable]
 \label{compactness:exr:cofinite}
-Show that every subset of a cofinite space is compact, and that the compact
-subsets of $\R$ with the cocountable topology are the finite sets.
+\begin{enumerate}[label=(\alph*)]
+  \item Let $\tau\subset\tau'$ be two topologies on a set $X$. Show that a
+        subset of $X$ that is compact for $\tau'$ is compact for $\tau$: with
+        fewer open sets there are more compact sets.
+  \item Show that the compact subsets of $\R$ with the cocountable topology are
+        the finite sets.
+  \item Compare the cofinite, usual, cocountable and discrete topologies of
+        $\R$: which ones are contained in which? For each of the four, say
+        whether $\R$, $[0,1]$ and $\{\frac1n:n\in\N\}$ are compact, and find (a)
+        again in the answers.
+\end{enumerate}
+\hint{for (b), let $a_1,a_2,\dots$ be distinct points of an infinite set $K$, and
+$C$ the set of these points; use the open sets $(\R\setminus C)\cup\{a_n\}$.}
 \end{exercise}
 
 \begin{exercise}[Intersections of compact sets]
@@ -1665,6 +1900,8 @@ Show that in a Hausdorff space, the intersection of a non-empty family of
 compact sets is compact.
 Using the line with two origins (\cref{quotients:exr:two-origins}), show
 that this fails without the Hausdorff property.
+\hint{for the first part, compact sets are closed. For the second, take the two
+copies of $[-1,1]$.}
 \end{exercise}
 
 \begin{exercise}[Compact subsets of the Sorgenfrey line]
@@ -1680,6 +1917,7 @@ $\eps_x>0$.}
 \label{compactness:exr:minimal}
 Let $\tau\subset\tau'$ be topologies on $X$ with $(X,\tau')$ compact and
 $(X,\tau)$ Hausdorff. Show that $\tau=\tau'$.
+\hint{consider the identity map from $(X,\tau')$ to $(X,\tau)$.}
 \end{exercise}
 
 \begin{exercise}[The tube lemma and closed graphs]
@@ -1693,18 +1931,27 @@ Let $Y$ be compact.
   \item Let $Y$ also be Hausdorff. Show that $f\colon X\to Y$ is continuous if
         and only if its graph is closed in $X\times Y$.
 \end{enumerate}
+\hint{for (a), choose for each $y\in Y$ a product $U_y\times V_y\subset W$ of
+open sets that contains $(x,y)$, and use the compactness of $Y$. For (b), write
+$f^{-1}(C)$ as the projection of a part of the graph.}
 \end{exercise}
 
 \begin{exercise}[Unique cluster points]
 \label{compactness:exr:unique-cluster}
 Show that a net in a compact space with exactly one cluster point $x$
-converges to $x$.
+converges to $x$. Give a sequence in $\R$ with exactly one cluster point that
+does not converge.
+\hint{if the net does not converge to $x$, it is outside some open neighbourhood
+$N$ of $x$ for arbitrarily large indices. Look for a cluster point in the
+compact set $X\setminus N$.}
 \end{exercise}
 
 \begin{exercise}[One-point compactifications]
 \label{compactness:exr:alexandroff}
 Show that $(0,1)^*$ is homeomorphic to the circle $S^1$ and $[0,1)^*$ to
 $[0,1]$.
+\hint{use \cref{compactness:thm:alexandroff}~(iii); for the circle, start from
+$t\mapsto(\cos2\pi t,\sin2\pi t)$.}
 \end{exercise}
 
 \begin{exercise}[Coercive functions]
@@ -1713,4 +1960,6 @@ Let $f\colon\R^n\to\R$ be continuous with $f(x)\to\infty$ as
 $\norm x\to\infty$. Show that $f$ attains its minimum. Deduce that
 $\theta\mapsto\mathcal L(\theta)+\lambda\norm\theta^2$ has a minimizer when
 $\mathcal L\ge0$ is continuous and $\lambda>0$.
+\hint{outside a large closed ball, $f$ is larger than its value at a chosen
+point.}
 \end{exercise}
