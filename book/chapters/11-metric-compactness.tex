@@ -115,24 +115,26 @@ Lebesgue number of this cover.
   \draw[thick] (0,0) rectangle (4,2.5);
   \node[font=\small,anchor=north east] at (4,2.5) {$X$};
   % tools/figure_data.py checks that r = 0.28 is a Lebesgue number
-  \draw[bookaccent,thick,fill=bookaccent,fill opacity=0.08] (0.55,0.6) circle
+  \draw[bookaccent,thick,dashed,fill=bookaccent,fill opacity=0.08] (0.55,0.6) circle
   (1.25);
-  \draw[bookdef,thick,fill=bookdef,fill opacity=0.08] (2,1.85) circle (1.25);
-  \draw[bookexample,thick,fill=bookexample,fill opacity=0.08] (3.35,0.65)
+  \draw[bookdef,thick,dashed,fill=bookdef,fill opacity=0.08] (2,1.85) circle (1.25);
+  \draw[bookexample,thick,dashed,fill=bookexample,fill opacity=0.08] (3.35,0.65)
   circle (1.25);
-  \draw[bookkey,thick,fill=bookkey,fill opacity=0.08] (0.6,1.95) circle (1.2);
-  \draw[bookpitfall,thick,fill=bookpitfall,fill opacity=0.08] (3.4,1.95) circle
+  \draw[bookkey,thick,dashed,fill=bookkey,fill opacity=0.08] (0.6,1.95) circle (1.2);
+  \draw[bookpitfall,thick,dashed,fill=bookpitfall,fill opacity=0.08] (3.4,1.95) circle
   (1.2);
-  \draw[bookaccent!60!black,thick,fill=bookaccent!40,fill opacity=0.08]
+  \draw[bookaccent!60!black,thick,dashed,fill=bookaccent!40,fill opacity=0.08]
   (1.95,0.55) circle (1.2);
   \foreach \c in {(1.25,1.05),(2.6,0.45),(3.55,1.9),(0.35,1.7)} {
-    \fill[black] \c circle (0.9pt); \draw[very thick] \c circle (0.28);}
-  \draw[<->] (1.25,1.05) -- ++(0.28,0) node[right,font=\scriptsize] {$r$};
+    \fill[black] \c circle (0.9pt); \draw[thick,densely dashed] \c circle (0.28);}
+  \draw (2.6,0.45) -- ++(0.28,0) node[right,font=\small] {$r$};
 \end{tikzpicture}
 \caption{A Lebesgue number (\cref{metric-compactness:lem:lebesgue}). The open
-discs (coloured) cover the rectangle $X$. For the radius $r$ drawn, every ball of radius $r$ about a point of $X$ (four are drawn, in black) lies
-entirely inside one of the discs, wherever its centre is, even near the
-places where the discs overlap.}
+discs (coloured) cover the rectangle $X$: their parts inside $X$ form an open
+cover of $X$. For the radius $r$ drawn, every ball of radius $r$ about a point
+of $X$ (four are drawn, in black) lies entirely inside one of the discs,
+wherever its centre is, even near the places where the discs overlap. The
+dashed circles are not part of the open discs and balls.}
 \label{metric-compactness:fig:lebesgue}
 \end{figure}
 
@@ -235,6 +237,8 @@ metric to one with the same open sets.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=9cm,y=0.55cm]
+  \draw[dashed,bookpitfall] (0,-1.3) -- (0,-9.5) node[below,font=\small] {$0$};
+  \draw[dashed] (1,-1.3) -- (1,-9.5) node[below,font=\small] {$1$};
 \foreach \n in {2,...,6} {
   \draw[line width=2.2pt,bookaccent] ({1/\n},-\n) -- (1,-\n);
   \draw[bookaccent,fill=white,thick] ({1/\n},-\n) circle (2.4pt);
@@ -245,8 +249,6 @@ metric to one with the same open sets.
   \draw[bookdef,fill=white,thick] (0,-8.8) circle (2.6pt);
   \fill[bookdef] (1,-8.8) circle (2.4pt);
   \node[left,font=\small,bookdef] at (-0.03,-8.8) {$(0,1]$};
-  \draw[dashed,bookpitfall] (0,-1.3) -- (0,-9.5) node[below,font=\small] {$0$};
-  \draw[dashed] (1,-1.3) -- (1,-9.5) node[below,font=\small] {$1$};
 \end{tikzpicture}
 \caption{The open cover of $(0,1]$ by the sets $(\frac1n,1]$, $n\ge2$
 (\cref{metric-compactness:ex:compact}~(c)). They increase, so finitely many
@@ -528,8 +530,8 @@ Compactness cannot be dropped in any of the statements.
   \node[bookdef,above,font=\small] at (axis cs:6,0.2) {$L$: $y=0$};
 \end{axis}
 \end{tikzpicture}
-\caption{Two disjoint closed sets at distance $0$: the branch $x>0$ of the
-hyperbola $H$ (blue) and the line $L$ (green). The vertical segments (red)
+\caption{Two disjoint closed sets at distance $0$: the hyperbola $H$ (blue)
+and the line $L$ (green), drawn for $x>0$ only. The vertical segments (red)
 from $(t,0)$ to $(t,\frac1t)$, drawn for $t=2,4,8$, have lengths
 $\frac12,\frac14,\frac18$: the distance between a point of $L$ and a point of
 $H$ can be made as small as we like, and it is never $0$. Neither set is
@@ -662,7 +664,7 @@ the plane.
     \fill[bookexample,opacity=0.35] (3.0,0.4) ellipse (1.3 and 1.6);
   \end{scope}
   \fill[bookpitfall] (a) circle (1.5pt) node[above right=-1pt,font=\small]
-  {$a$};
+  {$a_0$};
   \draw[bookpitfall] (x) -- (a) node[midway,above,font=\small] {$r$};
   \node[bookaccent,font=\small] at (-2.75,2.35) {$\cball x{r+1}$};
   \node[bookexample!80!black,font=\small] at (2.25,-0.6) {$K$};
@@ -671,7 +673,7 @@ the plane.
 $r=\dist(x,A)$ (dashed circle), the part $K$ of $A$ inside the closed ball
 $\cball x{r+1}$ (darker) is closed and bounded, hence compact in a proper space.
 Points of $A$ outside $K$ are too far to matter, and the continuous function
-$d(x,\cdot)$ attains its minimum on $K$ at a nearest point $a$.}
+$d(x,\cdot)$ attains its minimum on $K$ at a nearest point $a_0$.}
 \label{metric-compactness:fig:nearest}
 \end{figure}
 
@@ -979,7 +981,7 @@ $\dist(x,W)\ge\theta$.
 a line. For $z\notin W$ at distance $\delta$ from $W$, any $w\in W$ with
 $\norm{z-w}\le\frac\delta\theta$ gives a unit vector $x$ (the direction of
 $z-w$) whose
-distance to $W$ (dashed) is $\frac\delta{\norm{z-w}}\ge\theta$. Here $p$ is the
+distance to $W$ (red, dashed) is $\frac\delta{\norm{z-w}}\ge\theta$. Here $p$ is the
 nearest point
 of $W$ to $z$; in infinite dimensions a nearest point may not exist, which is
 why the proof only asks $w$ to come close.}
@@ -1062,7 +1064,9 @@ and Bolzano--Weierstrass for compact spaces Theorem~9.2.3.
 compactness (Definition~4.1) and compactness (4.11), proves that subsets of
 $\R$ are sequentially compact iff closed and bounded (4.6), and that a
 metrizable space is compact iff it is sequentially compact (Theorem~4.18),
-via the ``tapioca lemma'' 4.17, their version of the Lebesgue number.
+via the ``tapioca lemma'' 4.17: a sequentially compact metric space is covered
+by finitely many balls of radius $\delta$, for each $\delta>0$, that is, it is
+totally bounded. They do not use a Lebesgue number.
 \end{sources}
 
 \begin{chaptersummary}
