@@ -25,7 +25,8 @@ Write $s_F=\sum_{i\in F}a_i$ for a finite set $F$ of indices.
 $s_G=s_F+\sum_{i\in G\setminus F}a_i\ge s_F$. Let $S=\sup_Fs_F$.
 
 Suppose $S<\infty$, and let $\eps>0$. By definition of the supremum there
-is a finite $F_0$ with $s_{F_0}>S-\eps$. For every finite $F\supset F_0$,
+is a finite $F_0$ with $s_{F_0}>S-\eps$. No $s_F$ is larger than $S$, so for
+every finite $F\supset F_0$,
 $S-\eps<s_{F_0}\le s_F\le S$, so $\abs{s_F-S}<\eps$. Hence the net converges
 to $S$.
 
@@ -42,15 +43,17 @@ $F_0=\{1,\dots,N\}$. For a finite $F\supset F_0$,
   \abs{s_F-s}=\Bigl|\sum_{n\notin F}a_n\Bigr|\le\sum_{n\notin F}\abs{a_n}
   \le\sum_{n>N}\abs{a_n}<\eps,
 \]
-because every $n\notin F$ satisfies $n>N$. So $s_F\to s$.
+because $s=\sum_{n\in F}a_n+\sum_{n\notin F}a_n$, and every $n\notin F$
+satisfies $n>N$. So $s_F\to s$.
 
 \emph{Real sequences, converse.} Suppose $s_F\to s$ but
 $\sum_n\abs{a_n}=\infty$. Write $a_n^+=\max\{a_n,0\}$ and
 $a_n^-=\max\{-a_n,0\}$, so that $\abs{a_n}=a_n^++a_n^-$; then $\sum_na_n^+$
 or $\sum_na_n^-$ is infinite. Suppose it is the first (in the other case,
 apply the argument to the sequence $(-a_n)$, whose net of partial sums
-converges to $-s$). Choose a finite $F_0$ with $\abs{s_F-s}<1$ for all
-finite $F\supset F_0$. Removing the finitely many indices of $F_0$ leaves
+converges to $-s$). The idea is that adding many indices with positive terms
+to a finite set of indices changes the sum by more than convergence allows.
+Choose a finite $F_0$ with $\abs{s_F-s}<1$ for all finite $F\supset F_0$. Removing the finitely many indices of $F_0$ leaves
 $\sum_{n\notin F_0}a_n^+=\infty$, so there is a finite set $G$, disjoint
 from $F_0$, of indices $n$ with $a_n>0$, such that $\sum_{n\in G}a_n>2$.
 Then
@@ -63,7 +66,7 @@ $\abs{s_{F_0\cup G}-s_{F_0}}<2$: a contradiction.
 So, for a real sequence, the net of finite partial sums converges if and
 only if the series converges absolutely. The alternating harmonic series
 $\sum(-1)^{n+1}/n$ converges as a series, but its net of finite partial sums
-does not converge.
+does not converge, because $\sum\frac1n=\infty$.
 
 % ---------------------------------------------------------------------
 \solution{convergence-nets:exr:subnet}
@@ -71,12 +74,17 @@ does not converge.
 transitive because $\le$ on $\N$ is. An upper bound of $(m,n)$ and
 $(m',n')$ is $(\max\{m,m'\},\max\{n,n'\})$.
 
-\emph{$h$ is cofinal.} Let $\alpha_0\in\N$, and $\beta_0=(\alpha_0,1)$. If
+\emph{$h$ is cofinal.} We must show that, for every $\alpha_0\in\N$, there is
+$\beta_0\in E$ with $h(\beta)\ge\alpha_0$ for all $\beta\ge\beta_0$. Let
+$\alpha_0\in\N$, and $\beta_0=(\alpha_0,1)$. If
 $(m,n)\ge(\alpha_0,1)$, then $m\ge\alpha_0$ and $n\ge1$, so
 $h(m,n)=m+n\ge\alpha_0+1\ge\alpha_0$.
 
 So $(x_{m+n})_{(m,n)\in E}$ is a subnet of $(x_n)$
 (Definition~\ref*{book-convergence-nets:def:subnet}).
+For $x_n=\frac1n$, for instance, this subnet is
+$x_{h(m,n)}=\frac1{m+n}$, with the values $\frac12$ at $(1,1)$ and $\frac13$ at
+$(1,2)$ and at $(2,1)$.
 
 \emph{Not a subsequence.} A subsequence is indexed by $\N$ through a
 strictly increasing map $k\mapsto n_k$, which is injective. Here the index
@@ -104,7 +112,8 @@ closed, and an intersection of closed sets is closed.
 % ---------------------------------------------------------------------
 \solution{convergence-nets:exr:pointwise}
 For $t\in[0,1]$ and $V\subset\R$ open, write $W(t,V)=\{g\in X:g(t)\in V\}$.
-By Proposition~\ref*{book-bases-neighbourhoods:prop:subbase}, the finite
+These sets form a subbase of the topology of $X$. So, by
+Proposition~\ref*{book-bases-neighbourhoods:prop:subbase}, the finite
 intersections
 \[
   W(t_1,V_1)\cap\dots\cap W(t_k,V_k)
@@ -126,8 +135,10 @@ $B=W(t_1,V_1)\cap\dots\cap W(t_k,V_k)$ with $f\in B\subset N$ (if the basic
 set is $X$ itself, there is nothing to prove). So $f(t_j)\in V_j$ for
 $j=1,\dots,k$. For each $j$, as $f_\alpha(t_j)\to f(t_j)$ and $V_j$ is a
 neighbourhood of $f(t_j)$, there is $\alpha_j$ with $f_\alpha(t_j)\in V_j$
-for all $\alpha\ge\alpha_j$. Let $\alpha_0$ be an upper bound of
-$\alpha_1,\dots,\alpha_k$. For $\alpha\ge\alpha_0$, $f_\alpha(t_j)\in V_j$
+for all $\alpha\ge\alpha_j$. Let $\alpha_0$ be a common upper bound of
+$\alpha_1,\dots,\alpha_k$ (``Common upper bounds'',
+p.~\pageref*{book-convergence-nets:par:upper-bounds} of the book). For
+$\alpha\ge\alpha_0$, $f_\alpha(t_j)\in V_j$
 for every $j$, that is, $f_\alpha\in B\subset N$. Hence $f_\alpha\to f$ in
 $X$.
 
@@ -139,16 +150,19 @@ and $x\in B$ then $x\in A\cap B$; and if $x\in A\subset B$ then $x\in B$.
 
 \emph{$\mathcal F_x$ is an ultrafilter.} For every $A\subset X$, either
 $x\in A$ or $x\in X\setminus A$; so $A\in\mathcal F_x$ or $X\setminus
-A\in\mathcal F_x$. By Lemma~\ref*{book-convergence-nets:lem:ultrafilter},
-$\mathcal F_x$ is an ultrafilter. (Directly: if a filter $\mathcal G$
+A\in\mathcal F_x$. A filter with this property is an ultrafilter
+(Lemma~\ref*{book-convergence-nets:lem:ultrafilter}); hence $\mathcal F_x$ is
+an ultrafilter. (Directly: if a filter $\mathcal G$
 contained $\mathcal F_x$ and a set $A$ with $x\notin A$, it would contain
 $\{x\}\in\mathcal F_x$ and $A$, hence $A\cap\{x\}=\varnothing$, which is
 impossible.)
 
 \emph{Finite sets.} Let $\mathcal U$ be an ultrafilter on a finite set $X$,
-and let $M$ be the intersection of all the members of $\mathcal U$. There
-are finitely many members, so $M\in\mathcal U$; in particular
-$M\ne\varnothing$. Choose $x\in M$. By
+and let $M$ be the intersection of all the members of $\mathcal U$. A finite
+set has finitely many subsets, so $\mathcal U$ has finitely many members, and
+an intersection of finitely many members of a filter is a member (intersect
+them one after the other). So $M\in\mathcal U$; in particular
+$M\ne\varnothing$, because $\varnothing\notin\mathcal U$. Choose $x\in M$. By
 Lemma~\ref*{book-convergence-nets:lem:ultrafilter}, $\{x\}\in\mathcal U$ or
 $X\setminus\{x\}\in\mathcal U$. The second is impossible, because every
 member of $\mathcal U$ contains $M$, hence $x$. So $\{x\}\in\mathcal U$,

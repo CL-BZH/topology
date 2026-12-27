@@ -136,6 +136,11 @@ containing a tail $\{x_\alpha:\alpha\ge\alpha_0\}$) does
         discrete topology preserves convergent sequences (in both, the
         eventually constant ones) but is not continuous
         (\bk{convergence-nets:ex:fail}).
+  \item For a net $(x_\alpha)_{\alpha\in D}$, ``for all $\alpha\ge\alpha_0$''
+        does not mean ``for all indices except finitely many''. The net
+        $x_{(m,n)}=\frac1m+\frac1n$ on $\N\times\N$, ordered by $(m,n)\le(m',n')$
+        when $m\le m'$ and $n\le n'$, converges to $0$, although
+        $x_{(1,n)}>1$ for infinitely many indices $(1,n)$.
   \item Subnets are not subsequences: the index set can be larger than $\N$
         and the map $h$ of indices need not be injective. In every compact
         topological space every net has a convergent subnet, while some

@@ -12,8 +12,10 @@ the closure: in $\R$ with the cocountable topology, $0$ is in the closure of
 $\R\setminus\{0\}$, but no sequence of non-zero numbers converges to $0$.
 The first failure is cured by the Hausdorff condition. The second is cured
 in first countable spaces, where neighbourhoods can be listed in a sequence;
-in general, it is cured by replacing sequences with \emph{nets}, indexed by
-directed sets that can be as large as the neighbourhood systems require. Nets
+in general, it is cured by replacing sequences with \emph{nets}: families of
+points indexed not by $\N$ but by a set in which ``far enough'' still has a
+meaning (a \emph{directed set}), and which can be as large as the
+neighbourhood systems require. Nets
 are not exotic: the Riemann integral is the limit of a net of Riemann sums,
 and a sum $\sum_{i\in I}a_i$ over an arbitrary index set, such as the
 expansion of a vector in an orthonormal basis of an infinite-dimensional
@@ -38,6 +40,11 @@ You will learn:
 \label{convergence-nets:sec:sequences}
 % =====================================================================
 
+In a metric space, $x_n\to x$ means that $d(x_n,x)\to0$. A topological space
+has no distance, but Part~I also described convergence by open sets alone
+(\cref{convergence:prop:criteria}~(iv)). That description still makes sense;
+we take it as the definition.
+
 \begin{definition}[Convergent sequence]
 \label{convergence-nets:def:sequence}
 A sequence $(x_n)$ in a topological space $X$ \emph{converges} to $x$ if
@@ -49,9 +56,8 @@ for every $M\in\nbhd(x)$ there is $N\in\N$ with $x_n\in M$ for all $n\ge N$.
 It is enough to test the open sets containing $x$, or the members of a
 neighbourhood base at $x$: every neighbourhood of $x$ contains such a set,
 and a tail contained in the smaller set is contained in the neighbourhood.
-In a metric space, ``every open set containing $x$ contains a tail'' is the
-convergence of \cref{ch:convergence}
-(\cref{convergence:prop:criteria}~(iv)).
+In a metric space, the definition therefore gives the convergence of
+\cref{ch:convergence}.
 
 \begin{example}[Strange limits]
 \label{convergence-nets:ex:limits}
@@ -157,8 +163,10 @@ neighbourhood of $x$, so there is $n_0$ with $x_n\in f^{-1}(N)$, that is,
 $f(x_n)\in N$, for all $n\ge n_0$. Hence $f(x_n)\to f(x)$.
 \end{proof}
 
-The converses are what can fail. They hold when neighbourhoods can be
-listed in a sequence.
+The converses can fail (\cref{convergence-nets:ex:fail}): a point of $\cl A$
+need not be the limit of a sequence in $A$, and a map that respects the limits
+of all sequences need not be continuous. They hold when the neighbourhoods of
+each point can be listed in a sequence.
 
 \begin{theorem}[Sequences suffice in first countable spaces]
 \label{convergence-nets:thm:first-countable}
@@ -173,6 +181,11 @@ any topological space.
 \end{theorem}
 
 \begin{proof}
+Both converses need a sequence that converges to a given point $x$ and avoids
+a given set. The idea is to take its $k$-th term in the $k$-th set of a
+\emph{decreasing} neighbourhood base at $x$ (in a metric space, in the ball
+$\ball x{\frac1k}$).
+
 \emph{A decreasing neighbourhood base.} Let $x\in X$, and let
 $N_1,N_2,\dots$ be a countable neighbourhood base at $x$ (if it is finite,
 repeat its last member). Put $M_k=N_1\cap\dots\cap N_k$. Each $M_k$ is a
@@ -234,11 +247,13 @@ $f(x_k)\not\to f(y)$.
 
 Every metric space is first countable
 (\cref{bases-neighbourhoods:thm:metric}), so the theorem contains the
-sequential descriptions of closure and continuity of Part~I. Without a
-countable neighbourhood base, the same choice of one point in each
-neighbourhood still makes sense, but the points are indexed by the
-neighbourhoods themselves and no longer by $\N$: this is a net
-(\cref{convergence-nets:sec:nets}).
+sequential descriptions of closure and continuity of Part~I. It also applies
+to spaces without a metric, such as the Sorgenfrey line $\R_\ell$
+(\cref{bases-neighbourhoods:thm:sorgenfrey}). There, $0$ is in the closure of
+$(0,1)$, and it is the limit of the sequence $x_n=\frac1{n+1}$ in $(0,1)$: the
+basic neighbourhood $[0,\frac1k)$ contains $x_n$ for all $n\ge k$. The point $1$
+is not in the closure of $(0,1)$, because the open set $[1,2)$ does not meet
+$(0,1)$; so no sequence in $(0,1)$ converges to $1$ in $\R_\ell$.
 
 \begin{example}[Sequences fail]
 \label{convergence-nets:ex:fail}
@@ -257,7 +272,7 @@ and the countable sets.
         the eventually constant ones, with the same limits; so $f(x_n)\to
         f(x)$ whenever $x_n\to x$. But $f$ is not continuous: $\{0\}$ is
         open in $Y$, and $f^{-1}(\{0\})=\{0\}$ is not open in $X$, its
-        complement being uncountable. So (ii) fails in $X$.
+        complement being uncountable. So (ii) fails.
 \end{enumerate}
 By \cref{convergence-nets:thm:first-countable}, $X$ is not first countable.
 \end{example}
@@ -266,6 +281,27 @@ By \cref{convergence-nets:thm:first-countable}, $X$ is not first countable.
 \section{Nets}
 \label{convergence-nets:sec:nets}
 % =====================================================================
+
+In $\R$ with the cocountable topology, $0$ is in the closure of
+$A=\R\setminus\{0\}$, and no sequence $(x_n)$ in $A$ converges to $0$
+(\cref{convergence-nets:ex:fail}). The reason is that a sequence has only
+countably many terms: the set $\R\setminus\{x_n:n\in\N\}$ is an open set
+containing $0$, and it contains no term at all. Sequences are too short for
+this space.
+
+Yet every neighbourhood $N$ of $0$ meets $A$. So we can choose a point $x_N\in
+N\cap A$ in \emph{each} neighbourhood, as we did in the sets $M_k$ in the
+proof of \cref{convergence-nets:thm:first-countable}. This gives a family of
+points indexed by the neighbourhoods of $0$, and no longer by $\N$. To say
+that such a family converges, we need two things from the set of indices:
+\begin{itemize}
+  \item a meaning for ``the index $M$ is further than the index $N$''; here,
+        $M\subset N$;
+  \item for any two indices, an index further than both; here, $N\cap M$. The
+        proof of \cref{convergence-nets:prop:hausdorff-unique} used
+        $\max\{N_1,N_2\}$ in this way, to satisfy two conditions at once.
+\end{itemize}
+The next definition keeps these two properties of $\N$ and drops the others.
 
 \begin{definition}[Directed set, net]
 \label{convergence-nets:def:net}
@@ -279,12 +315,66 @@ neighbourhood $N$ of $x$ there is $\alpha_0\in D$ with $x_\alpha\in N$ for
 all $\alpha\ge\alpha_0$ (``eventually in $N$'').
 \end{definition}
 
-We write $\beta\ge\alpha$ for $\alpha\le\beta$. The relation need not be a
-total order: two indices may be incomparable (as the sets $\{1\}$ and
-$\{2\}$ in \cref{convergence-nets:ex:nets}~(c)), and
-$\alpha\le\beta\le\alpha$
-does not force $\alpha=\beta$. What replaces ``$n$ large'' is ``$\alpha$
-beyond some $\alpha_0$'', and the upper bounds make this usable.
+We write $\beta\ge\alpha$ for $\alpha\le\beta$, and say that $\beta$ is
+\emph{beyond} $\alpha$. What replaces ``$n$ large'' is ``$\alpha$ beyond some
+$\alpha_0$''. The relation need not be a total order: two indices may be
+incomparable, as in the next example. Also, $\alpha\le\beta\le\alpha$ does not
+force $\alpha=\beta$ (\cref{convergence-nets:ex:nets}~(d) has such indices).
+
+\begin{example*}[A net that is not a sequence]
+\pagelabel{convergence-nets:ex:grid}
+Let $D=\N\times\N$, with $(m,n)\le(m',n')$ when $m\le m'$ and $n\le n'$. The
+relation is reflexive and transitive because $\le$ on $\N$ is. The indices
+$(1,2)$ and $(2,1)$ are not comparable; $(2,2)$ is an upper bound of both, and
+in general $(\max\{m,m'\},\max\{n,n'\})$ is an upper bound of $(m,n)$ and
+$(m',n')$. So $D$ is directed. Consider the net of real numbers
+\[
+  x_{(m,n)}=\frac1m+\frac1n ,\qquad\text{for instance}\quad
+  x_{(1,1)}=2,\quad x_{(1,2)}=x_{(2,1)}=\frac32,\quad x_{(3,3)}=\frac23 .
+\]
+
+\begin{keeptogether}
+This net converges to $0$. Let $N$ be a neighbourhood of $0$ in $\R$; it
+contains $(-\eps,\eps)$ for some $\eps>0$. We want $\frac1m+\frac1n<\eps$, and
+it is enough that both fractions are less than $\frac\eps2$; so choose $k\in\N$
+with $k>\frac2\eps$, and $\alpha_0=(k,k)$. For $(m,n)\ge(k,k)$,
+$0<\frac1m+\frac1n\le\frac2k<\eps$, hence $x_{(m,n)}\in N$. For $\eps=1$, the
+choice $k=3$ is shown in \cref{convergence-nets:fig:grid}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=0.72cm]
+  \fill[bookdef!18] (2.5,2.5) rectangle (5.75,5.75);
+  \draw[bookdef,thick] (5.75,2.5) -- (2.5,2.5) -- (2.5,5.75);
+  \foreach \m in {1,...,5} {
+    \node[font=\small,gray] at (\m,0.25) {$\m$};
+    \node[font=\small,gray] at (0.35,\m) {$\m$};
+    \foreach \n in {1,...,5} {
+      \pgfmathsetmacro{\v}{1/\m+1/\n}
+      \node[font=\small] at (\m,\n)
+        {$\pgfmathprintnumber[fixed,fixed zerofill,precision=2]{\v}$};}}
+  \draw[->,gray] (0.6,0.55) -- (5.9,0.55) node[right,font=\small] {$m$};
+  \draw[->,gray] (0.6,0.55) -- (0.6,5.9) node[above,font=\small] {$n$};
+  \node[bookdef,font=\small,anchor=west] at (5.85,4) {$(m,n)\ge(3,3)$};
+\end{tikzpicture}
+\caption{The values $x_{(m,n)}=\frac1m+\frac1n$ for $m,n\le5$, rounded to two
+decimals, each written at the place of its index $(m,n)$. The indices beyond
+$(3,3)$ fill the green corner, which continues without end to the right and
+upwards; all the values there are at most $\frac23<1$.}
+\label{convergence-nets:fig:grid}
+\end{figure}
+\end{keeptogether}
+
+The infinitely many indices $(1,n)$ have $x_{(1,n)}=1+\frac1n>1$, and none of
+them is beyond $(3,3)$. So, for a net, ``for all $\alpha\ge\alpha_0$'' does not
+mean ``for all indices except finitely many'', as it does for a sequence.
+\end{example*}
+
+As for sequences, convergence of a net to $x$ can be tested on the open sets
+containing $x$, or on a neighbourhood base at $x$: each neighbourhood of $x$
+contains such a set. When several conditions must hold at the same time, the
+upper bounds do for a net what the maximum of several integers does for a
+sequence.
 
 \begin{proposition*}[Common upper bounds]
 \pagelabel{convergence-nets:par:upper-bounds}
@@ -306,8 +396,10 @@ $\alpha_j\le\gamma\le\alpha$, so $\alpha\ge\alpha_j$ by transitivity, and
 $P_j$ holds at $\alpha$, for each $j$.
 \end{proof}
 
-As for sequences, convergence can be tested on the open sets containing $x$,
-or on a neighbourhood base at $x$.
+\Needspace{14\baselineskip}
+\Cref{convergence-nets:fig:directed} shows two more directed sets: the
+neighbourhoods of a point, met at the start of this section, and the subsets of
+a finite set. Both are used in \cref{convergence-nets:ex:nets}.
 
 \begin{figure}[H]
 \noindent
@@ -367,6 +459,13 @@ bound of both.}
         $N_0$ of $x$, every $N\ge N_0$ satisfies $N\subset N_0$, so $x_N\in
         N\subset N_0$. (Choosing one point in every $N\in\nbhd(x)$ at the
         same time uses the axiom of choice, \cref{sets:sec:zorn}.)
+
+        In $\R$ with $x=0$, such a net can be written down. For
+        $N\in\nbhd(0)$, let $r_N$ be the supremum of the numbers $r\in(0,1]$
+        with $(-r,r)\subset N$, and $x_N=\frac12r_N$. Some $r>\frac12r_N$ has
+        $(-r,r)\subset N$, so $x_N\in N$. For $N=(-1,2)$, $r_N=1$ and
+        $x_N=\frac12$; for the smaller set $M=[-\frac15,\frac13)$,
+        $r_M=\frac15$ and $x_M=\frac1{10}$; and $M$ is beyond $N$.
   \item \emph{Finite subsets.} The finite subsets of a set $I$, ordered by
         inclusion; an upper bound of $F$ and $G$ is $F\cup G$
         (\cref{convergence-nets:fig:directed}, right, for $I=\{1,2,3\}$).
@@ -374,18 +473,24 @@ bound of both.}
         F}a_i$ form a net, and one defines $\sum_{i\in I}a_i=\lim_Fs_F$
         when it converges: $s_F\to s$ means that for every $\eps>0$ there
         is a finite $F_0$ with $\abs{s_F-s}<\eps$ for all finite $F\supset
-        F_0$. For instance, let $I=\N$ and $a_i=2^{-i}$. If $F\supset
-        F_0=\{1,\dots,k\}$, then
+        F_0$. If $I$ is finite, this is the ordinary sum: $F_0=I$ is the
+        largest index, and $F\supset I$ forces $s_F=s_I$.
+
+        For an infinite example, let $I=\N$ and $a_i=2^{-i}$. Then
+        $s_{\{1\}}=\frac12$,
+        $s_{\{2,4\}}=\frac14+\frac1{16}=\frac5{16}$ and
+        $s_{\{1,2,4\}}=\frac12+\frac14+\frac1{16}=\frac{13}{16}$. If $F$ is
+        finite and $F\supset F_0=\{1,\dots,k\}$, then
         $1-2^{-k}=s_{F_0}\le s_F\le\sum_{i\ge1}2^{-i}=1$, so
-        $\abs{s_F-1}\le2^{-k}$: the net converges to $1$. For $I=\N$ and
-        real $a_i$, the net converges if and only if
-        $\sum\abs{a_i}<\infty$
-        (\cref{convergence-nets:exr:unconditional}): the order of
-        summation plays no role in the net, and this is unconditional
-        convergence.
+        $\abs{s_F-1}\le2^{-k}$: the net converges to $1$.
+
+        For $I=\N$ and real $a_i$, the net converges if and only if
+        $\sum\abs{a_i}<\infty$ (\cref{convergence-nets:exr:unconditional}):
+        the order of summation plays no role in the net, and this is
+        unconditional convergence.
   \item \emph{Riemann sums.} Let $a<b$ and let $f\colon[a,b]\to\R$ be
-        bounded. A tagged
-        partition $P$ consists of points $a=p_0<p_1<\dots<p_k=b$ and tags
+        bounded. A \emph{tagged
+        partition} $P$ consists of points $a=p_0<p_1<\dots<p_k=b$ and tags
         $t_j\in[p_{j-1},p_j]$; its Riemann sum is
         $S(f,P)=\sum_{j=1}^kf(t_j)(p_j-p_{j-1})$, and its upper and lower
         sums $U(f,P)$, $L(f,P)$ are obtained by replacing $f(t_j)$ with the
@@ -395,7 +500,9 @@ bound of both.}
         different tagged partitions with the same points are each $\le$ the
         other). An upper bound of $P$ and $P'$ is any tagged partition
         whose points are those of $P$ and $P'$ together. Recall that
-        refining a partition increases $L$ and decreases $U$, and that $f$
+        refining a partition increases $L$ and decreases $U$ (on a smaller
+        interval the infimum is larger or equal, and the supremum smaller or
+        equal), and that $f$
         is integrable (in Darboux's sense) with integral $I$ when for every
         $\eps>0$ some partition has $U-L<\eps$, the number $I$ being then
         the only one with $L(f,P)\le I\le U(f,P)$ for all $P$.
@@ -432,8 +539,8 @@ bound of both.}
 \end{axis}
 \end{tikzpicture}
 \caption{Two terms of the net of Riemann sums of
-\cref{convergence-nets:ex:nets}~(d) for $f(x)=x^2$ on $[0,1]$, with midpoint tags. The partition $P'$ contains the
-points of $P$, so $P\le P'$ in the directed set. Further along the net the sums
+\cref{convergence-nets:ex:nets}~(d) for $f(x)=x^2$ on $[0,1]$, with midpoint
+tags. The partition $P'$ contains the points of $P$, so $P\le P'$ in the directed set. Further along the net the sums
 approach $\int_0^1x^2\,dx=\frac13$. The index set is not totally ordered: two
 partitions need not be comparable, but they always have a common refinement.}
 \label{convergence-nets:fig:riemann}
@@ -460,16 +567,24 @@ $\eps$; so $\abs{S(f,P)-I}<\eps$. Hence the net converges to $I$.
 
 Conversely, suppose that the net converges to $I$, and let $\eps>0$. There is
 $P_0$ with $\abs{S(f,P)-I}<\eps$ for all $P\ge P_0$. This applies to the
-points of $P_0$ with any choice of tags. The supremum of $S(f,P_0)$ over all
-choices of tags is $U(f,P_0)$, and the infimum is $L(f,P_0)$ (each tag varies
-in its own interval); so $I-\eps\le L(f,P_0)\le U(f,P_0)\le I+\eps$. Hence
+points $p_0<\dots<p_k$ of $P_0$ with any choice of tags. In
+$S(f,P_0)=\sum_{j=1}^kf(t_j)(p_j-p_{j-1})$, each tag $t_j$ varies in its own
+interval $[p_{j-1},p_j]$, independently of the others, and the lengths
+$p_j-p_{j-1}$ are positive. So the supremum of $S(f,P_0)$ over all choices of
+tags is obtained by replacing each $f(t_j)$ with its supremum: it is
+$U(f,P_0)$. Replacing each $f(t_j)$ with its infimum gives the infimum of
+$S(f,P_0)$, which is $L(f,P_0)$. Since $S(f,P_0)$ lies in
+$(I-\eps,I+\eps)$ for all choices of tags,
+$I-\eps\le L(f,P_0)\le U(f,P_0)\le I+\eps$. Hence
 $U(f,P_0)-L(f,P_0)\le2\eps$, and, $\eps$ being arbitrary, $f$ is integrable.
 Its integral lies in $[L(f,P_0),U(f,P_0)]\subset[I-\eps,I+\eps]$ for every
 $\eps>0$; therefore the integral is $I$.
 \end{proof}
 
 Nets do in every topological space what sequences do in first countable
-ones.
+ones. The proof is that of \cref{convergence-nets:thm:first-countable}, with
+one change: a point is chosen in every neighbourhood of $x$, and no longer in
+the sets $M_k$ of a list.
 
 \begin{theorem}[Nets characterize the topology]
 \label{convergence-nets:thm:nets}
@@ -526,7 +641,9 @@ $\alpha_2$ with $x_\alpha\in V$ for $\alpha\ge\alpha_2$. For an upper bound
 $\gamma$ of $\alpha_1$ and $\alpha_2$, $x_\gamma\in U\cap V=\varnothing$,
 which is impossible. Conversely, suppose $X$ is not Hausdorff: there are
 $x\ne y$ such that every open set containing $x$ meets every open set
-containing $y$; then every $N\in\nbhd(x)$ meets every $M\in\nbhd(y)$. Let
+containing $y$; then every $N\in\nbhd(x)$ meets every $M\in\nbhd(y)$. We
+want one net that comes close to $x$ and to $y$ at the same time; so its index
+is a pair, a neighbourhood of $x$ and a neighbourhood of $y$. Let
 \[
   D=\nbhd(x)\times\nbhd(y),\qquad
   (N,M)\le(N',M')\iff N'\subset N\text{ and }M'\subset M .
@@ -540,10 +657,36 @@ $M_0\in\nbhd(y)$, every $(N,M)\ge(X,M_0)$ has $M\subset M_0$, so
 $z_{(N,M)}\in M\subset M_0$. So this net has two distinct limits.
 \end{proof}
 
-In a Hausdorff space one may therefore write $\lim_\alpha x_\alpha=x$. The
-net built in the proof of (iv) is indexed by pairs of neighbourhoods. In $\R$
-with the cocountable topology no sequence can replace it: this space is not
-Hausdorff, but its convergent sequences have one limit only.
+In a Hausdorff space one may therefore write $\lim_\alpha x_\alpha=x$.
+
+\begin{example*}[The net that sequences could not replace]
+\pagelabel{convergence-nets:ex:cocountable-net}
+Let $X$ be $\R$ with the cocountable topology and $A=\R\setminus\{0\}$. Let $D$
+be the set of all countable subsets $C$ of $\R$, ordered by inclusion:
+$C\le C'$ when $C\subset C'$. An upper bound of $C$ and $C'$ is $C\cup C'$,
+which is countable; so $D$ is directed. For each $C\in D$, the set $C\cup\{0\}$
+is countable and $\R$ is not, so we can choose a real number
+$x_C\notin C\cup\{0\}$. This gives a net $(x_C)_{C\in D}$ in $A$: the further
+the index, the more points the net avoids.
+
+\emph{The net converges to every $x\in\R$.} Let $N$ be a neighbourhood of $x$.
+It contains an open set $U$ with $x\in U$, and $C_0=\R\setminus U$ is countable,
+that is, $C_0\in D$. For $C\ge C_0$, $x_C\notin C\supset C_0$, so $x_C\in
+U\subset N$.
+
+In particular, this net in $A$ converges to $0$, which no sequence in $A$ does
+(\cref{convergence-nets:ex:fail}~(a)). It also has more than one limit, so by
+\cref{convergence-nets:thm:nets}~(iv) the space $X$ is not Hausdorff; the
+sequences, which have at most one limit in $X$, could not show it.
+\end{example*}
+
+The sequence $x_n=(-1)^n(1-\frac1n)$ of real numbers has no limit, but its even
+terms approach $1$ and its odd terms approach $-1$. In Part~I such points were
+called cluster points, and defined as the limits of the subsequences
+(\cref{convergence:def:subsequence}). For nets, we need a notion that plays the
+role of the subsequence. A subsequence picks indices $n_1<n_2<\cdots$, that is,
+it uses a map $k\mapsto n_k$ from $\N$ to $\N$ that goes to infinity. A subnet
+may use another directed set in place of the first $\N$.
 
 \begin{definition}[Subnet, cluster point]
 \label{convergence-nets:def:subnet}
@@ -557,11 +700,80 @@ every $\alpha_0$ there is $\alpha\ge\alpha_0$ with $x_\alpha\in N$
 (``frequently in $N$'').
 \end{definition}
 
-Cofinal means that $h(\beta)$ goes beyond any given index of $D$ when
-$\beta$ is far enough in $E$; nothing else is asked of $h$, which need not
-be injective or increasing. A subsequence $(x_{n_k})$ of a sequence is a
-subnet, with $E=\N$ and $h(k)=n_k$: as $n_1<n_2<\cdots$ are integers,
-$n_k\ge k$, so $h(k)\ge m$ for all $k\ge m$.
+Cofinal means that $h(\beta)$ goes beyond any given index of $D$, and stays
+beyond it, when $\beta$ is far enough in $E$; nothing else is asked of $h$,
+which need not be injective or increasing. A subsequence $(x_{n_k})$ of a
+sequence is a subnet, with $E=\N$ and $h(k)=n_k$: as $n_1<n_2<\cdots$ are
+integers, $n_k\ge k$, so $h(k)\ge m$ for all $k\ge m$.
+
+\begin{example*}[Two subnets that are not subsequences]
+\pagelabel{convergence-nets:ex:subnets}
+Let $(x_n)$ be a sequence, that is, a net with $D=\N$.
+\begin{enumerate}[label=(\alph*)]
+  \item Let $E=\N$, and let $h$ exchange the integers two by two: $h(1)=2$,
+        $h(2)=1$, $h(3)=4$, $h(4)=3$, and so on. Then $h(k)\ge k-1$ for every
+        $k$, so $h(k)\ge m$ for all $k\ge m+1$, and $h$ is cofinal. The subnet
+        is $x_2,x_1,x_4,x_3,\dots$: the terms do not come in the order of a
+        subsequence.
+  \item Let $E=[1,\infty)$ with the order of $\R$, and let
+        $h(t)=\lfloor t\rfloor$, the largest integer $\le t$. If $t\ge m$
+        with $m\in\N$, then $\lfloor t\rfloor\ge m$; so $h$ is cofinal. The
+        subnet $(x_{\lfloor t\rfloor})_{t\ge1}$ has an uncountable index set,
+        and it takes the value $x_n$ on the whole interval $[n,n+1)$.
+\end{enumerate}
+
+\begin{keeptogether}
+\Cref{convergence-nets:fig:subnet} shows both subnets for the sequence
+$x_n=\frac1n$.
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}
+\begin{axis}[width=6.6cm,height=4.4cm,xmin=0,xmax=7.4,ymin=0,ymax=1.15,
+  axis lines=left,xtick={1,...,6},ytick={0.5,1},
+  tick label style={font=\scriptsize},xlabel={\small $k$},
+  title={\small (a) $x_{h(k)}$ with $h=2,1,4,3,\dots$}]
+  \addplot[only marks,mark=*,mark size=1.6pt,bookaccent] coordinates
+    {(1,1/2) (2,1) (3,1/4) (4,1/3) (5,1/6) (6,1/5)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=6.6cm,height=4.4cm,xmin=0,xmax=7.4,ymin=0,ymax=1.15,
+  axis lines=left,xtick={1,...,6},ytick={0.5,1},
+  tick label style={font=\scriptsize},xlabel={\small $t$},
+  title={\small (b) $x_{\lfloor t\rfloor}$ for $t\in[1,7)$}]
+  \foreach \n in {1,...,6} {
+    \edef\temp{\noexpand\draw[bookexample,very thick]
+      (axis cs:\n,1/\n) -- (axis cs:\n+1,1/\n);}\temp}
+  \addplot[only marks,mark=*,mark size=1.6pt,bookaccent,samples at={1,...,6}]
+    {1/x};
+\end{axis}
+\end{tikzpicture}
+\caption{The two subnets of the sequence $x_n=\frac1n$. Left: the terms
+exchanged two by two, $\frac12,1,\frac14,\frac13,\frac16,\frac15$. Right: one
+value for each real $t\ge1$; the orange segments are the values
+$x_{\lfloor t\rfloor}$, the blue points the terms of the sequence. Both subnets
+converge to $0$, like the sequence.}
+\label{convergence-nets:fig:subnet}
+\end{figure}
+\end{keeptogether}
+\end{example*}
+
+\begin{remark*}[The word ``cofinal'']
+\pagelabel{convergence-nets:rem:cofinal}
+Often, a map $h\colon E\to D$ is already called cofinal when, for every
+$\alpha_0\in D$, \emph{one} $\beta_0\in E$ has $h(\beta_0)\ge\alpha_0$. The
+definition above is stronger: \emph{all} $\beta\ge\beta_0$ must have
+$h(\beta)\ge\alpha_0$. If $h$ is increasing ($\beta\le\beta'$ implies
+$h(\beta)\le h(\beta')$), the two conditions agree, since
+$h(\beta)\ge h(\beta_0)\ge\alpha_0$ for $\beta\ge\beta_0$. This is the case when
+$E$ is a subset of $D$ with the order of $D$, and $h(\beta)=\beta$. In general
+the weaker condition is not enough. Let $D=E=\N$, $h(k)=k$ for $k$ even and
+$h(k)=1$ for $k$ odd: some value of $h$ is beyond any given $m$, but $h$ comes
+back to $1$ for ever. For $x_n=\frac1n$, the family $x_{h(1)},x_{h(2)},\dots$ is
+$1,\frac12,1,\frac14,1,\frac16,\dots$, and does not converge to $0$, although
+$x_n\to0$. The strong condition is what makes the next result true.
+\end{remark*}
 
 \begin{proposition*}[A limit is a cluster point, and the limit of every
 subnet]
@@ -582,7 +794,18 @@ the subnet converges to $x$.
 \end{proof}
 
 ``Frequently in $N$'' is weaker than ``eventually in $N$'': a cluster point
-need not be a limit, as the sequence $x_n=(-1)^n(1-\frac1n)$ shows.
+need not be a limit. Take the sequence $x_n=(-1)^n(1-\frac1n)$. The even terms
+$x_{2k}=1-\frac1{2k}$ lie in $(1-\eps,1+\eps)$ as soon as $\frac1{2k}<\eps$, so
+every neighbourhood of $1$ contains $x_n$ for arbitrarily large $n$: the point
+$1$ is a cluster point. The odd terms $x_{2k+1}=-1+\frac1{2k+1}$ lie in
+$(-1-\eps,-1+\eps)$ as soon as $\frac1{2k+1}<\eps$, so $-1$ is a cluster
+point too. The sequence does not converge: a limit $x$ would have the
+neighbourhood $(x-\frac14,x+\frac14)$, of length $\frac12$, which cannot contain
+both $x_{2k}\ge\frac12$ and $x_{2k+1}<-\frac12$ (true for all $k\ge1$).
+
+\Needspace{15\baselineskip}
+\Cref{convergence-nets:fig:cluster} shows the first twenty terms, with a
+neighbourhood of each of the two cluster points.
 
 \begin{figure}[H]
 \centering
@@ -607,17 +830,6 @@ points, and the sequence has no limit.}
 \label{convergence-nets:fig:cluster}
 \end{figure}
 
-For the sequence $x_n=(-1)^n(1-\frac1n)$ of
-\cref{convergence-nets:fig:cluster}, the even terms $x_{2k}=1-\frac1{2k}$
-lie in $(1-\eps,1+\eps)$ as soon as $\frac1{2k}<\eps$, so every
-neighbourhood of $1$ contains $x_n$ for arbitrarily large $n$: the point
-$1$ is a cluster point. The odd terms $x_{2k+1}=-1+\frac1{2k+1}$ lie in
-$(-1-\eps,-1+\eps)$ as soon as $\frac1{2k+1}<\eps$, so $-1$ is a cluster
-point too. The sequence does
-not converge: a limit $x$ would have the neighbourhood
-$(x-\frac14,x+\frac14)$, of length $\frac12$, which cannot contain both
-$x_{2k}\ge\frac12$ and $x_{2k+1}<-\frac12$ (true for all $k\ge1$).
-
 \begin{theorem}[Cluster points are limits of subnets]
 \label{convergence-nets:thm:cluster}
 Let $X$ be a topological space, $(x_\alpha)_{\alpha\in D}$ a net in $X$ and
@@ -641,8 +853,11 @@ and
   (\alpha,N)\le(\alpha',N')\iff\alpha\le\alpha'\text{ and }N'\subset N,
 \]
 with $h\colon E\to D$, $h(\alpha,N)=\alpha$. The idea is to index by pairs
-``an index, and a neighbourhood that the term at that index has already
-reached''.
+``an index, and a neighbourhood that contains the term at that index''. For
+the sequence $x_n=(-1)^n(1-\frac1n)$ and $x=1$, for instance,
+$(8,(\frac34,\frac54))\in E$ because $x_8=\frac78$, while no pair $(n,(0,2))$
+with $n$ odd is in $E$, because $x_n\le0$ for $n$ odd. Going further in $E$
+means a larger index \emph{and} a smaller neighbourhood of $x$.
 
 \emph{$E$ is directed.} It is non-empty: $(\alpha,X)\in E$ for every
 $\alpha\in D$. The relation is reflexive and transitive because $\le$ on
@@ -663,8 +878,10 @@ $x_{h(\alpha,M)}=x_\alpha\in M\subset N$.
 
 \begin{pitfall}[Subnets are not subsequences]
 A subnet of a sequence need not be a subsequence: its index set can be
-larger than $\N$, and $h$ need not be injective
-(\cref{convergence-nets:exr:subnet}). In a metric space, a cluster point
+larger than $\N$, and $h$ need not be increasing or injective (the example
+``Two subnets that are not subsequences'',
+p.~\pageref{convergence-nets:ex:subnets}, and
+\cref{convergence-nets:exr:subnet}). In a metric space, a cluster point
 of a sequence in the present sense is the limit of a subsequence, so the
 definition agrees with that of Part~I (\cref{convergence:thm:cluster},
 (ii)$\Rightarrow$(i)); in a general topological space
@@ -679,9 +896,17 @@ that have no convergent subsequence (\cref{compactness:ex:no-subsequence}).
 \label{convergence-nets:sec:filters}
 % =====================================================================
 
-A net converges to $x$ when every neighbourhood of $x$ contains one of its
-tails. Only the family of sets that contain a tail matters, not the indices.
-Filters keep that family and forget the net.
+A net $(x_\alpha)_{\alpha\in D}$ converges to $x$ when every neighbourhood of
+$x$ contains one of its tails $\{x_\alpha:\alpha\ge\alpha_0\}$. Only the family
+of the sets that contain a tail matters, not the indices. For the sequence
+$x_n=\frac1n$ in $\R$, this family contains $[0,\frac13]$, which contains the
+tail $\{x_n:n\ge3\}$, and it contains every interval $(-\eps,\eps)$ with
+$\eps>0$; it does not contain $(\frac14,1]$, where only $x_1,x_2,x_3$ lie. Three
+properties of the family are visible: the empty set contains no tail; if two
+sets contain a tail, so does their intersection, which contains the tail from
+the larger of the two starting indices on; and a set larger than a member is a
+member. Filters are the non-empty families with these three properties; the net
+is forgotten.
 
 \begin{definition}[Filter]
 \label{convergence-nets:def:filter}
@@ -696,24 +921,111 @@ $\nbhd(x)\subset\mathcal F$.
 
 A filter always contains $X$ (a superset of any of its members), and any
 two of its members meet, since their intersection is a member and
-$\varnothing$ is not.
+$\varnothing$ is not. One may think of the members of a filter as the subsets
+of $X$ that count as ``large''. A finite set shows what the three conditions
+ask.
+
+\begin{example*}[Filters on a set of three points]
+\pagelabel{convergence-nets:ex:three-points}
+Let $X=\{1,2,3\}$.
+\begin{enumerate}[label=(\alph*)]
+  \item The four sets that contain $1$ form a filter
+        $\mathcal F_1=\{\{1\},\{1,2\},\{1,3\},X\}$: $\varnothing$ does not
+        contain $1$; if $1\in A$ and $1\in B$, then $1\in A\cap B$; and a set
+        larger than $A$ contains $1$ if $A$ does. It is an ultrafilter: a
+        larger filter would contain a set $A$ with $1\notin A$ and also
+        $\{1\}$, hence $A\cap\{1\}=\varnothing$, which is excluded.
+  \item The family $\mathcal G=\{\{1,2\},X\}$ is a filter, and not an
+        ultrafilter: it is contained in $\mathcal F_1$, which is larger.
+        For the subset $\{1\}$, neither $\{1\}$ nor its complement $\{2,3\}$
+        is in $\mathcal G$: this filter leaves $\{1\}$ undecided.
+  \item The family of the sets with at least two elements is not a filter:
+        it contains $\{1,2\}$ and $\{2,3\}$, but not their intersection
+        $\{2\}$.
+\end{enumerate}
+
+\begin{keeptogether}
+\Cref{convergence-nets:fig:filters} shows the three families among the subsets
+of $X$.
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[x=1.15cm,y=0.9cm,every node/.style={font=\footnotesize,inner sep=2pt}]
+  \node (e) at (0,0) {$\varnothing$};
+  \node[fill=bookdef!25] (a) at (-1.2,1) {$\{1\}$};
+  \node (b) at (0,1) {$\{2\}$};
+  \node (c) at (1.2,1) {$\{3\}$};
+  \node[fill=bookdef!25] (ab) at (-1.2,2) {$\{1,2\}$};
+  \node[fill=bookdef!25] (ac) at (0,2) {$\{1,3\}$};
+  \node (bc) at (1.2,2) {$\{2,3\}$};
+  \node[fill=bookdef!25] (abc) at (0,3) {$\{1,2,3\}$};
+  \draw[gray] (e)--(a) (e)--(b) (e)--(c) (a)--(ab) (a)--(ac) (b)--(ab)
+    (b)--(bc) (c)--(ac) (c)--(bc) (ab)--(abc) (ac)--(abc) (bc)--(abc);
+  \node[font=\small] at (0,-0.8) {(a) $\mathcal F_1$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=1.15cm,y=0.9cm,every node/.style={font=\footnotesize,inner sep=2pt}]
+  \node (e) at (0,0) {$\varnothing$};
+  \node (a) at (-1.2,1) {$\{1\}$};
+  \node (b) at (0,1) {$\{2\}$};
+  \node (c) at (1.2,1) {$\{3\}$};
+  \node[fill=bookdef!25] (ab) at (-1.2,2) {$\{1,2\}$};
+  \node (ac) at (0,2) {$\{1,3\}$};
+  \node (bc) at (1.2,2) {$\{2,3\}$};
+  \node[fill=bookdef!25] (abc) at (0,3) {$\{1,2,3\}$};
+  \draw[gray] (e)--(a) (e)--(b) (e)--(c) (a)--(ab) (a)--(ac) (b)--(ab)
+    (b)--(bc) (c)--(ac) (c)--(bc) (ab)--(abc) (ac)--(abc) (bc)--(abc);
+  \node[font=\small] at (0,-0.8) {(b) $\mathcal G$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=1.15cm,y=0.9cm,every node/.style={font=\footnotesize,inner sep=2pt}]
+  \node (e) at (0,0) {$\varnothing$};
+  \node (a) at (-1.2,1) {$\{1\}$};
+  \node (b) at (0,1) {$\{2\}$};
+  \node (c) at (1.2,1) {$\{3\}$};
+  \node[fill=bookpitfall!22] (ab) at (-1.2,2) {$\{1,2\}$};
+  \node[fill=bookpitfall!22] (ac) at (0,2) {$\{1,3\}$};
+  \node[fill=bookpitfall!22] (bc) at (1.2,2) {$\{2,3\}$};
+  \node[fill=bookpitfall!22] (abc) at (0,3) {$\{1,2,3\}$};
+  \draw[gray] (e)--(a) (e)--(b) (e)--(c) (a)--(ab) (a)--(ac) (b)--(ab)
+    (b)--(bc) (c)--(ac) (c)--(bc) (ab)--(abc) (ac)--(abc) (bc)--(abc);
+  \node[font=\small] at (0,-0.8) {(c) not a filter};
+\end{tikzpicture}
+\caption{The subsets of $\{1,2,3\}$ (a line joins a set to a larger one above
+it) and three families of them. The green families are filters; the red one is
+not, because the intersections $\{1\}$, $\{2\}$, $\{3\}$ of two of its members
+are missing.}
+\label{convergence-nets:fig:filters}
+\end{figure}
+\end{keeptogether}
+\end{example*}
 
 \Needspace{7\baselineskip}
 \phantomsection\label{convergence-nets:par:three-filters}%
 \emph{Three filters.} On a set $X$:
 \begin{itemize}
-  \item for $x\in X$, the family $\mathcal F_x=\{A\subset X:x\in A\}$, the
-        \emph{principal filter} at $x$; in a topological space it converges
-        to $x$, since every neighbourhood of $x$ contains $x$;
-  \item on an infinite set $X$, the family of sets with finite complement
-        (the \emph{cofinite filter}): $X$ is one of them,
-        $\varnothing$ is not one of them because $X$ is infinite,
-        $X\setminus(A\cap B)=(X\setminus A)\cup(X\setminus B)$ is finite
-        when both complements are, and a superset of a set with finite
-        complement has a finite complement;
-  \item in a topological space, the family $\nbhd(x)$ of neighbourhoods of
-        a point $x$ (\cref{convergence-nets:prop:nets-filters}~(i)).
+  \item For $x\in X$, the family $\mathcal F_x=\{A\subset X:x\in A\}$ is the
+        \emph{principal filter} at $x$. The three conditions hold as for
+        $\mathcal F_1$ in the example. In a topological space
+        $\mathcal F_x$ converges to $x$, since every neighbourhood of $x$
+        contains $x$.
+  \item On an infinite set $X$, the sets with finite complement form the
+        \emph{cofinite filter}. The set $X$ is one of them, and $\varnothing$
+        is not, because $X$ is infinite. If $A$ and $B$ have finite
+        complements, then
+        $X\setminus(A\cap B)=(X\setminus A)\cup(X\setminus B)$ is finite. If
+        $A$ has a finite complement and $A\subset B$, then $X\setminus
+        B\subset X\setminus A$ is finite.
+  \item In a topological space, the neighbourhoods of a point $x$ form a
+        filter $\nbhd(x)$
+        (\cref{convergence-nets:prop:nets-filters}~(i)).
 \end{itemize}
+
+The next proposition translates nets into filters and back. From a net to a
+filter, we take the sets that contain a tail. From a filter to a net, we choose
+a point in each member $F$ of the filter, but we keep all possible choices: an
+index is a pair $(y,F)$, a member $F$ together with one of its points $y$, and a
+smaller member is further. For the filter $\mathcal G=\{\{1,2\},X\}$ on
+$X=\{1,2,3\}$, there are five indices: $(1,X),(2,X),(3,X)$, and, beyond these
+three, $(1,\{1,2\})$ and $(2,\{1,2\})$.
 
 \begin{proposition}[Nets and filters]
 \label{convergence-nets:prop:nets-filters}
@@ -765,11 +1077,20 @@ $N\in\mathcal F$. So $\nbhd(x)\subset\mathcal F$.
 \end{proof}
 
 So the two languages are equivalent: a net gives a filter with the same
-limits, and a filter gives a net with the same limits. For example, the
+limits, and a filter gives a net with the same limits. For example, the tail
+filter of the sequence $x_n=\frac1n$ in $\R$ contains every interval
+$(-\eps,\eps)$, hence every neighbourhood of $0$: the filter converges to $0$,
+as the sequence does. The
 tail filter of the sequence $x_n=n$ in $\N$ consists of the sets containing
 some $\{n:n\ge N\}$, which are the sets with finite complement: it is the
 cofinite filter of the list ``Three filters''
 (p.~\pageref{convergence-nets:par:three-filters}).
+
+An ultrafilter is defined by a comparison with all other filters, which is
+difficult to use. The next lemma gives a test on one filter alone: an
+ultrafilter is a filter that decides, for every subset $A$ of $X$, whether $A$
+or its complement is large. (It cannot contain both, since their intersection is
+empty.)
 
 \begin{lemma}[Ultrafilters]
 \label{convergence-nets:lem:ultrafilter}
@@ -778,10 +1099,13 @@ $A\subset X$, $A\in\mathcal F$ or $X\setminus A\in\mathcal F$.
 \end{lemma}
 
 \begin{proof}
-Let $\mathcal F$ be an ultrafilter and $A\notin\mathcal F$. Suppose first
-that every $F\in\mathcal F$ meets $A$, and let $\mathcal G$ be the family of
-sets containing some $F\cap A$ with $F\in\mathcal F$. Then $\mathcal G$ is a
-filter: it does not contain $\varnothing$, because each $F\cap A$ is
+\emph{An ultrafilter passes the test.} Let $\mathcal F$ be an ultrafilter and
+$A\subset X$ with $A\notin\mathcal F$; we show that $X\setminus A\in\mathcal F$.
+The idea is that, if some $F\in\mathcal F$ is disjoint from $A$, we are done,
+and that otherwise $A$ could be added to $\mathcal F$. Suppose, for a
+contradiction, that every $F\in\mathcal F$ meets $A$, and let $\mathcal G$ be
+the family of sets containing some $F\cap A$ with $F\in\mathcal F$. Then
+$\mathcal G$ is a filter: it does not contain $\varnothing$, because each $F\cap A$ is
 non-empty; if $G_1\supset F_1\cap A$ and $G_2\supset F_2\cap A$, then
 $G_1\cap G_2\supset(F_1\cap F_2)\cap A$ with $F_1\cap F_2\in\mathcal F$; and
 it is closed under supersets by definition. It contains $\mathcal F$, since
@@ -790,13 +1114,18 @@ $\mathcal G$ is a filter strictly larger than $\mathcal F$, which
 contradicts maximality. Hence some $F\in\mathcal F$ is disjoint from $A$,
 that is, $F\subset X\setminus A$; therefore $X\setminus A\in\mathcal F$.
 
-Conversely, suppose $\mathcal F$ contains $A$ or $X\setminus A$ for every
-$A\subset X$, and let $\mathcal G\supset\mathcal F$ be a filter. If there
+\emph{A filter that passes the test is an ultrafilter.} Suppose $\mathcal F$
+contains $A$ or $X\setminus A$ for every $A\subset X$, and let $\mathcal G\supset\mathcal F$ be a filter. If there
 were $A\in\mathcal G\setminus\mathcal F$, then $X\setminus A\in\mathcal
 F\subset\mathcal G$, and $\varnothing=A\cap(X\setminus A)\in\mathcal G$,
 which is impossible. So $\mathcal G=\mathcal F$, and $\mathcal F$ is an
 ultrafilter.
 \end{proof}
+
+In the example on $\{1,2,3\}$, the filter $\{\{1,2\},X\}$ is undecided on
+$A=\{1\}$, and the construction of the proof adds $A$ to it: the sets that
+contain $\{1,2\}\cap\{1\}=\{1\}$ or $X\cap\{1\}=\{1\}$ are the members of
+$\mathcal F_1$.
 
 The lemma makes examples easy to test. A principal filter $\mathcal F_x$ is
 an ultrafilter: for $A\subset X$, either $x\in A$ or $x\in X\setminus A$
@@ -806,10 +1135,11 @@ complement, the set of odd numbers, has a finite complement. Every filter
 is contained in an ultrafilter; the proof uses Zorn's lemma and is given where
 the result is used (\cref{compactness:lem:ultrafilter}).
 
-Filters avoid choosing points, which makes some proofs
-shorter: for example, a space is compact iff every ultrafilter converges
-(\cref{compactness:thm:ultrafilters}), the key to a short proof of
-Tychonoff's theorem.
+Filters avoid choosing points, which makes some proofs shorter. In
+\cref{ch:compactness} we shall see that a space is compact iff every ultrafilter
+on it converges (\cref{compactness:thm:ultrafilters}); this is the key to a
+short proof of Tychonoff's theorem, that every product of compact spaces is
+compact.
 
 % =====================================================================
 \begin{sources}
@@ -843,8 +1173,9 @@ sets, which is the topological definition.
   \item In first countable spaces (in particular metric spaces), sequences
         detect closures and continuity. In general they do not: the
         cocountable topology on $\R$.
-  \item Nets, indexed by directed sets, always do: closures, open sets,
-        continuity and the Hausdorff property are characterized by nets.
+  \item Nets, indexed by directed sets (any two indices have an upper
+        bound), always do: closures, open sets, continuity and the Hausdorff
+        property are characterized by nets.
   \item Cluster points of a net (the net is frequently in every
         neighbourhood) are the limits of its subnets; a subnet of a sequence
         need not be a subsequence.
@@ -861,6 +1192,8 @@ sets, which is the topological definition.
 \label{convergence-nets:exr:sequential}
 In the cocountable topology on $\R$, find the closure of $(0,1)$ and the set
 of limits of sequences in $(0,1)$.
+\hint{which closed sets contain $(0,1)$? For the sequences, use
+\cref{convergence-nets:ex:limits}~(c).}
 \end{exercise}
 
 \begin{exercise}[Unconditional sums]
@@ -869,6 +1202,11 @@ Let $a_i\ge0$ for $i\in I$. Show that the net of finite partial sums
 converges if and only if $\sup_F\sum_{i\in F}a_i<\infty$, and then to that
 supremum. For a real sequence $(a_n)$, show that the net
 $(\sum_{i\in F}a_i)_F$ converges if and only if $\sum_n\abs{a_n}<\infty$.
+\hint{for $a_i\ge0$, $F\subset G$ implies $s_F\le s_G$; choose $F_0$ with
+$s_{F_0}$ close to the supremum. For a real sequence with
+$\sum_n\abs{a_n}=\infty$, the positive terms alone, or the negative terms alone,
+have an infinite sum: what does adding many of them to a finite set $F_0$ do to
+$s_{F_0}$?}
 \end{exercise}
 
 \begin{exercise}[A subnet that is not a subsequence]
@@ -876,12 +1214,17 @@ $(\sum_{i\in F}a_i)_F$ converges if and only if $\sum_n\abs{a_n}<\infty$.
 Let $E=\N\times\N$ with $(m,n)\le(m',n')$ iff $m\le m'$ and $n\le n'$, and
 $h(m,n)=m+n$. Show that $(x_{h(\beta)})_{\beta\in E}$ is a subnet of any
 sequence $(x_n)$, and that it is not a subsequence.
+\hint{$E$ is the directed set of the example ``A net that is not a sequence''
+(p.~\pageref{convergence-nets:ex:grid}). Given $m_0\in\N$, find an index beyond
+which $m+n\ge m_0$. For the last question, compare $h(1,2)$ and $h(2,1)$.}
 \end{exercise}
 
 \begin{exercise}[Cluster points as an intersection]
 \label{convergence-nets:exr:cluster-set}
 Show that the set of cluster points of a net $(x_\alpha)$ is
 $\bigcap_{\alpha_0}\cl{\{x_\alpha:\alpha\ge\alpha_0\}}$, and so is closed.
+\hint{``frequently in $N$'' says that $N$ meets every tail; use
+\cref{topological-spaces:prop:closure}~(i).}
 \end{exercise}
 
 \begin{exercise}[Nets in products of $\R$]
@@ -891,6 +1234,10 @@ generated by the subbase of the sets $\{g\in X:g(t)\in V\}$, $t\in[0,1]$,
 $V$ open in $\R$ (\cref{bases-neighbourhoods:prop:subbase}). Show that
 a net $(f_\alpha)$ converges to $f$ in $X$ iff $f_\alpha(t)\to f(t)$ for
 every $t$.
+\hint{a neighbourhood of $f$ contains a finite intersection of sets of the
+subbase, which restricts the values at finitely many points $t_1,\dots,t_k$
+only; use the common upper bounds of
+p.~\pageref{convergence-nets:par:upper-bounds}.}
 \end{exercise}
 
 \begin{exercise}[Ultrafilters]
@@ -898,4 +1245,7 @@ every $t$.
 Show that for $x\in X$, the family $\mathcal F_x$ of all subsets of $X$
 containing $x$ is an ultrafilter. Show that on a finite set every
 ultrafilter is of this form.
+\hint{use \cref{convergence-nets:lem:ultrafilter}. On a finite set, the
+intersection of all the members of a filter is a member; take a point $x$ in
+it.}
 \end{exercise}
