@@ -12,7 +12,7 @@ The following are equivalent: $f$ is continuous; $f$ is continuous at
 every point; $f^{-1}(F)$ is closed for every closed $F\subset Y$; $f(\cl
 A)\subset\cl{f(A)}$ for every $A\subset X$; $f^{-1}(S)$ is open for every
 $S$ in a fixed subbase (or base) of $Y$; $f(x_\alpha)\to f(x)$ for every
-net $x_\alpha\to x$ in $X$.
+$x\in X$ and every net $x_\alpha\to x$ in $X$.
 \end{essthm}
 
 \begin{essex}[3]{Continuous maps}{continuous-maps:ex:continuous}
@@ -23,20 +23,25 @@ The spaces are topological spaces.
   \item The identity $(X,\topo_1)\to(X,\topo_2)$ is continuous if and only
         if $\topo_2\subset\topo_1$: a finer topology on the domain or a
         coarser one on the codomain helps.
-  \item $f\colon X\to\R$ is continuous if and only if all $\{f<b\}$ and
-        $\{f>a\}$ are open (the rays are a subbase of $\R$); continuity for
-        the right-ray topology on $\R$ is lower semicontinuity.
+  \item $f\colon X\to\R$ is continuous if and only if the sets $\{f<b\}$ and
+        $\{f>a\}$ are open for all $a,b\in\R$ (the rays are a subbase of
+        $\R$). If only the sets $\{f>a\}$ are asked to be open, $f$ is called
+        lower semicontinuous: it is continuous for the topology of right rays
+        on $\R$. Example: the indicator function of $(0,\infty)$, which is not
+        continuous.
 \end{tight}
 \end{essex}
 
 \begin{essthm}[3]{Building continuous maps}{continuous-maps:prop:building}
-Let $X$, $Y$ be topological spaces and $f\colon X\to Y$.
-Compositions of continuous maps are continuous; restrictions to subspaces
-are continuous; a map into a subspace $B\subset Y$ is continuous if and only
-if it is continuous into $Y$. Gluing: if $X=A_1\cup\dots\cup A_m$ with
-closed $A_i$, or $X=\bigcup_iA_i$ with open $A_i$, and each $f|_{A_i}$ is
-continuous, so is $f$. A uniform limit of continuous maps from $X$ into a
-metric space is continuous (\bk{continuous-maps:lem:uniform-limit}).
+Let $X$, $Y$ be topological spaces and $f\colon X\to Y$. Compositions of
+continuous maps are continuous, and so are restrictions of continuous maps to
+subspaces; if $f(X)\subset B\subset Y$, then $f$ is continuous into the
+subspace $B$ if and only if it is continuous into $Y$. Gluing: if
+$X=A_1\cup\dots\cup A_m$ with closed $A_i$, or $X=\bigcup_iA_i$ with open
+$A_i$, and each $f|_{A_i}$ is continuous, so is $f$. A uniform limit of
+continuous maps from $X$ into a metric space is continuous
+(\bk{continuous-maps:lem:uniform-limit}); a pointwise limit need not be: $x^n$
+on $[0,1]$.
 \end{essthm}
 
 \esssection{Homeomorphisms and embeddings}
@@ -51,7 +56,9 @@ invariant if it passes from a space to every space homeomorphic to it.
 \begin{essdef}[2]{Open and closed maps}{continuous-maps:def:open-map}
 A map $f\colon X\to Y$ between topological spaces is open if $f(U)$ is open
 for every open $U\subset X$, and closed if $f(F)$ is closed for every closed
-$F\subset X$.
+$F\subset X$. A continuous map can be one and not the other: the projection
+$(x,y)\mapsto x$ from $\R^2$ to $\R$ is open and not closed, a constant map
+$\R\to\R$ is closed and not open.
 \end{essdef}
 
 \begin{essthm}[3]{Open bijections}{continuous-maps:prop:open-bijection}
@@ -63,24 +70,26 @@ and only if it is closed.
 
 \begin{essex}[3]{Homeomorphisms}{continuous-maps:ex:homeomorphisms}
 Any two non-empty open intervals of $\R$ are homeomorphic, and so are any two
-closed bounded intervals with more than one point. The open unit ball of $\R^n$ is
-homeomorphic to $\R^n$ by $x\mapsto\frac x{1-\norm x}$. The graph of a
+closed bounded intervals with more than one point. The open unit ball of $\R^n$
+is homeomorphic to $\R^n$ by $x\mapsto\frac x{1-\norm x}$. The graph of a
 continuous $f\colon\R^n\to\R^m$ is homeomorphic to $\R^n$ by $x\mapsto
-(x,f(x))$. The identity of $\R$ from the discrete to the usual topology is
-a continuous bijection, not a homeomorphism.
+(x,f(x))$. The identity of $\R$ from the discrete to the usual topology is a
+continuous bijection, not a homeomorphism.
 \end{essex}
 
 \begin{essthm}[3]{Invariants}{continuous-maps:prop:invariants}
 Cardinality, the Hausdorff property, first and second countability,
 separability, the Lindelöf property and metrizability are topological
-invariants: they pass from a topological space to every homeomorphic
-space. Boundedness and completeness of a metric are not.
+invariants: they pass from a topological space to every homeomorphic space. So
+are compactness and connectedness (\bk{compactness:prop:basic},
+\bk{connectedness:thm:image}). Boundedness and completeness of a metric are
+not.
 \end{essthm}
 
 \begin{essthm}[2]{Convex bodies are balls}{continuous-maps:thm:convex}
 Let $K\subset\R^n$ be compact and convex with $0$ in its interior. Some
-homeomorphism of $\R^n$ maps $K$ onto the closed unit ball, its boundary
-onto the sphere and its interior onto the open ball.
+homeomorphism of $\R^n$ maps $K$ onto the closed Euclidean unit ball, its
+boundary onto the sphere and its interior onto the open ball.
 \end{essthm}
 
 \begin{essthm}[2]{Stereographic projection}{continuous-maps:prop:stereographic}
@@ -93,10 +102,12 @@ y^2+1}(2y,\norm y^2-1)$.
 \begin{essdef}[3]{Embedding}{continuous-maps:def:embedding}
 An embedding is a continuous injection $f\colon X\to Y$ between topological
 spaces that is a homeomorphism of $X$ onto the subspace $f(X)$. The inclusion
-of a subspace and $x\mapsto(x,0)$ from $\R^n$ into $\R^{n+m}$ are embeddings;
-$t\mapsto(\cos t,\sin t)$ on $[0,2\pi)$ and the figure eight $t\mapsto
-(\sin2t,\sin t)$ on $(-\pi,\pi)$ are continuous injections into $\R^2$ that
-are not (\bk{continuous-maps:ex:embeddings}).
+of a subspace and $x\mapsto(x,0)$ from $\R^n$ into $\R^{n+m}$ are embeddings,
+and so is every continuous injection that is open or closed
+(\bk{continuous-maps:prop:open-injection}); $t\mapsto(\cos t,\sin t)$ on
+$[0,2\pi)$ and the figure eight $t\mapsto (\sin2t,\sin t)$ on $(-\pi,\pi)$ are
+continuous injections into $\R^2$ that are not
+(\bk{continuous-maps:ex:embeddings}).
 \end{essdef}
 
 \esssection{Initial topologies}
@@ -104,8 +115,8 @@ are not (\bk{continuous-maps:ex:embeddings}).
 \begin{essdef}[2]{Initial topology}{continuous-maps:def:initial}
 For maps $f_i\colon X\to Y_i$ ($i\in I$) from a set $X$ into topological
 spaces, the initial topology on $X$ is the topology generated by the sets
-$f_i^{-1}(V)$, $V$ open in $Y_i$; it is the coarsest topology making every
-$f_i$ continuous.
+$f_i^{-1}(V)$, $i\in I$, $V$ open in $Y_i$; it is the coarsest topology making
+every $f_i$ continuous (\bk{continuous-maps:prop:coarsest}).
 \end{essdef}
 
 \begin{essthm}[2]{Universal property}{continuous-maps:thm:initial}
@@ -147,9 +158,10 @@ than the norm topology, strictly so in infinite dimension.
         continuous on $\R$ and maps the open set $(-1,1)$ onto $[0,1)$,
         which is not open.
   \item The gluing rule asks for finitely many closed pieces or for open
-        pieces; one closed and one open piece are not enough: the
-        indicator of $(0,\infty)$ is continuous on $(-\infty,0]$ and on
-        $(0,\infty)$, not on $\R$.
+        pieces. One closed and one open piece are not enough: the
+        indicator function of $(0,\infty)$ is continuous on $(-\infty,0]$ and on
+        $(0,\infty)$, not on $\R$. Infinitely many closed pieces are not enough
+        either: every function on $\R$ is continuous on each $\{x\}$.
   \item A continuous bijection between topological spaces need not be a
         homeomorphism: the identity from discrete $\R$ to usual $\R$.
   \item A continuous injection need not be an embedding: the figure eight
@@ -163,10 +175,12 @@ than the norm topology, strictly so in infinite dimension.
 \begin{tight}
   \item \exr{continuous-maps:exr:eight}: the figure eight is a continuous
         injection, not an embedding (\stars{2}).
-  \item \exr{continuous-maps:exr:annulus}: the open annulus is homeomorphic
-        to a cylinder (\stars{2}).
-  \item \exr{continuous-maps:exr:open-closed}: continuous maps $\R\to\R$
-        that are closed but not open, or neither.
+  \item \exr{continuous-maps:exr:annulus}: the open annulus
+        $\{x\in\R^2:1<\norm x<2\}$ is homeomorphic to the cylinder
+        $S^1\times(0,1)$ and to $\R^2\setminus\{0\}$ (\stars{2}).
+  \item \exr{continuous-maps:exr:open-closed}: a constant map $\R\to\R$ is
+        continuous and closed, not open; $\sin\colon\R\to\R$ is continuous,
+        neither open nor closed.
   \item \exr{continuous-maps:exr:lsc}: a supremum of continuous real functions
         on a topological space is lower semicontinuous, if it is finite at
         every point.

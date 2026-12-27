@@ -21,17 +21,19 @@ A topological space $X$ is
 \end{tight}
 \end{essdef}
 
-\begin{essthm}[3]{The chain of axioms}{separation:sec:axioms}
+\begin{essthm}[3]{The chain of axioms}{separation:prop:chain}
 For topological spaces: metrizable $\Rightarrow$ normal $\Rightarrow$
-completely regular $\Rightarrow$ regular $\Rightarrow$ Hausdorff
-$\Rightarrow T_1$ (the second arrow is Urysohn's lemma,
-\bk{separation:thm:urysohn}). No arrow reverses: an infinite cofinite space
-is $T_1$ and not Hausdorff; the $K$-topology on $\R$ is Hausdorff and not
-regular (\bk{separation:ex:k-topology}); the Sorgenfrey plane is completely
-regular and not normal (\bk{separation:thm:sorgenfrey-plane}); the
-Sorgenfrey line is normal and not metrizable (\bk{separation:ex:normal}).
-Regular spaces that are not completely regular exist, but the examples are
-intricate, and the book only gives a reference.
+completely regular $\Rightarrow$ regular $\Rightarrow$ Hausdorff $\Rightarrow
+T_1$ (the second arrow is Urysohn's lemma, \bk{separation:thm:urysohn}). No
+arrow reverses: an infinite cofinite space is $T_1$ and not Hausdorff; the
+$K$-topology on $\R$, whose open sets are the $U\setminus C$ with $U$ open in
+$\R$ and $C\subset\{\frac1n:n\in\N\}$, is Hausdorff and not regular
+(\bk{separation:ex:k-topology}); the Sorgenfrey plane is completely regular
+(\bk{separation:prop:sorgenfrey-cr}) and not normal
+(\bk{separation:thm:sorgenfrey-plane}); the Sorgenfrey line is normal and not
+metrizable (\bk{separation:ex:normal}). Regular spaces that are not completely
+regular exist, but the examples are intricate, and the book only gives a
+reference.
 \end{essthm}
 
 \begin{essthm}[3]{Reformulations}{separation:prop:closed-nbhds}
@@ -50,9 +52,9 @@ normal; closed subspaces of normal spaces are normal.
 \end{essthm}
 
 \begin{essex}[2]{The Sorgenfrey line and plane}{separation:thm:sorgenfrey-plane}
-The Sorgenfrey line $\R_\ell$ ($\R$ with the base of intervals $[a,b)$) is
-normal: it is $T_1$, regular (its basic sets $[a,b)$
-are closed) and Lindelöf (\bk{separation:ex:normal}). The Sorgenfrey plane
+The Sorgenfrey line $\R_\ell$ ($\R$ with the base of intervals $[a,b)$, $a<b$)
+is normal: it is $T_1$, regular (its basic sets $[a,b)$ are closed) and
+Lindelöf (\bk{separation:ex:normal}). The Sorgenfrey plane
 $\R_\ell\times\R_\ell$ is regular but not normal: a product of two normal
 spaces need not be normal.
 \end{essex}
@@ -63,9 +65,10 @@ spaces need not be normal.
 \begin{essthm}[3]{Urysohn's lemma}{separation:thm:urysohn}
 Let $X$ be a normal topological space and $A$, $B$ disjoint closed subsets of
 $X$. There is a continuous $f\colon X\to[0,1]$ with $f=0$ on $A$ and $f=1$ on
-$B$. In particular normal spaces are completely regular. (In a metric space,
-for non-empty $A$ and $B$, $\frac{\dist(x,A)}{\dist(x,A)+\dist(x,B)}$ does
-it.)
+$B$. In particular normal spaces are completely regular. Conversely, a $T_1$
+space in which any two disjoint closed sets have such a function is normal
+(\bk{separation:prop:urysohn-converse}). (In a metric space, for non-empty $A$
+and $B$, $\frac{\dist(x,A)}{\dist(x,A)+\dist(x,B)}$ does it.)
 \end{essthm}
 
 \begin{essproof}[2]{Urysohn's lemma}{separation:thm:urysohn}
@@ -84,14 +87,15 @@ form a subbase of $\R$.
 Let $X$ be a normal topological space and $A\subset X$ closed. Every
 continuous $f\colon A\to[-1,1]$ extends to a continuous $F\colon X\to[-1,1]$,
 and every continuous $f\colon A\to\R$ extends to a continuous $F\colon
-X\to\R$.
+X\to\R$. The interval $[-1,1]$ can be replaced by any $[a,b]$, $a\le b$
+(\bk{separation:prop:tietze-interval}).
 \end{essthm}
 
 \begin{essproof}[2]{Successive approximations}{separation:thm:tietze}
 Let $A$ be a closed subset of a normal space $X$ and $f\colon A\to[-1,1]$
-continuous. \emph{Step 1.} If $g\colon A\to[-c,c]$ is continuous, Urysohn's
-lemma applied to $g^{-1}([-c,-\frac c3])$ and $g^{-1}([\frac c3,c])$ gives
-$h\colon X\to[-\frac c3,\frac c3]$ with $\abs{g-h}\le\frac{2c}3$ on $A$.
+continuous. \emph{Step 1.} If $c>0$ and $g\colon A\to[-c,c]$ is continuous,
+Urysohn's lemma applied to $g^{-1}([-c,-\frac c3])$ and $g^{-1}([\frac c3,c])$
+gives $h\colon X\to[-\frac c3,\frac c3]$ with $\abs{g-h}\le\frac{2c}3$ on $A$.
 \emph{Step 2.} Apply Step~1 to $f$, then to $f-h_1$ with $c=\frac23$, and so
 on: $\abs{h_n}\le\frac13(\frac23)^{n-1}$ and $\abs{f-\sum_{k\le n}h_k}
 \le(\frac23)^n$ on $A$. The series $\sum h_k$ converges uniformly to a
@@ -103,7 +107,8 @@ A regular second countable topological space embeds in the Hilbert cube
 $[0,1]^\N$; in particular it is metrizable. Hence a second countable space is
 metrizable if and only if it is regular, and a compact Hausdorff space is
 metrizable if and only if it is second countable
-(\bk{separation:cor:metrization}).
+(\bk{separation:cor:metrization}). For $I$ uncountable, $[0,1]^I$ is compact
+Hausdorff and not metrizable (\bk{separation:ex:big-cube}).
 \end{essthm}
 
 \begin{essproof}[1]{Countably many Urysohn functions}{separation:thm:metrization}
@@ -114,15 +119,18 @@ $1$ on $\cl B$ and $0$ off $B'$. Enumerating them as $f_1,f_2,\dots$, the map
 $x\mapsto(f_n(x))_n$ into $[0,1]^\N$ is an embedding.
 \end{essproof}
 
+\Needspace{12\baselineskip}
 \begin{essmethod}[3]{build a continuous function with prescribed values}
 \begin{steps}
   \item In a metric space, for disjoint non-empty closed $A$, $B$, use
-        distances: $\frac{\dist(x,A)}{\dist(x,A)+ \dist(x,B)}$, or McShane's
-        formula for Lipschitz extensions.
+        distances: $\frac{\dist(x,A)}{\dist(x,A)+ \dist(x,B)}$; to extend a
+        real Lipschitz function from a non-empty subset, use McShane's formula
+        (\exr{separation:exr:mcshane}).
   \item In a normal space, use Urysohn's lemma for $0$--$1$ values on two
         closed sets, Tietze's theorem to extend from a closed set.
-  \item Check that the set you extend from is closed; from a dense subset of a
-        metric space, uniform continuity is enough (it is not necessary).
+  \item Check that the set you extend from is closed. From a dense subset of a
+        metric space, a uniformly continuous real function extends (uniform
+        continuity is sufficient, not necessary).
 \end{steps}
 \end{essmethod}
 
@@ -137,6 +145,13 @@ $x\mapsto(f_n(x))_n$ into $[0,1]^\N$ is an embedding.
         $\{\frac1n\}$ have no disjoint neighbourhoods
         (\bk{separation:ex:k-topology}).
   \item Products of normal spaces need not be normal: the Sorgenfrey plane.
+        Subspaces of normal spaces need not be normal either, unless they are
+        closed: a cube $[0,1]^I$ has a subspace homeomorphic to the Sorgenfrey
+        plane (\bk{separation:ex:not-hereditary}).
+  \item Urysohn's lemma gives $f=0$ on $A$, not $f^{-1}(0)=A$: for $I$
+        uncountable, a one-point subset of $[0,1]^I$ is closed and is not the
+        set of zeros of a continuous real function
+        (\bk{separation:ex:zero-set}).
 \end{tight}
 \end{esspitfall}
 
@@ -149,10 +164,12 @@ $x\mapsto(f_n(x))_n$ into $[0,1]^\N$ is an embedding.
         $K$-topology (\stars{2}).
   \item \exr{separation:exr:regular}: subspaces and products of regular
         spaces are regular.
-  \item \exr{separation:exr:mcshane}: McShane's extension of a real
-        Lipschitz function from a non-empty subset of a metric space
-        (\stars{2}).
-  \item \exr{separation:exr:cube}: completely regular spaces embed in cubes
-        $[0,1]^C$, and their subspaces and products are completely regular.
+  \item \exr{separation:exr:mcshane}: if $A$ is a non-empty subset of a
+        metric space $(X,d)$ and $f\colon A\to\R$ is $L$-Lipschitz, then
+        $F(x)=\inf_{a\in A}(f(a)+L\,d(x,a))$ is an $L$-Lipschitz extension of
+        $f$ to $X$ (McShane) (\stars{2}).
+  \item \exr{separation:exr:cube}: a completely regular space $X$ embeds in the
+        cube $[0,1]^C$, $C$ the set of continuous maps $X\to[0,1]$; subspaces of
+        cubes and products of completely regular spaces are completely regular.
 \end{tight}
 \end{essexercises}

@@ -12,13 +12,14 @@ A topological space $X$ is compact if every open cover of $X$ has a finite
 subcover; a subset is compact if it is compact as a subspace. $K\subset X$ is
 compact if and only if every family of open sets of $X$ covering $K$ has a
 finite subfamily covering $K$; and $X$ is compact if and only if every non-empty
-family of closed sets with the finite intersection property has non-empty
-intersection (\bk{compactness:prop:fip}).
+family of closed sets with the finite intersection property (any finitely many
+members have a common point) has non-empty intersection
+(\bk{compactness:prop:fip}).
 \end{essdef}
 
 \begin{essex}[3]{Compact spaces}{compactness:ex:compact}
 Finite and indiscrete topological spaces, finite unions of compact subsets of
-a space, and a convergent sequence with its limit are compact; a discrete
+a space, and a convergent sequence together with a limit are compact; a discrete
 space is compact if and only if it is finite. Every subset of a cofinite space
 is compact; in the cocountable topology on $\R$ only finite sets are. A metric
 space is compact in the sense of Chapter~\bk{ch:metric-compactness} if and
@@ -35,14 +36,15 @@ compact space is bounded and attains its bounds.
 Let $X$ be a Hausdorff topological space. If $K\subset X$ is compact and $x\in
 X\setminus K$, there are disjoint open $U\ni x$ and $V\supset K$; hence
 compact subsets of $X$ are closed. Two disjoint compact subsets of $X$ lie in
-disjoint open sets.
+disjoint open sets. An intersection of a non-empty family of compact subsets of
+$X$ is compact (\exr{compactness:exr:intersections}).
 \end{essthm}
 
 \begin{essproof}[3]{A point and a compact set}{compactness:prop:separate}
-Let $K$ be a compact subset of a Hausdorff space $X$ and $x\in X\setminus K$.
-For each $y\in K$ choose disjoint open $U_y\ni x$ and $V_y\ni y$. Finitely
-many $V_{y_1},\dots,V_{y_k}$ cover $K$; take $V=\bigcup_jV_{y_j}$ and
-$U=\bigcap_jU_{y_j}$, open as a finite intersection.
+Let $K$ be a non-empty compact subset of a Hausdorff space $X$ and $x\in
+X\setminus K$. For each $y\in K$ choose disjoint open $U_y\ni x$ and $V_y\ni
+y$. Finitely many $V_{y_1},\dots,V_{y_k}$ cover $K$; take $V=\bigcup_jV_{y_j}$
+and $U=\bigcap_jU_{y_j}$, open as a finite intersection.
 \end{essproof}
 
 \begin{essthm}[3]{Maps from compact to Hausdorff spaces}{compactness:thm:closed-map}
@@ -63,8 +65,10 @@ closed in the Hausdorff space $Y$.
 \begin{essthm}[2]{Compactness by nets and ultrafilters}{compactness:thm:nets}
 A topological space $X$ is compact if and only if every net in $X$ has a
 cluster point, if and only if every net in $X$ has a convergent subnet, if and
-only if every ultrafilter on $X$ converges
-(\bk{compactness:thm:ultrafilters}).
+only if every ultrafilter on $X$ converges (\bk{compactness:thm:ultrafilters});
+every filter on a set is contained in an ultrafilter
+(\bk{compactness:lem:ultrafilter}). In a compact space a net with exactly one
+cluster point converges to it (\exr{compactness:exr:unique-cluster}).
 \end{essthm}
 
 \begin{essex}[2]{A compact space with a sequence without convergent subsequence}{compactness:ex:no-subsequence}
@@ -76,24 +80,26 @@ between $0$ and $1$. The sequence still has convergent subnets.
 
 \begin{essthm}[3]{Tychonoff}{compactness:thm:tychonoff}
 A product of compact topological spaces, with the product topology, is
-compact (any number of factors).
+compact (any number of factors). Conversely, if a non-empty product is compact,
+every factor is compact (\bk{compactness:prop:factors}).
 \end{essthm}
 
 \begin{essproof}[2]{By ultrafilters}{compactness:thm:tychonoff}
 Let $(X_i)_{i\in I}$ be compact topological spaces, with projections
 $\pi_i\colon\prod_jX_j\to X_i$; a space is compact if and only if every
 ultrafilter on it converges (\bk{compactness:thm:ultrafilters}). Let $\mathcal
-U$ be an ultrafilter on $\prod_iX_i$. Each image $(\pi_i)_*\mathcal U$ is an
-ultrafilter on the compact $X_i$, so it converges to some $x_i$. A filter on a
-product converges if and only if its images under the projections do
-(\bk{compactness:lem:product-filters}), so $\mathcal U\to(x_i)_i$. (The proof
-uses the axiom of choice.)
+U$ be an ultrafilter on $\prod_iX_i$. Each image $(\pi_i)_*\mathcal U$, the
+family of the $B\subset X_i$ with $\pi_i^{-1}(B)\in\mathcal U$, is an
+ultrafilter on the compact $X_i$ (\bk{compactness:lem:ultrafilter}), so it
+converges to some $x_i$. A filter on a product converges if and only if its
+images under the projections do (\bk{compactness:lem:product-filters}), so
+$\mathcal U\to(x_i)_i$. (The proof uses the axiom of choice.)
 \end{essproof}
 
 \begin{essex}[2]{Tychonoff at work}{compactness:ex:tychonoff}
 The Hilbert cube $[0,1]^\N$, the Cantor space $\{0,1\}^\N$ and $[0,1]^I$ for
 any set $I$ are compact for the product topology. The Cantor space is
-homeomorphic to the Cantor set by $x\mapsto\sum_k2x_k3^{-k}$
+homeomorphic to the Cantor set by $x\mapsto\sum_{k\ge1}2x_k3^{-k}$
 (\bk{compactness:prop:cantor}). The functions $I\to[-1,1]$
 form a compact subset of $\R^I$ with pointwise convergence; the closed subsets
 of this set are compact too, such as the $1$-Lipschitz functions $I\to[-1,1]$
@@ -104,7 +110,10 @@ on a metric space $I$.
 
 \begin{essdef}[3]{Locally compact, one-point compactification}{compactness:def:alexandroff}
 A topological space $X$ is locally compact if every point has a compact
-neighbourhood (\bk{compactness:def:local}). For a point $\infty$ not in $X$,
+neighbourhood (\bk{compactness:def:local}). $\R^n$, discrete spaces, compact
+spaces and closed subspaces of locally compact spaces are locally compact; $\Q$,
+the Sorgenfrey line and infinite-dimensional normed spaces are not
+(\bk{compactness:ex:local}). For a point $\infty$ not in $X$,
 on $X^*=X\cup\{\infty\}$ the open sets of $X$ and the sets
 $\{\infty\}\cup(X\setminus K)$, $K$ compact and closed in $X$, form a
 topology: the one-point compactification. In a locally compact Hausdorff space
@@ -142,10 +151,13 @@ The setting is a topological space.
   \item Compact and sequentially compact mean the same for metric spaces, not
         in general: in $\{0,1\}^S$, $S$ the set of $0$-$1$ sequences, the
         sequence $x_n(s)=s_n$ has no convergent subsequence
-        (\bk{compactness:ex:no-subsequence}). In $\{0,1\}^\R$ the functions
-        equal to $1$ on a countable set only form a sequentially compact space
-        that is not compact
+        (\bk{compactness:ex:no-subsequence}). In $\{0,1\}^\R$ the functions $x$
+        for which $\{t:x(t)=1\}$ is countable form a subspace that is
+        sequentially compact and not compact
         (\bk{compactness:ex:sequentially-compact}).
+  \item Tychonoff's theorem is about the product topology: with the box
+        topology, $\{0,1\}^\N$ is an infinite discrete space, hence not
+        compact.
   \item Compact sets are closed in Hausdorff spaces, not in all spaces: in
         an infinite cofinite space every subset is compact, but only the
         finite sets and the whole space are closed.
@@ -157,9 +169,12 @@ The setting is a topological space.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{compactness:exr:tube}: the tube lemma; a map from a topological
-        space $X$ into a compact Hausdorff space $Y$ is continuous if and only
-        if its graph is closed in $X\times Y$ (\stars{2}).
+  \item \exr{compactness:exr:tube}: if $Y$ is compact, an open subset of
+        $X\times Y$ that contains $\{x\}\times Y$ contains $U\times Y$ for some
+        open $U\ni x$ (tube lemma), and the projection $X\times Y\to X$ is
+        closed; a map from a topological space $X$ into a compact Hausdorff
+        space $Y$ is continuous if and only if its graph is closed in $X\times
+        Y$ (\stars{2}).
   \item \exr{compactness:exr:minimal}: if $\tau\subset\tau'$ are topologies on
         a set $X$ with $(X,\tau')$ compact and $(X,\tau)$ Hausdorff, then
         $\tau=\tau'$ (\stars{2}).
@@ -169,7 +184,7 @@ The setting is a topological space.
   \item \exr{compactness:exr:alexandroff}: for one-point compactifications,
         $(0,1)^*\cong S^1$ and $[0,1)^*\cong[0,1]$.
   \item \exr{compactness:exr:sorgenfrey}: compact subsets of the Sorgenfrey
-        line are countable.
+        line are countable; hence this space is not locally compact.
   \item \exr{compactness:exr:cofinite}: a set that is compact for a topology is
         compact for every coarser topology.
 \end{tight}

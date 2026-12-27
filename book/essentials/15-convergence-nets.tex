@@ -15,29 +15,34 @@ neighbourhood of $x$ contains a tail $\{x_n:n\ge N\}$.
 The spaces are topological spaces. In an indiscrete space every sequence
 converges to every point; in an infinite cofinite space a sequence of distinct
 points converges to every point; in a discrete space and in $\R$ with the
-cocountable topology only eventually constant sequences converge. In a
-Hausdorff space a sequence has at most one limit
+cocountable topology only eventually constant sequences converge, and only to
+their constant value. In a Hausdorff space a sequence has at most one limit
 (\bk{convergence-nets:prop:hausdorff-unique}).
 \end{essex}
 
 \begin{essdef}[3]{Continuity}{convergence-nets:def:continuous}
 A map $f\colon X\to Y$ between topological spaces is continuous if $f^{-1}(V)$
 is open for every open $V\subset Y$, and continuous at $x\in X$ if for every
-neighbourhood $N$ of $f(x)$, $f^{-1}(N)$ is a neighbourhood of $x$.
+neighbourhood $N$ of $f(x)$, $f^{-1}(N)$ is a neighbourhood of $x$. $f$ is
+continuous if and only if it is continuous at every point of $X$
+(\bk{convergence-nets:prop:continuous-pointwise}).
 \end{essdef}
 
 \begin{essthm}[3]{Sequences suffice in first countable spaces}{convergence-nets:thm:first-countable}
 Let $X$ be a first countable topological space, $A\subset X$, $x\in X$ and $Y$
 a topological space. Then $x\in\cl A$ if and only if some sequence in $A$
 converges to $x$; and $f\colon X\to Y$ is continuous if and only if $f(x_n)\to
-f(x)$ whenever $x_n\to x$. This applies to metric spaces.
+f(y)$ for every $y\in X$ and every sequence $x_n\to y$ in $X$. This applies to
+metric spaces. In every topological space $X$, first countable or not, a limit
+of a sequence in $A$ belongs to $\cl A$, and a continuous map preserves limits
+of sequences (\bk{convergence-nets:prop:sequences-every-space}).
 \end{essthm}
 
 \begin{essex}[3]{Sequences fail}{convergence-nets:ex:fail}
-In $\R$ with the cocountable topology, $A=\R\setminus\{0\}$ has closure
-$\R$, but no sequence of $A$ converges to $0$. The identity from this space
-to $\R$ with the discrete topology preserves convergent sequences but is not
-continuous.
+In $\R$ with the cocountable topology (the closed sets are $\R$ and the
+countable sets), $A=\R\setminus\{0\}$ has closure $\R$, but no sequence of $A$
+converges to $0$. The identity from this space to $\R$ with the discrete
+topology preserves convergent sequences but is not continuous.
 \end{essex}
 
 \esssection{Nets}
@@ -57,11 +62,14 @@ with $x_\alpha\in N$ for all $\alpha\ge\alpha_0$ (eventually in $N$).
         space, ordered by reverse inclusion: choosing $x_N\in N$ gives a
         net converging to $x$.
   \item Finite subsets $F$ of a set $I$ ordered by inclusion: for real $a_i$,
-        the net of partial sums $\sum_{i\in F}a_i$ defines unconditional sums;
-        for $I=\N$ it converges if and only if $\sum\abs{a_i}<\infty$.
-  \item Tagged partitions of $[a,b]$ ordered by refinement: a bounded
-        $f\colon[a,b]\to\R$ is Riemann integrable with integral $I$ exactly
-        when the net of Riemann sums converges to $I$.
+        the limit of the net of partial sums $\sum_{i\in F}a_i$, when it
+        exists, is the unconditional sum $\sum_{i\in I}a_i$; for $I=\N$ the net
+        converges if and only if $\sum\abs{a_i}<\infty$
+        (\exr{convergence-nets:exr:unconditional}).
+  \item Tagged partitions of $[a,b]$, $a<b$, ordered by refinement of their
+        points: a bounded $f\colon[a,b]\to\R$ is Riemann integrable with
+        integral $J$ if and only if the net of its Riemann sums converges to
+        $J$ (\bk{convergence-nets:prop:riemann}).
 \end{tight}
 \end{essex}
 
@@ -78,7 +86,7 @@ and $f\colon X\to Y$.
 \end{tight}
 \end{essthm}
 
-\begin{essproof}[2]{(i)}{convergence-nets:thm:nets}
+\begin{essproof}[2]{Closure by nets}{convergence-nets:thm:nets}
 Let $A$ be a subset of a topological space $X$ and $x\in X$; the claim is that
 $x\in\cl A$ if and only if some net in $A$ converges to $x$. If $x\in\cl A$,
 every $N$ in the family $\nbhd(x)$ of neighbourhoods of $x$ meets $A$;
@@ -96,7 +104,9 @@ $h(\beta)\ge\alpha_0$ for all $\beta\ge\beta_0$. A point $x\in X$ is a cluster
 point of the net if for every neighbourhood $N$ of $x$ and every $\alpha_0$
 some $\alpha\ge\alpha_0$ has $x_\alpha\in N$ (frequently in $N$). $x$ is a
 cluster point if and only if some subnet converges to $x$
-(\bk{convergence-nets:thm:cluster}).
+(\bk{convergence-nets:thm:cluster}). If the net converges to $x$, then $x$ is a
+cluster point, and every subnet converges to $x$
+(\bk{convergence-nets:prop:limit-subnet}).
 \end{essdef}
 
 \begin{essdef}[1]{Filter, ultrafilter}{convergence-nets:def:filter}
@@ -104,13 +114,14 @@ A filter on a set $X$ is a non-empty family of subsets of $X$, not containing
 $\varnothing$, stable under finite intersections and supersets; when $X$ is a
 topological space, it converges to $x\in X$ if it contains the family
 $\nbhd(x)$ of neighbourhoods of $x$. An ultrafilter is a maximal filter;
-equivalently, for every $A\subset X$ it contains $A$ or $X\setminus A$
-(\bk{convergence-nets:lem:ultrafilter}). Nets and filters describe the same
+equivalently, a filter that contains $A$ or $X\setminus A$ for every $A\subset
+X$ (\bk{convergence-nets:lem:ultrafilter}). Nets and filters describe the same
 convergence: a net converges to $x$ if and only if its tail filter (the sets
 containing a tail $\{x_\alpha:\alpha\ge\alpha_0\}$) does
 (\bk{convergence-nets:prop:nets-filters}).
 \end{essdef}
 
+\Needspace{10\baselineskip}
 \begin{essmethod}[3]{use sequences or nets}
 \begin{steps}
   \item If the topological space is first countable (in particular metric),
@@ -138,9 +149,9 @@ containing a tail $\{x_\alpha:\alpha\ge\alpha_0\}$) does
         (\bk{convergence-nets:ex:fail}).
   \item For a net $(x_\alpha)_{\alpha\in D}$, ``for all $\alpha\ge\alpha_0$''
         does not mean ``for all indices except finitely many''. The net
-        $x_{(m,n)}=\frac1m+\frac1n$ on $\N\times\N$, ordered by $(m,n)\le(m',n')$
-        when $m\le m'$ and $n\le n'$, converges to $0$, although
-        $x_{(1,n)}>1$ for infinitely many indices $(1,n)$.
+        $x_{(m,n)}=\frac1m+\frac1n$ on $\N\times\N$, ordered by
+        $(m,n)\le(m',n')$ when $m\le m'$ and $n\le n'$, converges to $0$,
+        although $x_{(1,n)}>1$ for infinitely many indices $(1,n)$.
   \item Subnets are not subsequences: the index set can be larger than $\N$
         and the map $h$ of indices need not be injective. In every compact
         topological space every net has a convergent subnet, while some
@@ -153,18 +164,21 @@ containing a tail $\{x_\alpha:\alpha\ge\alpha_0\}$) does
 \begin{essexercises}
 \begin{tight}
   \item \exr{convergence-nets:exr:sequential}: in the cocountable
-        topology on $\R$, the closure of $(0,1)$ is larger than the set of
-        limits of sequences in $(0,1)$ (\stars{2}).
+        topology on $\R$, the closure of $(0,1)$ is $\R$, while the limits of
+        sequences in $(0,1)$ are the points of $(0,1)$ (\stars{2}).
   \item \exr{convergence-nets:exr:unconditional}: for $a_i\ge0$, $i\in I$, the
         net of finite partial sums converges if and only if its supremum is
-        finite; for a real sequence, if and only if $\sum\abs{a_n}<\infty$.
-  \item \exr{convergence-nets:exr:subnet}: a subnet of a sequence that is
-        not a subsequence.
+        finite, and then to this supremum; for a real sequence $(a_n)$, if and
+        only if $\sum\abs{a_n}<\infty$.
+  \item \exr{convergence-nets:exr:subnet}: for every sequence $(x_n)$, the
+        family $(x_{m+n})_{(m,n)\in\N\times\N}$ is a subnet of $(x_n)$, and not
+        a subsequence.
   \item \exr{convergence-nets:exr:pointwise}: in the space of functions
         $[0,1]\to\R$ with the topology generated by the sets
         $\{f:f(t)\in V\}$, nets converge if and only if they converge
         pointwise.
   \item \exr{convergence-nets:exr:ultrafilter}: the subsets of a set $X$
-        containing a given point form an ultrafilter on $X$.
+        that contain a given point form an ultrafilter on $X$; on a finite set,
+        every ultrafilter is of this form.
 \end{tight}
 \end{essexercises}

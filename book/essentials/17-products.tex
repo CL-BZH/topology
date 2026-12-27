@@ -11,8 +11,9 @@ metrizable; uncountable ones need not be.}
 Let $(X_i)_{i\in I}$ be a family of topological spaces and
 $\pi_j\colon\prod_iX_i\to X_j$ the projections. The product topology on
 $\prod_iX_i$ is the initial topology of the projections: its subbase is the
-sets $\pi_j^{-1}(U)$, $U$ open in $X_j$. The box topology has as base all
-products $\prod_iU_i$ of open sets $U_i\subset X_i$.
+sets $\pi_j^{-1}(U)$, $j\in I$, $U$ open in $X_j$. The box topology has as base
+all products $\prod_iU_i$ of open sets $U_i\subset X_i$; it contains the
+product topology (\bk{products:prop:box-finer}).
 \end{essdef}
 
 \begin{essthm}[3]{A base of the product topology}{products:prop:base}
@@ -40,7 +41,8 @@ does: the same box contains none of these points. In the product
 topology the diagonal map is continuous, and these points tend to $0$. On
 $\{0,1\}^\N$, with $\{0,1\}$ discrete, the box topology is discrete and the
 product topology is not: every neighbourhood of $x$ contains all the
-sequences that agree with $x$ in the first $N$ coordinates, for some $N$.
+sequences that agree with $x$ in the first $N$ coordinates, for some $N$
+(\bk{products:ex:binary}).
 \end{essex}
 
 \begin{essthm}[3]{Properties of products}{products:prop:properties}
@@ -65,16 +67,18 @@ induced by $d(x,y)=\sum_{n\ge1}2^{-n}\min\{d_n(x_n,y_n),1\}$.
 
 \begin{essthm}[2]{Pointwise convergence is not metrizable}{products:thm:not-metrizable}
 The set $\R^{[0,1]}$ of all functions $[0,1]\to\R$, with the product topology,
-is Hausdorff and not first countable, hence not metrizable.
+is Hausdorff and not first countable, hence not metrizable. The same proof works
+for $\R^S$ with any uncountable set $S$.
 \end{essthm}
 
 \begin{essproof}[2]{A closure not reached by sequences}{products:thm:not-metrizable}
 In $\R^{[0,1]}$ with the product topology, the constant function $\mathbf1$ is
-in the closure of the set $A$ of indicator functions of finite sets: a basic
-neighbourhood restricts finitely many coordinates $t_1,\dots,t_k$, and
-contains $\ind_{\{t_1,\dots,t_k\}}$. A sequence $\ind_{F_m}$ cannot tend to
-$\mathbf1$: at $t\notin\bigcup_mF_m$ (a countable set) all values are $0$. In
-a first countable space closures are reached by sequences.
+in the closure of the set $A$ of the indicator functions $\ind_F$, $F\subset
+[0,1]$ finite: a basic neighbourhood of $\mathbf1$ restricts finitely many
+coordinates $t_1,\dots,t_k$, and contains $\ind_{\{t_1,\dots,t_k\}}$. A
+sequence $\ind_{F_m}$ cannot tend to $\mathbf1$: at $t\notin\bigcup_mF_m$ (a
+countable set) all values are $0$. In a first countable space closures are
+reached by sequences.
 \end{essproof}
 
 \begin{essthm}[2]{The Sorgenfrey plane}{products:thm:sorgenfrey-plane}
@@ -85,36 +89,38 @@ It is not Lindelöf, although $\R_\ell$ is.
 \end{essthm}
 
 \begin{essmethod}[3]{work in a product}
-The product $\prod_iX_i$ of topological spaces has the product topology.
 \begin{steps}
-  \item Continuity of a map into a product: check each component.
+  \item Continuity of a map into a product, with the product topology: check
+        each component.
   \item Convergence in a product: check each coordinate.
   \item An open set around $x$: shrink to a basic set restricting
-        finitely many coordinates $i_1,\dots,i_k$ to neighbourhoods of
+        finitely many coordinates $i_1,\dots,i_k$ to open neighbourhoods of
         $x_{i_1},\dots,x_{i_k}$.
 \end{steps}
 \end{essmethod}
 
 \begin{esspitfall}
 \begin{tight}
-  \item For infinitely many factors, the box topology is in general finer than
-        the product topology, and the universal property fails for it: on $\R^\N$ with the box
-        topology, the diagonal map $t\mapsto(t,t,\dots)$ has continuous
-        components but is not continuous, as the preimage of
-        $\prod_n(-\frac1n,\frac1n)$ is $\{0\}$ (\bk{products:ex:box}).
-  \item In an infinite product of non-empty topological spaces $X_i$, a set
-        $\prod_iA_i$ has empty interior unless $A_i=X_i$ for all but finitely
-        many $i$ (\exr{products:exr:interior}).
-  \item Separability and the Lindelöf property behave badly: separability
-        need not pass to closed subspaces, nor the Lindelöf property to
-        products (the Sorgenfrey plane).
+  \item For infinitely many factors, the universal property fails for the box
+        topology: the diagonal map $t\mapsto(t,t,\dots)$ of $\R$ into $\R^\N$ has
+        continuous components and is not continuous (\bk{products:ex:box}).
+  \item A product of infinitely many open sets need not be open in the product
+        topology: $\prod_{n\ge1}(-1,1)$ has empty interior in $\R^\N$
+        (\exr{products:exr:interior}).
+  \item Projections are open, but need not be closed: $\{(x,y)\in\R^2:xy=1\}$ is
+        closed in $\R^2$, and its projection $\R\setminus\{0\}$ on the first
+        axis is not closed in $\R$.
+  \item Separability need not pass to closed subspaces, nor Lindelöf to products:
+        the Sorgenfrey plane.
 \end{tight}
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
   \item \exr{products:exr:diagonal}: a topological space $X$ is Hausdorff if
-        and only if the diagonal is closed in $X\times X$ (\stars{3}).
+        and only if the diagonal $\{(x,x):x\in X\}$ is closed in $X\times X$;
+        the graph of a continuous map into a Hausdorff space is closed
+        (\stars{3}).
   \item \exr{products:exr:interior}: the interior of a finite
         product is the product of the interiors; in an infinite product of
         non-empty spaces, $\prod_iA_i$ has empty interior unless $A_i=X_i$
@@ -122,7 +128,8 @@ The product $\prod_iX_i$ of topological spaces has the product topology.
   \item \exr{products:exr:complete}: the metric
         $\sum_n2^{-n}\min\{\abs{x_n-y_n},1\}$ on $\R^\N$ is complete.
   \item \exr{products:exr:second-countable}: countable products of second
-        countable spaces are second countable.
+        countable spaces are second countable, and countable products of
+        separable spaces are separable.
   \item \exr{products:exr:box-first}: $\R^\N$ with the box topology is not
         first countable.
 \end{tight}
