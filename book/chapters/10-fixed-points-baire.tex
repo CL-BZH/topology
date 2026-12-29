@@ -346,9 +346,9 @@ $\norm B$ is the largest absolute row sum,
 \begin{example}[A $2\times2$ system solved by iteration]
 Take
 \[
-  A=\begin{pmatrix}1&\frac12\\[2pt]\frac14&1\end{pmatrix},\qquad
-  c=\begin{pmatrix}\frac32\\[2pt]\frac54\end{pmatrix},\qquad
-  B=I-A=\begin{pmatrix}0&-\frac12\\[2pt]-\frac14&0\end{pmatrix}.
+  A=\begin{bmatrix}1&\frac12\\[2pt]\frac14&1\end{bmatrix},\qquad
+  c=\Bigl(\frac32,\frac54\Bigr),\qquad
+  B=I-A=\begin{bmatrix}0&-\frac12\\[2pt]-\frac14&0\end{bmatrix}.
 \]
 The absolute row sums of $B$ are $\frac12$ and $\frac14$, so $g(x)=Bx+c$ is a
 contraction of $(\R^2,\norm\cdot_\infty)$ with $q=\frac12$. The solution of

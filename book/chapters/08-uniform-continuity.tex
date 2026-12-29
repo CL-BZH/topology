@@ -683,9 +683,9 @@ is used in (a)--(c); (d) uses part (ii).
   \item Let $f(x,y)=(\frac12\sin y,\frac12\cos x)$ on $\R^2$. For
         $h=(h_1,h_2)\in\R^2$,
         \[
-          Df(x,y)h=\begin{pmatrix}0&\frac12\cos y\\-\frac12\sin x&0
-          \end{pmatrix}\begin{pmatrix}h_1\\h_2\end{pmatrix}
-          =\begin{pmatrix}\frac12h_2\cos y\\-\frac12h_1\sin x\end{pmatrix},
+          Df(x,y)h=\begin{bmatrix}0&\frac12\cos y\\-\frac12\sin x&0
+          \end{bmatrix}\begin{bmatrix}h_1\\h_2\end{bmatrix}
+          =\begin{bmatrix}\frac12h_2\cos y\\-\frac12h_1\sin x\end{bmatrix},
         \]
         so $\norm{Df(x,y)h}_2^2=\frac14(h_2^2\cos^2y+h_1^2\sin^2x)\le
         \frac14\norm h_2^2$, that is, $\norm{Df(x,y)}\le\frac12$ at every
@@ -1115,7 +1115,7 @@ For Lipschitz maps, fix two points $x,y$ and let $n\to\infty$.}
 
 \begin{exercise}[Matrix norms]
 \label{uniform-continuity:exr:matrix}
-For an $m\times n$ real matrix $A=(a_{ij})$, show that the operator norm of
+For an $m\times n$ real matrix $A=[a_{ij}]$, show that the operator norm of
 $x\mapsto Ax$ is $\max_i\sum_j\abs{a_{ij}}$ when both spaces carry
 $\norm\cdot_\infty$, and $\max_j\sum_i\abs{a_{ij}}$ when both carry
 $\norm\cdot_1$.

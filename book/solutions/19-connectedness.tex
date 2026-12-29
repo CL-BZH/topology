@@ -131,12 +131,12 @@ positive and with negative determinant.
 applied to the columns of $A$ gives $A=QR$ with $Q$ orthogonal and $R$
 upper triangular with positive diagonal entries $r_{11},r_{22}$. Then
 $\det R=r_{11}r_{22}>0$, so $\det Q=\det A/\det R>0$. An orthogonal matrix
-has determinant $1$ or $-1$; so $\det Q=1$. The first column of $Q$ is a
-unit vector $(\cos\phi,\sin\phi)$; the second column is a unit vector
-orthogonal to it, that is, $\pm(-\sin\phi,\cos\phi)$, and the sign is $+$
+has determinant $1$ or $-1$; so $\det Q=1$. The first column of $Q$ is that of
+a unit vector $(\cos\phi,\sin\phi)$; the second is that of a unit vector
+orthogonal to the first, that is, $\pm(-\sin\phi,\cos\phi)$, and the sign is $+$
 because $\det Q=1$. So $Q$ is the rotation
 \[
-  Q_\phi=\begin{pmatrix}\cos\phi&-\sin\phi\\ \sin\phi&\cos\phi\end{pmatrix}.
+  Q_\phi=\begin{bmatrix}\cos\phi&-\sin\phi\\ \sin\phi&\cos\phi\end{bmatrix}.
 \]
 
 \emph{Step 2: a path from $A$ to $Q$ in $G^+$.} Let
@@ -157,7 +157,7 @@ a path through $I$. Hence $G^+$ is path-connected, and therefore connected
 (Theorem~\ref*{book-connectedness:thm:path-connected}).
 
 \emph{Step 5: $G^-$.} Let
-$M=\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$. The map
+$M=\begin{bsmallmatrix}1&0\\0&-1\end{bsmallmatrix}$. The map
 $A\mapsto MA$ is continuous on $\R^{2\times2}$ (it is linear) and it is its
 own inverse, because $M^2=I$; so it is a homeomorphism. Since
 $\det(MA)=-\det A$, it maps $G^+$ onto $G^-$. Hence $G^-$ is connected, as
@@ -171,18 +171,18 @@ sets are connected; therefore, by Proposition~\ref*{book-connectedness:prop:piec
 are the components of $\mathrm{GL}_2(\R)$: there are exactly two.
 
 \emph{The path for the given matrix.} Let
-$A=\left(\begin{smallmatrix}0&-2\\1&1\end{smallmatrix}\right)$, with
-$\det A=2$. Its first column $(0,1)$ is a unit vector, equal to
+$A=\begin{bsmallmatrix}0&-2\\1&1\end{bsmallmatrix}$, with
+$\det A=2$. Its first column is that of the unit vector $(0,1)$, equal to
 $(\cos\phi,\sin\phi)$ for $\phi=\frac\pi2$. So
-$Q=Q_{\pi/2}=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$, and
+$Q=Q_{\pi/2}=\begin{bsmallmatrix}0&-1\\1&0\end{bsmallmatrix}$, and
 \[
-  R=Q^{\mathsf T}A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}
-  \begin{pmatrix}0&-2\\1&1\end{pmatrix}=\begin{pmatrix}1&1\\0&2\end{pmatrix}.
+  R=Q^{\mathsf T}A=\begin{bmatrix}0&1\\-1&0\end{bmatrix}
+  \begin{bmatrix}0&-2\\1&1\end{bmatrix}=\begin{bmatrix}1&1\\0&2\end{bmatrix}.
 \]
 The first path is
 \[
-  \alpha(t)=Q\begin{pmatrix}1&1-t\\0&2-t\end{pmatrix}
-  =\begin{pmatrix}0&t-2\\1&1-t\end{pmatrix},\qquad\det\alpha(t)=2-t>0,
+  \alpha(t)=Q\begin{bmatrix}1&1-t\\0&2-t\end{bmatrix}
+  =\begin{bmatrix}0&t-2\\1&1-t\end{bmatrix},\qquad\det\alpha(t)=2-t>0,
 \]
 from $A$ to $Q$, and the second one turns $Q=Q_{\pi/2}$ back to $Q_0=I$. It is not
 the path of Example~\ref*{book-connectedness:ex:gl-path}, but both stay in

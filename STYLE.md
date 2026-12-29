@@ -140,6 +140,7 @@ After a change, check that no page is left more than about a third blank.
 
 | Symbol | Macro | Meaning |
 |---|---|---|
+| $(3,1)$ versus $\begin{bmatrix}3\\1\end{bmatrix}$ | `bmatrix`, `bsmallmatrix` | a tuple (vector or point given by numbers): round brackets, commas; a matrix: square brackets, no commas. A vector has a column, it is not one: no transposed tuple, a column of numbers only in a product of matrices |
 | $(X, d)$ | | a metric space |
 | $(X, \mathcal T)$ | `\topo` | a topological space |
 | $B(x; r)$, $B[x; r]$ | `\ball{x}{r}`, `\cball{x}{r}` | open and closed balls |

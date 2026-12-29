@@ -1267,8 +1267,8 @@ $f(X)$, and goes from $f(a)$ to $f(b)$: a path in $f(X)$.
 \end{proof}
 
 Paths settle the question left open in \cref{connectedness:ex:components}~(d).
-For $n=2$ the picture is this. An invertible matrix is a pair of columns
-$u,v\in\R^2$ that are not on one line through $0$, and the sign of the
+For $n=2$ the picture is this. The columns of an invertible matrix are
+those of two vectors $u,v\in\R^2$ that are not on one line through $0$, and the sign of the
 determinant says on which side of the line $\R u$ the vector $v$ lies. While
 the pair moves continuously and stays independent, $v$ cannot change sides.
 The proposition says that this is the only obstruction, in every dimension.
@@ -1331,7 +1331,7 @@ diagonal entries are $-1$, at the places $i<j$. Leave all the other entries as
 they are, and replace the four entries at the places $(i,i)$, $(i,j)$, $(j,i)$,
 $(j,j)$ by
 \[
-  \begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix},
+  \begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix},
   \qquad\theta\text{ going from }\pi\text{ to }0 .
 \]
 For $\theta=\pi$ this block is $\mathrm{diag}(-1,-1)$, and for $\theta=0$ it is
@@ -1340,7 +1340,7 @@ determinant of the whole matrix is constant. We repeat this until at most one
 entry $-1$ is left. If one is left, at the place $j>1$, we bring it to the
 place $1$ in the same manner, with $i=1$ and the block
 \[
-  \begin{pmatrix}\cos\theta&\sin\theta\\ \sin\theta&-\cos\theta\end{pmatrix},
+  \begin{bmatrix}\cos\theta&\sin\theta\\ \sin\theta&-\cos\theta\end{bmatrix},
   \qquad\theta\text{ going from }0\text{ to }\pi ,
 \]
 whose determinant is $-\cos^2\theta-\sin^2\theta=-1$: the block is
@@ -1360,13 +1360,13 @@ $\mathrm{GL}_n(\R)$.
 
 \begin{example}[The path for a $2\times2$ matrix]
 \label{connectedness:ex:gl-path}
-For $A=\left(\begin{smallmatrix}0&-2\\1&1\end{smallmatrix}\right)$, with
+For $A=\begin{bsmallmatrix}0&-2\\1&1\end{bsmallmatrix}$, with
 $\det A=0\cdot1-(-2)\cdot1=2$, Step~2 gives
 \[
-  \begin{pmatrix}0&-2\\1&1\end{pmatrix}
-  \longrightarrow\begin{pmatrix}1&-1\\1&1\end{pmatrix}
-  \longrightarrow\begin{pmatrix}1&-1\\0&2\end{pmatrix}
-  \longrightarrow\begin{pmatrix}1&0\\0&2\end{pmatrix}:
+  \begin{bmatrix}0&-2\\1&1\end{bmatrix}
+  \longrightarrow\begin{bmatrix}1&-1\\1&1\end{bmatrix}
+  \longrightarrow\begin{bmatrix}1&-1\\0&2\end{bmatrix}
+  \longrightarrow\begin{bmatrix}1&0\\0&2\end{bmatrix}:
 \]
 add row $2$ to row $1$, because the first entry is $0$; subtract row $1$ from
 row $2$; add $\frac12$ times row $2$ to row $1$. The determinant is $2$ all the
@@ -1824,7 +1824,7 @@ the same temperature.)
 For $n=2$, show in another way, without row operations, that the invertible
 matrices with positive determinant form a path-connected set, so that
 $\mathrm{GL}_2(\R)$ has exactly two components. Follow your path for
-$A=\left(\begin{smallmatrix}0&-2\\1&1\end{smallmatrix}\right)$.
+$A=\begin{bsmallmatrix}0&-2\\1&1\end{bsmallmatrix}$.
 \hint{write $A=QR$ with $Q$ orthogonal and $R$ upper triangular with positive
 diagonal (Gram--Schmidt on the columns), and deform $R$ first, then $Q$.}
 \end{exercise}
