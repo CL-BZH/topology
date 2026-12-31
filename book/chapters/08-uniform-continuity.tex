@@ -697,7 +697,8 @@ is used in (a)--(c); (d) uses part (ii).
 \begin{mlthread}[Lipschitz constants in machine learning]
 \emph{Step sizes.} A differentiable loss $\mathcal L\colon\R^n\to\R$ is
 called $L$-smooth when its gradient is $L$-Lipschitz, $L>0$. Then, for one
-step of length $\eta$ (\acmlbook{}, Corollary~8.25),
+step of length $\eta$ (\acmlbook{}, Corollary~8.27, for $\mathcal L$ of
+class $C^2$; \convexbook{}, Lemma~9.3, in general),
 \[
   \mathcal L\bigl(\theta-\eta\nabla\mathcal L(\theta)\bigr)\le
   \mathcal L(\theta)-\eta\Bigl(1-\frac{L\eta}2\Bigr)
